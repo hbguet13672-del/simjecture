@@ -44,6 +44,12 @@
   color: var(--muted); font: inherit; font-size: 12px; line-height: 20px; min-width: 0;
 }
 .agent-picker-summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-swarm-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.agent-picker-button.is-swarm { color: var(--ink); }
 .agent-picker-button:hover, .agent-picker-button[aria-expanded="true"] { background: var(--line); color: var(--ink); }
 .agent-picker-popup {
   position: fixed; margin: 0; padding: 18px; border: 1px solid var(--line);
@@ -61,6 +67,11 @@
 .agent-picker-popup .agent-controls .quiet { font-size: 12px; padding: 4px 0; text-align: left; }
 .agent-picker-popup .agent-controls .quiet::after { content: none; }
 .agent-picker-popup .agent-controls .field-help { display: block; margin: 0; font-size: 12px; line-height: 1.5; }
+.agent-picker-popup #bulk-model-controls[hidden] { display: none; }
+.agent-picker-popup #apply-bulk-model {
+  justify-self: start; max-width: 100%; padding: 6px 10px;
+  font-size: 12px; line-height: 1.4; white-space: normal;
+}
 .prompt-composer .composer-expand {
   position: absolute; top: 10px; right: 12px; display: grid; place-items: center;
   width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px;

@@ -1,6 +1,13 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const hosted = !!document.querySelector('meta[name="simjecture-hosted"]');
+let resolveControlReady;
+let rejectControlReady;
+const controlReady = new Promise((resolve, reject) => {
+  resolveControlReady = resolve;
+  rejectControlReady = reject;
+});
+controlReady.catch(() => {});
 const state = {
   token: "",
   settings: {},
@@ -56,6 +63,7 @@ function toast(message, error = false) {
   );
 }
 async function api(path, payload) {
+  if (payload !== undefined && !state.token) await controlReady;
   let response = await fetch(
     workspaceURL(path.startsWith("/api/") ? path : `/api/workspace/${path}`),
     payload === undefined
@@ -137,7 +145,7 @@ function md(node, text) {
   window.WorkspaceRich.render(node, String(text || ""), state.project);
 }
 function view(name) {
-  if(hosted && (["settings","machines"].includes(name) ||
+  if(hosted && (name === "machines" ||
     (name === "knowledge" && !state.hosting?.permissions?.knowledge))) name="home";
   if (name !== "project") ++state.projectRequest;
   const changed = state.view !== name;
@@ -181,6 +189,8 @@ function renderStudyNavigation() {
     page: state.mode === "autonomous" ? "study" : "conversation",
     title: study?.question || "",
   });
+  // The Interactive / Autonomous switch already covers these peers in chat.
+  $("study-navigation").hidden = state.mode === "interactive" || !state.routeStudy;
   for (const card of $("study-runs").querySelectorAll(".study-card")) {
     const selected = card.id === `study-${state.routeStudy}`;
     card.classList.toggle("selected-study", selected);
@@ -257,7 +267,6 @@ function renderSettings() {
   $("api-key").value = "";
   SimjectureI18n.attribute($("api-key"), "placeholder", () => s.has_key ? SimjectureI18n.t("ui.saved-leave-blank-to-keep-this-key") : SimjectureI18n.t("ui.api-key-optional-for-a-local-server"));
   const installed = (s.clis || []).filter((c) => c.path);
-  SimjectureI18n.attribute($("connection-button"), "title", () => SimjectureI18n.t("ui.configure-api-connections"));
   $("connection-button").disabled = false;
   if(hosted) $("connection-button").hidden=true;
   SimjectureI18n.bindText($("connection-indicator"), () => installed.length ? SimjectureI18n.t("ui.cli-agents-detected", {p0: installed.length}) : (s.api_configured ? SimjectureI18n.t("ui.api-endpoint-saved") : SimjectureI18n.t("ui.choose-an-agent-in-your-project")));
@@ -277,15 +286,27 @@ function renderSettings() {
   );
   if (!$("detected-agents").children.length)
     SimjectureI18n.bindText($("detected-agents"), () => SimjectureI18n.t("ui.no-supported-cli-agents-found-you-can-use-the-built-in-api-agent"));
-  SimjectureI18n.bindText($("runtime-status"), () => s.runtime_installed ? SimjectureI18n.t("ui.built-in-agent-powered-by-hugging-face-smolagents-your-existing-simj") : SimjectureI18n.t("ui.to-enable-the-built-in-api-agent-run-once-uv-sync-extra-workspace-in"));
-  SimjectureI18n.bindText($("connection-result"), () => s.api_configured ? SimjectureI18n.t("ui.api-endpoint-saved-select-its-model-in-your-conversation") : SimjectureI18n.t("ui.optional-you-can-use-an-installed-cli-without-adding-an-api-key"));
+  $("runtime-status").hidden = !!s.runtime_installed;
+  if (!s.runtime_installed) SimjectureI18n.bindText($("runtime-status"), () => SimjectureI18n.t("ui.to-enable-the-built-in-api-agent-run-once-uv-sync-extra-workspace-in"));
+  if (s.api_configured) SimjectureI18n.bindText($("connection-result"), () => SimjectureI18n.t("ui.api-endpoint-saved-select-its-model-in-your-conversation"));
+  else SimjectureI18n.content($("connection-result"), "");
+  const steeringSelect = $("setting-steering-mode");
+  if (steeringSelect) {
+    steeringSelect.value = s.steering_mode || "steer";
+    steeringSelect.disabled = state.readonly || hosted;
+  }
 }
+let agentWrite = Promise.resolve();
+let bulkAgentPending = false;
+let conversationAgentSelection = null;
 function agentControls(scope = "conversation") {
   const home = scope === "home";
   return {
     backend: $(home ? "home-backend" : "conversation-backend"),
     model: $(home ? "home-model" : "conversation-model"),
     effort: $(home ? "home-effort" : "conversation-effort"),
+    swarm: $(home ? "home-swarm" : "conversation-swarm"),
+    swarmBox: $(home ? "home-swarm-mode-control" : "swarm-mode-control"),
     custom: $(home ? "home-custom-model" : "custom-model"),
     customBox: $(home ? "home-custom-model-control" : "custom-model-control"),
     refresh: $(home ? "home-refresh-models" : "refresh-models"),
@@ -294,10 +315,13 @@ function agentControls(scope = "conversation") {
 }
 function mountHomeAgent() {
   const copy = document.querySelector(".agent-controls").cloneNode(true);
+  copy.querySelector("#bulk-model-controls").remove();
   const ids = {
     "conversation-backend": "home-backend",
     "conversation-model": "home-model",
     "conversation-effort": "home-effort",
+    "conversation-swarm": "home-swarm",
+    "swarm-mode-control": "home-swarm-mode-control",
     "custom-model": "home-custom-model",
     "custom-model-control": "home-custom-model-control",
     "refresh-models": "home-refresh-models",
@@ -356,6 +380,7 @@ async function renderAgent(backend, scope = "conversation") {
   }
   controls.model.replaceChildren(SimjectureI18n.bindText(new Option("", ""), () => SimjectureI18n.t("ui.loading-model-choices")));
   controls.model.disabled = true;
+  if (!home) $("apply-bulk-model").disabled = true;
   controls.customBox.hidden = true;
   controls.custom.value = "";
   SimjectureI18n.bindText(controls.note, () => SimjectureI18n.t("ui.reading-model-choices"));
@@ -390,9 +415,22 @@ async function renderAgent(backend, scope = "conversation") {
   controls.effort.value = current?.reasoning_effort || "";
   controls.effort.disabled = selected === "agy" || state.readonly || hosted;
   if (selected === "agy") controls.effort.value = "";
+  if (controls.swarm) {
+    controls.swarm.value = home ? (controls.swarm.value || "off") : (p.swarm_mode || "off");
+    controls.swarm.disabled = state.readonly || hosted;
+  }
+  if (controls.swarmBox) controls.swarmBox.hidden = hosted;
   controls.model.disabled = state.readonly || hosted;
+  if (!home) {
+    if (!backend || backend === p.agent?.backend)
+      conversationAgentSelection = agentPayload();
+    $("bulk-model-controls").hidden = controls.model.disabled;
+    $("apply-bulk-model").disabled = controls.model.disabled || bulkAgentPending;
+  }
   if(hosted){controls.refresh.hidden=true;controls.customBox.hidden=true;}
   SimjectureI18n.content(controls.note, localizeModelNote(choices.note));
+  // Informational catalogue notes stay quiet; only actionable problems show.
+  controls.note.hidden = !choices.warning;
   globalThis.WorkspaceComposer?.refresh(scope);
   return true;
 }
@@ -404,9 +442,15 @@ function agentPayload(scope = "conversation") {
     model:
       c.model.value === "__custom__" ? c.custom.value.trim() : c.model.value,
     reasoning_effort: c.effort.value,
+    ...(c.swarm && !hosted ? { swarm_mode: c.swarm.value || "off" } : {}),
   };
 }
-async function saveConversationAgent(scope = "conversation") {
+function sameAgentSelection(left, right) {
+  return !!left && left.project === right.project && left.backend === right.backend &&
+    left.model === right.model && left.reasoning_effort === (right.reasoning_effort || "") &&
+    (left.swarm_mode || "off") === (right.swarm_mode || "off");
+}
+async function saveConversationAgent(scope = "conversation", {updateAll = false, onlyIfChanged = false} = {}) {
   if(hosted) return state.settings.default_agent;
   const c = agentControls(scope);
   if (c.model.disabled && !state.readonly)
@@ -414,26 +458,35 @@ async function saveConversationAgent(scope = "conversation") {
       SimjectureI18n.t("ui.model-choices-are-still-loading-please-try-again-in-a-moment"),
     );
   const payload = agentPayload(scope);
+  if (updateAll) payload.update_all_models = true;
   if (!payload.model)
     throw Error(SimjectureI18n.t("ui.choose-a-model-or-enter-its-exact-id-in-other-model"));
-  const previousAgent = scope === "conversation" ? state.project?.agent : null;
-  const result = await api("agent", payload);
-  state.routeMemory[result.backend] = result;
-  if (scope === "home") state.homeAgent = result;
-  else if (state.project?.id === payload.project) {
-    if (
-      previousAgent &&
-      (previousAgent.backend !== result.backend ||
-        previousAgent.model !== result.model)
-    ) {
-      state.dismissedSwitches.delete(state.project.id);
+  const modelRequest = state.modelRequests[scope];
+  const write = agentWrite.then(async () => {
+    const current = state.project?.id === payload.project ? state.project.agent : null;
+    // A picker that the user hasn't changed may be older than a workspace-wide update.
+    if (onlyIfChanged && sameAgentSelection(conversationAgentSelection, payload)) {
+      if (current?.model) return current;
+      payload.only_if_model_missing = true;
     }
-    state.project.agent = result;
-    state.homeAgent = result;
-    renderProject();
-  }
-  globalThis.WorkspaceComposer?.refresh(scope);
-  return result;
+    const result = await api("agent", payload);
+    state.routeMemory[result.backend] = result;
+    if (scope === "home") state.homeAgent = result;
+    else if (state.project?.id === payload.project) {
+      if (modelRequest === state.modelRequests.conversation)
+        conversationAgentSelection = payload;
+      if (current && (current.backend !== result.backend || current.model !== result.model))
+        state.dismissedSwitches.delete(payload.project);
+      state.project.agent = result;
+      if (payload.swarm_mode) state.project.swarm_mode = payload.swarm_mode;
+      state.homeAgent = result;
+      renderProject();
+    }
+    globalThis.WorkspaceComposer?.refresh(scope);
+    return result;
+  });
+  agentWrite = write.catch(() => {});
+  return write;
 }
 function renderProjects() {
   $("project-list").replaceChildren();
@@ -473,6 +526,7 @@ async function reloadProjects() {
 }
 async function openProject(id) {
   const request = ++state.projectRequest;
+  await agentWrite;
   const project = await api(`project?id=${encodeURIComponent(id)}`);
   // A slower earlier click must not replace a newer navigation choice.
   if (request !== state.projectRequest) return false;
@@ -493,6 +547,15 @@ async function openProject(id) {
   if (request !== state.projectRequest || state.project?.id !== id) return false;
   if (state.mode === "autonomous") await renderStudies();
   return request === state.projectRequest && state.project?.id === id;
+}
+async function refreshProject(id = state.project?.id) {
+  if (!id) return null;
+  const updated = await api(`project?id=${encodeURIComponent(id)}`);
+  if (state.project?.id === id) {
+    state.project = updated;
+    renderProject();
+  }
+  return updated;
 }
 function mode(name) {
   state.mode = name;
@@ -591,6 +654,8 @@ function renderProject(force = false) {
     }
   }
   monitor.render(p);
+  window.WorkspaceSteering?.render(p);
+  window.WorkspaceSwarm?.render(p);
   const revision = JSON.stringify([
     p.messages,
     p.files,
@@ -660,30 +725,51 @@ function renderProject(force = false) {
       }
       article.append(content);
       globalThis.WorkspaceKnowledge?.renderCitations(article, message.knowledge_citations);
+      window.WorkspaceSteering?.renderTimelineMarkers(article, message.events);
       const tools = (message.events || []).filter(
         (e) => e.type === "tool" || e.type === "observation",
       );
-      if (tools.length) {
-        const details = el("details");
+      const recent = message.activity?.recent_actions || [];
+      const recentList = () => {
+        const list = el("ol", undefined, "agent-activity-list");
+        for (const item of recent.slice(-5)) {
+          const row = el("li");
+          row.append(
+            el("strong", SimjectureI18n.live(() => activityLabel(item.label))),
+            el("small", SimjectureI18n.live(() => SimjectureI18n.label(item.status, item.status.replaceAll("_", " ")))),
+          );
+          if (item.detail) row.append(el("span", item.detail));
+          list.append(row);
+        }
+        return list;
+      };
+      // One quiet disclosure per turn: tool trace, or recent actions when no trace exists.
+      const finishedRecent = !message.running && !tools.length && recent.length;
+      if (tools.length || finishedRecent) {
+        const details = el("details", undefined, "turn-activity");
         details.dataset.turn = message.turn;
         details.open = openSteps.has(message.turn);
-        const actionCount = tools.filter((e) => e.type === "tool").length;
+        const actionCount = tools.length
+          ? tools.filter((e) => e.type === "tool").length
+          : recent.length;
         const key = actionCount === 1 ? "workspace.singleActionActivity" : "ui.actions-view-activity";
         details.append(el("summary", SimjectureI18n.message(key, {count: actionCount})));
-        const trace = el("div", undefined, "trace");
-        for (const item of tools) {
-          trace.append(el("p", item.type === "tool" ? item.name : item.text));
-          if (item.arguments)
-            trace.append(
-              el(
-                "pre",
-                typeof item.arguments === "string"
-                  ? item.arguments
-                  : JSON.stringify(item.arguments, null, 2),
-              ),
-            );
-        }
-        details.append(trace);
+        if (tools.length) {
+          const trace = el("div", undefined, "trace");
+          for (const item of tools) {
+            trace.append(el("p", item.type === "tool" ? item.name : item.text));
+            if (item.arguments)
+              trace.append(
+                el(
+                  "pre",
+                  typeof item.arguments === "string"
+                    ? item.arguments
+                    : JSON.stringify(item.arguments, null, 2),
+                ),
+              );
+          }
+          details.append(trace);
+        } else details.append(recentList());
         article.append(details);
       }
       for (const related of message.links || []) {
@@ -745,29 +831,9 @@ function renderProject(force = false) {
           ),
         );
       else if (message.status === "error") article.classList.add("error-text");
-      const recent = message.activity?.recent_actions || [];
-      if (recent.length) {
-        const history = el(
-          message.running ? "div" : "details",
-          undefined,
-          "agent-activity-history",
-        );
-        if (!message.running) {
-          history.dataset.turn = `recent-${message.turn}`;
-          history.open = openSteps.has(history.dataset.turn);
-          history.append(el("summary", SimjectureI18n.message("ui.recent-agent-activity")));
-        }
-        const list = el("ol", undefined, "agent-activity-list");
-        for (const item of recent.slice(-5)) {
-          const row = el("li");
-          row.append(
-            el("strong", SimjectureI18n.live(() => activityLabel(item.label))),
-            el("small", SimjectureI18n.live(() => SimjectureI18n.label(item.status, item.status.replaceAll("_", " ")))),
-          );
-          if (item.detail) row.append(el("span", item.detail));
-          list.append(row);
-        }
-        history.append(list);
+      if (message.running && recent.length) {
+        const history = el("div", undefined, "agent-activity-history");
+        history.append(recentList());
         article.append(history);
       }
       desiredArticles.push(article);
@@ -790,19 +856,23 @@ function renderProject(force = false) {
   const inspectorScroll = inspector.scrollTop;
   SimjectureI18n.content($("project-path"), p.files_directory);
   SimjectureI18n.content($("file-count"), p.files.length);
-  $("project-files").replaceChildren();
-  for (const file of p.files) {
-    const row = el("div", undefined, "file-row"),
-      link = el("a", file.name);
-    link.href = workspaceURL(`/api/workspace/file?id=${encodeURIComponent(p.id)}&path=${encodeURIComponent(file.name)}`);
-    SimjectureI18n.attribute(link, "title", () => file.name);
-    row.append(link, el("small", bytes(file.bytes)));
-    $("project-files").append(row);
+  if (window.WorkspaceFiles) {
+    window.WorkspaceFiles.render(p);
+  } else {
+    $("project-files").replaceChildren();
+    for (const file of p.files) {
+      const row = el("div", undefined, "file-row"),
+        link = el("a", file.name);
+      link.href = workspaceURL(`/api/workspace/file?id=${encodeURIComponent(p.id)}&path=${encodeURIComponent(file.name)}`);
+      SimjectureI18n.attribute(link, "title", () => file.name);
+      row.append(link, el("small", bytes(file.bytes)));
+      $("project-files").append(row);
+    }
+    if (!p.files.length)
+      $("project-files").append(
+        window.SimjectureI18n.text(el("p"), "workspace.fileEmpty"),
+      );
   }
-  if (!p.files.length)
-    $("project-files").append(
-      window.SimjectureI18n.text(el("p"), "workspace.fileEmpty"),
-    );
   $("brief-summary").replaceChildren(
     p.brief?.question
       ? el("p", p.brief.question)
@@ -837,7 +907,7 @@ async function send() {
   if (!message || !project) return;
   const references = [...(globalThis.WorkspaceKnowledge?.references(project) || [])];
   // Navigation and new typing may happen while either request is pending.
-  await saveConversationAgent();
+  await saveConversationAgent("conversation", {onlyIfChanged: true});
   const payload = { project, message };
   if (references.length) payload.knowledge_refs = references;
   await api("message", payload);
@@ -2116,6 +2186,7 @@ async function boot() {
   await SimjectureI18n.ready;
   const data = await api("bootstrap");
   state.token = data.control_token;
+  resolveControlReady();
   state.settings = data.settings;
   if(!hosted)renderAccount();
   if(hosted){
@@ -2238,13 +2309,32 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!accountBox.hidden)
 mountHomeAgent();
 globalThis.WorkspaceComposer?.mount($("chat-form"), $("chat-input"), document.querySelector("#chat-form .agent-controls"), "conversation");
 globalThis.WorkspaceComposer?.mount($("quick-start"), $("first-request"), document.querySelector("#quick-start .agent-controls"), "home");
+$("apply-bulk-model").onclick = async () => {
+  const button = $("apply-bulk-model");
+  if (button.disabled) return;
+  bulkAgentPending = true;
+  button.disabled = true;
+  try {
+    await saveConversationAgent("conversation", {updateAll: true});
+    toast(SimjectureI18n.t("workspace.bulkModelSaved"));
+  } catch (error) {
+    toast(error.message, true);
+  } finally {
+    bulkAgentPending = false;
+    button.disabled = $("conversation-model").disabled;
+  }
+};
 for (const scope of ["home", "conversation"]) {
   const c = agentControls(scope);
+  const saveSelection = () => {
+    globalThis.WorkspaceComposer?.refresh(scope);
+    return saveConversationAgent(scope).catch((e) => toast(e.message, true));
+  };
   c.backend.onchange = () =>
     renderAgent(c.backend.value, scope)
       .then((ready) => {
         if (ready && agentPayload(scope).model)
-          return saveConversationAgent(scope);
+          return saveSelection();
       })
       .catch((e) => toast(e.message, true));
   c.model.onchange = () => {
@@ -2254,12 +2344,11 @@ for (const scope of ["home", "conversation"]) {
       c.custom.focus();
       return;
     }
-    saveConversationAgent(scope).catch((e) => toast(e.message, true));
+    return saveSelection();
   };
-  c.custom.onchange = () =>
-    saveConversationAgent(scope).catch((e) => toast(e.message, true));
-  c.effort.onchange = () =>
-    saveConversationAgent(scope).catch((e) => toast(e.message, true));
+  c.custom.onchange = saveSelection;
+  c.effort.onchange = saveSelection;
+  if (c.swarm) c.swarm.onchange = saveSelection;
   c.refresh.onclick = () =>
     action(c.refresh, () => renderAgent(c.backend.value, scope));
 }
@@ -2324,6 +2413,7 @@ $("quick-start").onsubmit = (e) => {
     const p = await api("projects", {
       name: message.split("\n")[0].slice(0, 80),
       agent,
+      swarm_mode: $("home-swarm")?.value || "off",
       collection: globalThis.WorkspaceProjects?.selected(),
       knowledge_sources: globalThis.WorkspaceKnowledge?.selection(),
     });
@@ -2359,6 +2449,10 @@ $("dismiss-study-explainer").onclick = () => {
 };
 $("chat-form").onsubmit = (e) => {
   e.preventDefault();
+  if (window.WorkspaceSteering?.isActive()) {
+    window.WorkspaceSteering.submitFromKeyboard(false);
+    return;
+  }
   action($("send-message"), send);
 };
 for (const [input, form] of [
@@ -2373,6 +2467,10 @@ for (const [input, form] of [
       e.keyCode !== 229
     ) {
       e.preventDefault();
+      if (input === "chat-input" && window.WorkspaceSteering?.isActive()) {
+        window.WorkspaceSteering.submitFromKeyboard(e.ctrlKey || e.metaKey);
+        return;
+      }
       const submit = $(form).querySelector("button[type=submit]");
       if (!state.readonly && !submit.disabled) $(form).requestSubmit(submit);
     }
@@ -2386,7 +2484,7 @@ $("interactive-mode").onclick = () => mode("interactive");
 $("autonomous-mode").onclick = () => mode("autonomous");
 $("open-brief").onclick = () => mode("autonomous");
 async function prepareStudy(approach) {
-  await saveConversationAgent();
+  await saveConversationAgent("conversation", {onlyIfChanged: true});
   await api("prepare", { project: state.project.id, approach });
   state.project = await api(
     `project?id=${encodeURIComponent(state.project.id)}`,
@@ -2436,7 +2534,7 @@ async function launchStudy() {
   const request = state.projectRequest;
   const route = location.hash;
   const stillHere = () => state.project?.id === id && state.projectRequest === request && location.hash === route;
-  await saveConversationAgent();
+  await saveConversationAgent("conversation", {onlyIfChanged: true});
   if (!stillHere()) return;
   if (state.briefDirty || !state.project.brief) await saveBrief();
   if (!stillHere()) return;
@@ -2513,6 +2611,42 @@ const monitor = window.WorkspaceMonitor.create({
   notify: toast,
   readonly: () => state.readonly,
 });
+const workspaceExtensionContext = {
+  api,
+  project: () => state.project,
+  settings: () => state.settings,
+  notify: toast,
+  readonly: () => state.readonly,
+  hosted,
+  action,
+  workspaceURL,
+  refreshProject,
+  openSimulation: (id) => monitor.open(id),
+  setSwarmMode: async (mode) => {
+    const select = $("conversation-swarm");
+    if (!select) return;
+    select.value = mode;
+    globalThis.WorkspaceComposer?.refresh("conversation");
+    await saveConversationAgent("conversation");
+    $("chat-input")?.focus();
+  },
+};
+window.WorkspaceFiles?.init(workspaceExtensionContext);
+window.WorkspaceSteering?.init(workspaceExtensionContext);
+window.WorkspaceSwarm?.init(workspaceExtensionContext);
+const settingSteeringSelect = $("setting-steering-mode");
+if (settingSteeringSelect) {
+  settingSteeringSelect.onchange = () => {
+    action(settingSteeringSelect, async () => {
+      state.settings = await api("steering-settings", {
+        steering_mode: settingSteeringSelect.value,
+      });
+      renderSettings();
+      if (state.project) window.WorkspaceSteering?.render(state.project);
+      toast(SimjectureI18n.message("workspace.steering.settingSaved"));
+    });
+  };
+}
 window.addEventListener("hashchange", () =>
   followRoute().catch((e) => toast(e.message, true)),
 );
@@ -2553,10 +2687,18 @@ setInterval(async () => {
     if (!hosted && ++organizationTicks % 5 === 0) await reloadProjects();
     if (state.view === "project" && state.project) {
       const id = state.project.id;
+      const pendingAgentWrite = agentWrite;
+      await pendingAgentWrite;
       const project = await api(`project?id=${encodeURIComponent(id)}`);
       if (state.project?.id === id) {
         state.project = project;
         renderProject();
+        if (!hosted && pendingAgentWrite === agentWrite && project.agent?.model &&
+            !agentControls().model.disabled &&
+            sameAgentSelection(conversationAgentSelection, agentPayload()) &&
+            !sameAgentSelection(conversationAgentSelection, {project: id, ...project.agent, swarm_mode: project.swarm_mode || "off"})) {
+          await renderAgent();
+        }
         globalThis.WorkspaceProjects?.render();
         globalThis.WorkspaceKnowledge?.renderComposer();
         if (state.mode === "autonomous") await renderStudies();
@@ -2577,7 +2719,9 @@ setInterval(async () => {
     polling = false;
   }
 }, 2000);
-boot().then(async () => {
+const startup = boot();
+startup.catch(rejectControlReady);
+startup.then(async () => {
   window.WorkspaceTour?.maybeStart();
   if(!hosted)await refreshMachines();
   // Resume following setups that were running before this page was opened.

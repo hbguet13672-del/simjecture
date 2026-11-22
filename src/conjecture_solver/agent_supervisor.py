@@ -96,14 +96,16 @@ def parse_judge_stream(
             success = payload.get("status") == "SUCCESS"
             response = payload.get("response")
         elif backend in {"codex", "codex-glm"}:
-            item = event.get("item", {})
+            item = event.get("item") or {}
             allowed = {"agent_message", "reasoning", "error"}
             if allow_readonly_tools:
                 allowed.update({"command_execution", "web_search"})
             if item and item.get("type") not in allowed:
                 raise ValueError("Independent judge used a tool; verdict rejected")
-            if item.get("type") == "agent_message":
-                response_text = item.get("text", "")
+            if event.get("type") == "item.completed" and item.get("type") == "agent_message":
+                reply = item.get("text", "")
+                if isinstance(reply, str) and reply.strip():
+                    response_text = reply
             if event.get("type") in {"error", "turn.failed"}:
                 raise ValueError("Judge did not return a successful complete result")
             terminal = event.get("type") == "turn.completed"
@@ -489,6 +491,9 @@ class AgentSupervisor:
                             activity = observed
                             limit = time.monotonic() + self.args.turn_seconds
                     boundary = self.boundary()
+                    steering_due = (
+                        not judge and getattr(self, "steering_requested", lambda: False)()
+                    )
                     handoff = (
                         not judge and getattr(self, "worker_checkpoint_requested", lambda: False)()
                     )
@@ -500,14 +505,17 @@ class AgentSupervisor:
                     )
                     if (
                         boundary
+                        or steering_due
                         or handoff
                         or call_expired
                         or time.monotonic() >= min(limit, slice_limit)
                     ):
-                        turn_timed_out = boundary is None
+                        turn_timed_out = boundary is None and not steering_due
                         interruption_reason = (
                             "boundary"
                             if boundary
+                            else "direct_steering"
+                            if steering_due
                             else "review_handoff"
                             if handoff
                             else "absolute_call_boundary"
@@ -524,8 +532,13 @@ class AgentSupervisor:
                         except subprocess.TimeoutExpired:
                             os.killpg(child.pid, signal.SIGKILL)
                         break
-                    time.sleep(1)
+                    time.sleep(0.2 if getattr(self.args, "interactive_activity", False) else 1)
                 returncode = child.wait()
+                if interruption_reason == "direct_steering":
+                    self.event(
+                        "worker_steered", duration_seconds=time.monotonic() - provider_started
+                    )
+                    return 0
                 if turn_timed_out:
                     self.event(
                         "worker_turn_timeout",
