@@ -118,6 +118,11 @@ def configure_parser(parser):
     )
     parser.add_argument("--executable")
     parser.add_argument(
+        "--scientific-taste-config",
+        type=Path,
+        help="Opt-in scientific issue/experiment search JSON; default off, immutable on resume",
+    )
+    parser.add_argument(
         "--attention-config",
         type=Path,
         help="Optional attention service JSON; shadow by default, mode=alerts permits requests",
@@ -456,6 +461,9 @@ def _run(args):
         max_total_bytes=getattr(args, "max_total_bytes", None),
         allow_solver_development=args.allow_solver_development,
         artifact_policy=getattr(args, "artifact_policy", None),
+        scientific_taste=json.loads(args.scientific_taste_config.read_text())
+        if getattr(args, "scientific_taste_config", None)
+        else None,
         method_review_scope=existing_research.get("method_review_scope", "study")
         if existing_research
         else "used_instruments",
@@ -510,6 +518,7 @@ def _run(args):
             director_reasoning_effort=args.director_reasoning_effort,
             director_enabled=args.director_enabled,
             attention_config=args.attention_config,
+            scientific_taste=service.manifest.get("scientific_taste"),
             allow_solver_development=args.allow_solver_development,
             capability_directory=str(args.capabilities) if args.capabilities else None,
             method_review_scope=supervisor.service.manifest.get("method_review_scope", "study"),

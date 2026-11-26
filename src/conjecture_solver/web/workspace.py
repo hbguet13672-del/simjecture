@@ -2525,6 +2525,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     reasoning_effort=config.get("reasoning_effort") or None,
                     judge_reasoning_effort=payload.get("judge_reasoning_effort") or None,
                     director_enabled=payload.get("director_enabled", True),
+                    scientific_taste=payload.get("scientific_taste"),
                     allow_solver_development=payload.get(
                         "allow_solver_development", brief.get("allow_solver_development", True)
                     ),

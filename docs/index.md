@@ -131,6 +131,7 @@ how-to/extend-study
 how-to/minimal-oversight
 how-to/operating-limits
 how-to/research-memory
+how-to/scientific-taste
 getting-started/web-interface
 ```
 

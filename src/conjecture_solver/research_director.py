@@ -122,6 +122,9 @@ class ResearchDirector:
                 "helper_tasks",
             )
         }
+        taste_signature = self.service.taste_signature()
+        if taste_signature is not None:
+            records["scientific_taste/versions"] = {"state": taste_signature}
         previous = self.state.get("director_seen_records", {})
         now = time.time()
         for r in snapshot["experiments"]:
@@ -196,6 +199,7 @@ class ResearchDirector:
         )
 
     def director_prompt(self, packet):
+        from .research_taste import taste_guidance
         from .review_assets import packet_view
 
         development_policy = packet["solver_development"]["policy"]
@@ -310,6 +314,7 @@ while the worker is executing a turn. An unresolved hypothesis can be a finished
 investigation; this action never supports or falsifies a claim. Temporary waits for jobs,
 reviews or genuinely needed operator input remain park_worker, not finish.
 """
+            + taste_guidance(self.service, director=True)
             + development_guidance(development_policy)
             + "\nSCHEMA:\n"
             + json.dumps(DirectorVerdict.model_json_schema())
@@ -644,7 +649,12 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             # Compare before applying this decision's own report/cancellation actions.
             # Those host actions must not be mistaken for concurrent worker progress.
             records_changed = (verdict["park_worker"] or verdict["decision"] == "finish") and any(
-                {r["id"]: r.get("status") for r in self.service._all(kind)} != index
+                (
+                    {"state": self.service.taste_signature()}
+                    if kind == "scientific_taste/versions"
+                    else {r["id"]: r.get("status") for r in self.service._all(kind)}
+                )
+                != index
                 for kind, index in packet["record_index"].items()
             )
             if validated.operating_limits is not None:

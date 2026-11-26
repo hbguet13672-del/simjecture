@@ -37,6 +37,7 @@ from .research_notebook import NotebookService
 from .research_progress import ProgressService
 from .research_reports import ReportService
 from .research_resources import ResourceService
+from .research_taste import TasteConfig, TasteService
 from .research_waiting import WaitingService
 
 
@@ -92,6 +93,7 @@ def _positive_finite_seconds(value):
 
 
 class ResearchService(
+    TasteService,
     ArtifactService,
     BudgetRequests,
     GuidedResearch,
@@ -153,7 +155,11 @@ class ResearchService(
         allow_solver_development=None,
         method_review_scope=None,
         artifact_policy=None,
+        scientific_taste=None,
     ):
+        taste_config = TasteConfig.model_validate(
+            {} if scientific_taste is None else scientific_taste
+        ).model_dump(mode="json")
         root = Path(root).resolve()
         for value in (max_experiment_bytes, max_total_bytes):
             if value is not None and (type(value) is not int or not 0 < value <= sys.maxsize):
@@ -173,6 +179,10 @@ class ResearchService(
         root.mkdir(parents=True, exist_ok=True)
         if (root / "research.json").exists():
             existing = cls(root)
+            if scientific_taste is not None and taste_config != existing.taste_config().model_dump(
+                mode="json"
+            ):
+                raise ValueError("Scientific taste configuration is immutable within a study")
             if artifact_policy is not None and artifact_policy != existing.artifact_policy():
                 raise ValueError("Artifact collection policy is immutable within a study")
             if method_review_scope is not None and method_review_scope != existing.manifest.get(
@@ -266,6 +276,7 @@ class ResearchService(
         put(
             root / "research.json",
             dict(
+                **({"scientific_taste": taste_config} if scientific_taste is not None else {}),
                 schema_version=3,
                 study_id=uuid.uuid4().hex,
                 methods_required=bool(registry.hashes or remote_capabilities),
@@ -594,6 +605,9 @@ class ResearchService(
                 **identity,
                 **({"machine": selected_machine} if selected_machine else {}),
             )
+            taste_context = self.taste_execution_context(record)
+            if taste_context is not None:
+                record["scientific_taste"] = taste_context
             put(path, record)
             self._spawn_experiment(record)
             put(path, record)
@@ -1350,6 +1364,9 @@ class Lab:
     def compare(self, experiments, metrics):
         return self._service.compare(experiments, metrics)
 
+    def taste(self, operation="state", payload=None, **kwargs):
+        return self._service.taste(operation, payload, **kwargs)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1387,6 +1404,7 @@ def main():
             "machines",
             "fetch_remote",
             "read_instrument",
+            "taste",
         ],
     )
     a = parser.parse_args()

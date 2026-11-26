@@ -106,6 +106,9 @@ def durable_signature(service):
                 break
     return fingerprint(
         dict(
+            **(
+                {"scientific_taste": service.taste_signature()} if service.taste_signature() else {}
+            ),
             files=files,
             experiments=[
                 {k: v for k, v in e.items() if k not in {"telemetry", "transport_status"}}
@@ -128,7 +131,7 @@ class ResearchOversight:
         for action in trace["actions"]:
             polling = re.search(
                 r"\blab\.(?:status|brief|notes|review_status|director_status|waiting_status|"
-                r"report_assessment_status)\s*\(|--call\s+['\"]?(?:status|waiting_status)\b",
+                r"report_assessment_status|taste)\s*\(|--call\s+['\"]?(?:status|waiting_status)\b",
                 action,
             )
             writes = re.search(

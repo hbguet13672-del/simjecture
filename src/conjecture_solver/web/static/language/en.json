@@ -1809,5 +1809,14 @@
   "workspace.files.previous": "Previous file",
   "workspace.files.next": "Next file",
   "workspace.swarm.viewAgents": "Agents",
-  "workspace.swarm.viewBoard": "Board"
+  "workspace.swarm.viewBoard": "Board",
+  "taste.mode": "Scientific decision support",
+  "taste.off": "Off (original workflow)",
+  "taste.shadow": "Shadow (isolated evaluation)",
+  "taste.active": "Active",
+  "taste.modules": "Decision support modules",
+  "taste.both": "Issue ledger and experiment search",
+  "taste.ledger": "Issue ledger only",
+  "taste.search": "Experiment search only",
+  "taste.help": "Shadow records are evaluated separately and do not guide this study."
 }

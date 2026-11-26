@@ -20,6 +20,7 @@ from .mvp_launch import (
     process_identity_matches,
 )
 from .research_service import ResearchService, put
+from .research_taste import TasteConfig
 from .study_status import read, supervisor_directory
 
 
@@ -47,6 +48,7 @@ class NativeStudyRequest(MVPLaunchRequest):
     )
     director_enabled: bool = Field(default=True, strict=True)
     attention_config: str | None = None
+    scientific_taste: TasteConfig | None = None
     allow_solver_development: bool | None = Field(default=True, strict=True)
     agent_executable: str | None = None
     machine_registry: str | None = None
@@ -162,6 +164,15 @@ def materialize_native(request, *, resume=False):
                     if name not in request.model_fields_set
                 }
             )
+            if "scientific_taste" not in request.model_fields_set:
+                saved_taste = saved_request.get("scientific_taste")
+                request = request.model_copy(
+                    update={
+                        "scientific_taste": TasteConfig.model_validate(saved_taste)
+                        if saved_taste is not None
+                        else None,
+                    }
+                )
         if "director_enabled" not in saved_request:
             saved_request = saved_request | {"director_enabled": False}
         if "allow_solver_development" not in saved_request:
@@ -210,6 +221,9 @@ def materialize_native(request, *, resume=False):
             max_total_bytes=request.max_total_bytes,
             report_reserve_seconds=request.report_reserve_seconds,
             artifact_policy=request.artifact_policy,
+            scientific_taste=request.scientific_taste.model_dump(mode="json")
+            if request.scientific_taste is not None
+            else None,
         )
         service.freeze_protocol(protocol)
     directory = Path(existing.get("state_dir") or root / "supervisor")
@@ -289,6 +303,11 @@ def materialize_native(request, *, resume=False):
         if value:
             argv += ["--" + name.replace("_", "-"), value]
     argv += ["--director" if request.director_enabled else "--no-director"]
+    if request.scientific_taste is not None:
+        taste_path = operator / "scientific-taste.json"
+        if not resume:
+            put(taste_path, request.scientific_taste.model_dump(mode="json"))
+        argv += ["--scientific-taste-config", str(taste_path)]
     if request.attention_config:
         argv += ["--attention-config", str(Path(request.attention_config).expanduser().resolve())]
     if request.mode == "minimal" and request.allow_solver_development is not None:
