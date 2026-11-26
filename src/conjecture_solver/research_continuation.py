@@ -90,6 +90,10 @@ def attach(child, parent, files=()):
     if len(files) > 128 or len(set(files)) != len(files):
         raise ValueError("Choose at most 128 distinct files")
     previous = ResearchService(parent)
+    # The optional bounded context takes its own lock; never nest flock acquisitions.
+    taste = (
+        previous.taste_context(max_bytes=4000) if child.taste_config().mode == "active" else None
+    )
     # Collect a bounded snapshot before modifying the child. Parent remains untouched.
     with previous.lock():
         manifest_bytes = (parent / "research.json").read_bytes()
@@ -128,6 +132,11 @@ def attach(child, parent, files=()):
                 "evidence, method approval or fresh validation is imported."
             ),
         )
+        if taste is not None:
+            summary["scientific_taste_history"] = dict(
+                context=taste,
+                authority="Parent-only IDs; recreate issues and collect fresh evidence",
+            )
         notes = [read(p) for p in sorted((parent / "notebook").glob("*.json"))]
         notes.sort(key=lambda n: n.get("created_at", 0), reverse=True)
         parent_state = read(parent / "supervisor/state.json")
@@ -151,6 +160,8 @@ def attach(child, parent, files=()):
             selected_files=list(payload),
             full_record="summary.json",
         )
+        if "scientific_taste_history" in summary:
+            brief["scientific_taste_history"] = summary["scientific_taste_history"]
         brief_raw = json.dumps(brief, indent=2).encode()
         raw = json.dumps(summary, indent=2).encode()
         if len(raw) + len(brief_raw) + sum(map(len, payload.values())) > MAX_TOTAL:

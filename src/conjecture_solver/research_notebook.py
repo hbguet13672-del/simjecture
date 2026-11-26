@@ -40,7 +40,7 @@ def shorten(value, length=400):
 class NotebookService:
     def note(self, statement, *, kind="observation", **kwargs):
         """Append a research note; corrections supersede rather than erase history."""
-        from .research_service import fingerprint, put
+        from .research_service import fingerprint
 
         body = ResearchNote(statement=statement, kind=kind, **kwargs).model_dump(mode="json")
         if not statement.strip():
@@ -65,16 +65,19 @@ class NotebookService:
             prior = self._read("notebook", body["supersedes"])
             if prior["claim"] != body["claim"]:
                 raise ValueError("A correction cannot silently change its target claim")
-        identifier = "note_" + fingerprint(body)[:24]
         with self.lock():
-            directory = self.root / "notebook"
-            directory.mkdir(exist_ok=True)
-            path = directory / (identifier + ".json")
-            if not path.exists():
-                put(
-                    path,
-                    dict(id=identifier, created_at=time.time(), authority="worker_note", **body),
-                )
+            return self._save_note(body)
+
+    def _save_note(self, body):
+        """Append an already validated note while the caller holds the service lock."""
+        from .research_service import fingerprint, put
+
+        identifier = "note_" + fingerprint(body)[:24]
+        directory = self.root / "notebook"
+        directory.mkdir(exist_ok=True)
+        path = directory / (identifier + ".json")
+        if not path.exists():
+            put(path, dict(id=identifier, created_at=time.time(), authority="worker_note", **body))
         return self._read("notebook", identifier)
 
     def notes(self, *, limit=20, offset=0, kind=None):
@@ -400,6 +403,9 @@ class NotebookService:
                         for k, v in row["verdict"].items()
                         if k in {"decision", "next_action", "rationale"}
                     }
+        taste = self.taste_context(max_bytes=min(2400, max_bytes // 3))
+        if taste is not None:
+            brief["scientific_taste"] = taste
         # Drop whole entries, never silently truncate a JSON document or overwrite records.
         priority = (
             "notes",
@@ -446,6 +452,9 @@ class NotebookService:
         while len(json.dumps(brief, ensure_ascii=False).encode()) > max_bytes:
             key = removable_section()
             if key is None:
+                if "scientific_taste" in brief:
+                    brief.pop("scientific_taste")
+                    continue
                 raise ValueError("Brief header exceeds requested budget")
             brief[key].pop()
             brief["omitted"][key] += 1

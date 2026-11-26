@@ -438,6 +438,7 @@ class SimjectureWebApplication:
                 max_experiment_bytes=payload.get("max_experiment_bytes"),
                 max_total_bytes=payload.get("max_total_bytes"),
                 report_reserve_seconds=payload.get("report_reserve_seconds"),
+                scientific_taste=payload.get("scientific_taste"),
             )
             request = NativeStudyRequest(
                 **extra,

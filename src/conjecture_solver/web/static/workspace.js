@@ -8,6 +8,7 @@ const controlReady = new Promise((resolve, reject) => {
   rejectControlReady = reject;
 });
 controlReady.catch(() => {});
+$("study-taste-settings").hidden = hosted;
 const state = {
   token: "",
   settings: {},
@@ -2545,6 +2546,11 @@ async function launchStudy() {
     capability_directory: $("study-tools").value,
     execution_backend: $("execution-backend").value,
     director_enabled: $("research-director").checked,
+    ...(!hosted && $("study-taste-mode").value !== "off" ? {scientific_taste: {
+      mode: $("study-taste-mode").value,
+      ledger: $("study-taste-modules").value !== "search",
+      search: $("study-taste-modules").value !== "ledger",
+    }} : {}),
     allow_solver_development: $("solver-development").checked,
     judge_model: $("review-model").value.trim(),
     judge_backend: $("review-backend").value || null,

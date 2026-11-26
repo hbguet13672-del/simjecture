@@ -1809,5 +1809,14 @@
   "workspace.files.previous": "上一个文件",
   "workspace.files.next": "下一个文件",
   "workspace.swarm.viewAgents": "智能体",
-  "workspace.swarm.viewBoard": "看板"
+  "workspace.swarm.viewBoard": "看板",
+  "taste.mode": "科研决策辅助",
+  "taste.off": "关闭（原有流程）",
+  "taste.shadow": "影子模式（隔离评价）",
+  "taste.active": "正式启用",
+  "taste.modules": "科研决策模块",
+  "taste.both": "问题账本与实验搜索",
+  "taste.ledger": "仅问题账本",
+  "taste.search": "仅实验搜索",
+  "taste.help": "影子记录单独评价，不参与本次研究决策。"
 }

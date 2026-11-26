@@ -176,7 +176,7 @@ class ResearchSupervisor(
         self.service.work.joinpath("lab.py").write_text(f"""# Generated local scientific client.
 import json, subprocess
 class Client:
-    def _call(self, operation, **arguments):
+    def _call(self, operation, /, **arguments):
         p = subprocess.run([{sys.executable!r}, '-m', 'conjecture_solver.research_service',
             '--root', {str(self.root)!r}, '--call', operation], input=json.dumps(arguments),
             capture_output=True, text=True, env=__import__('os').environ | {{
@@ -224,6 +224,8 @@ class Client:
     def brief(self, **kw): return self._call('brief', **kw)
     def compare(self, experiments, metrics):
         return self._call('compare', experiments=experiments, metrics=metrics)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
 lab = Client()
 """)
         self._full_prompt()  # Durable instructions also exist when resuming older sessions.
@@ -321,6 +323,9 @@ lab = Client()
                 "../continuation_input/brief.json; reuse inherited/ working "
                 "files within their verified scope.\n"
             )
+        from .research_taste import taste_guidance
+
+        feedback += taste_guidance(self.service)
         feedback += (
             "\n" + self.state["recovery_instruction"]
             if self.state.get("recovery_instruction")
@@ -618,6 +623,9 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                 "reserved for a current RESULTS.md and independent report assessment. "
                 "This does not change the hypothesis or scientific acceptance rules.\n"
             )
+        from .research_taste import taste_guidance
+
+        header += taste_guidance(self.service)
         header += "\nOperator task and resources:\n" + self.service.manifest["operator_protocol"]
         (self.service.work / "RESEARCH_GUIDE.md").write_text(header)
         return header
@@ -757,6 +765,7 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                         if self.finalization_due():
                             continue
                         self.process_reviews()
+                        self.service.taste_checkpoint()
                         snapshot = self.service.status()
                         self.state.pop("last_error", None)
                         if snapshot["completed"]:

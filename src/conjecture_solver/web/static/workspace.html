@@ -840,6 +840,21 @@
                         Add machines on the Machines page.</p>
                     <details class="advanced">
                       <summary data-i18n="ui.execution-settings">Execution settings</summary>
+                      <div id="study-taste-settings">
+                      <label for="study-taste-mode" data-i18n="taste.mode">Scientific decision support</label>
+                      <select id="study-taste-mode">
+                        <option value="off" data-i18n="taste.off">Off (original workflow)</option>
+                        <option value="shadow" data-i18n="taste.shadow">Shadow (isolated evaluation)</option>
+                        <option value="active" data-i18n="taste.active">Active</option>
+                      </select>
+                      <label for="study-taste-modules" data-i18n="taste.modules">Decision support modules</label>
+                      <select id="study-taste-modules">
+                        <option value="both" data-i18n="taste.both">Issue ledger and experiment search</option>
+                        <option value="ledger" data-i18n="taste.ledger">Issue ledger only</option>
+                        <option value="search" data-i18n="taste.search">Experiment search only</option>
+                      </select>
+                      <p class="field-help" data-i18n="taste.help">Shadow records are evaluated separately and do not guide this study.</p>
+                      </div>
                       <label for="study-tools" data-i18n="ui.tool-access">Tool access</label>
                       <select id="study-tools">
                         <option value="auto" data-i18n="ui.all-available-tools-default">All available tools (default)</option>
