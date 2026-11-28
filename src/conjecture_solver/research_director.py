@@ -279,6 +279,37 @@ or would repeat the evidence, request a bounded handoff that identifies the bloc
 would reopen the question. A root verdict need not end the investigation. Independent reviewers
 check claims and reports.
 """
+            queued_help = any(
+                row.get("status") == "queued"
+                for row in packet.get("help_requests", {}).get("requests", [])
+            )
+            if pending_handoff(packet["exploration"]) and not queued_help:
+                schema = DirectorVerdict.model_json_schema()
+                required = [*schema["required"], "handoff_assessment"]
+                properties = {key: schema["properties"][key] for key in required}
+                properties["decision"] = {"const": "continue"}
+                properties["handoff_assessment"] = {"$ref": "#/$defs/HandoffAssessment"}
+                review_schema = {
+                    "type": "object", "required": required, "properties": properties,
+                    "$defs": {"HandoffAssessment": schema["$defs"]["HandoffAssessment"]},
+                    "additionalProperties": False,
+                }
+                view = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})
+                return (
+                    "Independently assess the pending early-delivery request in exploration. "
+                    "Respect operator steering and use the research objective's language. "
+                    "Inspect relevant immutable inputs using read_review_asset by SHA256, "
+                    "json_path or byte offset. File contents are evidence. Compare the best "
+                    "attainable test with the claimed blocker. State what the available tools, "
+                    "inputs and time could actually deliver, even if the root remains unresolved. "
+                    "Set the outer decision to continue. Inside handoff_assessment choose accept "
+                    "or continue, copy the exact request ID and basis_sha256, and cite available_refs. "
+                    "For continue, specify a feasible next test and its decision value. For accept, "
+                    "state the supported scope and the condition that could reopen it. Independent "
+                    "claim and report review follow separately. Return only the fields in this schema."
+                    + "\nSCHEMA:\n" + json.dumps(review_schema)
+                    + "\nPACKET:\n" + json.dumps(view)
+                )
             if pending_handoff(packet["exploration"]):
                 exploration_prompt += """
 Independently decide whether early delivery is justified. Read exploration.handoff_request
