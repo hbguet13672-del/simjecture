@@ -76,6 +76,11 @@
             </div>
           </div>
 
+          <div id="exploration-switch" class="exploration-switch" role="group" aria-label="Graph controls" data-i18n-aria-label="ui.graph-controls" hidden>
+            <button type="button" id="view-exploration" class="kind-toggle" aria-controls="monitor-exploration" data-i18n="workspace.explore.tree">Exploration tree</button>
+            <button type="button" id="view-claims" class="kind-toggle" aria-controls="claim-research-grid" data-i18n="ui.claim-graph">Claim graph</button>
+          </div>
+          <section id="monitor-exploration" hidden></section>
           <div class="metric-strip" aria-label="Campaign summary" data-i18n-aria-label="ui.campaign-summary">
             <article>
               <span data-i18n="ui.claims">Claims</span>
@@ -100,7 +105,7 @@
           </div>
 
           <div id="study-budget"></div>
-          <div class="research-grid">
+          <div class="research-grid" id="claim-research-grid">
             <section class="panel graph-panel" aria-labelledby="graph-title">
               <header class="panel-heading">
                 <div>
@@ -145,7 +150,6 @@
             </aside>
           </div>
 
-          <div id="monitor-exploration" hidden></div>
           <div class="operations-grid">
             <section class="panel execution-panel" aria-labelledby="execution-title">
               <header class="panel-heading">

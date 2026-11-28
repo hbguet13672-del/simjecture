@@ -90,6 +90,10 @@ def observe(lab, spec, angle):
     chosen = lab.explore(
         "select", {"direction": spec["id"], "reason": spec["distinctness"], "claim_id": "root"}
     )
+    return measure_release(lab, chosen, angle)
+
+
+def measure_release(lab, chosen, angle):
     result = lab.run(
         "pendulum_probe.py",
         args=[str(angle)],
@@ -130,7 +134,7 @@ def observe(lab, spec, angle):
             > 1e-5
         ):
             raise ValueError("The reference or numerical mesh control failed")
-        lab.explore("observe", {"direction": spec["id"], "experiment": result["id"]})
+        lab.explore("observe", {"direction": chosen["active"], "experiment": result["id"]})
         return {"receipt": result["id"], "angle_deg": angle, **values}
     raise TimeoutError(result["id"])
 
@@ -142,7 +146,7 @@ def run(root):
         root,
         GOAL,
         completion_policy="explore",
-        wall_seconds=180,
+        wall_seconds=420,
         report_reserve_seconds=20,
         execution_backend="process-cooperative",
     )
@@ -176,8 +180,8 @@ def run(root):
             "decision": "pivot",
             "finding": finding,
             "next_question": (
-                "Can a finite-amplitude release make the contrast measurable under the same "
-                "protocol?"
+                "Should we amplify the physical signal or characterize the timing instrument "
+                "before spending human measurement time?"
             ),
             "evidence_refs": [baseline["receipt"]],
         },
@@ -201,7 +205,77 @@ def run(root):
             "the threshold."
         ),
     }
-    target = observe(lab, second, 32)
+    # A different intervention on the same observation: calibrate the instrument, without
+    # changing the pendulum amplitude or interpreting simulated data as bench measurements.
+    timer = {
+        "id": "direction_timer_calibration",
+        "parent": first["id"],
+        "title": "Calibrate random timing error against systematic bias",
+        "question": "Can longer timing intervals resolve the measured 5-degree excess?",
+        "mechanism": (
+            "Start/stop jitter contributes an endpoint uncertainty divided by the number of "
+            "cycles. A fractional timer scale error remains when the interval length increases."
+        ),
+        "observable": "Mean fractional bias and repeatability against a reference pulse train.",
+        "test": (
+            "Feed a traceable reference pulse train with the baseline period into the timing "
+            "procedure. Alternate reference and test timers over one and 32 cycles. Repeat "
+            "each gate four times; compare normalized bias and scatter at both gate lengths."
+        ),
+        "controls": [
+            "Use one reference oscillator, trigger edge and operator procedure for both gates.",
+            "Hold pulse period fixed, alternate gate lengths; record raw endpoint timestamps.",
+            "Include oscillator uncertainty when comparing residual bias and scatter.",
+        ],
+        # Four acquisitions at each gate length. Human setup would add to this lower bound.
+        "estimated_seconds": round(4 * (1 + 32) * baseline["period_s"], 1),
+        "distinctness": (
+            "Isolate timing error with a known-period source. Revisit if larger swings are "
+            "unavailable or the laboratory suspects clock drift or correlated trigger error."
+        ),
+        "goal_link": "Determine whether the small-amplitude physical control is measurable.",
+        "decision_target": (
+            "Use a long timing gate on the current timer, or calibrate/replace the timing "
+            "system before allocating pendulum trials."
+        ),
+        "decision_relevance": 0.9,
+        "evidence_refs": [baseline["receipt"]],
+        "outcomes": {
+            "endpoint_noise": {
+                "probability": 0.5,
+                "knowledge_value": 0.8,
+                "prediction": (
+                    "The upper uncertainty bound including residual bias drops below the "
+                    f"observed {baseline['fractional_shift_from_small_angle']:.6f} shift."
+                ),
+                "decision": "Retain the timer and consider a 32-cycle small-angle control.",
+            },
+            "residual_bias": {
+                "probability": 0.5,
+                "knowledge_value": 0.8,
+                "prediction": "Reference-corrected uncertainty still covers the predicted shift.",
+                "decision": "Defer small-angle discrimination and recalibrate the timing chain.",
+            },
+        },
+    }
+    fork = lab.explore("propose", {"directions": [second, timer]})
+    alternatives = [r for r in fork["ranking"] if r["direction"] in {second["id"], timer["id"]}]
+    selection = lab.explore(
+        "select",
+        {
+            "reason": (
+                "Use the highest-ranked feasible test. The numerical release can check whether "
+                "the signal clears 1% now; reference-clock calibration needs four one-cycle and "
+                "four 32-cycle records on the physical timing apparatus."
+            )
+        },
+    )
+    if selection["active"] != second["id"]:
+        raise RuntimeError(
+            "The host ranked the physical clock calibration first. The offline example "
+            "cannot collect bench timestamps; no second numerical test was substituted."
+        )
+    target = measure_release(lab, selection, 32)
     if target["fractional_shift_from_small_angle"] <= 0.01:
         raise ValueError("The proposed release failed to exceed timing resolution")
     summary = (
@@ -219,7 +293,10 @@ def run(root):
             ],
             "open_questions": [
                 "Does the 32-degree signal survive the timing uncertainty and damping of the "
-                "physical apparatus?"
+                "physical apparatus?",
+                "The timing-reference branch has no measurement receipt. If large-angle "
+                "release is restricted or timing bias is suspected, acquire reference pulses "
+                "before attempting to resolve the small-angle effect.",
             ],
         },
     )
@@ -229,6 +306,16 @@ def run(root):
         ),
         "operator_direction": GOAL,
         "contrast": [baseline, target],
+        "decision_at_fork": {
+            "parent": first["id"],
+            "parent_receipt": baseline["receipt"],
+            "candidate_ranking_before_selection": alternatives,
+            "selected": selection["active"],
+            "result_receipt": target["receipt"],
+            "deferred": timer["id"],
+            "deferred_status": "not_executed",
+            "reconsider_when": timer["distinctness"],
+        },
         "handoff": summary,
         "delivery": delivery,
     }

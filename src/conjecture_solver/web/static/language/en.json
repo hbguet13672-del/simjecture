@@ -1,4 +1,12 @@
 {
+  "workspace.explore.counts": "Registered directions {directions} · Verified observations {observations}",
+  "workspace.explore.formulate": "Formulating a direction",
+  "workspace.explore.investigate": "Choosing an experiment",
+  "workspace.explore.await_experiment": "Awaiting experiment results",
+  "workspace.explore.reflect_or_deliver": "Reviewing evidence and next steps",
+  "workspace.explore.prepare_handoff": "Preparing the handoff",
+  "workspace.explore.await_intervention_response": "Awaiting a response to guidance",
+  "workspace.explore.handoff": "Handed off for review",
   "workspace.explore.goalLink": "How this direction advances the research goal",
   "workspace.explore.decisionTarget": "Decision this experiment should inform",
   "workspace.explore.forecasts": "Preregistered predictions and decisions",

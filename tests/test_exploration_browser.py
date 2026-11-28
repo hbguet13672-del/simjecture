@@ -139,6 +139,8 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     page.goto(f"{base}/workspace#project={project}&view=autonomous&study={token}")
     tree = page.locator("#study-runs .exploration-tree")
     expect(tree.locator("[data-exploration-node]")).to_have_count(1)
+    expect(tree).to_contain_text("Registered directions 0 · Verified observations 0")
+    expect(tree).to_contain_text("Formulating a direction")
     proposal = direction(
         "initial",
         metrics={"mode_amplitude": ["result.json", "amplitude"]},
@@ -152,7 +154,8 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     invoke(study, "propose", directions=[proposal])
     branch = tree.locator('[data-exploration-node="initial"]')
     expect(branch).to_be_visible(timeout=15000)
-    branch.locator("summary").click()
+    branch.locator(":scope > button").click()
+    branch = tree.locator('[data-inspector-node="initial"]')
     expect(branch).to_contain_text(proposal["goal_link"])
     expect(branch).to_contain_text(proposal["decision_target"])
     forecasts = branch.locator("[data-forecasts]")
@@ -218,13 +221,11 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     expect(result).to_contain_text("Candidate · prediction awaits independent testing")
     expect(result).to_contain_text("Independent report review")
     result.get_by_role("button", name=eid).click()
-    expect(tree.locator('[data-exploration-node="initial"] > details')).to_have_attribute(
-        "open", ""
-    )
+    expect(tree.locator('[data-inspector-node="initial"]')).to_be_visible()
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
     expect(tree.locator("h3")).to_have_text("探索树")
     expect(result).to_contain_text("实测记录")
-    branch = tree.locator('[data-exploration-node="initial"]')
+    branch = tree.locator('[data-inspector-node="initial"]')
     expect(branch).to_contain_text("与研究目标的关系")
     expect(branch).to_contain_text("实验要支持的决策")
     forecasts = branch.locator("[data-forecasts]")
@@ -245,8 +246,10 @@ def test_cli_study_accepts_directed_intervention_from_monitor_without_a_project(
     put(study.root / "supervisor/state.json", {"status": "paused", "deadline": time.time() + 360})
     page.goto(f"{base}/monitor?campaign={token}")
     root = page.locator('#monitor-exploration [data-exploration-node="root"]')
-    root.locator("summary").click()
-    root.get_by_role("button", name="Guide this direction").click()
+    root.locator(":scope > button").click()
+    page.locator('[data-inspector-node="root"]').get_by_role(
+        "button", name="Guide this direction"
+    ).click()
     dialog = page.locator(".research-action-dialog")
     expect(dialog.locator('[data-exploration-target="root"]')).to_have_text(
         study.manifest["hypothesis"]
@@ -257,6 +260,57 @@ def test_cli_study_accepts_directed_intervention_from_monitor_without_a_project(
     assert sent.value.ok
     item = steering(study.root)[0]
     assert (item["kind"], item["direction"]) == ("intervention", "root")
+
+
+def test_monitor_shows_real_sibling_branches_first_and_switches_graphs(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    invoke(
+        study,
+        "propose",
+        directions=[
+            direction("decay"),
+            direction(
+                "width",
+                title="Broadening of a localized impulse",
+                question="How wide will the pulse become?",
+                observable="Spatial width",
+                mechanism="Diffusive spreading after an impulse",
+                test="Fit impulse widths to a spreading kernel",
+            ),
+        ],
+    )
+    page.goto(f"{base}/monitor?campaign={token}")
+    tree = page.locator("#monitor-exploration")
+    expect(tree).to_be_visible()
+    expect(page.locator("#claim-research-grid")).to_be_hidden()
+    expect(tree.locator(".exploration-heading")).to_contain_text("Registered directions 2")
+    root = tree.locator('[data-exploration-node="root"]')
+    children = root.locator(":scope > ul > li > button")
+    expect(children).to_have_count(2)
+    left, right = children.nth(0).bounding_box(), children.nth(1).bounding_box()
+    parent = root.locator(":scope > button").bounding_box()
+    assert left["x"] + left["width"] <= right["x"] and right["y"] == left["y"]
+    assert parent["y"] < left["y"] < page.viewport_size["height"]
+    assert (
+        root.locator(":scope > ul").evaluate(
+            "el => getComputedStyle(el, '::before').borderLeftWidth"
+        )
+        == "2px"
+    )
+    children.nth(1).click()
+    expect(tree.locator('[data-inspector-node="width"]')).to_be_visible()
+    expect(tree.locator(".exploration-inspector > details:visible")).to_have_count(1)
+    page.locator("#view-claims").click()
+    expect(tree).to_be_hidden()
+    expect(page.locator("#claim-graph .graph-node")).to_have_count(1)
+    page.locator("#view-exploration").click()
+    expect(tree.locator('[data-inspector-node="width"]')).to_be_visible()
+    page.set_viewport_size({"width": 390, "height": 780})
+    expect(children.nth(1)).to_be_visible()
+    assert tree.locator(".exploration-canvas").evaluate("e => e.scrollWidth >= e.clientWidth")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 def test_explore_continuation_carries_scope_and_inherits_policy(site, ui, study):

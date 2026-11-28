@@ -13,6 +13,7 @@ const state = {
   allowMutations: false,
   activeTab: "artifacts",
   showAllClaims: true,
+  claimViewCampaign: null,
   graphZoom: 1,
   graphPositions: new Map(),
   currentGraphLayout: null,
@@ -115,6 +116,14 @@ function bindEvents() {
     ui["root-hypothesis"].classList.toggle("is-expanded"));
   ui["claim-kind-toggle"].addEventListener("click", toggleClaimKinds);
   ui["zoom-in"].addEventListener("click", () => changeZoom(0.15));
+  document.getElementById("view-exploration").onclick = () => {
+    state.claimViewCampaign = null;
+    renderSnapshot(true);
+  };
+  document.getElementById("view-claims").onclick = () => {
+    state.claimViewCampaign = state.selectedCampaign;
+    renderSnapshot(true);
+  };
   ui["zoom-out"].addEventListener("click", () => changeZoom(-0.15));
   ui["zoom-fit"].addEventListener("click", fitGraph);
   ui["reset-layout"].addEventListener("click", resetGraphLayout);
@@ -303,7 +312,12 @@ function renderSnapshot(force) {
   ui.dashboard.hidden = false;
   renderStudyNavigation(data);
   const exploration = document.getElementById("monitor-exploration");
-  exploration.hidden = !data.exploration;
+  const showDirections = Boolean(data.exploration) && state.claimViewCampaign !== data.campaign;
+  exploration.hidden = !showDirections;
+  document.getElementById("exploration-switch").hidden = !data.exploration;
+  document.getElementById("claim-research-grid").hidden = showDirections;
+  document.getElementById("view-exploration").setAttribute("aria-pressed", String(showDirections));
+  document.getElementById("view-claims").setAttribute("aria-pressed", String(!showDirections));
   if (data.exploration) {
     const canGuide = state.allowMutations && data.engine?.remaining_seconds > 0
       && !["completed", "cancelled", "budget_exhausted"].includes(data.engine.status);
@@ -351,7 +365,7 @@ function renderSnapshot(force) {
   }
 
   const graphSignature = signature([data.claim_graph, data.commissioning, state.showAllClaims]);
-  if (force || graphSignature !== state.graphSignature) {
+  if (!showDirections && (force || graphSignature !== state.graphSignature)) {
     state.graphSignature = graphSignature;
     renderGraph(false);
   }

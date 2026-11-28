@@ -109,7 +109,7 @@ window.ExplorationTree = (() => {
     host.append(list);
   }
 
-  function delivery(host, row, nodes) {
+  function delivery(host, row, nodes, selectDirection) {
     const panel = element("section", undefined, "exploration-delivery");
     panel.append(label("h4", "workspace.explore.treeDelivery"));
     if (row.status) panel.append(status(row.status));
@@ -125,7 +125,7 @@ window.ExplorationTree = (() => {
       const refs = [result.experiment, result.review, ...(result.evidence_refs || []),
         ...(result.experiments || [])].filter(Boolean);
       for (const ref of new Set(refs)) {
-        const target = Array.from(host.querySelectorAll(".exploration-branch [data-receipt]"))
+        const target = Array.from(host.querySelectorAll(".exploration-inspector [data-receipt]"))
           .find(item => item.dataset.receipt === ref);
         if (!target) {
           entry.append(element("code", ref));
@@ -135,8 +135,8 @@ window.ExplorationTree = (() => {
         button.type = "button";
         button.onclick = () => {
           const details = target.closest("details");
+          selectDirection(details.dataset.inspectorNode, true);
           details.open = true;
-          details.querySelector("summary").focus();
           target.scrollIntoView({block: "center"});
         };
         entry.append(button);
@@ -175,21 +175,51 @@ window.ExplorationTree = (() => {
     const open = options.openDetails || new Set(
       Array.from(host.querySelectorAll("details[open]"), node => node.dataset.key)
     );
-    const sig = JSON.stringify([key, Boolean(options.onGuide), tree.nodes, tree.edges, tree.active,
+    const previous = options.selectedNode || (host.dataset.treeKey === key ? host.dataset.selectedNode : null);
+    const sig = JSON.stringify([key, Boolean(options.onGuide), tree.nodes, tree.edges, tree.active, tree.phase,
       tree.constraints, tree.events, tree.interventions, tree.delivery]);
     if (host.explorationSignature === sig && host.childElementCount) return;
     host.explorationSignature = sig;
     host.classList.add("exploration-tree");
     const ui = document.createDocumentFragment();
-    ui.append(label("h3", "workspace.explore.tree"));
     const nodes = new Map((tree.nodes || []).map(node => [node.id, node]));
+    const header = element("header", undefined, "exploration-heading");
+    const stats = element("span");
+    const checked = new Set();
+    for (const node of nodes.values()) {
+      for (const row of node.observations || []) {
+        if (row.status === "checked_observation") checked.add(row.experiment);
+      }
+    }
+    SimjectureI18n.text(stats, "workspace.explore.counts", {
+      directions: Array.from(nodes.keys()).filter(id => id !== tree.root).length,
+      observations: checked.size,
+    });
+    header.append(label("h3", "workspace.explore.tree"), stats);
+    ui.append(header);
     const children = new Map();
     for (const edge of tree.edges || []) {
       if (!nodes.has(edge.source) || !nodes.has(edge.target)) continue;
       if (!children.has(edge.source)) children.set(edge.source, []);
       children.get(edge.source).push(edge.target);
     }
+    const canvas = element("div", undefined, "exploration-canvas");
     const top = element("ul", undefined, "exploration-branches");
+    canvas.tabIndex = 0;
+    canvas.setAttribute("role", "region");
+    SimjectureI18n.attribute(canvas, "aria-label", () => SimjectureI18n.t("workspace.explore.tree"));
+    canvas.append(top);
+    const inspector = element("section", undefined, "exploration-inspector");
+    const controls = new Map();
+    function selectNode(id, focusCard = false) {
+      host.dataset.treeKey = key;
+      host.dataset.selectedNode = id;
+      for (const [target, entry] of controls) {
+        entry.button.setAttribute("aria-pressed", String(target === id));
+        entry.panel.hidden = target !== id;
+      }
+      if (focusCard) controls.get(id)?.button.focus({preventScroll: true});
+    }
     const visited = new Set();
     const stack = [[tree.root, top]];
     while (stack.length) {
@@ -201,11 +231,16 @@ window.ExplorationTree = (() => {
       item.dataset.explorationNode = id;
       const details = element("details");
       details.dataset.key = key + "-direction-" + id;
-      details.open = open.has(details.dataset.key);
-      const summary = element("summary");
-      summary.append(element("strong", node.title), status(node.status));
-      if (tree.active === id) summary.append(label("small", "workspace.explore.treeActive"));
+      details.open = true;
+      const button = element("button", undefined, "exploration-node-card");
+      button.type = "button";
+      button.append(element("strong", node.title), status(node.status));
+      if (tree.active === id) button.append(label("small", "workspace.explore.treeActive"));
+      button.onclick = () => selectNode(id);
+      const summary = element("summary", node.title);
       details.append(summary);
+      details.dataset.inspectorNode = id;
+      controls.set(id, {button, panel: details});
       if (id === tree.root) field(details, "workspace.explore.scope", tree.constraints?.operator_protocol);
       else {
         field(details, "workspace.explore.question", node.question);
@@ -243,7 +278,8 @@ window.ExplorationTree = (() => {
         button.onclick = () => options.onGuide(node, button);
         details.append(button);
       }
-      item.append(details);
+      item.append(button);
+      inspector.append(details);
       parent.append(item);
       const descendants = children.get(id) || [];
       if (descendants.length) {
@@ -252,8 +288,14 @@ window.ExplorationTree = (() => {
         for (let i = descendants.length - 1; i >= 0; i--) stack.push([descendants[i], nested]);
       }
     }
-    ui.append(top);
-    if (nodes.size <= 1) ui.append(label("p", "workspace.explore.treeEmpty"));
+    selectNode(nodes.has(previous) ? previous : (tree.active || tree.root));
+    ui.append(canvas);
+    if (nodes.size <= 1) {
+      const note = element("p");
+      note.append(label("span", "workspace.explore.treeEmpty"), status(tree.phase));
+      ui.append(note);
+    }
+    ui.append(inspector);
     if (tree.events?.length) {
       const log = element("details", undefined, "exploration-events");
       log.dataset.key = key + "-exploration-events";
@@ -274,7 +316,7 @@ window.ExplorationTree = (() => {
       log.append(list);
       ui.append(log);
     }
-    if (tree.delivery) delivery(ui, tree.delivery, nodes);
+    if (tree.delivery) delivery(ui, tree.delivery, nodes, selectNode);
     host.replaceChildren(ui);
   }
 

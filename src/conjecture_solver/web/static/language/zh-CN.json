@@ -1,4 +1,12 @@
 {
+  "workspace.explore.counts": "已登记方向 {directions} 个 · 已核验观测 {observations} 项",
+  "workspace.explore.formulate": "正在形成候选方向",
+  "workspace.explore.investigate": "正在选择实验",
+  "workspace.explore.await_experiment": "等待实验结果",
+  "workspace.explore.reflect_or_deliver": "正在复核证据与下一步",
+  "workspace.explore.prepare_handoff": "正在整理交付",
+  "workspace.explore.await_intervention_response": "等待处理定向指导",
+  "workspace.explore.handoff": "已交付审查",
   "workspace.explore.goalLink": "与研究目标的关系",
   "workspace.explore.decisionTarget": "实验要支持的决策",
   "workspace.explore.forecasts": "预登记预测与决策",

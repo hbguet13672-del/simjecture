@@ -1937,6 +1937,10 @@ async function renderStudies() {
   renderStudyNavigation();
   const rev = JSON.stringify(responses);
   if (rev === state.studyRevision) return;
+  const selectedDirections = new Map(Array.from(
+    $("study-runs").querySelectorAll(".exploration-tree[data-tree-key]"),
+    tree => [tree.dataset.treeKey, tree.dataset.selectedNode],
+  ));
   const openDetails = new Set(
     [...$("study-runs").querySelectorAll("details[open]")].map(
       (x) => x.dataset.key,
@@ -2100,9 +2104,9 @@ async function renderStudies() {
       const canGuide = !state.readonly && !finished && data.live?.remaining > 0;
       window.ExplorationTree.render(tree, snap.exploration, {
         onGuide: canGuide ? ((node, button) => action(button, () => openResearchAction(study.campaign, "steer", node))) : null,
-        openDetails, key: study.campaign,
+        openDetails, key: study.campaign, selectedNode: selectedDirections.get(study.campaign),
       });
-      card.append(tree);
+      heading.after(tree);
     }
     if (study.parent_campaign) {
       const parent = el("a", SimjectureI18n.message("ui.continues-an-earlier-study"), "field-help"); parent.href = `/monitor?campaign=${encodeURIComponent(study.parent_campaign)}`; card.append(parent);
