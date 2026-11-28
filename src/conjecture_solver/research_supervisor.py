@@ -435,7 +435,9 @@ lab = Client()
         interface = (
             "Use the native tool research_direction(action, inputs) directly. After selection "
             "run the chosen program with run_direction_probe(direction, source, args, outputs, "
-            "timeout). Read its receipt with research_direction('measure', "
+            "timeout, inputs=[...]). Include the data files the program actually reads and "
+            "write the declared outputs; prints alone cannot supply a measured result. "
+            "Read its receipt with research_direction('measure', "
             "{'experiment': ID, 'metrics': {NAME: [OUTPUT, FIELD]}})."
             if native
             else "Use the local Python client: from lab import lab; lab.explore(action, inputs). "

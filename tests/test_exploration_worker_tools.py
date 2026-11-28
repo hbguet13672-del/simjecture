@@ -40,11 +40,15 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     with pytest.raises(ValueError, match="Select"):
         run("direction_test", "calc.py", [], ["result.json"], 4.0)
     selected = json.loads(act("select", {"direction": "direction_test", "reason": "Control"}))
+    (service.work / "measurement.json").write_text('{"amplitude": 4}')
     (service.work / "calc.py").write_text(
         "import json, math\nfrom pathlib import Path\n"
-        "Path('result.json').write_text(json.dumps({'ratio':math.sqrt(4)/4}))\n"
+        "value = json.loads(Path('measurement.json').read_text())['amplitude']\n"
+        "Path('result.json').write_text(json.dumps({'ratio':math.sqrt(value)/4}))\n"
     )
-    receipt = json.loads(run("direction_test", "calc.py", [], ["result.json"], 4.0))
+    receipt = json.loads(
+        run("direction_test", "calc.py", [], ["result.json"], 4.0, inputs=["measurement.json"])
+    )
     assert receipt["plan"] == selected["plan"]
     end = time.monotonic() + 8
     while True:

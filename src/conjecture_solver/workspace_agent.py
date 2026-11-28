@@ -747,7 +747,8 @@ def agent_tools(
 
         @tool
         def run_direction_probe(
-            direction: str, source: str, args: list[str], outputs: list[str], timeout: float
+            direction: str, source: str, args: list[str], outputs: list[str], timeout: float,
+            inputs: list[str] | None = None,
         ) -> str:
             """Run an existing study program under the active direction. Returns a native receipt.
 
@@ -757,6 +758,8 @@ def agent_tools(
                 args: Program arguments, as strings.
                 outputs: Result files that the program will write.
                 timeout: Wall seconds allowed for this execution.
+                inputs: Study-relative data and support files read by the program. Each is
+                    snapshotted and copied into the isolated experiment working directory.
             """
             tree = lab.explore("tree")
             if tree["active"] != direction or not tree["plan"]:
@@ -766,6 +769,7 @@ def agent_tools(
             result = lab.run(
                 source,
                 args=args,
+                inputs=inputs or [],
                 outputs=outputs,
                 timeout=timeout,
                 plan=tree["plan"],
