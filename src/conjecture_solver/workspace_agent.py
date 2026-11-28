@@ -1380,7 +1380,19 @@ def run_agent(
             options = (
                 {"tools_to_call_from": review_tools, "tool_choice": "auto"} if review_tools else {}
             )
-            response = llm.generate(messages, **options)
+            try:
+                response = llm.generate(messages, **options)
+            except Exception as error:
+                from .review_assets import shorten_review_pages
+                from .workspace_protocol import context_size_error
+
+                if not review_tools or not context_size_error(error):
+                    raise
+                count = shorten_review_pages(messages)
+                if not count:
+                    raise
+                emit("review_context_recovery", shortened_verified_pages=count)
+                continue
             if response.token_usage:
                 emit(
                     "usage",

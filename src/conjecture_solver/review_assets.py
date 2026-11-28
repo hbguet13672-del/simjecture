@@ -118,6 +118,27 @@ def packet_view(root, packet):
     return view
 
 
+
+def shorten_review_pages(messages):
+    """Retain asset identities and expose exact continuation offsets after an overflow."""
+    shortened = 0
+    for message in messages:
+        if message["role"] != "tool":
+            continue
+        page = json.loads(message["content"])
+        if "content" not in page or "sha256" not in page:
+            continue
+        raw = page["content"].encode()
+        if len(raw) <= 2048:
+            continue
+        text = raw[:2048].decode("utf-8", errors="ignore")
+        retained = len(text.encode())
+        page.update(content=text, bytes=retained, next_offset=page["offset"] + retained)
+        message["content"] = json.dumps(page, ensure_ascii=False)
+        shortened += 1
+    return shortened
+
+
 def read_asset(root, digest, *, json_path=None, offset=0, max_bytes=16384):
     from .evidence_paths import evidence_value
     from .research_audit import strict_json
