@@ -1023,23 +1023,70 @@ def _refresh_handoff_request(service, state):
         _retain_handoff(state, request["proposal"], "compute_cutoff", unanswered)
 
 
+def _terminal_outcomes_digest(state):
+    evidence = {
+        k: (r["status"], r["reason"], r["observed_metrics"], r["outputs"])
+        for k, r in state["evidence"].items()
+    }
+    reviews = sorted((*state["reviews"], *state.get("review_feedback", {})))
+    return digest([evidence, reviews])
+
+
+def _reconsideration_allowed(service, state, rejection):
+    """Observable changes that can justify reopening the Director's feasibility judgment."""
+    from .exploration_feasibility import feasibility_inputs
+
+    refs = rejection["assessment"]["evidence_refs"]
+    # The original notice specifies missing inputs. For existing files use the
+    # Director's actual citations. Other texts in the workspace are preview only.
+    paths = set(rejection["support"].get("missing_referenced_files", []))
+    paths.update(ref[5:].rsplit("@", 1)[0] for ref in refs if ref.startswith("file:"))
+    support = feasibility_inputs(service, referenced_files=sorted(paths))
+    old_inputs, inputs = rejection["support"]["inputs"], support["inputs"]
+    files_changed = any(inputs.get(p) != old_inputs.get(p) for p in paths)
+    resources_changed = support["resources"] != rejection["support"]["resources"]
+    old_refs = set(rejection["available_refs"])
+    messages = [row["id"] for row in steering(service.root) if row.get("author") == "operator"]
+    operator_changed = bool(set(messages) - old_refs)
+    # Use a terminal outcome on an admitted exploration plan or an independent
+    # claim verdict. A queued review, a draft method, or a new plan is not one.
+    outcomes_sha256 = _terminal_outcomes_digest(state)
+    if "reviewed_outcomes_sha256" in rejection:
+        outcomes_changed = outcomes_sha256 != rejection["reviewed_outcomes_sha256"]
+    else:
+        # An older saved request has its source index and timestamps, but no
+        # snapshot of terminal outcomes. Require a verifiable subsequent outcome.
+        evidence = state["evidence"]
+        reviews = set(state["reviews"]) | set(state.get("review_feedback", {}))
+        outcomes_changed = bool(set(evidence).union(reviews) - old_refs)
+        if not outcomes_changed:
+            outcomes_changed = any(
+                r["id"] in reviews and (r.get("resolved_at") or 0) > rejection["created_at"]
+                for r in service._all("reviews")
+            ) or any(
+                r["id"] in evidence and (r.get("finished_at") or 0) > rejection["created_at"]
+                for r in service._all("experiments")
+            )
+    return files_changed or resources_changed or operator_changed or outcomes_changed
+
+
 def _request_handoff(service, state, proposal):
     current = state.get("handoff_request")
-    if current and current["status"] == "continue":
-        # Compare like with like, using the *previously reviewed* set of file inputs.
-        # An inaccessible/deleted file also changes the recorded feasibility conditions.
-        try:
-            unchanged = (
-                current["material_sha256"]
-                == _request_basis(service, state, current["proposal"])["material_sha256"]
-            )
-        except (OSError, ValueError):
-            unchanged = False
-        if unchanged:
-            raise ValueError(
-                "The Director requested further investigation. Address its next test with "
-                "new evidence, a verified blocker, or changed resources before resubmitting"
-            )
+    # A subsequent pending proposal can become stale. Its existence must not
+    # erase the last substantive rejection if the new conditions also disappear.
+    rejection = next(
+        (
+            r
+            for r in (current, *reversed(state.get("handoff_request_history", [])))
+            if r and r["status"] == "continue"
+        ),
+        None,
+    )
+    if rejection and not _reconsideration_allowed(service, state, rejection):
+        raise ValueError(
+            "The Director requested further investigation. Address its next test with "
+            "new evidence, a verified blocker, or changed resources before resubmitting"
+        )
     basis = _request_basis(service, state, proposal)
     if (
         current
@@ -1117,6 +1164,8 @@ def apply_handoff_assessment(service, director_id, packet):
                 status="accepted" if decision == "accept" else "continue",
                 assessment={**assessment, "director_ref": director_id},
             )
+            if decision == "continue":
+                current["reviewed_outcomes_sha256"] = _terminal_outcomes_digest(state)
             _event(
                 state,
                 "handoff_review",

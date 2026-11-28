@@ -910,3 +910,82 @@ def test_explicitly_disabled_director_preserves_worker_only_handoff(study):
     t = invoke(study, "deliver", **handoff())
     assert t["handoff_review_mode"] == "worker_only" and t["handoff_request"] is None
     assert t["delivery"]["handoff_source"] == "worker_only"
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_rejected_handoff_unverified_notes_and_stale_proposals_cannot_reset_decision(
+    directed, legacy
+):
+    import sqlite3
+
+    from conjecture_solver.research_harness import Journal, digest, encode
+
+    study = directed
+    (study.work / "scratch.md").write_text("Initial investigator notes.")
+    draft = dict(**handoff(), source_files=["instrument.csv"])
+    first = invoke(study, "deliver", **draft)
+    rid, packet = host_decision(
+        study, first, "continue", ["protocol"], next_test="Check raw readings."
+    )
+    apply_handoff_assessment(study, rid, packet)
+    if legacy:
+        journal = Journal(study, "active")
+        _, state = journal.snapshot("autonomous_exploration")
+        del state["handoff_request"]["reviewed_outcomes_sha256"]
+        with sqlite3.connect(journal.path) as db:
+            db.execute(
+                "UPDATE stores SET body=?, hash=? WHERE family=?",
+                (encode(state), digest(state), "autonomous_exploration"),
+            )
+
+    for filename in ("scratch.md", "another.md", "scratch.py", "RESULTS.md"):
+        (study.work / filename).write_text("A new line of unverified reasoning.")
+        with pytest.raises(ValueError, match="new evidence"):
+            invoke(study, "deliver", **draft)
+    # True arrival followed by withdrawal, then only an unrelated draft edit.
+    (study.work / "instrument.csv").write_text("time,signal\n0,1.0\n")
+    pending = invoke(study, "deliver", **draft)
+    assert pending["handoff_request"]["status"] == "pending"
+    (study.work / "instrument.csv").unlink()
+    assert exploration_checkpoint(study)["handoff_request"]["status"] == "stale"
+    (study.work / "notes2.txt").write_text("Still no usable readings.")
+    with pytest.raises(ValueError, match="new evidence"):
+        invoke(study, "deliver", **dict(draft, summary="The wording has changed yet again."))
+    submit(study.root, "A calibrated source has become available; use its one-hour slot.")
+    assert invoke(study, "deliver", **draft)["handoff_request"]["status"] == "pending"
+
+
+@pytest.mark.parametrize("change", ["reviewed_source", "budget", "native_result"])
+def test_qualified_changes_after_director_continue_can_reopen(directed, change):
+    study = directed
+    source = study.work / "physical-input.csv"
+    source.write_text("time,signal\n0,1.0\n")
+    invoke(study, "propose", directions=[direction("signal")])
+    selected = invoke(study, "select", direction="signal", reason="Check the recorded signal")
+    test = dict(
+        direction="signal",
+        test="Review sensor sensitivity",
+        blocker="Insufficient input",
+        reconsider_when="Collect a calibrated observation",
+    )
+    draft = dict(**handoff(), continuation_assessment={"tests": [test]})
+    initial = invoke(study, "deliver", **draft)
+    file_ref = next(
+        r
+        for r in initial["handoff_request"]["available_refs"]
+        if r.startswith("file:physical-input.csv@")
+    )
+    rid, packet = host_decision(
+        study, initial, "continue", [file_ref], next_test="Check the reported input."
+    )
+    apply_handoff_assessment(study, rid, packet)
+    if change == "reviewed_source":
+        source.write_text("time,signal\n0,1.0\n1,0.9\n")
+    elif change == "budget":
+        manifest = study.manifest
+        manifest["deadline"] += 60
+        manifest["finalization_policy"]["compute_deadline"] += 60
+        put(study.root / "research.json", manifest)
+    else:
+        receipt(study, selected["plan"])
+    assert invoke(study, "deliver", **draft)["handoff_request"]["status"] == "pending"
