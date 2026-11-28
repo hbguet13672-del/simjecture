@@ -139,11 +139,34 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     page.goto(f"{base}/workspace#project={project}&view=autonomous&study={token}")
     tree = page.locator("#study-runs .exploration-tree")
     expect(tree.locator("[data-exploration-node]")).to_have_count(1)
-    proposal = direction("initial", metrics={"mode_amplitude": ["result.json", "amplitude"]})
+    proposal = direction(
+        "initial",
+        metrics={"mode_amplitude": ["result.json", "amplitude"]},
+        resolution=dict(predicted_difference=0.04, measurement_resolution=0.01, unit="amplitude"),
+        discrimination_test=dict(
+            parameter="Normalized amplitude",
+            threshold="0.72 at the registered time point",
+            opposite_decisions="Measure the mode below the threshold or improve resolution",
+        ),
+    )
     invoke(study, "propose", directions=[proposal])
     branch = tree.locator('[data-exploration-node="initial"]')
     expect(branch).to_be_visible(timeout=15000)
     branch.locator("summary").click()
+    expect(branch).to_contain_text(proposal["goal_link"])
+    expect(branch).to_contain_text(proposal["decision_target"])
+    forecasts = branch.locator("[data-forecasts]")
+    expect(forecasts).to_contain_text("Preregistered predictions and decisions")
+    expect(forecasts).to_contain_text("0.04 amplitude")
+    expect(forecasts).to_contain_text("0.01 amplitude")
+    for value in proposal["discrimination_test"].values():
+        expect(forecasts).to_contain_text(value)
+    for identifier, outcome in proposal["outcomes"].items():
+        outcome_row = forecasts.locator(f'[data-outcome="{identifier}"]')
+        expect(outcome_row).to_contain_text(outcome["prediction"])
+        expect(outcome_row).to_contain_text(outcome["decision"])
+        expect(outcome_row).to_contain_text(str(outcome["probability"]))
+    expect(branch.locator("[data-receipt]")).to_have_count(0)
     branch.get_by_role("button", name="Guide this direction").click()
     dialog = page.locator(".research-action-dialog")
     guidance = "Keep the baseline sensor unchanged."
@@ -201,6 +224,14 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
     expect(tree.locator("h3")).to_have_text("探索树")
     expect(result).to_contain_text("实测记录")
+    branch = tree.locator('[data-exploration-node="initial"]')
+    expect(branch).to_contain_text("与研究目标的关系")
+    expect(branch).to_contain_text("实验要支持的决策")
+    forecasts = branch.locator("[data-forecasts]")
+    expect(forecasts).to_contain_text("预登记预测与决策")
+    expect(forecasts).to_contain_text("仪器分辨率")
+    expect(forecasts).to_contain_text("若出现该结果的决策")
+    expect(forecasts.locator("output, [data-receipt]")).to_have_count(0)
     ack = tree.locator("[data-intervention]")
     expect(ack).to_contain_text("已采纳")
     expect(ack).to_contain_text("A fixed baseline isolates the signal.")

@@ -648,7 +648,7 @@ def test_exploration_first_turn_uses_native_tools_and_retains_full_scientific_gu
     supervisor.args.backend = "builtin"
     prompt = supervisor.prompt()
     guide = (supervisor.service.work / "RESEARCH_GUIDE.md").read_text()
-    assert "Your first action is propose" in prompt
+    assert "First call propose_research_direction" in prompt
     assert "research_direction(action, inputs)" in prompt and "run_direction_probe(" in prompt
     assert "lab.commit(" in guide and "lab.review(" in guide and "lab.assess_report(" in guide
     assert supervisor.service.manifest["operator_protocol"] in prompt

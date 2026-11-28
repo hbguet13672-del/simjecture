@@ -88,6 +88,21 @@ def handoff():
     )
 
 
+def test_fallback_handoff_identifies_an_unexecuted_human_test_without_claiming_a_result(study):
+    from types import SimpleNamespace
+
+    from conjecture_solver.research_finalization import ResearchFinalization
+
+    trial = direction("measure_decay")
+    invoke(study, "propose", directions=[trial])
+    ResearchFinalization.retain_exploration_handoff(SimpleNamespace(service=study))
+    delivered = exploration_tree(study)["delivery"]
+    assert delivered["status"] == "no_verified_evidence"
+    assert "Unexecuted proposal (measure_decay)" in delivered["summary"]
+    assert trial["decision_target"] in delivered["summary"]
+    assert delivered["results"] == []
+
+
 def test_predictive_choice_bound_to_research_decision_and_budget(study):
     weak = direction(
         "tiny",

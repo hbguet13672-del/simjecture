@@ -43,6 +43,38 @@ window.ExplorationTree = (() => {
     host.append(list);
   }
 
+  function forecasts(host, node) {
+    const outcomes = Object.entries(node.outcomes || {});
+    if (!outcomes.length && !node.resolution && !node.discrimination_test) return;
+    const section = element("section");
+    section.dataset.forecasts = node.id;
+    section.append(label("h5", "workspace.explore.forecasts"));
+    if (node.resolution) {
+      const {predicted_difference, measurement_resolution, unit} = node.resolution;
+      field(section, "workspace.explore.predictedDifference", `${predicted_difference} ${unit}`);
+      field(section, "workspace.explore.instrumentResolution", `${measurement_resolution} ${unit}`);
+    }
+    if (node.discrimination_test) {
+      field(section, "workspace.explore.discriminatingParameter", node.discrimination_test.parameter);
+      field(section, "workspace.explore.decisionThreshold", node.discrimination_test.threshold);
+      field(section, "workspace.explore.oppositeDecisions", node.discrimination_test.opposite_decisions);
+    }
+    if (outcomes.length) {
+      const list = element("ul");
+      for (const [id, outcome] of outcomes) {
+        const row = element("li");
+        row.dataset.outcome = id;
+        row.append(element("code", id));
+        field(row, "workspace.explore.ifObserved", outcome.prediction);
+        field(row, "workspace.explore.actionIfObserved", outcome.decision);
+        field(row, "workspace.explore.forecastProbability", outcome.probability);
+        list.append(row);
+      }
+      section.append(list);
+    }
+    host.append(section);
+  }
+
   function observations(host, row, selectors = {}) {
     const metrics = Object.entries(row.observed_metrics || {});
     if (metrics.length) {
@@ -177,11 +209,14 @@ window.ExplorationTree = (() => {
       if (id === tree.root) field(details, "workspace.explore.scope", tree.constraints?.operator_protocol);
       else {
         field(details, "workspace.explore.question", node.question);
+        field(details, "workspace.explore.goalLink", node.goal_link);
+        field(details, "workspace.explore.decisionTarget", node.decision_target);
         field(details, "workspace.explore.mechanism", node.mechanism);
         field(details, "workspace.explore.observable", node.observable);
         field(details, "workspace.explore.test", node.test);
         entries(details, "workspace.explore.controls", node.controls);
         entries(details, "workspace.explore.basis", node.basis_refs);
+        forecasts(details, node);
         const evidence = node.observations || [];
         if (evidence.length) records(details, "workspace.explore.treeEvidence", evidence, r => r.experiment, node.metrics);
         else entries(details, "workspace.explore.treeEvidence", node.evidence_refs);

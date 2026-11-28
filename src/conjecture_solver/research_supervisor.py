@@ -405,12 +405,19 @@ lab = Client()
             "lab.explore('schema') gives full action schemas."
         )
         if tree["phase"] == "formulate":
-            next_step = """Your first action is propose. Supply {"directions":[...]}.
-Design a discriminating test. Fill id, title, question, mechanism, observable, test, controls
-(list), estimated_seconds, distinctness, goal_link and decision_target. Outcomes is a map
-of at least two different possibilities, each with probability, knowledge_value (0-1),
-prediction and decision. Probabilities sum to one. Explain how the outcomes would change
-the researcher's next experiment. Then select with {"direction": ID, "reason": WHY}."""
+            submit = (
+                "First call propose_research_direction with the direction object in its schema."
+                if native
+                else "First call lab.explore('propose', {'directions': [direction]})."
+            )
+            next_step = (
+                submit
+                + """
+Design the test yourself. Forecast two materially different possible observations and their
+consequences for the next human decision. Use probability and knowledge_value from zero to
+one. On a field error, fix that field and resubmit. After registration, call select with
+{"direction": ID, "reason": WHY} before executing the chosen test."""
+            )
         elif tree["pending_interventions"]:
             next_step = """Read the operator intervention in tree. Use respond_intervention
 with intervention, decision (adopt, clarify or defer), reason and next_action before a new run."""

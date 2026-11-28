@@ -369,6 +369,39 @@ def readable_study_path(root, name, project=None):
     raise ValueError("Use a path inside this project's files directory")
 
 
+def _exploring_worker(root, project, workspace):
+    root = Path(root).resolve()
+    manifest = root.parent / "research.json"
+    return (
+        project is None
+        and workspace is None
+        and root.name == "research"
+        and manifest.is_file()
+        and json.loads(manifest.read_text()).get("completion_policy") == "explore"
+    )
+
+
+def _direction_tool_schema(model):
+    """Embed Pydantic's references in the tool property, which has no top-level $defs."""
+    schema = model.model_json_schema()
+    definitions = schema.pop("$defs", {})
+
+    def expand(value):
+        if isinstance(value, list):
+            return [expand(item) for item in value]
+        if not isinstance(value, dict):
+            return value
+        if "$ref" in value:
+            return expand(definitions[value["$ref"].split("/")[-1]])
+        return {
+            key: expand(item)
+            for key, item in value.items()
+            if key != "title" or not isinstance(item, str)
+        }
+
+    return expand(schema)
+
+
 def agent_tools(
     root,
     deadline,
@@ -606,17 +639,48 @@ def agent_tools(
 
     tools = [read_file, write_file, terminal, fetch_page, read_skill]
     research_dir = root.resolve()
-    manifest_path = research_dir.parent / "research.json"
-    if (
-        project is None
-        and workspace is None
-        and research_dir.name == "research"
-        and manifest_path.is_file()
-        and json.loads(manifest_path.read_text()).get("completion_policy") == "explore"
-    ):
+    if _exploring_worker(research_dir, project, workspace):
+        from pydantic import ValidationError
+
+        from .autonomous_exploration import Direction
         from .research_service import Lab
 
         lab = Lab(research_dir.parent)
+
+        @tool
+        def propose_research_direction(direction: dict) -> str:
+            """Register one prospective direction. On error fix the named fields and retry.
+
+            Args:
+                direction: A researcher's decision, discriminating test, controls and forecasts.
+            """
+            try:
+                proposal = Direction.model_validate(direction)
+                tree = lab.explore("propose", {"directions": [proposal.model_dump(mode="json")]})
+            except ValidationError as error:
+                fields = [
+                    {"field": ".".join(map(str, e["loc"])) or "direction", "reason": e["msg"]}
+                    for e in error.errors(include_url=False, include_input=False)
+                ]
+                return json.dumps({"ok": False, "fields": fields}, ensure_ascii=False)
+            except ValueError as error:
+                return json.dumps(
+                    {"ok": False, "fields": [{"field": "direction", "reason": str(error)}]},
+                    ensure_ascii=False,
+                )
+            return json.dumps(
+                {
+                    "ok": True,
+                    "direction": proposal.id,
+                    "recommended": tree["recommended"],
+                    "revision": tree["revision"],
+                    "next": "select",
+                }
+            )
+
+        # Decorator annotations alone would send only {"type":"object"} to the model.
+        # Publish the very same nested constraints used to admit scientific proposals.
+        propose_research_direction.inputs["direction"].update(_direction_tool_schema(Direction))
 
         @tool
         def research_direction(action: str, inputs: dict) -> str:
@@ -668,7 +732,7 @@ def agent_tools(
             )
             return json.dumps(result, ensure_ascii=False)
 
-        tools.extend((research_direction, run_direction_probe))
+        tools.extend((propose_research_direction, research_direction, run_direction_probe))
     if project is not None and workspace is not None:
 
         @tool
@@ -1211,7 +1275,8 @@ def run_agent(
     if judge and session_dir is not None:
         raise ValueError("Independent reviewers cannot resume a worker session")
     deadline = time.time() + wall_seconds if wall_seconds is not None else float("inf")
-    native_tools = (judge and review_root is not None) or (
+    exploring = not judge and _exploring_worker(root, project, workspace)
+    native_tools = exploring or (judge and review_root is not None) or (
         not judge
         and (
             "deepseek" in (model or config["model"]).lower()
@@ -1331,6 +1396,9 @@ def run_agent(
     )
 
     def step_event(step, **kwargs):
+        if exploring and getattr(step, "error", None):
+            # A rejected call can fail before smolagents assigns ActionStep.tool_calls.
+            emit("tool_error", error=public_error(step.error, config))
         if time.time() >= deadline:
             raise TimeoutError("Turn deadline reached")
         for call in step.tool_calls or []:

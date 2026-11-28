@@ -2044,7 +2044,8 @@ async function launchCampaign(event) {
     execution_backend: form.get("execution_backend") || "bubblewrap",
     capability_directory: form.get("capability_directory") || null,
     hypothesis: form.get("hypothesis"),
-    completion_policy: form.get("completion_policy") || "repair",
+    ...(form.get("completion_policy") && form.get("completion_policy") !== "repair"
+      ? {completion_policy: form.get("completion_policy")} : {}),
     instruction: form.get("instruction") || null,
     campaign_id: form.get("campaign_id") || null,
     max_wall_seconds: Number(form.get("max_wall_seconds")),

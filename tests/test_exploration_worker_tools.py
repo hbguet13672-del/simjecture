@@ -65,3 +65,33 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     assert result["metrics"]["ratio"]["value"] == 0.5
     tree = json.loads(act("observe", {"direction": "direction_test", "experiment": receipt["id"]}))
     assert tree["nodes"][-1]["evidence_refs"] == [receipt["id"]]
+
+
+def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
+    pytest.importorskip("smolagents")
+    from smolagents.models import get_tool_json_schema
+
+    from demos.scientific_taste.directed_exploration import GOAL, PROTOCOL, direction
+
+    s = ResearchService.create(
+        tmp_path, GOAL, completion_policy="explore", execution_backend="process-cooperative"
+    )
+    s.freeze_protocol(PROTOCOL)
+    t = {tool.name: tool for tool in agent_tools(s.work, time.time() + 60)}
+    tool = t["propose_research_direction"]
+    schema = get_tool_json_schema(tool)["function"]["parameters"]["properties"]["direction"]
+    assert set(schema["required"]) <= schema["properties"].keys()
+    assert "outcomes" in schema["required"] and "decision_target" in schema["required"]
+    outcomes = next(iter(schema["properties"]["outcomes"]["patternProperties"].values()))
+    assert set(outcomes["required"]) == {"probability", "knowledge_value", "prediction", "decision"}
+    assert "$ref" not in json.dumps(schema)
+    candidate = direction("typed", "root", "Resolve amplitude", 10, "Compare timing", 0.03, 0.9, [])
+    outcome = next(iter(candidate["outcomes"]))
+    candidate["outcomes"][outcome]["probability"] = 1.5
+    errors = json.loads(tool.forward(candidate))
+    assert not errors["ok"] and errors["fields"][0]["field"] == f"outcomes.{outcome}.probability"
+    assert [node["id"] for node in s.explore()["nodes"]] == ["root"]
+    candidate["outcomes"][outcome]["probability"] = 0.5
+    registered = json.loads(tool.forward(candidate))
+    assert registered["ok"] and registered["direction"] == "typed"
+    assert s.explore()["nodes"][1]["id"] == "typed"

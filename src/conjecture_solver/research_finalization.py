@@ -417,13 +417,31 @@ class ResearchFinalization:
                 for n in tree["nodes"]
                 if n["id"] != "root" and n["status"] != "closed"
             ]
+            summary = (
+                "The compute window ended. See the recorded observations and independent reviews."
+            )
+            if not any(n.get("evidence_refs") for n in tree["nodes"]):
+                summary = "No experiment receipt was available at the compute cutoff."
+            nodes = {n["id"]: n for n in tree["nodes"]}
+            for candidate in tree["ranking"]:
+                node = nodes[candidate["direction"]]
+                if (
+                    node["status"] in {"open", "active"}
+                    and not node["evidence_refs"]
+                    and not tree["pending_interventions"]
+                    and candidate["marginal_value"] > 0
+                    and node["id"] not in tree["director_review_needed"]
+                ):
+                    summary += (
+                        f" Unexecuted proposal ({node['id']}): {node['test']}. "
+                        f"Decision it would inform: {node['decision_target']}. "
+                        "See the branch for its preregistered predictions, controls and actions."
+                    )
+                    break
             self.service.explore(
                 "deliver",
                 {
-                    "summary": (
-                        "The compute budget ended numerical investigation. Inspect "
-                        "the retained experiment and review receipts."
-                    ),
+                    "summary": summary[:2400],
                     "limitations": [
                         "The investigator did not submit a separate interpretation before "
                         "this cutoff. Only reviewed claims have scientific dispositions."
