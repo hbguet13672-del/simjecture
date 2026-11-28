@@ -648,10 +648,58 @@ def test_exploration_first_turn_uses_native_tools_and_retains_full_scientific_gu
     supervisor.args.backend = "builtin"
     prompt = supervisor.prompt()
     guide = (supervisor.service.work / "RESEARCH_GUIDE.md").read_text()
-    assert "First call propose_research_direction" in prompt
+    assert "propose_research_direction" in prompt and "set of alternatives" in prompt
     assert "research_direction(action, inputs)" in prompt and "run_direction_probe(" in prompt
     assert "lab.commit(" in guide and "lab.review(" in guide and "lab.assess_report(" in guide
     assert supervisor.service.manifest["operator_protocol"] in prompt
     assert len(prompt) < len(guide) / 3
     supervisor.state["worker_cursor"] = "resumed"
     assert "Current research state" in supervisor.prompt()
+
+
+def test_resumed_worker_sees_the_question_and_feedback_after_a_local_close(tmp_path, monkeypatch):
+    sup = fixture(tmp_path, completion_policy="explore")
+    tree = sup.service.explore()
+    tree.update(
+        phase="reflect_or_deliver",
+        reflections=[dict(direction="local", decision="close", finding="Local scale measured",
+                          next_question="Can the remaining mechanisms predict the slope?",
+                          evidence_refs=["receipt"])],
+        review_feedback=[dict(review="independent", directions=["local"],
+                              evidence_gaps=["Missing independent time comparison"],
+                              next_test="Compare slopes with matched conditions")],
+    )
+    monkeypatch.setattr(sup.service, "explore", lambda: tree)
+    prompt = sup.exploration_prompt("")
+    state = json.loads(prompt.split("Current research state: ")[1])
+    assert state["latest_reflection"]["next_question"] == tree["reflections"][0]["next_question"]
+    assert state["recent_review_feedback"][0]["next_test"] == tree["review_feedback"][0]["next_test"]
+
+
+@pytest.mark.parametrize("edit_report", [False, True])
+def test_existing_report_needs_a_new_review_for_the_delivered_tree(tmp_path, monkeypatch, edit_report):
+    from tests.test_autonomous_exploration import handoff
+
+    sup = fixture(tmp_path, completion_policy="explore")
+    service = sup.service
+    report = service.work / "RESULTS.md"
+    report.write_text("Bounded observations and residual uncertainty.")
+    early_request = service.assess_report()
+    calls = []
+
+    def launch(directory, prompt, judge=False):
+        calls.append(judge)
+        if judge:
+            answer(directory)
+        return 0
+
+    monkeypatch.setattr(sup, "launch", launch)
+    sup.process_report_requests()
+    service.explore("deliver", handoff())
+    assert service.explore()["delivery"]["report_review"]["status"] != "accepted"
+    if edit_report:
+        report.write_text("New findings since the earlier report review.")
+    sup.finalize_report()
+    assert calls == ([True, False, True] if edit_report else [True, True])
+    assert service.explore()["delivery"]["report_review"]["status"] == "accepted"
+    assert service.status()["finalization"]["packet_sha256"] != early_request["packet_sha256"]

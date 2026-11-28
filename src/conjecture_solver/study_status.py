@@ -185,6 +185,7 @@ def study_status(root):
 
         director_decisions = ResearchService(root).director_status()
     resource_limits, resource_policy, solver_development, registration = {}, {}, {}, {}
+    original_disposition = None
     if mode == "minimal":
         from .research_service import ResearchService
 
@@ -197,10 +198,20 @@ def study_status(root):
         resource_policy = service.resource_policy()
         solver_development = service.solver_development_status()
         registration = service.registration_status()
+        # Use the supervisor's published scientific assessment. A branch status or
+        # report-writing verdict does not determine the disposition of the root claim.
+        for filename in ("research_brief.json", "research_report.json"):
+            path = root / filename
+            if not path.is_symlink():
+                original_disposition = read(path).get("original_disposition")
+                if original_disposition in {"supported", "falsified", "unresolved"}:
+                    break
+                original_disposition = None
     from .research_budget import budget_status
     from .research_finalization import report_status
 
     return dict(
+        original_disposition=original_disposition,
         budget_control=budget_status(root, manifest=manifest, experiments=experiments)
         if mode == "minimal"
         else {"supported": False, "can_extend": False},

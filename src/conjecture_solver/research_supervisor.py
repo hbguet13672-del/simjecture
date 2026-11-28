@@ -392,6 +392,7 @@ lab = Client()
                 "pending_experiments",
                 "director_review_needed",
                 "pending_interventions",
+                "handoff_requirements",
             )
         }
         if manifest.get("requirements"):
@@ -399,6 +400,28 @@ lab = Client()
         active = next((n for n in tree["nodes"] if n["id"] == tree["active"]), {})
         state["active_evidence"] = active.get("evidence_refs", [])
         state["active_reviews"] = active.get("review_refs", [])
+        if tree.get("reflections"):
+            state["latest_reflection"] = {
+                k: tree["reflections"][-1][k]
+                for k in ("direction", "finding", "decision", "next_question", "evidence_refs")
+            }
+        # Give the Worker the scientific content of feedback as well as its identifier.
+        # The full ledger remains available on demand for longer investigations.
+        if tree.get("review_feedback"):
+            state["recent_review_feedback"] = [
+                {k: row.get(k) for k in ("review", "directions", "evidence_gaps", "next_test")}
+                for row in tree["review_feedback"][-3:]
+            ]
+        candidates = {row["id"]: row for row in tree["nodes"]}
+        state["available_tests"] = [
+            {
+                "direction": row["direction"],
+                "test": candidates[row["direction"]]["test"],
+                "decision_target": candidates[row["direction"]]["decision_target"],
+                "estimated_seconds": row["estimated_seconds"],
+            }
+            for row in tree["ranking"] if row["eligible"]
+        ][:4]
         native = self.args.backend == "builtin"
         interface = (
             "Use the native tool research_direction(action, inputs) directly. After selection "
@@ -413,17 +436,20 @@ lab = Client()
         )
         if tree["phase"] == "formulate":
             submit = (
-                "First call propose_research_direction with the direction object in its schema."
+                "Register a direction with propose_research_direction, or use "
+                "research_direction('propose', {'directions': [...]}) for a set of alternatives."
                 if native
-                else "First call lab.explore('propose', {'directions': [direction]})."
+                else "Register directions with lab.explore('propose', {'directions': [...]})."
             )
             next_step = (
-                submit
+                "Inspect the available sources and measurement limits before designing the test. "
+                + submit
                 + """
 The tree has no recorded observations yet. Omit evidence_refs. Put theory in mechanism.
 Design the test yourself. Forecast two materially different possible observations and their
 consequences for the next human decision. Use probability and knowledge_value from zero to
-one. On a field error, fix that field and resubmit. After registration, call select with
+one. Register materially different feasible alternatives when they change the decision.
+Compare their resolving power and cost, then select the most informative feasible test with
 {"direction": ID, "reason": WHY} before executing the chosen test."""
             )
         elif tree["pending_interventions"]:
@@ -433,8 +459,15 @@ with intervention, decision (adopt, clarify or defer), reason and next_action be
             next_step = """Write or revise RESULTS.md using the actual measurements, receipt IDs,
 uncertainty and next human decision. Independent report review checks this handoff."""
         else:
-            next_step = """Use the state below. Select a proposed direction before a run. For
-a selected direction read any pending/finished receipt before deciding on another experiment."""
+            next_step = """Read pending or finished receipts first. A closed branch settles only
+its own question. Use the last reflection and the reviewer's gaps to identify which competing
+explanations remain and what observation could separate them within the available time and
+inputs. If such a test exists, propose an evidence-linked successor of the relevant branch
+(or an in-scope alternative), select it and run it before writing the final report. If a full
+test is infeasible, consider whether a bounded quantitative check would change a decision.
+When no further test can change a decision here, deliver the bounded findings. Include
+continuation_assessment.tests giving each deferred test, blocker and reconsider_when; link
+applicable direction and review_refs from handoff_requirements. Use the action schema for details."""
         return (
             f"Scientific objective: {manifest['hypothesis']}\n"
             f"Operator instructions: {manifest.get('operator_protocol') or ''}\n"
@@ -445,8 +478,8 @@ a selected direction read any pending/finished receipt before deciding on anothe
             + next_step
             + "\n"
             "Observe with direction and experiment IDs; reflect on contrary evidence and pivot "
-            "when justified. Deliver with summary, limitations and open_questions; a measured "
-            "intermediate result may suffice. Cite receipts in RESULTS.md. Only independent "
+            "when justified. Deliver the tree handoff before requesting final report assessment. "
+            "Cite receipts in RESULTS.md. Only independent "
             "review adjudicates claims. Full rules for commitments, instruments, intervention, "
             "budgets, candidate theory and reviews are in RESEARCH_GUIDE.md when needed.\n"
             "Current research state: " + json.dumps(state, ensure_ascii=False) + feedback
@@ -489,6 +522,10 @@ Reflect on the evidence, unresolved alternatives and next question before a link
 successor or pivot. Replan on a contested change of scientific direction with the Director.
 When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
 result that changes the next human experiment is a legitimate bounded deliverable.
+While experiment time remains, inspect review_feedback and handoff_requirements. Test an
+attainable successor or record each deferred test, blocker, reconsider_when and applicable
+direction or review_refs in continuation_assessment.tests. Deliver the tree handoff before
+requesting its final report assessment.
 Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
 the schema describes an optional theory_candidate with scope, discriminatory predictions,
 falsifiers and evidence references. Never self-certify novelty or scientific truth.

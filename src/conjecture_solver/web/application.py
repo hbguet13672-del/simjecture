@@ -799,6 +799,7 @@ def _engine_projection(
             instrument_requirement=status["instrument_requirement"],
             receipt_progress=status.get("receipt_progress", []),
             finalization=status.get("finalization", {}),
+            original_disposition=status.get("original_disposition"),
             budget_control=status.get("budget_control", {}),
             report_assessments=status.get("report_assessments", []),
             worker_wait=status.get("worker_wait", {}),

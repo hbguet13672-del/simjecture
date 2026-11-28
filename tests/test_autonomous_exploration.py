@@ -95,6 +95,9 @@ def test_fallback_handoff_identifies_an_unexecuted_human_test_without_claiming_a
 
     trial = direction("measure_decay")
     invoke(study, "propose", directions=[trial])
+    manifest = study.manifest
+    manifest["finalization_policy"]["compute_deadline"] = time.time() - 1
+    put(study.root / "research.json", manifest)
     ResearchFinalization.retain_exploration_handoff(SimpleNamespace(service=study))
     delivered = exploration_tree(study)["delivery"]
     assert delivered["status"] == "no_verified_evidence"
@@ -135,9 +138,9 @@ def test_predictive_choice_bound_to_research_decision_and_budget(study):
 def test_grounded_pivots_half_time_and_declared_limits(study):
     d = direction("initial", metrics={"mode_amplitude": ["result.json", "amplitude"]})
     invoke(study, "propose", directions=[d])
+    t = invoke(study, "select", direction="initial", reason="Test an observable signature")
     with pytest.raises(ValueError, match="Additional root"):
         invoke(study, "propose", directions=[direction("out_of_scope")])
-    t = invoke(study, "select", direction="initial", reason="Test an observable signature")
     with pytest.raises(ValueError, match="terminal receipt"):
         invoke(study, "observe", direction="initial", experiment="imaginary")
     eid = receipt(study, t["plan"])
@@ -208,7 +211,22 @@ def test_grounded_pivots_half_time_and_declared_limits(study):
         falsifier="Precision-corrected rate stays fixed",
         validation_conditions=["Independent sensor with sufficient precision"],
     )
-    final = invoke(study, "deliver", **handoff(), theory_candidate=theory)["delivery"]
+    final = invoke(
+        study,
+        "deliver",
+        **handoff(),
+        theory_candidate=theory,
+        continuation_assessment={
+            "tests": [
+                {
+                    "test": second["test"],
+                    "direction": "width",
+                    "blocker": "The available sensor reports only scalar modes, not spatial width.",
+                    "reconsider_when": "A spatially resolving detector is available.",
+                }
+            ]
+        },
+    )["delivery"]
     assert final["status"] == "intermediate_evidence" and final["results"][0]["experiment"] == eid
     assert final["theory_candidate"]["status"] == "candidate_requires_independent_prediction_test"
     assert final["report_review"]["status"] == "pending"
@@ -515,3 +533,136 @@ def test_deadline_allows_honest_handoff_with_unresolved_intervention(study):
     )
     assert not replied["delivery"]["unresolved_interventions"]
     assert replied["delivery"]["unresolved_at_handoff"] == [msg["id"]]
+
+
+def test_close_is_local_and_feedback_from_native_review_can_ground_successor(study):
+    trial = direction("mode")
+    invoke(study, "propose", directions=[trial])
+    plan = invoke(study, "select", direction="mode", reason="Estimate the scale")["plan"]
+    exp = receipt(study, plan)
+    recorded = invoke(
+        study,
+        "reflect",
+        direction="mode",
+        finding="Scale is resolved, cause is ambiguous",
+        next_question="Does a spatially resolved impulse distinguish the mechanisms?",
+        decision="close",
+        evidence_refs=[exp],
+    )
+    assert recorded["nodes"][1]["status"] == "closed"
+    assert not recorded["stop_recommended"]
+    assert recorded["reflections"][-1]["direction"] == "mode"
+    with pytest.raises(ValueError, match="continuation_assessment"):
+        invoke(study, "deliver", **handoff())
+    request = Lab(study.root).review(
+        [exp], "Can transport be distinguished?", disposition="unresolved"
+    )
+    rid = request["id"]
+    assert exploration_checkpoint(study)["handoff_requirements"]["pending_review_refs"] == [rid]
+    with pytest.raises(ValueError, match="pending independent"):
+        invoke(study, "deliver", **handoff())
+    verdict = dict(
+        claim_id="root",
+        decision="needs_revision",
+        disposition="unresolved",
+        rationale="The single-mode measurement does not distinguish damping from transport.",
+        evidence_gaps=["No spatial comparison under the same forcing"],
+        next_test="Measure spatial width after an impulse.",
+    )
+    study.record_verdict(
+        rid, verdict, packet_sha256=fingerprint(study.packet(study.review_body(request)))
+    )
+    t = exploration_checkpoint(study)
+    assert t["review_feedback"][0]["directions"] == ["mode"]
+    assert t["review_feedback"][0]["evidence_gaps"] == verdict["evidence_gaps"]
+    assert t["review_feedback"][0]["next_test"] == verdict["next_test"]
+    assert t["nodes"][1]["review_refs"] == []
+    assert t["handoff_requirements"]["review_refs"] == [rid]
+    assert t["handoff_requirements"]["pending_review_refs"] == []
+    assert not t["stop_recommended"]
+    other = direction(
+        "impulse",
+        parent="mode",
+        evidence_refs=[rid],
+        mechanism="Spatial diffusion broadens a pulse",
+        observable="Response width",
+        test="Measure the spatial impulse profile at successive times",
+    )
+    proposed = invoke(study, "propose", directions=[other])
+    assert proposed["recommended"] == "impulse" and proposed["nodes"][2]["basis_refs"] == [rid]
+    blocked_test = dict(
+        test=other["test"],
+        blocker="Stored samples have no spatial coordinate",
+        reconsider_when="Obtain a calibrated spatial coordinate",
+        direction="impulse",
+    )
+    with pytest.raises(ValueError, match="eligible direction"):
+        invoke(
+            study,
+            "deliver",
+            **handoff(),
+            continuation_assessment={
+                "tests": [dict(blocked_test, direction=None, review_refs=[rid])]
+            },
+        )
+    with pytest.raises(ValueError, match="independent review feedback"):
+        invoke(study, "deliver", **handoff(), continuation_assessment={"tests": [blocked_test]})
+    payload = dict(
+        **handoff(), continuation_assessment={"tests": [dict(blocked_test, review_refs=[rid])]}
+    )
+    done = exploration_command(study, "deliver", payload, key="bounded")
+    assert done["delivery"]["status"] == "intermediate_evidence"
+    assert [r["kind"] for r in done["delivery"]["results"]] == ["intermediate_result"]
+    assert done["stop_recommended"]
+    assert (
+        exploration_command(ResearchService(study.root), "deliver", payload, key="bounded") == done
+    )
+
+
+def test_selection_records_the_actual_alternatives_at_selection_not_future_rankings(study):
+    high = direction("mode")
+    low = direction(
+        "drift",
+        mechanism="Advection displaces the pulse",
+        observable="Peak position",
+        test="Track the centroid at fixed times",
+        estimated_seconds=8,
+    )
+    invoke(study, "propose", directions=[high])
+    invoke(study, "propose", directions=[low])
+    decision = invoke(
+        study, "select", direction="drift", reason="The displacement sensor is calibrated"
+    )
+    saved = decision["selections"][0]
+    assert saved["direction"] == "drift"
+    assert [r["direction"] for r in saved["comparison"]] == ["mode", "drift"]
+    assert all(r["eligible"] for r in saved["comparison"])
+    assert saved["comparison"][0]["value_per_second"] > saved["comparison"][1]["value_per_second"]
+    switched = invoke(
+        study, "select", direction="mode", reason="Start with a higher forecast return"
+    )
+    assert {r["direction"] for r in switched["ranking"] if r["eligible"]} == {"mode", "drift"}
+    resumed = invoke(
+        ResearchService(study.root), "select", direction="drift", reason="Calibration now complete"
+    )
+    assert resumed["plan"] == decision["plan"]
+    assert len(study._all("notebook")) == 2
+    invoke(
+        study,
+        "reflect",
+        direction="drift",
+        decision="pause",
+        finding="Feedthrough calibration invalid",
+        next_question="Can an independent displacement calibration be obtained?",
+    )
+    assert not next(
+        r["eligible"] for r in exploration_tree(study)["ranking"] if r["direction"] == "drift"
+    )
+    manifest = study.manifest
+    manifest["finalization_policy"]["compute_deadline"] = time.time() - 1
+    put(study.root / "research.json", manifest)
+    cutoff = invoke(study, "deliver", **handoff())
+    assert cutoff["selections"][0] == saved
+    assert not any(r["eligible"] for r in cutoff["ranking"])
+    assert cutoff["delivery"]["status"] == "no_verified_evidence"
+    assert "continuation_assessment" not in cutoff["delivery"]

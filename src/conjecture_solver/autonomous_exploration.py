@@ -152,7 +152,22 @@ class TheoryCandidate(TasteModel):
         return self
 
 
+class DeferredTest(TasteModel):
+    test: Text
+    blocker: Text = Field(
+        description="Specific missing input, resource, or scientific decision value"
+    )
+    reconsider_when: Text
+    direction: Identifier | None = None
+    review_refs: Refs = Field(default_factory=list)
+
+
+class ContinuationAssessment(TasteModel):
+    tests: Annotated[list[DeferredTest], Field(min_length=1)]
+
+
 class Deliver(TasteModel):
+    continuation_assessment: ContinuationAssessment | None = None
     theory_candidate: TheoryCandidate | None = None
     summary: Text = Field(
         description="Investigator interpretation; the host independently computes evidence status"
@@ -215,6 +230,20 @@ def _initialize(service, state):
     if "scope" in state:
         if state["scope"] != contract:
             raise ValueError("Frozen operator objective or protocol changed")
+        if state["handoff"]:
+            return
+        # Old journals used the same paused state for a voluntary pause and a switch.
+        # Recover only unambiguous switches; a recorded pause or closure takes priority.
+        switched = {r["previous"] for r in state["selections"] if r["previous"]}
+        explicitly_paused = {
+            r["direction"]
+            for r in state["reflections"]
+            if r["decision"] in {"pause", "pivot", "close"}
+        }
+        for key in switched - explicitly_paused:
+            node = state["directions"][key]
+            if node["status"] == "paused":
+                node.setdefault("suspended_by_selection", True)
         return
     state.update(
         scope=contract,
@@ -348,10 +377,14 @@ def _rank(service, state):
             / (1 + spent[row["id"]])
         )
         reason = None
-        if row["status"] in {"closed", "blocked", "paused"}:
+        if row["status"] in {"closed", "blocked"} or (
+            row["status"] == "paused" and not row.get("suspended_by_selection")
+        ):
             reason = "requires a new rationale or an evidence-linked successor"
         elif row["scope_relation"] == "contested_pivot" and not row.get("director_ref"):
             reason = "requires a Director replan that explicitly addresses this direction"
+        elif row["id"] in state.get("pending_directions", []):
+            reason = "experiment already in flight for this plan"
         elif spent[row["id"]]:
             reason = "terminal receipt available; reflect before designing a new test"
         elif cost > remaining:
@@ -403,7 +436,7 @@ def _propose(service, state, spec):
             for ref in [*n["evidence_refs"], *n["guidance_refs"]]
         }
         new_basis = (set(proposal.evidence_refs) | set(proposal.guidance_refs)) - prior_bases
-        if history and proposal.parent == "root" and not new_basis:
+        if state["selections"] and proposal.parent == "root" and not new_basis:
             raise ValueError(
                 "Additional root directions need new evidence or operator/Director guidance"
             )
@@ -415,6 +448,11 @@ def _propose(service, state, spec):
                 for ref, v in rows.items()
                 if v["direction"] == parent["id"]
             }
+            inherited.update(
+                ref
+                for ref, row in state.get("review_feedback", {}).items()
+                if parent["id"] in row["directions"]
+            )
             if not (inherited.intersection(proposal.evidence_refs) or proposal.guidance_refs):
                 raise ValueError(
                     "A child direction must address its parent's recorded evidence or reflection"
@@ -422,7 +460,9 @@ def _propose(service, state, spec):
         missing = [
             (index, ref)
             for index, ref in enumerate(proposal.evidence_refs)
-            if ref not in state["evidence"] and ref not in state["reviews"]
+            if ref not in state["evidence"]
+            and ref not in state["reviews"]
+            and ref not in state.get("review_feedback", {})
         ]
         if missing:
             raise UnknownEvidenceReferences(missing)
@@ -505,18 +545,19 @@ def _select(service, state, spec):
         raise ValueError("No eligible direction for this selection")
     node = _direction(state, chosen)
     if node.get("plan"):
-        if (
-            state["active"] == chosen
-            and spec.claim_id == node["claim_id"]
-            and spec.plan in {None, node["plan"]}
-        ):
+        if spec.claim_id != node["claim_id"] or spec.plan not in {None, node["plan"]}:
+            raise ValueError(
+                "A selected direction already has an immutable plan; propose a successor"
+            )
+        if state["active"] == chosen:
             return
-        raise ValueError("A selected direction already has an immutable plan; propose a successor")
+        if not node.get("suspended_by_selection"):
+            raise ValueError("Only an unexecuted plan suspended by another selection can resume")
     if spec.claim_id != "root":
         commitment = service._read("commitments", spec.claim_id)
         if commitment.get("direction") != chosen:
             raise ValueError("The frozen commitment must belong to the selected direction")
-    if node["scope_relation"] == "contested_pivot":
+    if node["scope_relation"] == "contested_pivot" and not node.get("director_ref"):
         if not spec.director_ref:
             raise ValueError(
                 "A contested pivot requires an independent Director replan naming this direction"
@@ -530,7 +571,9 @@ def _select(service, state, spec):
             raise ValueError("Director replan must identify this direction after its proposal")
         node["director_ref"] = spec.director_ref
     previous = state["active"]
-    if spec.plan:
+    if node["plan"]:
+        note = service._read("notebook", node["plan"])
+    elif spec.plan:
         note = service._read("notebook", spec.plan)
         if _norm(note["statement"]) != _norm(node["test"]):
             raise ValueError("The existing next_test must specify the prospectively proposed test")
@@ -551,12 +594,36 @@ def _select(service, state, spec):
         )
         note = service._save_note(dict(note.model_dump(mode="json"), evidence_bindings={}))
     if previous and previous != chosen and state["directions"][previous]["status"] == "active":
-        state["directions"][previous]["status"] = "paused"
+        state["directions"][previous].update(status="paused", suspended_by_selection=True)
     now = time.time()
-    node.update(plan=note["id"], claim_id=spec.claim_id, status="active", selected_at=now)
+    # Receipts bind to the original plan admission time even after resuming the test.
+    node.setdefault("selected_at", now)
+    node.pop("suspended_by_selection", None)
+    node.update(plan=note["id"], claim_id=spec.claim_id, status="active")
     state["active"] = chosen
     state["selections"].append(
-        dict(direction=chosen, previous=previous, plan=note["id"], reason=spec.reason, at=now)
+        dict(
+            direction=chosen,
+            previous=previous,
+            plan=note["id"],
+            reason=spec.reason,
+            director_ref=node.get("director_ref"),
+            at=now,
+            comparison=[
+                {
+                    k: candidate[k]
+                    for k in (
+                        "direction",
+                        "eligible",
+                        "reason",
+                        "marginal_value",
+                        "estimated_seconds",
+                        "value_per_second",
+                    )
+                }
+                for candidate in ranking
+            ],
+        )
     )
     _event(
         state,
@@ -575,21 +642,28 @@ def _reflect(state, spec):
     if not node.get("plan"):
         raise ValueError("Reflect on a selected direction")
     if any(
-        ref not in state["evidence"] and ref not in state["reviews"] for ref in spec.evidence_refs
+        ref not in state["evidence"]
+        and ref not in state["reviews"]
+        and ref not in state.get("review_feedback", {})
+        for ref in spec.evidence_refs
     ):
         raise ValueError("Reflections can cite only actual attached evidence")
+    if spec.decision in {"close", "pause", "pivot"}:
+        node.pop("suspended_by_selection", None)
     if spec.decision == "close":
         node["status"] = "closed"
     elif spec.decision in {"pivot", "pause"}:
         node["status"] = "paused"
     row = spec.model_dump(mode="json")
-    basis = digest(
-        [
-            sorted((k, v["sha256"], v["status"]) for k, v in state["evidence"].items()),
-            sorted(state["reviews"]),
-            [e["record_id"] for e in state["events"] if e["kind"] == "operator_steer"],
-        ]
-    )
+    basis_records = [
+        sorted((k, v["sha256"], v["status"]) for k, v in state["evidence"].items()),
+        sorted(state["reviews"]),
+        [e["record_id"] for e in state["events"] if e["kind"] == "operator_steer"],
+    ]
+    # Keep the identity of a legacy reflection when there is no new review feedback.
+    if feedback := state.get("review_feedback"):
+        basis_records.append(sorted(feedback))
+    basis = digest(basis_records)
     row["basis_sha256"] = basis
     if any(
         r["direction"] == spec.direction and r["basis_sha256"] == basis and r != row
@@ -608,9 +682,10 @@ def _refresh(service, state):
 
     receipts = {r["id"]: r for r in service._all("experiments")}
     review_rows = {r["id"]: r for r in service._all("reviews")}
-    approved, _, _ = _reviewed(service, review_rows, receipts)
+    approved, latest, _ = _reviewed(service, review_rows, receipts)
     plans = {n["plan"]: n for n in state["directions"].values() if n["plan"]}
     evidence, reviews, pending = {}, {}, []
+    pending_directions = set()
     for experiment, receipt in receipts.items():
         node = plans.get(receipt.get("plan"))
         if (
@@ -621,6 +696,7 @@ def _refresh(service, state):
             continue
         if receipt["status"] in {"queued", "running"}:
             pending.append(experiment)
+            pending_directions.add(node["id"])
             continue
         status, reason = "inconclusive", receipt["status"]
         metrics = {}
@@ -651,7 +727,9 @@ def _refresh(service, state):
             wall_seconds=(receipt.get("execution") or {}).get("wall_seconds"),
         )
         evidence[experiment] = row
-        if node["status"] in {"active", "observed", "blocked"}:
+        if node["status"] in {"active", "observed", "blocked"} or node.pop(
+            "suspended_by_selection", False
+        ):
             node["status"] = (
                 "observed"
                 if any(
@@ -693,6 +771,11 @@ def _refresh(service, state):
         reviews[rid] = row
         if rid not in state["reviews"]:
             _event(state, "review", direction, row["status"], record=rid)
+    # A reviewed legacy handoff binds its original journal revision. Keep genuine
+    # evidence/steering checks active, without retroactively adding planning state.
+    if not state["handoff"] or "review_feedback" in state:
+        _refresh_review_feedback(service, state, evidence, review_rows, latest)
+        state["pending_directions"] = sorted(pending_directions)
     for rid in state["reviews"].keys() - reviews.keys():
         _event(
             state,
@@ -709,7 +792,11 @@ def _refresh(service, state):
             "Previously attributed receipt no longer matches",
             record=eid,
         )
-    state.update(evidence=evidence, reviews=reviews, pending=sorted(pending))
+    state.update(
+        evidence=evidence,
+        reviews=reviews,
+        pending=sorted(pending),
+    )
     known = {e["record_id"] for e in state["events"] if e["kind"] == "operator_steer"}
     for message in steering(service.root):
         if message["id"] not in known:
@@ -729,6 +816,63 @@ def _refresh(service, state):
                 at=message["created_at"],
             )
 
+
+def _refresh_review_feedback(service, state, evidence, review_rows, latest):
+    from .research_service import fingerprint
+
+    # Revision requests guide further inquiry, including across directions on the root
+    # claim. They never enter the set of independently supported/falsified results.
+    feedback, pending_reviews = {}, []
+    for rid, review in review_rows.items():
+        claim, refs = review["claim"], review["experiments"]
+        if not refs or not all(
+            r in evidence
+            and evidence[r]["status"] == "checked_observation"
+            and (claim == "root" or evidence[r]["claim_id"] == claim)
+            for r in refs
+        ):
+            continue
+        if review.get("status") == "queued" and not service.review_blockers(review):
+            pending_reviews.append(rid)
+            continue
+        verdict = review.get("verdict") or {}
+        if (
+            latest.get(claim, {}).get("id") != rid
+            or verdict.get("decision") != "needs_revision"
+            or verdict.get("claim_id") != claim
+        ):
+            continue
+        try:
+            if fingerprint(service.packet(service.review_body(review))) != review.get(
+                "packet_sha256"
+            ):
+                continue
+        except (ValueError, OSError, KeyError):
+            continue
+        directions = sorted({evidence[r]["direction"] for r in refs})
+        feedback[rid] = dict(
+            review=rid,
+            claim_id=claim,
+            directions=directions,
+            experiments=refs,
+            decision=verdict["decision"],
+            disposition=verdict["disposition"],
+            evidence_gaps=verdict["evidence_gaps"],
+            next_test=verdict["next_test"],
+            packet_sha256=review["packet_sha256"],
+        )
+        if not any(
+            e["kind"] == "review_feedback" and e["record_id"] == rid for e in state["events"]
+        ):
+            _event(
+                state,
+                "review_feedback",
+                directions[0] if len(directions) == 1 else "root",
+                verdict["rationale"],
+                record=rid,
+                at=review["resolved_at"],
+            )
+    state.update(review_feedback=feedback, pending_reviews=sorted(pending_reviews))
 
 def _results(state):
     rows = []
@@ -791,12 +935,59 @@ def _report_state(service, handoff_hash):
     return dict(status="pending")
 
 
+def _handoff_requirements(state, ranking, remaining):
+    directions = [r["direction"] for r in ranking if r["eligible"]]
+    review_refs = sorted(state.get("review_feedback", {}))
+    pending = state.get("pending_reviews", [])
+    unresolved_work = (state["evidence"] or state["reflections"]) and not any(
+        r["claim_id"] == "root" for r in state["reviews"].values()
+    )
+    return dict(
+        required=bool(
+            not state["handoff"]
+            and remaining > 0
+            and (directions or review_refs or pending or unresolved_work)
+        ),
+        directions=directions,
+        review_refs=review_refs,
+        pending_review_refs=pending,
+    )
+
+
+def _check_early_handoff(state, requirements, spec):
+    tests = spec.continuation_assessment.tests if spec.continuation_assessment else []
+    ids = {test.direction for test in tests if test.direction}
+    refs = {ref for test in tests for ref in test.review_refs}
+    if ids - state["directions"].keys():
+        raise ValueError("A deferred direction must already exist in the research tree")
+    if refs - state.get("review_feedback", {}).keys():
+        raise ValueError("A deferred test must cite current independent review feedback")
+    if not requirements["required"]:
+        return
+    if requirements["pending_review_refs"]:
+        raise ValueError("Await the pending independent claim review before early handoff")
+    if not tests:
+        raise ValueError(
+            "Before early handoff, compare a concrete follow-up test against its blocker and "
+            "reconsideration condition in continuation_assessment.tests, or pursue it"
+        )
+    if missing := set(requirements["directions"]) - ids:
+        raise ValueError(
+            f"Assess or investigate each eligible direction before handoff: {sorted(missing)}"
+        )
+    if refs != set(requirements["review_refs"]):
+        raise ValueError(
+            f"Address current independent review feedback: {requirements['review_refs']}"
+        )
+
+
 def _tree(service, state, revision):
     ranking, remaining = _rank(service, state)
     by_id = {r["direction"]: r for r in ranking}
     active = state["active"]
     recommended = next((r["direction"] for r in ranking if r["eligible"]), None)
     results = _results(state)
+    requirements = _handoff_requirements(state, ranking, remaining)
     handoff = state["handoff"]
     pending = state.get("pending", [])
     interventions = _interventions(service, state)
@@ -820,6 +1011,16 @@ def _tree(service, state, revision):
             "investigate",
             "Eligible direction with highest forecast decision value per second",
         )
+    elif requirements["pending_review_refs"]:
+        phase, reason = (
+            "reflect_or_deliver",
+            "An independent claim review is pending; use its evidence gaps before early handoff",
+        )
+    elif requirements["review_refs"]:
+        phase, reason = (
+            "reflect_or_deliver",
+            "Compare the reviewer's next test with feasible alternatives or document its blocker",
+        )
     elif state["directions"]:
         phase, reason = (
             "reflect_or_deliver",
@@ -839,15 +1040,11 @@ def _tree(service, state, revision):
         decision_reason=reason,
         stop_recommended=not pending
         and (not unanswered or remaining <= 0)
-        and (
-            bool(handoff)
-            or remaining <= 0
-            or bool(
-                state["reflections"]
-                and state["reflections"][-1]["decision"] == "close"
-                and not recommended
-            )
-        ),
+        and (bool(handoff) or remaining <= 0),
+        handoff_requirements=requirements,
+        review_feedback=list(state.get("review_feedback", {}).values()),
+        selections=state["selections"],
+        reflections=state["reflections"],
         director_review_needed=[
             n["id"]
             for n in state["directions"].values()
@@ -948,7 +1145,11 @@ def exploration_schema():
             "Use the returned plan in lab.run and the claim ID as commitment for a subclaim. "
             "Respond to directed interventions with a decision, reason and next action. "
             "Observe actual receipts and reflect before branching. A single relevant experiment "
-            "can support an honest intermediate handoff. Forecasts are not evidence."
+            "can support an intermediate handoff. Closing a direction only closes that test. "
+            "Use review_feedback as a basis for successors. With compute time left, inspect "
+            "handoff_requirements: pursue attainable tests or explain each deferral using "
+            "continuation_assessment.tests (test, blocker, reconsider_when, applicable "
+            "direction and review_refs). Forecasts and review gaps are not evidence."
         ),
     )
 
@@ -1034,7 +1235,13 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 for ref in spec.theory_candidate.explained_observations
             ):
                 raise ValueError("Candidate theory must identify actual verified observations")
+            if not state["handoff"]:
+                ranking, remaining = _rank(service, state)
+                _check_early_handoff(state, _handoff_requirements(state, ranking, remaining), spec)
+            # Preserve pre-existing handoff hashes and their immutable reviewed packets.
             proposal = spec.model_dump(mode="json")
+            if spec.continuation_assessment is None:
+                proposal.pop("continuation_assessment")
             if state["handoff"] and state["handoff"] != proposal:
                 raise ValueError(
                     "A submitted handoff is immutable; use an independent report assessment"

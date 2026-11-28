@@ -219,9 +219,13 @@ value, controls and budget. Reconsider low-value work even if execution advances
 director_review_needed pivot against its goal_link, decision_target, alternatives and operator
 scope. For a justified pivot issue replan naming its exact direction ID in rationale. Explain
 evidence and limits. For a rejected pivot explain the objections or suggest an in-scope test.
-A root verdict need not end the investigation. Request bounded delivery of a candidate theory
-or decision-changing intermediate result when appropriate. Independent reviewers check claims
-and reports.
+Closing one direction settles only its local test. Read reflections, review_feedback and the
+remaining experiment time before asking for a report. When an attainable test could distinguish
+surviving explanations, direct the Worker to compare it with feasible alternatives and carry
+out the highest-value one. If further work requires missing measurements, unavailable resources
+or would repeat the evidence, request a bounded handoff that identifies the blocker and what
+would reopen the question. A root verdict need not end the investigation. Independent reviewers
+check claims and reports.
 """
         development_policy = packet["solver_development"]["policy"]
         packet = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})

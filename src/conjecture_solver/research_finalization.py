@@ -196,6 +196,30 @@ class ResearchFinalization:
             report = "research/RESULTS.md"
         return self.service.freeze_report(report)
 
+    def _reviewed_exploration_draft(self):
+        """Locate an unchanged draft that can go directly to a fresh handoff assessment."""
+        if not self.service.exploration_handoff_digest():
+            return None
+        source = working_report(self.root)
+        if source is None:
+            return None
+        for row in reversed(self.service._all("report_requests")):
+            if row.get("assessment", {}).get("decision") != "accepted" or row["status"] != "resolved":
+                continue
+            try:
+                record = self.service.report_assessment_status(row["id"])
+                identity = _read(self.root / record["packet"]).get("record_identity", {})
+                if (
+                    record["current_report_unchanged"]
+                    and identity.get("source_report") == str(source.relative_to(self.root))
+                    and identity.get("protocol_sha256") == self.service.manifest.get("protocol_sha256")
+                    and identity.get("records") == self.service.report_record_identity()
+                ):
+                    return row["id"]
+            except (OSError, KeyError, ValueError):
+                continue
+        return None
+
     def _draft_report(self, prompt, seconds):
         """Harvest asynchronous analysis and wake its author within one draft allowance."""
         until = min(self.state["deadline"] - 5, time.time() + seconds)
@@ -417,6 +441,11 @@ class ResearchFinalization:
                 for n in tree["nodes"]
                 if n["id"] != "root" and n["status"] != "closed"
             ]
+            if tree.get("reflections"):
+                open_questions.append(tree["reflections"][-1]["next_question"])
+            open_questions.extend(
+                row["next_test"][:2400] for row in tree.get("review_feedback", []) if row.get("next_test")
+            )
             summary = (
                 "The compute window ended. See the recorded observations and independent reviews."
             )
@@ -446,7 +475,7 @@ class ResearchFinalization:
                         "The investigator did not submit a separate interpretation before "
                         "this cutoff. Only reviewed claims have scientific dispositions."
                     ],
-                    "open_questions": open_questions[:32] or [tree["goal"][:2400]],
+                    "open_questions": list(dict.fromkeys(open_questions))[:32] or [tree["goal"][:2400]],
                 },
             )
 
@@ -517,7 +546,12 @@ class ResearchFinalization:
                     "include its scope, rival prediction, falsifier and evidence references. "
                     "Do not present an untested mechanism or unverified priority as a discovery."
                 )
-            self._draft_report(prompt, budget * 0.4)
+            reviewed_draft = self._reviewed_exploration_draft() if exploration else None
+            if reviewed_draft:
+                # The prose is reusable. Only the fresh review below can accept this handoff.
+                self.event("report_draft_retained", previous_report=reviewed_draft)
+            else:
+                self._draft_report(prompt, budget * 0.4)
             self.service.cancel_active()
             if self.boundary():
                 return
