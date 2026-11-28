@@ -1105,7 +1105,17 @@ dialog footer { justify-content: flex-end; gap: 8px; padding-top: 3px; }
 #guidance-details summary, .review-detail summary { cursor: pointer; font-size: 13px; }
 #guidance-details[open] { max-height: 250px; overflow-y: auto; }
 .review-detail { margin-top: 8px; }
-#study-route { max-width: 100%; white-space: normal; }
+.heading-meta { flex-wrap: wrap; font-family: inherit; }
+.heading-meta #study-mode { color: var(--muted); }
+.study-identifiers summary { cursor: pointer; }
+.study-identifiers[open] { flex-basis: 100%; min-width: 0; }
+.study-identifiers dl {
+  display: grid; grid-template-columns: fit-content(42%) minmax(0, 1fr);
+  gap: 4px 12px; margin: 7px 0 0; align-items: baseline;
+}
+.study-identifiers dt, .study-identifiers dd { margin: 0; }
+.study-identifiers dd { color: var(--text); overflow-wrap: anywhere; user-select: text; }
+#campaign-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 /* v0.8 viewing-first monitor: one calm top bar, inapplicable controls hidden,
    and a readable study title instead of a page-filling headline. */

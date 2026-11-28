@@ -827,6 +827,50 @@ def test_monitor_preserves_raw_english_status_tokens(language_site, language_pag
     ) == "budget exhausted"
 
 
+def test_mobile_study_heading_preserves_identity_and_localizes_routes(language_site, language_page):
+    base, _, campaign = language_site
+    page, expect = language_page
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base + f"/monitor?campaign={campaign}")
+    expect(page.locator("#root-hypothesis")).to_have_text("Untranslated scientific hypothesis")
+    raw_id = "directed-exploration-pendulum-branches-20261128"
+    page.evaluate("""id => {
+        state.pollInFlight = true;
+        const d=state.snapshot;
+        d.display_name='A friendly title';
+        d.snapshot.identity.campaign_id=id;
+        d.engine={...d.engine, name:'unknown', model:'unknown', mode:'minimal',
+            execution_backend:'process-cooperative', status:'budget_exhausted'};
+        d.snapshot.current_action={iteration:1, description:'budget exhausted', pending:false};
+        renderSnapshot(true);
+    }""", raw_id)
+    details = page.locator(".study-identifiers")
+    expect(page.locator("#campaign-id")).not_to_be_visible()
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(page.locator("#current-action strong")).to_have_text("预算已耗尽")
+    expect(page.locator("#study-mode")).to_have_text("精简研究")
+    expect(page.locator(".heading-meta")).not_to_contain_text("unknown")
+    assert page.locator(".heading-meta").bounding_box()["height"] < 45
+    details.locator("summary").click()
+    expect(page.locator("#study-name")).to_have_text("A friendly title")
+    expect(page.locator("#campaign-id")).to_have_text(raw_id)
+    expect(page.locator("#study-route")).to_have_text("本地进程")
+    page.evaluate("SimjectureI18n.setLanguage('en')")
+    expect(page.locator("#study-route")).to_have_text("Local process")
+    expect(page.locator("#current-action strong")).to_have_text("budget exhausted")
+    expect(details).to_have_attribute("open", "")
+    page.evaluate("""() => {
+        state.snapshot.engine.model='Unknown science model v2';
+        state.snapshot.snapshot.current_action.description='budget exhausted in experiment X';
+        renderStudyRoute({...state.snapshot, exploration:{nodes:[]}});
+        renderCurrentAction(state.snapshot.snapshot);
+    }""")
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(page.locator("#study-mode")).to_have_text("自主探索")
+    expect(page.locator("#study-route")).to_contain_text("Unknown science model v2")
+    expect(page.locator("#current-action strong")).to_have_text("budget exhausted in experiment X")
+
+
 def test_dynamic_fallbacks_and_evidence_badges_preserve_raw_records(language_site, language_page):
     base, _, campaign = language_site
     page, expect = language_page

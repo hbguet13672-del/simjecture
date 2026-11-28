@@ -61,8 +61,15 @@
             <div>
               <div class="heading-meta">
                 <span class="status-badge" id="campaign-status">—</span>
-                <span id="campaign-id">—</span>
-                <span class="status-badge" id="study-route">—</span>
+                <span id="study-mode" hidden></span>
+                <details class="study-identifiers">
+                  <summary data-i18n="ui.study-details">Study details</summary>
+                  <dl>
+                    <dt id="study-name-label" hidden data-i18n="monitor.studyName">Study name</dt><dd id="study-name" hidden></dd>
+                    <dt data-i18n="ui.campaign-id">Campaign ID</dt><dd id="campaign-id">—</dd>
+                    <dt id="study-route-label" data-i18n="monitor.executionRoute">Execution route</dt><dd id="study-route">—</dd>
+                  </dl>
+                </details>
               </div>
               <h1 id="root-hypothesis" data-i18n="ui.loading-campaign">Loading campaign…</h1>
               <details id="guidance-details"><summary data-i18n="ui.operational-guidance">Operational guidance</summary><p id="campaign-instruction" hidden></p></details>

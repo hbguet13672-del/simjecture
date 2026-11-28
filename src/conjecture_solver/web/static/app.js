@@ -336,7 +336,8 @@ function renderSnapshot(force) {
   const execution = snapshot.execution_status;
   const displayStatus = execution === "terminal" ? snapshot.phase : execution;
   setBadge(ui["campaign-status"], displayStatus, displayStatus);
-  SimjectureI18n.bindText(ui["campaign-id"], () => (data.display_name || snapshot.identity.campaign_id) || SimjectureI18n.t("ui.unnamed-campaign"));
+  renderStudyRoute(data);
+  SimjectureI18n.bindText(ui["campaign-id"], () => snapshot.identity.campaign_id || state.selectedCampaign || SimjectureI18n.t("ui.unnamed-campaign"));
   renderMarkdown(
     ui["root-hypothesis"],
     window.ExplorationTree.demoCopy(data.exploration, snapshot.identity.hypothesis)
@@ -502,9 +503,11 @@ function renderCurrentAction(snapshot) {
       ? SimjectureI18n.message("ui.current-job", {p0: snapshot.current_action.durable_job_id.slice(0, 12), p1: wait})
       : SimjectureI18n.live(() => SimjectureI18n.t("ui.iteration-2", {p0: snapshot.current_action.iteration}));
     SimjectureI18n.bindText(label, () => SimjectureI18n.t("ui.current-action", {p0: job}));
-    const description = snapshot.current_action.description === state.snapshot?.engine?.status
-      ? SimjectureI18n.live(() => SimjectureI18n.label(snapshot.current_action.description))
-      : snapshot.current_action.description;
+    const recorded = snapshot.current_action.description;
+    const status = state.snapshot?.engine?.status;
+    const description = status && (recorded === status || recorded === status.replaceAll("_", " "))
+      ? SimjectureI18n.live(() => SimjectureI18n.label(status, recorded))
+      : recorded;
     renderMarkdown(value, description, { inline: true });
     SimjectureI18n.attribute(value, "title", () => markdownPlainText(String(description)));
     return;
@@ -1647,6 +1650,33 @@ function renderExecutionConsole(container, item) {
   container.append(element("pre", "console-output", output));
 }
 
+function renderStudyRoute(data) {
+  const engine = data.engine || {};
+  const name = document.getElementById("study-name");
+  name.hidden = !data.display_name || data.display_name === data.snapshot.identity.campaign_id;
+  document.getElementById("study-name-label").hidden = name.hidden;
+  SimjectureI18n.content(name, data.display_name || "");
+  const route = document.getElementById("study-route");
+  const knownRoute = value => value && value !== "unknown";
+  const available = [engine.name, engine.model, engine.execution_backend].filter(knownRoute);
+  route.hidden = !available.length;
+  document.getElementById("study-route-label").hidden = route.hidden;
+  SimjectureI18n.bindText(route, () => {
+    const names = {"process-cooperative": "monitor.localProcess", "proot-cooperative": "monitor.prootProcess",
+      builtin: "monitor.builtinEngine", native: "monitor.nativeEngine"};
+    const translated = value => Object.hasOwn(names, value) ? SimjectureI18n.t(names[value]) : value;
+    const provider = [
+      knownRoute(engine.name) && translated(engine.name),
+      knownRoute(engine.model) && engine.model,
+    ].filter(Boolean).join(" / ");
+    return [provider, knownRoute(engine.execution_backend) && translated(engine.execution_backend)].filter(Boolean).join(" · ");
+  });
+  const mode = document.getElementById("study-mode");
+  mode.hidden = !data.exploration && !knownRoute(engine.mode);
+  SimjectureI18n.bindText(mode, () => data.exploration ? SimjectureI18n.t("workspace.explore.option")
+    : engine.mode === "minimal" ? SimjectureI18n.t("monitor.minimalMode") : engine.mode || "");
+}
+
 function renderResearchTrace() {
   const panel = ui["research-trace"];
   const usagePanel = ui["token-breakdown"];
@@ -1655,8 +1685,6 @@ function renderResearchTrace() {
   if (!state.snapshot) return;
   const snapshot = state.snapshot.snapshot;
   const engine = state.snapshot.engine || {};
-  const route = document.getElementById("study-route");
-  if (route) SimjectureI18n.content(route, `${engine.mode || "legacy"} · ${engine.name || "native"}${engine.model ? " / " + engine.model : ""}${engine.execution_backend ? " · " + engine.execution_backend : ""}`);
   const usage = engine.name === "dsh"
     ? {
         prompt_tokens: engine.token_usage?.input_tokens,
