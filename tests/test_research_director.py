@@ -55,6 +55,11 @@ def test_early_handoff_triggers_native_director_and_routes_verdict(tmp_path, mon
     def launch(directory, prompt, **kwargs):
         assert kwargs["judge"] and kwargs["director"]
         assert request["id"] in prompt and source in prompt
+        from conjecture_solver.review_assets import read_asset
+
+        packet = json.loads((directory / "packet.json").read_text())
+        frozen_input = packet["handoff_readable_sources"]["track.json"]
+        assert read_asset(service.root, frozen_input["sha256"])["content"] == "[1,2,3]"
         verdict = dict(
             decision="continue",
             rationale="Reviewed the trajectory and its scope.",
