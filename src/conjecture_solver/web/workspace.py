@@ -1569,6 +1569,8 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     "hours", continuation.get("hours", 1)
                 ),
                 guidance=continuation.get("guidance", ""),
+                constraints=continuation.get("constraints", ""),
+                completion_policy=continuation.get("completion_policy", "answer"),
                 authority=(
                     "Historical context. Worker notes are unreviewed. "
                     "Inspect receipts before making claims; never edit or resume the parent."
@@ -1620,6 +1622,12 @@ class Workspace(MachineWorkspace, ProjectCollections):
         if approach not in {"direct", "agent"}:
             raise ValueError("Choose direct or agent preparation")
         guidance = text(payload, "guidance", 8000)
+        policy = payload.get("completion_policy", "answer")
+        if policy not in {"answer", "repair", "explore"}:
+            raise ValueError("Unknown continuation completion policy")
+        scope = text(payload, "constraints", 8000)
+        if policy == "explore" and not guidance:
+            raise ValueError("Provide a research direction for autonomous exploration")
         if not guidance and approach == "direct":
             raise ValueError("Describe what the next phase should investigate")
         hours = float(payload.get("hours", 1))
@@ -1654,21 +1662,26 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     "campaign": payload["campaign"],
                     "files": files,
                     "guidance": guidance,
+                    "completion_policy": policy,
+                    "constraints": scope,
                     "hours": hours,
                     "capability_directory": info.get("capabilities") or "",
                     "allow_solver_development": info.get("allow_solver_development"),
                     **({"machine_ids": machine_ids} if machine_ids else {}),
                 },
                 brief={
-                    "question": info["hypothesis"],
+                    "question": guidance if policy == "explore" else info["hypothesis"],
                     "success_criteria": (
+                        "Deliver evidence-linked research questions, tested directions "
+                        "and reviewed results."
+                        if policy == "explore" else
                         "Resolve the stated follow-up with fresh prospective tests, "
                         "counterexamples and independent review. Preserve prior result "
                         "limitations."
                     ),
-                    "constraints": guidance,
+                    "constraints": scope if policy == "explore" else guidance,
                     "hours": hours,
-                    "completion_policy": "answer",
+                    "completion_policy": policy,
                     "allow_solver_development": info.get("allow_solver_development")
                     if info.get("allow_solver_development") is not None else True,
                     "capability_directory": info.get("capabilities") or "",
@@ -1850,7 +1863,6 @@ class Workspace(MachineWorkspace, ProjectCollections):
         brief["hours"] = float(payload.get("hours", 1))
         if not 0.01 <= brief["hours"] <= 168:
             raise ValueError("Choose a budget between 0.01 and 168 hours")
-        brief["completion_policy"] = payload.get("completion_policy", "answer")
         brief["capability_directory"] = text(payload, "capability_directory", 4096)
         requested_machines = payload.get("machine_ids")
         requested_development = payload.get("allow_solver_development")
@@ -1870,8 +1882,6 @@ class Workspace(MachineWorkspace, ProjectCollections):
         if instrument:
             self._instrument_path(instrument)  # Validate the scientific requirement.
             brief["instrument"] = instrument
-        if brief["completion_policy"] not in {"answer", "repair"}:
-            raise ValueError("Choose answer or repair completion")
         if not brief["question"] or not brief["success_criteria"]:
             raise ValueError("Specify the question and what evidence will answer it")
         with self.lock():
@@ -1892,6 +1902,10 @@ class Workspace(MachineWorkspace, ProjectCollections):
             ):
                 brief["machine_ids"] = project["continuation_draft"]["machine_ids"]
             prior = project.get("brief") or project.get("continuation_draft") or {}
+            policy = payload.get("completion_policy", prior.get("completion_policy", "answer"))
+            if policy not in {"answer", "repair", "explore"}:
+                raise ValueError("Choose answer, repair or explore completion")
+            brief["completion_policy"] = policy
             if "capability_directory" not in payload:
                 brief["capability_directory"] = prior.get("capability_directory", "auto")
             if not instrument and prior.get("instrument") and brief["capability_directory"]:

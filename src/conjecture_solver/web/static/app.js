@@ -302,6 +302,22 @@ function renderSnapshot(force) {
   ui["empty-state"].hidden = true;
   ui.dashboard.hidden = false;
   renderStudyNavigation(data);
+  const exploration = document.getElementById("monitor-exploration");
+  exploration.hidden = !data.exploration;
+  if (data.exploration) {
+    const canGuide = state.allowMutations && data.engine?.remaining_seconds > 0
+      && !["completed", "cancelled", "budget_exhausted"].includes(data.engine.status);
+    window.ExplorationTree.render(exploration, data.exploration, {
+      key: data.campaign,
+      onGuide: canGuide ? node => {
+        const url = new URL(document.getElementById("steer-study-link").href);
+        url.searchParams.set("direction", node.id);
+        location.assign(url);
+      } : null,
+    });
+  } else {
+    exploration.replaceChildren();
+  }
 
   const execution = snapshot.execution_status;
   const displayStatus = execution === "terminal" ? snapshot.phase : execution;
@@ -1996,9 +2012,20 @@ function setTab(name) {
   ui["conclusion-panel"].hidden = name !== "conclusion";
 }
 
+function renderLaunchPolicy() {
+  const exploring = document.getElementById("launch-policy").value === "explore";
+  SimjectureI18n.text(document.getElementById("launch-direction-label"),
+    exploring ? "workspace.explore.direction" : "ui.root-hypothesis");
+  const field = ui["new-run-form"].elements.hypothesis;
+  SimjectureI18n.attribute(field, "placeholder", () => exploring
+    ? SimjectureI18n.t("workspace.explore.directionHint") : SimjectureI18n.t("ui.state-one-falsifiable-scientific-hypothesis"));
+}
+document.getElementById("launch-policy").addEventListener("change", renderLaunchPolicy);
+
 function openNewRunDialog() {
   if (!state.allowMutations) return;
   ui["new-run-error"].hidden = true;
+  renderLaunchPolicy();
   ui["new-run-dialog"].showModal();
   ui["new-run-form"].elements.hypothesis.focus();
 }
@@ -2017,6 +2044,7 @@ async function launchCampaign(event) {
     execution_backend: form.get("execution_backend") || "bubblewrap",
     capability_directory: form.get("capability_directory") || null,
     hypothesis: form.get("hypothesis"),
+    completion_policy: form.get("completion_policy") || "repair",
     instruction: form.get("instruction") || null,
     campaign_id: form.get("campaign_id") || null,
     max_wall_seconds: Number(form.get("max_wall_seconds")),

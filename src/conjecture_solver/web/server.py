@@ -61,6 +61,8 @@ STATIC_ASSETS = frozenset(
         "workspace-composer.css",
         "workspace-composer.js",
         "study-navigation.js",
+        "exploration-tree.js",
+        "exploration-tree.css",
         "study-budget.js",
         "scientific-harness.js",
         "brand/simjecture-lockup-light.svg",
@@ -625,7 +627,13 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 from ..research_continuation import submit
 
                 root = self.server.application.resolve_campaign(payload.get("campaign"))
-                result = submit(root, payload.get("message"), key=payload.get("request_key"))
+                result = submit(
+                    root,
+                    payload.get("message"),
+                    key=payload.get("request_key"),
+                    mode=payload.get("mode", "advisory"),
+                    direction=payload.get("direction"),
+                )
             elif endpoint == "extend-study":
                 result = self.server.application.extend_study(payload.get("campaign"), payload)
             elif endpoint == "study-limits":

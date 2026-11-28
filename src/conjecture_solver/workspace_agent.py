@@ -605,6 +605,70 @@ def agent_tools(
         )
 
     tools = [read_file, write_file, terminal, fetch_page, read_skill]
+    research_dir = root.resolve()
+    manifest_path = research_dir.parent / "research.json"
+    if (
+        project is None
+        and workspace is None
+        and research_dir.name == "research"
+        and manifest_path.is_file()
+        and json.loads(manifest_path.read_text()).get("completion_policy") == "explore"
+    ):
+        from .research_service import Lab
+
+        lab = Lab(research_dir.parent)
+
+        @tool
+        def research_direction(action: str, inputs: dict) -> str:
+            """Work directly on the scientific exploration tree. Use schema to inspect an action.
+
+            Args:
+                action: schema, tree, propose, select, measure, observe, reflect,
+                    respond_intervention, or deliver.
+                inputs: Actual action fields. For schema use {"action":"propose"} to inspect
+                    only that operation. For measure use experiment and metrics mapping names
+                    to [output, JSON path]. For tree use {}. Selection returns the frozen plan.
+            """
+            if action == "measure":
+                if set(inputs) != {"experiment", "metrics"}:
+                    raise ValueError("Provide experiment and metrics for this measurement")
+                return json.dumps(lab.compare([inputs["experiment"]], inputs["metrics"]))
+            if action == "schema" and set(inputs) == {"action"}:
+                schema = lab.explore("schema")["actions"]
+                if inputs["action"] not in schema:
+                    raise ValueError("Available actions: " + ", ".join(sorted(schema)))
+                return json.dumps(schema[inputs["action"]], ensure_ascii=False)
+            return json.dumps(lab.explore(action, inputs), ensure_ascii=False)
+
+        @tool
+        def run_direction_probe(
+            direction: str, source: str, args: list[str], outputs: list[str], timeout: float
+        ) -> str:
+            """Run an existing study program under the active direction. Returns a native receipt.
+
+            Args:
+                direction: The selected direction ID from the tree.
+                source: Study-relative program file name.
+                args: Program arguments, as strings.
+                outputs: Result files that the program will write.
+                timeout: Wall seconds allowed for this execution.
+            """
+            tree = lab.explore("tree")
+            if tree["active"] != direction or not tree["plan"]:
+                raise ValueError("Select this direction before running its test")
+            node = next(node for node in tree["nodes"] if node["id"] == direction)
+            claim = node["claim_id"]
+            result = lab.run(
+                source,
+                args=args,
+                outputs=outputs,
+                timeout=timeout,
+                plan=tree["plan"],
+                commitment=claim if claim != "root" else None,
+            )
+            return json.dumps(result, ensure_ascii=False)
+
+        tools.extend((research_direction, run_direction_probe))
     if project is not None and workspace is not None:
 
         @tool
@@ -691,7 +755,7 @@ def agent_tools(
             success_criteria: str,
             constraints: str,
             hours: float = 1,
-            completion_policy: str = "answer",
+            completion_policy: str | None = None,
             instrument: str = "",
             inherited_files: list[str] | None = None,
             machine_ids: list[str] | None = None,
@@ -707,7 +771,8 @@ def agent_tools(
                 success_criteria: Measurements, evidence and counterexamples that answer it.
                 constraints: Fixed assumptions, allowed changes and required tools or inputs.
                 hours: Requested wall-time budget, between 0.01 and 168 hours.
-                completion_policy: answer accepts a negative result; repair seeks a tested repair.
+                completion_policy: answer accepts a negative result; repair seeks a tested repair;
+                    explore investigates a bounded scientific objective.
                 instrument: Optional required installed solver, e.g. warpx-cpu.
                     Available tools remain automatic unless explicitly restricted.
                 inherited_files: Parent research-relative paths for a continuation.
@@ -727,7 +792,7 @@ def agent_tools(
                     success_criteria=success_criteria,
                     constraints=constraints,
                     hours=hours,
-                    completion_policy=completion_policy,
+                    **({"completion_policy": completion_policy} if completion_policy else {}),
                     instrument=instrument,
                     inherited_files=inherited_files,
                     machine_ids=machine_ids,
@@ -866,7 +931,8 @@ def agent_tools(
                 success_criteria: Measurements and controls required to answer it.
                 constraints: Fixed assumptions or required tools.
                 minutes: Wall-clock budget in minutes (1 to 60, default 15).
-                completion_policy: answer accepts a negative result; repair seeks a tested repair.
+                completion_policy: answer accepts a negative result; repair seeks a tested repair;
+                    explore investigates a bounded scientific objective.
                 instrument: Optional required installed solver capability ID.
                 input_files: Optional project-relative input files to copy; omit for all.
                 wait: Wait for completion and return the self-contained study summary.
@@ -1304,7 +1370,8 @@ def run_agent(
             "to deliver this turn's reply, including tentative ideas and open questions "
             "when exploring. For execution requests, deliver the result or a concrete blocker. "
             "For interactive requests return after doing the requested task. For autonomous "
-            "research follow the supplied research service guide and hand off for reviews. "
+            "research follow the study instructions, consult the full guide as needed, "
+            "and hand off for reviews. "
             "Use draft_study when the user wants a study brief and the proposal is ready. "
             "For interactive simulations, prefer run_simulation so the user can follow live "
             "progress while continuing the conversation. Files belong to this conversation; "
@@ -1433,7 +1500,7 @@ def run_external(prompt, root, config, turn, workspace=None, *, wall_seconds=Non
         "\nWhen the user wants a study brief and the proposal is ready, write a JSON object "
         "to STUDY_BRIEF.json in "
         "the project files directory, with question, success_criteria, constraints, "
-        "hours (0.01 to 168), completion_policy ('answer' or 'repair'). "
+        "hours (0.01 to 168), completion_policy ('answer', 'repair' or 'explore'). "
         "question must be a text string; success_criteria and constraints may be "
         "text strings or lists of text strings, joined with blank lines on import. "
         "Each text field must fit within 20,000 characters after joining. This prepares "
@@ -1682,9 +1749,7 @@ def main(argv=None):
                 workspace,
                 wall_seconds=args.wall_seconds,
             )
-            after_brief = (
-                brief.read_bytes() if brief.is_file() and not brief.is_symlink() else None
-            )
+            after_brief = brief.read_bytes() if brief.is_file() and not brief.is_symlink() else None
             if workspace and after_brief is not None and after_brief != before_brief:
                 _, note = _save_brief_with_inherited_fallback(
                     workspace, args.project, json.loads(after_brief.decode())

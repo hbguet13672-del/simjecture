@@ -16,12 +16,13 @@ from conjecture_solver.research_service import ResearchService, put
 from conjecture_solver.research_supervisor import ResearchSupervisor
 
 
-def fixture(tmp_path):
+def fixture(tmp_path, completion_policy="repair"):
     s = ResearchService.create(
         tmp_path / "study",
         "Original unchanged question",
         wall_seconds=600,
         report_reserve_seconds=200,
+        completion_policy=completion_policy,
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text("Inspect the results and report what they establish.")
@@ -498,3 +499,159 @@ def test_report_timeout_uses_remaining_budget_for_one_retry(tmp_path, monkeypatc
     assert calls == [False, True, True]
     assert sup.service.status()["finalization"]["report_status"] == "reviewed"
     assert not sup.service.status()["completed"]
+
+
+def test_exploration_deadline_delivers_only_the_bound_reviewed_report(tmp_path, monkeypatch):
+    from conjecture_solver.research_continuation import deliver, submit
+    from conjecture_solver.research_service import Lab
+    from tests.test_autonomous_exploration import handoff
+
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    service = supervisor.service
+    lab = Lab(service.root)
+    assert lab.explore()["phase"] == "formulate"
+    assert "lab.explore('schema')" in supervisor.prompt()
+    assert not supervisor.finalization_due()
+    assert "exploration" in supervisor.director_packet()
+    assert "director_review_needed" in supervisor.director_prompt(supervisor.director_packet())
+    # Before handoff an accepted report cannot close exploration.
+    (service.work / "RESULTS.md").write_text("No experiment has yet resolved the target.")
+    prior = service.assess_report()
+    prior.update(
+        status="resolved", assessment={"decision": "accepted", "summary": "Bounded", "issues": []}
+    )
+    put(service.root / "report_requests" / (prior["id"] + ".json"), prior)
+    assert not service.status()["completed"]
+
+    # Emulate the protected cutoff; do not charge time or query any model.
+    def launch(directory, prompt, judge=False):
+        if judge:
+            assert "REPORT" in prompt
+            answer(directory)
+        else:
+            assert "lab.explore('deliver'" in prompt
+        return 0
+
+    monkeypatch.setattr(supervisor, "launch", launch)
+    supervisor.finalize_report()
+    status = service.status()
+    assert status["completed"] and not status["scientific_completed"]
+    assert status["original_disposition"] == "unresolved" and not status["reviews"]
+    assert status["exploration"]["delivery"]["status"] == "no_verified_evidence"
+    assert status["exploration"]["delivery"]["report_review"]["status"] == "accepted"
+    assert "interpretation" in status["exploration"]["delivery"]["limitations"][0]
+    # A report with unchanged bytes still needs a new assessment after operator guidance.
+    submit(service.root, "Disclose the timing precision before using the null result.")
+    assert not service.status()["completed"]
+    deliver(service)
+    assert not service.status()["completed"]
+    with pytest.raises(ValueError):
+        lab.explore("deliver", handoff())
+
+
+def test_explore_manual_handoff_starts_protected_reporting_early(tmp_path):
+    from tests.test_autonomous_exploration import handoff
+
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    supervisor.service.explore("deliver", handoff())
+    assert supervisor.finalization_due()
+    assert not supervisor.service.status()["completed"]
+
+
+def test_current_exploration_report_seals_before_late_steering(tmp_path):
+    from conjecture_solver.research_continuation import submit
+    from tests.test_autonomous_exploration import handoff
+
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    s = supervisor.service
+    s.explore("deliver", handoff())
+    (s.work / "RESULTS.md").write_text("No verified experiment or theory; retain the target.")
+    request = s.assess_report()
+    request.update(
+        status="resolved", resolved_at=time.time(),
+        assessment={"decision": "accepted", "summary": "Bounded report", "issues": []},
+    )
+    put(s.root / "report_requests" / (request["id"] + ".json"), request)
+    assert supervisor.publish_completion(s.status())
+    assert s.campaign_closeout()["report_id"] == request["id"]
+    assert s.campaign_closeout()["report_sha256"] == request["report_sha256"]
+    with pytest.raises(ValueError, match="ended"):
+        submit(s.root, "This should become a separate continuation.")
+    assert supervisor.state["status"] == "completed"
+
+
+def test_cutoff_exposes_unanswered_directive_and_requires_new_frozen_packet(tmp_path):
+    from conjecture_solver.research_continuation import deliver, submit
+    from tests.test_autonomous_exploration import handoff
+
+    s = fixture(tmp_path, completion_policy="explore").service
+    s.explore("deliver", handoff())
+    intervention = submit(s.root, "Specify grid resolution.", mode="intervention", direction="root")
+    deliver(s)
+    (s.work / "RESULTS.md").write_text("An operator request for grid resolution is still open.")
+    _, early = s.freeze_report()
+    assert not s.exploration_report_current(early)
+    s.manifest["finalization_policy"]["compute_deadline"] = time.time() - 1
+    put(s.root / "research.json", s.manifest)
+    assert not s.exploration_report_current(early)
+    _, bounded = s.freeze_report()
+    assert bounded["record_identity"]["unanswered_at_cutoff"] == [intervention["id"]]
+    assert s.exploration_report_current(bounded)
+    assert not s.status()["completed"]
+
+
+def test_exhausted_resume_preserves_unreviewed_handoff_without_agent(tmp_path, monkeypatch):
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    s = supervisor.service
+    s.manifest["deadline"] = time.time() - 1
+    put(s.root / "research.json", s.manifest)
+    supervisor.state["deadline"] = s.manifest["deadline"]
+    monkeypatch.setattr(supervisor, "launch", lambda *a, **kw: pytest.fail("Budget is exhausted"))
+    assert supervisor.run() == 124
+    status = s.status()
+    assert status["exploration"]["delivery"]["status"] == "no_verified_evidence"
+    assert not status["completed"] and not status["scientific_completed"]
+
+
+def test_early_exploration_review_does_not_consume_later_cutoff_review(tmp_path, monkeypatch):
+    from conjecture_solver.research_continuation import submit
+    from tests.test_autonomous_exploration import handoff
+
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    s = supervisor.service
+    s.explore("deliver", handoff())
+    calls = []
+
+    def launch(directory, prompt, judge=False):
+        calls.append(judge)
+        if judge:
+            answer(directory)
+        else:
+            (s.work / "RESULTS.md").write_text("Bounded empty exploration, no evidence available.")
+        return 0
+
+    monkeypatch.setattr(supervisor, "launch", launch)
+    supervisor.finalize_report()
+    assert s.status()["completed"]
+    submit(s.root, "Mark unresolved precision.", mode="intervention", direction="root")
+    assert not s.status()["completed"]
+    s.manifest["finalization_policy"]["compute_deadline"] = time.time() - 1
+    put(s.root / "research.json", s.manifest)
+    supervisor.finalize_report()
+    assert s.status()["completed"] and s.status()["finalization"]["trigger"] == "cutoff"
+    supervisor.finalize_report()
+    assert calls == [False, True, False, True]
+
+
+def test_exploration_first_turn_uses_native_tools_and_retains_full_scientific_guide(tmp_path):
+    supervisor = fixture(tmp_path, completion_policy="explore")
+    supervisor.args.backend = "builtin"
+    prompt = supervisor.prompt()
+    guide = (supervisor.service.work / "RESEARCH_GUIDE.md").read_text()
+    assert "Your first action is propose" in prompt
+    assert "research_direction(action, inputs)" in prompt and "run_direction_probe(" in prompt
+    assert "lab.commit(" in guide and "lab.review(" in guide and "lab.assess_report(" in guide
+    assert supervisor.service.manifest["operator_protocol"] in prompt
+    assert len(prompt) < len(guide) / 3
+    supervisor.state["worker_cursor"] = "resumed"
+    assert "Current research state" in supervisor.prompt()

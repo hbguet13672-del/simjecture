@@ -1,0 +1,258 @@
+"""Real local exploration UI, without model credentials or provider calls."""
+
+import os
+import threading
+import time
+
+import pytest
+
+from conjecture_solver.autonomous_exploration import exploration_checkpoint
+from conjecture_solver.research_continuation import deliver, steering
+from conjecture_solver.research_service import put
+from conjecture_solver.web.application import SimjectureWebApplication
+from conjecture_solver.web.server import create_server
+from conjecture_solver.web.workspace import load
+from tests.test_autonomous_exploration import direction, handoff, invoke, receipt
+from tests.test_autonomous_exploration import study as exploration_study
+
+
+@pytest.fixture
+def study(tmp_path):
+    return exploration_study.__wrapped__(tmp_path)
+
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    cli = tmp_path / "codex"
+    cli.write_text("#!/bin/sh\nexit 42\n")
+    cli.chmod(0o755)
+    monkeypatch.setenv("PATH", str(tmp_path) + os.pathsep + os.environ["PATH"])
+    app = SimjectureWebApplication(runs_root=tmp_path / "runs", scan_roots=(tmp_path,))
+    project = app.workspace.create(
+        {"name": "Transport study", "agent": {"backend": "codex", "model": "gpt-6.2-astra"}}
+    )
+    requests = []
+
+    def capture(request, **kwargs):
+        requests.append(request)
+        raise ValueError("Browser test captured launch parameters before starting a model")
+
+    monkeypatch.setattr("conjecture_solver.study_launch.materialize_native", capture)
+    monkeypatch.setattr("conjecture_solver.web.application.materialize_operator_input", capture)
+    server = create_server(app, port=0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}", app, project["id"], requests
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+@pytest.fixture
+def ui():
+    playwright = pytest.importorskip("playwright.sync_api")
+    with playwright.sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1440, "height": 960})
+        page.set_default_timeout(10000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            yield page, playwright.expect
+            assert not errors
+        finally:
+            browser.close()
+
+
+def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
+    base, app, project, captured = site
+    page, expect = ui
+    page.goto(f"{base}/workspace#project={project}&view=autonomous")
+    page.locator("#prepare-exploration").click()
+    expect(page.locator("#brief-policy")).to_have_value("explore")
+    expect(page.locator('label[for="brief-question"]')).to_have_text("Research direction")
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(page.locator('label[for="brief-question"]')).to_have_text("研究方向")
+    fields = {
+        "question": "Explore which diffusion signatures a sensor can distinguish.",
+        "criteria": "Deliver two distinguishable predictions and their measured amplitudes.",
+        "constraints": "Use periodic grids and hold diffusivity fixed.",
+    }
+    for field, value in fields.items():
+        page.locator("#brief-" + field).fill(value)
+    with page.expect_response(lambda r: "/api/workspace/brief" in r.url) as saved:
+        page.locator("#save-brief").click()
+    assert saved.value.ok
+    page.reload()
+    expect(page.locator("#prepared-question")).to_have_text(fields["question"])
+    assert app.workspace.project(project)["brief"]["completion_policy"] == "explore"
+    with page.expect_response(lambda r: "/api/workspace/launch" in r.url):
+        page.locator("#start-prepared-study").click()
+    assert len(captured) == 1
+    assert captured[0].completion_policy == "explore"
+    assert captured[0].hypothesis == fields["question"]
+    assert fields["constraints"] in captured[0].instruction
+    assert fields["criteria"] in captured[0].instruction
+
+
+def test_monitor_form_selects_exploration(site, ui):
+    base, _, _, captured = site
+    page, expect = ui
+    page.goto(base + "/monitor")
+    page.locator("#new-run-button").click()
+    form = page.locator("#new-run-form")
+    expect(form.locator("#launch-policy")).to_have_value("repair")
+    form.locator("#launch-policy").select_option("explore")
+    form.locator('[name="backend"]').select_option("codex")
+    form.locator('[name="model"]').fill("gpt-6.2-astra")
+    form.locator('[name="hypothesis"]').fill("Explore observable diffusion signatures.")
+    form.locator('[name="instruction"]').fill("Compare time-resolved profiles on periodic grids.")
+    form.locator('[name="campaign_id"]').fill("explore-monitor")
+    with page.expect_response(lambda r: "/api/campaigns" in r.url and r.request.method == "POST"):
+        form.locator("#launch-button").click()
+    assert len(captured) == 1
+    assert captured[0].completion_policy == "explore"
+
+
+def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, study):
+    base, app, project, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    project_path = app.workspace.directory(project) / "project.json"
+    record = load(project_path)
+    record.update(
+        brief_launched=token,
+        studies=[
+            dict(
+                campaign=token,
+                campaign_id="diffusion",
+                question=study.manifest["hypothesis"],
+                path=str(study.root),
+            )
+        ],
+    )
+    put(project_path, record)
+    (study.root / "supervisor").mkdir(exist_ok=True)
+    put(study.root / "supervisor/state.json", {"status": "paused", "deadline": time.time() + 360})
+    page.goto(f"{base}/workspace#project={project}&view=autonomous&study={token}")
+    tree = page.locator("#study-runs .exploration-tree")
+    expect(tree.locator("[data-exploration-node]")).to_have_count(1)
+    proposal = direction("initial", metrics={"mode_amplitude": ["result.json", "amplitude"]})
+    invoke(study, "propose", directions=[proposal])
+    branch = tree.locator('[data-exploration-node="initial"]')
+    expect(branch).to_be_visible(timeout=15000)
+    branch.locator("summary").click()
+    branch.get_by_role("button", name="Guide this direction").click()
+    dialog = page.locator(".research-action-dialog")
+    guidance = "Keep the baseline sensor unchanged."
+    dialog.get_by_label("Guidance for the agent").fill(guidance)
+    with page.expect_response(lambda r: "/api/workspace/steer-study" in r.url) as submitted:
+        dialog.get_by_role("button", name="Send guidance").click()
+    assert submitted.value.ok
+    instruction = steering(study.root)[0]
+    assert (instruction["kind"], instruction["direction"], instruction["message"]) == (
+        "intervention",
+        "initial",
+        guidance,
+    )
+    deliver(study)
+    exploration_checkpoint(study)
+    ack = branch.locator("[data-intervention]")
+    expect(ack).to_contain_text("Pending", timeout=15000)
+    invoke(
+        study,
+        "respond_intervention",
+        intervention=instruction["id"],
+        decision="adopt",
+        reason="A fixed baseline isolates the signal.",
+        next_action="Measure the same sensor.",
+    )
+    expect(ack).to_contain_text("Adopted", timeout=15000)
+    expect(ack).to_contain_text("Measure the same sensor.")
+    plan = invoke(study, "select", direction="initial", reason="Measure amplitude decay")["plan"]
+    eid = receipt(study, plan)
+    exploration_checkpoint(study)
+    candidate = dict(
+        title="Scale-sensitive modal decay",
+        mechanism="Amplitude decays by diffusion",
+        domain="Fixed diffusivity on periodic domains",
+        explained_observations={eid: "Decay fits"},
+        rival_explanation="Uniform damping",
+        discriminating_prediction="Rate varies with k squared",
+        rival_prediction="Constant damping at all k",
+        falsifier="No measurable rate scaling",
+        validation_conditions=["Measure a new wave number independently"],
+    )
+    invoke(study, "deliver", **handoff(), theory_candidate=candidate)
+    page.goto(f"{base}/monitor?campaign={token}")
+    tree = page.locator("#monitor-exploration")
+    result = tree.locator(".exploration-delivery")
+    expect(result).to_contain_text("Rate varies with k squared")
+    expect(result.locator("output")).to_contain_text("0.72589")
+    expect(result).to_contain_text("result.json → amplitude")
+    expect(result).to_contain_text("Candidate · prediction awaits independent testing")
+    expect(result).to_contain_text("Independent report review")
+    result.get_by_role("button", name=eid).click()
+    expect(tree.locator('[data-exploration-node="initial"] > details')).to_have_attribute(
+        "open", ""
+    )
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(tree.locator("h3")).to_have_text("探索树")
+    expect(result).to_contain_text("实测记录")
+    ack = tree.locator("[data-intervention]")
+    expect(ack).to_contain_text("已采纳")
+    expect(ack).to_contain_text("A fixed baseline isolates the signal.")
+
+
+def test_cli_study_accepts_directed_intervention_from_monitor_without_a_project(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    (study.root / "supervisor").mkdir(exist_ok=True)
+    put(study.root / "supervisor/state.json", {"status": "paused", "deadline": time.time() + 360})
+    page.goto(f"{base}/monitor?campaign={token}")
+    root = page.locator('#monitor-exploration [data-exploration-node="root"]')
+    root.locator("summary").click()
+    root.get_by_role("button", name="Guide this direction").click()
+    dialog = page.locator(".research-action-dialog")
+    expect(dialog.locator('[data-exploration-target="root"]')).to_have_text(
+        study.manifest["hypothesis"]
+    )
+    dialog.get_by_label("Guidance for the agent").fill("Compare sensors with the same bandwidth.")
+    with page.expect_response(lambda r: "/api/workspace/steer-study" in r.url) as sent:
+        dialog.get_by_role("button", name="Send guidance").click()
+    assert sent.value.ok
+    item = steering(study.root)[0]
+    assert (item["kind"], item["direction"]) == ("intervention", "root")
+
+
+def test_explore_continuation_carries_scope_and_inherits_policy(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    page.goto(f"{base}/monitor?campaign={token}")
+    page.get_by_role("link", name="Continue investigation", exact=True).click()
+    dialog = page.locator(".research-action-dialog")
+    dialog.locator("#continue-policy").select_option("explore")
+    question = "Explore transducer resolution at a new wave number."
+    scope = "Test only the original sensor under periodic conditions."
+    dialog.get_by_label("What should the next phase investigate?").fill(question)
+    dialog.locator("#continue-constraints").fill(scope)
+    dialog.get_by_role("button", name="Prepare directly").click()
+    expect(page.locator("#prepared-question")).to_have_text(question)
+    expect(page.locator("#brief-policy")).to_have_value("explore")
+    expect(page.locator("#brief-constraints")).to_have_value(scope)
+    project = next(p for p in app.workspace.projects() if p.get("continuation_draft"))
+    assert project["continuation_draft"]["parent"] == str(study.root)
+    assert not project["studies"]
+    revised = app.workspace.save_brief(
+        project["id"],
+        dict(
+            question=question,
+            constraints=scope,
+            success_criteria="Compare measured resolution with noise.",
+        ),
+    )
+    assert revised["completion_policy"] == "explore"

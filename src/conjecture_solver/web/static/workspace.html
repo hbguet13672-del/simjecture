@@ -42,6 +42,8 @@
     <script src="/assets/workspace-swarm.js" defer></script>
     <script src="/assets/workspace-monitor.js" defer></script>
     <script src="/assets/workspace-benchmarks.js" defer></script>
+    <link rel="stylesheet" href="/assets/exploration-tree.css" />
+    <script src="/assets/exploration-tree.js" defer></script>
     <script src="/assets/study-navigation.js" defer></script>
     <script src="/assets/study-budget.js" defer></script>
     <script src="/assets/scientific-harness.js" defer></script>
@@ -754,6 +756,10 @@
                     study brief. Nothing runs until you review and start it.
                   </p>
                   <div class="preparation-options">
+                    <button id="prepare-exploration" class="preparation-option" type="button" hidden>
+                      <strong data-i18n="workspace.explore.option">Autonomous exploration</strong>
+                      <small data-i18n="workspace.explore.setup">Set the research direction</small>
+                    </button>
                     <button
                       id="grill-me"
                       class="preparation-option"
@@ -842,7 +848,8 @@
                         <label for="brief-policy"
                            data-i18n="ui.when-should-the-study-stop">When should the study stop?</label
                         ><select id="brief-policy">
-                          <option value="answer" data-i18n="ui.when-the-question-is-answered-a-no-counts">
+                          <option value="explore" hidden data-i18n="workspace.explore.option">Autonomous exploration</option>
+                          <option value="answer" selected data-i18n="ui.when-the-question-is-answered-a-no-counts">
                             When the question is answered (a “no” counts)
                           </option>
                           <option value="repair" data-i18n="ui.when-the-claim-holds-or-a-fixed-version-does">
@@ -913,7 +920,7 @@
                         Start autonomous study ↗
                       </button>
                     </div>
-                    <p class="field-help" data-i18n="workspace.studyLifetimeHelp">
+                    <p id="brief-lifetime-help" class="field-help" data-i18n="workspace.studyLifetimeHelp">
                       The study keeps running if you close this page. It stops
                       at the time budget or once the review accepts an answer,
                       and you can pause or stop it at any time.

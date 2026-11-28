@@ -522,3 +522,90 @@ def test_invalid_numerical_acceptance_bounds(bound):
 
     with pytest.raises(ValueError):
         acceptance_bounds([bound])
+
+
+def test_explore_direction_and_original_have_independent_verdicts(tmp_path):
+    from conjecture_solver.research_service import Lab
+    from tests.test_autonomous_exploration import direction
+
+    s = ResearchService.create(
+        tmp_path / "study",
+        "The baseline arithmetic result equals four.",
+        completion_policy="explore",
+        execution_backend="process-cooperative",
+    )
+    s.freeze_protocol("Test additive predictions in finite arithmetic cases.")
+    (s.work / "calc.py").write_text(
+        "import json, sys\nfrom pathlib import Path\n"
+        'Path("result.json").write_text(json.dumps({"value": 2 + int(sys.argv[1])}))'
+    )
+    original = completed(s, args=["2"])
+    original_review = s.review(
+        [original["id"]], "The baseline result is four.", challenge=challenge(original)
+    )
+    first = approve(s, original_review)
+    assert first["original_disposition"] == "supported" and not first["completed"]
+    lab = Lab(s.root)
+    branch = direction(
+        "offset_test",
+        question="Does a unit offset change the result?",
+        mechanism="An integer offset adds linearly.",
+        observable="Result at input three",
+        test="Repeat with a unit offset.",
+        goal_link="Assess robustness of the baseline.",
+        decision_target="Choose the next arithmetic control.",
+    )
+    lab.explore("propose", {"directions": [branch]})
+    commitment = lab.commit(
+        "A unit offset yields five.",
+        source="calc.py",
+        cases=[["3"]],
+        rationale="Test the next experimental condition independently.",
+        acceptance="Exact integer value five.",
+        direction="offset_test",
+    )
+    with pytest.raises(ValueError, match="Select this direction"):
+        lab.run("calc.py", args=["3"], outputs=["result.json"], commitment=commitment["id"])
+    tree = lab.explore(
+        "select",
+        {
+            "direction": "offset_test",
+            "claim_id": commitment["id"],
+            "reason": "Contrast the unit offset with the tested baseline.",
+        },
+    )
+    evidence = completed(s, args=["3"], commitment=commitment["id"], plan=tree["plan"])
+    request = lab.review(
+        [evidence["id"]],
+        "The recorded unit offset yields five.",
+        claim=commitment["id"],
+        challenge={
+            "strategy": "Evaluate the full singleton test domain.",
+            "experiments": [evidence["id"]],
+            "outcome": "Five.",
+        },
+    )
+    assert request["blocked_by_claims"] == []
+    assert s.packet(s.review_body(request))["target_claim"]["kind"] == "direction"
+    assert not approve(s, request)["completed"]
+    observed = lab.explore("checkpoint")["nodes"][1]
+    assert observed["review_refs"] == [request["id"]]
+    from conjecture_solver.research_continuation import submit
+
+    submit(s.root, "Reassess a different arithmetic condition, preserving accepted evidence.")
+    assert lab.explore("checkpoint")["nodes"][1]["review_refs"] == [request["id"]]
+    assert {r["claim"] for r in s.status()["reviews"]} == {"root", commitment["id"]}
+    # A repair after this direction still requires its direct ancestor falsified.
+    child = lab.commit(
+        "The offset result is at most five.",
+        source="calc.py",
+        cases=[["3"]],
+        rationale="Prospective repair of the branch.",
+        acceptance="Value <= five.",
+        parent=commitment["id"],
+    )
+    assert s.review_blockers({"claim": child["id"], "disposition": "supported"}) == [
+        commitment["id"]
+    ]
+    with pytest.raises(ValueError, match="immutable"):
+        ResearchService.create(s.root, s.manifest["hypothesis"], completion_policy="answer")

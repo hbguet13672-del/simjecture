@@ -371,6 +371,22 @@ class SimjectureWebApplication:
                     "read_only_reason": "this web session is read-only",
                 }
             revision = _revision(snapshot, root=root, live=live)
+            exploration = None
+            if (root / "research.json").is_file():
+                from ..research_service import ResearchService
+
+                service = ResearchService(root)
+                if service.manifest.get("completion_policy") == "explore":
+                    from ..autonomous_exploration import exploration_tree
+
+                    exploration = exploration_tree(service)
+                    # The countdown alone does not change the study's scientific state.
+                    projection = {
+                        k: v for k, v in exploration.items() if k != "remaining_experiment_seconds"
+                    }
+                    revision = hashlib.sha256(
+                        (revision + json.dumps(projection, sort_keys=True)).encode()
+                    ).hexdigest()
             payload = snapshot.model_dump(mode="json")
             payload["identity"]["run_directory"] = _display_path(root)
             payload["execution_status"] = _execution_status(snapshot.phase, live)
@@ -380,6 +396,7 @@ class SimjectureWebApplication:
                 "campaign": token,
                 "workspace_context": self.workspace_context(token, root),
                 "display_name": _campaign_display_name(snapshot, root),
+                **({"exploration": exploration} if exploration is not None else {}),
                 "revision": revision,
                 "snapshot": payload,
                 "claim_graph": {"nodes": claim_graph_nodes, "edges": claim_graph_edges},
@@ -439,6 +456,7 @@ class SimjectureWebApplication:
                 max_total_bytes=payload.get("max_total_bytes"),
                 report_reserve_seconds=payload.get("report_reserve_seconds"),
                 scientific_taste=self.workspace.launch_scientific_taste(payload),
+                completion_policy=payload.get("completion_policy", "repair"),
             )
             request = NativeStudyRequest(
                 **extra,

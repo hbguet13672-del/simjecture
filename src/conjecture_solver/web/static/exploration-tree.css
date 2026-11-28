@@ -1,0 +1,38 @@
+.exploration-tree {
+  padding: 1rem;
+  margin-block: 0.85rem;
+  border: 1px solid var(--line, #aeb9ba);
+  border-radius: 0.65rem;
+  overflow-wrap: anywhere;
+}
+.exploration-tree h3, .exploration-tree h4, .exploration-tree h5 { margin: .4rem 0; }
+.exploration-tree .exploration-branches,
+.exploration-tree .exploration-branch > ul { list-style: none; padding-inline-start: 0; }
+.exploration-tree .exploration-branch > ul {
+  margin: .4rem 0 .6rem .5rem;
+  border-inline-start: 1px solid var(--line, #aeb9ba);
+  padding-inline-start: clamp(.6rem, 1.4vw, 1.3rem);
+}
+.exploration-tree .exploration-branch { position: relative; margin-block: .35rem; }
+.exploration-tree .exploration-branch .exploration-branch::before {
+  content: ""; position: absolute; inset-inline-start: calc(-1 * clamp(.6rem, 1.4vw, 1.3rem));
+  top: .9rem; width: clamp(.45rem, 1vw, .95rem); border-block-start: 1px solid var(--line, #aeb9ba);
+}
+.exploration-tree summary { cursor: pointer; padding: .28rem .2rem; }
+.exploration-tree summary strong { margin-inline-end: .4rem; }
+.exploration-tree summary small, .exploration-tree .exploration-state {
+  font-size: .8em; margin-inline: .35rem; color: var(--muted, #617172);
+}
+.exploration-tree .exploration-field { display: grid; gap: .15rem; margin-block: .45rem; }
+.exploration-tree .exploration-field > strong { font-size: .82em; }
+.exploration-tree .exploration-branch details, .exploration-tree .exploration-events { min-width: 0; }
+.exploration-tree .exploration-events ol { padding-inline-start: 1.6rem; }
+.exploration-tree .exploration-events li { margin-block: .5rem; }
+.exploration-tree .exploration-events code { margin-inline-start: .4rem; }
+.exploration-tree .exploration-metrics { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .6rem; }
+.exploration-tree .exploration-metrics dd { margin: 0; }
+.exploration-tree .exploration-metrics dd small { margin-inline: .45rem; }
+.exploration-tree .exploration-metrics output { font-variant-numeric: tabular-nums; }
+.exploration-tree .exploration-intervention { border-inline-start: 2px solid currentColor; padding-inline-start: .6rem; margin-block: .65rem; }
+.exploration-tree p { margin-block: .3rem .55rem; white-space: pre-wrap; }
+.exploration-tree .exploration-delivery { margin-top: .85rem; border-top: 1px solid var(--line, #aeb9ba); padding-top: .55rem; }

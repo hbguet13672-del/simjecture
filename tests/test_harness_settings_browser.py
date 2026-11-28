@@ -196,6 +196,8 @@ def test_hosted_workspace_hides_local_scientific_defaults(tmp_path, settings_bro
         expect(page.locator("#account-button")).to_be_enabled()
         form = page.locator("#scientific-taste-settings")
         expect(form).to_be_hidden()
+        expect(page.locator("#prepare-exploration")).to_be_hidden()
+        expect(page.locator('#brief-policy option[value="explore"]')).to_have_count(0)
         form.evaluate("(element)=>element.requestSubmit()")
         page.evaluate("()=>new Promise(requestAnimationFrame)")
         assert not writes

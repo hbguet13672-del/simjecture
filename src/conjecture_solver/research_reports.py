@@ -8,6 +8,71 @@ import time
 
 
 class ReportService:
+    def report_record_identity(self):
+        from .research_service import sha
+
+        return {
+            kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
+            for kind in ("experiments", "methods", "reviews", "commitments")
+        }
+
+    def exploration_report_current(self, packet):
+        """Bind bounded completion to the delivered work, live receipts and operator guidance."""
+        from .autonomous_exploration import pending_exploration_interventions
+        from .research_continuation import steering
+        from .research_finalization import execution_deadline
+
+        identity = packet.get("record_identity", {})
+        handoff = self.exploration_handoff_digest()
+        messages = steering(self.root)
+        pending = pending_exploration_interventions(self)
+        at_cutoff = identity.get("unanswered_at_cutoff", [])
+        return bool(
+            handoff
+            and identity.get("exploration_handoff_sha256") == handoff
+            and identity.get("exploration_revision") == self.explore_revision()
+            and identity.get("records") == self.report_record_identity()
+            and identity.get("steering_ids") == [m["id"] for m in messages]
+            and (not pending or time.time() >= execution_deadline(self.manifest))
+            and pending == at_cutoff
+            and all(m.get("delivered_at") or m["id"] in at_cutoff for m in messages)
+            and identity.get("budget_revision") == len(self.manifest.get("budget_extensions", []))
+        )
+
+    def explore_revision(self):
+        from .autonomous_exploration import FAMILY
+        from .research_harness import Journal
+
+        revision, _ = Journal(self, "active").snapshot(FAMILY)
+        return revision
+
+    def seal_exploration(self):
+        """Publish the terminal handoff under the same lock as steering and budget changes."""
+        from .research_service import put
+
+        with self.lock():
+            if self.campaign_closeout():
+                return True
+            delivery = self.explore().get("delivery")
+            review = (delivery or {}).get("report_review", {})
+            if review.get("status") != "accepted":
+                return False
+            if any(r["status"] in {"queued", "running"} for r in self._all("experiments")):
+                return False
+            record = {
+                "status": "closed",
+                "finished_at": time.time(),
+                "reason": "Independent report review accepted the bounded exploration handoff.",
+                "report_id": review.get("report_id"),
+                "report": review["report"],
+                "report_sha256": review["report_sha256"],
+                "packet_sha256": review["packet_sha256"],
+                "exploration_handoff_sha256": delivery["handoff_sha256"],
+                "authority": "Bounded report delivery only; claim reviews are recorded separately.",
+            }
+            put(self.root / "campaign_closeout.json", record)
+            return True
+
     def campaign_closeout(self):
         path = self.root / "campaign_closeout.json"
         return json.loads(path.read_text()) if path.exists() else {}
@@ -19,7 +84,7 @@ class ReportService:
         The accepted report must describe the current retained scientific record.
         """
         from .research_continuation import steering
-        from .research_service import put, sha
+        from .research_service import put
 
         if not isinstance(reason, str) or not 16 <= len(reason.strip()) <= 3000:
             raise ValueError("Campaign closeout needs a concrete reason no useful work remains")
@@ -47,12 +112,12 @@ class ReportService:
             ):
                 raise ValueError("Finishing requires an accepted, unchanged report")
             packet = json.loads((self.root / assessment["packet"]).read_text())
-            current = {
-                kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
-                for kind in ("experiments", "methods", "reviews", "commitments")
-            }
-            if packet.get("record_identity", {}).get("records") != current:
+            if packet.get("record_identity", {}).get("records") != self.report_record_identity():
                 raise ValueError("Scientific records changed since report assessment")
+            if self.manifest.get(
+                "completion_policy"
+            ) == "explore" and not self.exploration_report_current(packet):
+                raise ValueError("Review the current exploration handoff before finishing")
             record = dict(
                 status="closed",
                 finished_at=time.time(),
@@ -120,6 +185,8 @@ class ReportService:
         if path.stat().st_size > 512 * 1024 or not path.read_text().strip():
             raise ValueError("Supply a nonempty UTF-8 report of at most 512 KiB")
         body = path.read_bytes()
+        if self.manifest.get("completion_policy") == "explore":
+            self.explore("checkpoint")
         snapshot = self.status(compact=True)
         # Time and previous report requests cannot create duplicate requests for
         # the same report and scientific record.
@@ -127,11 +194,22 @@ class ReportService:
             report_sha256=hashlib.sha256(body).hexdigest(),
             source_report=str(path.relative_to(self.root)),
             protocol_sha256=self.manifest.get("protocol_sha256"),
-            records={
-                kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
-                for kind in ("experiments", "methods", "reviews", "commitments")
-            },
+            records=self.report_record_identity(),
         )
+        if "exploration" in snapshot:
+            from .research_continuation import steering
+            from .research_finalization import execution_deadline
+
+            identity.update(
+                exploration_handoff_sha256=self.exploration_handoff_digest(),
+                exploration_revision=snapshot["exploration"]["revision"],
+                unanswered_at_cutoff=(
+                    snapshot["exploration"]["pending_interventions"]
+                    if time.time() >= execution_deadline(self.manifest) else []
+                ),
+                steering_ids=[m["id"] for m in steering(self.root)],
+                budget_revision=len(self.manifest.get("budget_extensions", [])),
+            )
         identifier = fingerprint(identity)
         directory = self.root / "report_reviews" / identifier
         packet = dict(

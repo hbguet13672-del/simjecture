@@ -511,6 +511,8 @@ def build_parser() -> argparse.ArgumentParser:
     steer.add_argument("--campaign", type=Path, required=True)
     steer.add_argument("--message", required=True)
     steer.add_argument("--request-key")
+    steer.add_argument("--mode", choices=["advisory", "intervention"], default="advisory")
+    steer.add_argument("--direction", help="Exploration node ID for a directed intervention")
 
     benchmark = subcommands.add_parser("benchmark")
     benchmark.add_argument(
@@ -908,7 +910,11 @@ def main() -> int:
         from .research_continuation import submit
 
         try:
-            print(json.dumps(submit(args.campaign, args.message, key=args.request_key), indent=2))
+            record = submit(
+                args.campaign, args.message, key=args.request_key,
+                mode=args.mode, direction=args.direction,
+            )
+            print(json.dumps(record, indent=2))
             return 0
         except ValueError as error:
             parser.error(str(error))

@@ -129,6 +129,9 @@ class ResearchDirector:
         if "active" in self.service.taste_config().extensions.values():
             records["scientific_harness"] = state_index(self.service)
         previous = self.state.get("director_seen_records", {})
+        exploration = snapshot.get("exploration")
+        if exploration:
+            records["exploration"] = {"revision": exploration["revision"]}
         now = time.time()
         for r in snapshot["experiments"]:
             if r["status"] in {"queued", "running"}:
@@ -153,6 +156,7 @@ class ResearchDirector:
                 )
         harness = safe_brief(self.service, director=True, max_bytes=5000)
         return dict(
+            **({"exploration": exploration} if exploration else {}),
             **({"scientific_harness": harness} if harness else {}),
             original_hypothesis=self.service.manifest["hypothesis"],
             operator_protocol=self.service.manifest.get("operator_protocol"),
@@ -207,6 +211,18 @@ class ResearchDirector:
         from .research_taste import taste_guidance
         from .review_assets import packet_view
 
+        exploration_prompt = ""
+        if packet.get("exploration"):
+            exploration_prompt = """
+For the exploration tree compare forecast and realized observations, resolution, decision
+value, controls and budget. Reconsider low-value work even if execution advances. Review each
+director_review_needed pivot against its goal_link, decision_target, alternatives and operator
+scope. For a justified pivot issue replan naming its exact direction ID in rationale. Explain
+evidence and limits. For a rejected pivot explain the objections or suggest an in-scope test.
+A root verdict need not end the investigation. Request bounded delivery of a candidate theory
+or decision-changing intermediate result when appropriate. Independent reviewers check claims
+and reports.
+"""
         development_policy = packet["solver_development"]["policy"]
         packet = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})
         return (
@@ -319,6 +335,7 @@ while the worker is executing a turn. An unresolved hypothesis can be a finished
 investigation; this action never supports or falsifies a claim. Temporary waits for jobs,
 reviews or genuinely needed operator input remain park_worker, not finish.
 """
+            + exploration_prompt
             + taste_guidance(self.service, director=True)
             + development_guidance(development_policy)
             + "\nSCHEMA:\n"
@@ -546,6 +563,10 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             return False
         now = time.time()
         force = force or bool(self.service.pending_help())
+        if self.service.manifest.get("completion_policy") == "explore":
+            needed = self.service.explore()["director_review_needed"]
+            previous = self.state.get("reviewed_direction_requests")
+            force = force or bool(needed and needed != previous)
         if self.service.taste_config().extensions.get("stagnation") == "active":
             from .research_harness import review_key
 
@@ -664,6 +685,8 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 (
                     {"state": self.service.taste_signature()}
                     if kind == "scientific_taste/versions"
+                    else {"revision": self.service.explore_revision()}
+                    if kind == "exploration"
                     else state_index(self.service)
                     if kind == "scientific_harness"
                     else {r["id"]: r.get("status") for r in self.service._all(kind)}
@@ -782,6 +805,9 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 put(folder / (identifier + ".json"), record)
             put(d / "verdict.json", record)
             alert = packet.get("scientific_harness", {}).get("director_review_key")
+            if packet.get("exploration"):
+                reviewed = packet["exploration"]["director_review_needed"]
+                self.state["reviewed_direction_requests"] = reviewed
             if alert:
                 self.state["reviewed_frontier"] = alert
             self.state.update(

@@ -283,3 +283,32 @@ def test_read_only_web_blocks_steering_and_continuation(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_explicit_intervention_blocks_new_experiments_until_answered(tmp_path, monkeypatch):
+    s = ResearchService.create(
+        tmp_path / "study", "Measure a periodic gradient.", completion_policy="explore",
+        execution_backend="process-cooperative",
+    )
+    s.freeze_protocol("Use two converged grids before comparing slopes.")
+    (s.work / "probe.py").write_text("print(1)")
+    monkeypatch.setattr(s, "_spawn_experiment", lambda record: None)
+    submit(s.root, "[root] Think about units.", key="plain")
+    initial = s.run("probe.py", outputs=["result.json"], key="first")
+    intervention = submit(
+        s.root, "Explain the grid control.", mode="intervention", direction="root", key="control",
+    )
+    assert intervention["kind"] == "intervention"
+    assert s.run("probe.py", outputs=["result.json"], key="first")["id"] == initial["id"]
+    with pytest.raises(ValueError, match="different guidance"):
+        submit(s.root, "Explain the grid control.", key="control")
+    with pytest.raises(ValueError, match="existing exploration direction"):
+        submit(s.root, "Inspect this branch.", mode="intervention", direction="missing")
+    with pytest.raises(ValueError, match="respond_intervention"):
+        s.run("probe.py", outputs=["result.json"], key="fresh")
+    s.explore("respond_intervention", {
+        "intervention": intervention["id"], "decision": "adopt",
+        "reason": "A paired mesh exposes numerical error in the slope.",
+        "next_action": "Evaluate the two grids at identical physical coordinates.",
+    })
+    assert s.run("probe.py", outputs=["result.json"], key="fresh")["id"] != initial["id"]

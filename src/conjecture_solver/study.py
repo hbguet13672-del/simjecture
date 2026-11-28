@@ -96,7 +96,7 @@ def configure_parser(parser):
         "--backend", choices=["codex-glm", "codex", "grok", "agy", "builtin"], default="codex-glm"
     )
     parser.add_argument("--provider-config")
-    parser.add_argument("--completion-policy", choices=["answer", "repair"])
+    parser.add_argument("--completion-policy", choices=["answer", "repair", "explore"])
     parser.add_argument("--model")
     parser.add_argument("--judge-model")
     parser.add_argument("--director-model")

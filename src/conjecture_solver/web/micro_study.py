@@ -32,7 +32,7 @@ class MicroStudySpec(BaseModel):
     success_criteria: str = Field(min_length=8, max_length=4000)
     constraints: str = Field(default="", max_length=4000)
     minutes: float = Field(default=15.0, ge=1.0, le=60.0, allow_inf_nan=False)
-    completion_policy: Literal["answer", "repair"] = "answer"
+    completion_policy: Literal["answer", "repair", "explore"] = "answer"
     instrument: str = Field(default="", max_length=120)
     input_files: list[str] | None = None
     wait: bool = True

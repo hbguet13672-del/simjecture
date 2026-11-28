@@ -132,6 +132,8 @@ def attach(child, parent, files=()):
                 "evidence, method approval or fresh validation is imported."
             ),
         )
+        if manifest.get("completion_policy") == "explore":
+            summary["exploration_history"] = previous.explore()
         if taste is not None:
             summary["scientific_taste_history"] = dict(
                 context=taste,
@@ -234,7 +236,7 @@ def steering(root):
     return sorted(result, key=lambda r: (r["created_at"], r["id"]))
 
 
-def submit(root, message, *, key=None):
+def submit(root, message, *, key=None, mode="advisory", direction=None):
     service = ResearchService(root)
     if not isinstance(message, str) or not message.strip() or len(message) > 8000:
         raise ValueError("Provide guidance between 1 and 8000 characters")
@@ -248,9 +250,22 @@ def submit(root, message, *, key=None):
             in {"completed", "cancelled", "budget_exhausted"}
         ):
             raise ValueError("This study has ended; use Continue investigation with a new budget")
+        if mode not in {"advisory", "intervention"}:
+            raise ValueError("Unknown guidance mode")
+        if mode == "intervention":
+            if service.manifest.get("completion_policy") != "explore":
+                raise ValueError("Directed interventions require an exploration study")
+            if direction not in {node["id"] for node in service.explore()["nodes"]}:
+                raise ValueError("Select the root or an existing exploration direction")
+        elif direction is not None:
+            raise ValueError("Choose intervention mode to target a direction")
         for record in steering(root):
             if key and record.get("request_key") == key:
-                if record["message"] != message.strip():
+                if (
+                    record["message"] != message.strip()
+                    or record.get("kind", "advisory") != mode
+                    or record.get("direction") != direction
+                ):
                     raise ValueError(
                         "Steering request identifier already used for different guidance"
                     )
@@ -261,7 +276,8 @@ def submit(root, message, *, key=None):
             id="steer_" + uuid.uuid4().hex,
             created_at=time.time(),
             author="operator",
-            kind="advisory",
+            kind=mode,
+            **({"mode": mode, "direction": direction} if mode == "intervention" else {}),
             message=message.strip(),
             request_key=key,
             scope=(
@@ -297,8 +313,11 @@ def main():
     p.add_argument("--campaign", type=Path, required=True)
     p.add_argument("--message", required=True)
     p.add_argument("--request-key")
+    p.add_argument("--mode", choices=["advisory", "intervention"], default="advisory")
+    p.add_argument("--direction", help="Exploration node ID for a directed intervention")
     a = p.parse_args()
-    print(json.dumps(submit(a.campaign, a.message, key=a.request_key), indent=2))
+    record = submit(a.campaign, a.message, key=a.request_key, mode=a.mode, direction=a.direction)
+    print(json.dumps(record, indent=2))
 
 
 def verify(service):

@@ -33,7 +33,7 @@ class NativeStudyRequest(MVPLaunchRequest):
     engine: Literal["native"] = "native"
     dsh_session_id: None = None
     backend: Literal["codex-glm", "codex", "grok", "agy", "builtin"] = "codex-glm"
-    completion_policy: Literal["answer", "repair"] = "repair"
+    completion_policy: Literal["answer", "repair", "explore"] = "repair"
     provider_config: str | None = None
     model: str | None = None
     judge_model: str | None = None

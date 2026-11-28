@@ -25,6 +25,7 @@ const state = {
   readonly: false,
   hosting: null,
   briefDirty: false,
+  explorationDraft: null,
   messageRevision: "",
   studyRevision: "",
   studyRequest: 0,
@@ -535,6 +536,7 @@ async function openProject(id) {
   $("agent-switch-warning").hidden = true;
   const sameProject = state.project?.id === id;
   state.project = project;
+  if (!sameProject) state.explorationDraft = null;
   globalThis.WorkspaceProjects?.setSelected(project.collection);
   state.routeStudy = window.StudyNavigation.selected(project, sameProject ? state.routeStudy : null);
   state.briefDirty = false;
@@ -613,7 +615,10 @@ function renderProject(force = false) {
   const preparing = !pendingBrief && !p.brief_launched;
   $("study-preparation").hidden = !preparing;
   $("prepared-brief").hidden = !pendingBrief;
-  $("brief-editor").hidden = !pendingBrief;
+  const draftingExploration = !hosted && state.explorationDraft === p.id && !p.brief_launched;
+  $("brief-editor").hidden = !pendingBrief && !draftingExploration;
+  $("prepare-exploration").hidden = hosted || draftingExploration;
+  $("prepare-exploration").disabled = p.running || state.readonly;
   $("new-study").hidden = !p.studies.length || preparing || !!pendingBrief;
   $("new-study").disabled = p.running || state.readonly;
   $("continuation-chat-context").hidden = !p.continuation_draft;
@@ -645,7 +650,7 @@ function renderProject(force = false) {
         : SimjectureI18n.t("ui.use-supplied-solver-implementations-experiment-and-analysis-scripts-"))],
       [
         SimjectureI18n.message("ui.completion"),
-        SimjectureI18n.live(() => b.completion_policy === "answer"
+        SimjectureI18n.live(() => b.completion_policy === "explore" ? SimjectureI18n.t("workspace.explore.deliver") : b.completion_policy === "answer"
           ? SimjectureI18n.t("ui.an-independently-reviewed-answer-including-a-negative-result")
           : SimjectureI18n.t("ui.a-supported-claim-or-independently-tested-repair")),
       ],
@@ -888,6 +893,7 @@ function renderProject(force = false) {
     $("brief-constraints").value = b.constraints || "";
     $("brief-hours").value = b.hours ?? 1;
     $("brief-policy").value = b.completion_policy || "answer";
+    renderExplorationBrief();
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
     window.SimjectureI18n.text($("solver-development-help"), hosted
@@ -1908,6 +1914,7 @@ function briefPayload() {
 async function saveBrief() {
   const brief = await api("brief", briefPayload());
   state.project.brief = brief;
+  state.explorationDraft = null;
   state.briefDirty = false;
   state.launchKey = null;
   renderProject();
@@ -2088,6 +2095,15 @@ async function renderStudies() {
       }
     }
     card.append(controls);
+    if (snap.exploration) {
+      const tree = el("section", undefined, "exploration-tree");
+      const canGuide = !state.readonly && !finished && data.live?.remaining > 0;
+      window.ExplorationTree.render(tree, snap.exploration, {
+        onGuide: canGuide ? ((node, button) => action(button, () => openResearchAction(study.campaign, "steer", node))) : null,
+        openDetails, key: study.campaign,
+      });
+      card.append(tree);
+    }
     if (study.parent_campaign) {
       const parent = el("a", SimjectureI18n.message("ui.continues-an-earlier-study"), "field-help"); parent.href = `/monitor?campaign=${encodeURIComponent(study.parent_campaign)}`; card.append(parent);
     }
@@ -2190,9 +2206,13 @@ async function boot() {
   state.token = data.control_token;
   resolveControlReady();
   state.settings = data.settings;
-  if(!hosted)renderAccount();
+  if(!hosted) {
+    renderAccount();
+    $("brief-policy").querySelector('option[value="explore"]').hidden = false;
+  }
   if(hosted){
     state.hosting=data.hosting;renderHosting();
+    $("brief-policy").querySelector('option[value="explore"]')?.remove();
     for(const name of ["machines","settings"])document.querySelector(`[data-view="${name}"]`).hidden=true;
     for(const id of ["connect-research-tool","tools-open-machines","connection-button","continuation-chat"])$(id).hidden=true;
     if(data.hosting.wall_seconds===null){$("brief-hours").removeAttribute("max");$("brief-hours").min="0";$("brief-hours").value="0";SimjectureI18n.content(document.querySelector('label[for="brief-hours"]'), SimjectureI18n.message("ui.time-budget-hours-0-unlimited"));}else{$("brief-hours").max=String(data.hosting.wall_seconds/3600);$("brief-hours").value=$("brief-hours").max;}
@@ -2567,6 +2587,34 @@ $("new-study").onclick = () =>
       block: "center",
     });
   });
+function renderExplorationBrief() {
+  const exploring = !hosted && $("brief-policy").value === "explore";
+  const labels = [
+    ["brief-question", "workspace.explore.direction", "ui.question-or-claim-to-test"],
+    ["brief-criteria", "workspace.explore.criteria", "ui.what-evidence-would-answer-it"],
+    ["brief-constraints", "workspace.explore.constraints", "ui.constraints-and-available-inputs"],
+  ];
+  for (const [id, specific, original] of labels) {
+    SimjectureI18n.text(document.querySelector(`label[for="${id}"]`), exploring ? specific : original);
+  }
+  SimjectureI18n.attribute($("brief-question"), "placeholder", () => exploring
+    ? SimjectureI18n.t("workspace.explore.directionHint") : SimjectureI18n.t("ui.what-precise-question-should-the-investigation-answer"));
+  SimjectureI18n.attribute($("brief-criteria"), "placeholder", () => exploring
+    ? SimjectureI18n.t("workspace.explore.criterionHint") : SimjectureI18n.t("ui.measurements-comparison-counterexample-and-validation-requirements"));
+  SimjectureI18n.text($("brief-lifetime-help"), exploring ? "workspace.explore.help" : "workspace.studyLifetimeHelp");
+}
+$("brief-policy").addEventListener("change", renderExplorationBrief);
+$("prepare-exploration").onclick = () => {
+  if (hosted || state.readonly || !state.project || state.project.running) return;
+  state.explorationDraft = state.project.id;
+  state.briefDirty = true;
+  state.launchKey = null;
+  $("brief-policy").value = "explore";
+  renderProject();
+  renderExplorationBrief();
+  $("brief-editor").open = true;
+  $("brief-question").focus();
+};
 $("grill-me").onclick = () =>
   action($("grill-me"), () => prepareStudy("interview"));
 $("draft-study").onclick = () =>
@@ -2789,9 +2837,16 @@ startup.then(async () => {
   const campaign = query.get("continue-study") || query.get("steer-study");
   if (campaign) {
     const kind = query.has("continue-study") ? "continue" : "steer";
-    const url = new URL(location.href); url.searchParams.delete("continue-study"); url.searchParams.delete("steer-study");
+    const url = new URL(location.href);
+    for (const param of ["continue-study", "steer-study", "direction"]) url.searchParams.delete(param);
     history.replaceState(null, "", url);
-    await openResearchAction(campaign, kind);
+    let direction = null;
+    if (!hosted && kind === "steer" && query.has("direction")) {
+      const data = await api(`study?id=${encodeURIComponent(campaign)}`);
+      direction = data.snapshot.exploration?.nodes.find(node => node.id === query.get("direction"));
+      if (!direction) throw Error(SimjectureI18n.t("workspace.explore.missingDirection"));
+    }
+    await openResearchAction(campaign, kind, direction);
   }
 }).catch((error) => toast(error.message, true));
 
@@ -2834,7 +2889,7 @@ window.addEventListener("workspace-theme", updateThemeToggle);
 updateThemeToggle();
 
 // Shared entry point from a study card or a directly opened CLI study monitor.
-async function openResearchAction(campaign, kind) {
+async function openResearchAction(campaign, kind, direction = null) {
   if (state.readonly) throw Error(SimjectureI18n.t("ui.this-workspace-is-read-only"));
   if (state.researchAction) return;
   const continuing = kind === "continue";
@@ -2861,11 +2916,36 @@ async function openResearchAction(campaign, kind) {
   SimjectureI18n.attribute(dialog, "aria-label", () => continuing ? SimjectureI18n.t("ui.continue-investigation") : SimjectureI18n.t("ui.send-guidance"));
   const form = el("form");
   form.append(el("h2", SimjectureI18n.live(() => continuing ? SimjectureI18n.t("ui.continue-investigation") : SimjectureI18n.t("ui.send-guidance"))));
-  form.append(el("p", SimjectureI18n.live(() => continuing ? SimjectureI18n.t("ui.prepare-a-linked-phase-with-a-new-budget-the-previous-study-stays-un") : SimjectureI18n.t("ui.guidance-reaches-the-agent-at-its-next-checkpoint-it-does-not-change")), "field-help"));
+  form.append(el("p", SimjectureI18n.live(() => continuing
+    ? SimjectureI18n.t("ui.prepare-a-linked-phase-with-a-new-budget-the-previous-study-stays-un")
+    : SimjectureI18n.t(direction ? "workspace.explore.instructionHelp"
+      : "ui.guidance-reaches-the-agent-at-its-next-checkpoint-it-does-not-change")), "field-help"));
   const label = el("label", SimjectureI18n.live(() => continuing ? SimjectureI18n.t("ui.what-should-the-next-phase-investigate") : SimjectureI18n.t("ui.guidance-for-the-agent")));
   const message = el("textarea");
   message.required = !continuing; message.maxLength = 8000; message.rows = 6;
   label.append(message); form.append(label);
+  if (direction) {
+    const target = el("p", direction.title, "field-help");
+    target.dataset.explorationTarget = direction.id;
+    form.append(target);
+  }
+  const policy = el("select");
+  const constraints = el("textarea");
+  if (continuing && !hosted) {
+    policy.id = "continue-policy";
+    policy.append(SimjectureI18n.text(new Option("", "answer"), "workspace.explore.followup"),
+      SimjectureI18n.text(new Option("", "explore"), "workspace.explore.option"));
+    const policyLabel = el("label", SimjectureI18n.message("workspace.explore.mode"));
+    policyLabel.append(policy); form.append(policyLabel);
+    const scopeLabel = el("label", SimjectureI18n.message("workspace.explore.constraints"));
+    constraints.id = "continue-constraints"; constraints.rows = 3; constraints.maxLength = 8000;
+    scopeLabel.append(constraints); scopeLabel.hidden = true; form.append(scopeLabel);
+    policy.onchange = () => {
+      const exploring = policy.value === "explore";
+      scopeLabel.hidden = !exploring;
+      message.required = exploring;
+    };
+  }
   if (continuing) form.append(el("p", SimjectureI18n.message("ui.optional-when-preparing-with-an-agent-discuss-the-next-direction-in-"), "field-help"));
   const hours = el("input"); hours.type = "number"; hours.min = "0.01"; hours.max = "168"; hours.step = "0.01"; hours.value = "1";
   const selection = [];
@@ -2898,6 +2978,7 @@ async function openResearchAction(campaign, kind) {
     try {
       if (continuing) {
         const result = await api("prepare-continuation", {campaign, project,
+          ...(continuing && !hosted ? {completion_policy: policy.value, constraints: constraints.value} : {}),
           approach, guidance: message.value, hours: Number(hours.value), files: selection.filter(([c]) => c.checked).map(([,p]) => p)});
         const stillHere = dialog.open && location.hash === route && state.projectRequest === projectRequest;
         dialog.close();
@@ -2911,7 +2992,10 @@ async function openResearchAction(campaign, kind) {
             SimjectureI18n.known("ui.continuation-parent-response",
               SimjectureI18n.known("ui.continuation-draft-response", result.message)))), !!result.preparation_error);
       } else {
-        await api("steer-study", {campaign, message: message.value, request_key: key});
+        await api("steer-study", {
+          campaign, message: message.value, request_key: key,
+          ...(direction ? {mode: "intervention", direction: direction.id} : {}),
+        });
         dialog.close(); toast(SimjectureI18n.message("ui.guidance-queued-for-the-next-agent-checkpoint")); state.studyRevision = ""; await renderStudies();
       }
     } catch (e) {

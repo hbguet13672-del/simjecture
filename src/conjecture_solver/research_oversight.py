@@ -108,6 +108,11 @@ def durable_signature(service):
                 break
     return fingerprint(
         dict(
+            **(
+                {"exploration_revision": snapshot["exploration"]["revision"]}
+                if "exploration" in snapshot
+                else {}
+            ),
             **({"scientific_harness": idx} if (idx := state_index(service)) else {}),
             **(
                 {"scientific_taste": service.taste_signature()} if service.taste_signature() else {}

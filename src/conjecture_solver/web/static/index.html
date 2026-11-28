@@ -11,6 +11,7 @@
     <script src="/assets/i18n.js"></script>
     <script src="/assets/workspace-theme.js"></script>
     <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/exploration-tree.css">
     <link rel="stylesheet" href="/assets/interface.css">
   </head>
   <body>
@@ -144,6 +145,7 @@
             </aside>
           </div>
 
+          <div id="monitor-exploration" hidden></div>
           <div class="operations-grid">
             <section class="panel execution-panel" aria-labelledby="execution-title">
               <header class="panel-heading">
@@ -216,8 +218,15 @@
           <small data-i18n="monitor.cooperativeHelp">The cooperative backend shares host networking and is not a security sandbox.</small>
         </label>
         <p class="panel-description" id="launch-route-note" data-i18n="monitor.routeHelp">Minimal keeps native tools available and records experiments and independent reviews.</p>
+        <label><span data-i18n="workspace.explore.mode">Research mode</span>
+          <select name="completion_policy" id="launch-policy">
+            <option value="repair" selected data-i18n="ui.a-supported-claim-or-independently-tested-repair">A supported claim or independently tested repair</option>
+            <option value="answer" data-i18n="ui.when-the-question-is-answered-a-no-counts">When the question is answered</option>
+            <option value="explore" data-i18n="workspace.explore.option">Autonomous exploration</option>
+          </select>
+        </label>
         <label>
-          <span><span data-i18n="ui.root-hypothesis">Root hypothesis</span> <b data-i18n="ui.required">Required</b></span>
+          <span><span id="launch-direction-label" data-i18n="ui.root-hypothesis">Root hypothesis</span> <b data-i18n="ui.required">Required</b></span>
           <textarea name="hypothesis" rows="7" required maxlength="20000" placeholder="State one falsifiable scientific hypothesis…" data-i18n-placeholder="ui.state-one-falsifiable-scientific-hypothesis"></textarea>
         </label>
         <label>
@@ -275,6 +284,7 @@
     <script src="/assets/vendor/katex-auto-render-0.18.4.min.js" defer></script>
     <script src="/assets/vendor/dagre-2.0.0.min.js" defer></script>
     <script src="/assets/markdown.js" defer></script>
+    <script src="/assets/exploration-tree.js" defer></script>
     <script src="/assets/study-navigation.js" defer></script>
     <script src="/assets/study-budget.js" defer></script>
     <script src="/assets/app.js" defer></script>

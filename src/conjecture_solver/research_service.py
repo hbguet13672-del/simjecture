@@ -227,7 +227,7 @@ class ResearchService(
             return existing
         execution_backend = execution_backend or "bubblewrap"
         completion_policy = completion_policy or "repair"
-        if completion_policy not in {"answer", "repair"}:
+        if completion_policy not in {"answer", "repair", "explore"}:
             raise ValueError("Unknown completion policy")
         if execution_backend not in {"bubblewrap", "proot-cooperative", "process-cooperative"}:
             raise ValueError("Unknown execution backend")
@@ -242,6 +242,10 @@ class ResearchService(
             or report_reserve_seconds >= wall_seconds
         ):
             raise ValueError("Report reserve must be positive and smaller than the wall budget")
+        if completion_policy == "explore" and report_reserve_seconds is None:
+            from .research_finalization import default_report_reserve
+
+            report_reserve_seconds = default_report_reserve(wall_seconds)
         initial_experiment = (
             max_experiment_bytes if max_experiment_bytes is not None else 4 * 1024**3
         )
@@ -411,6 +415,21 @@ class ResearchService(
             *reversed(nodes),
         ]
 
+    def explore(self, operation="tree", payload=None, **kwargs):
+        from .autonomous_exploration import exploration_command
+
+        return exploration_command(self, operation, payload, **kwargs)
+
+    def exploration_handoff_digest(self):
+        if self.manifest.get("completion_policy") != "explore":
+            return None
+        from .autonomous_exploration import FAMILY
+        from .research_harness import Journal, digest
+
+        _, state = Journal(self, "active").snapshot(FAMILY)
+        handoff = state.get("handoff")
+        return digest(handoff) if handoff else None
+
     def commit(
         self,
         statement,
@@ -424,8 +443,9 @@ class ResearchService(
         parent="root",
         rationale=None,
         remote_inputs=None,
+        direction=None,
     ):
-        """Freeze a repaired prediction and exact planned commands before testing it."""
+        """Freeze the precise claim, acceptance rule, source and cases before testing."""
         if not statement.strip() or not acceptance.strip() or not cases:
             raise ValueError("A repair needs a statement, acceptance rule and planned cases")
         ancestors = self.lineage(parent)
@@ -443,6 +463,33 @@ class ResearchService(
             rationale=rationale,
             bindings=bindings,
         )
+        if direction is not None:
+            if self.manifest.get("completion_policy") != "explore" or parent != "root":
+                raise ValueError("Independent directional claims need explore mode and parent=root")
+            tree = self.explore()
+            node = next(
+                (n for n in tree["nodes"] if n["id"] == direction and direction != "root"), None
+            )
+            if node is None:
+                raise ValueError("First propose this exploration direction")
+            # Preserve the scientific basis without copying mutable rankings and observations.
+            body.update(
+                kind="direction",
+                direction=direction,
+                direction_contract={
+                    k: node[k]
+                    for k in (
+                        "question",
+                        "goal_link",
+                        "decision_target",
+                        "mechanism",
+                        "observable",
+                        "test",
+                        "controls",
+                        "outcomes",
+                    )
+                },
+            )
         if numerical_bounds:
             from .research_acceptance import acceptance_bounds
 
@@ -451,6 +498,8 @@ class ResearchService(
         with self.lock():
             path = self.root / "commitments" / (identifier + ".json")
             if not path.exists():
+                if self.exploration_handoff_digest():
+                    raise ValueError("Use a continuation for commitments after delivery")
                 put(path, dict(id=identifier, created_at=time.time(), **body))
         return self._read("commitments", identifier)
 
@@ -551,6 +600,24 @@ class ResearchService(
                 return self._read("experiments", identifier)
             if self.campaign_closeout():
                 raise ValueError("Investigation finished; use a continuation for new experiments")
+            if self.manifest.get("completion_policy") == "explore":
+                from .autonomous_exploration import pending_exploration_interventions
+
+                if pending_exploration_interventions(self):
+                    raise ValueError(
+                        "Respond to the directed operator intervention with respond_intervention "
+                        "before starting another experiment"
+                    )
+            if self.exploration_handoff_digest() and not (
+                stage == "exploration" and purpose == "diagnostic"
+            ):
+                raise ValueError("Only diagnostic postprocessing is open after delivery")
+            if commitment and frozen.get("kind") == "direction":
+                node = next(
+                    (n for n in self.explore()["nodes"] if n["id"] == frozen["direction"]), {}
+                )
+                if not plan or node.get("plan") != plan or node.get("claim_id") != commitment:
+                    raise ValueError("Select this direction's frozen commitment and use its plan")
             from .research_finalization import execution_deadline
 
             cutoff = execution_deadline(
@@ -754,6 +821,12 @@ class ResearchService(
         )
         if challenge is not None:
             body["challenge"] = challenge
+        if self.manifest.get("completion_policy") == "explore":
+            from .research_continuation import steering
+
+            # Later pivots are planning input. Keep the original reviewer's evidence view
+            # reconstructible after new guidance or delivery acknowledgments.
+            body["steering_at_request"] = steering(self.root)
         # Validate before issuing a receipt; the host revalidates before judging.
         self.packet(body)
         identifier = "review_" + fingerprint(body)[:24]
@@ -784,13 +857,24 @@ class ResearchService(
             if r.get("verdict", {}).get("decision") == "approved"
             and r["verdict"]["disposition"] == "falsified"
         }
-        return [a["id"] for a in self.lineage(claim)[:-1] if a["id"] not in failures]
+        # An independent direction is a new testable claim under the same objective.
+        # Repairs after it must explain each intervening falsification, including its own.
+        required = []
+        for node in self.lineage(claim):
+            if node.get("kind") == "direction":
+                required.clear()
+            if node["id"] != claim:
+                required.append(node["id"])
+        return [identifier for identifier in required if identifier not in failures]
 
     @staticmethod
     def review_body(request):
         return {
             k: request[k]
-            for k in ["experiments", "conclusion", "claim", "disposition", "challenge"]
+            for k in (
+                "experiments", "conclusion", "claim", "disposition",
+                "challenge", "steering_at_request",
+            )
             if k in request
         }
 
@@ -824,12 +908,12 @@ class ResearchService(
         packet = dict(
             target_claim=dict(
                 id=claim,
-                kind="repair" if commitment else "original",
+                kind=commitment.get("kind", "repair") if commitment else "original",
                 statement=commitment["statement"] if commitment else self.manifest["hypothesis"],
             ),
             original_hypothesis=self.manifest["hypothesis"],
             operator_protocol=self.manifest.get("operator_protocol"),
-            operator_steering=steering(self.root),
+            operator_steering=request.get("steering_at_request", steering(self.root)),
             protocol_sha256=self.manifest.get("protocol_sha256"),
             requirements=self.manifest.get("requirements", {}),
             solver_development=dict(
@@ -848,7 +932,7 @@ class ResearchService(
             commitment=commitment,
             experiments=[],
         )
-        if commitment and include_history:
+        if commitment and commitment.get("kind") != "direction" and include_history:
             packet["ancestry"] = self.lineage(commitment["parent"])
             ancestor_ids = {a["id"] for a in packet["ancestry"]}
             failures = [
@@ -936,18 +1020,8 @@ class ResearchService(
                         # A reviewer may correct the requested disposition; support must
                         # still meet the same challenge validation as a support request.
                         self.packet(self.review_body(request) | {"disposition": "supported"})
-                    if request["claim"] != "root" and verdict["disposition"] == "supported":
-                        failures = {
-                            r["claim"]
-                            for r in self._all("reviews")
-                            if r.get("verdict", {}).get("decision") == "approved"
-                            and r["verdict"]["disposition"] == "falsified"
-                        }
-                        ancestors = self.lineage(request["claim"])[:-1]
-                        if any(a["id"] not in failures for a in ancestors):
-                            raise ValueError(
-                                "Repair support requires accepted ancestor falsifications"
-                            )
+                    if self.review_blockers(request | {"disposition": verdict["disposition"]}):
+                        raise ValueError("Repair support requires accepted ancestor falsifications")
                 prior = [
                     r
                     for r in self._all("reviews")
@@ -1035,6 +1109,9 @@ class ResearchService(
             original_falsified
             and (repair_supported or self.manifest.get("completion_policy") == "answer")
         )
+        exploring = self.manifest.get("completion_policy") == "explore"
+        if exploring:
+            scientific_completed = original_supported or original_falsified
         closeout = self.campaign_closeout()
         from .research_finalization import report_status
 
@@ -1061,7 +1138,7 @@ class ResearchService(
             else "falsified"
             if original_falsified
             else "unresolved",
-            completed=scientific_completed or bool(closeout),
+            completed=(scientific_completed and not exploring) or bool(closeout),
             scientific_completed=scientific_completed,
             campaign_closeout=closeout,
             experiments=self._all("experiments"),
@@ -1071,6 +1148,11 @@ class ResearchService(
             capability_additions=self._all("capability_additions"),
             progress=self.progress_summary(max(0, self.manifest["deadline"] - time.time())),
         )
+        if exploring:
+            snapshot["exploration"] = self.explore()
+            delivery = snapshot["exploration"].get("delivery")
+            if delivery and delivery["report_review"]["status"] == "accepted":
+                snapshot["completed"] = True
         from .research_budget import budget_status
 
         snapshot["budget"] = budget_status(
@@ -1154,6 +1236,7 @@ class ResearchService(
                         "rationale",
                         "acceptance",
                         "numerical_bounds",
+                        *(("kind", "direction") if c.get("kind") == "direction" else ()),
                     ]
                 }
                 for c in snapshot["commitments"]
@@ -1365,6 +1448,9 @@ class Lab:
     def compare(self, experiments, metrics):
         return self._service.compare(experiments, metrics)
 
+    def explore(self, operation="tree", payload=None, **kwargs):
+        return self._service.explore(operation, payload, **kwargs)
+
     def taste(self, operation="state", payload=None, **kwargs):
         return self._service.taste(operation, payload, **kwargs)
 
@@ -1406,6 +1492,7 @@ def main():
             "fetch_remote",
             "read_instrument",
             "taste",
+            "explore",
         ],
     )
     a = parser.parse_args()

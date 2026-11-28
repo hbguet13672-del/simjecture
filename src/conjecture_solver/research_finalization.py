@@ -113,7 +113,15 @@ class ReportSnapshotChanged(ValueError):
 class ResearchFinalization:
     def finalization_due(self):
         policy = self.service.manifest.get("finalization_policy")
-        return bool(policy and time.time() >= policy["compute_deadline"])
+        if policy and time.time() >= policy["compute_deadline"]:
+            return True
+        if policy and self.service.exploration_handoff_digest():
+            # Early bounded delivery gets a protected report cycle. If the reviewer
+            # asks for revisions, ordinary worker/report requests can make another pass.
+            prior = _read(self.root / "finalization.json")
+            revision = len(self.service.manifest.get("budget_extensions", []))
+            return not prior.get("finished_at") or prior.get("budget_revision") != revision
+        return False
 
     def launch(self, directory, prompt, *, judge=False, director=False):
         # Native workers have an inactivity timeout, so use an additional absolute
@@ -398,13 +406,44 @@ class ResearchFinalization:
                 self.event("report_assessment_failed", id=request["id"], error=str(error))
             put(record_path, request)
 
+    def retain_exploration_handoff(self):
+        """Capture checked receipts on a time boundary without supplying a scientific verdict."""
+        tree = self.service.explore("checkpoint")
+        if not tree["delivery"] and not tree["pending_experiments"]:
+            # Even a budget with zero verified outcomes has an auditable endpoint.
+            # Prefer the investigator's interpretation; never infer a scientific result.
+            open_questions = [
+                n["question"]
+                for n in tree["nodes"]
+                if n["id"] != "root" and n["status"] != "closed"
+            ]
+            self.service.explore(
+                "deliver",
+                {
+                    "summary": (
+                        "The compute budget ended numerical investigation. Inspect "
+                        "the retained experiment and review receipts."
+                    ),
+                    "limitations": [
+                        "The investigator did not submit a separate interpretation before "
+                        "this cutoff. Only reviewed claims have scientific dispositions."
+                    ],
+                    "open_questions": open_questions[:32] or [tree["goal"][:2400]],
+                },
+            )
+
     def finalize_report(self):
         """One bounded draft/review/revision cycle; never extends the study deadline."""
         if not self.service.manifest.get("finalization_policy"):
             return
         revision = len(self.service.manifest.get("budget_extensions", []))
+        exploration = self.service.manifest.get("completion_policy") == "explore"
+        trigger = "handoff" if exploration and time.time() < execution_deadline(
+            self.service.manifest
+        ) else "cutoff"
         prior = _read(self.root / "finalization.json")
-        if prior.get("finished_at") and prior.get("budget_revision", 0) == revision:
+        same_cycle = prior.get("trigger", "cutoff") == trigger
+        if same_cycle and prior.get("finished_at") and prior.get("budget_revision", 0) == revision:
             return
         self.stop_background_director()
         self._finalizing = True
@@ -416,11 +455,14 @@ class ResearchFinalization:
         self._finish_state(
             phase="writing report",
             report_status="drafting",
+            trigger=trigger,
             budget_revision=revision,
             finished_at=None,
             error=None,
         )
         try:
+            if exploration:
+                self.service.explore("checkpoint")
             prompt = (
                 self.prompt()
                 + "\nPROTECTED FINALIZATION PHASE\n"
@@ -447,6 +489,16 @@ class ResearchFinalization:
                 "Bounded lab.analyze postprocessing is available during drafting. "
                 "A separate reviewer will assess the report within this same wall budget."
             )
+            if exploration:
+                prompt += (
+                    "\nInspect lab.explore('tree') and preserve quantitative observations, "
+                    "failed branches and operator steering. If no handoff was submitted, call "
+                    "lab.explore('deliver', {'summary': ..., 'limitations': [...], "
+                    "'open_questions': [...]}) "
+                    "with the actual findings and proposed next human test. If pursuing a theory, "
+                    "include its scope, rival prediction, falsifier and evidence references. "
+                    "Do not present an untested mechanism or unverified priority as a discovery."
+                )
             self._draft_report(prompt, budget * 0.4)
             self.service.cancel_active()
             if self.boundary():
@@ -464,6 +516,10 @@ class ResearchFinalization:
                     self.event("final_claim_review_deferred", error=str(error))
                 finally:
                     self.launch_deadline = previous
+            if exploration:
+                if revision != len(self.service.manifest.get("budget_extensions", [])):
+                    return  # The operator reopened research during this report window.
+                self.retain_exploration_handoff()
             # Donate unused drafting time to review rather than losing it to a
             # fixed fraction. A transport timeout gets one remaining-budget retry.
             left = max(0, finish_deadline - time.time())
