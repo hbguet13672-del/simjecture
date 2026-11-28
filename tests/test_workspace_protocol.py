@@ -254,6 +254,24 @@ def test_public_adapter_uses_provider_defaults_or_explicit_plan_limit(tmp_path, 
     assert requests[0].get("max_tokens") == limit
 
 
+def test_replay_preserves_unparseable_historical_arguments_without_dispatch():
+    from conjecture_solver.workspace_protocol import native_messages
+
+    broken = '{"path":"RESULTS.md","content":"partial'
+    history = [
+        {"role": "assistant", "content": "", "tool_calls": [
+            {"id": "cut", "type": "function",
+             "function": {"name": "write_file", "arguments": broken}}]},
+        {"role": "tool", "tool_call_id": "cut", "content": "Interrupted; success unverified."},
+    ]
+    assistant, observation = native_messages(history)
+    call = assistant["tool_calls"][0]
+    assert json.loads(call["function"]["arguments"]) == {"invalid_arguments_as_received": broken}
+    assert call["id"] == observation["tool_call_id"]
+    assert observation == history[1]
+    assert history[0]["tool_calls"][0]["function"]["arguments"] == broken
+
+
 def test_native_parallel_results_preserve_ids_and_reasoning(tmp_path, api):
     url, requests, responses = api
     (tmp_path / "a").write_text("alpha")

@@ -115,6 +115,20 @@ def native_messages(messages):
                 arguments = call["function"]["arguments"]
                 if not isinstance(arguments, str):
                     call["function"]["arguments"] = json.dumps(arguments)
+                else:
+                    try:
+                        json.loads(arguments)
+                    except ValueError:
+                        # A length-truncated call can be present in an old checkpoint.
+                        # Encode its original text as a diagnostic for the provider.
+                        # This history conversion does not dispatch a tool.
+                        call["function"]["arguments"] = json.dumps(
+                            {"invalid_arguments_as_received": arguments}, ensure_ascii=False
+                        )
+                        row["content"] = (row["content"] or "") + (
+                            "\nA historical tool call had incomplete JSON arguments. "
+                            "Consult its recorded tool response before retrying."
+                        )
         if "tool_call_id" in message:
             row["tool_call_id"] = message["tool_call_id"]
         result.append(row)
