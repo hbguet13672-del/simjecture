@@ -96,9 +96,13 @@ def model_for(
                 kwargs["messages"] = [{"role": "user", "content": ""}]
             request = super()._prepare_completion_kwargs(*args, **kwargs)
             if native_tools and original_messages is not None:
-                from .workspace_protocol import native_messages
+                from .workspace_protocol import inline_tool_pages, native_messages
 
                 request["messages"] = native_messages(original_messages)
+                if getattr(self, "context_pages", None):
+                    inline_tool_pages(request["messages"], self.context_pages)
+                if getattr(self, "context_page_root", None) is not None:
+                    self.last_tool_context = request["messages"]
             if deepseek and request.get("tools"):
                 request["tool_choice"] = "auto"
                 if not hasattr(self, "reasoning_messages"):
@@ -174,6 +178,7 @@ def model_for(
             explicit_completion = deepseek and any(tool.name == "final_answer" for tool in tools)
             total_input = total_output = 0
             generation_id = uuid.uuid4().hex
+            recovered_context = False
             for attempt in range(4):
                 emit("activity", state="thinking", label="Thinking")
                 from .provider_usage import mapping, reported_usage
@@ -183,7 +188,9 @@ def model_for(
                     request_id=self.usage_request_id,
                     generation_id=generation_id,
                     attempt=attempt + 1,
-                    reason="completion_check" if attempt else "generation",
+                    reason="context_recovery" if recovered_context else (
+                        "completion_check" if attempt else "generation"
+                    ),
                     model=self.model_id,
                     sdk_max_retries=1,
                 )
@@ -200,6 +207,19 @@ def model_for(
                         error_type=type(error).__name__,
                         http_status=getattr(error, "status_code", None),
                     )
+                    from .workspace_protocol import context_size_error, page_tool_observations
+
+                    if (
+                        getattr(self, "context_page_root", None) is not None
+                        and not recovered_context and attempt < 3 and context_size_error(error)
+                    ):
+                        count = page_tool_observations(
+                            self.context_page_root, self.last_tool_context, self.context_pages
+                        )
+                        if count:
+                            emit("context_recovery", paged_tool_results=count)
+                            recovered_context = True
+                            continue
                     if getattr(self, "abort_on_request_error", False):
                         from .workspace_protocol import ProviderRequestFailure
 
@@ -1406,6 +1426,9 @@ def run_agent(
     from .workspace_protocol import ProviderRequestFailure, agent_type, step_messages
 
     llm.abort_on_request_error = True
+    if exploring:
+        llm.context_page_root = root
+        llm.context_pages = {}
     if session_dir is not None and project is None and workspace is None:
         from .local_advisor import WorkerAdvisor
 

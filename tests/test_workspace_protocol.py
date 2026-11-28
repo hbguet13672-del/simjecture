@@ -191,6 +191,47 @@ def test_worker_transport_failure_leaves_agent_loop_for_supervisor(tmp_path, mon
     assert all(saved[key] == value for key, value in previous.items())
 
 
+def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monkeypatch):
+    import httpx
+    import smolagents.models
+    from openai import OpenAI
+
+    requests = []
+    source = "研究测量，保留单位与符号。" * 5000
+
+    def provider(request):
+        body = json.loads(request.content)
+        requests.append(body)
+        if len(requests) == 1:
+            return httpx.Response(400, json={"error": {"type": "exceed_context_size_error",
+                                  "message": "request exceeds available context size"}})
+        return httpx.Response(200, json={"id": "resolved", "created": 0,
+                              "object": "chat.completion", "model": "local",
+                              "choices": [{"index": 0, "message": {"role": "assistant",
+                                           "content": "Continue"}, "finish_reason": "stop"}],
+                              "usage": {"prompt_tokens": 2400, "completion_tokens": 1}})
+
+    monkeypatch.setattr(smolagents.models.OpenAIServerModel, "create_client", lambda self: OpenAI(
+        **self.client_kwargs, http_client=httpx.Client(transport=httpx.MockTransport(provider))))
+    model = wa.model_for(dict(model="local", base_url="http://127.0.0.1:1/v1"), native_tools=True)
+    model.context_page_root = tmp_path
+    model.context_pages = {}
+    messages = [
+        {"role": "user", "content": "Compare the measured curves."},
+        {"role": "assistant", "content": "", "tool_calls": [
+            {"id": "reading", "type": "function", "function": {"name": "read_file",
+             "arguments": {"path": "paper.txt"}}}]},
+        {"role": "tool", "tool_call_id": "reading", "content": source},
+    ]
+    assert model.generate(messages).content == "Continue"
+    assert len(requests) == 2 and messages[-1]["content"] == source
+    first, second = [body["messages"] for body in requests]
+    assert first[:-1] == second[:-1] and second[-1]["tool_call_id"] == "reading"
+    assert "max_bytes=2048" in second[-1]["content"]
+    page, = (tmp_path / "tool_logs/context-pages").iterdir()
+    assert page.name in second[-1]["content"] and page.read_text() == source
+
+
 @pytest.mark.parametrize("role", ["researcher", "reviewer"])
 @pytest.mark.parametrize("limit", [None, 65536])
 def test_public_adapter_uses_provider_defaults_or_explicit_plan_limit(tmp_path, api, role, limit):

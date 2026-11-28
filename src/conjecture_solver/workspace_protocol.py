@@ -7,7 +7,68 @@ interactive conversations retain their existing completion policy.
 """
 
 import copy
+import hashlib
 import json
+import os
+import tempfile
+from pathlib import Path
+
+
+def context_size_error(error):
+    if getattr(error, "status_code", None) not in (400, 413):
+        return False
+    body = getattr(error, "body", None)
+    if not isinstance(body, dict):
+        return False
+    details = body.get("error", body)
+    return isinstance(details, dict) and any(
+        details.get(key) in ("exceed_context_size_error", "context_length_exceeded")
+        for key in ("code", "type")
+    )
+
+
+def page_tool_observations(root, messages, pages):
+    """Keep native calls, operator text and full results; shorten only oversized tool turns."""
+    root = Path(root).resolve()
+    directory = root / "tool_logs" / "context-pages"
+    if directory.is_symlink() or directory.parent.is_symlink():
+        raise ValueError("Context pages must stay inside the research workspace")
+    count = 0
+    for row in messages:
+        content = row.get("content")
+        if row["role"] != "tool" or not isinstance(content, str):
+            continue
+        raw = content.encode()
+        if len(raw) <= 4096:
+            continue
+        key = (row.get("tool_call_id"), hashlib.sha256(raw).hexdigest())
+        if key in pages:
+            continue
+        directory.mkdir(exist_ok=True, parents=True)
+        dest = directory / (key[1] + ".txt")
+        if (
+            not dest.is_file() or dest.is_symlink()
+            or hashlib.sha256(dest.read_bytes()).hexdigest() != key[1]
+        ):
+            with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
+                handle.write(raw)
+            os.replace(handle.name, dest)
+        relative = dest.relative_to(root).as_posix()
+        pages[key] = (
+            f"Full tool result ({len(raw)} bytes, sha256 {key[1]}) retained in {relative}. "
+            "Use read_file(path, offset, max_bytes=2048) for further pages. UTF-8 preview:\n"
+            + raw[:1400].decode(errors="ignore")
+        )
+        count += 1
+    return count
+
+
+def inline_tool_pages(messages, pages):
+    for row in messages:
+        if row["role"] == "tool" and isinstance(row.get("content"), str):
+            key = (row.get("tool_call_id"), hashlib.sha256(row["content"].encode()).hexdigest())
+            if key in pages:
+                row["content"] = pages[key]
 
 
 class ProviderRequestFailure(BaseException):
