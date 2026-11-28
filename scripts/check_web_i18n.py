@@ -409,7 +409,7 @@ def audit():
                     "scientific Markdown formatter; no owned UI copy",
                 )
             elif re.fullmatch(
-                r"(?:ui|workspace|monitor|panels|status|time|benchmarks|tools)\.[\w.\-]+", value
+                r"(?:ui|workspace|monitor|panels|status|time|benchmarks|tools|harness|taste)\.[\w.\-]+", value
             ):
                 emit(path.name, line, value, "localized", "message key")
             elif any(left <= start < right for left, right, _ in excluded_ranges):
