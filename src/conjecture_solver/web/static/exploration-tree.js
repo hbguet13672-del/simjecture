@@ -18,6 +18,27 @@ window.ExplorationTree = (() => {
     return SimjectureI18n.text(element(tag), key);
   }
 
+  const demoNodes = {
+    root: ["workspace.pendulum.goal", "workspace.pendulum.card.root"],
+    direction_calibration: ["workspace.pendulum.control.title", "workspace.pendulum.card.control"],
+    direction_resolution: ["workspace.pendulum.release.title", "workspace.pendulum.card.release"],
+    direction_timer_calibration: ["workspace.pendulum.timer.title", "workspace.pendulum.card.timer"],
+  };
+  const demoText = new Map(Object.entries(window.SimjectureMessages)
+    .filter(([key]) => key.startsWith("workspace.pendulum.") && !key.startsWith("workspace.pendulum.card."))
+    .map(([key, values]) => [values.en, key]));
+  function isPendulumDemo(tree) {
+    const expected = window.SimjectureMessages["workspace.pendulum.goal"]?.en;
+    return !!expected && tree?.goal === expected && tree.nodes?.some(node =>
+      node.id === "direction_calibration" &&
+      node.title === window.SimjectureMessages["workspace.pendulum.control.title"]?.en);
+  }
+
+  function demoCopy(tree, value) {
+    const key = isPendulumDemo(tree) && demoText.get(value);
+    return key ? SimjectureI18n.message(key) : value;
+  }
+
   function status(value) {
     const node = element("span", undefined, "exploration-state");
     const key = kinds[value] || "workspace.explore." + value;
@@ -43,7 +64,7 @@ window.ExplorationTree = (() => {
     host.append(list);
   }
 
-  function forecasts(host, node) {
+  function forecasts(host, node, display) {
     const outcomes = Object.entries(node.outcomes || {});
     if (!outcomes.length && !node.resolution && !node.discrimination_test) return;
     const section = element("section");
@@ -51,22 +72,22 @@ window.ExplorationTree = (() => {
     section.append(label("h5", "workspace.explore.forecasts"));
     if (node.resolution) {
       const {predicted_difference, measurement_resolution, unit} = node.resolution;
-      field(section, "workspace.explore.predictedDifference", `${predicted_difference} ${unit}`);
-      field(section, "workspace.explore.instrumentResolution", `${measurement_resolution} ${unit}`);
+      field(section, "workspace.explore.predictedDifference", `${predicted_difference} ${display(unit)}`);
+      field(section, "workspace.explore.instrumentResolution", `${measurement_resolution} ${display(unit)}`);
     }
     if (node.discrimination_test) {
-      field(section, "workspace.explore.discriminatingParameter", node.discrimination_test.parameter);
-      field(section, "workspace.explore.decisionThreshold", node.discrimination_test.threshold);
-      field(section, "workspace.explore.oppositeDecisions", node.discrimination_test.opposite_decisions);
+      field(section, "workspace.explore.discriminatingParameter", display(node.discrimination_test.parameter));
+      field(section, "workspace.explore.decisionThreshold", display(node.discrimination_test.threshold));
+      field(section, "workspace.explore.oppositeDecisions", display(node.discrimination_test.opposite_decisions));
     }
     if (outcomes.length) {
       const list = element("ul");
       for (const [id, outcome] of outcomes) {
         const row = element("li");
         row.dataset.outcome = id;
-        row.append(element("code", id));
-        field(row, "workspace.explore.ifObserved", outcome.prediction);
-        field(row, "workspace.explore.actionIfObserved", outcome.decision);
+        row.append(element("strong", display(id)));
+        field(row, "workspace.explore.ifObserved", display(outcome.prediction));
+        field(row, "workspace.explore.actionIfObserved", display(outcome.decision));
         field(row, "workspace.explore.forecastProbability", outcome.probability);
         list.append(row);
       }
@@ -94,7 +115,7 @@ window.ExplorationTree = (() => {
     entries(host, "workspace.explore.outputs", row.outputs);
   }
 
-  function records(host, title, rows, getID, selectors) {
+  function records(host, title, rows, getID, selectors, display = value => value) {
     if (!rows?.length) return;
     host.append(label("h5", title));
     const list = element("ul");
@@ -103,13 +124,13 @@ window.ExplorationTree = (() => {
       item.dataset.receipt = getID(row);
       item.append(element("code", getID(row)), status(row.status));
       observations(item, row, selectors);
-      if (row.conclusion || row.reason) item.append(element("p", row.conclusion || row.reason));
+      if (row.conclusion || row.reason) item.append(element("p", display(row.conclusion || row.reason)));
       list.append(item);
     }
     host.append(list);
   }
 
-  function delivery(host, row, nodes, selectDirection) {
+  function delivery(host, row, nodes, selectDirection, display) {
     const panel = element("section", undefined, "exploration-delivery");
     panel.append(label("h4", "workspace.explore.treeDelivery"));
     if (row.status) panel.append(status(row.status));
@@ -118,7 +139,7 @@ window.ExplorationTree = (() => {
       review.append(label("strong", "workspace.explore.reportReview"), status(row.report_review.status));
       panel.append(review);
     }
-    panel.append(element("p", row.summary));
+    panel.append(element("p", display(row.summary)));
     for (const result of row.results || []) {
       const entry = element("div", undefined, "exploration-field");
       entry.append(status(result.kind || result.type || result.status));
@@ -165,8 +186,8 @@ window.ExplorationTree = (() => {
       }
       panel.append(candidate);
     }
-    entries(panel, "workspace.explore.limitations", row.limitations);
-    entries(panel, "workspace.explore.treeOpen", row.open_questions);
+    entries(panel, "workspace.explore.limitations", row.limitations?.map(display));
+    entries(panel, "workspace.explore.treeOpen", row.open_questions?.map(display));
     host.append(panel);
   }
 
@@ -175,11 +196,22 @@ window.ExplorationTree = (() => {
     const open = options.openDetails || new Set(
       Array.from(host.querySelectorAll("details[open]"), node => node.dataset.key)
     );
+    const demo = isPendulumDemo(tree);
+    const originals = new Set();
+    const original = value => {
+      const key = demo && demoText.get(value);
+      if (!key) return value;
+      originals.add(value);
+      return SimjectureI18n.t(key);
+    };
     const previous = options.selectedNode || (host.dataset.treeKey === key ? host.dataset.selectedNode : null);
-    const sig = JSON.stringify([key, Boolean(options.onGuide), tree.nodes, tree.edges, tree.active, tree.phase,
+    const sig = JSON.stringify([key, Boolean(options.onGuide), SimjectureI18n.getLanguage(), tree.nodes, tree.edges, tree.active, tree.phase,
       tree.constraints, tree.events, tree.interventions, tree.delivery]);
     if (host.explorationSignature === sig && host.childElementCount) return;
     host.explorationSignature = sig;
+    host.refreshExplorationLanguage = () => render(host, tree, {
+      ...options, selectedNode: host.dataset.selectedNode, openDetails: null,
+    });
     host.classList.add("exploration-tree");
     const ui = document.createDocumentFragment();
     const nodes = new Map((tree.nodes || []).map(node => [node.id, node]));
@@ -234,26 +266,32 @@ window.ExplorationTree = (() => {
       details.open = true;
       const button = element("button", undefined, "exploration-node-card");
       button.type = "button";
-      button.append(element("strong", node.title), status(node.status));
+      const title = original(node.title);
+      const [fullKey, shortKey] = demo && Object.hasOwn(demoNodes, id) ? demoNodes[id] : [];
+      const short = shortKey && node.title === window.SimjectureMessages[fullKey]?.en
+        ? SimjectureI18n.t(shortKey) : title;
+      button.title = title;
+      button.setAttribute("aria-label", title);
+      button.append(element("strong", short), status(node.status));
       if (tree.active === id) button.append(label("small", "workspace.explore.treeActive"));
       button.onclick = () => selectNode(id);
-      const summary = element("summary", node.title);
+      const summary = element("summary", title);
       details.append(summary);
       details.dataset.inspectorNode = id;
       controls.set(id, {button, panel: details});
-      if (id === tree.root) field(details, "workspace.explore.scope", tree.constraints?.operator_protocol);
+      if (id === tree.root) field(details, "workspace.explore.scope", original(tree.constraints?.operator_protocol));
       else {
-        field(details, "workspace.explore.question", node.question);
-        field(details, "workspace.explore.goalLink", node.goal_link);
-        field(details, "workspace.explore.decisionTarget", node.decision_target);
-        field(details, "workspace.explore.mechanism", node.mechanism);
-        field(details, "workspace.explore.observable", node.observable);
-        field(details, "workspace.explore.test", node.test);
-        entries(details, "workspace.explore.controls", node.controls);
+        field(details, "workspace.explore.question", original(node.question));
+        field(details, "workspace.explore.goalLink", original(node.goal_link));
+        field(details, "workspace.explore.decisionTarget", original(node.decision_target));
+        field(details, "workspace.explore.mechanism", original(node.mechanism));
+        field(details, "workspace.explore.observable", original(node.observable));
+        field(details, "workspace.explore.test", original(node.test));
+        entries(details, "workspace.explore.controls", node.controls?.map(original));
         entries(details, "workspace.explore.basis", node.basis_refs);
-        forecasts(details, node);
+        forecasts(details, node, original);
         const evidence = node.observations || [];
-        if (evidence.length) records(details, "workspace.explore.treeEvidence", evidence, r => r.experiment, node.metrics);
+        if (evidence.length) records(details, "workspace.explore.treeEvidence", evidence, r => r.experiment, node.metrics, original);
         else entries(details, "workspace.explore.treeEvidence", node.evidence_refs);
         const reviews = node.reviews || [];
         if (reviews.length) records(details, "workspace.explore.treeReview", reviews, r => r.review);
@@ -306,19 +344,35 @@ window.ExplorationTree = (() => {
         const item = element("li");
         item.dataset.explorationEvent = event.kind;
         item.append(status(event.kind));
-        const titles = [event.source, event.target].filter(Boolean).map(id => nodes.get(id)?.title || id);
+        const titles = [event.source, event.target].filter(Boolean).map(id => original(nodes.get(id)?.title || id));
         if (titles.length) item.append(element("strong", titles.join(" → ")));
-        else if (nodes.has(event.node_id)) item.append(element("strong", nodes.get(event.node_id).title));
+        else if (nodes.has(event.node_id)) item.append(element("strong", original(nodes.get(event.node_id).title)));
         if (event.record_id) item.append(element("code", event.record_id));
-        if (event.summary) item.append(element("p", event.summary));
+        if (event.summary) item.append(element("p", original(event.summary)));
         list.append(item);
       }
       log.append(list);
       ui.append(log);
     }
-    if (tree.delivery) delivery(ui, tree.delivery, nodes, selectNode);
+    if (tree.delivery) delivery(ui, tree.delivery, nodes, selectNode, original);
+    if (originals.size && SimjectureI18n.getLanguage() !== "en") {
+      const source = element("details", undefined, "exploration-original");
+      source.dataset.key = key + "-source";
+      source.open = open.has(source.dataset.key);
+      source.append(label("summary", "workspace.explore.sourceText"));
+      const list = element("ul");
+      list.lang = "en";
+      for (const value of originals) list.append(element("li", value));
+      source.append(list);
+      ui.append(source);
+    }
     host.replaceChildren(ui);
   }
 
-  return {render};
+  window.addEventListener("simjecture-language", () => {
+    for (const tree of document.querySelectorAll(".exploration-tree")) {
+      tree.refreshExplorationLanguage?.();
+    }
+  });
+  return {render, demoCopy};
 })();

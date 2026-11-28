@@ -345,6 +345,10 @@ const $ = () => {throw Error('Stale studies rendered');};
 
 
 ACTION_DOM = """
+const hosted = false;
+class Option extends Element {
+ constructor(text, value) { super('option'); this.textContent = text; this.value = value; }
+}
 Element.prototype.addEventListener = function(name, callback) {
  this.listeners ||= {}; this.listeners[name] = callback;
 };

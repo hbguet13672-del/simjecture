@@ -313,6 +313,44 @@ def test_monitor_shows_real_sibling_branches_first_and_switches_graphs(site, ui,
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def test_localized_pendulum_demo_preserves_original_records_and_fits_on_mobile(site, ui, tmp_path):
+    from demos.scientific_taste.directed_exploration import GOAL, run
+
+    base, app, _, _ = site
+    page, expect = ui
+    root = tmp_path / "pendulum"
+    run(root)
+    token = app.registry.register(root)
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
+    tree = page.locator("#monitor-exploration")
+    cards = tree.locator(".exploration-node-card")
+    expect(cards).to_have_count(4)
+    expect(cards.nth(0)).to_contain_text("单摆计时的分辨能力")
+    expect(page.locator("#root-hypothesis")).to_contain_text("人工计时")
+    expect(tree.locator(".exploration-original")).to_contain_text(GOAL)
+    canvas = tree.locator(".exploration-canvas")
+    assert canvas.evaluate(
+        "el=>el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight"
+    )
+    assert cards.nth(0).bounding_box()["height"] <= 75
+    cards.nth(3).click()
+    selected = tree.locator(".exploration-inspector > details:visible")
+    expect(selected).to_contain_text("计时")
+    expect(tree.locator(".exploration-delivery")).to_contain_text("2.046239 s")
+    assert tree.locator(".exploration-delivery output").count() == 6
+    page.locator("#view-claims").click()
+    expect(page.locator("#claim-graph .graph-node")).to_have_count(1)
+    page.locator("#view-exploration").click()
+    expect(cards.nth(3)).to_have_attribute("aria-pressed", "true")
+    page.locator("[data-language-select]").select_option("en")
+    expect(page.locator("#root-hypothesis")).to_have_text(GOAL)
+    expect(tree.locator(".exploration-original")).to_have_count(0)
+    expect(cards.nth(3)).to_have_attribute("aria-pressed", "true")
+    page.reload()
+    expect(page.locator("#root-hypothesis")).to_have_text(GOAL)
+
+
 def test_explore_continuation_carries_scope_and_inherits_policy(site, ui, study):
     base, app, _, _ = site
     page, expect = ui

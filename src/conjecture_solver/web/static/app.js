@@ -339,12 +339,14 @@ function renderSnapshot(force) {
   SimjectureI18n.bindText(ui["campaign-id"], () => (data.display_name || snapshot.identity.campaign_id) || SimjectureI18n.t("ui.unnamed-campaign"));
   renderMarkdown(
     ui["root-hypothesis"],
-    snapshot.identity.hypothesis || SimjectureI18n.live(() => SimjectureI18n.t("ui.hypothesis-not-yet-recorded")),
+    window.ExplorationTree.demoCopy(data.exploration, snapshot.identity.hypothesis)
+      || SimjectureI18n.live(() => SimjectureI18n.t("ui.hypothesis-not-yet-recorded")),
     { inline: true, autoMath: true },
   );
   const instruction = snapshot.identity.campaign_instruction;
   ui["campaign-instruction"].hidden = !instruction;
-  if (instruction) renderMarkdown(ui["campaign-instruction"], SimjectureI18n.live(() => SimjectureI18n.t("ui.guidance", {p0: instruction})));
+  if (instruction) renderMarkdown(ui["campaign-instruction"], SimjectureI18n.live(() =>
+    SimjectureI18n.t("ui.guidance", {p0: window.ExplorationTree.demoCopy(data.exploration, instruction)})));
 
   renderCurrentAction(snapshot);
   renderLoopProgress(data);

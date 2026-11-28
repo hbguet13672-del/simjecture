@@ -79,8 +79,7 @@ def language_browser():
 
 @pytest.fixture
 def language_page(language_browser):
-    # A Chinese browser must still start in English without an explicit choice.
-    context = language_browser.new_context(locale="zh-CN", viewport={"width": 1440, "height": 1050})
+    context = language_browser.new_context(locale="en-US", viewport={"width": 1440, "height": 1050})
     errors = []
     context.on("page", lambda page: page.on("pageerror", lambda error: errors.append(str(error))))
     page = context.new_page()
@@ -100,6 +99,34 @@ def choose_language(page, language):
         page.go_back()
         return
     picker.select_option(language)
+
+
+@pytest.mark.parametrize("route", ["/workspace", "/monitor"])
+def test_browser_language_and_explicit_link_persist_across_pages(
+    language_site, language_browser, route
+):
+    base, _, campaign = language_site
+    playwright = pytest.importorskip("playwright.sync_api")
+    context = language_browser.new_context(locale="zh-CN")
+    try:
+        page = context.new_page()
+        page.goto(base + route)
+        expect = playwright.expect
+        expect(page.locator("html")).to_have_attribute("lang", "zh-CN")
+        assert page.evaluate("localStorage.getItem('simjecture-language')") is None
+        page.evaluate("SimjectureI18n.setLanguage('en')")
+        page.goto(f"{base}/monitor?campaign={campaign}&lang=zh-CN")
+        expect(page.locator("#root-hypothesis")).to_have_text("Untranslated scientific hypothesis")
+        expect(page.locator("html")).to_have_attribute("lang", "zh-CN")
+        assert "lang=" not in page.url and f"campaign={campaign}" in page.url
+        page.locator("[data-language-select]").select_option("en")
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("lang", "en")
+        page.goto(base + "/workspace")
+        expect(page.locator("#account-button")).to_be_enabled()
+        expect(page.locator("html")).to_have_attribute("lang", "en")
+    finally:
+        context.close()
 
 
 def test_translation_catalog_and_static_routes(language_site):

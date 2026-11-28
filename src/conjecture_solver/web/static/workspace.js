@@ -1952,7 +1952,7 @@ async function renderStudies() {
     card.id = `study-${study.campaign}`;
     card.classList.toggle("selected-study", study.campaign === state.routeStudy);
     const heading = el("h3");
-    const selectedLink = el("a", study.question);
+    const selectedLink = el("a", window.ExplorationTree.demoCopy(data?.snapshot?.exploration, study.question));
     selectedLink.href = projectLink(projectId, { view: "autonomous", study: study.campaign });
     heading.append(selectedLink);
     if (error) {
@@ -2390,8 +2390,10 @@ $("provider-preset").onchange = () => {
   }
 };
 function scientificTasteDraft() {
-  return ScientificHarness.read(state.settings.scientific_taste, $("settings-taste-mode"),
+  const draft = ScientificHarness.read(state.settings.scientific_taste, $("settings-taste-mode"),
     $("settings-taste-modules"), $("settings-harness"));
+  draft.local_advisor = $("settings-local-advisor").value;
+  return draft;
 }
 function validateScientificTaste(config) {
   const invalid = ScientificHarness.needsBaseSelection(config);
@@ -2412,6 +2414,7 @@ function restoreScientificTaste() {
   $("scientific-taste-settings").hidden = hosted || !saved;
   if (hosted || !saved) return;
   ScientificHarness.restore(saved, $("settings-taste-mode"), $("settings-taste-modules"), $("settings-harness"));
+  $("settings-local-advisor").value = saved.local_advisor ?? "off";
   validateScientificTaste(scientificTasteDraft());
   $("scientific-taste-fields").disabled = state.readonly || savingScientificTaste;
   SimjectureI18n.content($("scientific-taste-result"), "");

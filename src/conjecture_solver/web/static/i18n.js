@@ -11,10 +11,18 @@ window.SimjectureI18n = (() => {
   function storedLanguage() {
     try {
       const saved = localStorage.getItem(storageKey);
-      return supported(saved) ? saved : "en";
-    } catch {
-      return "en";
+      if (supported(saved)) return saved;
+    } catch {}
+    for (const requested of navigator.languages || [navigator.language]) {
+      const exact = Object.keys(window.SimjectureLanguages).find(
+        locale => locale.toLowerCase() === requested.toLowerCase()
+      );
+      if (exact) return exact;
+      if (/^zh(?:$|-(?:CN|SG|Hans)(?:-|$))/i.test(requested) && supported("zh-CN")) return "zh-CN";
+      const primary = requested.split("-")[0].toLowerCase();
+      if (supported(primary)) return primary;
     }
+    return "en";
   }
   let language = storedLanguage();
   document.documentElement.lang = language;
@@ -206,7 +214,16 @@ window.SimjectureI18n = (() => {
       }));
       select.disabled = false;
     }
-    language = storedLanguage();
+    const url = new URL(location.href);
+    const requested = url.searchParams.get("lang");
+    if (requested && supported(requested)) {
+      language = requested;
+      try { localStorage.setItem(storageKey, requested); } catch {}
+      url.searchParams.delete("lang");
+      history.replaceState(history.state, "", url);
+    } else {
+      language = storedLanguage();
+    }
     document.documentElement.lang = language;
     initialized = true;
     apply();
