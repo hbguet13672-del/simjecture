@@ -1,0 +1,55 @@
+{
+  "arm": "control",
+  "case": "oscillator-1",
+  "choice": "A",
+  "content": "{\"choice\":\"A\",\"rationale\":\"The difference between the mean periods at 0.05 and 1.02 rad cancels the shared timing offset. This angle pair gives the largest predicted period change, and repeating each angle reduces timing noise in the comparison.\"}",
+  "finish_reason": "stop",
+  "model": "gpt-6.2-astra",
+  "provider_response_digest": "3497ceba8885338b96b49efd7f78c2f0941bd2fee78db3de766ed81ec00cd14b",
+  "request_hash": "25cee1ead60cfe38b00b07aba94d52d4da1672930a79955d23f811d083880f25",
+  "seed": 83,
+  "trial": {
+    "evidence": {
+      "timing-0": {
+        "angle_rad": 0.05,
+        "period_s": 2.364529138733691
+      },
+      "timing-1": {
+        "angle_rad": 1.02,
+        "period_s": 2.5350216862994013
+      },
+      "timing-2": {
+        "angle_rad": 0.05,
+        "period_s": 2.372924602911176
+      },
+      "timing-3": {
+        "angle_rad": 1.02,
+        "period_s": 2.5364261353649837
+      }
+    },
+    "runtime": {
+      "adapter_run_ref": "38b69c68fcb842ff18f26ad7f04d7417847480a8f3acb37fe50f8aa0040ece04",
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "revision": "gpt-6.2-astra",
+      "seed": 83,
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "spent": {
+      "input_tokens": 5611,
+      "model_requests": 1,
+      "output_tokens": 58,
+      "period_measurements": 4
+    }
+  }
+}

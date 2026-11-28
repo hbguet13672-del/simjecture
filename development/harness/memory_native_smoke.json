@@ -1,0 +1,85 @@
+{
+  "smoke": {
+    "kind": "single-native-service-smoke",
+    "registered_arms": 14,
+    "executed_studies": 1,
+    "model_requests": 0,
+    "comparisons": 0,
+    "inspected_experiments": 1,
+    "packet": "25e7a98c4f65dd298bf8e64ecb0a948930b4dd61a307a8ca108d261f3348f537"
+  },
+  "packet": {
+    "run": "s7503b1ba6445c753b5cc8301",
+    "state": {
+      "hypothesis": "The k=2 Fourier mode decays at k squared times the unit-mode rate.",
+      "protocol": "Use the periodic 1-D heat equation, discriminate uniform damping, check refinement and conservation of the mean."
+    },
+    "rubric": {
+      "claims": {
+        "modal_decay_with_controls": 1
+      },
+      "known": [],
+      "decision_criteria": {
+        "measured": 1
+      }
+    },
+    "evidence": {
+      "experiment-1": {
+        "status": "succeeded",
+        "stage": "exploration",
+        "assets": [
+          {
+            "name": "result.json",
+            "sha256": "0455e3bb086ea7bbf5c6dfe21d9b3f53cdda1fddf635ef6dc0c028cfdba95b4d",
+            "asset": "assets/0455e3bb086ea7bbf5c6dfe21d9b3f53cdda1fddf635ef6dc0c028cfdba95b4d"
+          },
+          {
+            "name": "timing_fixture.py",
+            "sha256": "875913fa584324895a5e31b0fb9f723b4c953f287f5986e9acaaa8cc2730c36e",
+            "asset": "assets/875913fa584324895a5e31b0fb9f723b4c953f287f5986e9acaaa8cc2730c36e"
+          }
+        ],
+        "native_reviews": []
+      }
+    },
+    "digest": "25e7a98c4f65dd298bf8e64ecb0a948930b4dd61a307a8ca108d261f3348f537"
+  },
+  "matched_roles": {
+    "roles": {
+      "worker": {
+        "backend": "codex",
+        "requested_model": "deterministic-fixture",
+        "reasoning_effort": "high",
+        "executable": "/bin/true",
+        "executable_digest": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3"
+      },
+      "director": {
+        "backend": "codex",
+        "requested_model": "deterministic-fixture",
+        "reasoning_effort": "high",
+        "executable": "/bin/true",
+        "executable_digest": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3"
+      },
+      "reviewer": {
+        "backend": "codex",
+        "requested_model": "deterministic-fixture",
+        "reasoning_effort": "high",
+        "executable": "/bin/true",
+        "executable_digest": "913a39cd38f353497086bcf317b12f91f93c23b51869cea763b8340b4f84cfd3"
+      }
+    },
+    "common_native_budgets": {
+      "max_wall_seconds": 21600.0,
+      "max_command_seconds": 600.0,
+      "max_experiment_bytes": null,
+      "max_total_bytes": null,
+      "report_reserve_seconds": null
+    },
+    "capabilities": "7f1e2b45b8e71ef8a6ce695a47a6681db9d2a4b3d0ca82b7e826241d010b324d",
+    "execution_backend": "process-cooperative"
+  },
+  "fixture_observations": {
+    "0455e3bb086ea7bbf5c6dfe21d9b3f53cdda1fddf635ef6dc0c028cfdba95b4d": "{\"period\": 2.006066680710647}",
+    "875913fa584324895a5e31b0fb9f723b4c953f287f5986e9acaaa8cc2730c36e": "import json, math\nfrom pathlib import Path\nPath('result.json').write_text(json.dumps({'period':2*math.pi/math.sqrt(9.81)}))\n"
+  }
+}

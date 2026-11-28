@@ -76,6 +76,7 @@ class HelpService:
         files=(),
         key=None,
         feedback_requirement=None,
+        independent_ideas=False,
     ):
         """Queue a director decision with frozen, worker-selected context."""
         from .research_finalization import execution_deadline
@@ -83,6 +84,14 @@ class HelpService:
 
         if not self.manifest.get("director_policy", {}).get("enabled"):
             raise ValueError("Help dispatch requires an enabled research director")
+        if type(independent_ideas) is not bool:
+            raise ValueError("independent_ideas must be boolean")
+        if independent_ideas:
+            from .harness_protocol import enabled
+
+            active = set(enabled(self, "active"))
+            if not active.intersection({"isolation", "visibility"}):
+                raise ValueError("Ideation views require active isolation or visibility")
         if not isinstance(question, str) or not 8 <= len(question.strip()) <= 8000:
             raise ValueError("Describe the help needed in 8 to 8000 characters")
         if not isinstance(success_criteria, str) or not 8 <= len(success_criteria.strip()) <= 4000:
@@ -118,6 +127,8 @@ class HelpService:
         # An explicit declaration is frozen before dispatch with the question.
         if feedback_requirement is not None:
             body["feedback_requirement"] = feedback_requirement
+        if independent_ideas:
+            body["independent_ideas"] = True
         identifier = "help_" + fingerprint(key if key is not None else body)[:24]
         path = self.root / "help_requests" / f"{identifier}.json"
         with self.lock():
@@ -132,6 +143,18 @@ class HelpService:
                 raise ValueError("No compute time remains for help dispatch")
             directory = self.root / "help_context" / identifier
             directory.mkdir(parents=True, exist_ok=True)
+            if independent_ideas:
+                from .harness_progress import context_projection, helper_context
+                from .research_harness import Journal, SourceView
+
+                _, store = Journal(self, "active").snapshot("cognition")
+                source = SourceView(self, "active")
+                views = {}
+                if "isolation" in active:
+                    views["observations"] = helper_context(source, store, active)
+                if "visibility" in active:
+                    views["scheduled"] = context_projection(source, store, active, audience="worker")
+                put(directory / "IDEATION_VIEWS.json", views)
             for name, source in sources.items():
                 target = directory / "inputs" / relative_path(name)
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +188,7 @@ class HelpService:
                 tasks=[],
                 context_file=str((directory / "CONTEXT.json").relative_to(self.root)),
                 context_sha256=sha(directory / "CONTEXT.json"),
+                **({"views_sha256": sha(directory / "IDEATION_VIEWS.json")} if independent_ideas else {}),
             )
             path.parent.mkdir(exist_ok=True)
             put(path, record)
@@ -174,21 +198,43 @@ class HelpService:
         self.reconcile_helpers()
         if identifier:
             request = self._read("help_requests", identifier)
-            return dict(request, helpers=[self._read("helper_tasks", i) for i in request["tasks"]])
+            result = dict(request, helpers=[self._read("helper_tasks", i) for i in request["tasks"]])
+            if request.get("independent_ideas") and request["status"] == "resolved":
+                result["reunion"] = {
+                    "original_context": request["context_file"],
+                    "original_context_sha256": request["context_sha256"],
+                    "review": "Reopen the full evidence, compare all returned predictions, controls, "
+                              "and counterexamples, and submit qualifying evidence through normal review.",
+                    "proposals": [
+                        {"helper": r["id"], "view": r.get("ideation_view"), "status": r["status"],
+                         "artifacts": (r.get("result") or {}).get("artifacts", {})}
+                        for r in result["helpers"]
+                    ],
+                }
+            return result
         return dict(requests=self._all("help_requests"), tasks=self._all("helper_tasks"))
 
     def pending_help(self):
         return [r for r in self._all("help_requests") if r["status"] == "queued"]
 
     def validate_help_plan(self, tasks, replies):
+        groups = {}
         for task in tasks:
-            self._read("help_requests", task.request)
+            request = self._read("help_requests", task.request)
+            if request.get("independent_ideas"):
+                groups.setdefault(task.request, []).append(task)
             if len({str(output_path(name)) for name in task.outputs}) != len(task.outputs):
                 raise ValueError("Helper outputs must be distinct")
             for output in task.outputs:
                 output_path(output)
         for reply in replies:
             self._read("help_requests", reply.request)
+        if groups and self.taste_config().extensions.get("isolation") == "active":
+            from .research_service import fingerprint
+
+            for assignments in groups.values():
+                if len({fingerprint(t.model_dump()) for t in assignments}) < 2:
+                    raise ValueError("Grant distinct full and observation-only ideation assignments together")
 
     def assign_helpers(self, tasks, replies, *, director, worker_activity=None):
         """Persist assignments before dispatching their temporary agents."""
@@ -197,20 +243,50 @@ class HelpService:
 
         self.validate_help_plan(tasks, replies)
         assigned = []
+        views_used = {}
+        # A comparison must not give one ideation view a longer model-call allowance.
+        shared_seconds = {}
+        for task in tasks:
+            shared_seconds[task.request] = min(
+                task.timeout_seconds, shared_seconds.get(task.request, task.timeout_seconds)
+            )
         with self.lock():
             for task in tasks:
                 request = self._read("help_requests", task.request)
                 source = self.root / "help_context" / request["id"]
                 if sha(source / "CONTEXT.json") != request["context_sha256"]:
                     raise ValueError("Frozen help context changed")
+                if (
+                    request.get("independent_ideas")
+                    and sha(source / "IDEATION_VIEWS.json") != request["views_sha256"]
+                ):
+                    raise ValueError("Frozen ideation views changed")
                 for name, expected in request["files"].items():
                     if sha(source / "inputs" / name) != expected:
                         raise ValueError("Frozen help input changed")
             for task in tasks:
                 request = self._read("help_requests", task.request)
                 spec = task.model_dump(mode="json")
+                profile = None
+                if request.get("independent_ideas"):
+                    modes = self.taste_config().extensions
+                    profiles = (
+                        ["full", "observations"] if modes.get("isolation") == "active" else []
+                    )
+                    if modes.get("visibility") == "active":
+                        profiles.append("scheduled")
+                    ordinal = views_used.get(task.request, 0)
+                    profile = profiles[ordinal % len(profiles)]
+                    views_used[task.request] = ordinal + 1
                 identifier = (
-                    "helper_" + fingerprint(dict(spec=spec, context=request["request_sha256"]))[:24]
+                    "helper_"
+                    + fingerprint(
+                        dict(
+                            spec=spec,
+                            context=request["request_sha256"],
+                            **({"profile": profile} if profile else {}),
+                        )
+                    )[:24]
                 )
                 path = self.root / "helper_tasks" / f"{identifier}.json"
                 if path.exists():
@@ -232,8 +308,33 @@ class HelpService:
                 work.mkdir(parents=True, exist_ok=True)
                 frozen = json.loads((source / "CONTEXT.json").read_text())
                 frozen["recent_public_worker_activity"] = worker_activity or {}
+                inputs = request["files"]
+                if profile in {"observations", "scheduled"}:
+                    frozen = json.loads((source / "IDEATION_VIEWS.json").read_text())[profile]
+                    inputs = {}
+                elif (
+                    profile == "full"
+                    and self.taste_config().extensions.get("visibility") == "active"
+                ):
+                    # For a two-helper grant retain the entire full condition and emphasize
+                    # the current phase even though the optional third scheduled arm is absent.
+                    frozen["current_phase_focus"] = json.loads(
+                        (source / "IDEATION_VIEWS.json").read_text()
+                    )["scheduled"]
+                if profile:
+                    # Free-text assignments, file names and success criteria can reveal
+                    # the parent explanation even when CONTEXT.json has been filtered.
+                    spec.update(
+                        task="Use the supplied scientific view to develop competing explanations.",
+                        completion_criteria=(
+                            "Propose mechanisms, observable discriminators, constraints "
+                            "and possible counterexamples."
+                        ),
+                        outputs=["ideas.md"],
+                        timeout_seconds=shared_seconds[task.request],
+                    )
                 put(work / "CONTEXT.json", frozen)
-                for name, expected in request["files"].items():
+                for name, expected in inputs.items():
                     original = source / "inputs" / name
                     if sha(original) != expected:
                         raise ValueError("Frozen help input changed")
@@ -252,7 +353,8 @@ class HelpService:
                         created_at=time.time(),
                         director=director,
                         **spec,
-                        input_hashes=request["files"],
+                        input_hashes=inputs,
+                        **({"ideation_view": profile} if profile else {}),
                         context_sha256=sha(work / "CONTEXT.json"),
                         workspace=str(work.relative_to(self.root)),
                         scientific_status="unreviewed",
@@ -539,6 +641,10 @@ def execute_helper(root, identifier):
     directory = service.root / "helpers" / identifier
     options = json.loads((directory / "launch.json").read_text())
     parent_control = options.pop("parent_control", None)
+    if record.get("ideation_view"):
+        from .harness_ideation import run_no_tools
+
+        return run_no_tools(service, record, options, parent_control)
     args = argparse.Namespace(
         **options,
         campaign=service.root,

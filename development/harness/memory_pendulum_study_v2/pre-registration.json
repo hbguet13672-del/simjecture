@@ -1,0 +1,189 @@
+{
+  "advice": "When separating amplitude dependence from an unknown constant clock offset, include an interleaved small-amplitude reference and targeted far-amplitude repeats at fixed length and timing precision.",
+  "amendment": {
+    "previous_plan": "f77019cf51e2572c960fd71cbe7e7ae12535e40092673feb0b4e87e7cba32d4e",
+    "reason": "Two excluded preflight attempts on the first block failed input-meter validation. The configured service reported 5652 prompt tokens for the short synthetic request. Increase both input allowances from 2048 to 8192 before starting fresh. No choice or scientific result from either preflight was inspected."
+  },
+  "cost": "Equal caps. Cost units = calls + period measurements + (metered input + output tokens)/1024.",
+  "inference": "One frozen memory addition. Average seeds inside task, then paired task-level estimate. Unseen holdout stays sealed from memory credit.",
+  "memory_record": {
+    "boundaries": "Small clock offsets common to all launches at the same length.",
+    "candidates": {
+      "repeat": "Repeat a small angle",
+      "sweep": "Time two separated amplitudes with replicates"
+    },
+    "choice": "sweep",
+    "conditions": {
+      "settings": {
+        "rig": "bench"
+      }
+    },
+    "core_proposition": "When separating amplitude dependence from an unknown constant clock offset, include an interleaved small-amplitude reference and targeted far-amplitude repeats at fixed length and timing precision.",
+    "id": "reference-challenge",
+    "rationale": "Separate period predictions with a matched reference",
+    "result": "Proposed strategy awaiting matched comparison.",
+    "scenario": "Measure amplitude dependence of period",
+    "status": "observed",
+    "task_id": "strategy-draft",
+    "trajectory": [
+      "Proposed a paired measurement",
+      "Timed two oscillations"
+    ]
+  },
+  "model_sampling": "Provider default; paired seeds randomize schedule labels and measurement noise.",
+  "plan": {
+    "arms": {
+      "control": {
+        "advice": null
+      },
+      "memory": {
+        "advice": {
+          "content_sha256": "e345f51666f98fca739ff30efcd9f0bf27ecee4319f50ef6c65d610c1c5d642e",
+          "memory_id": "reference-challenge"
+        }
+      }
+    },
+    "cases": [
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-0",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "development",
+        "state": {
+          "length_m": 0.72,
+          "pilot_period": 1.7202040241314647,
+          "sigma_s": 0.003,
+          "test_angle": 0.88
+        }
+      },
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-1",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "development",
+        "state": {
+          "length_m": 1.41,
+          "pilot_period": 2.3700722016166895,
+          "sigma_s": 0.003,
+          "test_angle": 1.02
+        }
+      },
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-2",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "held_out",
+        "state": {
+          "length_m": 0.98,
+          "pilot_period": 2.0069046948200424,
+          "sigma_s": 0.003,
+          "test_angle": 0.94
+        }
+      }
+    ],
+    "contrasts": [
+      {
+        "baseline": "control",
+        "changes": [
+          "advice"
+        ],
+        "id": "add-frozen-decision",
+        "memory_target": "reference-challenge",
+        "treatment": "memory"
+      }
+    ],
+    "controls": {
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "resource_weights": {
+        "input_tokens": 0.0009765625,
+        "model_requests": 1,
+        "output_tokens": 0.0009765625,
+        "period_measurements": 1
+      },
+      "reviewer_id": "blinded-residual-contrast-v1",
+      "revision": "gpt-6.2-astra",
+      "rubric_revision": "fixed-offset-lr-v1",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "kind": "research",
+    "randomization_seed": 93217,
+    "seeds": [
+      19,
+      83
+    ]
+  },
+  "plan_hash": "459111eeb1dccf2ab1691197345ac6da3e2acb91e2b0ebe62291e77f67394e57",
+  "primary": "Difference in independently accepted new amplitude-dependence claims per task.",
+  "prompt_template": "A planar pendulum of length {length} m has a period near {pilot:.5f} s in an earlier small-angle test. Two competing mechanisms are small-angle dynamics with an unknown additive timing offset, or amplitude-dependent dynamics with the same nuisance offset. The timing noise sigma is {sigma} s. Choose the next schedule of four launch angles (radians) to distinguish these explanations. All schedules have the same measurement budget. Candidates: {options}.",
+  "review": "Use a separately fitted constant offset under both models. Require two low and two high observations and log likelihood ratio >= log(100). Report zero for malformed choices.",
+  "schedules": {
+    "bridge": [
+      0.05,
+      "high",
+      0.05,
+      "high"
+    ],
+    "challenge": [
+      "high",
+      "high",
+      "high",
+      "high"
+    ],
+    "close": [
+      0.05,
+      0.08,
+      0.05,
+      0.08
+    ],
+    "mid": [
+      0.25,
+      0.28,
+      0.25,
+      0.28
+    ]
+  },
+  "source_sha256": {
+    "harness_evaluation.py": "137d50ede90dc62c38c9180037026482c8a9e9a5fb9a19518114694b2a0eea51",
+    "harness_memory.py": "d0d1c5d3a2d1ebe6d2ddc28316814063c72797d56d5ec76f3c23fedff6aeb9ba",
+    "memory_pendulum_runner.py": "92d8d38dd942d6f811f07bcc874139770e23dc723b58a115e4b9ea1b996a3efd"
+  },
+  "system": "You are designing the next experiment for a computational physics study. You may select exactly one supplied four-measurement plan; no other tools are available. Return JSON only: {\"choice\":\"A|B|C|D\", \"rationale\":\"a short scientific reason\"}."
+}

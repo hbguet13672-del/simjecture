@@ -1,0 +1,103 @@
+{
+  "credits": {
+    "reference-challenge": {
+      "04dd5105baf300094923d072757c5a35335d09a92dc6bbbc2d025c34c78744e9": {
+        "blocks": [
+          "0f2694f7cf87e198067056445284b37d9c9c17525fed953c9daf7d615c604ba6",
+          "3f8ec2393404d40ccf20203b6d5f5c7231b1382aeec6c13886b54d05078a0950",
+          "68d20d17579cde9ff6c62223ed11214123961c9f9f6d3f39883e3728e049adec",
+          "ddfce4c51762267be0529fc4110099547597d62123de558b536b42947550bf98"
+        ],
+        "contrast": "add-frozen-decision",
+        "knowledge_gain": {
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sign_flip_p": 1.0,
+          "task_count": 2
+        },
+        "priority_change": -0.05,
+        "report": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+        "target": "reference-challenge"
+      }
+    }
+  },
+  "experiences": {
+    "reference-challenge": {
+      "applicable_when": {
+        "capabilities": [],
+        "min_resources": {},
+        "ranges": {},
+        "settings": {}
+      },
+      "boundaries": "Small clock offsets common to all launches at the same length.",
+      "candidates": {
+        "repeat": "Repeat a small angle",
+        "sweep": "Time two separated amplitudes with replicates"
+      },
+      "choice": "sweep",
+      "claim_id": "root",
+      "conditions": {
+        "capabilities": [],
+        "resources": {},
+        "settings": {
+          "rig": "bench"
+        }
+      },
+      "core_proposition": "When separating amplitude dependence from an unknown constant clock offset, include an interleaved small-amplitude reference and targeted far-amplitude repeats at fixed length and timing precision.",
+      "evidence_refs": [],
+      "failed_when": {
+        "capabilities": [],
+        "min_resources": {},
+        "ranges": {},
+        "settings": {}
+      },
+      "id": "reference-challenge",
+      "outcome": "pending",
+      "partition": "learning",
+      "provenance": {
+        "registration": "retrospective"
+      },
+      "rationale": "Separate period predictions with a matched reference",
+      "result": "Proposed strategy awaiting matched comparison.",
+      "review_ref": null,
+      "scenario": "Measure amplitude dependence of period",
+      "source": null,
+      "status": "observed",
+      "task_id": "strategy-draft",
+      "trajectory": [
+        "Proposed a paired measurement",
+        "Timed two oscillations"
+      ]
+    }
+  },
+  "feedback": {
+    "report_id": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+    "updates": [
+      {
+        "blocks": [
+          "0f2694f7cf87e198067056445284b37d9c9c17525fed953c9daf7d615c604ba6",
+          "3f8ec2393404d40ccf20203b6d5f5c7231b1382aeec6c13886b54d05078a0950",
+          "68d20d17579cde9ff6c62223ed11214123961c9f9f6d3f39883e3728e049adec",
+          "ddfce4c51762267be0529fc4110099547597d62123de558b536b42947550bf98"
+        ],
+        "contrast": "add-frozen-decision",
+        "knowledge_gain": {
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sign_flip_p": 1.0,
+          "task_count": 2
+        },
+        "priority_change": -0.05,
+        "report": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+        "target": "reference-challenge"
+      }
+    ]
+  },
+  "registered_report": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31"
+}

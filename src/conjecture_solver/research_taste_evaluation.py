@@ -211,7 +211,7 @@ def evaluate(service, annotations=()):
     return dict(
         schema_version=1,
         study_id=manifest["study_id"],
-        config=service.taste_config().model_dump(),
+        config=service.frozen_taste_config().model_dump(),
         scope="Research-decision evaluation; never a scientific acceptance gate",
         independent_review_pass_rate=rate(
             sum(r.get("verdict", {}).get("decision") == "approved" for r in resolved),

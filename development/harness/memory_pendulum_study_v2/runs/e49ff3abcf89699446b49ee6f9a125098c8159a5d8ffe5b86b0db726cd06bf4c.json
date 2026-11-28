@@ -1,0 +1,55 @@
+{
+  "arm": "memory",
+  "case": "oscillator-1",
+  "choice": "A",
+  "content": "{\"choice\":\"A\",\"rationale\":\"The period difference between 1.02 and 0.05 rad cancels the common timing offset. Amplitude-dependent dynamics predict a difference of about 0.16 s, far above the 0.003 s uncertainty in the difference between the two angle means.\"}",
+  "finish_reason": "stop",
+  "model": "gpt-6.2-astra",
+  "provider_response_digest": "525a899dbff9de0f0695252950b44d04fbde98f7c92944d66d94af7aaa90d24f",
+  "request_hash": "277d825f1b3bb40dddcf51a0f4333c8720f46ca1b8e757f6ddc70a62a50206c7",
+  "seed": 83,
+  "trial": {
+    "evidence": {
+      "timing-0": {
+        "angle_rad": 0.05,
+        "period_s": 2.364529138733691
+      },
+      "timing-1": {
+        "angle_rad": 1.02,
+        "period_s": 2.5350216862994013
+      },
+      "timing-2": {
+        "angle_rad": 0.05,
+        "period_s": 2.372924602911176
+      },
+      "timing-3": {
+        "angle_rad": 1.02,
+        "period_s": 2.5364261353649837
+      }
+    },
+    "runtime": {
+      "adapter_run_ref": "e49ff3abcf89699446b49ee6f9a125098c8159a5d8ffe5b86b0db726cd06bf4c",
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "revision": "gpt-6.2-astra",
+      "seed": 83,
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "spent": {
+      "input_tokens": 5652,
+      "model_requests": 1,
+      "output_tokens": 83,
+      "period_measurements": 4
+    }
+  }
+}

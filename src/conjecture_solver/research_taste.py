@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import copy
 import json
+import sqlite3
 import time
 from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from .harness_protocol import Mode, Module
 from .research_experiment_search import (
     SCORE_RUBRIC,
     Feedback,
@@ -27,6 +29,8 @@ from .research_issues import IssueChange, TasteModel, Text, ready_issues, valida
 
 class TasteConfig(TasteModel):
     mode: Literal["off", "shadow", "active"] = "off"
+    extensions: dict[Module, Mode] = Field(default_factory=dict)
+    legacy_modes: dict[Literal["ledger", "search"], Mode] = Field(default_factory=dict)
     ledger: bool = True
     search: bool = True
     weights: dict[Literal["D", "I", "U", "F"], float] = Field(
@@ -46,9 +50,18 @@ class TasteConfig(TasteModel):
             or abs(sum(self.weights.values()) - 1) > 1e-9
         ):
             raise ValueError("Require four finite nonnegative weights summing to one")
-        if self.mode != "off" and not (self.ledger or self.search):
+        if self.mode != "off" and not (self.ledger or self.search or self.legacy_modes):
             raise ValueError("Enable at least one module, or use mode=off")
         return self
+
+    def for_lane(self, lane):
+        if not self.legacy_modes:
+            return self
+        flags = {
+            name: self.legacy_modes.get(name, self.mode if getattr(self, name) else "off") == lane
+            for name in ("ledger", "search")
+        }
+        return self.model_copy(update=dict(mode=lane if any(flags.values()) else "off", **flags))
 
 
 MODELS = {
@@ -67,10 +80,13 @@ def taste_guidance(service, *, director=False):
     except (ValueError, OSError, TypeError) as error:
         service.taste_error("configuration", error)
         return ""
+    from .research_harness import guidance
+
+    extra = guidance(config, director=director)
     if config.mode != "active":
-        return ""
+        return extra
     if director:
-        return (
+        return extra + (
             "\nScientific decision support is advisory. Inspect scientific_taste in the brief: "
             "prioritize unresolved P0 issues with satisfied dependencies, competing predictions, "
             "candidate controls and actual costs. Stale recommendations require fresh search. "
@@ -115,16 +131,26 @@ def taste_guidance(service, *, director=False):
             "physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/"
             "debugging and unambiguous low-cost tasks need no search. "
         )
-    return text + (
-        "Use lab.taste('sync') to incorporate new receipt/review references. On a taste API "
-        "error, record the reason in lab.note and continue the original lab workflow; "
-        "do not weaken evidence rules or wait for another agent.\n"
+    return (
+        extra
+        + text
+        + (
+            "Use lab.taste('sync') to incorporate new receipt/review references. On a taste API "
+            "error, record the reason in lab.note and continue the original lab workflow; "
+            "do not weaken evidence rules or wait for another agent.\n"
+        )
     )
 
 
 class TasteService:
-    def taste_config(self):
+    def frozen_taste_config(self):
         return TasteConfig.model_validate(self.manifest.get("scientific_taste", {}))
+
+    def taste_config(self):
+        return self.frozen_taste_config().for_lane("active")
+
+    def _taste_versions(self):
+        return self.root / "scientific_taste" / "versions"
 
     def taste_error(self, component, error):
         """Best-effort diagnostics outside the scientific state; never breaks recovery."""
@@ -143,7 +169,7 @@ class TasteService:
     def _taste_load(self):
         from .research_service import fingerprint
 
-        paths = sorted((self.root / "scientific_taste" / "versions").glob("*.json"))
+        paths = sorted(self._taste_versions().glob("*.json"))
         if not paths:
             return dict(
                 revision=0,
@@ -168,7 +194,7 @@ class TasteService:
     def _taste_save(self, state):
         from .research_service import fingerprint, put
 
-        directory = self.root / "scientific_taste" / "versions"
+        directory = self._taste_versions()
         directory.mkdir(parents=True, exist_ok=True)
         paths = sorted(directory.glob("*.json"))
         state["previous"] = paths[-1].name if paths else None
@@ -560,7 +586,7 @@ class TasteService:
             issue["candidate_plans"].extend(c["candidate_id"] for c in request["candidates"])
         return row
 
-    def _taste_search_current(self, state, row):
+    def _taste_search_current(self, state, row, *, candidate_id=None):
         from .research_finalization import execution_deadline
 
         revision = row.get("selected_revision") or row["registered_revision"]
@@ -568,7 +594,7 @@ class TasteService:
             (
                 c
                 for c in row["candidates"]
-                if c["candidate_id"] == (row["selected"] or row["recommended"])
+                if c["candidate_id"] == (candidate_id or row["selected"] or row["recommended"])
             ),
             None,
         )
@@ -596,11 +622,30 @@ class TasteService:
             raise ValueError("Unknown experiment search")
         if row["selected"] is not None:
             raise ValueError("Search already selected; request a fresh search")
-        if not self._taste_search_current(state, row):
+        if (
+            self.taste_config().mode == "active"
+            and self.taste_config().extensions.get("oed") == "active"
+        ):
+            from .research_harness import Journal
+
+            _, ideas = Journal(self, "active").snapshot("ideas")
+            design = ideas.get("bayesian_designs", {}).get(row["search_id"])
+            if design:
+                row["heuristic_recommended"] = row["recommended"]
+                row["recommended"] = design["recommended"]
+                row["selection_criterion"] = design["criterion"]
+                if selection["candidate"] and not any(
+                    r["candidate"] == selection["candidate"] and r["eligible"]
+                    for r in design["ranking"]
+                ):
+                    raise ValueError(
+                        "Explicit choice violates the prospectively registered design constraints"
+                    )
+        chosen = selection["candidate"] or row["recommended"]
+        if not self._taste_search_current(state, row, candidate_id=chosen):
             raise ValueError(
                 "Stale recommendation: scientific state or budget changed; search again"
             )
-        chosen = selection["candidate"] or row["recommended"]
         candidate = next((c for c in row["candidates"] if c["candidate_id"] == chosen), None)
         if candidate is None:
             raise ValueError(
@@ -906,6 +951,16 @@ class TasteService:
         payload = {} if payload is None else payload
         if not isinstance(payload, dict):
             raise ValueError("Taste payload must be an object")
+        if operation in {"extension", "extension_schema", "extension_record"}:
+            from .research_harness import catalog, command, exchange_record
+
+            if operation == "extension_schema":
+                if set(payload) - {"module"}:
+                    raise ValueError("Use module to request its schema")
+                return catalog(self, "active", payload.get("module"))
+            if operation == "extension_record":
+                return exchange_record(self, "active", payload)
+            return command(self, "active", payload, key=key, expected_revision=expected_revision)
         if config.mode == "off":
             return dict(mode="off", revision=0, enabled=False)
         if operation == "schema":
@@ -1133,8 +1188,13 @@ class TasteService:
     def taste_checkpoint(self):
         """Host hook; no extra Worker/Director launch and no shadow side effects."""
         try:
-            if self.taste_config().mode == "active":
-                return self.taste("sync")
-        except (OSError, ValueError, KeyError, TypeError) as error:
+            config = self.taste_config()
+            legacy = self.taste("sync") if config.mode == "active" else None
+            if "active" in config.extensions.values():
+                from .research_harness import checkpoint
+
+                checkpoint(self)
+            return legacy
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
             self.taste_error("checkpoint", error)
         return None

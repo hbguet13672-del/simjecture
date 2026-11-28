@@ -57,6 +57,7 @@ Repository = "https://github.com/tomzhu0225/simjecture"
 Issues = "https://github.com/tomzhu0225/simjecture/issues"
 
 [project.optional-dependencies]
+harness-novelty = ["onnxruntime>=1.18,<2", "tokenizers>=0.20,<1"]
 process = ["psutil>=6,<8"]
 mcp = [
   "mcp>=2,<3",

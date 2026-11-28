@@ -106,6 +106,7 @@ class DirectorVerdict(BaseModel):
 class ResearchDirector:
     def director_packet(self):
         from .research_continuation import steering
+        from .research_harness import safe_brief, state_index
 
         snapshot = self.service.status(compact=True)
         active = []
@@ -125,6 +126,8 @@ class ResearchDirector:
         taste_signature = self.service.taste_signature()
         if taste_signature is not None:
             records["scientific_taste/versions"] = {"state": taste_signature}
+        if "active" in self.service.taste_config().extensions.values():
+            records["scientific_harness"] = state_index(self.service)
         previous = self.state.get("director_seen_records", {})
         now = time.time()
         for r in snapshot["experiments"]:
@@ -148,7 +151,9 @@ class ResearchDirector:
                         or ("connected" if r.get("machine", "local") == "local" else "unknown"),
                     )
                 )
+        harness = safe_brief(self.service, director=True, max_bytes=5000)
         return dict(
+            **({"scientific_harness": harness} if harness else {}),
             original_hypothesis=self.service.manifest["hypothesis"],
             operator_protocol=self.service.manifest.get("operator_protocol"),
             operator_steering=steering(self.service.root),
@@ -541,6 +546,11 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             return False
         now = time.time()
         force = force or bool(self.service.pending_help())
+        if self.service.taste_config().extensions.get("stagnation") == "active":
+            from .research_harness import review_key
+
+            alert = review_key(self.service)
+            force = force or bool(alert and alert != self.state.get("reviewed_frontier"))
         last = self.state.get("last_director_at", self.state.get("started_at", now))
         if not force and now - last < policy.get("interval_seconds", 300):
             return False
@@ -648,10 +658,14 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 )
             # Compare before applying this decision's own report/cancellation actions.
             # Those host actions must not be mistaken for concurrent worker progress.
+            from .research_harness import state_index
+
             records_changed = (verdict["park_worker"] or verdict["decision"] == "finish") and any(
                 (
                     {"state": self.service.taste_signature()}
                     if kind == "scientific_taste/versions"
+                    else state_index(self.service)
+                    if kind == "scientific_harness"
                     else {r["id"]: r.get("status") for r in self.service._all(kind)}
                 )
                 != index
@@ -767,6 +781,9 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                     )
                 put(folder / (identifier + ".json"), record)
             put(d / "verdict.json", record)
+            alert = packet.get("scientific_harness", {}).get("director_review_key")
+            if alert:
+                self.state["reviewed_frontier"] = alert
             self.state.update(
                 last_director_at=time.time(),
                 director_feedback=record,

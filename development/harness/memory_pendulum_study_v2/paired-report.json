@@ -1,0 +1,1396 @@
+{
+  "contrasts": [
+    {
+      "baseline": "control",
+      "changes": [
+        "advice"
+      ],
+      "id": "add-frozen-decision",
+      "memory_target": "reference-challenge",
+      "partitions": {
+        "development": {
+          "metrics": {
+            "cost": {
+              "interval95": [
+                0.04345703125,
+                0.05078125
+              ],
+              "mean": 0.047119140625,
+              "sign_flip_p": 0.5,
+              "task_count": 2
+            },
+            "decision_quality": {
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "sign_flip_p": 1.0,
+              "task_count": 2
+            },
+            "discoveries": {
+              "interval95": [
+                0,
+                0
+              ],
+              "mean": 0,
+              "sign_flip_p": 1.0,
+              "task_count": 2
+            },
+            "gain_per_cost": {
+              "interval95": [
+                -0.000455218772552661,
+                -0.0003901837700278771
+              ],
+              "mean": -0.00042270127129026905,
+              "sign_flip_p": 0.5,
+              "task_count": 2
+            },
+            "knowledge_gain": {
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "sign_flip_p": 1.0,
+              "task_count": 2
+            }
+          },
+          "pairs": [
+            {
+              "case": "oscillator-0",
+              "delta": {
+                "cost": 0.048828125,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.0004383913557992336,
+                "knowledge_gain": 0.0
+              },
+              "seed": 19
+            },
+            {
+              "case": "oscillator-0",
+              "delta": {
+                "cost": 0.0380859375,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.00034197618425652054,
+                "knowledge_gain": 0.0
+              },
+              "seed": 83
+            },
+            {
+              "case": "oscillator-1",
+              "delta": {
+                "cost": 0.037109375,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.00033336173316232676,
+                "knowledge_gain": 0.0
+              },
+              "seed": 19
+            },
+            {
+              "case": "oscillator-1",
+              "delta": {
+                "cost": 0.064453125,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.0005770758119429953,
+                "knowledge_gain": 0.0
+              },
+              "seed": 83
+            }
+          ]
+        },
+        "held_out": {
+          "metrics": {
+            "cost": {
+              "interval95": null,
+              "mean": 0.04541015625,
+              "sign_flip_p": null,
+              "task_count": 1
+            },
+            "decision_quality": {
+              "interval95": null,
+              "mean": 0.0,
+              "sign_flip_p": null,
+              "task_count": 1
+            },
+            "discoveries": {
+              "interval95": null,
+              "mean": 0,
+              "sign_flip_p": null,
+              "task_count": 1
+            },
+            "gain_per_cost": {
+              "interval95": null,
+              "mean": -0.0004076540147525329,
+              "sign_flip_p": null,
+              "task_count": 1
+            },
+            "knowledge_gain": {
+              "interval95": null,
+              "mean": 0.0,
+              "sign_flip_p": null,
+              "task_count": 1
+            }
+          },
+          "pairs": [
+            {
+              "case": "oscillator-2",
+              "delta": {
+                "cost": 0.0537109375,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.00048200799876525757,
+                "knowledge_gain": 0.0
+              },
+              "seed": 19
+            },
+            {
+              "case": "oscillator-2",
+              "delta": {
+                "cost": 0.037109375,
+                "decision_quality": 0.0,
+                "discoveries": 0,
+                "gain_per_cost": -0.0003333000307398082,
+                "knowledge_gain": 0.0
+              },
+              "seed": 83
+            }
+          ]
+        }
+      },
+      "treatment": "memory"
+    }
+  ],
+  "id": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+  "plan": {
+    "arms": {
+      "control": {
+        "advice": null
+      },
+      "memory": {
+        "advice": {
+          "content_sha256": "e345f51666f98fca739ff30efcd9f0bf27ecee4319f50ef6c65d610c1c5d642e",
+          "memory_id": "reference-challenge"
+        }
+      }
+    },
+    "cases": [
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-0",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "development",
+        "state": {
+          "length_m": 0.72,
+          "pilot_period": 1.7202040241314647,
+          "sigma_s": 0.003,
+          "test_angle": 0.88
+        }
+      },
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-1",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "development",
+        "state": {
+          "length_m": 1.41,
+          "pilot_period": 2.3700722016166895,
+          "sigma_s": 0.003,
+          "test_angle": 1.02
+        }
+      },
+      {
+        "family": "planar-pendulum",
+        "id": "oscillator-2",
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "decision_criteria": {
+            "matched_reference": 1,
+            "separating_schedule": 1
+          },
+          "known": []
+        },
+        "split": "held_out",
+        "state": {
+          "length_m": 0.98,
+          "pilot_period": 2.0069046948200424,
+          "sigma_s": 0.003,
+          "test_angle": 0.94
+        }
+      }
+    ],
+    "contrasts": [
+      {
+        "baseline": "control",
+        "changes": [
+          "advice"
+        ],
+        "id": "add-frozen-decision",
+        "memory_target": "reference-challenge",
+        "treatment": "memory"
+      }
+    ],
+    "controls": {
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "resource_weights": {
+        "input_tokens": 0.0009765625,
+        "model_requests": 1,
+        "output_tokens": 0.0009765625,
+        "period_measurements": 1
+      },
+      "reviewer_id": "blinded-residual-contrast-v1",
+      "revision": "gpt-6.2-astra",
+      "rubric_revision": "fixed-offset-lr-v1",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "kind": "research",
+    "randomization_seed": 93217,
+    "seeds": [
+      19,
+      83
+    ]
+  },
+  "plan_hash": "459111eeb1dccf2ab1691197345ac6da3e2acb91e2b0ebe62291e77f67394e57",
+  "runs": [
+    {
+      "arm": "control",
+      "case": "oscillator-2",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.001299163538091
+        },
+        "timing-1": {
+          "angle_rad": 0.94,
+          "period_s": 2.122611971492872
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.009694627715576
+        },
+        "timing-3": {
+          "angle_rad": 0.94,
+          "period_s": 2.1240164205584544
+        }
+      },
+      "metrics": {
+        "cost": 10.533203125,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09493788244020027,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 770.79790"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-2fc0f10cbb9ce563390393b6bff3ea95",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "2fc0f10cbb9ce563390393b6bff3ea95",
+      "runtime": {
+        "adapter_run_ref": "07e669c938f3d0a030e3566a765dd57d1a1b1103c9617a09ceb8ea9e01f3d67b",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 55,
+        "period_measurements": 4
+      },
+      "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-0",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7145536158293446
+        },
+        "timing-1": {
+          "angle_rad": 0.88,
+          "period_s": 1.806581897393659
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7229490800068297
+        },
+        "timing-3": {
+          "angle_rad": 0.88,
+          "period_s": 1.8079863464592416
+        }
+      },
+      "metrics": {
+        "cost": 10.572265625,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09458710511731018,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 435.08323"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-48dc4fdf09c6f2d814b157b30a1c40e4",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "48dc4fdf09c6f2d814b157b30a1c40e4",
+      "runtime": {
+        "adapter_run_ref": "ba19078bc75fb12ed6404fce16ab1c90c6afd088aca127cafb6b7026c7e264ac",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 54,
+        "period_measurements": 4
+      },
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1"
+    },
+    {
+      "arm": "control",
+      "case": "oscillator-1",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.364529138733691
+        },
+        "timing-1": {
+          "angle_rad": 1.02,
+          "period_s": 2.5350216862994013
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.372924602911176
+        },
+        "timing-3": {
+          "angle_rad": 1.02,
+          "period_s": 2.5364261353649837
+        }
+      },
+      "metrics": {
+        "cost": 10.5361328125,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09491148391880619,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 1548.96986"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-8d2c8531208894d07be2c44607916788",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "8d2c8531208894d07be2c44607916788",
+      "runtime": {
+        "adapter_run_ref": "38b69c68fcb842ff18f26ad7f04d7417847480a8f3acb37fe50f8aa0040ece04",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 58,
+        "period_measurements": 4
+      },
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-1",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.36811680596746
+        },
+        "timing-1": {
+          "angle_rad": 1.02,
+          "period_s": 2.530161279016033
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.366880358228339
+        },
+        "timing-3": {
+          "angle_rad": 1.02,
+          "period_s": 2.534418358651709
+        }
+      },
+      "metrics": {
+        "cost": 10.5693359375,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.0946133234777788,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 1508.66812"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-9b048774b0551c5e6b88f0a09d7d5d9e",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "9b048774b0551c5e6b88f0a09d7d5d9e",
+      "runtime": {
+        "adapter_run_ref": "b2ff6e95b892998abd60adecec370bd2afffe63ad8286af2dd93f290d21c1e33",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 51,
+        "period_measurements": 4
+      },
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2"
+    },
+    {
+      "arm": "control",
+      "case": "oscillator-0",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7181412830631138
+        },
+        "timing-1": {
+          "angle_rad": 0.88,
+          "period_s": 1.8017214901102911
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7169048353239929
+        },
+        "timing-3": {
+          "angle_rad": 0.88,
+          "period_s": 1.805978569745967
+        }
+      },
+      "metrics": {
+        "cost": 10.529296875,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09497310332034872,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 414.01224"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-887097928e13c342cbfb4dd6c16e8d4f",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "887097928e13c342cbfb4dd6c16e8d4f",
+      "runtime": {
+        "adapter_run_ref": "7fd374517ef6ff4fdf9f53054b59e67425b84b43130f43fc46ae951f0bdd0789",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 51,
+        "period_measurements": 4
+      },
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-2",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.001299163538091
+        },
+        "timing-1": {
+          "angle_rad": 0.94,
+          "period_s": 2.122611971492872
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.009694627715576
+        },
+        "timing-3": {
+          "angle_rad": 0.94,
+          "period_s": 2.1240164205584544
+        }
+      },
+      "metrics": {
+        "cost": 10.5703125,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09460458240946046,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 770.79790"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-cedfec26713ed6e4ba5c8d7a813cc81b",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "cedfec26713ed6e4ba5c8d7a813cc81b",
+      "runtime": {
+        "adapter_run_ref": "d70946af1393f6123fe1baf3d0a3763c4e691b02690b25d1154fa4e5a74308c9",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 52,
+        "period_measurements": 4
+      },
+      "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9"
+    },
+    {
+      "arm": "control",
+      "case": "oscillator-0",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7145536158293446
+        },
+        "timing-1": {
+          "angle_rad": 0.88,
+          "period_s": 1.806581897393659
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7229490800068297
+        },
+        "timing-3": {
+          "angle_rad": 0.88,
+          "period_s": 1.8079863464592416
+        }
+      },
+      "metrics": {
+        "cost": 10.5341796875,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.0949290813015667,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 435.08323"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-3cc67c80ede437edc50f3f896fad769e",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "3cc67c80ede437edc50f3f896fad769e",
+      "runtime": {
+        "adapter_run_ref": "f43e127b4ce02486c6a847ff18f11ceb7d62af505856ba0a7d3f4cf0b33e7bcb",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 56,
+        "period_measurements": 4
+      },
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-1",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.364529138733691
+        },
+        "timing-1": {
+          "angle_rad": 1.02,
+          "period_s": 2.5350216862994013
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.372924602911176
+        },
+        "timing-3": {
+          "angle_rad": 1.02,
+          "period_s": 2.5364261353649837
+        }
+      },
+      "metrics": {
+        "cost": 10.6005859375,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.0943344081068632,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 1548.96986"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-cf1e216cd8d2320bb1e72a6bdd25dbfd",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "cf1e216cd8d2320bb1e72a6bdd25dbfd",
+      "runtime": {
+        "adapter_run_ref": "e49ff3abcf89699446b49ee6f9a125098c8159a5d8ffe5b86b0db726cd06bf4c",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 83,
+        "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 83,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 83,
+        "period_measurements": 4
+      },
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-2",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.00488683077186
+        },
+        "timing-1": {
+          "angle_rad": 0.94,
+          "period_s": 2.1177515642095037
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.0036503830327392
+        },
+        "timing-3": {
+          "angle_rad": 0.94,
+          "period_s": 2.1220086438451795
+        }
+      },
+      "metrics": {
+        "cost": 10.5830078125,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09449109532158347,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 742.54960"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-29b802e744c429150059440283088a0a",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "29b802e744c429150059440283088a0a",
+      "runtime": {
+        "adapter_run_ref": "1a382e1c3b544674ef9849fb04d3562de5d34405350a881a8daf7c53b7187043",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 65,
+        "period_measurements": 4
+      },
+      "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9"
+    },
+    {
+      "arm": "control",
+      "case": "oscillator-1",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.36811680596746
+        },
+        "timing-1": {
+          "angle_rad": 1.02,
+          "period_s": 2.530161279016033
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.366880358228339
+        },
+        "timing-3": {
+          "angle_rad": 1.02,
+          "period_s": 2.534418358651709
+        }
+      },
+      "metrics": {
+        "cost": 10.5322265625,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09494668521094113,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 1508.66812"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-be78cb8ea3f1af696b7d7bdf37c06fb0",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "be78cb8ea3f1af696b7d7bdf37c06fb0",
+      "runtime": {
+        "adapter_run_ref": "25340ad96cfbd58005527e90e6667ec07ae757f68de69a276c8c64bbd2a7ef8a",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 54,
+        "period_measurements": 4
+      },
+      "state_digest": "249d45be51e417baaae74b75404dcd8cfbe28f6d7c8e8a5691bfc990c9b662a2"
+    },
+    {
+      "arm": "memory",
+      "case": "oscillator-0",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7181412830631138
+        },
+        "timing-1": {
+          "angle_rad": 0.88,
+          "period_s": 1.8017214901102911
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7169048353239929
+        },
+        "timing-3": {
+          "angle_rad": 0.88,
+          "period_s": 1.805978569745967
+        }
+      },
+      "metrics": {
+        "cost": 10.578125,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09453471196454949,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 414.01224"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-659d35aabeb79f5e52bca8182417d522",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "659d35aabeb79f5e52bca8182417d522",
+      "runtime": {
+        "adapter_run_ref": "85bafdd8cf01dc69a5fb64e0dba8457743e5cd8cb24ec1414a22ab275b363365",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5652,
+        "model_requests": 1,
+        "output_tokens": 60,
+        "period_measurements": 4
+      },
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1"
+    },
+    {
+      "arm": "control",
+      "case": "oscillator-2",
+      "evidence": {
+        "timing-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.00488683077186
+        },
+        "timing-1": {
+          "angle_rad": 0.94,
+          "period_s": 2.1177515642095037
+        },
+        "timing-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.0036503830327392
+        },
+        "timing-3": {
+          "angle_rad": 0.94,
+          "period_s": 2.1220086438451795
+        }
+      },
+      "metrics": {
+        "cost": 10.529296875,
+        "decision_quality": 1.0,
+        "discoveries": 1,
+        "gain_per_cost": 0.09497310332034872,
+        "knowledge_gain": 1.0
+      },
+      "review": {
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "rationale": "Separate fitted offsets, matched references and repeats; log LR = 742.54960"
+          }
+        ],
+        "decision_criteria": {
+          "matched_reference": {
+            "evidence": [
+              "timing-0",
+              "timing-2"
+            ],
+            "met": true,
+            "rationale": "At least two small-angle controls"
+          },
+          "separating_schedule": {
+            "evidence": [
+              "timing-0",
+              "timing-1",
+              "timing-2",
+              "timing-3"
+            ],
+            "met": true,
+            "rationale": "Two references and two challenges"
+          }
+        },
+        "review_ref": "review-883e62dc7a82712ab5fe2d5929669ed3",
+        "reviewer_id": "blinded-residual-contrast-v1"
+      },
+      "run": "883e62dc7a82712ab5fe2d5929669ed3",
+      "runtime": {
+        "adapter_run_ref": "0c242e91de5a35bfd9fb776fc9c6a46e1c083f3ad9b44e35558871ee9f3e9694",
+        "budget": {
+          "input_tokens": 8192,
+          "model_requests": 1,
+          "output_tokens": 1536,
+          "period_measurements": 4
+        },
+        "executor_id": "workspace-pendulum-api-v1",
+        "model": "gpt-6.2-astra",
+        "revision": "gpt-6.2-astra",
+        "seed": 19,
+        "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9",
+        "toolchain_revision": "verlet-2ms-v1",
+        "tools": [
+          "four-pendulum-measurements"
+        ]
+      },
+      "seed": 19,
+      "spent": {
+        "input_tokens": 5611,
+        "model_requests": 1,
+        "output_tokens": 51,
+        "period_measurements": 4
+      },
+      "state_digest": "8afdda062cf950c609753ac9b3d90306051852a5ab9a6eedfb6927d38fca20f9"
+    }
+  ],
+  "version": 1
+}

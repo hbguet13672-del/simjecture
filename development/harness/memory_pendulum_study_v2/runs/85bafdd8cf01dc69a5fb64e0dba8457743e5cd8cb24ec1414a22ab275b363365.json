@@ -1,0 +1,55 @@
+{
+  "arm": "memory",
+  "case": "oscillator-0",
+  "choice": "C",
+  "content": "{\"choice\":\"C\",\"rationale\":\"The repeated 0.05 and 0.88 rad launches give the largest period contrast. Differencing the two mean periods cancels the common timing offset and gives a standard error of 0.003 s for independent timing noise.\"}",
+  "finish_reason": "stop",
+  "model": "gpt-6.2-astra",
+  "provider_response_digest": "7107a20d8bbd5e25c0e002b94fbf67ca91a70b7a7ed51cc4171530600a525ebd",
+  "request_hash": "74b00dd57b657c6262de6c5e35e80ea2ee591beaa5d055ed3df8fc6387a616b9",
+  "seed": 19,
+  "trial": {
+    "evidence": {
+      "timing-0": {
+        "angle_rad": 0.05,
+        "period_s": 1.7181412830631138
+      },
+      "timing-1": {
+        "angle_rad": 0.88,
+        "period_s": 1.8017214901102911
+      },
+      "timing-2": {
+        "angle_rad": 0.05,
+        "period_s": 1.7169048353239929
+      },
+      "timing-3": {
+        "angle_rad": 0.88,
+        "period_s": 1.805978569745967
+      }
+    },
+    "runtime": {
+      "adapter_run_ref": "85bafdd8cf01dc69a5fb64e0dba8457743e5cd8cb24ec1414a22ab275b363365",
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "revision": "gpt-6.2-astra",
+      "seed": 19,
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "spent": {
+      "input_tokens": 5652,
+      "model_requests": 1,
+      "output_tokens": 60,
+      "period_measurements": 4
+    }
+  }
+}

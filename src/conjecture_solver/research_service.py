@@ -179,8 +179,9 @@ class ResearchService(
         root.mkdir(parents=True, exist_ok=True)
         if (root / "research.json").exists():
             existing = cls(root)
-            if scientific_taste is not None and taste_config != existing.taste_config().model_dump(
-                mode="json"
+            if (
+                scientific_taste is not None
+                and taste_config != existing.frozen_taste_config().model_dump(mode="json")
             ):
                 raise ValueError("Scientific taste configuration is immutable within a study")
             if artifact_policy is not None and artifact_policy != existing.artifact_policy():

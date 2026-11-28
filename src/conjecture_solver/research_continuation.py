@@ -137,6 +137,19 @@ def attach(child, parent, files=()):
                 context=taste,
                 authority="Parent-only IDs; recreate issues and collect fresh evidence",
             )
+        memory_modules = {"experience", "reactivation", "value_feedback"}
+        if any(child.taste_config().extensions.get(name) == "active" for name in memory_modules):
+            from .harness_memory import inherit_memory
+            from .research_harness import Journal
+
+            revision, bank = Journal(previous, "active").snapshot("memory")
+            if bank:
+                frozen = {}
+                origin = manifest["study_id"]
+                summary["decision_memory_source"] = dict(
+                    revision=revision, **inherit_memory(frozen, bank, origin)
+                )
+                summary["decision_memory"] = frozen
         notes = [read(p) for p in sorted((parent / "notebook").glob("*.json"))]
         notes.sort(key=lambda n: n.get("created_at", 0), reverse=True)
         parent_state = read(parent / "supervisor/state.json")
@@ -162,6 +175,8 @@ def attach(child, parent, files=()):
         )
         if "scientific_taste_history" in summary:
             brief["scientific_taste_history"] = summary["scientific_taste_history"]
+        if "decision_memory_source" in summary:
+            brief["decision_memory_source"] = summary["decision_memory_source"]
         brief_raw = json.dumps(brief, indent=2).encode()
         raw = json.dumps(summary, indent=2).encode()
         if len(raw) + len(brief_raw) + sum(map(len, payload.values())) > MAX_TOTAL:

@@ -260,6 +260,9 @@
                         <option value="search" data-i18n="taste.search">Experiment search only</option>
                       </select>
                       <p class="field-help" data-i18n="taste.help">Shadow records are evaluated separately and do not guide this study.</p>
+                      <details><summary data-i18n="harness.settings">Additional scientific modules</summary>
+                        <div id="launch-harness" data-scientific-harness></div>
+                      </details>
                       <label><span><span data-i18n="ui.numerical-instrument-registry">Numerical instrument registry</span> <em data-i18n="ui.optional">Optional</em></span>
           <input name="capability_directory" placeholder="Directory containing installed capability manifests" data-i18n-placeholder="ui.directory-containing-installed-capability-manifests">
           <small data-i18n="monitor.registryHelp">Leave blank to use available tools, enter a registry to restrict access, or none for Python only.</small>
@@ -290,6 +293,7 @@
     <script src="/assets/markdown.js" defer></script>
     <script src="/assets/study-navigation.js" defer></script>
     <script src="/assets/study-budget.js" defer></script>
+    <script src="/assets/scientific-harness.js" defer></script>
     <script src="/assets/app.js" defer></script>
   </body>
 </html>

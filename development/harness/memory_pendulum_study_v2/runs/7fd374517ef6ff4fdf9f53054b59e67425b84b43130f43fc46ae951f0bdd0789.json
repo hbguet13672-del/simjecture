@@ -1,0 +1,55 @@
+{
+  "arm": "control",
+  "case": "oscillator-0",
+  "choice": "C",
+  "content": "{\"choice\":\"C\",\"rationale\":\"The period difference between 0.05 and 0.88 rad cancels the shared timing offset and gives the largest predicted amplitude effect. Repeating each angle reduces uncertainty in that difference.\"}",
+  "finish_reason": "stop",
+  "model": "gpt-6.2-astra",
+  "provider_response_digest": "57100e2b02e49b84b1808e6147761a881b312dbdad1e154c44dcbf70d4eede3e",
+  "request_hash": "35b933bc0712ea5a4d84a9446e8e3a94834b66a7c081745829ce4961b1a926e7",
+  "seed": 19,
+  "trial": {
+    "evidence": {
+      "timing-0": {
+        "angle_rad": 0.05,
+        "period_s": 1.7181412830631138
+      },
+      "timing-1": {
+        "angle_rad": 0.88,
+        "period_s": 1.8017214901102911
+      },
+      "timing-2": {
+        "angle_rad": 0.05,
+        "period_s": 1.7169048353239929
+      },
+      "timing-3": {
+        "angle_rad": 0.88,
+        "period_s": 1.805978569745967
+      }
+    },
+    "runtime": {
+      "adapter_run_ref": "7fd374517ef6ff4fdf9f53054b59e67425b84b43130f43fc46ae951f0bdd0789",
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "revision": "gpt-6.2-astra",
+      "seed": 19,
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "spent": {
+      "input_tokens": 5611,
+      "model_requests": 1,
+      "output_tokens": 51,
+      "period_measurements": 4
+    }
+  }
+}

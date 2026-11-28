@@ -406,6 +406,11 @@ class NotebookService:
         taste = self.taste_context(max_bytes=min(2400, max_bytes // 3))
         if taste is not None:
             brief["scientific_taste"] = taste
+        from .research_harness import safe_brief
+
+        harness = safe_brief(self, max_bytes=min(3000, max_bytes // 3))
+        if harness:
+            brief["scientific_harness"] = harness
         # Drop whole entries, never silently truncate a JSON document or overwrite records.
         priority = (
             "notes",
@@ -452,6 +457,9 @@ class NotebookService:
         while len(json.dumps(brief, ensure_ascii=False).encode()) > max_bytes:
             key = removable_section()
             if key is None:
+                if "scientific_harness" in brief:
+                    brief.pop("scientific_harness")
+                    continue
                 if "scientific_taste" in brief:
                     brief.pop("scientific_taste")
                     continue

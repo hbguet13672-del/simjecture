@@ -55,10 +55,12 @@ const vm = require('vm');
 const input = JSON.parse(process.argv[1]);
 let request;
 const context = {
+  document:{querySelectorAll:()=>[]},
   hosted: input.hosted,
   state: {project:{id:'p',brief:{}},projectRequest:1,launchKey:'stable'},
   location:{hash:'#p'}, crypto:{randomUUID:()=> 'stable'},
-  $:id=> ({value: ({'study-taste-mode':input.mode,'study-taste-modules':input.modules,
+  $:id=> ({querySelectorAll:()=>[],
+           value: ({'study-taste-mode':input.mode,'study-taste-modules':input.modules,
                    'study-tools':'auto','execution-backend':'bubblewrap'})[id] || '',checked:true}),
   saveConversationAgent: async()=>{}, saveBrief:async()=>{},
   api:async(name,body)=> {if(name==='launch'){request=body;return {campaign:'c'};}
@@ -75,7 +77,14 @@ context.launchStudy().then(()=>process.stdout.write(JSON.stringify(request)));
             node_binary(),
             "-e",
             script,
-            json.dumps(dict(source=function, mode=mode, modules=modules, hosted=hosted)),
+            json.dumps(
+                dict(
+                    source=(STATIC / "scientific-harness.js").read_text() + "\n" + function,
+                    mode=mode,
+                    modules=modules,
+                    hosted=hosted,
+                )
+            ),
         ],
         capture_output=True,
         text=True,
@@ -86,6 +95,35 @@ context.launchStudy().then(()=>process.stdout.write(JSON.stringify(request)));
     if expected is None:
         assert "scientific_taste" not in payload
     assert payload["request_key"] == "stable"
+
+
+def test_independent_extension_and_legacy_modes_reach_native_launch():
+    from conjecture_solver.study_launch import NativeStudyRequest
+
+    script = r"""
+const vm = require('vm');
+const context = {document:{querySelectorAll:()=>[]}};
+vm.createContext(context);
+vm.runInContext(process.argv[1], context);
+const output = vm.runInContext(`ScientificHarness.settings("off", "both", [
+  {dataset:{harnessModule:"ledger"},value:"active"},
+  {dataset:{harnessModule:"search"},value:"shadow"},
+  {dataset:{harnessModule:"oed"},value:"active"},
+  {dataset:{harnessModule:"isolation"},value:"off"}])`, context);
+process.stdout.write(JSON.stringify(output));
+"""
+    result = subprocess.run(
+        [node_binary(), "-e", script, (STATIC / "scientific-harness.js").read_text()],
+        check=True, capture_output=True, text=True,
+    )
+    config = NativeStudyRequest.model_fields["scientific_taste"].annotation
+    from pydantic import TypeAdapter
+
+    saved = TypeAdapter(config).validate_python(json.loads(result.stdout)["scientific_taste"])
+    assert saved.for_lane("active").ledger
+    assert not saved.for_lane("active").search
+    assert saved.for_lane("shadow").search
+    assert saved.extensions == {"oed": "active"}
 
 
 def test_new_browser_controls_have_matching_translation_keys_and_default_off():

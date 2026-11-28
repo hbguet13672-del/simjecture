@@ -62,6 +62,7 @@ STATIC_ASSETS = frozenset(
         "workspace-composer.js",
         "study-navigation.js",
         "study-budget.js",
+        "scientific-harness.js",
         "brand/simjecture-lockup-light.svg",
         "brand/simjecture-lockup-dark.svg",
         "brand/favicon.svg",

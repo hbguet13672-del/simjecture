@@ -1,0 +1,72 @@
+{
+  "demonstration": "One local finite-difference experiment. Priors and predictive noise are illustrative.",
+  "scientific_question": "Does periodic-mode decay follow diffusion or uniform damping?",
+  "repair": {
+    "core_sha256": "602a6b044e23ce099d6e864e1a88c147fb17385bf131bb4ca580c604b745f7c1",
+    "implementation": {
+      "timestep": "adaptive"
+    },
+    "alternatives": 1
+  },
+  "design": {
+    "source": "https://doi.org/10.1007/s11222-022-10078-2",
+    "criterion": "gain_per_cost",
+    "selected": "candidate_modes",
+    "ranking": [
+      {
+        "candidate": "candidate_modes",
+        "information_nats": 0.6284418609512434,
+        "cost": 2.0,
+        "gain_per_cost": 0.3142209304756217
+      },
+      {
+        "candidate": "candidate_calibration",
+        "information_nats": 0.0,
+        "cost": 1.0,
+        "gain_per_cost": 0.0
+      }
+    ]
+  },
+  "experiment": {
+    "id": "exp_9140b9dfddbc939e99c10dd7",
+    "receipt_sha256": "7815747c686c44ea5a4de1a395e22855f42fc0c87efaed7e48c3aed02c7d8f53",
+    "metrics": {
+      "amplitude": 0.725892638682465,
+      "refinement_difference": 0.0007743815198009152,
+      "mean_residual": 2.3345516925525326e-18
+    }
+  },
+  "posterior": {
+    "mechanism_damping": 0.00041807772688732305,
+    "mechanism_diffusion": 0.9995819222731127
+  },
+  "progress": {
+    "terminal_receipts": {
+      "succeeded": 1
+    },
+    "verified_scientific_updates": 0,
+    "provisional_splits": 1
+  },
+  "experience": {
+    "id": "decay_design",
+    "outcome": "pending",
+    "provenance": {
+      "registration": "prospective",
+      "checkpoint": "bab0c8b5c9fe9c0b2dc1a2818eda440f0d518be028cf36116cc8fe735063533b"
+    },
+    "applicable_when": {
+      "settings": {
+        "boundary": "periodic",
+        "diffusivity": 0.4,
+        "end_time": 0.2
+      },
+      "ranges": {},
+      "min_resources": {},
+      "capabilities": []
+    },
+    "evidence_refs": [
+      "exp_9140b9dfddbc939e99c10dd7"
+    ]
+  },
+  "independent_review": "Pending; the available result is a numerical observation."
+}

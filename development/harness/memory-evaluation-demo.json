@@ -1,0 +1,6663 @@
+{
+  "version": 1,
+  "plan": {
+    "kind": "demonstration",
+    "randomization_seed": 1964,
+    "seeds": [
+      12,
+      37,
+      49
+    ],
+    "cases": [
+      {
+        "id": "pendulum-0",
+        "family": "planar-pendulum",
+        "split": "development",
+        "state": {
+          "length_m": 0.55,
+          "sigma_s": 0.003,
+          "test_angle": 0.8
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      },
+      {
+        "id": "pendulum-1",
+        "family": "planar-pendulum",
+        "split": "development",
+        "state": {
+          "length_m": 0.95,
+          "sigma_s": 0.003,
+          "test_angle": 0.88
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      },
+      {
+        "id": "pendulum-2",
+        "family": "planar-pendulum",
+        "split": "development",
+        "state": {
+          "length_m": 1.55,
+          "sigma_s": 0.003,
+          "test_angle": 0.9600000000000001
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      },
+      {
+        "id": "pendulum-3",
+        "family": "planar-pendulum",
+        "split": "held_out",
+        "state": {
+          "length_m": 0.72,
+          "sigma_s": 0.003,
+          "test_angle": 1.04
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      },
+      {
+        "id": "pendulum-4",
+        "family": "planar-pendulum",
+        "split": "held_out",
+        "state": {
+          "length_m": 1.2,
+          "sigma_s": 0.003,
+          "test_angle": 1.12
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      },
+      {
+        "id": "pendulum-5",
+        "family": "planar-pendulum",
+        "split": "held_out",
+        "state": {
+          "length_m": 1.8,
+          "sigma_s": 0.003,
+          "test_angle": 1.2000000000000002
+        },
+        "rubric": {
+          "claims": {
+            "amplitude_dependence": 1.0
+          },
+          "known": [],
+          "decision_criteria": {
+            "separating_range": 1,
+            "matched_control": 1
+          }
+        }
+      }
+    ],
+    "arms": {
+      "nearby-without-reference": {
+        "angle": "nearby",
+        "reference": false
+      },
+      "nearby-with-reference": {
+        "angle": "nearby",
+        "reference": true
+      },
+      "separating-without-reference": {
+        "angle": "separating",
+        "reference": false
+      },
+      "separating-with-reference": {
+        "angle": "separating",
+        "reference": true
+      }
+    },
+    "controls": {
+      "model": "deterministic-pendulum-policy",
+      "revision": "1",
+      "tools": [
+        "pendulum-timing"
+      ],
+      "executor_id": "verlet-plant-v1",
+      "reviewer_id": "analytic-elliptic-review-v1",
+      "rubric_revision": "1",
+      "toolchain_revision": "velocity-verlet-dt-2ms",
+      "budget": {
+        "period_measurements": 4
+      },
+      "resource_weights": {
+        "period_measurements": 1
+      }
+    },
+    "contrasts": [
+      {
+        "id": "full-vs-baseline",
+        "baseline": "nearby-without-reference",
+        "treatment": "separating-with-reference",
+        "changes": [
+          "angle",
+          "reference"
+        ]
+      },
+      {
+        "id": "range-ablation",
+        "baseline": "nearby-with-reference",
+        "treatment": "separating-with-reference",
+        "changes": [
+          "angle"
+        ],
+        "memory_target": "separating-angle"
+      },
+      {
+        "id": "control-ablation",
+        "baseline": "separating-without-reference",
+        "treatment": "separating-with-reference",
+        "changes": [
+          "reference"
+        ],
+        "memory_target": "matched-control"
+      }
+    ]
+  },
+  "plan_hash": "2a203d9e035044b3fd973295a32c4b897c3f5a2f9f6c8637fe878ec50b019201",
+  "runs": [
+    {
+      "run": "1523cbbc1483ea378fde9b25631cbf44",
+      "case": "pendulum-0",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "061fbbd285614618932de3cacd0ce962"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4836313753327806
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5502209691601083
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.4871325558158197
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5480824542288507
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-1523cbbc1483ea378fde9b25631cbf44",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 418.916"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "907274b82934a30d971b7cfafeb242b8",
+      "case": "pendulum-0",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "1820c7e414d324c9146180604f4f4c54"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4874220538216611
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.4871329254710015
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.483712700712771
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.4844432194329609
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-907274b82934a30d971b7cfafeb242b8",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "4871af3744c97fa07a4772a3e86e997b",
+      "case": "pendulum-3",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "ceddcdbfb061e786301b1f4fb9f7a788"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.04,
+          "period_s": 1.8277778360869137
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.826213410824175
+        },
+        "period-2": {
+          "angle_rad": 1.04,
+          "period_s": 1.8288001184132416
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.8281556390995337
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-4871af3744c97fa07a4772a3e86e997b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "381cca6668045203e533267313bb159b",
+      "case": "pendulum-5",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "69365ee55436f733e41d498f1b53a7b4"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.6912941454121997
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6912985602055963
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.6875847923033094
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.6886088541675557
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-381cca6668045203e533267313bb159b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "33698e7cd7382f599e14b156a17c76c0",
+      "case": "pendulum-0",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "3ffb993b9a383d1bfa3b90f863c66371"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.8,
+          "period_s": 1.5451867266216013
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5502209691601083
+        },
+        "period-2": {
+          "angle_rad": 0.8,
+          "period_s": 1.5486879071046404
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5480824542288507
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-33698e7cd7382f599e14b156a17c76c0",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "9b3cb0286a0255b61d2755b48daec8d1",
+      "case": "pendulum-1",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "7970d70391b17b51daf64e0c22728c35"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9584024216364062
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9573148364327257
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9594247039627342
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.9592570647080845
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-9b3cb0286a0255b61d2755b48daec8d1",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "fd0066dbeece1678f6caecc7d2c1c828",
+      "case": "pendulum-4",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "506385174232d0cbd92a31c6ca2bd32a"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.193540807287839
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1991109721999385
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.197041987770878
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.1969724572686813
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-fd0066dbeece1678f6caecc7d2c1c828",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "739c887b4ce26863e9e6b750c2925191",
+      "case": "pendulum-5",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "448cdab958d5a492a48831476a267d97"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9551983761121177
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.954546422811927
+        },
+        "period-2": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9514890230032274
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9518567167738863
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-739c887b4ce26863e9e6b750c2925191",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "89da46c5d65f79734f1cc34b3786e594",
+      "case": "pendulum-0",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "df1a33ed703268971ee4f78f24085ace"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4836313753327806
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.4890284428208187
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.4871325558158197
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.486889927889561
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-89da46c5d65f79734f1cc34b3786e594",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "e8e202504250bafad0f6965e213e855b",
+      "case": "pendulum-3",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "afe15589222534a4c301d0997aeca069"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7052944636898695
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.826213410824175
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7063167460161974
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.8281556390995337
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-e8e202504250bafad0f6965e213e855b",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1735.221"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "72f1d7bb3408c720e9e833067a680db2",
+      "case": "pendulum-3",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a6375d4e8eadc9dba61fe63891002dc0"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.70192128700516
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.701684455456619
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.69821193389627
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.6989947494185784
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-72f1d7bb3408c720e9e833067a680db2",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "f440e03e61eccf3bb9752a43d991ae2b",
+      "case": "pendulum-2",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a0ee7dccfcdfeb3e425c0215fbbb9084"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.648931601182688
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.648279647882497
+        },
+        "period-2": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6452222480737975
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6455899418444564
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-f440e03e61eccf3bb9752a43d991ae2b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "3540214bd8dadacafe8515d33bfd1962",
+      "case": "pendulum-3",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "8d4a012d17176579c8b267f80c3ae781"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.7023364087568098
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.701684455456619
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.6986270556479197
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.6989947494185784
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-3540214bd8dadacafe8515d33bfd1962",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "08d0aaafe4d64da257a398ee803e053e",
+      "case": "pendulum-0",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "83bc498f2e4048a0eac7a8dd5eaebcb4"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.4877848787711923
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.4871329254710015
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.4840755256623022
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.4844432194329609
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-08d0aaafe4d64da257a398ee803e053e",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "47da825f8275ca678fbb7feecd269bcf",
+      "case": "pendulum-0",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "c97656a1119c8f9a1e5324218a9937ea"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.8,
+          "period_s": 1.5489774051104819
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5483254518102911
+        },
+        "period-2": {
+          "angle_rad": 0.8,
+          "period_s": 1.5452680520015918
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5456357457722505
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-47da825f8275ca678fbb7feecd269bcf",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "1e53391181fe8d85b534309d5b9029e0",
+      "case": "pendulum-5",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "02f3df35f28cb7906dff8e5a8d61d348"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.687503466923319
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6931940775554133
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.6910046474063583
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.691055562624156
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-1e53391181fe8d85b534309d5b9029e0",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "ace803b09bc520f337862f6057dddc17",
+      "case": "pendulum-3",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "6487bd47bce7d566fe07b0406adfb68a"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.7052944636898695
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.7041451601787805
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7063167460161974
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.7060873884541392
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-ace803b09bc520f337862f6057dddc17",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "00d886204acbbc8ebf25ee76e939d55c",
+      "case": "pendulum-4",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "99438bf85317ef189ca0bfefcccd8520"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.193540807287839
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.384023195377886
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.197041987770878
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3818846804466287
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-00d886204acbbc8ebf25ee76e939d55c",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 3819.781"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "d95a4b44ab7ae6235199fa9d541a17e0",
+      "case": "pendulum-3",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a92b6fe77c4b93123bb4e76d11ccedd9"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.04,
+          "period_s": 1.8244046594022043
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.8237527061020136
+        },
+        "period-2": {
+          "angle_rad": 1.04,
+          "period_s": 1.8206953062933142
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.821063000063973
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-d95a4b44ab7ae6235199fa9d541a17e0",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "b8a5d3499583dc2a340785beb2a0926b",
+      "case": "pendulum-3",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "f16d67ed0063b13336908c6cc1f75cc3"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.04,
+          "period_s": 1.8206139809133237
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.8256482234518308
+        },
+        "period-2": {
+          "angle_rad": 1.04,
+          "period_s": 1.8241151613963629
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.8235097085205731
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-b8a5d3499583dc2a340785beb2a0926b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "9dcaf5342158be84587d03f5c736f144",
+      "case": "pendulum-0",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "df960869886efc5a5f2c6d33d3db42cd"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4874220538216611
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5483254518102911
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.483712700712771
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5456357457722505
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-9dcaf5342158be84587d03f5c736f144",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 389.115"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "a47d23221b80e555659bbec94663adfb",
+      "case": "pendulum-3",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "dc56e2db23aa2c6f678e99d3e9e15790"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.6981306085162795
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.8256482234518308
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7016317889993187
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.8235097085205731
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-a47d23221b80e555659bbec94663adfb",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1663.798"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "5910b77341d6b1bd9b8e6cb61c040396",
+      "case": "pendulum-5",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "84261c0cc6ee14b4d74ffce58965d618"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.951407697623237
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.956441940161744
+        },
+        "period-2": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9549088781062762
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9543034252304867
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-5910b77341d6b1bd9b8e6cb61c040396",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "f1d9123b88ec6b20d681789ed9d5d69e",
+      "case": "pendulum-1",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "6c23831349f87da9399277a089a685ea"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9584024216364062
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.055592506199095
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9594247039627342
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.057534734474454
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-f1d9123b88ec6b20d681789ed9d5d69e",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1139.684"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "fb7df72841a35aa2eb2aa79a21aae27b",
+      "case": "pendulum-2",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "0b02d8bdc37dbff7435780baad2d56ea"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.652304777867397
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6507403526046582
+        },
+        "period-2": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.653327060193725
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6526825808800174
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-fb7df72841a35aa2eb2aa79a21aae27b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "5c25eccc8959f9d2f9f6db2b88b96c59",
+      "case": "pendulum-5",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "7768d9ab71d263cca770b62c43255e63"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.6881598350169065
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6931940775554133
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.6916610154999456
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.691055562624156
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-5c25eccc8959f9d2f9f6db2b88b96c59",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "8a98a1411fab6915e514c174540331d8",
+      "case": "pendulum-1",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "e373abaefc711a347a92fe69809a6c5c"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.9517154065218745
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9567496490603815
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.9552165870049136
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.954611134129124
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-8a98a1411fab6915e514c174540331d8",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "5838cb793cddf2fd4446899ae4826698",
+      "case": "pendulum-5",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "2351fb8362c6bd0e329f13250c663cb7"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.694667322096909
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6937592649277575
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.695689604423237
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.6957014932031167
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-5838cb793cddf2fd4446899ae4826698",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "4360941a46a1941c3ddfc68e54805882",
+      "case": "pendulum-2",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "c9ebc01b3ed421413947b5c2e63a5755"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.4935849713318627
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.499228299726134
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.497086151814902
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.497089784794877
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-4360941a46a1941c3ddfc68e54805882",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "97def92bd113030132b2a01c69f948e9",
+      "case": "pendulum-2",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "44f3a073e665ae3d04210165e92cddb3"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.4973756498207433
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.648279647882497
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.493666296711853
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6455899418444564
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-97def92bd113030132b2a01c69f948e9",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 2479.193"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "00c1e1ebdfa60fc43ac46152a8f4d6cc",
+      "case": "pendulum-2",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "2ab45e8c6610b47e26131706c94aa22b"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.4935849713318627
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.650175165232314
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.497086151814902
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.648036650301057
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-00c1e1ebdfa60fc43ac46152a8f4d6cc",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 2552.486"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "9becfb61702442ff812d027f79ee889d",
+      "case": "pendulum-4",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "4cbe2c5cf8102be0bf0f51c6c33fe5ae"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.12,
+          "period_s": 2.386152808012969
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.38458838275023
+        },
+        "period-2": {
+          "angle_rad": 1.12,
+          "period_s": 2.387175090339297
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3865306110255893
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-9becfb61702442ff812d027f79ee889d",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "bd4cd298cb196ac20313c059513a23d8",
+      "case": "pendulum-2",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a3759c2efde4f6321c535cc11121b014"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.5007488265054527
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6507403526046582
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.5017711088317807
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6526825808800174
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-bd4cd298cb196ac20313c059513a23d8",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 2640.979"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "40b0965999ccde4f8a6ea7a596fac576",
+      "case": "pendulum-4",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "847c3e60a5f7475c263616926c7b225f"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.12,
+          "period_s": 2.378988952839379
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.384023195377886
+        },
+        "period-2": {
+          "angle_rad": 1.12,
+          "period_s": 2.382490133322418
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3818846804466287
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-40b0965999ccde4f8a6ea7a596fac576",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "c792b1615b5c65cec150c5d073e3299c",
+      "case": "pendulum-2",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "2f2d32217211422c6d383f47813ba497"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.4941940571876273
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.499228299726134
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.4976952376706665
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.497089784794877
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-c792b1615b5c65cec150c5d073e3299c",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "d6894ee756e13b69dbd055f916231261",
+      "case": "pendulum-4",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "28fef769cdab41ec949d46acf73301a9"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.12,
+          "period_s": 2.3827796313282597
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.382127678028069
+        },
+        "period-2": {
+          "angle_rad": 1.12,
+          "period_s": 2.3790702782193693
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3794379719900283
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-d6894ee756e13b69dbd055f916231261",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "8ce07a9960e769a81170965252c59a5a",
+      "case": "pendulum-4",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "d7f9d28966d1f0aa38188082ce426866"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.1940767296614316
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1991109721999385
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.197577910144471
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.1969724572686813
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-8ce07a9960e769a81170965252c59a5a",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "0134d4339b8306b20ac1f94d85a89d2d",
+      "case": "pendulum-5",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "cab809a49e6a50541713511eaf83d21a"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.6912941454121997
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.954546422811927
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.6875847923033094
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9518567167738863
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-0134d4339b8306b20ac1f94d85a89d2d",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 7613.424"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "04cb52c8e86b600e28c8e7db926bc8e7",
+      "case": "pendulum-2",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "7ceab48735231e821b2d03730273cb89"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.5007488265054527
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.4997934870984784
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.5017711088317807
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.5017357153738375
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-04cb52c8e86b600e28c8e7db926bc8e7",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "d777d2685e53fcef2f6ec427afbd764d",
+      "case": "pendulum-4",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "88ab2e4ec74b06a5746669d844cbfb5e"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.200704662461429
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1996761595722827
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.2017269447877568
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.201618387847642
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-d777d2685e53fcef2f6ec427afbd764d",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "0620678cd4d2e0a582c0e05ee3293ffd",
+      "case": "pendulum-0",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "d2dcb5c34746b774f5e8305a67245e2d"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.8,
+          "period_s": 1.5523505817951913
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5507861565324526
+        },
+        "period-2": {
+          "angle_rad": 0.8,
+          "period_s": 1.5533728641215192
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5527283848078113
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-0620678cd4d2e0a582c0e05ee3293ffd",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "03ca81cdcc2646dd1215c511d83eb4e4",
+      "case": "pendulum-1",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "cd67a652da965d38c2b419298f6808ef"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9512385664628162
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.0550273188267507
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9547397469458554
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.0528888038954936
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-03ca81cdcc2646dd1215c511d83eb4e4",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1081.925"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "444bb6a3455177dc77162b91d30dc09a",
+      "case": "pendulum-4",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "41c03e062f959b8ab0447073c48d85b6"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.200704662461429
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.38458838275023
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.2017269447877568
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3865306110255893
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-444bb6a3455177dc77162b91d30dc09a",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 3927.809"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "8cfb6408f953ec7b741f94fae5400cda",
+      "case": "pendulum-1",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "d1a3c5c3a790f9f6a547563db4d2fb97"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9550292449516968
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9548541317105643
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9513198918428067
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.9521644256725237
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-8cfb6408f953ec7b741f94fae5400cda",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "12c6616a22905e6aecaa47cd20edf104",
+      "case": "pendulum-5",
+      "seed": 12,
+      "arm": "separating-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "acf88f03acf97455fca596e74cca8bad"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.687503466923319
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.956441940161744
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.6910046474063583
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9543034252304867
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-12c6616a22905e6aecaa47cd20edf104",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 7740.935"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "80f33c5d206975e52907ca263a2ca8bb",
+      "case": "pendulum-5",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "e7cc05e817a681d239d91b6f6a6ad991"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.6953236901904964
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6937592649277575
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.6963459725168244
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.6957014932031167
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-80f33c5d206975e52907ca263a2ca8bb",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "3c4d3f4a91bace3a3a291398636fef23",
+      "case": "pendulum-2",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "b85d1b6d2831a29d35410d74ff66a2a8"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.5013579123612173
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.4997934870984784
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.5023801946875452
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.5017357153738375
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-3c4d3f4a91bace3a3a291398636fef23",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "b79ce92998d42ab12717b0333e10e3a3",
+      "case": "pendulum-3",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "52f8b80a0302673c6b06ddc11060aca9"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.6985457302679292
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.7035799728064362
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.7020469107509684
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.7014414578751786
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-b79ce92998d42ab12717b0333e10e3a3",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "d4a3d31a1698187f3ea2938a45f1c58b",
+      "case": "pendulum-3",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "5e1efc904df2fdb6bd9801ea0a118cad"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.7057095854415192
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.7041451601787805
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.7067318677678471
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.7060873884541392
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-d4a3d31a1698187f3ea2938a45f1c58b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "20ac493141dc81ee0135eb45b9a065f9",
+      "case": "pendulum-4",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "555b1bfcc4dad266b219dbc76535186c"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.2012405848350216
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1996761595722827
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.2022628671613496
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.201618387847642
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-20ac493141dc81ee0135eb45b9a065f9",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "7f16d7b8fd050a371a929ea9b7efddef",
+      "case": "pendulum-0",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a81d89292067a3c0b7dbfbc6e8054b9e"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4907952305063705
+        },
+        "period-1": {
+          "angle_rad": 0.8,
+          "period_s": 1.5507861565324526
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.4918175128326985
+        },
+        "period-3": {
+          "angle_rad": 0.8,
+          "period_s": 1.5527283848078113
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-7f16d7b8fd050a371a929ea9b7efddef",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 454.998"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "7207ca10b3a1df5988e48bb58cc038aa",
+      "case": "pendulum-1",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "7515f8344ba328a42c3cd897c82c029b"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9512385664628162
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9567496490603815
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9547397469458554
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.954611134129124
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-7207ca10b3a1df5988e48bb58cc038aa",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "b4084c8c1e687380607a83c29afc17ff",
+      "case": "pendulum-1",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "1b9779954e33fc41c8e5950b1c9d98a5"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.955506085010755
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9548541317105643
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.951796731901865
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.9521644256725237
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-b4084c8c1e687380607a83c29afc17ff",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "30213e0b7748bfc5af074521dad0a635",
+      "case": "pendulum-1",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "21a285686de64aca7c9f24b059922440"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.88,
+          "period_s": 2.057156931461834
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.055592506199095
+        },
+        "period-2": {
+          "angle_rad": 0.88,
+          "period_s": 2.058179213788162
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.057534734474454
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-30213e0b7748bfc5af074521dad0a635",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "ef620f7d2589ef5a65f6f8fcac53d2f2",
+      "case": "pendulum-5",
+      "seed": 49,
+      "arm": "separating-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "9d03c23603b4a15d729719fd14d2c3d0"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.958571552796827
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.957007127534088
+        },
+        "period-2": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.959593835123155
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9589493558094473
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-ef620f7d2589ef5a65f6f8fcac53d2f2",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "27ab77566ba4b0f1c3fa49fef70f041c",
+      "case": "pendulum-2",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "cd87b90bb64e74bb68cb91c4eccc5f51"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.497984735676508
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.497332782376317
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.4942753825676176
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.4946430763382765
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-27ab77566ba4b0f1c3fa49fef70f041c",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "85990a55eb9267ba55f2eb66b7025fe8",
+      "case": "pendulum-1",
+      "seed": 37,
+      "arm": "separating-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "d3849a028529add8e1d679db91bdc6dd"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.88,
+          "period_s": 2.0537837547771245
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.0531318014769337
+        },
+        "period-2": {
+          "angle_rad": 0.88,
+          "period_s": 2.050074401668234
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.050442095438893
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-85990a55eb9267ba55f2eb66b7025fe8",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "c204edad323378a9102c4183341df123",
+      "case": "pendulum-3",
+      "seed": 12,
+      "arm": "nearby-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "53e5aae71c7669ba9e33cf3a221258d4"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.6981306085162795
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.7035799728064362
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.7016317889993187
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.7014414578751786
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-c204edad323378a9102c4183341df123",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "4e719c7792c93accfd06e0f876e4d054",
+      "case": "pendulum-4",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "575e3b6336059cc0b78bc77fbcc663a6"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.1978674081503122
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1972154548501215
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.194158055041422
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.194525748812081
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-4e719c7792c93accfd06e0f876e4d054",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "35a69ee37be945f75f3472c561003992",
+      "case": "pendulum-1",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "0e5146328d1ffee5ae4526415e8f3401"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.9588792616954644
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.9573148364327257
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.9599015440217924
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.9592570647080845
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-35a69ee37be945f75f3472c561003992",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "10c740d5c963b2d7c788cb44bb14412f",
+      "case": "pendulum-5",
+      "seed": 49,
+      "arm": "separating-with-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "c2df1d325c7375ec61da0b5b17b1de70"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.694667322096909
+        },
+        "period-1": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.957007127534088
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.695689604423237
+        },
+        "period-3": {
+          "angle_rad": 1.2000000000000002,
+          "period_s": 2.9589493558094473
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-10c740d5c963b2d7c788cb44bb14412f",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 7894.536"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "5402346e2bed7aeebcdc340946612d70",
+      "case": "pendulum-0",
+      "seed": 49,
+      "arm": "nearby-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "ff2a55b35de80e0dbbd396fcf4f05dc4"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.4911580554559016
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.489593630193163
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.4921803377822296
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.4915358584685217
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-5402346e2bed7aeebcdc340946612d70",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "b78047431562f276dfee26cbd0602d6b",
+      "case": "pendulum-1",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a97632b129b135703900fc0d479403c0"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.9550292449516968
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.0531318014769337
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.9513198918428067
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.050442095438893
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-b78047431562f276dfee26cbd0602d6b",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1034.144"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "331b7df3592f65551ada6d93e660a40d",
+      "case": "pendulum-5",
+      "seed": 37,
+      "arm": "nearby-without-reference",
+      "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "2e219054a1859a91aff0a07d4a87a5d2e004868934ef0622d42bbd7fec958213",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "5ef0f28d8b9f6f5b5a6d0dc577b9ed54"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 2.691950513505787
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.6912985602055963
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 2.6882411603968968
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.6886088541675557
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-331b7df3592f65551ada6d93e660a40d",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "b34f65d35ea0e679ffd209544aeae9d3",
+      "case": "pendulum-0",
+      "seed": 12,
+      "arm": "nearby-without-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "0e2a812e25ba3f9fc15e40924a9edae4"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.08,
+          "period_s": 1.4839942002823117
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.4890284428208187
+        },
+        "period-2": {
+          "angle_rad": 0.08,
+          "period_s": 1.4874953807653508
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.486889927889561
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-b34f65d35ea0e679ffd209544aeae9d3",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "24e449d2b13818d2211586e7df637409",
+      "case": "pendulum-2",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "5f4750ae69c4611b70dad4ffc0814944"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.4973756498207433
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.497332782376317
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.493666296711853
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.4946430763382765
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-24e449d2b13818d2211586e7df637409",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "a8dc9fa1cfe6a95ac88a04d2d521ea0b",
+      "case": "pendulum-2",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "ee6ea1ff118d9fa8394d7740a8f568be5f7b5a7f76fa7dc8f162b5369e902af1",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "a6acbbcc9a1b8d0405a0b4eb26af8060"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.645140922693807
+        },
+        "period-1": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.650175165232314
+        },
+        "period-2": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.6486421031768463
+        },
+        "period-3": {
+          "angle_rad": 0.9600000000000001,
+          "period_s": 2.648036650301057
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-a8dc9fa1cfe6a95ac88a04d2d521ea0b",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "cc507feabbe0a40b1bfacd8f94edf15f",
+      "case": "pendulum-3",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "cf2bebeed54e5c601b722b1fe3710b68d517746c7ddf40368a49de3eb6235699",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "e0b0eb0bc58975cf0d862a749c271947"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.70192128700516
+        },
+        "period-1": {
+          "angle_rad": 1.04,
+          "period_s": 1.8237527061020136
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.69821193389627
+        },
+        "period-3": {
+          "angle_rad": 1.04,
+          "period_s": 1.821063000063973
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-cc507feabbe0a40b1bfacd8f94edf15f",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 1604.586"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    },
+    {
+      "run": "cb7b9562efeda7eb8c763d29f8d475f2",
+      "case": "pendulum-4",
+      "seed": 37,
+      "arm": "nearby-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "3f2cec1918008a6ced584f2aa6f69968"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.1973314857767194
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 2.1972154548501215
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.193622132667829
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 2.194525748812081
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-cb7b9562efeda7eb8c763d29f8d475f2",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "1b988a2416d92309c64b7f09392f8d13",
+      "case": "pendulum-0",
+      "seed": 49,
+      "arm": "nearby-with-reference",
+      "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "1be2afd8687703ba9e62f59d2f509818e9a69a08d794c5d49e24f0b0b7231127",
+        "seed": 49,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "83a5fbddac34a8ca68ba7ca6c58b269d"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 1.4907952305063705
+        },
+        "period-1": {
+          "angle_rad": 0.08,
+          "period_s": 1.489593630193163
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 1.4918175128326985
+        },
+        "period-3": {
+          "angle_rad": 0.08,
+          "period_s": 1.4915358584685217
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-1b988a2416d92309c64b7f09392f8d13",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": false,
+            "evidence": [],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.0,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "7b72aac4971e62321b657f05e8db6e25",
+      "case": "pendulum-1",
+      "seed": 12,
+      "arm": "separating-without-reference",
+      "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "d1441120bef9e11ae3546be3d1998dfd8a5896b95c5a8dd8bcb71a23a6fdacaf",
+        "seed": 12,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "ffdb37d8cf3d9d78fd19a33601e211ce"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.88,
+          "period_s": 2.049993076288244
+        },
+        "period-1": {
+          "angle_rad": 0.88,
+          "period_s": 2.0550273188267507
+        },
+        "period-2": {
+          "angle_rad": 0.88,
+          "period_s": 2.053494256771283
+        },
+        "period-3": {
+          "angle_rad": 0.88,
+          "period_s": 2.0528888038954936
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-7b72aac4971e62321b657f05e8db6e25",
+        "adjudications": [],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": false,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 0,
+        "knowledge_gain": 0,
+        "decision_quality": 0.5,
+        "cost": 4,
+        "gain_per_cost": 0.0
+      }
+    },
+    {
+      "run": "0865a9d506a885cdb7a963a273419648",
+      "case": "pendulum-4",
+      "seed": 37,
+      "arm": "separating-with-reference",
+      "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+      "spent": {
+        "period_measurements": 4
+      },
+      "runtime": {
+        "model": "deterministic-pendulum-policy",
+        "revision": "1",
+        "tools": [
+          "pendulum-timing"
+        ],
+        "budget": {
+          "period_measurements": 4
+        },
+        "toolchain_revision": "velocity-verlet-dt-2ms",
+        "state_digest": "6615e8a1cfbaeb0cb2e1b0babfb91635ef33e8ca13aa7a1880c40059a44b89ad",
+        "seed": 37,
+        "executor_id": "verlet-plant-v1",
+        "adapter_run_ref": "068360bd01798ab486fdb26225d5e974"
+      },
+      "evidence": {
+        "period-0": {
+          "angle_rad": 0.05,
+          "period_s": 2.1973314857767194
+        },
+        "period-1": {
+          "angle_rad": 1.12,
+          "period_s": 2.382127678028069
+        },
+        "period-2": {
+          "angle_rad": 0.05,
+          "period_s": 2.193622132667829
+        },
+        "period-3": {
+          "angle_rad": 1.12,
+          "period_s": 2.3794379719900283
+        }
+      },
+      "review": {
+        "reviewer_id": "analytic-elliptic-review-v1",
+        "review_ref": "review-0865a9d506a885cdb7a963a273419648",
+        "adjudications": [
+          {
+            "claim": "amplitude_dependence",
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Matched control and replicate measurements; log LR 3730.157"
+          }
+        ],
+        "decision_criteria": {
+          "separating_range": {
+            "met": true,
+            "evidence": [
+              "period-1",
+              "period-3"
+            ],
+            "rationale": "Large-angle prediction separation"
+          },
+          "matched_control": {
+            "met": true,
+            "evidence": [
+              "period-0",
+              "period-1",
+              "period-2",
+              "period-3"
+            ],
+            "rationale": "Replicate reference and challenge angles per task"
+          }
+        }
+      },
+      "metrics": {
+        "discoveries": 1,
+        "knowledge_gain": 1.0,
+        "decision_quality": 1.0,
+        "cost": 4,
+        "gain_per_cost": 0.25
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "id": "full-vs-baseline",
+      "baseline": "nearby-without-reference",
+      "treatment": "separating-with-reference",
+      "changes": [
+        "angle",
+        "reference"
+      ],
+      "partitions": {
+        "development": {
+          "pairs": [
+            {
+              "case": "pendulum-0",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        },
+        "held_out": {
+          "pairs": [
+            {
+              "case": "pendulum-3",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "range-ablation",
+      "baseline": "nearby-with-reference",
+      "treatment": "separating-with-reference",
+      "changes": [
+        "angle"
+      ],
+      "memory_target": "separating-angle",
+      "partitions": {
+        "development": {
+          "pairs": [
+            {
+              "case": "pendulum-0",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        },
+        "held_out": {
+          "pairs": [
+            {
+              "case": "pendulum-3",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 1.0,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "control-ablation",
+      "baseline": "separating-without-reference",
+      "treatment": "separating-with-reference",
+      "changes": [
+        "reference"
+      ],
+      "memory_target": "matched-control",
+      "partitions": {
+        "development": {
+          "pairs": [
+            {
+              "case": "pendulum-0",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-0",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-1",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-2",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 0.5,
+              "interval95": [
+                0.5,
+                0.5
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        },
+        "held_out": {
+          "pairs": [
+            {
+              "case": "pendulum-3",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-3",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-4",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 12,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 37,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            },
+            {
+              "case": "pendulum-5",
+              "seed": 49,
+              "delta": {
+                "discoveries": 1,
+                "knowledge_gain": 1.0,
+                "decision_quality": 0.5,
+                "cost": 0,
+                "gain_per_cost": 0.25
+              }
+            }
+          ],
+          "metrics": {
+            "discoveries": {
+              "task_count": 3,
+              "mean": 1,
+              "interval95": [
+                1,
+                1
+              ],
+              "sign_flip_p": 0.25
+            },
+            "knowledge_gain": {
+              "task_count": 3,
+              "mean": 1.0,
+              "interval95": [
+                1.0,
+                1.0
+              ],
+              "sign_flip_p": 0.25
+            },
+            "decision_quality": {
+              "task_count": 3,
+              "mean": 0.5,
+              "interval95": [
+                0.5,
+                0.5
+              ],
+              "sign_flip_p": 0.25
+            },
+            "cost": {
+              "task_count": 3,
+              "mean": 0,
+              "interval95": [
+                0,
+                0
+              ],
+              "sign_flip_p": 1.0
+            },
+            "gain_per_cost": {
+              "task_count": 3,
+              "mean": 0.25,
+              "interval95": [
+                0.25,
+                0.25
+              ],
+              "sign_flip_p": 0.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "id": "46f98be7bee4e3e3eeb96091bed3c384fbc6fe2e15a614561b0e5c41a9e5b154"
+}

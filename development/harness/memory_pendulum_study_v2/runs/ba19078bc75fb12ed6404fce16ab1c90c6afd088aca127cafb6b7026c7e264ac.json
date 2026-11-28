@@ -1,0 +1,55 @@
+{
+  "arm": "memory",
+  "case": "oscillator-0",
+  "choice": "A",
+  "content": "{\"choice\":\"A\",\"rationale\":\"The difference between the mean periods at 0.05 and 0.88 radians cancels the common timing offset. These angles give the largest predicted period difference, and repeating each angle reduces timing uncertainty.\"}",
+  "finish_reason": "stop",
+  "model": "gpt-6.2-astra",
+  "provider_response_digest": "ccce323d2dc27582a194f286f48f21c1cecb1862393c7c9b1e41a7c37f2fe05b",
+  "request_hash": "bff89204c31fa20d2889386b60a5274110cc111f0ff15b8f7f44f5bcb61011ec",
+  "seed": 83,
+  "trial": {
+    "evidence": {
+      "timing-0": {
+        "angle_rad": 0.05,
+        "period_s": 1.7145536158293446
+      },
+      "timing-1": {
+        "angle_rad": 0.88,
+        "period_s": 1.806581897393659
+      },
+      "timing-2": {
+        "angle_rad": 0.05,
+        "period_s": 1.7229490800068297
+      },
+      "timing-3": {
+        "angle_rad": 0.88,
+        "period_s": 1.8079863464592416
+      }
+    },
+    "runtime": {
+      "adapter_run_ref": "ba19078bc75fb12ed6404fce16ab1c90c6afd088aca127cafb6b7026c7e264ac",
+      "budget": {
+        "input_tokens": 8192,
+        "model_requests": 1,
+        "output_tokens": 1536,
+        "period_measurements": 4
+      },
+      "executor_id": "workspace-pendulum-api-v1",
+      "model": "gpt-6.2-astra",
+      "revision": "gpt-6.2-astra",
+      "seed": 83,
+      "state_digest": "197851b80fa077ccca18ba956a87ae0b8c06dd71dd823951995e7622640f13a1",
+      "toolchain_revision": "verlet-2ms-v1",
+      "tools": [
+        "four-pendulum-measurements"
+      ]
+    },
+    "spent": {
+      "input_tokens": 5652,
+      "model_requests": 1,
+      "output_tokens": 54,
+      "period_measurements": 4
+    }
+  }
+}

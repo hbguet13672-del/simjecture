@@ -88,6 +88,8 @@ def trace_summary(path):
 
 
 def durable_signature(service):
+    from .research_harness import state_index
+
     snapshot = service.status(compact=True)
     # Output-size/time changes and noisy model narration are not scientific progress.
     files = []
@@ -106,6 +108,7 @@ def durable_signature(service):
                 break
     return fingerprint(
         dict(
+            **({"scientific_harness": idx} if (idx := state_index(service)) else {}),
             **(
                 {"scientific_taste": service.taste_signature()} if service.taste_signature() else {}
             ),

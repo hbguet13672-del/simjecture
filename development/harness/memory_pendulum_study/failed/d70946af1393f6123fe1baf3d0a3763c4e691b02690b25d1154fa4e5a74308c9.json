@@ -1,0 +1,8 @@
+{
+  "arm": "memory",
+  "case": "oscillator-2",
+  "kind": "ValueError",
+  "provider_code": null,
+  "seed": 83,
+  "status": null
+}

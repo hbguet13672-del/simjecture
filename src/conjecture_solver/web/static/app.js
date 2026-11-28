@@ -2025,9 +2025,8 @@ async function launchCampaign(event) {
   if (payload.mode === "minimal") payload.allow_solver_development = document.getElementById("launch-solver-development").value === "allow";
   const tasteMode = document.getElementById("launch-taste-mode").value;
   const tasteModules = document.getElementById("launch-taste-modules").value;
-  if (tasteMode !== "off") payload.scientific_taste = {
-    mode: tasteMode, ledger: tasteModules !== "search", search: tasteModules !== "ledger",
-  };
+  Object.assign(payload, ScientificHarness.settings(tasteMode, tasteModules,
+    document.getElementById("launch-harness").querySelectorAll("select")));
   ui["launch-button"].disabled = true;
   SimjectureI18n.bindText(ui["launch-button"], () => SimjectureI18n.t("ui.launching"));
   ui["new-run-error"].hidden = true;

@@ -1,0 +1,33 @@
+{
+  "source_report": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+  "original_policy_record": "decision-memory.json",
+  "reanalysis": {
+    "report_id": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+    "updates": [
+      {
+        "report": "85dd3ef8b0e0d6442629991123546024e67c22d82d91cc06287066e0e1336b31",
+        "contrast": "add-frozen-decision",
+        "target": "reference-challenge",
+        "blocks": [
+          "0f2694f7cf87e198067056445284b37d9c9c17525fed953c9daf7d615c604ba6",
+          "3f8ec2393404d40ccf20203b6d5f5c7231b1382aeec6c13886b54d05078a0950",
+          "68d20d17579cde9ff6c62223ed11214123961c9f9f6d3f39883e3728e049adec",
+          "ddfce4c51762267be0529fc4110099547597d62123de558b536b42947550bf98"
+        ],
+        "knowledge_gain": {
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "sign_flip_p": 1.0,
+          "task_count": 2
+        },
+        "priority_change": 0.0,
+        "policy_version": 2,
+        "observed_ceiling": true,
+        "few_independent_tasks": true
+      }
+    ]
+  }
+}
