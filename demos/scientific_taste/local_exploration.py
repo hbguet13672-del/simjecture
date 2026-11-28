@@ -132,9 +132,17 @@ def run(root, base, model, budget):
             )
             prompt += (
                 "Give the measured numbers, decision, limitation and remaining question. "
-                "Use one short sentence for each text field."
+                "Identify the next specific test, what limits its usefulness or feasibility now, "
+                "and when it should be reconsidered. Use one short sentence for each text field."
             )
-            shape = {"recommendation": "string", "limitation": "string", "open_question": "string"}
+            shape = {
+                "recommendation": "string",
+                "limitation": "string",
+                "open_question": "string",
+                "next_test": "string",
+                "blocker": "string",
+                "reconsider_when": "string",
+            }
             if can_continue:
                 shape.update(continue_study="boolean", **fields)
             followup = decision(prompt, shape, service.manifest["deadline"] - 2)
@@ -154,11 +162,33 @@ def run(root, base, model, budget):
                     summary=followup["recommendation"],
                     limitations=[followup["limitation"]],
                     open_questions=[followup["open_question"]],
+                    continuation_assessment={
+                        "tests": [
+                            {
+                                "test": followup["next_test"],
+                                "blocker": followup["blocker"],
+                                "reconsider_when": followup["reconsider_when"],
+                            }
+                        ]
+                    },
                 )
                 break
             plan = followup
     except (ValueError, OSError, TimeoutError, KeyError) as exc:
+        current = lab.explore("checkpoint")
+        eligible = set(current["handoff_requirements"]["directions"])
+        tests = [
+            {"test": node["test"], "direction": node["id"]}
+            for node in current["nodes"]
+            if node["id"] in eligible
+        ] or [{"test": "Obtain the next timing decision using the actual pendulum receipts."}]
+        for test in tests:
+            test.update(
+                blocker=f"The local demonstration stopped at {type(exc).__name__}: {exc}"[:2400],
+                reconsider_when="The error is resolved and compute time is available.",
+            )
         handoff = dict(
+            continuation_assessment={"tests": tests},
             summary="The local model run ended with the available receipt record.",
             limitations=[f"{type(exc).__name__}: {exc}"],
             open_questions=[GOAL],

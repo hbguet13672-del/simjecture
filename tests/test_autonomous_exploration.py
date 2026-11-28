@@ -384,12 +384,26 @@ def test_prespecified_resolution_contrast_is_not_an_unbounded_parameter_sweep(st
         )
 
 
-def test_report_approval_binds_current_handoff_and_can_become_stale(study):
+def test_legacy_report_approval_survives_checkpoint_and_can_become_stale(study):
+    import sqlite3
+
+    from conjecture_solver.research_harness import Journal, digest, encode
+
     tree = invoke(study, "deliver", **handoff())
     assert tree["delivery"]["report_review"]["status"] == "pending"
     (study.work / "RESULTS.md").write_text(
         "No experiment met the criteria; retain the open measurement question."
     )
+    journal = Journal(study, "active")
+    revision, legacy = journal.snapshot("autonomous_exploration")
+    for added_field in ("review_feedback", "pending_reviews", "pending_directions"):
+        legacy.pop(added_field)
+    # Recreate the pre-upgrade journal serialization used to bind the native report.
+    with sqlite3.connect(journal.path) as db:
+        db.execute(
+            "UPDATE stores SET body=?, hash=? WHERE family=?",
+            (encode(legacy), digest(legacy), "autonomous_exploration"),
+        )
     request = Lab(study.root).assess_report()
     # Test-only host adjudication, following the native immutable packet path.
     request = study._read("report_requests", request["id"])
@@ -409,6 +423,10 @@ def test_report_approval_binds_current_handoff_and_can_become_stale(study):
     assert (
         final["status"] == "no_verified_evidence" and final["theory_status"] == "no_theory_claimed"
     )
+    checkpoint = exploration_checkpoint(ResearchService(study.root))
+    assert checkpoint["revision"] == revision
+    assert checkpoint["delivery"]["report_review"]["status"] == "accepted"
+    assert invoke(study, "deliver", **handoff())["revision"] == revision
     (study.work / "RESULTS.md").write_text("Different report")
     assert exploration_tree(study)["delivery"]["report_review"]["status"] == "changed_since_review"
 
@@ -535,7 +553,10 @@ def test_deadline_allows_honest_handoff_with_unresolved_intervention(study):
     assert replied["delivery"]["unresolved_at_handoff"] == [msg["id"]]
 
 
-def test_close_is_local_and_feedback_from_native_review_can_ground_successor(study):
+@pytest.mark.parametrize("execute_successor", [True, False])
+def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
+    study, execute_successor
+):
     trial = direction("mode")
     invoke(study, "propose", directions=[trial])
     plan = invoke(study, "select", direction="mode", reason="Estimate the scale")["plan"]
@@ -590,6 +611,38 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(stu
     )
     proposed = invoke(study, "propose", directions=[other])
     assert proposed["recommended"] == "impulse" and proposed["nodes"][2]["basis_refs"] == [rid]
+    if execute_successor:
+        (study.work / "pulse.py").write_text(
+            "import json, math\n"
+            "from pathlib import Path\n"
+            "x = [i / 20 for i in range(-120, 121)]\n"
+            "widths = []\n"
+            "for t in (0.5, 1.0):\n"
+            "    weights = [math.exp(-v*v/(4*0.4*t)) for v in x]\n"
+            "    widths.append(sum(v*v*w for v, w in zip(x, weights)) / sum(weights))\n"
+            "result = dict(variance_first=widths[0], variance_second=widths[1])\n"
+            "Path('profile.json').write_text(json.dumps(result))\n"
+        )
+        lab = Lab(study.root)
+        choice = lab.explore(
+            "select", {"direction": "impulse", "reason": "Follow reviewed scale gap"}
+        )
+        run = lab.run("pulse.py", outputs=["profile.json"], plan=choice["plan"])
+        until = time.monotonic() + 15
+        while time.monotonic() < until:
+            nodes = exploration_checkpoint(study)["nodes"]
+            evidence = next(node for node in nodes if node["id"] == "impulse")
+            if run["id"] in evidence["evidence_refs"]:
+                break
+            time.sleep(0.025)
+        else:
+            pytest.fail("The follow-up calculation did not terminate")
+        assert evidence["observations"][0]["status"] == "checked_observation"
+        profile = lab.compare([run["id"]], {"width": ["profile.json", "variance_second"]})
+        assert profile["rows"][0]["metrics"]["width"]["value"] == pytest.approx(0.8, abs=1e-5)
+        measured = lab.explore("observe", {"direction": "impulse", "experiment": run["id"]})
+        assert not measured["stop_recommended"] and measured["review_feedback"][0]["review"] == rid
+        return
     blocked_test = dict(
         test=other["test"],
         blocker="Stored samples have no spatial coordinate",

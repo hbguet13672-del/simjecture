@@ -287,6 +287,16 @@ def run(root):
         "deliver",
         {
             "summary": summary,
+            "continuation_assessment": {
+                "tests": [
+                    {
+                        "direction": timer["id"],
+                        "test": timer["test"],
+                        "blocker": "The numerical solver cannot acquire bench timestamps.",
+                        "reconsider_when": "A timer and traceable pulse train become available.",
+                    }
+                ],
+            },
             "limitations": [
                 "Numerical comparison for an ideal pendulum only. Joint friction, "
                 "release-angle error and systematic timing offsets have not been measured."

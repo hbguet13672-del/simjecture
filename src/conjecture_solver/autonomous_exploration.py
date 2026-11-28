@@ -874,6 +874,7 @@ def _refresh_review_feedback(service, state, evidence, review_rows, latest):
             )
     state.update(review_feedback=feedback, pending_reviews=sorted(pending_reviews))
 
+
 def _results(state):
     rows = []
     for receipt in state["evidence"].values():
