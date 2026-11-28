@@ -115,3 +115,13 @@ def test_resolution_check_keeps_useful_advice_and_labels_subthreshold_value():
     assert local.check_resolution("Try a small-angle control.") is None
     proposal["arguments"]["direction"]["resolution"]["measurement_resolution"] = 0
     assert local.check_resolution(json.dumps(proposal)) is None
+
+
+def test_protected_report_budget_is_reserved_for_worker_and_reviewer(tmp_path):
+    work = tmp_path / "research"
+    work.mkdir()
+    (tmp_path / "research.json").write_text('{"scientific_taste":{"local_advisor":"active"}}')
+    turn = tmp_path / "turn-report-001-draft"
+    turn.mkdir()
+    (turn / "purpose.json").write_text('{"role":"report_writer"}')
+    assert local.WorkerAdvisor.for_study(work, time.time() + 60, None, study_turn=turn) is None

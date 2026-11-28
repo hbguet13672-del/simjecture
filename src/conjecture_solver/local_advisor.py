@@ -69,11 +69,18 @@ class WorkerAdvisor:
         self.consulted = False
 
     @classmethod
-    def for_study(cls, root, deadline, emit):
+    def for_study(cls, root, deadline, emit, *, study_turn=None):
         root = Path(root)
         manifest = root.parent / "research.json"
         if root.name != "research" or not manifest.is_file():
             return None
+        if study_turn is not None:
+            purpose = Path(study_turn) / "purpose.json"
+            if purpose.is_file() and json.loads(purpose.read_text()).get("role") in {
+                "report_writer",
+                "report_reviewer",
+            }:
+                return None
         mode = json.loads(manifest.read_text()).get("scientific_taste", {}).get("local_advisor")
         return cls(mode, deadline, emit) if mode in ("active", "shadow") else None
 

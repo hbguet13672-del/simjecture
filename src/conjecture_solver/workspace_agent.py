@@ -1286,6 +1286,7 @@ def run_agent(
     project=None,
     workspace=None,
     session_dir=None,
+    study_turn=None,
     action_limit=None,
     review_root=None,
     turn_dir=None,
@@ -1408,7 +1409,7 @@ def run_agent(
     if session_dir is not None and project is None and workspace is None:
         from .local_advisor import WorkerAdvisor
 
-        llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit)
+        llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit, study_turn=study_turn)
 
     action_limit = action_limit if action_limit is not None else config.get("action_limit")
     if action_limit is not None and (type(action_limit) is not int or action_limit < 1):
@@ -1860,6 +1861,7 @@ def main(argv=None):
                 project=args.project,
                 workspace=workspace,
                 session_dir=args.session_dir,
+                study_turn=args.prompt_file.parent if args.session_dir else None,
                 action_limit=args.action_limit,
                 review_root=args.review_root,
                 turn_dir=turn_dir,
