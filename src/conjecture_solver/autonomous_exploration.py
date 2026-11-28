@@ -25,6 +25,12 @@ Positive = Annotated[float, Field(gt=0, allow_inf_nan=False)]
 Refs = Annotated[list[Identifier], Field(max_length=24)]
 
 
+class UnknownEvidenceReferences(ValueError):
+    def __init__(self, missing):
+        super().__init__("A proposal must cite evidence already observed in this study")
+        self.missing = missing
+
+
 class Outcome(TasteModel):
     probability: Unit
     knowledge_value: Unit
@@ -413,9 +419,13 @@ def _propose(service, state, spec):
                 raise ValueError(
                     "A child direction must address its parent's recorded evidence or reflection"
                 )
-        for ref in proposal.evidence_refs:
-            if ref not in state["evidence"] and ref not in state["reviews"]:
-                raise ValueError("A proposal must cite evidence already observed in this study")
+        missing = [
+            (index, ref)
+            for index, ref in enumerate(proposal.evidence_refs)
+            if ref not in state["evidence"] and ref not in state["reviews"]
+        ]
+        if missing:
+            raise UnknownEvidenceReferences(missing)
         if bool(proposal.replication_of) != bool(proposal.replication_rationale):
             raise ValueError("Replication requires a specific receipt and a scientific rationale")
         if proposal.replication_of and (

@@ -413,6 +413,7 @@ lab = Client()
             next_step = (
                 submit
                 + """
+The tree has no recorded observations yet. Omit evidence_refs. Put theory in mechanism.
 Design the test yourself. Forecast two materially different possible observations and their
 consequences for the next human decision. Use probability and knowledge_value from zero to
 one. On a field error, fix that field and resubmit. After registration, call select with

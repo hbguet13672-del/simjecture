@@ -642,7 +642,7 @@ def agent_tools(
     if _exploring_worker(research_dir, project, workspace):
         from pydantic import ValidationError
 
-        from .autonomous_exploration import Direction
+        from .autonomous_exploration import Direction, UnknownEvidenceReferences
         from .research_service import Lab
 
         lab = Lab(research_dir.parent)
@@ -663,6 +663,19 @@ def agent_tools(
                     for e in error.errors(include_url=False, include_input=False)
                 ]
                 return json.dumps({"ok": False, "fields": fields}, ensure_ascii=False)
+            except UnknownEvidenceReferences as error:
+                fields = [
+                    {
+                        "field": f"evidence_refs.{index}",
+                        "reason": (
+                            f"{ref} is not an attached receipt. Cite a tree experiment or "
+                            "review ID. For a first test omit evidence_refs and explain the "
+                            "underlying theory in mechanism."
+                        ),
+                    }
+                    for index, ref in error.missing
+                ]
+                return json.dumps({"ok": False, "fields": fields}, ensure_ascii=False)
             except ValueError as error:
                 return json.dumps(
                     {"ok": False, "fields": [{"field": "direction", "reason": str(error)}]},
@@ -680,7 +693,12 @@ def agent_tools(
 
         # Decorator annotations alone would send only {"type":"object"} to the model.
         # Publish the very same nested constraints used to admit scientific proposals.
-        propose_research_direction.inputs["direction"].update(_direction_tool_schema(Direction))
+        schema = _direction_tool_schema(Direction)
+        schema["properties"]["evidence_refs"]["description"] = (
+            "Optional recorded experiment or review IDs attached to this study tree. "
+            "Omit for the first test. Describe theoretical background in mechanism."
+        )
+        propose_research_direction.inputs["direction"].update(schema)
 
         @tool
         def research_direction(action: str, inputs: dict) -> str:

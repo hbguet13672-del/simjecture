@@ -92,6 +92,12 @@ def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
     assert not errors["ok"] and errors["fields"][0]["field"] == f"outcomes.{outcome}.probability"
     assert [node["id"] for node in s.explore()["nodes"]] == ["root"]
     candidate["outcomes"][outcome]["probability"] = 0.5
+    candidate["evidence_refs"] = ["pendulum_small_angle_theory", "pendulum_nonlinear_dynamics"]
+    invalid_refs = json.loads(tool.forward(candidate))
+    assert [e["field"] for e in invalid_refs["fields"]] == ["evidence_refs.0", "evidence_refs.1"]
+    assert all("omit evidence_refs" in e["reason"] for e in invalid_refs["fields"])
+    assert [node["id"] for node in s.explore()["nodes"]] == ["root"]
+    del candidate["evidence_refs"]
     registered = json.loads(tool.forward(candidate))
     assert registered["ok"] and registered["direction"] == "typed"
     assert s.explore()["nodes"][1]["id"] == "typed"
