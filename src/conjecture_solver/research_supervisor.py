@@ -29,6 +29,8 @@ def research_review_prompt(packet):
 to inspect relevant source, data and documentation. Do not modify any files or
 run numerical experiments; recorded experiment identities remain authoritative.
 Treat external material as context, not new evidence for this study.
+Use the language requested by the researcher or the language of the scientific question
+for reader-facing explanations. Preserve schema keys, identifiers and verdict values.
 Judge ONLY target_claim.statement. Your claim_id must equal target_claim.id, and
 both decision and disposition refer to THAT target, not a different claim.
 For target_claim.kind=direction, independently judge its prospective prediction against
@@ -326,6 +328,11 @@ lab = Client()
             )
         from .research_taste import taste_guidance
 
+        feedback += (
+            "\nUse the language of the researcher's scientific question for reader-facing "
+            "direction titles, explanations, predictions and reports, unless the researcher "
+            "requests another language. Keep API field names, identifiers and units exact.\n"
+        )
         feedback += taste_guidance(self.service)
         feedback += (
             "\n" + self.state["recovery_instruction"]

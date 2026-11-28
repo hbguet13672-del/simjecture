@@ -128,6 +128,9 @@ def model_for(
                     # Freeze each historical message: repeated answer text or
                     # reused provider call IDs must not rewrite the cached prefix.
                     message["reasoning_content"] = self.reasoning_messages[key]
+            advisor = getattr(self, "local_advisor", None)
+            if advisor is not None:
+                request = advisor.prepare(request, self.usage_request_id)
             from .provider_usage import context_metadata
 
             if getattr(self, "usage_request_id", None):
@@ -1402,6 +1405,10 @@ def run_agent(
     from .workspace_protocol import ProviderRequestFailure, agent_type, step_messages
 
     llm.abort_on_request_error = True
+    if session_dir is not None and project is None and workspace is None:
+        from .local_advisor import WorkerAdvisor
+
+        llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit)
 
     action_limit = action_limit if action_limit is not None else config.get("action_limit")
     if action_limit is not None and (type(action_limit) is not int or action_limit < 1):

@@ -28,6 +28,7 @@ from .research_issues import IssueChange, TasteModel, Text, ready_issues, valida
 
 
 class TasteConfig(TasteModel):
+    local_advisor: Literal["off", "shadow", "active"] = "off"
     mode: Literal["off", "shadow", "active"] = "off"
     extensions: dict[Module, Mode] = Field(default_factory=dict)
     legacy_modes: dict[Literal["ledger", "search"], Mode] = Field(default_factory=dict)
