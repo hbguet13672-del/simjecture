@@ -211,7 +211,14 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
         falsifier="No measurable rate scaling",
         validation_conditions=["Measure a new wave number independently"],
     )
-    invoke(study, "deliver", **handoff(), theory_candidate=candidate)
+    invoke(
+        study, "deliver", **handoff(), theory_candidate=candidate,
+        continuation_assessment={"tests": [{
+            "direction": "initial", "test": "Measure amplitude decay at a second wave number.",
+            "blocker": "The independent second wave-number measurement is unavailable.",
+            "reconsider_when": "A second independently calibrated wave-number trace arrives.",
+        }]},
+    )
     page.goto(f"{base}/monitor?campaign={token}")
     tree = page.locator("#monitor-exploration")
     result = tree.locator(".exploration-delivery")
@@ -219,7 +226,7 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     expect(result.locator("output")).to_contain_text("0.72589")
     expect(result).to_contain_text("result.json → amplitude")
     expect(result).to_contain_text("Candidate · prediction awaits independent testing")
-    expect(result).to_contain_text("Independent report review")
+    expect(tree.locator(".exploration-outcome")).to_contain_text("Review of this exploration handoff")
     result.get_by_role("button", name=eid).click()
     expect(tree.locator('[data-inspector-node="initial"]')).to_be_visible()
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
@@ -349,6 +356,68 @@ def test_localized_pendulum_demo_preserves_original_records_and_fits_on_mobile(s
     expect(cards.nth(3)).to_have_attribute("aria-pressed", "true")
     page.reload()
     expect(page.locator("#root-hypothesis")).to_have_text(GOAL)
+
+
+def test_terminal_tree_keeps_report_claim_and_future_tests_distinct(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    invoke(study, "propose", directions=[direction("scale")])
+    token = app.registry.register(study.root)
+    page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
+    tree = page.locator("#monitor-exploration")
+    expect(tree.locator(".exploration-node-card")).to_have_count(2)
+    page.evaluate("""() => {
+        const snap = state.snapshot, tree = snap.exploration;
+        const run = snap.engine;
+        Object.assign(run, {
+            status: 'budget_exhausted', original_disposition: 'unresolved',
+            finalization: {phase: 'finished', report_status: 'unreviewed'},
+            report_assessments: [
+                {source_report: 'research/RESULTS.md', status: 'resolved',
+                 current_report_unchanged: false, resolved_at: 5, assessment: {decision: 'needs_revision'}},
+                {source_report: 'research/RESULTS.md', status: 'resolved',
+                 current_report_unchanged: true, resolved_at: 4, assessment: {decision: 'accepted'}}],
+            director_decisions: [
+                {created_at: 3, rationale: 'The required paired data are missing.', next_action: 'Match the diagnostics.'},
+                {created_at: 1, rationale: 'Older reasoning', next_action: 'Old action.'}]
+        });
+        tree.active = 'scale';
+        tree.nodes.find(n => n.id === 'scale').status = 'closed';
+        tree.delivery = {status: 'intermediate_evidence', summary: 'A conditional result.',
+            report_review: {status:'pending'}, open_questions:['Would both trajectories match?'],
+            continuation_assessment: {tests:[{test:'Run the paired models.', blocker:'Drive history is unavailable.',
+                                              reconsider_when:'After drive measurements.'}]}};
+        tree.review_feedback = [{review:'review_example', evidence_gaps:['Early measurements missing.'],
+                                 next_test:'Measure the early drive.'}];
+        tree.selections = [{direction:'scale', reason:'Measure the inertial scale.'}];
+        tree.reflections = [{direction:'scale', finding:'The scopes differ.', next_question:'What happens earlier?'}];
+        renderSnapshot(true);
+    }""")
+    outcome = tree.locator(".exploration-outcome")
+    expect(outcome).to_contain_text("预算已耗尽")
+    expect(outcome).to_contain_text("未决")
+    expect(outcome).to_contain_text("当前研究报告")
+    expect(outcome).to_contain_text("本次探索交付的评审")
+    expect(outcome).to_contain_text("Would both trajectories match?")
+    expect(outcome).to_contain_text("Match the diagnostics.")
+    expect(outcome).not_to_contain_text("Old action.")
+    expect(tree.locator(".exploration-node-card small")).to_have_count(0)
+    expect(tree.locator(".exploration-node-card")).to_have_count(2)
+    tree.locator('[data-exploration-node="scale"] > button').click()
+    expect(tree.locator('[data-inspector-node="scale"]')).to_contain_text("The scopes differ.")
+    outcome.locator("summary").click()
+    expect(outcome.locator("details")).to_contain_text("Drive history is unavailable.")
+    expect(outcome.locator("details")).to_contain_text("Early measurements missing.")
+    page.evaluate("SimjectureI18n.setLanguage('en')")
+    facts = outcome.locator("dl")
+    expect(facts.locator("dt", has_text="Current research report").locator("+ dd")).to_have_text("Report independently accepted")
+    expect(facts.locator("dt", has_text="Original claim").locator("+ dd")).to_have_text("Unresolved")
+    expect(facts.locator("dt", has_text="this exploration handoff").locator("+ dd")).to_have_text("Pending")
+    expect(facts.locator("dt", has_text="Reserved report closeout").locator("+ dd")).to_have_text("unreviewed")
+    page.evaluate("""() => { state.snapshot.engine.report_assessments[1].current_report_unchanged = false;
+                             renderSnapshot(true); }""")
+    expect(facts).not_to_contain_text("Current research report")
+    expect(tree.locator(".exploration-node-card")).to_have_count(2)
 
 
 def test_explore_continuation_carries_scope_and_inherits_policy(site, ui, study):

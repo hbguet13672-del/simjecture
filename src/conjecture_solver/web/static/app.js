@@ -322,7 +322,7 @@ function renderSnapshot(force) {
     const canGuide = state.allowMutations && data.engine?.remaining_seconds > 0
       && !["completed", "cancelled", "budget_exhausted"].includes(data.engine.status);
     window.ExplorationTree.render(exploration, data.exploration, {
-      key: data.campaign,
+      key: data.campaign, engine: data.engine,
       onGuide: canGuide ? node => {
         const url = new URL(document.getElementById("steer-study-link").href);
         url.searchParams.set("direction", node.id);

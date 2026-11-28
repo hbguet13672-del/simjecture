@@ -1981,7 +1981,7 @@ async function renderStudies() {
       card.append(
         el(
           "p",
-          SimjectureI18n.live(() => status === "completed" ? SimjectureI18n.t("ui.study-finished-review-its-findings-and-independent-assessment-below") : SimjectureI18n.t("ui.study-stopped-before-an-accepted-outcome-the-report-records-the-part")),
+          SimjectureI18n.live(() => status === "completed" ? SimjectureI18n.t("ui.study-finished-review-its-findings-and-independent-assessment-below") : SimjectureI18n.t("workspace.explore.studyStopped")),
           "field-help",
         ),
       );
@@ -2105,6 +2105,7 @@ async function renderStudies() {
       window.ExplorationTree.render(tree, snap.exploration, {
         onGuide: canGuide ? ((node, button) => action(button, () => openResearchAction(study.campaign, "steer", node))) : null,
         openDetails, key: study.campaign, selectedNode: selectedDirections.get(study.campaign),
+        engine: snap.engine,
       });
       heading.after(tree);
     }

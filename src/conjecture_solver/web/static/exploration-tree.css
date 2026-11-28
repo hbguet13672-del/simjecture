@@ -56,6 +56,17 @@
 .exploration-node-card > .exploration-state, .exploration-node-card > small {
   font-size: .75rem; margin-inline: 0 .3rem; color: var(--muted, #506361);
 }
+.exploration-outcome {
+  margin-block: .8rem; padding-block: .55rem; border-block: 1px solid var(--line, #aeb9ba);
+}
+.exploration-outcome-facts {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .65rem;
+  font-size: .87rem; margin: .4rem 0 .65rem;
+}
+.exploration-outcome-facts dt { color: var(--muted, #506361); }
+.exploration-outcome-facts dd { margin: 0; font-weight: 600; }
+.exploration-outcome ul { padding-inline-start: 1.25rem; margin: .2rem 0 .45rem; }
+.exploration-outcome details > section { margin-block: .6rem; }
 .exploration-original { margin-top: .7rem; }
 .exploration-original li { margin-block: .35rem; }
 .exploration-inspector { margin-top: .7rem; }
