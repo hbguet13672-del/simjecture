@@ -10,9 +10,12 @@ from conjecture_solver.research_service import ResearchService, put
 from conjecture_solver.research_supervisor import ResearchSupervisor
 
 
-def supervisor(tmp_path, *, wall_seconds=900):
+def supervisor(tmp_path, *, wall_seconds=900, completion_policy="repair"):
     s = ResearchService.create(
-        tmp_path / "study", "A full physical trajectory", wall_seconds=wall_seconds
+        tmp_path / "study",
+        "A full physical trajectory",
+        wall_seconds=wall_seconds,
+        completion_policy=completion_policy,
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text(
@@ -31,6 +34,87 @@ def supervisor(tmp_path, *, wall_seconds=900):
     sup = ResearchSupervisor(args)
     (s.work / "calc.py").write_text("print(1)\n")
     return sup
+
+
+@pytest.mark.parametrize("choice", ["continue", "accept"])
+def test_early_handoff_triggers_native_director_and_routes_verdict(tmp_path, monkeypatch, choice):
+    sup = supervisor(tmp_path, completion_policy="explore")
+    service = sup.service
+    (service.work / "track.json").write_text("[1,2,3]")
+    proposal = dict(
+        summary="One scale leaves the trend ambiguous.",
+        limitations=["Model comparison remains open."],
+        open_questions=["Check the slope"],
+    )
+    tree = service.explore("deliver", proposal)
+    request = tree["handoff_request"]
+    assert not tree["delivery"] and request["status"] == "pending"
+    source = next(ref for ref in request["available_refs"] if ref.startswith("file:track.json@"))
+    test = "Compare the supplied positions over time."
+
+    def launch(directory, prompt, **kwargs):
+        assert kwargs["judge"] and kwargs["director"]
+        assert request["id"] in prompt and source in prompt
+        verdict = dict(
+            decision="continue",
+            rationale="Reviewed the trajectory and its scope.",
+            scientific_feasibility="limited",
+            budget_feasibility="feasible",
+            next_action=test,
+            handoff_assessment=dict(
+                request_id=request["id"],
+                basis_sha256=request["basis_sha256"],
+                decision=choice,
+                rationale="Trajectory values address only a trend.",
+                evidence_refs=[source],
+                next_test=test if choice == "continue" else None,
+            ),
+        )
+        (directory / "response.json").write_text(
+            json.dumps(
+                {
+                    "type": "item.completed",
+                    "item": {"type": "agent_message", "text": json.dumps(verdict)},
+                }
+            )
+            + "\n"
+            + json.dumps({"type": "turn.completed", "usage": {}})
+            + "\n"
+        )
+        return 0
+
+    monkeypatch.setattr(sup, "launch", launch)
+    assert sup.run_director() is (
+        choice == "continue"
+    )  # no regular scheduling interval has elapsed
+    final = service.explore()
+    assert final["handoff_request"]["assessment"]["decision"] == choice
+    assert bool(final["delivery"]) is (choice == "accept")
+    assert not service.status()["scientific_completed"]
+    if choice == "continue":
+        assert test in sup.prompt() and not sup.pending_exploration_handoff()
+
+
+def test_handoff_input_inventory_binds_real_resources_and_missing_inputs(tmp_path):
+    from conjecture_solver.exploration_feasibility import feasibility_inputs
+
+    service = supervisor(tmp_path, completion_policy="explore").service
+    data = service.work / "observations.txt"
+    data.write_text("first measurement")
+    (service.work / "RESULTS.md").write_text("draft report")
+    material = feasibility_inputs(service, referenced_files=["raw/missing.bin"])
+    assert "RESULTS.md" not in material["inputs"]
+    assert "observations.txt" in material["automatic_inputs"]
+    assert material["missing_referenced_files"] == ["raw/missing.bin"]
+    assert material["resources"]["storage_limits"] == service.storage_limits()
+    data.write_text("second measurement")
+    assert (
+        feasibility_inputs(service)["inputs"]["observations.txt"]
+        != material["inputs"]["observations.txt"]
+    )
+    for name in ("../outside", "RESULTS.md", ".git/config"):
+        with pytest.raises(ValueError):
+            feasibility_inputs(service, referenced_files=[name])
 
 
 def test_director_sees_read_activity_separately_from_recorded_work(tmp_path):
@@ -754,8 +838,11 @@ def test_director_and_reviewer_use_separate_read_only_models(tmp_path):
     sup.args.judge_reasoning_effort = "medium"
     sup.args.director_model = "director"
     sup.args.director_reasoning_effort = "high"
-    for name, options in [("director", dict(judge=True, director=True)),
-                          ("reviewer", dict(judge=True)), ("worker", {})]:
+    for name, options in [
+        ("director", dict(judge=True, director=True)),
+        ("reviewer", dict(judge=True)),
+        ("worker", {}),
+    ]:
         directory = sup.directory / name
         directory.mkdir()
         assert sup.launch(directory, "fixture", **options) == 0

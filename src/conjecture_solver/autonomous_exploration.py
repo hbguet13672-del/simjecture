@@ -167,6 +167,10 @@ class ContinuationAssessment(TasteModel):
 
 
 class Deliver(TasteModel):
+    source_files: Annotated[list[Text], Field(max_length=24)] = Field(
+        default_factory=list,
+        description="Additional study-relative input or feasibility-check files for the Director",
+    )
     continuation_assessment: ContinuationAssessment | None = None
     theory_candidate: TheoryCandidate | None = None
     summary: Text = Field(
@@ -936,6 +940,210 @@ def _report_state(service, handoff_hash):
     return dict(status="pending")
 
 
+def _independent_handoffs(service):
+    return bool(service.manifest.get("director_policy", {}).get("enabled"))
+
+
+def _request_basis(service, state, proposal):
+    from .exploration_feasibility import feasibility_inputs
+
+    support = feasibility_inputs(service, referenced_files=proposal.get("source_files", []))
+    files = support["inputs"]
+    records = {
+        kind: {r["id"]: digest(r) for r in service._all(kind)}
+        for kind in ("experiments", "reviews", "methods", "capability_additions")
+    }
+    guidance = {
+        r["id"]: {k: v for k, v in r.items() if k != "delivered_at"} for r in steering(service.root)
+    }
+    material = dict(
+        study=service.manifest["study_id"],
+        scope=state["scope"],
+        records=records,
+        guidance=guidance,
+        evidence=state["evidence"],
+        reviews=state["reviews"],
+        feedback=state.get("review_feedback", {}),
+        cutoff=execution_deadline(service.manifest),
+        budget=service.manifest.get("budget_extensions", []),
+        support=support,
+    )
+    # Every supplied file binds this particular request. Merely changing the list
+    # of cited files, forecasts or prose cannot overturn a Director's rejection.
+    basis = digest(
+        [
+            material,
+            state["directions"],
+            state["reflections"],
+            state.get("intervention_responses", {}),
+        ]
+    )
+    refs = {"objective", "budget", "capabilities", *guidance}
+    if service.manifest.get("operator_protocol") is not None:
+        refs.add("protocol")
+    for ids in records.values():
+        refs.update(ids)
+    refs.update(f"file:{name}@{value}" for name, value in files.items() if value)
+    refs.update(f"missing:{name}" for name in support.get("missing_referenced_files", []))
+    return dict(
+        basis_sha256=basis,
+        material_sha256=digest(material),
+        support=support,
+        available_refs=sorted(refs),
+    )
+
+
+def _retain_handoff(state, proposal, source, unanswered):
+    state["handoff"] = proposal
+    state["handoff_source"] = source
+    state["unanswered_at_handoff"] = unanswered
+    _event(state, "delivery", state["active"] or "root", proposal["summary"])
+
+
+def _refresh_handoff_request(service, state):
+    request = state.get("handoff_request")
+    if state["handoff"] or not request or request["status"] != "pending":
+        return
+    try:
+        basis = _request_basis(service, state, request["proposal"])["basis_sha256"]
+    except (OSError, KeyError, ValueError):
+        basis = None  # A missing or replaced source cannot silently support early delivery.
+    if basis != request["basis_sha256"]:
+        request["status"] = "stale"
+        _event(
+            state,
+            "handoff_stale",
+            state["active"] or "root",
+            "The evidence or available conditions changed before the feasibility decision",
+            record=request["id"],
+        )
+    elif time.time() >= execution_deadline(service.manifest) and not state.get("pending"):
+        unanswered = [r["id"] for r in _interventions(service, state) if r["response"] is None]
+        request["status"] = "cutoff"
+        _retain_handoff(state, request["proposal"], "compute_cutoff", unanswered)
+
+
+def _request_handoff(service, state, proposal):
+    current = state.get("handoff_request")
+    if current and current["status"] == "continue":
+        # Compare like with like, using the *previously reviewed* set of file inputs.
+        # An inaccessible/deleted file also changes the recorded feasibility conditions.
+        try:
+            unchanged = (
+                current["material_sha256"]
+                == _request_basis(service, state, current["proposal"])["material_sha256"]
+            )
+        except (OSError, ValueError):
+            unchanged = False
+        if unchanged:
+            raise ValueError(
+                "The Director requested further investigation. Address its next test with "
+                "new evidence, a verified blocker, or changed resources before resubmitting"
+            )
+    basis = _request_basis(service, state, proposal)
+    if (
+        current
+        and current["status"] == "pending"
+        and current["proposal"] == proposal
+        and current["basis_sha256"] == basis["basis_sha256"]
+    ):
+        return
+    sequence = len(state.get("handoff_request_history", [])) + int(bool(current)) + 1
+    identity = "handoff_" + digest([basis["basis_sha256"], proposal, sequence])[:24]
+    if current:
+        state.setdefault("handoff_request_history", []).append(
+            {**current, "status": "superseded"} if current["status"] == "pending" else current
+        )
+    state["handoff_request"] = dict(
+        id=identity,
+        proposal=proposal,
+        created_at=time.time(),
+        status="pending",
+        **basis,
+    )
+    _event(
+        state,
+        "handoff_requested",
+        state["active"] or "root",
+        "Early handoff submitted for independent feasibility review",
+        record=identity,
+    )
+
+
+def apply_handoff_assessment(service, director_id, packet):
+    """Host-only Director callback. Never exposed through the worker's exploration actions."""
+    from .research_service import fingerprint
+
+    record = service._read("director", director_id)
+    requested = (packet.get("exploration") or {}).get("handoff_request") or {}
+    assessment = record.get("handoff_assessment") or {}
+    if (
+        not _independent_handoffs(service)
+        or record.get("id") != director_id
+        or record.get("packet_sha256") != fingerprint(packet)
+        or requested.get("status") != "pending"
+        or assessment.get("request_id") != requested.get("id")
+        or assessment.get("basis_sha256") != requested.get("basis_sha256")
+        or record.get("created_at", 0) < requested.get("created_at", 0)
+    ):
+        raise ValueError(
+            "Director feasibility decision does not bind the issued packet and request"
+        )
+    refs = assessment.get("evidence_refs") or []
+    decision = assessment.get("decision")
+    if (
+        decision not in {"accept", "continue"}
+        or not refs
+        or not set(refs).issubset(requested["available_refs"])
+        or not (assessment.get("rationale") or "").strip()
+        or decision == "continue"
+        and not (assessment.get("next_test") or "").strip()
+    ):
+        raise ValueError(
+            "Director feasibility review requires actual cited sources and an actionable decision"
+        )
+    journal = Journal(service, "active")
+    with service.lock():
+        revision, state = journal.snapshot(FAMILY)
+        _initialize(service, state)
+        before = digest(state)
+        _refresh(service, state)
+        _refresh_handoff_request(service, state)
+        current = state.get("handoff_request") or {}
+        if current.get("status") == "pending" and current["id"] == requested["id"]:
+            if current != requested:
+                raise ValueError("Current handoff request differs from the Director packet")
+            current.update(
+                status="accepted" if decision == "accept" else "continue",
+                assessment={**assessment, "director_ref": director_id},
+            )
+            _event(
+                state,
+                "handoff_review",
+                state["active"] or "root",
+                assessment["rationale"],
+                record=director_id,
+            )
+            if decision == "accept":
+                _retain_handoff(state, current["proposal"], "independent_director", [])
+        after = digest(state)
+        result = _tree(service, state, revision + int(before != after))
+        if before != after:
+            journal.save(
+                FAMILY,
+                result["revision"],
+                state,
+                dict(
+                    operation="director_handoff_assessment",
+                    director=director_id,
+                    before=before,
+                    after=after,
+                ),
+                result,
+            )
+        return result
+
+
 def _handoff_requirements(state, ranking, remaining):
     directions = [r["direction"] for r in ranking if r["eligible"]]
     review_refs = sorted(state.get("review_feedback", {}))
@@ -1007,6 +1215,11 @@ def _tree(service, state, revision):
             "prepare_handoff",
             "Experiment deadline reached; report evidence and limitations",
         )
+    elif (state.get("handoff_request") or {}).get("status") == "pending":
+        phase, reason = (
+            "await_handoff_review",
+            "The independent Director is reviewing attainable tests and the proposed handoff",
+        )
     elif recommended:
         phase, reason = (
             "investigate",
@@ -1043,6 +1256,14 @@ def _tree(service, state, revision):
         and (not unanswered or remaining <= 0)
         and (bool(handoff) or remaining <= 0),
         handoff_requirements=requirements,
+        handoff_review_mode="independent_director"
+        if _independent_handoffs(service)
+        else "worker_only",
+        handoff_request=state.get("handoff_request"),
+        handoff_review_history=[
+            {k: r.get(k) for k in ("id", "status", "created_at", "assessment")}
+            for r in state.get("handoff_request_history", [])
+        ],
         review_feedback=list(state.get("review_feedback", {}).values()),
         selections=state["selections"],
         reflections=state["reflections"],
@@ -1122,6 +1343,7 @@ def _tree(service, state, revision):
             theory_candidate=theory,
             theory_status=theory["status"] if theory else "no_theory_claimed",
             handoff_sha256=handoff_hash,
+            handoff_source=state.get("handoff_source", "legacy"),
             report_review=report,
             unresolved_interventions=unanswered,
             unresolved_at_handoff=state.get("unanswered_at_handoff", []),
@@ -1150,7 +1372,10 @@ def exploration_schema():
             "Use review_feedback as a basis for successors. With compute time left, inspect "
             "handoff_requirements: pursue attainable tests or explain each deferral using "
             "continuation_assessment.tests (test, blocker, reconsider_when, applicable "
-            "direction and review_refs). Forecasts and review gaps are not evidence."
+            "direction and review_refs). In independent_director mode a proposed early handoff "
+            "requires independent feasibility review. Inspect handoff_request and its next test. "
+            "A cutoff can retain the draft and its limitations. Forecasts, feasibility "
+            "reviews and report acceptance do not adjudicate scientific claims."
         ),
     )
 
@@ -1185,6 +1410,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
         before = digest(state)
         _initialize(service, state)
         _refresh(service, state)
+        if action == "checkpoint":
+            _refresh_handoff_request(service, state)
         if state["handoff"] and action not in {
             "checkpoint",
             "deliver",
@@ -1220,6 +1447,9 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                         "Review must independently verify this experiment and matching claim"
                     )
         elif action == "deliver":
+            already_sealed = bool(state["handoff"])
+            _refresh_handoff_request(service, state)
+            retained_at_cutoff = not already_sealed and bool(state["handoff"])
             unanswered = [r["id"] for r in _interventions(service, state) if r["response"] is None]
             if (
                 not state["handoff"]
@@ -1231,9 +1461,13 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 )
             if state.get("pending"):
                 raise ValueError("An experiment is running; await or cancel it before delivering")
-            if spec.theory_candidate and any(
-                state["evidence"].get(ref, {}).get("status") != "checked_observation"
-                for ref in spec.theory_candidate.explained_observations
+            if (
+                not retained_at_cutoff
+                and spec.theory_candidate
+                and any(
+                    state["evidence"].get(ref, {}).get("status") != "checked_observation"
+                    for ref in spec.theory_candidate.explained_observations
+                )
             ):
                 raise ValueError("Candidate theory must identify actual verified observations")
             if not state["handoff"]:
@@ -1243,14 +1477,26 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
             proposal = spec.model_dump(mode="json")
             if spec.continuation_assessment is None:
                 proposal.pop("continuation_assessment")
+            if not spec.source_files:
+                proposal.pop("source_files")
+            if retained_at_cutoff:
+                # Preserve the pending author's draft over a simultaneous generic cutoff fallback.
+                proposal = state["handoff"]
             if state["handoff"] and state["handoff"] != proposal:
                 raise ValueError(
                     "A submitted handoff is immutable; use an independent report assessment"
                 )
             if state["handoff"] != proposal:
-                state["handoff"] = proposal
-                state["unanswered_at_handoff"] = unanswered
-                _event(state, "delivery", state["active"] or "root", spec.summary)
+                if remaining > 0 and _independent_handoffs(service):
+                    _request_handoff(service, state, proposal)
+                else:
+                    source = "compute_cutoff" if remaining <= 0 else "worker_only"
+                    _retain_handoff(state, proposal, source, unanswered)
+        if state.get("handoff_request", {}).get("status") == "pending" and action not in {
+            "checkpoint",
+            "deliver",
+        }:
+            _refresh_handoff_request(service, state)
         after = digest(state)
         commit = before != after or key is not None
         result = _tree(service, state, revision + int(commit))

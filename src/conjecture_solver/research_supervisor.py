@@ -12,7 +12,7 @@ from .agent_supervisor import AgentSupervisor, parse_judge_stream
 from .provider_retry import ProviderFailure, provider_failure, provider_recovered, wait_for_provider
 from .research_audit import write_report
 from .research_development import development_guidance
-from .research_director import ResearchDirector
+from .research_director import ResearchDirector, pending_handoff
 from .research_finalization import ResearchFinalization
 from .research_helper_supervisor import HelperSupervision
 from .research_journal import AutomaticJournal, sync_journal
@@ -393,10 +393,19 @@ lab = Client()
                 "director_review_needed",
                 "pending_interventions",
                 "handoff_requirements",
+                "handoff_review_mode",
             )
         }
         if manifest.get("requirements"):
             state["operator_requirements"] = manifest["requirements"]
+        request = tree.get("handoff_request") or {}
+        if pending_handoff(tree):
+            state["handoff_under_review"] = request["id"]
+        if request.get("assessment"):
+            state["last_handoff_assessment"] = {
+                k: request["assessment"].get(k)
+                for k in ("decision", "rationale", "next_test", "evidence_refs")
+            }
         active = next((n for n in tree["nodes"] if n["id"] == tree["active"]), {})
         state["active_evidence"] = active.get("evidence_refs", [])
         state["active_reviews"] = active.get("review_refs", [])
@@ -434,7 +443,9 @@ lab = Client()
             "use lab.compare([receipt['id']], {NAME: [OUTPUT, FIELD]}) to read measurements. "
             "lab.explore('schema') gives full action schemas."
         )
-        if tree["phase"] == "formulate":
+        if pending_handoff(tree):
+            next_step = "Early handoff is awaiting independent feasibility review. Yield the turn."
+        elif tree["phase"] == "formulate":
             submit = (
                 "Register a direction with propose_research_direction, or use "
                 "research_direction('propose', {'directions': [...]}) for a set of alternatives."
@@ -467,7 +478,14 @@ inputs. If such a test exists, propose an evidence-linked successor of the relev
 test is infeasible, consider whether a bounded quantitative check would change a decision.
 When no further test can change a decision here, deliver the bounded findings. Include
 continuation_assessment.tests giving each deferred test, blocker and reconsider_when; link
-applicable direction and review_refs from handoff_requirements. Use the action schema for details."""
+applicable direction and review_refs from handoff_requirements. See the action schema."""
+        if tree.get("handoff_review_mode") == "independent_director" and not tree["delivery"]:
+            next_step += (
+                " Before compute cutoff, deliver submits a proposal for a fresh Director decision. "
+                "Identify critical study-relative source_files. If returned, pursue the Director's "
+                "next_test or verify its blocker. Yield after submitting. Prepare the final report "
+                "once delivery is authorized."
+            )
         return (
             f"Scientific objective: {manifest['hypothesis']}\n"
             f"Operator instructions: {manifest.get('operator_protocol') or ''}\n"
@@ -911,6 +929,16 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                                 return 0
                             time.sleep(min(1, max(0, self.state["deadline"] - time.time())))
                             continue
+                        if self.pending_exploration_handoff():
+                            # Resolve an early stop before spending research time on its report.
+                            self.run_director()
+                            if self.finalization_due():
+                                continue
+                            if self.pending_exploration_handoff():
+                                self.state["activity"] = "Awaiting Director review of early handoff"
+                                self.save()
+                                time.sleep(min(1, max(0, self.state["deadline"] - time.time())))
+                                continue
                         self.process_report_requests()
                         worker_wait = self.service.waiting_status()
                         now = time.time()
@@ -953,7 +981,7 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                         if self.finalization_due():
                             continue
                         self.run_director()
-                        if self.service.campaign_closeout():
+                        if self.service.campaign_closeout() or self.finalization_due():
                             continue  # Publish completion before another worker launch.
                         if any(
                             r["status"] == "queued" for r in self.service._all("report_requests")

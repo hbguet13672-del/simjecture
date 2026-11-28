@@ -24,6 +24,27 @@ class TimeRequest(BaseModel):
     reason: str = Field(min_length=16, max_length=2400)
 
 
+class HandoffAssessment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: str = Field(min_length=1, max_length=128)
+    basis_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    decision: Literal["accept", "continue"]
+    rationale: str = Field(min_length=16, max_length=3000)
+    evidence_refs: list[str] = Field(min_length=1, max_length=64)
+    next_test: str | None = Field(default=None, min_length=1, max_length=2400)
+
+    @model_validator(mode="after")
+    def require_attainable_test(self):
+        if self.decision == "continue" and not (self.next_test or "").strip():
+            raise ValueError("Continuing exploration requires a concrete next test")
+        return self
+
+
+def pending_handoff(tree):
+    request = (tree or {}).get("handoff_request")
+    return request if request and request.get("status") == "pending" else None
+
+
 class DirectorVerdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
     decision: Literal["continue", "replan", "finish"]
@@ -52,6 +73,7 @@ class DirectorVerdict(BaseModel):
         max_length=128,
         description="Accepted report request ID for decision=finish; never approves a claim.",
     )
+    handoff_assessment: HandoffAssessment | None = None
     next_action: str = Field(min_length=16, max_length=2400)
     storage_increase: StorageIncrease | None = Field(
         default=None,
@@ -74,6 +96,14 @@ class DirectorVerdict(BaseModel):
 
     @model_validator(mode="after")
     def coherent(self):
+        if self.handoff_assessment and (
+            self.decision != "continue" or self.park_worker or self.report_assessment
+            or self.operating_limits or self.storage_increase or self.registration_tuning
+        ):
+            raise ValueError(
+                "Assess early delivery against the currently available resources. Use "
+                "decision=continue and issue any resource or report action separately."
+            )
         if self.decision == "finish":
             if not self.closeout_report or any(
                 (
@@ -226,6 +256,21 @@ out the highest-value one. If further work requires missing measurements, unavai
 or would repeat the evidence, request a bounded handoff that identifies the blocker and what
 would reopen the question. A root verdict need not end the investigation. Independent reviewers
 check claims and reports.
+"""
+            if pending_handoff(packet["exploration"]):
+                exploration_prompt += """
+Independently decide whether early delivery is justified. Read exploration.handoff_request
+in the frozen packet. Scrutinize the supplied files, receipts, protocol, available tools
+and experiment seconds. A partial file inventory cannot establish absence. Look for a
+discriminating test even if the Worker never proposed it. Compare the best feasible
+alternative with the proposed blocker: which result would change a scientific or human
+decision, and can this investigator actually obtain it before compute cutoff?
+Return decision=continue in the outer strategy object and include handoff_assessment,
+copying the request id and basis_sha256. Cite exact available_refs that support your
+judgment and explain what they establish. In handoff_assessment choose continue with a
+specific next_test when obtainable; choose accept when the attainable result is already
+sufficient or the evidence supports deferral, and explain the scope and reopening condition.
+Acceptance permits report preparation only. Independent claim and report reviews still apply.
 """
         development_policy = packet["solver_development"]["policy"]
         packet = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})
@@ -447,6 +492,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 if not policy.get("enabled") or (
                     time.time() - last < policy.get("interval_seconds", 300)
                     and not self.service.pending_help()
+                    and not self.pending_exploration_handoff()
                 ):
                     return
                 self.state["last_turn_trace"] = trace_summary(directory / "response.json")
@@ -540,6 +586,11 @@ reviews or genuinely needed operator input remain park_worker, not finish.
         self.state["usage_updated_at"] = time.time()
         self.save()
 
+    def pending_exploration_handoff(self):
+        if self.service.manifest.get("completion_policy") == "explore":
+            return pending_handoff(self.service.explore())
+        return None
+
     def run_director(self, *, force=False, background=False):
         pending = getattr(self, "_director_pending", None)
         if pending:
@@ -569,10 +620,13 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             return False
         now = time.time()
         force = force or bool(self.service.pending_help())
+        handoff = None
         if self.service.manifest.get("completion_policy") == "explore":
-            needed = self.service.explore()["director_review_needed"]
+            tree = self.service.explore()
+            needed = tree["director_review_needed"]
+            handoff = pending_handoff(tree)
             previous = self.state.get("reviewed_direction_requests")
-            force = force or bool(needed and needed != previous)
+            force = force or bool(handoff) or bool(needed and needed != previous)
         if self.service.taste_config().extensions.get("stagnation") == "active":
             from .research_harness import review_key
 
@@ -590,7 +644,9 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             and not (self.service.work / "RESULTS.md").is_file()
         ):
             return False
-        if now < self.state.get("director_retry_after", 0) or self.state["deadline"] - now < 60:
+        if now < self.state.get("director_retry_after", 0) or (
+            not handoff and self.state["deadline"] - now < 60
+        ):
             return False
         if not force and now < self.state.get("director_next_check_at", 0):
             return False
@@ -672,6 +728,19 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 )
             )
             verdict = validated.model_dump()
+            request = pending_handoff(packet.get("exploration"))
+            assessment = validated.handoff_assessment
+            if request or assessment:
+                if not request or not assessment:
+                    raise ValueError("Assess only the early-handoff request supplied in the packet")
+                if (
+                    assessment.request_id != request["id"]
+                    or assessment.basis_sha256 != request["basis_sha256"]
+                    or set(assessment.evidence_refs) - set(request["available_refs"])
+                ):
+                    raise ValueError(
+                        "Handoff assessment must cite the current request, basis and evidence"
+                    )
             self.service.validate_help_plan(validated.helper_tasks, validated.help_replies)
             pending_help = {
                 r["id"]
@@ -726,6 +795,17 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 **verdict,
             )
             put(folder / (identifier + ".json"), record)
+            if assessment:
+                from .autonomous_exploration import apply_handoff_assessment
+
+                tree = apply_handoff_assessment(self.service, identifier, packet)
+                applied = (tree.get("handoff_request") or {}).get("assessment") or {}
+                if applied.get("director_ref") != identifier:
+                    record["handoff_action_status"] = "superseded"
+                    put(folder / (identifier + ".json"), record)
+                    put(d / "verdict.json", record)
+                    self.event("director_handoff_superseded", decision=identifier)
+                    return False
             if validated.helper_tasks or validated.help_replies:
                 record["helper_assignments"] = self.service.assign_helpers(
                     validated.helper_tasks,
@@ -831,6 +911,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 self.state.pop("attention_notice", None)
             wake_worker = (
                 verdict["decision"] == "replan"
+                or bool(assessment and assessment.decision == "continue")
                 or verdict["wake_worker"]
                 or record.get("storage_action", {}).get("status") == "granted"
                 or record.get("registration_action", {}).get("status") == "granted"

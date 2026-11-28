@@ -5,6 +5,7 @@ import time
 import pytest
 
 from conjecture_solver.autonomous_exploration import (
+    apply_handoff_assessment,
     exploration_checkpoint,
     exploration_command,
     exploration_tree,
@@ -719,3 +720,193 @@ def test_selection_records_the_actual_alternatives_at_selection_not_future_ranki
     assert not any(r["eligible"] for r in cutoff["ranking"])
     assert cutoff["delivery"]["status"] == "no_verified_evidence"
     assert "continuation_assessment" not in cutoff["delivery"]
+
+
+@pytest.fixture
+def directed(study):
+    manifest = study.manifest
+    manifest["director_policy"] = {"enabled": True}
+    put(study.root / "research.json", manifest)
+    return study
+
+
+def host_decision(study, tree, decision, refs, *, next_test=None):
+    from copy import deepcopy
+
+    packet = {"exploration": deepcopy(tree)}
+    request = tree["handoff_request"]
+    assessment = dict(
+        request_id=request["id"],
+        basis_sha256=request["basis_sha256"],
+        decision=decision,
+        rationale="The frozen operator protocol and available instruments determine the next test.",
+        evidence_refs=refs,
+        next_test=next_test,
+    )
+    identifier = "director_" + fingerprint([packet, assessment])[:24]
+    folder = study.root / "director"
+    folder.mkdir(exist_ok=True)
+    put(
+        folder / (identifier + ".json"),
+        dict(
+            id=identifier,
+            created_at=time.time(),
+            packet_sha256=fingerprint(packet),
+            decision="continue",
+            handoff_assessment=assessment,
+        ),
+    )
+    return identifier, packet
+
+
+def test_director_bound_handoff_requires_host_record_even_on_empty_tree(directed):
+    study = directed
+    proposed = exploration_command(study, "deliver", handoff(), key="first")
+    request = proposed["handoff_request"]
+    assert proposed["handoff_review_mode"] == "independent_director"
+    assert proposed["delivery"] is None and not proposed["stop_recommended"]
+    assert proposed["phase"] == "await_handoff_review" and request["status"] == "pending"
+    assert "protocol" in request["available_refs"]
+    assert request["proposal"]["summary"] == handoff()["summary"]
+    assert exploration_command(study, "deliver", handoff(), key="first") == proposed
+    assert invoke(study, "deliver", **handoff())["handoff_request"]["id"] == request["id"]
+    with pytest.raises(ValueError):
+        invoke(study, "director_handoff_assessment", **{"decision": "accept"})
+    with pytest.raises(ValueError):
+        invoke(study, "deliver", **handoff(), director_ref="director_invented")
+    identifier, packet = host_decision(study, proposed, "accept", ["made_up"])
+    with pytest.raises(ValueError, match="cited sources"):
+        apply_handoff_assessment(study, identifier, packet)
+    identifier, packet = host_decision(study, proposed, "accept", ["protocol"])
+    with pytest.raises(ValueError, match="issued packet"):
+        apply_handoff_assessment(study, identifier, dict(packet, unexpected="tampered"))
+    accepted = apply_handoff_assessment(ResearchService(study.root), identifier, packet)
+    assert accepted["handoff_request"]["assessment"]["director_ref"] == identifier
+    assert accepted["handoff_request"]["status"] == "accepted" and accepted["stop_recommended"]
+    assert accepted["delivery"]["handoff_source"] == "independent_director"
+    assert accepted["delivery"]["status"] == "no_verified_evidence"
+    assert not study.status()["scientific_completed"]
+    assert apply_handoff_assessment(study, identifier, packet)["revision"] == accepted["revision"]
+
+
+def test_director_continue_needs_new_material_for_reconsideration(directed):
+    study = directed
+    data_file = study.work / "observations.txt"
+    data_file.write_text("No calibrated timing channel is available.")
+    payload = dict(**handoff(), source_files=["observations.txt", "timer.csv"])
+    original = invoke(study, "deliver", **payload)
+    refs = original["handoff_request"]["available_refs"]
+    file_ref = next(r for r in refs if r.startswith("file:observations.txt@"))
+    assert "missing:timer.csv" in refs
+    identifier, packet = host_decision(
+        study, original, "continue", [file_ref], next_test="Check the recorded calibration trace."
+    )
+    continuation = apply_handoff_assessment(study, identifier, packet)
+    assert continuation["delivery"] is None and not continuation["stop_recommended"]
+    assert continuation["handoff_request"]["assessment"]["next_test"].startswith("Check")
+    with pytest.raises(ValueError, match="new evidence"):
+        invoke(
+            study,
+            "deliver",
+            **dict(payload, summary="Reworded proposal", source_files=["invented_file.csv"]),
+        )
+    invoke(study, "propose", directions=[direction("control")])
+    modified = dict(
+        **handoff(),
+        continuation_assessment={
+            "tests": [
+                {
+                    "direction": "control",
+                    "test": "Compare amplitudes",
+                    "blocker": "No calibrated trace",
+                    "reconsider_when": "Trace is acquired",
+                }
+            ]
+        },
+    )
+    with pytest.raises(ValueError, match="new evidence"):
+        invoke(study, "deliver", **modified)
+    # A previously unavailable, specifically requested instrument input has arrived.
+    (study.work / "timer.csv").write_text("time,signal\\n0,2.0\\n")
+    refreshed = invoke(study, "deliver", **modified)
+    assert refreshed["handoff_request"]["id"] != original["handoff_request"]["id"]
+    assert refreshed["handoff_request"]["status"] == "pending"
+    assert refreshed["handoff_review_history"][-1]["status"] == "continue"
+    stale_callback = apply_handoff_assessment(study, identifier, packet)
+    assert stale_callback["handoff_request"] == refreshed["handoff_request"]
+
+
+@pytest.mark.parametrize("change", ["file", "budget", "direction", "steer", "receipt"])
+def test_director_proposal_binding_invalidated_by_new_conditions(directed, change):
+    study = directed
+    proposed = invoke(study, "propose", directions=[direction("mode")])
+    selected = invoke(study, "select", direction="mode", reason="Consider its marginal value")
+    test = {
+        "direction": "mode",
+        "test": "Estimate transport from mode decay",
+        "blocker": "A calibrated sensor is unavailable",
+        "reconsider_when": "A sensor arrives",
+    }
+    d = invoke(study, "deliver", **handoff(), continuation_assessment={"tests": [test]})
+    identifier, packet = host_decision(study, d, "accept", ["protocol"])
+    if change == "budget":
+        manifest = study.manifest
+        manifest["deadline"] += 20
+        manifest["finalization_policy"]["compute_deadline"] += 20
+        put(study.root / "research.json", manifest)
+    elif change == "file":
+        (study.work / "new_input.txt").write_text("Time resolved amplitude data")
+    elif change == "steer":
+        submit(study.root, "Please check the actual calibration trace.")
+    elif change == "direction":
+        invoke(
+            study,
+            "reflect",
+            direction="mode",
+            decision="pause",
+            finding="The calibration does not constrain damping.",
+            next_question="What changes with temperature?",
+        )
+    else:
+        receipt(study, selected["plan"])
+    t = apply_handoff_assessment(study, identifier, packet)
+    assert t["delivery"] is None and t["handoff_request"]["status"] == "stale"
+    assert proposed["recommended"] == "mode"
+
+
+@pytest.mark.parametrize("arrives_by", ["checkpoint", "new_delivery", "late_director"])
+def test_pending_draft_at_compute_boundary_keeps_authorship_without_director_approval(
+    directed, monkeypatch, arrives_by
+):
+    import conjecture_solver.autonomous_exploration as engine
+
+    study = directed
+    unused = invoke(study, "deliver", **handoff())
+    revised = dict(handoff(), summary="Updated investigator interpretation, no new proof")
+    proposed = invoke(study, "deliver", **revised)
+    assert proposed["handoff_request"]["id"] != unused["handoff_request"]["id"]
+    assert proposed["handoff_review_history"][-1]["status"] == "superseded"
+    identifier, packet = host_decision(study, proposed, "accept", ["protocol"])
+    cutoff = study.manifest["finalization_policy"]["compute_deadline"]
+    monkeypatch.setattr(engine.time, "time", lambda: cutoff + 0.1)
+    if arrives_by == "new_delivery":
+        retained = invoke(study, "deliver", **dict(handoff(), summary="Generic cutoff fallback"))
+    elif arrives_by == "late_director":
+        retained = apply_handoff_assessment(study, identifier, packet)
+    else:
+        retained = exploration_checkpoint(study)
+    assert retained["handoff_request"]["status"] == "cutoff"
+    assert "assessment" not in retained["handoff_request"]
+    assert retained["delivery"]["summary"] == revised["summary"]
+    assert retained["delivery"]["handoff_source"] == "compute_cutoff"
+    assert retained["delivery"]["report_review"]["status"] == "pending"
+    assert not study.status()["scientific_completed"]
+
+
+def test_explicitly_disabled_director_preserves_worker_only_handoff(study):
+    manifest = study.manifest
+    manifest["director_policy"] = {"enabled": False}
+    put(study.root / "research.json", manifest)
+    t = invoke(study, "deliver", **handoff())
+    assert t["handoff_review_mode"] == "worker_only" and t["handoff_request"] is None
+    assert t["delivery"]["handoff_source"] == "worker_only"
