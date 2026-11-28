@@ -56,6 +56,12 @@
 .exploration-node-card > .exploration-state, .exploration-node-card > small {
   font-size: .75rem; margin-inline: 0 .3rem; color: var(--muted, #506361);
 }
+.exploration-choices { margin-block: .65rem; }
+.exploration-choices ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .25rem 0; padding: 0; list-style: none; }
+.exploration-choices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.exploration-choices li > span { font-size: .82rem; color: var(--muted, #506361); }
+.exploration-handoff-decision { margin-block: .7rem; padding: .55rem .7rem; border-inline-start: 3px solid var(--accent, #00796c); }
+.exploration-review-refs { display: block; margin-top: .4rem; color: var(--muted, #506361); overflow-wrap: anywhere; }
 .exploration-outcome {
   margin-block: .8rem; padding-block: .55rem; border-block: 1px solid var(--line, #aeb9ba);
 }

@@ -6,13 +6,16 @@ import time
 
 import pytest
 
-from conjecture_solver.autonomous_exploration import exploration_checkpoint
+from conjecture_solver.autonomous_exploration import (
+    apply_handoff_assessment,
+    exploration_checkpoint,
+)
 from conjecture_solver.research_continuation import deliver, steering
 from conjecture_solver.research_service import put
 from conjecture_solver.web.application import SimjectureWebApplication
 from conjecture_solver.web.server import create_server
 from conjecture_solver.web.workspace import load
-from tests.test_autonomous_exploration import direction, handoff, invoke, receipt
+from tests.test_autonomous_exploration import direction, handoff, host_decision, invoke, receipt
 from tests.test_autonomous_exploration import study as exploration_study
 
 
@@ -293,6 +296,10 @@ def test_monitor_shows_real_sibling_branches_first_and_switches_graphs(site, ui,
     expect(tree).to_be_visible()
     expect(page.locator("#claim-research-grid")).to_be_hidden()
     expect(tree.locator(".exploration-heading")).to_contain_text("Registered directions 2")
+    choices = tree.locator(".exploration-choices")
+    expect(choices.get_by_role("button")).to_have_count(2)
+    choices.get_by_role("button", name="Broadening of a localized impulse").click()
+    expect(tree.locator('[data-inspector-node="width"]')).to_be_visible()
     root = tree.locator('[data-exploration-node="root"]')
     children = root.locator(":scope > ul > li > button")
     expect(children).to_have_count(2)
@@ -358,6 +365,128 @@ def test_localized_pendulum_demo_preserves_original_records_and_fits_on_mobile(s
     expect(page.locator("#root-hypothesis")).to_have_text(GOAL)
 
 
+def test_monitor_updates_independent_handoff_without_changing_the_direction_tree(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    manifest = study.manifest
+    manifest["director_policy"] = {"enabled": True}
+    put(study.root / "research.json", manifest)
+    token = app.registry.register(study.root)
+    page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
+    host = page.locator("#monitor-exploration")
+    panel = host.locator(".exploration-handoff-decision")
+    cards = host.locator(".exploration-node-card")
+    expect(cards).to_have_count(1)
+    expect(panel).to_have_count(0)
+
+    proposal = dict(handoff(), source_files=["timer.csv"])
+    pending = invoke(study, "deliver", **proposal)
+    page.evaluate("refreshSnapshot(true)")
+    expect(panel).to_contain_text("等待 Director 独立审查")
+    expect(panel).to_contain_text(proposal["summary"])
+    expect(host).to_contain_text("等待提前交付独立审查")
+    event = host.locator('[data-exploration-event="handoff_requested"]')
+    expect(event).to_contain_text("已申请提前交付")
+    expect(cards).to_have_count(1)
+    director, packet = host_decision(
+        study,
+        pending,
+        "continue",
+        ["missing:timer.csv"],
+        next_test="Compare calibrated time offsets.",
+    )
+    apply_handoff_assessment(study, director, packet)
+    page.evaluate("refreshSnapshot(true)")
+    expect(panel).to_contain_text("要求继续研究")
+    expect(panel).to_contain_text("Compare calibrated time offsets.")
+    expect(panel).to_contain_text("missing:timer.csv")
+    expect(panel).to_contain_text(director)
+    expect(host.locator('[data-exploration-event="handoff_review"]')).to_contain_text(
+        "Director 已审查提前交付"
+    )
+    expect(cards).to_have_count(1)
+
+    trace = study.work / "timer.csv"
+    trace.write_text("time,signal\n0,2.0\n")
+    invoke(study, "deliver", **proposal)
+    trace.write_text("time,signal\n0,2.0\n1,4.0\n")
+    exploration_checkpoint(study)
+    page.evaluate("refreshSnapshot(true)")
+    expect(panel).to_contain_text("原申请失效")
+    expect(host.locator('[data-exploration-event="handoff_stale"]')).to_contain_text(
+        "交付申请已失效"
+    )
+    panel.locator("details > summary").click()
+    expect(panel.locator("ol li")).to_contain_text("Compare calibrated time offsets.")
+    expect(panel.locator("ol li")).to_contain_text(director)
+
+    final_request = invoke(study, "deliver", **proposal)
+    file_ref = next(
+        ref
+        for ref in final_request["handoff_request"]["available_refs"]
+        if ref.startswith("file:timer.csv@")
+    )
+    director, packet = host_decision(study, final_request, "accept", [file_ref])
+    apply_handoff_assessment(study, director, packet)
+    page.evaluate("refreshSnapshot(true)")
+    expect(panel.locator(":scope > strong")).to_have_text("Director 已批准提前交付")
+    expect(panel).to_contain_text(director)
+    expect(panel).to_contain_text(file_ref)
+    expect(host.locator(".exploration-outcome")).to_contain_text("本次探索交付的评审")
+    expect(host.locator(".exploration-choices")).to_have_count(0)
+    expect(cards).to_have_count(1)
+    page.set_viewport_size({"width": 390, "height": 780})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("[data-language-select]").select_option("en")
+    expect(panel.locator(":scope > strong")).to_have_text("Director authorized early handoff")
+    expect(host.locator('[data-exploration-event="handoff_stale"]')).to_contain_text(
+        "Handoff request invalidated"
+    )
+
+
+@pytest.mark.parametrize("route", ["compute_cutoff", "worker_only", "legacy"])
+def test_handoff_display_preserves_cutoff_worker_and_legacy_provenance(
+    site, ui, study, monkeypatch, route
+):
+    from types import SimpleNamespace
+    import conjecture_solver.autonomous_exploration as engine
+
+    base, app, _, _ = site
+    page, expect = ui
+    manifest = study.manifest
+    manifest["director_policy"] = {"enabled": route == "compute_cutoff"}
+    put(study.root / "research.json", manifest)
+    token = app.registry.register(study.root)
+    invoke(study, "deliver", **handoff())
+    if route == "compute_cutoff":
+        deadline = manifest["finalization_policy"]["compute_deadline"]
+        with monkeypatch.context() as scoped:
+            scoped.setattr(engine, "time", SimpleNamespace(time=lambda: deadline + 0.1))
+            tree = exploration_checkpoint(study)
+            assert tree["handoff_request"]["status"] == "cutoff"
+    if route == "legacy":
+        snapshot = app.campaign_snapshot(token)
+        historic = snapshot["exploration"]
+        for key in ("handoff_request", "handoff_review_mode", "handoff_review_history"):
+            historic.pop(key, None)
+        historic["delivery"].pop("handoff_source", None)
+        page.route("**/api/snapshot?*", lambda request: request.fulfill(json=snapshot))
+
+    page.goto(f"{base}/monitor?campaign={token}&lang=en")
+    host = page.locator("#monitor-exploration")
+    expect(host.locator(".exploration-node-card")).to_have_count(1)
+    expect(host.locator(".exploration-delivery")).to_contain_text(handoff()["summary"])
+    panel = host.locator(".exploration-handoff-decision")
+    if route == "legacy":
+        expect(panel).to_have_count(0)
+    elif route == "compute_cutoff":
+        expect(panel).to_contain_text("Experiment-time cutoff")
+        expect(panel).to_contain_text("before this request was approved")
+        expect(panel).not_to_contain_text("Director authorized early handoff")
+    else:
+        expect(panel).to_contain_text("without independent Director review")
+
+
 def test_terminal_tree_keeps_report_claim_and_future_tests_distinct(site, ui, study):
     base, app, _, _ = site
     page, expect = ui
@@ -402,6 +531,7 @@ def test_terminal_tree_keeps_report_claim_and_future_tests_distinct(site, ui, st
     expect(outcome).to_contain_text("Match the diagnostics.")
     expect(outcome).not_to_contain_text("Old action.")
     expect(tree.locator(".exploration-node-card small")).to_have_count(0)
+    expect(tree.locator(".exploration-choices")).to_have_count(0)
     expect(tree.locator(".exploration-node-card")).to_have_count(2)
     tree.locator('[data-exploration-node="scale"] > button').click()
     expect(tree.locator('[data-inspector-node="scale"]')).to_contain_text("The scopes differ.")

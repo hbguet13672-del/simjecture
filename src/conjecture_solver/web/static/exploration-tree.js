@@ -192,6 +192,88 @@ window.ExplorationTree = (() => {
     return section.childElementCount > 1 ? section : null;
   }
 
+  function eligibleDirections(tree, nodes, selectNode, display, inspector) {
+    const choices = (tree.ranking || []).filter(row => row.eligible === true && nodes.has(row.direction));
+    if (!choices.length || tree.delivery) return null;
+    const section = element("section", undefined, "exploration-choices");
+    section.append(label("h4", "workspace.explore.eligibleDirections"));
+    const list = element("ul");
+    for (const row of choices) {
+      const node = nodes.get(row.direction);
+      const item = element("li");
+      const button = element("button", display(node.title), "secondary");
+      button.type = "button";
+      button.onclick = () => {
+        selectNode(node.id);
+        inspector.scrollIntoView({block: "nearest"});
+        inspector.querySelector("details:not([hidden]) > summary")?.focus({preventScroll: true});
+      };
+      item.append(button);
+      if (Number.isFinite(row.estimated_seconds)) {
+        const cost = element("span");
+        SimjectureI18n.text(cost, "workspace.explore.forecastSeconds", {seconds: Math.ceil(row.estimated_seconds)});
+        item.append(cost);
+      }
+      list.append(item);
+    }
+    section.append(list);
+    return section;
+  }
+
+  function earlyHandoff(tree, key, open) {
+    const request = tree.handoff_request;
+    const source = tree.delivery?.handoff_source;
+    if (!request && (!source || source === "legacy")) return null;
+    const section = element("section", undefined, "exploration-handoff-decision");
+    section.append(label("h4", "workspace.explore.earlyHandoff"));
+    const decisions = {
+      pending: "workspace.explore.awaitingDirector", continue: "workspace.explore.continueResearch",
+      stale: "workspace.explore.outdatedRequest", accepted: "workspace.explore.handoffApproved",
+      cutoff: "workspace.explore.cutoffRequest", superseded: "workspace.explore.supersededRequest",
+    };
+    const sources = {
+      independent_director: "workspace.explore.byDirector", worker_only: "workspace.explore.byWorker",
+      compute_cutoff: "workspace.explore.atCutoff",
+    };
+    function showRequest(host, row) {
+      const labelKey = decisions[row.status];
+      if (labelKey) host.append(label("strong", labelKey));
+      if (!tree.delivery) field(host, "workspace.explore.proposedHandoff", row.proposal?.summary);
+      field(host, "workspace.explore.directorReason", row.assessment?.rationale);
+      field(host, "workspace.explore.directorTest", row.assessment?.next_test);
+      const references = [...new Set([row.id, row.assessment?.director_ref,
+        ...(row.assessment?.evidence_refs || [])].filter(Boolean))];
+      if (references.length) {
+        const meta = element("small", undefined, "exploration-review-refs");
+        meta.append(label("span", "workspace.explore.reviewRecords"), document.createTextNode(" "));
+        references.forEach((ref, i) => {
+          if (i) meta.append(document.createTextNode(" · "));
+          meta.append(element("code", ref));
+        });
+        host.append(meta);
+      }
+    }
+    if (request) showRequest(section, request);
+    if (source && sources[source]) {
+      field(section, "workspace.explore.handoffRoute", SimjectureI18n.t(sources[source]));
+    }
+    if (tree.handoff_review_history?.length) {
+      const details = element("details");
+      details.dataset.key = key + "-handoff-history";
+      details.open = open.has(details.dataset.key);
+      details.append(label("summary", "workspace.explore.earlierRequests"));
+      const list = element("ol");
+      for (const row of tree.handoff_review_history) {
+        const item = element("li");
+        showRequest(item, row);
+        list.append(item);
+      }
+      details.append(list);
+      section.append(details);
+    }
+    return section;
+  }
+
   function delivery(host, row, nodes, selectDirection, display, hasOutcome) {
     const panel = element("section", undefined, "exploration-delivery");
     panel.append(label("h4", "workspace.explore.treeDelivery"));
@@ -268,7 +350,8 @@ window.ExplorationTree = (() => {
     };
     const previous = options.selectedNode || (host.dataset.treeKey === key ? host.dataset.selectedNode : null);
     const sig = JSON.stringify([key, Boolean(options.onGuide), SimjectureI18n.getLanguage(), tree.nodes, tree.edges, tree.active, tree.phase,
-      tree.constraints, tree.events, tree.interventions, tree.delivery, tree.review_feedback, tree.selections, tree.reflections,
+      tree.constraints, tree.events, tree.interventions, tree.delivery, tree.review_feedback, tree.selections, tree.reflections, tree.ranking,
+      tree.handoff_request, tree.handoff_review_history,
       options.engine?.status, options.engine?.original_disposition, options.engine?.report_assessments,
       options.engine?.director_decisions, options.engine?.finalization]);
     if (host.explorationSignature === sig && host.childElementCount) return;
@@ -406,6 +489,12 @@ window.ExplorationTree = (() => {
       const note = element("p");
       note.append(label("span", "workspace.explore.treeEmpty"), status(tree.phase));
       ui.append(note);
+    }
+    const handoffDecision = earlyHandoff(tree, key, open);
+    if (handoffDecision) ui.append(handoffDecision);
+    if (!terminal(options.engine?.status)) {
+      const choices = eligibleDirections(tree, nodes, selectNode, original, inspector);
+      if (choices) ui.append(choices);
     }
     const outcome = options.engine && runOutcome(tree, options.engine, open, key, original);
     if (outcome) ui.append(outcome);
