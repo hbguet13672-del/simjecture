@@ -67,6 +67,18 @@ def test_hosted_solver_permission_cannot_be_expanded_by_the_client(app):
     assert client.get(f"/api/workspace/project?id={p['id']}").json()["studies"] == []
 
 
+def test_local_harness_preferences_are_not_available_to_hosted_users(app):
+    client = session(app)
+    p = project(client)
+    settings = {"scientific_taste": {"extensions": {"progress": "active"}}}
+    assert "scientific_taste" not in client.get("/api/workspace/bootstrap").json()["settings"]
+    blocked = client.post("/api/workspace/scientific-taste-settings", json=settings)
+    assert blocked.status_code == 403
+    injected = client.post("/api/workspace/launch", json={"project": p["id"], **settings})
+    assert injected.status_code == 400
+    assert client.get(f"/api/workspace/project?id={p['id']}").json()["studies"] == []
+
+
 def test_hosted_reviewer_backend_is_managed_by_the_host(app):
     client = session(app)
     p = project(client)

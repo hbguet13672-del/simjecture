@@ -607,6 +607,8 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 result = workspace.save_settings(payload)
             elif endpoint == "test":
                 result = workspace.test_connection()
+            elif endpoint == "scientific-taste-settings":
+                result = workspace.save_scientific_taste(payload)
             elif endpoint == "api-settings":
                 result = workspace.save_api(payload)
             elif endpoint == "models":

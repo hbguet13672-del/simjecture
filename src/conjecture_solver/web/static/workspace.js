@@ -8,7 +8,7 @@ const controlReady = new Promise((resolve, reject) => {
   rejectControlReady = reject;
 });
 controlReady.catch(() => {});
-$("study-taste-settings").hidden = hosted;
+let savingScientificTaste = false;
 const state = {
   token: "",
   settings: {},
@@ -168,6 +168,7 @@ function view(name) {
       name === "project"
         ? projectHash(state.project.id, { view: state.mode })
         : name;
+  if (name === "settings" && changed && !hosted) restoreScientificTaste();
   if (name === "tools") refreshTools().catch((e) => toast(e.message, true));
   if (name === "benchmarks") refreshBenchmarks().catch((e) => toast(e.message, true));
   if (name === "machines") refreshMachines().catch((e) => toast(e.message, true));
@@ -2278,6 +2279,7 @@ async function boot() {
   executionWarning();
   state.projects = data.projects;
   state.readonly = !data.allow_mutations;
+  if (!hosted) restoreScientificTaste();
   globalThis.WorkspaceProjects?.init(data);
   globalThis.WorkspaceKnowledge?.init(data);
   window.WorkspaceTour?.init(data);
@@ -2361,6 +2363,61 @@ $("provider-preset").onchange = () => {
   }[$("provider-preset").value];
   if (preset) {
     $("base-url").value = preset[0];
+  }
+};
+function scientificTasteDraft() {
+  return ScientificHarness.read(state.settings.scientific_taste, $("settings-taste-mode"),
+    $("settings-taste-modules"), $("settings-harness"));
+}
+function validateScientificTaste(config) {
+  const invalid = ScientificHarness.needsBaseSelection(config);
+  const selection = $("settings-taste-modules");
+  const help = $("scientific-taste-validation");
+  help.hidden = !invalid;
+  if (invalid) {
+    selection.setAttribute("aria-invalid", "true");
+    selection.setAttribute("aria-describedby", help.id);
+  } else {
+    selection.removeAttribute("aria-invalid");
+    selection.removeAttribute("aria-describedby");
+  }
+  return !invalid;
+}
+function restoreScientificTaste() {
+  const saved = state.settings.scientific_taste;
+  $("scientific-taste-settings").hidden = hosted || !saved;
+  if (hosted || !saved) return;
+  ScientificHarness.restore(saved, $("settings-taste-mode"), $("settings-taste-modules"), $("settings-harness"));
+  validateScientificTaste(scientificTasteDraft());
+  $("scientific-taste-fields").disabled = state.readonly || savingScientificTaste;
+  SimjectureI18n.content($("scientific-taste-result"), "");
+}
+$("cancel-scientific-taste").onclick = restoreScientificTaste;
+$("scientific-taste-fields").onchange = () => {
+  SimjectureI18n.content($("scientific-taste-result"), "");
+  validateScientificTaste(scientificTasteDraft());
+};
+$("scientific-taste-settings").onsubmit = async (event) => {
+  event.preventDefault();
+  if (hosted || state.readonly || savingScientificTaste || !state.settings.scientific_taste) return;
+  const config = scientificTasteDraft();
+  if (!validateScientificTaste(config)) {
+    $("settings-taste-modules").focus();
+    return;
+  }
+  savingScientificTaste = true;
+  $("scientific-taste-fields").disabled = true;
+  SimjectureI18n.content($("scientific-taste-result"), "");
+  try {
+    const saved = await api("scientific-taste-settings", {scientific_taste: config});
+    state.settings.scientific_taste = saved.scientific_taste;
+    restoreScientificTaste();
+    SimjectureI18n.text($("scientific-taste-result"), "harness.settingsSaved");
+  } catch (error) {
+    SimjectureI18n.text($("scientific-taste-result"), "harness.settingsError", {p0: error.message});
+  } finally {
+    savingScientificTaste = false;
+    $("scientific-taste-fields").disabled = state.readonly;
   }
 };
 $("settings-form").onsubmit = (e) => {
@@ -2546,8 +2603,6 @@ async function launchStudy() {
     capability_directory: $("study-tools").value,
     execution_backend: $("execution-backend").value,
     director_enabled: $("research-director").checked,
-    ...(!hosted ? ScientificHarness.settings($("study-taste-mode").value,
-      $("study-taste-modules").value, $("study-harness").querySelectorAll("select")) : {}),
     allow_solver_development: $("solver-development").checked,
     judge_model: $("review-model").value.trim(),
     judge_backend: $("review-backend").value || null,

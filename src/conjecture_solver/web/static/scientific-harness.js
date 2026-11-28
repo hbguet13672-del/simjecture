@@ -1,49 +1,77 @@
 "use strict";
 
 const ScientificHarness = (() => {
-  const modules = ["novelty","repair","oed","progress","stagnation","strategy","context","isolation","visibility","experience","value_feedback","reactivation","evaluation"];
+  const baseModules = ["ledger", "search"];
+  const extensions = [
+    "novelty", "repair", "oed", "progress", "stagnation", "strategy", "context",
+    "isolation", "visibility", "experience", "value_feedback", "reactivation", "evaluation",
+  ];
 
   function mount(root) {
-    for (const module of ["ledger", "search", ...modules]) {
-      const legacy = module === "ledger" || module === "search";
+    for (const name of [...baseModules, ...extensions]) {
+      const row = document.createElement("div");
+      row.className = "settings-row";
       const label = document.createElement("label");
-      const text = document.createElement("span");
-      text.dataset.i18n = "harness." + module;
       const select = document.createElement("select");
-      select.dataset.harnessModule = module;
-      for (const mode of legacy ? ["inherit", "off", "shadow", "active"] : ["off", "shadow", "active"]) {
+      select.id = "settings-harness-" + name;
+      select.dataset.harnessModule = name;
+      label.htmlFor = select.id;
+      label.dataset.i18n = "harness." + name;
+      const modes = baseModules.includes(name) ? ["inherit", "off", "shadow", "active"] : ["off", "shadow", "active"];
+      for (const mode of modes) {
         const option = document.createElement("option");
         option.value = mode;
         option.dataset.i18n = mode === "inherit" ? "harness.inherit" : "taste." + mode;
         select.appendChild(option);
       }
-      label.append(text, select);
-      root.appendChild(label);
+      row.append(label, select);
+      root.appendChild(row);
     }
     SimjectureI18n.apply(root);
   }
 
-  function settings(mode, selection, controls) {
-    const extensions = {}, legacyModes = {};
-    for (const item of controls) {
-      const name = item.dataset.harnessModule;
-      if (modules.includes(name)) {
-        if (item.value !== "off") extensions[name] = item.value;
-      } else if (item.value !== "inherit") {
-        legacyModes[name] = item.value;
-      }
+  function restore(saved, mode, selection, root) {
+    mode.value = saved.mode ?? "off";
+    const ledger = saved.ledger ?? true;
+    const search = saved.search ?? true;
+    selection.value = ledger ? (search ? "both" : "ledger") : (search ? "search" : "none");
+    for (const select of root.querySelectorAll("[data-harness-module]")) {
+      const name = select.dataset.harnessModule;
+      select.value = baseModules.includes(name) ? (saved.legacy_modes?.[name] ?? "inherit")
+        : (saved.extensions?.[name] ?? "off");
     }
-    const changed = Object.keys(extensions).length > 0;
-    const overrides = Object.keys(legacyModes).length > 0;
-    if (mode === "off" && !changed && !overrides) return {};
-    return {scientific_taste: {
-      mode, ledger: selection !== "search", search: selection !== "ledger",
-      ...(changed ? {extensions} : {}),
-      ...(overrides ? {legacy_modes: legacyModes} : {}),
-    }};
   }
 
-  return {mount, settings};
+  function read(saved, mode, selection, root) {
+    const legacy = {...saved.legacy_modes};
+    const selected = {...saved.extensions};
+    for (const select of root.querySelectorAll("[data-harness-module]")) {
+      const name = select.dataset.harnessModule;
+      if (baseModules.includes(name)) {
+        if (select.value === "inherit") delete legacy[name];
+        else legacy[name] = select.value;
+      } else if (select.value === "off" && saved.extensions?.[name] !== "off") {
+        delete selected[name];
+      } else {
+        selected[name] = select.value;
+      }
+    }
+    return {
+      ...saved,
+      mode: mode.value,
+      ledger: selection.value === "both" || selection.value === "ledger",
+      search: selection.value === "both" || selection.value === "search",
+      legacy_modes: legacy,
+      extensions: selected,
+    };
+  }
+
+  function needsBaseSelection(config) {
+    return config.mode !== "off" && !config.ledger && !config.search &&
+      !Object.keys(config.legacy_modes).length;
+  }
+
+  return {mount, restore, read, needsBaseSelection};
 })();
 
 for (const root of document.querySelectorAll("[data-scientific-harness]")) ScientificHarness.mount(root);

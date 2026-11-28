@@ -83,6 +83,10 @@
   margin: 0; padding: 3px 10px; border: 0; border-radius: 999px;
   background: var(--surface-soft); color: var(--text); font-size: 12px;
 }
+#scientific-taste-fields { min-width: 0; border: 0; margin: 0; padding: 0; }
+#scientific-taste-settings summary { padding: 12px 0; cursor: pointer; }
+#scientific-taste-settings .form-actions { display: flex; gap: 10px; margin-top: 12px; }
+#scientific-taste-result:empty { display: none; }
 #settings-form #api-fields {
   display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line);
 }

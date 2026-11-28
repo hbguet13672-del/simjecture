@@ -1,4 +1,12 @@
 {
+  "harness.baseSelectionRequired": "Choose a module for the default mode, or set a ledger or experiment-search mode under Individual module modes. To enable only extensions, set the default mode to Off.",
+  "harness.workspaceHelp": "New studies in this workspace use these defaults. Each study keeps the configuration it starts with.",
+  "harness.baseMode": "Default mode for the ledger and experiment search",
+  "harness.baseModules": "Modules using the default mode",
+  "harness.none": "Neither module",
+  "harness.moduleModes": "Individual module modes",
+  "harness.settingsSaved": "Scientific decision support settings saved.",
+  "harness.settingsError": "Could not save scientific decision support settings: {p0}",
   "harness.settings": "Additional scientific modules",
   "harness.ledger": "Scientific issue ledger",
   "harness.search": "Competing hypotheses and candidate experiments",

@@ -222,6 +222,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
         self.settings_path = self.root / "connection.json"
         self.api_path = self.root / "api-connection.json"
         self.preferences_path = self.root / "agent-preferences.json"
+        self.scientific_taste_path = self.root / "scientific-taste.json"
         self.projects_root = self.root.parent / "projects"
 
     @cached_property
@@ -273,8 +274,33 @@ class Workspace(MachineWorkspace, ProjectCollections):
             ],
             "data_directory": str(self.root),
             "default_agent": self.default_agent(),
+            "scientific_taste": self.scientific_taste_default(),
             "execution": self.execution,
         }
+
+    def scientific_taste_default(self):
+        from ..research_taste import TasteConfig
+
+        return TasteConfig.model_validate(load(self.scientific_taste_path)).model_dump(mode="json")
+
+    def save_scientific_taste(self, payload):
+        from ..research_taste import TasteConfig
+
+        if not isinstance(payload, dict) or set(payload) != {"scientific_taste"}:
+            raise ValueError("Provide the scientific_taste settings object")
+        config = TasteConfig.model_validate(payload["scientific_taste"]).model_dump(mode="json")
+        with self.lock():
+            private_json(self.scientific_taste_path, config)
+        return {"scientific_taste": config}
+
+    def launch_scientific_taste(self, payload):
+        # Explicit per-study contracts from older clients still take precedence.
+        # Each materialized study freezes its copy. Resuming uses its original launch record.
+        if "scientific_taste" in payload:
+            return payload["scientific_taste"]
+        if self.scientific_taste_path.is_file():
+            return self.scientific_taste_default()
+        return None
 
     def api_config(self):
         if self.api_path.exists():
@@ -2525,7 +2551,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     reasoning_effort=config.get("reasoning_effort") or None,
                     judge_reasoning_effort=payload.get("judge_reasoning_effort") or None,
                     director_enabled=payload.get("director_enabled", True),
-                    scientific_taste=payload.get("scientific_taste"),
+                    scientific_taste=self.launch_scientific_taste(payload),
                     allow_solver_development=payload.get(
                         "allow_solver_development", brief.get("allow_solver_development", True)
                     ),

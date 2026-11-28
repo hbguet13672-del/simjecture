@@ -1,4 +1,12 @@
 {
+  "harness.baseSelectionRequired": "请在“采用默认模式的模块”中选择至少一项，或在“各模块运行模式”中单独指定账本或实验搜索的模式。若只启用扩展模块，请将上方默认模式设为“关闭”。",
+  "harness.workspaceHelp": "本工作区新建研究时采用这些默认设置，每项研究沿用启动时的配置。",
+  "harness.baseMode": "账本与实验搜索的默认模式",
+  "harness.baseModules": "采用默认模式的模块",
+  "harness.none": "均不采用",
+  "harness.moduleModes": "各模块运行模式",
+  "harness.settingsSaved": "科研决策辅助设置已保存。",
+  "harness.settingsError": "科研决策辅助设置保存失败：{p0}",
   "harness.settings": "扩展科研模块",
   "harness.ledger": "科学不确定性账本",
   "harness.search": "竞争假设与候选实验",

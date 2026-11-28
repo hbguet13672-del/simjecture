@@ -59,7 +59,7 @@ service = ResearchService.create(
 lab = Lab(service.root)
 ```
 
-浏览器的本地 Workspace“Execution settings”和 Monitor 的启动表单提供模式及两个模块选择；中英文界面均默认 off。两个服务端启动入口均将配置传入 `NativeStudyRequest`。托管 public 的受限模板执行不是本次扩展的原生科研循环，相关控件在该界面隐藏，保持其已有启动白名单。
+在本地 Workspace 的左侧齿轮「设置 → 科研决策辅助」中保存整体模式、账本与实验搜索的选择，以及各扩展模块的模式。工作区首次使用时默认为 off。通过 Workspace 新建或续研时，服务端在启动时读取当前工作区偏好并将其写入 `NativeStudyRequest`；独立 Monitor 的新研究使用个人工作区的偏好。托管公共工作区继续使用其受限的模板启动流程。
 
 配置作为研究启动合同保存，不能在同一研究中切换模式。断点恢复会继承原有配置；同一目录指定不同配置会被拒绝。旧研究没有配置字段时按 off 处理。
 
