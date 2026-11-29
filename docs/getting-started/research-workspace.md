@@ -49,6 +49,8 @@ defaults when no custom Harness configuration has been saved. Saved module and
 advisor preferences remain available when returning to Enhanced. Qwen3.5-9B
 step16 supplies optional advice for the main model to review. Its inference
 service and model weights require a separate local installation.
+See the [local advisor and long-context guide](../how-to/local-scientific-advisor.md)
+for its launch command, source paging, and main-model review contract.
 
 After explicitly selecting Enhanced, new briefs default to autonomous exploration.
 Existing briefs keep their selected completion policy. Original supports answer

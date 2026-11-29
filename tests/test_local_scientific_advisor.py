@@ -196,16 +196,18 @@ def test_protected_report_budget_is_reserved_for_worker_and_reviewer(tmp_path):
     (turn / "purpose.json").write_text('{"role":"report_writer"}')
     assert local.WorkerAdvisor.for_study(work, time.time() + 60, None, study_turn=turn) is None
 
-@pytest.mark.parametrize("over_limit", [False, True])
-def test_paging_uses_raw_request_when_it_fits_and_changes_only_old_tool_results(
+@pytest.mark.parametrize("over_limit", [False, True, "latency"])
+def test_paging_reads_original_counterevidence_and_preserves_worker_request(
     tmp_path, monkeypatch, over_limit,
 ):
     work = tmp_path / "research"
     work.mkdir()
     (tmp_path / "research.json").write_text('{"scientific_taste":{"local_advisor":"active"}}')
-    events, renders = [], []
+    events, renders, generations = [], [], []
     advisor = local.WorkerAdvisor.for_study(work, time.time() + 50, lambda _, **e: events.append(e))
-    old = "old observation " * 1000
+    old = ("old observation\n" * 1000
+           + "hidden_counterexample: gap = 0.5 mm; not Hall evidence.\n"
+           + "end observation\n" * 1000)
     latest = "Exit code: 0\n" + "raw scientific material " * 350
     def read(call_id, path, output):
         return [
@@ -222,35 +224,84 @@ def test_paging_uses_raw_request_when_it_fits_and_changes_only_old_tool_results(
     copy = canonical_executor_request(original)
     def fake(req, timeout):
         if req.selector == "/props":
-            value = {"default_generation_settings": {"n_ctx": 4096},
+            value = {"default_generation_settings": {
+                        "n_ctx": 131072 if over_limit == "latency" else 4096},
                      "model_path": local.MODEL + ".gguf"}
         elif req.selector == "/apply-template":
             obs = json.loads(json.loads(req.data)["messages"][1]["content"])
-            payload = obs["executor_request"]
-            assert payload["tools"] == original["tools"]
-            assert payload["input"][:2] == original["messages"][:2]
-            assert payload["input"][-2:] == original["messages"][-2:]
-            renders.append(payload["input"])
+            if obs["observation_schema"] == "full_executor_request_v1":
+                payload = obs["executor_request"]
+                assert payload["tools"] == original["tools"]
+                assert payload["input"] == original["messages"]
+            else:
+                assert obs["observation_schema"] == "paged_executor_request_v1"
+                assert "executor_request" not in obs
+                assert obs["serialized_wire_payload_complete_in_prompt"] is False
+                assert "hidden_counterexample" not in json.dumps(obs)
+            renders.append(obs)
             value = {"prompt": "complete"}
         elif req.selector == "/tokenize":
-            value = {"tokens": [1] * (3500 if over_limit and len(renders) == 1 else 100)}
+            value = {"tokens": [1] * (
+                (70000 if over_limit == "latency" else 3500)
+                if over_limit and len(renders) == 1 else 100)}
         else:
-            value = {"usage": {"prompt_tokens": 100}, "choices": [{
-                "finish_reason": "stop", "message": {"content": "<NO_ADVICE>"},
+            chat = json.loads(req.data)
+            generations.append(chat)
+            advice = "Use the 0.5 mm counterexample; Hall attribution is not established."
+            content = advice
+            def control(operation, **args):
+                return json.dumps(dict(operation=operation, **dict({
+                    "source_id": "", "offset": 0, "max_bytes": 2048, "query": "", "limit": 4,
+                }, **args)))
+            if over_limit and len(generations) == 1:
+                content = control("search_advisor_sources", query="hidden_counterexample")
+            elif over_limit and len(generations) == 2:
+                search = next(json.loads(row["content"])["advisor_archive_result"]
+                              for row in reversed(chat["messages"])
+                              if "advisor_archive_result" in row.get("content", ""))
+                hit = search["matches"][0]
+                assert "0.5 mm" in hit["text"]
+                content = control("read_advisor_source", source_id=hit["source_id"],
+                                  offset=hit["offset"])
+            elif over_limit and len(generations) == 3:
+                raw_page = next(json.loads(row["content"])["advisor_archive_result"]
+                                for row in reversed(chat["messages"])
+                                if "advisor_archive_result" in row.get("content", ""))
+                assert "gap = 0.5 mm; not Hall evidence" in raw_page["text"]
+                final_phase = (chat["response_format"]["json_schema"]["name"]
+                               == "paged_advisor_advice_v1")
+                content = json.dumps({"advice": advice}) if final_phase else control("finish")
+            elif over_limit:
+                content = json.dumps({"advice": advice})
+            value = {"usage": {"prompt_tokens": 100, "completion_tokens": 12}, "choices": [{
+                "finish_reason": "stop", "message": {"content": content},
             }]}
         return io.BytesIO(json.dumps(value).encode())
     monkeypatch.setattr(local.local_http, "open", fake)
-    assert advisor.prepare(original, "r") is original
+    result = advisor.prepare(original, "r")
     assert canonical_executor_request(original) == copy
-    assert renders[0] == original["messages"]
+    assert renders[0]["executor_request"]["input"] == original["messages"]
     if over_limit:
-        assert len(renders) == 2
-        assert renders[-1][3]["content"].startswith("Full tool result")
-        saved = list((work / "tool_logs/context-pages").glob("*.txt"))
-        assert {page.read_text() for page in saved} == {old, latest}
-        assert events[0]["original_prompt_tokens_preflight"] == 3500
+        assert len(generations) == (4 if over_limit == "latency" else 3)
+        assert [c["name"] for c in events[0]["retrieval_calls"]] == [
+            "search_advisor_sources", "read_advisor_source",
+        ]
+        saved = json.loads((work / events[0]["complete_request_path"]).read_text())
+        assert saved["input"] == original["messages"] and saved["tools"] == original["tools"]
+        assert events[0]["original_prompt_tokens_preflight"] == (
+            70000 if over_limit == "latency" else 3500)
+        assert events[0]["paging_trigger"] == (
+            "local_prefill_time_budget" if over_limit == "latency" else "physical_context_limit")
+        assert events[0]["executor_request_sha256"] == hashlib.sha256(
+            canonical_executor_request(saved)).hexdigest()
+        assert events[0]["usage"]["prompt_tokens"] == (400 if over_limit == "latency" else 300)
+        assert "partly supplied or unread" in result["messages"][-1]["content"]
     else:
         assert len(renders) == 1 and not (work / "tool_logs").exists()
+    assert result["messages"][:-1] == original["messages"]
+    assert result["tools"] == original["tools"]
+    with pytest.raises(ValueError, match="first"):
+        advisor.review_batch([])
     assert events[0]["original_chat_sha256"] == hashlib.sha256(copy).hexdigest()
 
 def test_same_decision_is_deduplicated_across_turns_and_new_evidence_can_reopen(

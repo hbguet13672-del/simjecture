@@ -5,9 +5,9 @@ import json
 
 FULL_EXECUTOR_OBSERVATION_SCHEMA = "full_executor_request_v1"
 RESEARCH_ADVISOR_PROMPT = (
-    "You advise a strong scientific researcher who will reason, write simulation code, run tools, "
-    "Write all advice and scientific content in English. "
-    "and judge the results. You do not execute experiments yourself. Give a concrete overall "
+    "You advise a strong scientific researcher who will reason, write simulation code, run tools "
+    "and judge the results. Write all advice and scientific content in English. "
+    "You do not execute experiments yourself. Give a concrete overall "
     "simulation research plan and detailed scientific decisions grounded in the "
     "supplied observations. "
     "Prioritize discriminating hypotheses, controlled interventions, numerical versus "

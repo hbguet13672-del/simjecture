@@ -8,7 +8,6 @@ import json
 import math
 import shlex
 import time
-from copy import deepcopy
 from pathlib import Path
 from urllib import error, request
 
@@ -22,6 +21,10 @@ from .advisor_observation import (
 MODEL = "Simjecture-Qwen3.5-9B-RL16-Q4_K_M"
 ENDPOINT = "http://127.0.0.1:18765"
 MAX_OUTPUT = 1024
+# On the 8 GiB local runtime a nearly full 128K prompt takes minutes to prefill.
+# Keep complete-input conditioning for ordinary requests; use explicit readback for
+# larger ones even when the server's physical window could hold them.
+FULL_INPUT_TOKEN_LIMIT = 65536
 REVIEW_TOOL = "examine_scientific_advice"
 
 
@@ -47,7 +50,7 @@ def check_resolution(advice):
     return dict(**resolution.model_dump(), ratio=ratio)
 
 
-def decision_message(advice, check):
+def decision_message(advice, check, coverage=None, provenance=None):
     guidance = (
         "Before acting, independently check decision-critical inequalities, units and "
         "boundary conditions against the research question or receipts. Treat a suggested "
@@ -61,6 +64,17 @@ def decision_message(advice, check):
             f"({check['measurement_resolution']:.8g}) is {check['ratio']:.8g}. "
             "Compare this ratio with 1 and verify those inputs independently."
         )
+    if coverage:
+        guidance += (
+            " This suggestion used paged_executor_request_v1 retrieval, not complete-input "
+            f"conditioning. {coverage['fully_visible_sources']} of {coverage['source_count']} "
+            "archived source views were fully supplied to the advisor; the remainder were "
+            "partly supplied or unread. Check any decision-critical omitted evidence in your "
+            "own full context. Source visibility does not establish understanding."
+        )
+    if provenance:
+        guidance += "\nAdvisor evidence provenance (workspace-relative paths): " + json.dumps(
+            provenance, ensure_ascii=False)
     return executor_advice_block(advice) + "\nWorker verification: " + guidance
 
 
@@ -417,6 +431,8 @@ class WorkerAdvisor:
         if boundary:
             record["scientific_boundary"] = boundary
         result = original
+        archive = None
+        transcript = []
 
         def call(route, payload=None):
             remaining = deadline - time.monotonic()
@@ -441,93 +457,178 @@ class WorkerAdvisor:
             if basename.casefold() != (MODEL + ".gguf").casefold():
                 raise ValueError("Unexpected local model")
 
-            def preflight(original):
-                # The built-in executor uses Chat Completions. Rename only its message-list
-                # key for the training observation; the original body is exactly recoverable.
-                payload = dict(original)
-                payload["input"] = payload.pop("messages")
-                observation = full_executor_observation(payload)
-                record.update(
-                    observation_schema=observation["observation_schema"],
-                    executor_request_sha256=observation["executor_request_sha256"],
-                    executor_payload_bytes=len(canonical_executor_request(payload)),
-                    observation_bytes=len(json.dumps(
-                        observation, ensure_ascii=False, sort_keys=True
-                    ).encode()),
-                    input_encoding="chat_completions_messages_as_input_v1",
-                )
-                messages = [
-                    {"role": "system", "content": RESEARCH_ADVISOR_PROMPT},
-                    {
-                        "role": "user",
-                        "content": json.dumps(observation, ensure_ascii=False, sort_keys=True),
-                    },
-                ]
-                chat = dict(messages=messages, chat_template_kwargs={"enable_thinking": False})
+            def preflight(chat):
                 rendered = call("/apply-template", chat)["prompt"]
                 record["rendered_prompt_bytes"] = len(rendered.encode())
                 tokens = call(
                     "/tokenize", dict(content=rendered, add_special=True, parse_special=True)
                 )["tokens"]
-                return chat, len(tokens)
+                return len(tokens)
 
-            chat, token_count = preflight(original)
-            if token_count + MAX_OUTPUT > capacity and boundary and self.root:
-                from .workspace_protocol import page_scientific_history
+            # Rename only the transport key. Keep this identity bound to the ORIGINAL
+            # complete request, including when the advisor later uses a paged protocol.
+            payload = dict(original)
+            payload["input"] = payload.pop("messages")
+            observation = full_executor_observation(payload)
+            record.update(
+                observation_schema=observation["observation_schema"],
+                executor_request_sha256=observation["executor_request_sha256"],
+                executor_payload_bytes=len(canonical_executor_request(payload)),
+                observation_bytes=len(json.dumps(observation, ensure_ascii=False).encode()),
+                input_encoding="chat_completions_messages_as_input_v1",
+                context_limit=capacity,
+            )
+            chat = dict(messages=[
+                {"role": "system", "content": RESEARCH_ADVISOR_PROMPT},
+                {"role": "user", "content": json.dumps(
+                    observation, ensure_ascii=False, sort_keys=True)},
+            ], chat_template_kwargs={"enable_thinking": False})
+            token_count = preflight(chat)
+            physical_overflow = token_count + MAX_OUTPUT > capacity
+            if self.root and (physical_overflow or token_count > FULL_INPUT_TOKEN_LIMIT):
+                from .advisor_context import (
+                    CONTROL_INSTRUCTION,
+                    PAGED_SCHEMA,
+                    PAGING_PROMPT,
+                    AdvisorArchive,
+                    control_format,
+                )
 
-                advisor_request = deepcopy(original)
-                pages = {}
-                count = page_scientific_history(self.root, advisor_request["messages"], pages)
-                if count:
-                    record.update(
-                        original_prompt_tokens_preflight=token_count,
-                        original_executor_request_sha256=record["executor_request_sha256"],
-                        advisor_chat_sha256=hashlib.sha256(
-                            canonical_executor_request(advisor_request)
-                        ).hexdigest(),
-                        paged_tool_results=count,
-                        context_page_files=sorted({
-                            f"tool_logs/context-pages/{digest}.txt" for _, digest in pages
-                        }),
-                    )
-                    chat, token_count = preflight(advisor_request)
+                archive = AdvisorArchive(self.root, observation)
+                record.update(
+                    original_prompt_tokens_preflight=token_count,
+                    original_observation_bytes=record["observation_bytes"],
+                    observation_schema=PAGED_SCHEMA,
+                    input_encoding="frozen_executor_archive_readback_v1",
+                    complete_request_path=archive.request_path,
+                    context_manifest=archive.manifest_path,
+                    full_request_conditioned=False,
+                    paging_trigger="physical_context_limit" if physical_overflow else
+                        "local_prefill_time_budget",
+                    full_input_token_limit=FULL_INPUT_TOKEN_LIMIT,
+                    readback_control="constrained_json_v1",
+                )
+                # Leave room for actual readback and tool-call turns, not just generation.
+                target = min(32768, max(0, (capacity - MAX_OUTPUT) // 2))
+                byte_budget = min(98304, max(2048, target * 3))
+                while True:
+                    packet = archive.packet(byte_budget, boundary)
+                    chat = dict(messages=[
+                        {"role": "system", "content":
+                            RESEARCH_ADVISOR_PROMPT + "\n\n" + PAGING_PROMPT},
+                        {"role": "user", "content": json.dumps(packet, ensure_ascii=False)},
+                        {"role": "user", "content": CONTROL_INSTRUCTION},
+                    ], response_format=control_format(allow_finish=False),
+                        chat_template_kwargs={"enable_thinking": False})
+                    token_count = preflight(chat)
+                    if token_count <= target or byte_budget <= 2048:
+                        break
+                    byte_budget = max(2048, byte_budget // 2)
+                archive.mark_visible(part for source in packet["visible_sources"]
+                                     for part in source["ranges"])
+                record["advisor_chat_sha256"] = hashlib.sha256(
+                    canonical_executor_request(chat)).hexdigest()
+                record["observation_bytes"] = len(json.dumps(packet, ensure_ascii=False).encode())
 
-            record.update(context_limit=capacity, prompt_tokens_preflight=token_count)
-            if token_count + MAX_OUTPUT > capacity:
-                record["status"] = "context_limit"
-                if self.at_decision:
-                    # A genuinely shorter common Worker request can be consulted later.
-                    self.last_oversize = (request_size, (boundary or {}).get("decision_sha256"))
-                    self.consulted = False
-            else:
+            from .advisor_context import (
+                CONTROL_INSTRUCTION,
+                FINAL_INSTRUCTION,
+                MAX_TOOL_CALLS,
+                MAX_TOOL_ROUNDS,
+                advice_format,
+                control_format,
+            )
+
+            tool_count = 0
+            read_allowance = min(65536, max(0, (capacity - MAX_OUTPUT) * 2 // 3))
+            advice = None
+            phase = "retrieval" if archive else "advice"
+            for round_index in range(MAX_TOOL_ROUNDS + 1):
+                record["prompt_tokens_preflight"] = token_count
+                if token_count + MAX_OUTPUT > capacity:
+                    record["status"] = "context_limit"
+                    break
                 response = call(
                     "/v1/chat/completions",
                     dict(
                         **chat,
                         model=MODEL,
-                        max_tokens=MAX_OUTPUT,
-                        temperature=0.7,
+                        max_tokens=256 if phase == "retrieval" else MAX_OUTPUT,
+                        temperature=0.0 if phase == "retrieval" else 0.7,
                         stream=False,
                     ),
                 )
-                if boundary:
-                    self.seen.add(boundary["decision_sha256"])
-                    if self.history_file is not None:
-                        from .research_service import put
-
-                        self.history_file.parent.mkdir(parents=True, exist_ok=True)
-                        for exp, values in boundary["evidence"].items():
-                            self.seen_evidence.setdefault(exp, {}).update(values)
-                        put(self.history_file, {
-                            "decisions": sorted(self.seen), "evidence": self.seen_evidence,
-                        })
                 choice = response["choices"][0]
                 usage = response["usage"]
-                record.update(usage=usage, finish_reason=choice.get("finish_reason"))
-                advice = (choice["message"].get("content") or "").strip()
+                transcript.append({"chat": json.loads(json.dumps(chat)), "response": response,
+                                   "prompt_tokens_preflight": token_count})
+                totals = record.setdefault("usage", {})
+                for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                    totals[key] = totals.get(key, 0) + usage.get(key, 0)
+                record.update(finish_reason=choice.get("finish_reason"),
+                              inference_calls=round_index + 1)
+                if response.get("timings"):
+                    record.setdefault("inference_timings", []).append(response["timings"])
                 if abs(usage["prompt_tokens"] - token_count) > 1:
                     record["status"] = "input_length_mismatch"
-                elif choice.get("finish_reason") != "stop" or not advice:
+                    break
+                message = choice["message"]
+                if phase == "retrieval":
+                    if choice.get("finish_reason") != "stop" or message.get("tool_calls"):
+                        record["status"] = "incomplete_retrieval"
+                        break
+                    control = json.loads(message.get("content") or "")
+                    fields = {"operation", "source_id", "offset", "max_bytes", "query", "limit"}
+                    if not isinstance(control, dict) or set(control) != fields:
+                        raise ValueError("Expected a constrained advisor archive control object")
+                    name = control["operation"]
+                    chat["messages"].append({"role": "assistant", "content": message["content"]})
+                    if name != "finish":
+                        parameters = {
+                            "read_advisor_source": ("source_id", "offset", "max_bytes"),
+                            "search_advisor_sources": ("query", "offset", "limit"),
+                            "list_advisor_sources": ("offset", "limit"),
+                        }
+                        try:
+                            if name not in parameters or tool_count >= MAX_TOOL_CALLS:
+                                raise ValueError(
+                                    "Only bounded, read-only archive operations are allowed")
+                            tool_count += 1
+                            args = {key: control[key] for key in parameters[name]}
+                            before = len(archive.calls)
+                            returned = archive.invoke(name, args, max_bytes=read_allowance)
+                            if len(archive.calls) > before:
+                                read_allowance -= sum(r["end_offset"] - r["offset"]
+                                                      for r in archive.calls[-1]["ranges"])
+                        except (ValueError, TypeError, KeyError) as exc:
+                            returned = {"error": str(exc)}
+                        chat["messages"].append({
+                            "role": "user", "content": json.dumps(
+                                {"advisor_archive_result": returned}, ensure_ascii=False),
+                        })
+                    has_read = any(entry["ranges"] for entry in archive.calls)
+                    if (name == "finish" or round_index == MAX_TOOL_ROUNDS - 1
+                            or tool_count >= MAX_TOOL_CALLS or read_allowance < 32):
+                        if not has_read:
+                            record["status"] = "retrieval_failed"
+                            break
+                        phase = "advice"
+                        chat["response_format"] = advice_format()
+                        chat["messages"].append({"role": "user", "content": FINAL_INSTRUCTION})
+                    else:
+                        chat["response_format"] = control_format(allow_finish=has_read)
+                        chat["messages"].append({"role": "user", "content": CONTROL_INSTRUCTION})
+                    token_count = preflight(chat)
+                    continue
+                raw = (message.get("content") or "").strip()
+                if choice.get("finish_reason") != "stop" or message.get("tool_calls"):
+                    record["status"] = "incomplete_output"
+                    break
+                advice = json.loads(raw)["advice"] if archive else raw
+                if not isinstance(advice, str):
+                    raise ValueError("Expected advice text")
+                advice = advice.strip()
+                if choice.get("finish_reason") != "stop" or not advice:
                     record["status"] = "incomplete_output"
                 elif advice == "<NO_ADVICE>":
                     record["status"] = "abstained"
@@ -537,7 +638,9 @@ class WorkerAdvisor:
                     if check:
                         record["resolution_check"] = check
                     if self.mode == "active":
-                        self.pending = dict(id=request_id, message=decision_message(advice, check))
+                        self.pending = dict(id=request_id, message=decision_message(
+                            advice, check, archive.coverage() if archive else None,
+                            archive.provenance() if archive else None))
                         if self.state_file is not None:
                             from .research_service import put
 
@@ -547,6 +650,21 @@ class WorkerAdvisor:
                         record["prepared_chat_sha256"] = hashlib.sha256(
                             canonical_executor_request(result)
                         ).hexdigest()
+                break
+            if record.get("status") == "context_limit" and self.at_decision:
+                self.last_oversize = (request_size, (boundary or {}).get("decision_sha256"))
+                self.consulted = False
+            if boundary and record.get("status") in {"active", "shadow", "abstained"}:
+                self.seen.add(boundary["decision_sha256"])
+                if self.history_file is not None:
+                    from .research_service import put
+
+                    self.history_file.parent.mkdir(parents=True, exist_ok=True)
+                    for exp, values in boundary["evidence"].items():
+                        self.seen_evidence.setdefault(exp, {}).update(values)
+                    put(self.history_file, {
+                        "decisions": sorted(self.seen), "evidence": self.seen_evidence,
+                    })
         except (
             OSError,
             http.client.HTTPException,
@@ -558,6 +676,15 @@ class WorkerAdvisor:
             record.update(status="unavailable", error_type=type(exc).__name__)
             if isinstance(exc, error.HTTPError):
                 record["http_status"] = exc.code
+        if archive:
+            from .workspace_protocol import context_page
+
+            record.update(retrieval_calls=archive.calls, source_coverage=archive.coverage())
+            try:
+                record["readback_transcript"] = context_page(
+                    self.root, canonical_executor_request({"turns": transcript}), ".json")
+            except OSError:
+                record["transcript_save_failed"] = True
         self.emit("local_scientific_advisor", seconds=time.monotonic() - started, **record)
         return result
 

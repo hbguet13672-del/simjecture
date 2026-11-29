@@ -5,7 +5,8 @@ param(
     [string]$Distro = 'Ubuntu',
     [int]$Port = 18765,
     [int]$WindowsPort = ($Port + 1),
-    [ValidateRange(4096, 65536)][int]$ContextSize = 65536
+    [ValidateRange(4096, 262144)][int]$ContextSize = 131072,
+    [ValidateSet('f16', 'q8_0')][string]$CacheType = 'q8_0'
 )
 $ErrorActionPreference = 'Stop'
 if ($WindowsPort -eq $Port) { throw 'Use distinct Windows and WSL ports to prevent loopback forwarding recursion.' }
@@ -35,6 +36,7 @@ if ($existing.Count) {
     $env:HF_HUB_OFFLINE = '1'
     $arguments = @('-m', ('"{0}"' -f $model), '--alias', $aliasName, '--host', '127.0.0.1',
         '--port', $WindowsPort, '-c', $ContextSize, '-ngl', '99', '-np', '1', '-fa', 'on',
+        '-ctk', $CacheType, '-ctv', $CacheType,
         '-b', '512', '-ub', '256', '-t', '12', '--jinja', '--no-context-shift', '--offline')
     $process = Start-Process -WindowStyle Hidden -PassThru -FilePath $server -ArgumentList $arguments -RedirectStandardOutput (Join-Path $logDir 'server.out') -RedirectStandardError (Join-Path $logDir 'server.err')
     $until = (Get-Date).AddSeconds(90)
@@ -60,4 +62,4 @@ $linuxScript = To-WslPath $script
 $linuxLauncher = To-WslPath (Join-Path $PSScriptRoot 'start_bridge.py')
 & wsl.exe -d $Distro --exec python3 $linuxLauncher --port $Port --upstream-port $WindowsPort --windows-python $linuxPython --windows-script $script.Replace('\','/') --bridge $linuxScript --model $aliasName
 if ($LASTEXITCODE -ne 0) { throw "WSL loopback setup failed" }
-Write-Output "Windows API: http://127.0.0.1:$WindowsPort/v1; $Distro API: http://127.0.0.1:$Port/v1; model=$aliasName; context=$ContextSize"
+Write-Output "Windows API: http://127.0.0.1:$WindowsPort/v1; $Distro API: http://127.0.0.1:$Port/v1; model=$aliasName; context=$ContextSize; KV=$CacheType (on a new server)"
