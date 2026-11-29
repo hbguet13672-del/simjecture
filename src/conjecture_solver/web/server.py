@@ -189,7 +189,9 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 self._workspace_get(parsed)
                 return
             if parsed.path == "/api/bootstrap":
-                payload = self.server.application.bootstrap()
+                payload = self.server.application.bootstrap(
+                    workspace=self._selected_workspace(parsed)
+                )
                 payload["control_token"] = self.server.control_token
                 self._json(payload)
                 return
@@ -245,7 +247,9 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 self._workspace_post(parsed, payload)
                 return
             if parsed.path == "/api/campaigns":
-                result = self.server.application.create_campaign(payload)
+                result = self.server.application.create_campaign(
+                    payload, workspace=self._selected_workspace(parsed)
+                )
                 self._json(result, status=HTTPStatus.CREATED)
                 return
             parts = [part for part in parsed.path.split("/") if part]
@@ -578,6 +582,14 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
         except (ValueError, OSError) as error:
             raise WebApplicationError(str(error), status=400) from error
 
+    def _selected_workspace(self, parsed):
+        query = parse_qs(parsed.query)
+        space = self._one_value(query, "workspace") if "workspace" in query else "personal"
+        try:
+            return self.server.application.workspaces.open(space)
+        except ValueError as error:
+            raise WebApplicationError(str(error), status=400) from error
+
     def _workspace_post(self, parsed, payload):
         workspace = self.server.application.workspace
         endpoint = parsed.path.removeprefix("/api/workspace/")
@@ -611,6 +623,8 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 result = workspace.test_connection()
             elif endpoint == "scientific-taste-settings":
                 result = workspace.save_scientific_taste(payload)
+            elif endpoint == "research-version-settings":
+                result = workspace.save_research_version(payload)
             elif endpoint == "api-settings":
                 result = workspace.save_api(payload)
             elif endpoint == "models":

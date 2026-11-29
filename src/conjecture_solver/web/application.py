@@ -243,7 +243,8 @@ class SimjectureWebApplication:
         campaigns = self.campaigns()
         return str(campaigns[0]["id"]) if campaigns else None
 
-    def bootstrap(self) -> dict[str, Any]:
+    def bootstrap(self, *, workspace=None) -> dict[str, Any]:
+        workspace = workspace or self.workspace
         campaigns = self.campaigns()
         selected = self.registry.initial_token
         if selected is None and campaigns:
@@ -254,6 +255,8 @@ class SimjectureWebApplication:
             "allow_mutations": self.allow_mutations,
             "default_engine": self.default_engine,
             "default_mode": "minimal",
+            "research_version": workspace.research_version(),
+            "default_completion_policy": workspace.default_completion_policy("repair"),
             "default_backend": os.environ.get("SIMJECTURE_DEFAULT_BACKEND", "codex-glm"),
             "default_model": os.environ.get("SIMJECTURE_DEFAULT_MODEL", ""),
             "default_execution_backend": os.environ.get(
@@ -417,8 +420,9 @@ class SimjectureWebApplication:
                 },
             }
 
-    def create_campaign(self, payload: dict[str, Any]) -> dict[str, Any]:
+    def create_campaign(self, payload: dict[str, Any], *, workspace=None) -> dict[str, Any]:
         self._require_mutations()
+        workspace = workspace or self.workspace
         hypothesis = _required_text(payload, "hypothesis", maximum=20_000)
         instruction = _optional_text(payload, "instruction", maximum=20_000)
         supplied_id = _optional_text(payload, "campaign_id", maximum=128)
@@ -455,8 +459,10 @@ class SimjectureWebApplication:
                 max_experiment_bytes=payload.get("max_experiment_bytes"),
                 max_total_bytes=payload.get("max_total_bytes"),
                 report_reserve_seconds=payload.get("report_reserve_seconds"),
-                scientific_taste=self.workspace.launch_scientific_taste(payload),
-                completion_policy=payload.get("completion_policy", "repair"),
+                **workspace.research_launch_options(
+                    payload,
+                    payload.get("completion_policy", workspace.default_completion_policy("repair")),
+                ),
             )
             request = NativeStudyRequest(
                 **extra,

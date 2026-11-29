@@ -25,6 +25,7 @@ from .study_status import read, supervisor_directory
 
 
 class NativeStudyRequest(MVPLaunchRequest):
+    workflow_version: Literal["original", "enhanced"] = "enhanced"
     capability_directory: str | None = "auto"
     execution_backend: Literal["bubblewrap", "proot-cooperative", "process-cooperative"] = (
         "bubblewrap"
@@ -79,6 +80,10 @@ class NativeStudyRequest(MVPLaunchRequest):
 
 
 def materialize_native(request, *, resume=False):
+    if request.workflow_version == "original":
+        from .workflow_versions import materialize_original
+
+        return materialize_original(request, resume=resume)
     if request.mode != "minimal" or request.engine != "native":
         from .mvp_launch import REMOVED_WORKFLOW_MESSAGE
 
@@ -86,6 +91,8 @@ def materialize_native(request, *, resume=False):
     root = Path(request.output_directory).expanduser().resolve()
     record = root / "study-launch.json"
     existing = read(record)
+    if existing.get("workflow_version", "enhanced") != request.workflow_version:
+        raise ValueError("Existing study research version differs")
     if (
         not resume
         and not existing
@@ -319,6 +326,8 @@ def materialize_native(request, *, resume=False):
     put(
         record,
         dict(
+            workflow_version="enhanced",
+            workflow_revision="enhanced",
             request=request.model_dump(mode="json"),
             backend=request.backend,
             model=model,
@@ -346,6 +355,7 @@ def resume_native(root):
     if not record.get("request"):
         raise ResumeError("Repeat the original study command to resume this direct CLI study")
     saved = record["request"]
+    saved = saved | {"workflow_version": record.get("workflow_version", "enhanced")}
     if record.get("mode", saved.get("mode")) != "minimal":
         from .mvp_launch import REMOVED_WORKFLOW_MESSAGE
 

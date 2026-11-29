@@ -13,6 +13,7 @@ from conjecture_solver.web.application import SimjectureWebApplication
 from conjecture_solver.web.server import create_server
 
 SETTINGS_API = "/api/workspace/scientific-taste-settings"
+VERSION_API = "/api/workspace/research-version-settings"
 
 
 @pytest.fixture
@@ -66,6 +67,105 @@ def settings_browser():
             yield browser, playwright.expect
         finally:
             browser.close()
+
+
+def test_version_switch_persists_and_restores_exploration_draft(settings_site, settings_browser):
+    base, project, _ = settings_site
+    browser, expect = settings_browser
+    page = browser.new_page()
+    bootstrap = page.request.get(base + "/api/workspace/bootstrap").json()
+    draft_url = f"{base}/api/workspace/project?id={project}"
+    draft = page.request.get(draft_url).json()["brief"]
+    assert page.request.post(
+        base + "/api/workspace/brief",
+        headers={"X-Simjecture-Token": bootstrap["control_token"]},
+        data={**draft, "project": project, "completion_policy": "explore"},
+    ).ok
+    page.goto(base + "/workspace#settings")
+    page.evaluate("() => SimjectureI18n.setLanguage('zh-CN')")
+    original = page.get_by_role("radio", name="原始版 v0.8.0")
+    enhanced = page.get_by_role("radio", name="改进版")
+
+    def switch(control):
+        with page.expect_response(
+            lambda r: VERSION_API in r.url and r.request.method == "POST"
+        ) as saved:
+            control.click()
+        assert saved.value.ok, saved.value.text()
+        expect(control).to_be_checked()
+        return saved.value.json()
+
+    initial = switch(enhanced)["scientific_taste"]
+    expect(page.locator("#settings-local-advisor")).to_have_value(initial["local_advisor"])
+    switch(original)
+    expect(page.locator("#scientific-taste-settings")).to_be_hidden()
+    page.reload()
+    expect(original).to_be_checked()
+    page.goto(f"{base}/workspace#project={project}&view=autonomous")
+    expect(page.locator("#prepared-brief")).to_be_visible()
+    expect(page.locator("#brief-policy")).to_have_value("answer")
+    expect(page.locator('#brief-policy option[value="explore"]')).to_be_disabled()
+    assert page.request.get(draft_url).json()["brief"]["completion_policy"] == "explore"
+
+    monitor = browser.new_page()
+    monitor.goto(base + "/monitor")
+    monitor.locator("#new-run-button").click()
+    expect(monitor.locator('#launch-policy option[value="explore"]')).to_have_js_property(
+        "disabled", True
+    )
+    page.locator("#rail-settings").click()
+    assert switch(enhanced)["scientific_taste"] == initial
+    expect(page.locator("#scientific-taste-settings")).to_be_visible()
+    page.goto(f"{base}/workspace#project={project}&view=autonomous")
+    expect(page.locator("#brief-policy")).to_have_value("explore")
+    monitor.reload()
+    monitor.locator("#new-run-button").click()
+    expect(monitor.locator("#launch-policy")).to_have_value("explore")
+    expect(monitor.locator('#launch-policy option[value="explore"]')).to_have_js_property(
+        "disabled", False
+    )
+
+
+def test_failed_version_switch_reverts_selection(settings_site, settings_browser):
+    base, _, _ = settings_site
+    browser, expect = settings_browser
+    page = browser.new_page()
+    page.goto(base + "/workspace#settings")
+    original = page.locator('input[name="research-version"][value="original"]')
+    enhanced = page.locator('input[name="research-version"][value="enhanced"]')
+    expect(enhanced).to_be_checked()
+    page.route(
+        "**" + VERSION_API,
+        lambda route: route.fulfill(status=409, json={"error": "Save failed"}),
+    )
+    original.click()
+    expect(page.locator("#toast")).to_have_text("Save failed")
+    expect(enhanced).to_be_checked()
+    expect(enhanced).to_be_enabled()
+    expect(page.locator("#scientific-taste-settings")).to_be_visible()
+
+
+def test_monitor_preserves_explicit_repair_with_enhanced_default(settings_site, settings_browser):
+    base, _, captured = settings_site
+    browser, expect = settings_browser
+    page = browser.new_page()
+    bootstrap = page.request.get(base + "/api/workspace/bootstrap").json()
+    assert page.request.post(
+        base + VERSION_API,
+        headers={"X-Simjecture-Token": bootstrap["control_token"]},
+        data={"research_version": "enhanced"},
+    ).ok
+    page.goto(base + "/monitor")
+    page.locator("#new-run-button").click()
+    expect(page.locator("#launch-policy")).to_have_value("explore")
+    page.locator("#launch-policy").select_option("repair")
+    page.locator("#launch-backend").select_option("codex")
+    page.locator("#launch-model").fill("gpt-6.2-astra")
+    page.locator('#new-run-form [name="hypothesis"]').fill("Measure a period.")
+    with page.expect_response(lambda r: "/api/campaigns" in r.url and r.request.method == "POST"):
+        page.locator("#launch-button").click()
+    assert captured[0].completion_policy == "repair"
+    assert captured[0].workflow_version == "enhanced"
 
 
 @pytest.mark.parametrize("language", ["en", "zh-CN"])

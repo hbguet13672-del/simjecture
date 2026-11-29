@@ -223,6 +223,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
         self.api_path = self.root / "api-connection.json"
         self.preferences_path = self.root / "agent-preferences.json"
         self.scientific_taste_path = self.root / "scientific-taste.json"
+        self.research_version_path = self.root / "research-version.json"
         self.projects_root = self.root.parent / "projects"
 
     @cached_property
@@ -275,13 +276,56 @@ class Workspace(MachineWorkspace, ProjectCollections):
             "data_directory": str(self.root),
             "default_agent": self.default_agent(),
             "scientific_taste": self.scientific_taste_default(),
+            "research_version": self.research_version(),
+            "default_completion_policy": self.default_completion_policy(),
             "execution": self.execution,
         }
 
+    def research_version(self):
+        return load(self.research_version_path).get("research_version", "enhanced")
+
+    def default_completion_policy(self, legacy="answer"):
+        if self.research_version() == "original":
+            return "answer"
+        return "explore" if self.research_version_path.is_file() else legacy
+
+    def save_research_version(self, payload):
+        if (
+            not isinstance(payload, dict)
+            or set(payload) != {"research_version"}
+            or payload["research_version"] not in ("original", "enhanced")
+        ):
+            raise ValueError("Choose original or enhanced research version")
+        with self.lock():
+            private_json(self.research_version_path, payload)
+            return payload | {
+                "default_completion_policy": self.default_completion_policy(),
+                "scientific_taste": self.scientific_taste_default(),
+            }
+
+    def research_launch_options(self, payload, completion_policy):
+        version = self.research_version()
+        return dict(
+            workflow_version=version,
+            completion_policy=(
+                "answer" if version == "original" and completion_policy == "explore"
+                else completion_policy
+            ),
+            scientific_taste=(
+                None if version == "original" else self.launch_scientific_taste(payload)
+            ),
+        )
+
     def scientific_taste_default(self):
+        from ..harness_protocol import MODULES
         from ..research_taste import TasteConfig
 
-        return TasteConfig.model_validate(load(self.scientific_taste_path)).model_dump(mode="json")
+        config = load(self.scientific_taste_path)
+        if not self.scientific_taste_path.is_file() and self.research_version_path.is_file():
+            config = dict(
+                mode="active", local_advisor="active", extensions={k: "active" for k in MODULES}
+            )
+        return TasteConfig.model_validate(config).model_dump(mode="json")
 
     def save_scientific_taste(self, payload):
         from ..research_taste import TasteConfig
@@ -298,7 +342,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
         # Each materialized study freezes its copy. Resuming uses its original launch record.
         if "scientific_taste" in payload:
             return payload["scientific_taste"]
-        if self.scientific_taste_path.is_file():
+        if self.scientific_taste_path.is_file() or self.research_version_path.is_file():
             return self.scientific_taste_default()
         return None
 
@@ -1902,7 +1946,10 @@ class Workspace(MachineWorkspace, ProjectCollections):
             ):
                 brief["machine_ids"] = project["continuation_draft"]["machine_ids"]
             prior = project.get("brief") or project.get("continuation_draft") or {}
-            policy = payload.get("completion_policy", prior.get("completion_policy", "answer"))
+            policy = payload.get(
+                "completion_policy",
+                prior.get("completion_policy", self.default_completion_policy()),
+            )
             if policy not in {"answer", "repair", "explore"}:
                 raise ValueError("Choose answer, repair or explore completion")
             brief["completion_policy"] = policy
@@ -2565,12 +2612,11 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     reasoning_effort=config.get("reasoning_effort") or None,
                     judge_reasoning_effort=payload.get("judge_reasoning_effort") or None,
                     director_enabled=payload.get("director_enabled", True),
-                    scientific_taste=self.launch_scientific_taste(payload),
+                    **self.research_launch_options(payload, brief["completion_policy"]),
                     allow_solver_development=payload.get(
                         "allow_solver_development", brief.get("allow_solver_development", True)
                     ),
                     provider_config=str(frozen) if config["backend"] == "builtin" else None,
-                    completion_policy=brief["completion_policy"],
                     max_wall_seconds=brief["hours"] * 3600,
                     max_command_seconds=600,
                     max_experiment_bytes=payload.get("max_experiment_bytes"),
@@ -2611,7 +2657,10 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     target = inputs / source.relative_to(directory / "files")
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(source, target)
-            put(root / "project-brief.json", brief)
+            put(
+                root / "project-brief.json",
+                brief | {"completion_policy": request.completion_policy},
+            )
             campaign = start_managed_campaign(plan)
             campaign.close()
             token = application.registry.register(root)
@@ -2619,6 +2668,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
                 campaign=token,
                 campaign_id=campaign_id,
                 question=brief["question"],
+                research_version=request.workflow_version,
                 parent_campaign=(project.get("continuation_draft") or {}).get("campaign"),
                 request_key=request_key,
                 path=str(root),
@@ -2628,6 +2678,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
             )
             saved = load(directory / "project.json")
             saved["studies"].append(record)
+            saved["brief"] = brief | {"completion_policy": request.completion_policy}
             saved.pop("continuation_draft", None)
             saved["brief_launched"] = token
             saved["updated_at"] = time.time()

@@ -120,6 +120,7 @@ def test_every_admin_mutation_is_rejected_even_without_ui(app):
     for route in (
         "install",
         "api-settings",
+        "research-version-settings",
         "save-machine",
         "register-tool",
         "upload",

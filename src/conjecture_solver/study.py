@@ -571,6 +571,13 @@ def main(argv=None):
     configure_parser(parser)
     args = parser.parse_args(argv)
     try:
+        import sys
+
+        from .workflow_versions import run_saved_original
+
+        original = run_saved_original(args.campaign, argv if argv is not None else sys.argv[1:])
+        if original is not None:
+            return original
         return run(args)
     except ValueError as error:
         parser.error(str(error))

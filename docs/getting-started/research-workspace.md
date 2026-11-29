@@ -29,6 +29,32 @@ The server binds to localhost. Closing the browser or web server leaves agent tu
 installations and autonomous studies running independently. Stop them with their
 project controls before shutting down the workstation when necessary.
 
+## Switch research versions
+
+Open **Settings → Research version** and select **Original v0.8.0** or
+**Enhanced**. The selection applies to new studies from the workspace, monitor,
+and micro-study tools. Each study records its engine, so resuming a study uses
+the version recorded at launch.
+
+Original v0.8.0 runs the upstream engine from commit
+`891d5875303ed22fd7496cf41c922bf60e9cc3ba`. Its source and original license are
+bundled in `src/conjecture_solver/original_workflow/v0.8.0.zip`, which allows
+installed wheels and offline copies to use the original engine. The launcher
+extracts it into the user's cache and runs its supervisor and worker processes
+with that source path.
+
+Enhanced uses the current Harness, evidence handling, advisor review, and
+autonomous exploration. Selecting it for the first time activates the enhancement
+defaults when no custom Harness configuration has been saved. Saved module and
+advisor preferences remain available when returning to Enhanced. Qwen3.5-9B
+step16 supplies optional advice for the main model to review. Its inference
+service and model weights require a separate local installation.
+
+After explicitly selecting Enhanced, new briefs default to autonomous exploration.
+Existing briefs keep their selected completion policy. Original supports answer
+and repair completion. A saved exploration brief runs with answer completion in
+Original and recovers its exploration selection when returning to Enhanced.
+
 ## Choose an agent in your conversation
 
 Use the **Agent**, **Model**, and **Reasoning effort** selectors on Overview or in

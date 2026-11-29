@@ -66,6 +66,11 @@
   margin: 0; color: var(--text); font-size: 14px; font-weight: 500;
 }
 .settings-row > select { width: auto; min-width: 220px; max-width: 55%; margin: 0; }
+#research-version-setting[hidden] { display: none; }
+#research-version-help { margin: 4px 0 0; }
+.version-options { display: flex; flex-wrap: wrap; gap: 6px 12px; flex-shrink: 0; }
+.version-options label { display: inline-flex; align-items: center; gap: 5px; margin: 0; cursor: pointer; }
+.version-options input { width: auto; margin: 0; }
 .settings-row-value {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px;
 }

@@ -9,6 +9,7 @@ const controlReady = new Promise((resolve, reject) => {
 });
 controlReady.catch(() => {});
 let savingScientificTaste = false;
+let savingResearchVersion = false;
 const state = {
   token: "",
   settings: {},
@@ -25,6 +26,7 @@ const state = {
   readonly: false,
   hosting: null,
   briefDirty: false,
+  briefPolicy: null,
   explorationDraft: null,
   messageRevision: "",
   studyRevision: "",
@@ -615,9 +617,9 @@ function renderProject(force = false) {
   const preparing = !pendingBrief && !p.brief_launched;
   $("study-preparation").hidden = !preparing;
   $("prepared-brief").hidden = !pendingBrief;
-  const draftingExploration = !hosted && state.explorationDraft === p.id && !p.brief_launched;
+  const draftingExploration = explorationAvailable() && state.explorationDraft === p.id && !p.brief_launched;
   $("brief-editor").hidden = !pendingBrief && !draftingExploration;
-  $("prepare-exploration").hidden = hosted || draftingExploration;
+  $("prepare-exploration").hidden = !explorationAvailable() || draftingExploration;
   $("prepare-exploration").disabled = p.running || state.readonly;
   $("new-study").hidden = !p.studies.length || preparing || !!pendingBrief;
   $("new-study").disabled = p.running || state.readonly;
@@ -627,6 +629,7 @@ function renderProject(force = false) {
   SimjectureI18n.bindText($("study-stage"), () => pendingBrief ? SimjectureI18n.t("ui.proposal-ready-review-the-brief-below-then-start-the-study") : (preparing ? (p.running ? SimjectureI18n.t("ui.preparing-with-your-agent-continue-the-conversation-to-answer-its-qu") : SimjectureI18n.t("ui.plan-a-study-with-your-agent-you-review-the-brief-before-anything-ru")) : SimjectureI18n.t("ui.your-studies-are-below-when-one-finishes-your-agent-explains-its-rep")));
   if (p.brief) {
     const b = p.brief;
+    const completionPolicy = p.brief_launched ? b.completion_policy : effectiveBriefPolicy(b.completion_policy);
     SimjectureI18n.content($("prepared-question"), b.question);
     SimjectureI18n.bindText($("prepared-heading"), () => p.continuation_draft ? SimjectureI18n.t("ui.continuation-proposal") : SimjectureI18n.t("ui.step-2-of-2-review-and-start"));
     $("prepared-details").replaceChildren();
@@ -650,7 +653,7 @@ function renderProject(force = false) {
         : SimjectureI18n.t("ui.use-supplied-solver-implementations-experiment-and-analysis-scripts-"))],
       [
         SimjectureI18n.message("ui.completion"),
-        SimjectureI18n.live(() => b.completion_policy === "explore" ? SimjectureI18n.t("workspace.explore.deliver") : b.completion_policy === "answer"
+        SimjectureI18n.live(() => completionPolicy === "explore" ? SimjectureI18n.t("workspace.explore.deliver") : completionPolicy === "answer"
           ? SimjectureI18n.t("ui.an-independently-reviewed-answer-including-a-negative-result")
           : SimjectureI18n.t("ui.a-supported-claim-or-independently-tested-repair")),
       ],
@@ -892,8 +895,7 @@ function renderProject(force = false) {
     $("brief-criteria").value = b.success_criteria || "";
     $("brief-constraints").value = b.constraints || "";
     $("brief-hours").value = b.hours ?? 1;
-    $("brief-policy").value = b.completion_policy || "answer";
-    renderExplorationBrief();
+    state.briefPolicy = b.completion_policy || null;
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
     window.SimjectureI18n.text($("solver-development-help"), hosted
@@ -906,6 +908,8 @@ function renderProject(force = false) {
     )
       $("study-tools").value = selectedTools;
   }
+  $("brief-policy").value = effectiveBriefPolicy(state.briefPolicy);
+  renderExplorationBrief();
 }
 async function send() {
   const input = $("chat-input");
@@ -1905,7 +1909,7 @@ function briefPayload() {
     success_criteria: $("brief-criteria").value,
     constraints: $("brief-constraints").value,
     hours: Number($("brief-hours").value),
-    completion_policy: $("brief-policy").value,
+    completion_policy: state.briefPolicy || $("brief-policy").value,
     allow_solver_development: $("solver-development").checked,
     capability_directory: $("study-tools").value,
     machine_ids: [...$("study-machines").selectedOptions].map(o=>o.value).filter(Boolean),
@@ -2216,7 +2220,6 @@ async function boot() {
   state.settings = data.settings;
   if(!hosted) {
     renderAccount();
-    $("brief-policy").querySelector('option[value="explore"]').hidden = false;
   }
   if(hosted){
     state.hosting=data.hosting;renderHosting();
@@ -2307,6 +2310,7 @@ async function boot() {
   executionWarning();
   state.projects = data.projects;
   state.readonly = !data.allow_mutations;
+  renderResearchVersion();
   if (!hosted) restoreScientificTaste();
   globalThis.WorkspaceProjects?.init(data);
   globalThis.WorkspaceKnowledge?.init(data);
@@ -2399,6 +2403,44 @@ function scientificTasteDraft() {
   draft.local_advisor = $("settings-local-advisor").value;
   return draft;
 }
+function explorationAvailable() {
+  return !hosted && state.settings.research_version !== "original";
+}
+function effectiveBriefPolicy(saved) {
+  const policy = saved || state.settings.default_completion_policy || "answer";
+  return policy === "explore" && !explorationAvailable() ? "answer" : policy;
+}
+function renderResearchVersion() {
+  const setting = $("research-version-setting");
+  setting.hidden = hosted || !state.settings.research_version;
+  for (const radio of setting.querySelectorAll("input")) {
+    radio.checked = radio.value === state.settings.research_version;
+    radio.disabled = setting.hidden || state.readonly || savingResearchVersion || savingScientificTaste;
+  }
+  const explore = $("brief-policy").querySelector('option[value="explore"]');
+  if (explore) explore.hidden = explore.disabled = !explorationAvailable();
+}
+for (const radio of $("research-version-setting").querySelectorAll("input")) {
+  radio.onclick = async () => {
+    if (radio.disabled) return;
+    savingResearchVersion = true;
+    renderResearchVersion();
+    $("scientific-taste-fields").disabled = true;
+    try {
+      const saved = await api("research-version-settings", {research_version: radio.value});
+      Object.assign(state.settings, saved);
+      state.launchKey = null;
+      restoreScientificTaste();
+      renderProject();
+    } catch (error) {
+      toast(error.message, true);
+    } finally {
+      savingResearchVersion = false;
+      renderResearchVersion();
+      $("scientific-taste-fields").disabled = state.readonly || !explorationAvailable();
+    }
+  };
+}
 function validateScientificTaste(config) {
   const invalid = ScientificHarness.needsBaseSelection(config);
   const selection = $("settings-taste-modules");
@@ -2415,8 +2457,8 @@ function validateScientificTaste(config) {
 }
 function restoreScientificTaste() {
   const saved = state.settings.scientific_taste;
-  $("scientific-taste-settings").hidden = hosted || !saved;
-  if (hosted || !saved) return;
+  $("scientific-taste-settings").hidden = !explorationAvailable() || !saved;
+  if ($("scientific-taste-settings").hidden) return;
   ScientificHarness.restore(saved, $("settings-taste-mode"), $("settings-taste-modules"), $("settings-harness"));
   $("settings-local-advisor").value = saved.local_advisor ?? "off";
   validateScientificTaste(scientificTasteDraft());
@@ -2430,13 +2472,14 @@ $("scientific-taste-fields").onchange = () => {
 };
 $("scientific-taste-settings").onsubmit = async (event) => {
   event.preventDefault();
-  if (hosted || state.readonly || savingScientificTaste || !state.settings.scientific_taste) return;
+  if (!explorationAvailable() || state.readonly || savingResearchVersion || savingScientificTaste || !state.settings.scientific_taste) return;
   const config = scientificTasteDraft();
   if (!validateScientificTaste(config)) {
     $("settings-taste-modules").focus();
     return;
   }
   savingScientificTaste = true;
+  renderResearchVersion();
   $("scientific-taste-fields").disabled = true;
   SimjectureI18n.content($("scientific-taste-result"), "");
   try {
@@ -2448,6 +2491,7 @@ $("scientific-taste-settings").onsubmit = async (event) => {
     SimjectureI18n.text($("scientific-taste-result"), "harness.settingsError", {p0: error.message});
   } finally {
     savingScientificTaste = false;
+    renderResearchVersion();
     $("scientific-taste-fields").disabled = state.readonly;
   }
 };
@@ -2599,7 +2643,7 @@ $("new-study").onclick = () =>
     });
   });
 function renderExplorationBrief() {
-  const exploring = !hosted && $("brief-policy").value === "explore";
+  const exploring = explorationAvailable() && $("brief-policy").value === "explore";
   const labels = [
     ["brief-question", "workspace.explore.direction", "ui.question-or-claim-to-test"],
     ["brief-criteria", "workspace.explore.criteria", "ui.what-evidence-would-answer-it"],
@@ -2614,13 +2658,16 @@ function renderExplorationBrief() {
     ? SimjectureI18n.t("workspace.explore.criterionHint") : SimjectureI18n.t("ui.measurements-comparison-counterexample-and-validation-requirements"));
   SimjectureI18n.text($("brief-lifetime-help"), exploring ? "workspace.explore.help" : "workspace.studyLifetimeHelp");
 }
-$("brief-policy").addEventListener("change", renderExplorationBrief);
+$("brief-policy").addEventListener("change", () => {
+  state.briefPolicy = $("brief-policy").value;
+  renderExplorationBrief();
+});
 $("prepare-exploration").onclick = () => {
-  if (hosted || state.readonly || !state.project || state.project.running) return;
+  if (!explorationAvailable() || state.readonly || !state.project || state.project.running) return;
   state.explorationDraft = state.project.id;
   state.briefDirty = true;
   state.launchKey = null;
-  $("brief-policy").value = "explore";
+  state.briefPolicy = "explore";
   renderProject();
   renderExplorationBrief();
   $("brief-editor").open = true;
@@ -2942,7 +2989,7 @@ async function openResearchAction(campaign, kind, direction = null) {
   }
   const policy = el("select");
   const constraints = el("textarea");
-  if (continuing && !hosted) {
+  if (continuing && explorationAvailable()) {
     policy.id = "continue-policy";
     policy.append(SimjectureI18n.text(new Option("", "answer"), "workspace.explore.followup"),
       SimjectureI18n.text(new Option("", "explore"), "workspace.explore.option"));
@@ -2989,7 +3036,7 @@ async function openResearchAction(campaign, kind, direction = null) {
     try {
       if (continuing) {
         const result = await api("prepare-continuation", {campaign, project,
-          ...(continuing && !hosted ? {completion_policy: policy.value, constraints: constraints.value} : {}),
+          ...(explorationAvailable() ? {completion_policy: policy.value, constraints: constraints.value} : {}),
           approach, guidance: message.value, hours: Number(hours.value), files: selection.filter(([c]) => c.checked).map(([,p]) => p)});
         const stillHere = dialog.open && location.hash === route && state.projectRequest === projectRequest;
         dialog.close();

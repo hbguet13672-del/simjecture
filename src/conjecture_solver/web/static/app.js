@@ -178,6 +178,13 @@ async function initialize() {
     document.getElementById("launch-execution-backend").value = bootstrap.default_execution_backend || "bubblewrap";
     document.getElementById("launch-backend").value = bootstrap.default_backend || "codex-glm";
     document.getElementById("launch-model").value = bootstrap.default_model || "";
+    const policy = document.getElementById("launch-policy");
+    const explore = policy.querySelector('option[value="explore"]');
+    explore.hidden = explore.disabled = bootstrap.research_version === "original";
+    const defaultPolicy = bootstrap.default_completion_policy || "repair";
+    for (const option of policy.options) option.defaultSelected = option.value === defaultPolicy;
+    policy.value = defaultPolicy;
+    renderLaunchPolicy();
     updateLaunchRoute();
     document.querySelector('[name="capability_directory"]').value = bootstrap.default_capabilities || "";
     loadGraphPositions();
@@ -2098,8 +2105,7 @@ async function launchCampaign(event) {
     execution_backend: form.get("execution_backend") || "bubblewrap",
     capability_directory: form.get("capability_directory") || null,
     hypothesis: form.get("hypothesis"),
-    ...(form.get("completion_policy") && form.get("completion_policy") !== "repair"
-      ? {completion_policy: form.get("completion_policy")} : {}),
+    completion_policy: form.get("completion_policy") || "repair",
     instruction: form.get("instruction") || null,
     campaign_id: form.get("campaign_id") || null,
     max_wall_seconds: Number(form.get("max_wall_seconds")),
@@ -2271,6 +2277,12 @@ function artifactUrl(path) {
 }
 
 async function api(path, options = {}) {
+  const workspace = new URLSearchParams(location.search).get("workspace");
+  if (workspace) {
+    const scoped = new URL(path, location.href);
+    scoped.searchParams.set("workspace", workspace);
+    path = scoped.pathname + scoped.search;
+  }
   const headers = { Accept: "application/json" };
   const fetchOptions = { method: options.method || "GET", headers, cache: "no-store" };
   if (options.body !== undefined) {

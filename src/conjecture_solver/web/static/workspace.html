@@ -342,6 +342,16 @@
           <h1 class="settings-title" data-i18n="workspace.settings.nav">Settings</h1>
           <section class="settings-group" aria-labelledby="settings-general-title">
             <h2 id="settings-general-title" data-i18n="workspace.settings.general">General</h2>
+            <div id="research-version-setting" class="settings-row" hidden>
+              <div>
+                <span id="research-version-label" class="settings-row-label" data-i18n="workspace.settings.researchVersion">Research workflow</span>
+                <p id="research-version-help" class="field-help" data-i18n="workspace.settings.researchVersionHelp">Applies to new studies. The enhanced version uses the Harness and 9B advisor settings below.</p>
+              </div>
+              <div class="version-options" role="radiogroup" aria-labelledby="research-version-label" aria-describedby="research-version-help">
+                <label><input type="radio" name="research-version" value="original" disabled><span data-i18n="workspace.settings.originalVersion">Original v0.8.0</span></label>
+                <label><input type="radio" name="research-version" value="enhanced" disabled><span data-i18n="workspace.settings.enhancedVersion">Enhanced</span></label>
+              </div>
+            </div>
             <div class="settings-row">
               <label for="language-select" data-i18n="ui.interface-language">Interface language</label>
               <select id="language-select" data-language-select disabled><option value="en" lang="en">English</option></select>
@@ -362,7 +372,7 @@
               <div class="settings-row">
                 <label for="settings-taste-mode" data-i18n="harness.baseMode">Default mode for the ledger and experiment search</label>
                 <select id="settings-taste-mode">
-                  <option value="off" data-i18n="taste.off">Off (original workflow)</option>
+                  <option value="off" data-i18n="taste.off">Off</option>
                   <option value="shadow" data-i18n="taste.shadow">Shadow (isolated evaluation)</option>
                   <option value="active" data-i18n="taste.active">Active</option>
                 </select>

@@ -920,6 +920,12 @@ def main() -> int:
             parser.error(str(error))
     if args.command in {"study", "attention", "deployment"}:
         try:
+            if args.command == "study":
+                from .workflow_versions import run_saved_original
+
+                original = run_saved_original(args.campaign, sys.argv[2:])
+                if original is not None:
+                    return original
             return int(args.handler(args))
         except ValueError as error:
             parser.error(str(error))
