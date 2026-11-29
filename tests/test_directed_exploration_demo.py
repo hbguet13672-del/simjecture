@@ -15,7 +15,9 @@ def test_example_ranks_two_distinct_children_and_records_only_the_chosen_one(tmp
     assert {r["direction"] for r in before} == children.keys()
     assert len(children) == 2 and all(r["eligible"] for r in before)
     assert before[0]["direction"] == fork["selected"]
-    assert before[0]["value_per_second"] > before[1]["value_per_second"]
+    assert before[0]["detectability_ratio"] >= 1
+    assert before[1]["detectability_status"] == "unknown"
+    assert before[1]["marginal_value"] is None
     selected, deferred = children[fork["selected"]], children[fork["deferred"]]
     assert selected["basis_refs"] == deferred["basis_refs"] == [fork["parent_receipt"]]
     assert selected["evidence_refs"] == [fork["result_receipt"]]

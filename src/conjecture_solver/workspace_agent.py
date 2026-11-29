@@ -455,8 +455,11 @@ def agent_tools(
         emit("activity", state="working", label="Reading skill", detail=f"{name}/{path}")
         return json.dumps(resource)
 
+    scientific_source = root.name == "research" and (root.parent / "research.json").is_file()
+    source_page_bytes = 8192 if scientific_source else 64000
+
     @tool
-    def read_file(path: str, offset: int = 0, max_bytes: int = 64000) -> str:
+    def read_file(path: str, offset: int = 0, max_bytes: int = source_page_bytes) -> str:
         """Read a UTF-8 project file or list a directory.
 
         Args:
@@ -493,7 +496,8 @@ def agent_tools(
                 offset=offset,
                 next_offset=end if end < p.stat().st_size else None,
                 total_bytes=p.stat().st_size,
-            )
+            ),
+            ensure_ascii=False,
         )
 
     @tool
@@ -737,7 +741,7 @@ def agent_tools(
             if action == "measure":
                 if set(inputs) != {"experiment", "metrics"}:
                     raise ValueError("Provide experiment and metrics for this measurement")
-                return json.dumps(lab.compare([inputs["experiment"]], inputs["metrics"]))
+                return json.dumps(lab.measure(inputs["experiment"], inputs["metrics"]))
             if action == "schema" and set(inputs) == {"action"}:
                 schema = lab.explore("schema")["actions"]
                 if inputs["action"] not in schema:
@@ -748,7 +752,8 @@ def agent_tools(
         @tool
         def run_direction_probe(
             direction: str, source: str, args: list[str], outputs: list[str], timeout: float,
-            inputs: list[str] | None = None,
+            inputs: list[str] | None = None, measurements: dict | None = None,
+            capability: str | None = None, stage: str = "evidence", method: str | None = None,
         ) -> str:
             """Run an existing study program under the active direction. Returns a native receipt.
 
@@ -760,6 +765,11 @@ def agent_tools(
                 timeout: Wall seconds allowed for this execution.
                 inputs: Study-relative data and support files read by the program. Each is
                     snapshotted and copied into the isolated experiment working directory.
+                capability: Registered instrument name for this program, when needed.
+                stage: Use exploration for method development or evidence for a qualified test.
+                method: Approved method ID for evidence when the instrument requires qualification.
+                measurements: Additional named measurements, mapped to [output, JSON field].
+                    Metrics registered on the direction are included automatically.
             """
             tree = lab.explore("tree")
             if tree["active"] != direction or not tree["plan"]:
@@ -774,6 +784,8 @@ def agent_tools(
                 timeout=timeout,
                 plan=tree["plan"],
                 commitment=claim if claim != "root" else None,
+                measurements=measurements,
+                capability=capability, stage=stage, method=method,
             )
             return json.dumps(result, ensure_ascii=False)
 
@@ -1352,7 +1364,8 @@ def run_agent(
         raise ValueError("Independent reviewers cannot resume a worker session")
     deadline = time.time() + wall_seconds if wall_seconds is not None else float("inf")
     exploring = not judge and _exploring_worker(root, project, workspace)
-    native_tools = exploring or (judge and review_root is not None) or (
+    study_worker = not judge and session_dir is not None and project is None and workspace is None
+    native_tools = study_worker or exploring or (judge and review_root is not None) or (
         not judge
         and (
             "deepseek" in (model or config["model"]).lower()
@@ -1475,7 +1488,7 @@ def run_agent(
     if exploring:
         llm.context_page_root = root
         llm.context_pages = {}
-    if session_dir is not None and project is None and workspace is None:
+    if study_worker:
         from .local_advisor import WorkerAdvisor
 
         llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit, study_turn=study_turn)
@@ -1509,17 +1522,16 @@ def run_agent(
                 output_tokens=step.token_usage.output_tokens,
             )
 
+    available_tools = agent_tools(
+        root, deadline, project, workspace, turn_dir=turn_dir, swarm_dir=swarm_dir,
+        swarm_member=swarm_member, swarm_role=swarm_role,
+    )
+    if getattr(llm, "local_advisor", None) and llm.local_advisor.mode == "active":
+        from .local_advisor import review_tool
+
+        available_tools.append(review_tool())
     agent = ToolCallingAgent(
-        tools=agent_tools(
-            root,
-            deadline,
-            project,
-            workspace,
-            turn_dir=turn_dir,
-            swarm_dir=swarm_dir,
-            swarm_member=swarm_member,
-            swarm_role=swarm_role,
-        ),
+        tools=available_tools,
         model=llm,
         max_steps=action_limit or sys.maxsize,
         return_full_result=True,
@@ -1564,6 +1576,16 @@ def run_agent(
     session_config = {**config, "model": model or config["model"]}
     session = load_session(session_root, session_config) if session_root is not None else {}
     history = session.get("history", [])
+    if study_worker and history and (root.parent / "research.json").is_file():
+        # The new task includes the current scientific brief. Page only oversized observations
+        # from the preceding turn, identically for the strong model and its optional advisor.
+        from .workspace_protocol import native_messages, page_tool_observations
+
+        llm.context_page_root = root
+        llm.context_pages = {}
+        count = page_tool_observations(root, native_messages(history), llm.context_pages)
+        if count:
+            emit("context_recovery", phase="resumed_research", paged_tool_results=count)
     llm.conversation_history = history
     llm.reasoning_records = session.get("reasoning_records", [])
     llm.reasoning_messages = session.get("reasoning_messages", {})

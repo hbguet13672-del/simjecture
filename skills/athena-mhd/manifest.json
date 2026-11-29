@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "name": "athena-mhd",
+  "version": "0.1.0",
+  "description": "Run and adapt native Princeton Athena C magnetohydrodynamics simulations",
+  "entrypoint": "SKILL.md",
+  "capability_names": [
+    "athena-mhd-bb328f4",
+    "athena-mhd-bb328f4-r2"
+  ]
+}

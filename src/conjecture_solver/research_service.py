@@ -643,6 +643,14 @@ class ResearchService(
             )
             if workspace_limit < sum(sizes) + 1024**2:
                 raise ValueError("Insufficient study storage reservation; await active experiments")
+            direction = self.direction_plans().get(plan) if plan else None
+            direction_fields = {}
+            if direction:
+                direction_fields = self.experiment_measurements(
+                    dict(outputs=outputs, measurements=measurements or {}), direction, {}
+                )
+                for name, field in direction_fields.items():
+                    validate_measurements({name: field}, outputs)
             if resources is not None:
                 from .execution_pool import job_identifier, reserve_worker
 
@@ -677,6 +685,10 @@ class ResearchService(
                 **identity,
                 **({"machine": selected_machine} if selected_machine else {}),
             )
+            if direction:
+                record["research_direction"] = direction["id"]
+                if direction_fields:
+                    record["measurements"] = direction_fields
             taste_context = self.taste_execution_context(record)
             if taste_context is not None:
                 record["scientific_taste"] = taste_context
@@ -1451,6 +1463,9 @@ class Lab:
 
     def compare(self, experiments, metrics):
         return self._service.compare(experiments, metrics)
+
+    def measure(self, experiment, metrics):
+        return self._service.measure(experiment, metrics)
 
     def explore(self, operation="tree", payload=None, **kwargs):
         return self._service.explore(operation, payload, **kwargs)

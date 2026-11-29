@@ -209,11 +209,44 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
                 yield from super().process_tool_calls(chat_message, memory_step)
                 return
             calls = json.loads(chat_message.model_dump_json()).get("tool_calls") or []
+            advisor = getattr(self.model, "local_advisor", None)
+            review = None
+            if advisor and advisor.mode == "active":
+                try:
+                    review = advisor.review_batch(calls)
+                except ValueError as error:
+                    # Report a blocked native batch without dispatching any tool, even final_answer.
+                    reason = f"No action executed. {error}"
+                    advisor.emit("local_advisor_review_blocked", reason=str(error),
+                                 action_call_ids=[c["id"] for c in calls])
+                    memory_step.tool_calls = []
+                    memory_step.observations = reason
+                    memory_step.native_receipts = [
+                        {"role": "assistant", "content": chat_message.content, "tool_calls": calls},
+                        *[{"role": "tool", "tool_call_id": c["id"], "content": reason} for c in calls],
+                    ]
+                    return
             outputs = {}
             try:
                 for event in super().process_tool_calls(chat_message, memory_step):
                     if isinstance(event, ToolOutput):
                         outputs[event.id] = event.observation
+                        if review and event.id in review["action_call_ids"]:
+                            observation = str(event.observation)
+                            try:
+                                result = json.loads(observation)
+                            except ValueError:
+                                result = {}
+                            result = result if isinstance(result, dict) else {}
+                            advisor.emit(
+                                "local_advisor_followup_action",
+                                advice_id=review["advice_id"],
+                                review_call_id=review["review_call_id"],
+                                call_id=event.id,
+                                tool=event.tool_call.name,
+                                observation_sha256=hashlib.sha256(observation.encode()).hexdigest(),
+                                experiment=result.get("id") if str(result.get("id", "")).startswith("exp_") else None,
+                            )
                     yield event
             finally:
                 if calls:

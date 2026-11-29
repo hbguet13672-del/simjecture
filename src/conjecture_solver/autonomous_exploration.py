@@ -14,8 +14,10 @@ from pydantic import Field, model_validator
 
 from .harness_progress import _reviewed
 from .research_continuation import steering
+from .research_experiment_search import DEFAULT_TIE_TOLERANCE, order_by_scientific_value
 from .research_finalization import execution_deadline, report_status
 from .research_harness import Journal, digest
+from .research_experiment_search import Prediction
 from .research_issues import Identifier, TasteModel, Text
 from .research_notebook import ResearchNote
 
@@ -50,6 +52,12 @@ class DiscriminationTest(TasteModel):
     opposite_decisions: Text
 
 
+class MeasurementDefinition(TasteModel):
+    unit: Text
+    definition: Text
+    uncertainty: Text | None = None
+
+
 class Direction(TasteModel):
     id: Identifier
     parent: Identifier = "root"
@@ -67,6 +75,14 @@ class Direction(TasteModel):
             max_length=12, description="Optional prospective metric aliases to [output, JSON path]"
         ),
     ] = Field(default_factory=dict)
+    measurement_definitions: dict[Identifier, MeasurementDefinition] = Field(
+        default_factory=dict, max_length=12
+    )
+    predictions: list[Prediction] = Field(
+        default_factory=list, max_length=16,
+        description="Optional quantitative rival predictions using named prospective metrics.",
+    )
+    issue_id: Identifier | None = None
     outcomes: Annotated[dict[Identifier, Outcome], Field(min_length=2, max_length=8)]
     distinctness: Text
     goal_link: Text
@@ -82,6 +98,13 @@ class Direction(TasteModel):
 
     @model_validator(mode="after")
     def meaningful_branches(self):
+        if set(self.measurement_definitions) - self.metrics.keys():
+            raise ValueError("Define units and uncertainty for a declared metric")
+        if any(p.metric is not None and p.metric not in self.metrics for p in self.predictions):
+            raise ValueError("Rival prediction bounds must use named prospective metrics")
+        groups = [(p.mechanism, p.metric, p.conditions) for p in self.predictions]
+        if len(set(groups)) != len(groups):
+            raise ValueError("Duplicate prediction for the same mechanism, metric and conditions")
         if self.id == "root" or self.id == self.parent:
             raise ValueError("A direction needs a fresh ID distinct from its parent")
         if not math.isclose(
@@ -372,14 +395,10 @@ def _rank(service, state):
             if resolution
             else None
         )
-        detectability = min(1.0, ratio) if ratio is not None else 1.0
-        adjusted = (
-            gain
-            * row["decision_relevance"]
-            * detectability
-            * (1 - overlap)
-            / (1 + spent[row["id"]])
-        )
+        # Similar descriptions are common for controlled contrasts and replications.
+        # A lexical overlap is useful to the investigator but cannot quantify information loss.
+        potential = gain * row["decision_relevance"]
+        adjusted = potential * min(1.0, ratio) if ratio is not None else None
         reason = None
         if row["status"] in {"closed", "blocked"} or (
             row["status"] == "paused" and not row.get("suspended_by_selection")
@@ -393,32 +412,44 @@ def _rank(service, state):
             reason = "terminal receipt available; reflect before designing a new test"
         elif cost > remaining:
             reason = "estimated cost exceeds remaining experiment time"
-        elif adjusted <= 1e-12:
+        elif potential <= 1e-12 or (adjusted is not None and adjusted <= 1e-12):
             reason = "no forecast marginal scientific information"
         ranking.append(
             dict(
                 direction=row["id"],
                 expected_value=gain,
                 marginal_value=adjusted,
+                potential_value=potential,
+                detectability_status="forecast" if ratio is not None else "unknown",
+                marginal_value_bounds=[0.0, potential] if adjusted is None else [adjusted, adjusted],
                 overlap_with_tested=overlap,
                 decision_relevance=row["decision_relevance"],
                 detectability_ratio=ratio,
                 estimated_seconds=cost,
                 fits=cost <= remaining,
-                value_per_second=adjusted / cost,
+                value_per_second=adjusted / cost if adjusted is not None else None,
                 eligible=reason is None,
                 reason=reason,
             )
         )
-    ranking.sort(
-        key=lambda r: (
-            not r["eligible"],
-            -r["value_per_second"],
-            r["estimated_seconds"],
-            r["direction"],
-        )
+    tolerance = service.manifest.get("scientific_taste", {}).get(
+        "tie_tolerance", DEFAULT_TIE_TOLERANCE
     )
-    return ranking, remaining
+    # Keep the qualification queue selectable when resolving power is unknown. Such a
+    # test cannot outrank a measured alternative merely by leaving resolution blank.
+    order = []
+    for eligible in (True, False):
+        for known in (True, False):
+            group = [
+                r for r in ranking
+                if r["eligible"] == eligible and (r["marginal_value"] is not None) == known
+            ]
+            field = "marginal_value" if known else "potential_value"
+            order.extend(order_by_scientific_value(
+                group, tolerance, score=lambda r: r[field],
+                cost=lambda r: (r["estimated_seconds"], r["direction"]),
+            ))
+    return order, remaining
 
 
 def _propose(service, state, spec):
@@ -544,7 +575,8 @@ def _select(service, state, spec):
         and entry["reason"].startswith("requires a Director")
     )
     if entry is None or not (
-        entry["eligible"] or authorizing and entry["fits"] and entry["marginal_value"] > 1e-12
+        entry["eligible"] or authorizing and entry["fits"] and entry["potential_value"] > 1e-12
+        and entry["marginal_value"] != 0
     ):
         raise ValueError("No eligible direction for this selection")
     node = _direction(state, chosen)
@@ -574,18 +606,50 @@ def _select(service, state, spec):
         ):
             raise ValueError("Director replan must identify this direction after its proposal")
         node["director_ref"] = spec.director_ref
+    taste = service._taste_load() if service.taste_config().mode == "active" else None
+    issue = node.get("issue_id")
+    if issue and (not taste or issue not in taste["issues"]
+                  or taste["issues"][issue]["claim_id"] != spec.claim_id):
+        raise ValueError("The named issue must exist and refer to this scientific claim")
+    matching_plan = spec.plan
+    if taste and not matching_plan and not node["plan"]:
+        occupied = {r.get("plan") for r in service._all("experiments")}
+        occupied.update(n.get("plan") for n in state["directions"].values())
+        candidates = [
+            (search, candidate)
+            for search in taste["searches"].values()
+            if (not issue or search["target"] == issue)
+            and (search["plan"] is None or search["plan"] not in occupied)
+            and service._taste_target(taste, search["target"]) == spec.claim_id
+            for candidate in search["candidates"]
+            if search["selected"] in (None, candidate["candidate_id"])
+            and candidate["operation"].strip() == node["test"].strip()
+            and (search["selected"] or service._taste_search_current(
+                taste, search, candidate_id=candidate["candidate_id"]
+            ) and any(r["candidate"] == candidate["candidate_id"] and r["eligible"]
+                      for r in search["ranking"]))
+        ]
+        # Only a unique exact prospective operation can authorize automatic plan reuse.
+        if len(candidates) == 1:
+            search, candidate = candidates[0]
+            if not search["selected"]:
+                service._taste_select(taste, dict(
+                    search=search["search_id"], candidate=candidate["candidate_id"], reason=spec.reason
+                ))
+                service._taste_save(taste)
+            matching_plan = search["plan"]
     previous = state["active"]
     if node["plan"]:
         note = service._read("notebook", node["plan"])
-    elif spec.plan:
-        note = service._read("notebook", spec.plan)
-        if _norm(note["statement"]) != _norm(node["test"]):
+    elif matching_plan:
+        note = service._read("notebook", matching_plan)
+        if note["statement"].strip() != node["test"].strip():
             raise ValueError("The existing next_test must specify the prospectively proposed test")
         if note["kind"] != "next_test" or note["claim"] != spec.claim_id:
             raise ValueError("Existing plan must be a next_test note on this claim")
-        if any(r.get("plan") == spec.plan for r in service._all("experiments")):
+        if any(r.get("plan") == matching_plan for r in service._all("experiments")):
             raise ValueError("An existing experiment already uses this plan")
-        if any(n.get("plan") == spec.plan for n in state["directions"].values()):
+        if any(n.get("plan") == matching_plan for n in state["directions"].values()):
             raise ValueError("Existing plan already belongs to a direction")
     else:
         note = ResearchNote(
@@ -597,6 +661,14 @@ def _select(service, state, spec):
             estimated_seconds=node["estimated_seconds"],
         )
         note = service._save_note(dict(note.model_dump(mode="json"), evidence_bindings={}))
+    if taste:
+        search = next((r for r in taste["searches"].values() if r.get("plan") == note["id"]), None)
+        if search:
+            if issue and search["target"] != issue:
+                raise ValueError("Existing plan targets a different scientific issue")
+            node.update(search_id=search["search_id"], candidate_id=search["selected"])
+            if search["target"] in taste["issues"]:
+                node["issue_id"] = search["target"]
     if previous and previous != chosen and state["directions"][previous]["status"] == "active":
         state["directions"][previous].update(status="paused", suspended_by_selection=True)
     now = time.time()
@@ -621,6 +693,8 @@ def _select(service, state, spec):
                         "eligible",
                         "reason",
                         "marginal_value",
+                        "potential_value",
+                        "detectability_status",
                         "estimated_seconds",
                         "value_per_second",
                     )
@@ -688,15 +762,17 @@ def _refresh(service, state):
     review_rows = {r["id"]: r for r in service._all("reviews")}
     approved, latest, _ = _reviewed(service, review_rows, receipts)
     plans = {n["plan"]: n for n in state["directions"].values() if n["plan"]}
+    annotations = service.measurement_annotations()
     evidence, reviews, pending = {}, {}, []
     pending_directions = set()
     for experiment, receipt in receipts.items():
         node = plans.get(receipt.get("plan"))
-        diagnostic = receipt.get("stage") == "exploration" and receipt.get("purpose") == "diagnostic"
+        diagnostic = receipt.get("stage") == "exploration"
         if (
             node is None
             or receipt["created_at"] < node["selected_at"]
             or (not diagnostic and (receipt.get("commitment") or "root") != node["claim_id"])
+            or receipt.get("research_direction") not in (None, node["id"])
         ):
             continue
         if receipt["status"] in {"queued", "running"}:
@@ -713,16 +789,17 @@ def _refresh(service, state):
                     service._taste_evidence([experiment], qualified=True, claim="root")
                 if not receipt.get("artifacts"):
                     raise ValueError("No recorded output artifacts")
-                declared = dict(receipt.get("measurements", {}))
-                prospective = node.get("metrics", {})
-                if any(k in declared and declared[k] != v for k, v in prospective.items()):
-                    raise ValueError("Receipt redefines a prospective directional metric")
-                declared.update(prospective)
+                declared = service.experiment_measurements(
+                    receipt, node, annotations.get(experiment, {})
+                )
+                if not declared and node.get("metrics"):
+                    raise ValueError("This execution produced none of the proposed observables")
                 if declared:
-                    cells = service.compare([experiment], declared)["rows"][0]["metrics"]
-                    if any(c["status"] != "available" for c in cells.values()):
-                        raise ValueError("Specified observation is unavailable")
-                    metrics = {name: c["value"] for name, c in cells.items()}
+                    cells = service.measurement_cells(experiment, declared)
+                    metrics = {name: cell["value"] for name, cell in cells.items()
+                               if cell["status"] == "available"}
+                    if not metrics:
+                        raise ValueError("Specified observations are unavailable")
                 if diagnostic:
                     if not metrics:
                         raise ValueError("Diagnostic has no verified metric")
@@ -1208,8 +1285,8 @@ def apply_handoff_assessment(service, director_id, packet):
 
 
 def _handoff_requirements(state, ranking, remaining):
-    # A forecast alone does not establish an actionable alternative to delivery. Use an
-    # affordable discriminating test selected for execution or grounded in recorded work.
+    # An unselected contrast can still be feasible. Keep explicit opposing decisions
+    # with a resolvable predicted effect available to the handoff Director.
     directions = []
     for candidate in ranking:
         if not candidate["eligible"]:
@@ -1218,15 +1295,28 @@ def _handoff_requirements(state, ranking, remaining):
         if ratio is not None and ratio < 1:
             continue
         node = state["directions"][candidate["direction"]]
-        if node["plan"] or node["evidence_refs"] or node["guidance_refs"]:
+        resolved_contrast = ratio is not None and ratio >= 1 and node.get("discrimination_test")
+        if node["plan"] or node["evidence_refs"] or node["guidance_refs"] or resolved_contrast:
             directions.append(node["id"])
+    # An independent request for a discriminating test can precede a worker proposal.
+    # Stop resurfacing it when a direction citing the request has produced a checked receipt.
+    addressed = {
+        ref for receipt in state["evidence"].values()
+        if receipt["status"] in {"checked_observation", "checked_diagnostic"}
+        for ref in state["directions"][receipt["direction"]]["evidence_refs"]
+    }
+    untested_reviews = [
+        rid for rid, feedback in state.get("review_feedback", {}).items()
+        if rid not in addressed and feedback.get("next_test") and feedback.get("evidence_gaps")
+    ]
     prior = state.get("handoff_request") or {}
     return dict(
         required=bool(
             not state["handoff"] and remaining > 0
-            and (directions or prior.get("status") in {"pending", "continue"})
+            and (directions or untested_reviews or prior.get("status") in {"pending", "continue"})
         ),
         directions=directions,
+        untested_review_refs=untested_reviews,
         review_refs=sorted(state.get("review_feedback", {})),
         pending_review_refs=state.get("pending_reviews", []),
     )
@@ -1275,7 +1365,9 @@ def _tree(service, state, revision):
     elif recommended:
         phase, reason = (
             "investigate",
-            "Eligible direction with highest forecast decision value per second",
+            "Compare resolving power and scientific value. Cost breaks near ties."
+            if by_id[recommended]["marginal_value"] is not None
+            else "Resolving power is unknown. Estimate it for the most valuable feasible candidate.",
         )
     elif requirements["pending_review_refs"]:
         phase, reason = (
@@ -1356,7 +1448,7 @@ def _tree(service, state, revision):
                 review_refs=reviews,
                 observations=[state["evidence"][e] for e in refs],
                 reviews=[state["reviews"][r] for r in reviews],
-                priority=by_id[node["id"]]["value_per_second"],
+                priority=by_id[node["id"]]["marginal_value"],
             )
         )
         data["edges"].append(dict(source=node["parent"], target=node["id"], kind="direction"))

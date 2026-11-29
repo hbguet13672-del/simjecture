@@ -71,7 +71,12 @@ def test_worker_advice_preserves_full_request(monkeypatch, mode, capacity, text,
     else:
         assert result is original
     assert ("/v1/chat/completions" in routes) == (status != "context_limit")
-    assert advisor.prepare(original, "next") is original and len(events) == 1
+    next_request = advisor.prepare(original, "next")
+    if status == "active":
+        assert "test-id" in next_request["messages"][-1]["content"]
+    else:
+        assert next_request is original
+    assert len(events) == 1
 
 
 def test_off_and_outage_leave_worker_available(tmp_path, monkeypatch):
@@ -89,6 +94,12 @@ def test_off_and_outage_leave_worker_available(tmp_path, monkeypatch):
 
     monkeypatch.setattr(local.local_http, "open", offline)
     current = {"messages": [{"role": "user", "content": "Question"}]}
+    assert advisor.prepare(current, "initial") is current and not events
+    current["messages"].extend([
+        {"role": "assistant", "tool_calls": [{"id": "read", "function": {
+            "name": "read_file", "arguments": {"path": "measurements.csv"}}}]},
+        {"role": "tool", "tool_call_id": "read", "content": "seconds,mm\n0,2.5"},
+    ])
     assert advisor.prepare(current, "test") is current
     assert events[0]["status"] == "unavailable" and "advice" not in events[0]
 

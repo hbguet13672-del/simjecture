@@ -11,15 +11,22 @@ class ReportService:
     def report_record_identity(self):
         from .research_service import sha
 
-        return {
+        records = {
             kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
             for kind in ("experiments", "methods", "reviews", "commitments")
         }
+
+        annotations = [(n["id"], n["measured_fields"]) for n in self._all("notebook")
+                       if n.get("measured_fields")]
+        if annotations:
+            records["inspected_measurements"] = [list(pair) for pair in sorted(annotations)]
+        return records
 
     def exploration_report_current(self, packet):
         """Bind bounded completion to the delivered work, live receipts and operator guidance."""
         from .autonomous_exploration import pending_exploration_interventions
         from .research_continuation import steering
+        from .research_service import fingerprint
         from .research_finalization import execution_deadline
 
         identity = packet.get("record_identity", {})
@@ -32,6 +39,8 @@ class ReportService:
             and identity.get("exploration_handoff_sha256") == handoff
             and identity.get("exploration_revision") == self.explore_revision()
             and identity.get("records") == self.report_record_identity()
+            and ("recorded_measurements_sha256" not in identity
+                 or identity["recorded_measurements_sha256"] == fingerprint(self.recorded_measurements()))
             and identity.get("steering_ids") == [m["id"] for m in messages]
             and (not pending or time.time() >= execution_deadline(self.manifest))
             and pending == at_cutoff
@@ -210,6 +219,9 @@ class ReportService:
                 steering_ids=[m["id"] for m in steering(self.root)],
                 budget_revision=len(self.manifest.get("budget_extensions", [])),
             )
+        measurements = self.recorded_measurements()
+        if measurements:
+            identity["recorded_measurements_sha256"] = fingerprint(measurements)
         identifier = fingerprint(identity)
         directory = self.root / "report_reviews" / identifier
         packet = dict(
@@ -224,7 +236,6 @@ class ReportService:
             record_identity=identity,
             scope="Report assessment only; does not approve claims or change evidence stages.",
         )
-        measurements = self.recorded_measurements()
         if measurements:
             packet["recorded_measurements"] = measurements
         with self.lock():

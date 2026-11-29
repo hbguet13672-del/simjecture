@@ -432,6 +432,9 @@ lab = Client()
                 "test": candidates[row["direction"]]["test"],
                 "decision_target": candidates[row["direction"]]["decision_target"],
                 "estimated_seconds": row["estimated_seconds"],
+                "forecast_value": row.get("marginal_value"),
+                "potential_value": row.get("potential_value"),
+                "detectability": row.get("detectability_status", "unknown"),
             }
             for row in tree["ranking"] if row["eligible"]
         ][:4]
@@ -439,7 +442,9 @@ lab = Client()
         interface = (
             "Use the native tool research_direction(action, inputs) directly. After selection "
             "run the chosen program with run_direction_probe(direction, source, args, outputs, "
-            "timeout, inputs=[...]). Include the data files the program actually reads and "
+            "timeout, inputs=[...]). When running a registered instrument, pass capability=NAME, "
+            "stage='exploration' for method development or stage='evidence' with method=ID "
+            "when the instrument requires an approved method. Include the files the program reads and "
             "write the declared outputs; prints alone cannot supply a measured result. "
             "For data fitting, arithmetic or diagnostic Python use analyze_research_data with "
             "measurements={NAME_WITH_UNIT: [OUTPUT, FIELD]} and the selected direction if any. "
@@ -448,8 +453,9 @@ lab = Client()
             "{'experiment': ID, 'metrics': {NAME: [OUTPUT, FIELD]}})."
             if native
             else "Use the local Python client: from lab import lab; lab.explore(action, inputs). "
-            "After selection call lab.run(source, args, outputs=..., plan=selected['plan']); "
-            "use lab.compare([receipt['id']], {NAME: [OUTPUT, FIELD]}) to read measurements. "
+            "After selection call lab.run(source, args, outputs=..., plan=selected['plan'], "
+            "capability=NAME, stage=STAGE, method=ID) with instrument options when applicable; "
+            "use lab.measure(receipt['id'], {NAME: [OUTPUT, FIELD]}) to retain measured fields. "
             "Use lab.analyze with measurements and the selected plan for exploratory calculations. "
             "lab.explore('schema') gives full action schemas."
         )
@@ -470,7 +476,8 @@ The tree has no recorded observations yet. Omit evidence_refs. Put theory in mec
 Design the test yourself. Forecast two materially different possible observations and their
 consequences for the next human decision. Use probability and knowledge_value from zero to
 one. Register materially different feasible alternatives when they change the decision.
-Compare their resolving power and cost, then select the most informative feasible test with
+Compare science value first and use cost for close choices. If resolving power is unknown,
+use the available controls or a bounded calibration to estimate it. Select a feasible test with
 {"direction": ID, "reason": WHY} before executing the chosen test."""
             )
         elif tree["pending_interventions"]:

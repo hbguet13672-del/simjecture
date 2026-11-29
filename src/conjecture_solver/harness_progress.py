@@ -171,11 +171,53 @@ def _frontier(taste, approvals):
     return facts
 
 
+def _project_cells(observations, splits, receipt, target, cells, predictions, *, qualified):
+    eid = receipt["id"]
+    stage = receipt.get("stage", "evidence")
+    then = receipt.get("finished_at") or receipt["created_at"]
+    for metric, cell in cells.items():
+        if cell["status"] != "available":
+            continue
+        obs_id = key([eid, cell["output"], cell["path"]])
+        observations.setdefault(obs_id, dict(
+            experiment=eid, metric=metric, value=cell["value"], artifact=cell["sha256"],
+            output=cell["output"], path=cell["path"], stage=stage, first_at=then,
+            qualification="evidence" if qualified else "diagnostic",
+        ))
+    if not qualified:
+        return
+    groups = defaultdict(dict)
+    for pred in predictions:
+        metric, lower, upper = pred["metric"], pred["lower"], pred["upper"]
+        cell = cells.get(metric, {})
+        value = cell.get("value")
+        if (cell.get("status") != "available" or not _number(value)
+                or lower is None and upper is None):
+            continue
+        fits = (lower is None or lower <= value) and (upper is None or value <= upper)
+        groups[metric, pred["observable"], pred["conditions"]][pred["mechanism"]] = fits
+    for (metric, observable, condition), rivals in groups.items():
+        for a, b in itertools.combinations(sorted(rivals.items()), 2):
+            if a[1] == b[1]:
+                continue
+            identity = key([target, a, b, metric, observable, condition])
+            row = splits.setdefault(identity, dict(
+                target=target, rivals=[a[0], b[0]], matches=a[0] if a[1] else b[0],
+                metric=metric, observable=observable, condition=condition, experiments=[], first_at=then,
+            ))
+            if eid not in row["experiments"]:
+                row["experiments"].append(eid)
+            row["first_at"] = min(row["first_at"], then)
+
+
 def _predictions(service, taste, receipts):
-    """Re-read bound scalar artifacts. Only split rivals at the same observable/conditions."""
-    observations = {}
-    splits = {}
-    errors = {}
+    """Project the same bound measurements used by the exploration tree and reports."""
+    from .research_service import fingerprint
+
+    observations, splits, errors = {}, {}, {}
+    validated = set()
+    plans = (service.direction_plans() if service.manifest.get("completion_policy") == "explore"
+             else {})
     for fid, feedback in taste.get("feedback", {}).items():
         eid = feedback["experiment"]
         if not feedback.get("scientific_evidence_eligible") or not feedback.get("matched_plan"):
@@ -183,59 +225,73 @@ def _predictions(service, taste, receipts):
         search = taste.get("searches", {}).get(feedback["search"])
         if not search or eid not in receipts or not feedback.get("metrics"):
             continue
-        from .research_service import fingerprint
-
         if feedback["receipt_sha256"] != fingerprint(receipts[eid]):
             errors[fid] = "Receipt changed since feedback binding"
             continue
         try:
-            values = service.compare([eid], feedback["metrics"])["rows"][0]["metrics"]
+            if eid not in validated:
+                service._taste_evidence([eid], qualified=True, claim="root")
+                validated.add(eid)
+            cells = service.compare([eid], feedback["metrics"])["rows"][0]["metrics"]
+            node = plans.get(receipts[eid].get("plan"))
+            preds = [item["prediction"] for item in feedback["outcomes"]]
+            if node:
+                preregistered = service.experiment_measurements(receipts[eid], node, {})
+                preds = [p for p in preds if p["metric"] in preregistered and
+                         preregistered[p["metric"]] == feedback["metrics"].get(p["metric"])]
+            _project_cells(observations, splits, receipts[eid], search["target"], cells,
+                           preds, qualified=True)
         except (OSError, ValueError, KeyError) as error:
             errors[fid] = str(error)
+
+    searches = {s["plan"]: s for s in taste.get("searches", {}).values() if s.get("plan")}
+    if not plans and not searches:
+        return observations, splits, errors
+    annotations = service.measurement_annotations()
+    for eid, receipt in receipts.items():
+        node = plans.get(receipt.get("plan"))
+        search = searches.get(receipt.get("plan"))
+        if not (node or search) or receipt["status"] != "succeeded" or not receipt.get("artifacts"):
             continue
-        groups = defaultdict(list)
-        for item in feedback["outcomes"]:
-            pred = item["prediction"]
-            metric = pred["metric"]
-            cell = values.get(metric, {})
-            value = cell.get("value")
-            if cell.get("status") != "available" or not _number(value):
-                continue
-            obs_id = key([eid, cell["output"], cell["path"]])
-            observations[obs_id] = dict(
-                experiment=eid,
-                metric=metric,
-                value=value,
-                artifact=cell["sha256"],
-                path=cell["path"],
-                output=cell["output"],
-            )
-            if pred["lower"] is None and pred["upper"] is None:
-                continue
-            fits = (pred["lower"] is None or pred["lower"] <= value) and (
-                pred["upper"] is None or value <= pred["upper"]
-            )
-            groups[(metric, pred["conditions"])].append((pred["mechanism"], fits))
-        for (metric, condition), rivals in groups.items():
-            for a, b in itertools.combinations(sorted(rivals), 2):
-                if a[1] == b[1]:
-                    continue
-                identity = key([search["target"], a, b, metric, condition])
-                row = splits.setdefault(
-                    identity,
-                    dict(
-                        target=search["target"],
-                        rivals=[a[0], b[0]],
-                        matches=a[0] if a[1] else b[0],
-                        metric=metric,
-                        condition=condition,
-                        experiments=[],
-                        first_at=feedback["created_at"],
-                    ),
+        if node and receipt["created_at"] < node["selected_at"]:
+            continue
+        diagnostic = receipt.get("stage") == "exploration"
+        if node and not diagnostic and (receipt.get("commitment") or "root") != node["claim_id"]:
+            continue
+        try:
+            if not diagnostic and eid not in validated:
+                service._taste_evidence([eid], qualified=True, claim="root")
+            metrics = service.experiment_measurements(receipt, node, annotations.get(eid, {}))
+            cells = service.measurement_cells(eid, metrics)
+            target = search["target"] if search else node.get("issue_id") or node["id"]
+            predictions = (node or {}).get("predictions", [])
+            # For a shared taste plan, check the original command and stage before using
+            # its prospective predictions. Diagnostics and implementation deviations cannot split it.
+            if search:
+                candidate = next(c for c in search["candidates"] if c["candidate_id"] == search["selected"])
+                if (receipt["binding"] == search["bindings"][search["selected"]]
+                        and receipt.get("stage", "evidence") == candidate["execution"]["stage"]
+                        and receipt.get("method") == candidate["execution"]["method"]):
+                    predictions = candidate["predictions"]
+                else:
+                    predictions = []
+            # A field first chosen by inspecting the finished output is recoverable as
+            # an observation, but cannot retrospectively bind a forecast to this value.
+            preregistered = service.experiment_measurements(receipt, node, {})
+            predictions = [p for p in predictions if p["metric"] in preregistered]
+            _project_cells(observations, splits, receipt, target, cells, predictions,
+                           qualified=not diagnostic)
+            if not metrics and not diagnostic and node and not node.get("metrics"):
+                # Historical observations may predate metric registration. Preserve the
+                # authenticated files without inferring a number, prediction or claim.
+                observations[key([eid, "recorded_artifacts"])] = dict(
+                    kind="recorded_artifacts", experiment=eid, direction=node["id"],
+                    qualification="evidence", stage=receipt.get("stage", "evidence"),
+                    artifacts={name: meta["sha256"] for name, meta in receipt["artifacts"].items()},
+                    first_at=receipt.get("finished_at") or receipt["created_at"],
                 )
-                if eid not in row["experiments"]:
-                    row["experiments"].append(eid)
-                row["first_at"] = min(row["first_at"], feedback["created_at"])
+        except (OSError, ValueError, KeyError) as error:
+            errors[eid] = str(error)
     return observations, splits, errors
 
 
@@ -507,6 +563,15 @@ def _compare(service, state, spec):
     )
 
 
+def _recent_observations(state):
+    """Bound the Director/Worker context while retaining the identity of the actual measurement."""
+    latest = sorted(state["observations"].values(), key=lambda row: (
+        row.get("first_at", 0), row["experiment"], row.get("metric", ""),
+    ), reverse=True)
+    fields = ("experiment", "metric", "value", "qualification", "direction", "kind")
+    return [{key: row[key] for key in fields if key in row} for row in latest[:8]]
+
+
 def cognition_checkpoint(service, store, modules):
     state = _knowledge_state(service, store)
     packet = {"stage": state["stage"], "director_review_key": None}
@@ -514,6 +579,8 @@ def cognition_checkpoint(service, store, modules):
         packet["progress"] = dict(
             verified=state["verified"],
             provisional_splits=state["splits"],
+            observations=_recent_observations(state),
+            observation_count=len(state["observations"]),
             engineering_receipts=state["terminal_receipts"],
             errors=state["review_errors"],
         )
@@ -564,6 +631,8 @@ def director_frontier(service, store, modules):
             verified_count=len(state["verified"]),
             verified_ids=sorted(state["verified"])[:8],
             prediction_splits=len(state["splits"]),
+            observation_count=len(state["observations"]),
+            observations=_recent_observations(state),
             receipt_totals=state["terminal_receipts"],
             revalidation_errors=len(state["review_errors"]),
         )

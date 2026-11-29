@@ -136,6 +136,44 @@ def test_predictive_choice_bound_to_research_decision_and_budget(study):
     assert exploration_tree(ResearchService(study.root))["plan"] == chosen["plan"]
 
 
+def test_rank_prefers_decisive_science_and_keeps_unknown_resolution_explicit(study):
+    from conjecture_solver.research_experiment_search import rank_candidates
+
+    candidates = [
+        direction("critical", decision_relevance=.95, estimated_seconds=100),
+        direction("cheap", mechanism="Trigger offset", observable="Timing bias",
+                  test="Read the oscillator clock", decision_relevance=.20, estimated_seconds=1),
+    ]
+    for item in candidates:
+        for outcome in item["outcomes"].values():
+            outcome["knowledge_value"] = 1.0
+    lower = {"candidate_id": "cheap", "score": {"D": .20}, "estimated_seconds": 1,
+             "estimated_cost": 0}
+    higher = dict(lower, candidate_id="critical", score={"D": .95}, estimated_seconds=100)
+    _, old_choice = rank_candidates([lower, higher], {"cheap": [], "critical": []}, {"D": 1}, .03)
+    tree = invoke(study, "propose", directions=candidates)
+    assert tree["recommended"] == old_choice == "critical"
+    assert tree["ranking"][0]["marginal_value"] is None
+    assert tree["ranking"][0]["marginal_value_bounds"] == [0, .95]
+    # Truly comparable values with quantified detectability use time to break the tie.
+    close = direction(
+        "resolved", mechanism="Spatial transfer", observable="Width of pulse",
+        test="Compare transverse width", estimated_seconds=20, decision_relevance=.94,
+        outcomes=candidates[0]["outcomes"],
+        resolution=dict(predicted_difference=2, measurement_resolution=1, unit="mm"),
+    )
+    almost = dict(close, id="resolved_slow", mechanism="Amplitude coupling",
+                  observable="Attenuation", test="Measure late amplitude", decision_relevance=.95,
+                  estimated_seconds=110)
+    weak = dict(close, id="weak", mechanism="Flow confinement", observable="Radial compression",
+                test="Measure density jump", estimated_seconds=1,
+                resolution=dict(predicted_difference=.01, measurement_resolution=1, unit="mm"))
+    tree = invoke(study, "propose", directions=[close, almost, weak])
+    assert [r["direction"] for r in tree["ranking"]] == [
+        "resolved", "resolved_slow", "weak", "critical", "cheap",
+    ]
+
+
 def test_grounded_pivots_half_time_and_declared_limits(study):
     d = direction("initial", metrics={"mode_amplitude": ["result.json", "amplitude"]})
     invoke(study, "propose", directions=[d])
@@ -599,6 +637,8 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
     assert t["review_feedback"][0]["next_test"] == verdict["next_test"]
     assert t["nodes"][1]["review_refs"] == []
     assert t["handoff_requirements"]["review_refs"] == [rid]
+    assert t["handoff_requirements"]["untested_review_refs"] == [rid]
+    assert t["handoff_requirements"]["required"]
     assert t["handoff_requirements"]["pending_review_refs"] == []
     assert not t["stop_recommended"]
     other = direction(
@@ -642,6 +682,7 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
         assert profile["rows"][0]["metrics"]["width"]["value"] == pytest.approx(0.8, abs=1e-5)
         measured = lab.explore("observe", {"direction": "impulse", "experiment": run["id"]})
         assert not measured["stop_recommended"] and measured["review_feedback"][0]["review"] == rid
+        assert measured["handoff_requirements"]["untested_review_refs"] == []
         return
     # A partial result can explain the dominant limitation in prose.
     payload = dict(handoff(), limitations=["Stored samples have no spatial coordinate."])
@@ -672,7 +713,8 @@ def test_selection_records_the_actual_alternatives_at_selection_not_future_ranki
     assert saved["direction"] == "drift"
     assert [r["direction"] for r in saved["comparison"]] == ["mode", "drift"]
     assert all(r["eligible"] for r in saved["comparison"])
-    assert saved["comparison"][0]["value_per_second"] > saved["comparison"][1]["value_per_second"]
+    assert all(row["marginal_value"] is None for row in saved["comparison"])
+    assert all(row["detectability_status"] == "unknown" for row in saved["comparison"])
     switched = invoke(
         study, "select", direction="mode", reason="Start with a higher forecast return"
     )
@@ -761,6 +803,18 @@ def test_handoff_without_actionable_alternative_needs_no_director(directed, cond
     done = invoke(directed, "deliver", **handoff())
     assert done["handoff_request"] is None and done["delivery"]["handoff_source"] == "worker_only"
     assert not directed.status()["scientific_completed"]
+
+
+def test_unselected_resolvable_contrast_is_considered_before_handoff(directed):
+    invoke(directed, "propose", directions=[direction(
+        "contrast",
+        discrimination_test=dict(parameter="Clock correction", threshold="1 mm",
+                                 opposite_decisions="Reject drift or replace the sensor"),
+        resolution=dict(predicted_difference=1.2, measurement_resolution=.5, unit="mm"),
+    )])
+    result = invoke(directed, "deliver", **handoff())
+    assert result["handoff_requirements"]["directions"] == ["contrast"]
+    assert result["handoff_request"]["status"] == "pending"
 
 
 def test_director_bound_handoff_requires_host_record_for_actionable_test(directed):

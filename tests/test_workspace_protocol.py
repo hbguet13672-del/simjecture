@@ -555,3 +555,46 @@ def test_hosted_interactive_worker_instructions_without_fastapi(tmp_path, api):
     assert "keep the turn exploratory" in system_prompt
     assert "For a replication request" in system_prompt
     assert "call prepare_study only when the user asks" in system_prompt
+
+
+def test_native_worker_reviews_advice_before_any_action_in_batch(tmp_path, monkeypatch, api):
+    from conjecture_solver.local_advisor import WorkerAdvisor
+    from conjecture_solver.research_service import ResearchService, put
+
+    service = ResearchService.create(tmp_path / "study", "Identify the discriminating observable")
+    study_turn = service.root / "supervisor" / "turn-00001"
+    study_turn.mkdir(parents=True)
+    pending = study_turn.parent / "pending-advisor-review.json"
+    put(pending, {"id": "q9", "message": "Try the small-angle setting."})
+    events = []
+    advisor = WorkerAdvisor("active", time.time() + 120, lambda kind, **e: events.append((kind, e)))
+    advisor.consulted = True
+    advisor.state_file = pending
+    advisor.pending = json.loads(pending.read_text())
+    monkeypatch.setattr(WorkerAdvisor, "for_study", lambda *a, **k: advisor)
+    url, requests, responses = api
+    actions = (
+        ("bad", "write_file", {"path": "unreviewed.txt", "content": "should not exist"}),
+    )
+    review = ("review", "examine_scientific_advice", {
+        "advice_id": "q9", "decision": "revise", "retained": "Use small-angle as a control.",
+        "rationale": "Its signal is below the specified timing resolution.",
+    })
+    responses.extend([
+        response(*actions),
+        response(*actions, review),
+        response(review, ("ok", "write_file", {"path": "checked.txt", "content": "control"})),
+        response(("finish", "final_answer", {"answer": "Completed"})),
+    ])
+    result = wa.run_agent("Compare signal and resolution.", service.work,
+                          {"model": "executor", "base_url": url}, session_dir=study_turn.parent / "session",
+                          wall_seconds=80)
+    assert result == "Completed"
+    assert not (service.work / "unreviewed.txt").exists()
+    assert (service.work / "checked.txt").read_text() == "control"
+    assert not pending.exists()
+    assert [kind for kind, _ in events] == [
+        "local_advisor_review_blocked", "local_advisor_review_blocked",
+        "local_advisor_review", "local_advisor_followup_action",
+    ]
+    assert events[-1][1]["advice_id"] == "q9" and events[-1][1]["call_id"] == "ok"

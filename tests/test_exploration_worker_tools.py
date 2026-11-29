@@ -50,6 +50,10 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
         run("direction_test", "calc.py", [], ["result.json"], 4.0, inputs=["measurement.json"])
     )
     assert receipt["plan"] == selected["plan"]
+    assert receipt.get("stage", "evidence") == "evidence"
+    with pytest.raises(ValueError, match="stage must"):
+        run("direction_test", "calc.py", [], ["result.json"], 4.0,
+            inputs=["measurement.json"], stage="invalid")
     end = time.monotonic() + 8
     while True:
         result = json.loads(
@@ -69,6 +73,19 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     assert result["metrics"]["ratio"]["value"] == 0.5
     tree = json.loads(act("observe", {"direction": "direction_test", "experiment": receipt["id"]}))
     assert tree["nodes"][-1]["evidence_refs"] == [receipt["id"]]
+    restarted = ResearchService(tmp_path)
+    assert restarted.measurement_context()[0]["values"]["ratio"] == 0.5
+    assert tree["nodes"][-1]["observations"][0]["observed_metrics"]["ratio"] == 0.5
+    (restarted.work / "RESULTS.md").write_text("Measured ratio 0.5.")
+    frozen, packet = restarted.freeze_report()
+    cell = packet["recorded_measurements"][0]["metrics"]["ratio"]
+    assert cell["value"] == 0.5 and cell["registration"] == "post_execution"
+    assert cell["sha256"] == result["metrics"]["ratio"]["sha256"]
+    output = tmp_path / "experiments" / receipt["id"] / "workspace" / "result.json"
+    output.write_text('{"ratio": 12}')
+    current, changed = restarted.freeze_report()
+    assert current != frozen
+    assert changed["recorded_measurements"][0]["status"] == "unavailable"
 
 
 def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
@@ -112,6 +129,11 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
     assert restarted.measurement_context() == [
         {"experiment": receipt["id"], "stage": "exploration", "values": {"mean_mm": 1}}
     ]
+    from conjecture_solver.harness_progress import _knowledge_state
+    state = _knowledge_state(restarted, {})
+    observed, = state["observations"].values()
+    assert observed["value"] == 1 and observed["qualification"] == "diagnostic"
+    assert state["verified"] == state["splits"] == {}
     with pytest.raises(ValueError):
         restarted._taste_evidence([receipt["id"]], qualified=True)
     (service.work / "RESULTS.md").write_text("Diagnostic mean 1 mm. Cause unresolved.")
@@ -158,3 +180,63 @@ def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
     registered = json.loads(tool.forward(candidate))
     assert registered["ok"] and registered["direction"] == "typed"
     assert s.explore()["nodes"][1]["id"] == "typed"
+
+
+@pytest.mark.parametrize("search_first", [True, False])
+def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_path, search_first):
+    from conjecture_solver.harness_progress import _knowledge_state
+    from .test_autonomous_exploration import direction
+    from .test_research_taste import demo, feedback, finish, register, search
+
+    s = ResearchService.create(
+        tmp_path, "Distinguish diffusion from damping", wall_seconds=180, completion_policy="explore",
+        execution_backend="process-cooperative", scientific_taste={"mode": "active"},
+    )
+    s.freeze_protocol("Keep physical parameters fixed.")
+    (s.work / "diffusion.py").write_text(demo.CALCULATION)
+    register(s)
+    candidate = demo.candidate()
+    metrics = {"amplitude": ["result.json", "amplitude"], "alias": ["result.json", "amplitude"]}
+    if search_first:
+        search(s)
+    s.explore("propose", {"directions": [direction(
+        "modes", test=candidate["operation"], metrics=metrics, issue_id="issue_decay",
+    )]})
+    selected = s.explore("select", {"direction": "modes", "reason": "Resolve wave-number scaling"})
+    plan = selected["nodes"][1]["plan"]
+    if not search_first:
+        search(s)
+        s.taste("select", {"search": "search_first", "reason": "Resolve wave-number scaling"})
+    search_row = s._taste_load()["searches"]["search_first"]
+    assert search_row["plan"] == plan
+    assert search_row["selected"] == candidate["candidate_id"]
+    receipt = finish(s, {"run_arguments": {**candidate["execution"], "plan": plan}})
+    assert receipt["measurements"] == metrics
+    # Older receipts predate the explicit measurements member. Recover the frozen
+    # registration from the original selected direction on restart.
+    if not search_first:
+        from conjecture_solver.research_service import put
+        receipt.pop("measurements")
+        put(s.root / "experiments" / (receipt["id"] + ".json"), receipt)
+        assert s.measurement_context()[0]["values"]["amplitude"] == pytest.approx(0.725892638682465)
+    s.taste_checkpoint()
+    assert receipt["id"] in s._taste_load()["issues"]["issue_decay"]["evidence_refs"]
+    restarted = ResearchService(tmp_path)
+    store = {}
+    state = _knowledge_state(restarted, store)
+    from conjecture_solver.harness_progress import director_frontier
+    director = director_frontier(restarted, store, {"progress"})
+    assert director["observation_count"] == director["prediction_splits"] == 1
+    assert director["observations"][0]["value"] == pytest.approx(0.725892638682465)
+    observed, = state["observations"].values()
+    assert observed["value"] == pytest.approx(0.725892638682465)
+    split, = state["splits"].values()
+    assert split["matches"] == "mechanism_diffusion" and split["experiments"] == [receipt["id"]]
+    assert state["verified"] == {}
+    feedback(restarted, receipt)
+    replay = _knowledge_state(restarted, {})
+    assert replay["splits"] == state["splits"]
+    assert len(replay["observations"]) == 1
+    (tmp_path / "experiments" / receipt["id"] / "workspace" / "result.json").write_text("{}")
+    changed = _knowledge_state(restarted, {})
+    assert changed["splits"] == changed["observations"] == {}

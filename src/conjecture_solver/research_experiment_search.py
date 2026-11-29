@@ -182,6 +182,24 @@ SCORE_RUBRIC = {
 }
 
 
+DEFAULT_TIE_TOLERANCE = 0.03
+
+
+def order_by_scientific_value(rows, tolerance, *, score, cost):
+    """Within each band of comparable scientific value, prefer the lower feasible cost."""
+    remaining = sorted(rows, key=score, reverse=True)
+    result = []
+    start = 0
+    while start < len(remaining):
+        top = score(remaining[start])
+        end = start + 1
+        while end < len(remaining) and top - score(remaining[end]) <= tolerance:
+            end += 1
+        result.extend(sorted(remaining[start:end], key=cost))
+        start = end
+    return result
+
+
 def rank_candidates(candidates, checks, weights, tie_tolerance):
     """Hard constraints first; close scientific scores favor lower known wall cost."""
     ranked = []
@@ -200,22 +218,15 @@ def rank_candidates(candidates, checks, weights, tie_tolerance):
             dict(candidate=identifier, score=score, eligible=not reasons, reasons=reasons)
         )
     eligible = [r for r in ranked if r["eligible"]]
-    remaining = sorted(eligible, key=lambda r: (-r["score"], r["candidate"]))
-    order = []
     by_id = {c["candidate_id"]: c for c in candidates}
-    # Form score groups against each group's maximum; no non-transitive comparator.
-    while remaining:
-        top = remaining[0]["score"]
-        tied = [r for r in remaining if top - r["score"] <= tie_tolerance]
-        tied.sort(
-            key=lambda r: (
-                by_id[r["candidate"]]["estimated_seconds"],
-                by_id[r["candidate"]]["estimated_cost"],
-                r["candidate"],
-            )
-        )
-        order.extend(tied)
-        remaining = [r for r in remaining if r not in tied]
+    order = order_by_scientific_value(
+        eligible, tie_tolerance, score=lambda r: r["score"],
+        cost=lambda r: (
+            by_id[r["candidate"]]["estimated_seconds"],
+            by_id[r["candidate"]]["estimated_cost"],
+            r["candidate"],
+        ),
+    )
     order.extend(sorted((r for r in ranked if not r["eligible"]), key=lambda r: r["candidate"]))
     selected = next((r["candidate"] for r in order if r["eligible"]), None)
     for i, row in enumerate(order):

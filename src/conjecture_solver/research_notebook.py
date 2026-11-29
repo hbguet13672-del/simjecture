@@ -167,6 +167,7 @@ class NotebookService:
                     if (
                         not artifact.is_file()
                         or artifact.is_symlink()
+                        or artifact.resolve() != w.resolve() / output
                         or sha(artifact) != meta["sha256"]
                     ):
                         raise ValueError("Recorded artifact changed; comparison rejected")
@@ -208,23 +209,114 @@ class NotebookService:
             )
         return dict(rows=rows, authority="Recorded values; not a scientific adjudication")
 
+    def direction_plans(self):
+        """Read immutable selected directions without triggering a checkpoint or a new plan."""
+        if self.manifest.get("completion_policy") != "explore":
+            return {}
+        from .autonomous_exploration import FAMILY
+        from .research_harness import Journal
+
+        _, state = Journal(self, "active").snapshot(FAMILY)
+        return {n["plan"]: n for n in state.get("directions", {}).values() if n.get("plan")}
+
+    def measurement_annotations(self):
+        result = {}
+        for note in self._all("notebook"):
+            if note.get("measured_fields"):
+                result.setdefault(note["experiments"][0], {}).update(note["measured_fields"])
+        return result
+
+    @staticmethod
+    def experiment_measurements(receipt, direction, annotations):
+        """Merge prospective and subsequently inspected paths without rewriting old receipts."""
+        # A direction can span several programs with different output files.
+        metrics = {name: spec for name, spec in (direction or {}).get("metrics", {}).items()
+                   if spec[0] in receipt["outputs"]}
+        for mapping in (receipt.get("measurements", {}), annotations):
+            for name, path in mapping.items():
+                if name in metrics and list(metrics[name]) != list(path):
+                    raise ValueError("Measurement conflicts with a previously declared field")
+                metrics[name] = path
+        return metrics
+
+    def measure(self, experiment, metrics):
+        """Retain successfully inspected scalar paths as post-execution observations."""
+        result = self.compare([experiment], metrics)
+        fields = {
+            name: list(metrics[name]) for name, cell in result["rows"][0]["metrics"].items()
+            if cell["status"] == "available"
+        }
+        if not fields:
+            return result
+        with self.lock():
+            receipt = self._read("experiments", experiment)
+            node = self.direction_plans().get(receipt.get("plan"))
+            previous = self.experiment_measurements(
+                receipt, node, self.measurement_annotations().get(experiment, {})
+            )
+            validate_measurements(fields, receipt["outputs"])
+            additional = {}
+            for name, path in fields.items():
+                if name in previous and previous[name] != path:
+                    raise ValueError("Measurement conflicts with a previously declared field")
+                if name not in previous:
+                    additional[name] = path
+            if additional:
+                from .research_service import fingerprint
+
+                note = ResearchNote(
+                    kind="observation", statement="Inspected fields from a recorded output.",
+                    experiments=[experiment], claim=receipt.get("commitment") or "root",
+                ).model_dump(mode="json")
+                self._save_note(dict(note, measured_fields=additional,
+                                     evidence_bindings={experiment: fingerprint(receipt["binding"])}))
+        return result
+
+    def measurement_cells(self, experiment, fields):
+        items = list(fields.items())
+        cells = {}
+        for start in range(0, len(items), 12):
+            block = dict(items[start:start + 12])
+            cells.update(self.compare([experiment], block)["rows"][0]["metrics"])
+        return cells
+
     def recorded_measurements(self, *, limit=None):
-        """Reread declared fields from successful receipts, including exploratory diagnostics."""
-        receipts = sorted(
-            (
-                r for r in self._all("experiments")
-                if r.get("measurements") and r["status"] == "succeeded"
-            ),
-            key=lambda r: (r["created_at"], r["id"]), reverse=True,
-        )
+        """Re-read hashed output fields with their operational definitions and provenance."""
+        plans = self.direction_plans()
+        annotations = self.measurement_annotations()
+        receipts = sorted(self._all("experiments"), key=lambda r: (r["created_at"], r["id"]),
+                          reverse=True)
         rows = []
-        for receipt in receipts[:limit]:
-            try:
-                row = self.compare([receipt["id"]], receipt["measurements"])["rows"][0]
-            except (ValueError, OSError) as exc:
-                rows.append(dict(id=receipt["id"], status="unavailable", reason=str(exc)))
+        for receipt in receipts:
+            if receipt["status"] != "succeeded":
                 continue
+            node = plans.get(receipt.get("plan"))
+            late = annotations.get(receipt["id"], {})
+            try:
+                fields = self.experiment_measurements(receipt, node, late)
+                if not fields:
+                    continue
+                # compare() bounds the size of an individual read, even when more fields
+                # have been explicitly inspected across several calls.
+                row = dict(
+                    id=receipt["id"], execution=receipt["status"],
+                    stage=receipt.get("stage", "evidence"),
+                    parent_experiment=receipt.get("parent_experiment"), purpose=receipt.get("purpose"),
+                    source_hash=receipt["binding"]["inputs"][receipt["binding"]["source"]],
+                    runtime_hash=receipt["binding"].get("runtime_sha256"),
+                    metrics=self.measurement_cells(receipt["id"], fields),
+                )
+                row.update(plan=receipt.get("plan"), direction=(node or {}).get("id"))
+                for name, cell in row["metrics"].items():
+                    cell["registration"] = "post_execution" if name in late else "prospective"
+                    definition = (node or {}).get("measurement_definitions", {}).get(name)
+                    if definition:
+                        cell["definition"] = definition
+            except (ValueError, OSError) as exc:
+                row = dict(id=receipt["id"], status="unavailable", reason=str(exc))
             rows.append(row)
+            if limit is not None and len(rows) >= limit:
+                break
         return rows
 
     def measurement_context(self):

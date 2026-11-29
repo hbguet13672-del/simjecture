@@ -17,6 +17,7 @@ from pydantic import Field, model_validator
 
 from .harness_protocol import Mode, Module
 from .research_experiment_search import (
+    DEFAULT_TIE_TOLERANCE,
     SCORE_RUBRIC,
     Feedback,
     Mechanism,
@@ -37,7 +38,7 @@ class TasteConfig(TasteModel):
     weights: dict[Literal["D", "I", "U", "F"], float] = Field(
         default_factory=lambda: {"D": 0.35, "I": 0.30, "U": 0.20, "F": 0.15}
     )
-    tie_tolerance: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.03
+    tie_tolerance: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = DEFAULT_TIE_TOLERANCE
     max_cost: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
     cost_unit: Text = "USD"
 
@@ -681,7 +682,16 @@ class TasteService:
             # Never insert a shadow next_test into baseline notebook context.
             plan = dict(id=None, authority="isolated_shadow_plan", **body)
         else:
-            plan = self._save_note(body)
+            used = {r.get("plan") for r in self._all("experiments")}
+            used.update(s.get("plan") for s in state["searches"].values())
+            candidates = [
+                plan_id for plan_id, node in self.direction_plans().items()
+                if plan_id not in used and node["claim_id"] == body["claim"]
+                and node.get("issue_id") in (None, row["target"])
+                and node["test"].strip() == candidate["operation"].strip()
+            ]
+            plan = (self._read("notebook", candidates[0]) if len(candidates) == 1
+                    else self._save_note(body))
         row["selection_outcomes"] = {
             r["candidate"]: dict(
                 selected=r["candidate"] == chosen,
@@ -870,6 +880,7 @@ class TasteService:
         from .research_service import fingerprint
 
         changes = []
+        plans = self.direction_plans()
         for kind in ("experiments", "methods", "reviews"):
             for row in self._all(kind):
                 # Skip operational heartbeats; only terminal facts/review returns matter here.
@@ -896,9 +907,10 @@ class TasteService:
                     searches = [
                         s for s in state["searches"].values() if s["target"] == issue["issue_id"]
                     ]
-                    linked = kind == "experiments" and any(
+                    node = plans.get(row.get("plan"), {})
+                    linked = kind == "experiments" and (node.get("issue_id") == issue["issue_id"] or any(
                         s["plan"] is not None and s["plan"] == row.get("plan") for s in searches
-                    )
+                    ))
                     review = kind == "reviews" and row.get("claim") == issue["claim_id"]
                     method = kind == "methods" and any(
                         c["execution"]["method"] == row["id"]
@@ -907,8 +919,14 @@ class TasteService:
                     )
                     if not (linked or review or method):
                         continue
-                    if linked and row["id"] not in issue["evidence_refs"]:
-                        issue["evidence_refs"].append(row["id"])
+                    if (linked and row["id"] not in issue["evidence_refs"]
+                            and row["status"] == "succeeded" and row.get("stage", "evidence") == "evidence"):
+                        try:
+                            self._taste_evidence([row["id"]], qualified=True, claim="root")
+                        except (OSError, ValueError, KeyError):
+                            pass
+                        else:
+                            issue["evidence_refs"].append(row["id"])
                     if (review or method) and row["id"] not in issue["review_refs"]:
                         issue["review_refs"].append(row["id"])
                     before = issue["status"]

@@ -249,6 +249,8 @@ def isolated_context(service, store):
     state = store.get("cognitive_state", {})
     observations = {}
     for record in state.get("observations", {}).values():
+        if record.get("kind") == "recorded_artifacts":
+            continue
         # A helper may be dispatched long after the checkpoint. Revalidate the exact
         # recorded cell before sharing it; a modified artifact invalidates the sample.
         try:

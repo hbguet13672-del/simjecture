@@ -510,7 +510,8 @@ class ResearchFinalization:
                     node["status"] in {"open", "active"}
                     and not node["evidence_refs"]
                     and not tree["pending_interventions"]
-                    and candidate["marginal_value"] > 0
+                    and candidate["potential_value"] > 0
+                    and candidate["marginal_value"] != 0
                     and node["id"] not in tree["director_review_needed"]
                 ):
                     summary += (
