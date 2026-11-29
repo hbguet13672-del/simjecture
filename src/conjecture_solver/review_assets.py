@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import uuid
+from contextlib import suppress
 from pathlib import Path
 
 INLINE_SOURCE_BYTES = 32 * 1024
@@ -78,14 +79,18 @@ def freeze_json(root, value):
     return dict(path=f"review_objects/{digest}", sha256=digest, bytes=len(data), read_only=True)
 
 
-def source_views(root, workspace, bindings, names):
+def source_views(root, workspace, bindings):
+    """Retain every bound dependency, with short UTF-8 inputs available inline."""
     sources, references = {}, {}
-    for name in names:
+    for name in bindings:
         path = Path(workspace) / name
         reference = freeze_file(root, path, expected_sha256=bindings[name])
         references[name] = reference
         if reference["bytes"] <= INLINE_SOURCE_BYTES:
-            sources[name] = path.read_text()
+            data = path.read_bytes()
+            if not data.startswith((b"%PDF-", b"PK\x03\x04")) and b"\x00" not in data:
+                with suppress(UnicodeDecodeError):
+                    sources[name] = data.decode("utf-8")
         reference["included_inline"] = name in sources
     return sources, references
 

@@ -1002,12 +1002,6 @@ class ResearchService(
                 self.root,
                 workspace,
                 record["binding"]["inputs"],
-                [
-                    p
-                    for p in record["binding"]["inputs"]
-                    if p == record["binding"]["source"]
-                    or p.endswith((".py", ".sh", ".f90", ".F90", ".json", ".txt", ".par"))
-                ],
             )
             from .research_audit import review_documents
 

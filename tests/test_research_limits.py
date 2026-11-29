@@ -187,6 +187,47 @@ def test_large_source_and_result_remain_reviewable_and_hash_verified(tmp_path):
         read_asset(s.root, reference["sha256"], json_path="value")
 
 
+def test_native_dependencies_reach_method_validation_and_claim_review(tmp_path):
+    import shutil
+
+    from tests.test_research_service import completed, service
+
+    if shutil.which("cc") is None:
+        pytest.skip("Native compiler unavailable")
+    s = service(tmp_path)
+    (s.work / "calc.c").write_text(
+        '#include <stdio.h>\nint main(int argc, char **argv) {\n'
+        'int x; FILE *f=fopen(argv[1],"r"); if(!f || fscanf(f,"%d",&x)!=1) return 1;\n'
+        'fclose(f); printf("{\\"value\\":%d}",2*x); return 0; }\n'
+    )
+    (s.work / "case.in").write_text("2\n")
+    (s.work / "opaque.bin").write_bytes(b"\x00\xff\x01")
+    (s.work / "calc.py").write_text(
+        "import subprocess\n"
+        "subprocess.run(['cc','calc.c','-o','calc'],check=True)\n"
+        "with open('result.json','w') as out:\n"
+        "    subprocess.run(['./calc','case.in'],stdout=out,check=True)\n"
+    )
+    inputs = ["calc.c", "case.in", "opaque.bin"]
+    record = completed(s, inputs=inputs)
+    method = s.method(
+        source="calc.py", inputs=inputs, validation_experiments=[record["id"]],
+        model="A C calculation with a separate input deck", geometry="Finite arithmetic",
+        observable="Output value", validation="Compiled calculation", rationale="Review inputs",
+    )
+    request = s.review([record["id"]], "The bound native calculation returns four.")
+    evidence = s.packet(s.review_body(request))["experiments"][0]
+    for view in (method, method["evidence"][0], evidence):
+        assert set(view["source_references"]) == {"calc.py", *inputs}
+        for name in ("calc.c", "case.in"):
+            reference = view["source_references"][name]
+            assert read_asset(s.root, reference["sha256"])["content"] == (s.work / name).read_text()
+            assert view["sources"][name] == (s.work / name).read_text()
+        assert "opaque.bin" not in view["sources"]
+        binary = view["source_references"]["opaque.bin"]["sha256"]
+        assert read_asset(s.root, binary)["view"] == "binary"
+
+
 def test_console_rotation_preserves_every_byte_and_live_tail(tmp_path):
     payload = b"initial diagnostic\n" * 1000 + b"final result\n"
     with (tmp_path / "output.log").open("a+b", buffering=0) as output:

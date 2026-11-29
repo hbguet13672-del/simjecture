@@ -60,3 +60,18 @@ receipts onto that direction and displays their count and identifiers separately
 This live operational label does not change the direction assessment or imply
 scientific progress. This is a UI correction observed during the local campaign,
 not a literature-derived research algorithm.
+
+## Native dependencies in independent review
+
+The campaign's reviewer could not retrieve a bound C problem file or its `.in`
+deck: method and claim packets selected only certain filename suffixes. Review
+views now retain every declared local input by its original hash, with short
+UTF-8 content inline and larger or binary inputs available by immutable reference.
+This applies to method proposals, their validation experiments, and claim packets.
+Cached remote C sources and input decks use the same views. Evidence qualification
+and the independent review decision are unchanged.
+
+A real C compilation regression checks that its source, input deck and opaque
+binary dependency reach all three review paths. This is an evidence-delivery fix,
+not a new scientific review algorithm. Existing runs can expose already recorded
+files without repeating their simulations.

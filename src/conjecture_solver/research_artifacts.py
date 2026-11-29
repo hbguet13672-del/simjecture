@@ -78,14 +78,16 @@ class ArtifactService:
             }
             workspace = self.root / "experiments" / reference["experiment"] / "workspace"
             path = contained(workspace, reference["path"])
-            if path.suffix.lower() in {".py", ".f90", ".h", ".par", ".txt", ".json", ".md", ".sh"}:
+            if path.suffix.lower() in {
+                ".py", ".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".f", ".f90",
+                ".par", ".in", ".ini", ".cfg", ".txt", ".json", ".md", ".sh",
+            }:
                 view["source_dependency"] = True
                 if path.is_file():
                     sources, references = source_views(
                         self.root,
                         workspace,
                         {reference["path"]: reference["sha256"]},
-                        [reference["path"]],
                     )
                     view.update(sources=sources, source_references=references, location="cached")
                 else:

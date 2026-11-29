@@ -288,13 +288,6 @@ class MethodService(RegistrationService):
             self.root,
             self.work,
             binding["inputs"],
-            [
-                n
-                for n in binding["inputs"]
-                if n == source
-                or self._source(n).suffix.lower()
-                in {".py", ".f90", ".h", ".par", ".txt", ".json", ".md", ".sh"}
-            ],
         )
         evidence = []
         from .research_audit import review_documents
@@ -329,11 +322,6 @@ class MethodService(RegistrationService):
                 self.root,
                 w,
                 r["binding"]["inputs"],
-                [
-                    n
-                    for n in r["binding"]["inputs"]
-                    if n == r["binding"]["source"] or n.endswith((".py", ".F90", ".f90"))
-                ],
             )
             from .research_receipts import receipt_projection
 
