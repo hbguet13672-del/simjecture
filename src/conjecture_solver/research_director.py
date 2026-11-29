@@ -450,6 +450,22 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             + json.dumps({k: v for k, v in packet.items() if k != "record_index"})
         )
 
+    def handoff_followup_basis(self, packet):
+        """Ignore checkpoint bookkeeping while the worker is awaiting its next test."""
+        frontier = packet.get("scientific_harness", {}).get("frontier", {})
+        concrete = {
+            key: value for key, value in packet["record_index"].items()
+            if key not in {"scientific_taste/versions", "scientific_harness", "exploration"}
+        }
+        tree = packet.get("exploration", {})
+        return fingerprint((
+            self.director_strategy_signature(dict(packet, record_index=concrete)),
+            frontier.get("frontier_signature"), frontier.get("open_issues"),
+            frontier.get("revalidation_errors"), packet.get("operating_limits"),
+            tree.get("active"), tree.get("reflections"), tree.get("director_review_needed"),
+            self.state.get("round", 0),
+        ))
+
     def director_strategy_signature(self, packet):
         """Exclude changing clocks/telemetry; retain changes to work and steering."""
         return fingerprint(
@@ -682,11 +698,13 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             handoff = pending_handoff(tree)
             previous = self.state.get("reviewed_direction_requests")
             force = force or bool(handoff) or bool(needed and needed != previous)
+        plateau_only = False
         if self.service.taste_config().extensions.get("stagnation") == "active":
             from .research_harness import review_key
 
             alert = review_key(self.service)
-            force = force or bool(alert and alert != self.state.get("reviewed_frontier"))
+            plateau_only = bool(not force and alert and alert != self.state.get("reviewed_frontier"))
+            force = force or plateau_only
         last = self.state.get("last_director_at", self.state.get("started_at", now))
         if not force and now - last < policy.get("interval_seconds", 300):
             return False
@@ -706,6 +724,13 @@ reviews or genuinely needed operator input remain park_worker, not finish.
         if not force and now < self.state.get("director_next_check_at", 0):
             return False
         packet = self.director_packet()
+        previous_basis = self.state.get("continued_handoff_basis")
+        if plateau_only and previous_basis and previous_basis == self.handoff_followup_basis(packet):
+            # The time-based plateau arrived while the Director was already considering
+            # the very same evidence. Let the worker carry out the test just assigned.
+            self.state["reviewed_frontier"] = alert
+            self.save()
+            return False
         signature = self.director_strategy_signature(packet)
         if not force and self.defer_unchanged_director(packet, signature, now, last):
             self.state["director_deferred_count"] = self.state.get("director_deferred_count", 0) + 1
@@ -945,6 +970,10 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                     )
                 put(folder / (identifier + ".json"), record)
             put(d / "verdict.json", record)
+            if assessment and assessment.decision == "continue":
+                self.state["continued_handoff_basis"] = self.handoff_followup_basis(packet)
+            else:
+                self.state.pop("continued_handoff_basis", None)
             alert = packet.get("scientific_harness", {}).get("director_review_key")
             if packet.get("exploration"):
                 reviewed = packet["exploration"]["director_review_needed"]

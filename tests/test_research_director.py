@@ -101,6 +101,26 @@ def test_early_handoff_triggers_native_director_and_routes_verdict(tmp_path, mon
     assert not service.status()["scientific_completed"]
     if choice == "continue":
         assert test in sup.prompt() and not sup.pending_exploration_handoff()
+        # The worker turn ended during the handoff review. The next host checkpoint
+        # counts its elapsed time, triggering a plateau on the same experiment records.
+        current = sup.director_packet()
+        current["record_index"].update(
+            exploration={"revision": 17}, scientific_harness={"cognition": "new"}
+        )
+        monkeypatch.setattr(sup, "director_packet", lambda: current)
+        config = service.taste_config().model_copy(update={"extensions": {"stagnation": "active"}})
+        monkeypatch.setattr(service, "taste_config", lambda: config)
+        monkeypatch.setattr("conjecture_solver.research_harness.review_key", lambda _: "plateau")
+        before = sup.state["director_count"]
+        assert not sup.run_director() and sup.state["director_count"] == before
+        assert sup.state["reviewed_frontier"] == "plateau"
+        # A real new receipt racing that same alert still initiates a fresh review.
+        sup.state.pop("reviewed_frontier")
+        current["record_index"]["experiments"]["exp_new"] = "succeeded"
+        launched = []
+        monkeypatch.setattr(sup, "launch", lambda d, p, **kwargs: launched.append(d) or 1)
+        sup.run_director()
+        assert len(launched) == 1 and sup.state["director_count"] == before + 1
 
 
 def test_handoff_input_inventory_binds_real_resources_and_missing_inputs(tmp_path):
