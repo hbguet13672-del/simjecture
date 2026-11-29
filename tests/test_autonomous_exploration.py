@@ -592,9 +592,15 @@ def test_deadline_allows_honest_handoff_with_unresolved_intervention(study):
     assert replied["delivery"]["unresolved_at_handoff"] == [msg["id"]]
 
 
-@pytest.mark.parametrize("execute_successor", [True, False])
+@pytest.mark.parametrize("execute_successor,requested_metrics,requested_tested", [
+    (True, {}, True),
+    (True, {"width_t1": "mm^2", "width_t2": "mm^2"}, True),
+    (True, {"width_t1": "mm^2", "unobserved": "mm^2"}, False),
+    (True, {"width_t2": "m^2"}, False),
+    (False, {}, False),
+])
 def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
-    study, execute_successor
+    study, execute_successor, requested_metrics, requested_tested
 ):
     trial = direction("mode")
     invoke(study, "propose", directions=[trial])
@@ -627,6 +633,7 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
         rationale="The single-mode measurement does not distinguish damping from transport.",
         evidence_gaps=["No spatial comparison under the same forcing"],
         next_test="Measure spatial width after an impulse.",
+        next_test_metrics=requested_metrics,
     )
     study.record_verdict(
         rid, verdict, packet_sha256=fingerprint(study.packet(study.review_body(request)))
@@ -648,6 +655,10 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
         mechanism="Spatial diffusion broadens a pulse",
         observable="Response width",
         test="Measure the spatial impulse profile at successive times",
+        metrics={"width_t1": ["profile.json", "variance_first"],
+                 "width_t2": ["profile.json", "variance_second"]},
+        measurement_definitions={metric: {"definition": metric, "unit": "mm^2"}
+                                 for metric in ("width_t1", "width_t2")},
     )
     proposed = invoke(study, "propose", directions=[other])
     assert proposed["recommended"] == "impulse" and proposed["nodes"][2]["basis_refs"] == [rid]
@@ -682,7 +693,9 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
         assert profile["rows"][0]["metrics"]["width"]["value"] == pytest.approx(0.8, abs=1e-5)
         measured = lab.explore("observe", {"direction": "impulse", "experiment": run["id"]})
         assert not measured["stop_recommended"] and measured["review_feedback"][0]["review"] == rid
-        assert measured["handoff_requirements"]["untested_review_refs"] == []
+        assert measured["review_feedback"][0].get("next_test_metrics", {}) == requested_metrics
+        expected_refs = [] if requested_tested else [rid]
+        assert measured["handoff_requirements"]["untested_review_refs"] == expected_refs
         return
     # A partial result can explain the dominant limitation in prose.
     payload = dict(handoff(), limitations=["Stored samples have no spatial coordinate."])
@@ -815,6 +828,60 @@ def test_unselected_resolvable_contrast_is_considered_before_handoff(directed):
     result = invoke(directed, "deliver", **handoff())
     assert result["handoff_requirements"]["directions"] == ["contrast"]
     assert result["handoff_request"]["status"] == "pending"
+
+
+@pytest.mark.parametrize("case,required", [
+    ("resolvable", True), ("text_link", True), ("one_sided", True), ("explicit_metric", True),
+    ("overlap", False), ("resolution_limit", False), ("condition", False), ("observable", False),
+    ("unit", False), ("missing_definition", False), ("ambiguous_metric", False),
+    ("unlinked_decision", False), ("same_decision", False),
+])
+def test_handoff_uses_decision_linked_rival_intervals(directed, case, required):
+    options = direction(
+        "contrast",
+        metrics={"peak": ["data.json", "x"]},
+        measurement_definitions={"peak": {"unit": "mm", "definition": "Peak relative to the wall"}},
+        resolution={"predicted_difference": 2.0, "measurement_resolution": 0.25, "unit": "mm"},
+    )
+    outcomes = options["outcomes"]
+    common = dict(conditions="B=+1 T", observable="Peak relative to the wall", metric="peak",
+                  numerical_controls=["Refined mesh"], discriminator="Resolved peak separation")
+    low = dict(common, mechanism="separated", expected=outcomes["separated"]["prediction"],
+               lower=0.0, upper=1.0)
+    high = dict(common, mechanism="overlap", expected=outcomes["overlap"]["prediction"],
+                lower=2.0, upper=3.0)
+    if case == "text_link":
+        high["mechanism"] = "transport"
+    if case == "one_sided":
+        del low["lower"], high["upper"]
+    if case in {"overlap", "resolution_limit"}:
+        high["lower"] = 0.75 if case == "overlap" else 1.25
+    if case == "condition":
+        high["conditions"] = "B=-1 T"
+    if case == "observable":
+        high["observable"] = "Image centroid"
+    if case == "unit":
+        options["resolution"]["unit"] = "mM"
+    if case == "missing_definition":
+        options["measurement_definitions"] = {}
+    if case in {"explicit_metric", "ambiguous_metric"}:
+        options["metrics"]["width"] = ["data.json", "width"]
+        options["measurement_definitions"]["width"] = {"unit": "mm", "definition": "Peak width"}
+        if case == "explicit_metric":
+            options["resolution"]["metric"] = "peak"
+    if case == "unlinked_decision":
+        high.update(mechanism="transport", expected="A larger displacement")
+    if case == "same_decision":
+        high["expected"] = low["expected"]
+        high["mechanism"] = "transport"
+    options["predictions"] = [low, high]
+    invoke(directed, "propose", directions=[options])
+    result = invoke(directed, "deliver", **handoff())
+    assert result["handoff_requirements"]["required"] == required
+    if required:
+        assert result["handoff_request"]["status"] == "pending"
+    else:
+        assert result["delivery"]["handoff_source"] == "worker_only"
 
 
 def test_director_bound_handoff_requires_host_record_for_actionable_test(directed):

@@ -274,7 +274,9 @@ evidence and limits. For a rejected pivot explain the objections or suggest an i
 Closing one direction settles only its local test. Read reflections, review_feedback and the
 remaining experiment time before asking for a report. When an attainable test could distinguish
 surviving explanations, direct the Worker to compare it with feasible alternatives and carry
-out the highest-value one. If further work requires missing measurements, unavailable resources
+out the highest-value one. A missing input to a full-system inference can still permit a
+controlled proxy or a comparison of existing sources. Consider it if its resolvable outcomes
+would change the next research decision. If further work requires missing measurements, unavailable resources
 or would repeat the evidence, request a bounded handoff that identifies the blocker and what
 would reopen the question. A root verdict need not end the investigation. Independent reviewers
 check claims and reports.

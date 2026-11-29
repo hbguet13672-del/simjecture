@@ -66,7 +66,9 @@ carry immutable worker/job/path/hash identities, not inspected contents. Missing
 relevant code or configuration dependency is a review gap; request a compact fetch
 or a recorded same-worker analysis rather than assuming the dependency was inspected.
 A Laplacian unit test is not an evolution/conservation benchmark.
-Demand actual commissioning of the used solver.
+Demand actual commissioning of the used solver. If a requested follow-up needs specific
+named measurements, include their aliases and exact units in next_test_metrics. For a
+qualitative test, describe it in next_test.
 Apply the operator's
 scientific requirements relevant to this claim. Process exit or metadata alone
 is not scientific support. Reject fitted data-extrema repair bounds checked only
@@ -422,7 +424,8 @@ lab = Client()
         # The full ledger remains available on demand for longer investigations.
         if tree.get("review_feedback"):
             state["recent_review_feedback"] = [
-                {k: row.get(k) for k in ("review", "directions", "evidence_gaps", "next_test")}
+                {k: row[k] for k in ("review", "directions", "evidence_gaps", "next_test",
+                                     "next_test_metrics") if k in row}
                 for row in tree["review_feedback"][-3:]
             ]
         candidates = {row["id"]: row for row in tree["nodes"]}
@@ -491,8 +494,11 @@ uncertainty and next human decision. Independent report review checks this hando
 its own question. Use the last reflection and the reviewer's gaps to identify which competing
 explanations remain and what observation could separate them within the available time and
 inputs. If such a test exists, propose an evidence-linked successor of the relevant branch
-(or an in-scope alternative), select it and run it before writing the final report. If a full
-test is infeasible, consider whether a bounded quantitative check would change a decision.
+(or an in-scope alternative), select it and run it before writing the final report. If
+attribution in the full physical system requires missing inputs, consider whether rechecking the existing
+observations or running a controlled proxy with available tools could distinguish a mechanism,
+observable or next experiment. State the proxy's conditions and resolving power, and pursue
+it when different outcomes would change that choice.
 When no further test can change a decision here, deliver the bounded findings. Explain the
 most important open question and which new observation or resource would change your advice."""
         if tree.get("handoff_review_mode") == "independent_director" and not tree["delivery"]:

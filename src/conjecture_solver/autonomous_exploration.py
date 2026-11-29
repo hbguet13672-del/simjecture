@@ -7,7 +7,8 @@ import math
 import re
 import time
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
+from itertools import combinations
 from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
@@ -41,6 +42,9 @@ class Outcome(TasteModel):
 
 
 class Resolution(TasteModel):
+    metric: Identifier | None = Field(
+        default=None, description="Name the metric when several observables share a unit."
+    )
     predicted_difference: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     measurement_resolution: Positive
     unit: Text
@@ -80,7 +84,11 @@ class Direction(TasteModel):
     )
     predictions: list[Prediction] = Field(
         default_factory=list, max_length=16,
-        description="Optional quantitative rival predictions using named prospective metrics.",
+        description=(
+            "Quantitative rival predictions in the named metric's declared unit. Link a "
+            "prediction to its downstream decision by using the mechanism as the outcome ID "
+            "or by using its expected text as the outcome prediction."
+        ),
     )
     issue_id: Identifier | None = None
     outcomes: Annotated[dict[Identifier, Outcome], Field(min_length=2, max_length=8)]
@@ -98,6 +106,8 @@ class Direction(TasteModel):
 
     @model_validator(mode="after")
     def meaningful_branches(self):
+        if self.resolution and self.resolution.metric and self.resolution.metric not in self.metrics:
+            raise ValueError("Resolve a named prospective metric")
         if set(self.measurement_definitions) - self.metrics.keys():
             raise ValueError("Define units and uncertainty for a declared metric")
         if any(p.metric is not None and p.metric not in self.metrics for p in self.predictions):
@@ -952,6 +962,7 @@ def _refresh_review_feedback(service, state, evidence, review_rows, latest):
             disposition=verdict["disposition"],
             evidence_gaps=verdict["evidence_gaps"],
             next_test=verdict["next_test"],
+            **({"next_test_metrics": verdict["next_test_metrics"]} if verdict.get("next_test_metrics") else {}),
             packet_sha256=review["packet_sha256"],
         )
         if not any(
@@ -1284,6 +1295,78 @@ def apply_handoff_assessment(service, director_id, packet):
         return result
 
 
+def _resolvable_rivals(node):
+    """A prospective interval gap can identify the decision without a second contrast form."""
+    resolution = node.get("resolution")
+    if not resolution:
+        return False
+    definitions = node.get("measurement_definitions", {})
+    metric = resolution.get("metric")
+    if metric is None:
+        # Old forecasts can bind unambiguously via their unit only when all metrics
+        # are defined and exactly one has that unit. Units are case-sensitive.
+        matching = [name for name, field in definitions.items() if field["unit"] == resolution["unit"]]
+        if len(matching) != 1 or node.get("metrics", {}).keys() != definitions.keys():
+            return False
+        metric = matching[0]
+    if definitions.get(metric, {}).get("unit") != resolution["unit"]:
+        return False
+    groups = defaultdict(list)
+    for prediction in node.get("predictions", []):
+        conditions = prediction.get("conditions")
+        if prediction.get("metric") != metric or not conditions or not prediction.get("observable"):
+            continue
+        decisions = {
+            outcome["decision"] for key, outcome in node["outcomes"].items()
+            if outcome["probability"] > 0 and (
+                key == prediction["mechanism"] or prediction.get("expected") == outcome["prediction"]
+            )
+        }
+        if len(decisions) == 1:
+            key = (metric, prediction["observable"], conditions)
+            groups[key].append((prediction, decisions.pop()))
+    for rivals in groups.values():
+        for (first, decision), (second, alternative) in combinations(rivals, 2):
+            if first["mechanism"] == second["mechanism"] or _norm(decision) == _norm(alternative):
+                continue
+            for low, high in ((first, second), (second, first)):
+                upper, lower = low.get("upper"), high.get("lower")
+                if upper is not None and lower is not None:
+                    if lower - upper > resolution["measurement_resolution"]:
+                        return True
+    return False
+
+
+def _tested_review_requests(state):
+    feedback = state.get("review_feedback", {})
+    tested = set()
+    recovered = defaultdict(set)
+    for receipt in state["evidence"].values():
+        if receipt["status"] not in {"checked_observation", "checked_diagnostic"}:
+            continue
+        node = state["directions"][receipt["direction"]]
+        for ref in node["evidence_refs"]:
+            if ref not in feedback:
+                continue
+            required = feedback[ref].get("next_test_metrics", {})
+            if not required:
+                tested.add(ref)
+                continue
+            # A successor may run several programs under the same plan. Only combine
+            # registered metrics with freshly verified values from this direction.
+            measured = recovered[ref, node["id"]]
+            for metric, unit in required.items():
+                value = receipt.get("observed_metrics", {}).get(metric)
+                definition = node.get("measurement_definitions", {}).get(metric, {})
+                field = node.get("metrics", {}).get(metric)
+                if (type(value) in (int, float) and math.isfinite(value) and definition.get("unit") == unit
+                        and field and field[0] in receipt["outputs"]):
+                    measured.add(metric)
+            if required.keys() <= measured:
+                tested.add(ref)
+    return tested
+
+
 def _handoff_requirements(state, ranking, remaining):
     # An unselected contrast can still be feasible. Keep explicit opposing decisions
     # with a resolvable predicted effect available to the handoff Director.
@@ -1295,16 +1378,14 @@ def _handoff_requirements(state, ranking, remaining):
         if ratio is not None and ratio < 1:
             continue
         node = state["directions"][candidate["direction"]]
-        resolved_contrast = ratio is not None and ratio >= 1 and node.get("discrimination_test")
+        resolved_contrast = ratio is not None and ratio >= 1 and (
+            node.get("discrimination_test") or _resolvable_rivals(node)
+        )
         if node["plan"] or node["evidence_refs"] or node["guidance_refs"] or resolved_contrast:
             directions.append(node["id"])
     # An independent request for a discriminating test can precede a worker proposal.
     # Stop resurfacing it when a direction citing the request has produced a checked receipt.
-    addressed = {
-        ref for receipt in state["evidence"].values()
-        if receipt["status"] in {"checked_observation", "checked_diagnostic"}
-        for ref in state["directions"][receipt["direction"]]["evidence_refs"]
-    }
+    addressed = _tested_review_requests(state)
     untested_reviews = [
         rid for rid, feedback in state.get("review_feedback", {}).items()
         if rid not in addressed and feedback.get("next_test") and feedback.get("evidence_gaps")

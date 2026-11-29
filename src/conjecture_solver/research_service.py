@@ -32,6 +32,7 @@ from .research_control import ControlService, ExperimentMonitor
 from .research_development import DevelopmentService
 from .research_guidance import GuidedResearch
 from .research_helpers import HelpService
+from .research_issues import Identifier, Text
 from .research_methods import MethodService
 from .research_notebook import NotebookService, validate_measurements
 from .research_progress import ProgressService
@@ -49,9 +50,15 @@ class ResearchVerdict(BaseModel):
     rationale: str = Field(min_length=16)
     evidence_gaps: list[str]
     next_test: str | None
+    next_test_metrics: dict[Identifier, Text] = Field(
+        default_factory=dict, max_length=12,
+        description="Optional named numeric measurements and exact units needed in next_test.",
+    )
 
     @model_validator(mode="after")
     def coherent(self):
+        if self.next_test_metrics and (self.decision != "needs_revision" or not self.next_test):
+            raise ValueError("Follow-up measurements require a revision and a next test")
         if self.decision == "approved" and (self.evidence_gaps or self.disposition == "unresolved"):
             raise ValueError("Approval cannot retain gaps or uncertainty")
         if self.decision == "needs_revision" and not self.evidence_gaps:
@@ -1020,7 +1027,7 @@ class ResearchService(
 
     def record_verdict(self, identifier, verdict, *, packet_sha256):
         """Host-only entry point, deliberately absent from the worker client."""
-        verdict = ResearchVerdict.model_validate(verdict).model_dump(mode="json")
+        verdict = ResearchVerdict.model_validate(verdict).model_dump(mode="json", exclude_defaults=True)
         with self.lock():
             request = self._read("reviews", identifier)
             packet = self.packet(self.review_body(request))
@@ -1046,15 +1053,6 @@ class ResearchService(
                 ]
                 if any(r["verdict"]["disposition"] != verdict["disposition"] for r in prior):
                     raise ValueError("Contradictory claim closure needs explicit recovery")
-            if set(verdict) != {
-                "claim_id",
-                "decision",
-                "disposition",
-                "rationale",
-                "evidence_gaps",
-                "next_test",
-            }:
-                raise ValueError("Invalid review fields")
             if verdict["decision"] not in ["approved", "needs_revision"]:
                 raise ValueError("Invalid review decision")
             if verdict["disposition"] not in ["supported", "falsified", "unresolved"]:
