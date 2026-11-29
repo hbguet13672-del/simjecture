@@ -420,6 +420,12 @@ window.ExplorationTree = (() => {
       button.title = title;
       button.setAttribute("aria-label", title);
       button.append(element("strong", short), status(node.status));
+      const currentExperiments = node.current_experiments || [];
+      if (currentExperiments.length) {
+        const execution = element("small", undefined, "exploration-pending");
+        SimjectureI18n.text(execution, "workspace.explore.executingExperiments", {count: currentExperiments.length});
+        button.append(execution);
+      }
       if (tree.active === id && node.status !== "closed" && !tree.delivery &&
           !terminal(options.engine?.status)) {
         button.append(label("small", "workspace.explore.treeActive"));
@@ -429,6 +435,9 @@ window.ExplorationTree = (() => {
       details.append(summary);
       details.dataset.inspectorNode = id;
       controls.set(id, {button, panel: details});
+      if (currentExperiments.length) {
+        entries(details, "workspace.explore.currentExperiments", currentExperiments.map(row => row.id));
+      }
       if (id === tree.root) field(details, "workspace.explore.scope", original(tree.constraints?.operator_protocol));
       else {
         const selection = (tree.selections || []).filter(row => row.direction === id).at(-1);

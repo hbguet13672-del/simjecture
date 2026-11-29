@@ -51,3 +51,12 @@ listener. The default local context capacity is 65536 for the existing step16
 four-bit model. Larger contexts remain subject to the actual server limit.
 These are runtime engineering fixes. Advice continues through the strong model's
 adopt, revise, or reject decision.
+
+## Displaying experiments during a retry
+
+A direction's last assessment can remain blocked after a failed experiment while
+a repaired experiment runs. The tree now projects current queued or running
+receipts onto that direction and displays their count and identifiers separately.
+This live operational label does not change the direction assessment or imply
+scientific progress. This is a UI correction observed during the local campaign,
+not a literature-derived research algorithm.

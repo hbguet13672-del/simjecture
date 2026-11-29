@@ -1523,6 +1523,12 @@ def _tree(service, state, revision):
         edges=[],
         delivery=None,
     )
+    current_experiments = defaultdict(list)
+    for experiment in service._all("experiments"):
+        if experiment["status"] in {"queued", "running"} and experiment.get("research_direction"):
+            current_experiments[experiment["research_direction"]].append(
+                dict(id=experiment["id"], status=experiment["status"])
+            )
     for node in state["directions"].values():
         refs = [eid for eid, r in state["evidence"].items() if r["direction"] == node["id"]]
         reviews = [rid for rid, r in state["reviews"].items() if r["direction"] == node["id"]]
@@ -1534,6 +1540,7 @@ def _tree(service, state, revision):
                 review_refs=reviews,
                 observations=[state["evidence"][e] for e in refs],
                 reviews=[state["reviews"][r] for r in reviews],
+                current_experiments=sorted(current_experiments[node["id"]], key=lambda r: r["id"]),
                 priority=by_id[node["id"]]["marginal_value"],
             )
         )

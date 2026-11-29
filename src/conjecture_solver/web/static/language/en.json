@@ -168,6 +168,8 @@
   "workspace.explore.treeOpen": "Open questions",
   "workspace.explore.treeResults": "Results",
   "workspace.explore.treeActive": "Current direction",
+  "workspace.explore.executingExperiments": "Experiments executing: {count}",
+  "workspace.explore.currentExperiments": "Current experiment receipts",
   "workspace.explore.treeEmpty": "No directions have been recorded yet.",
   "workspace.explore.treeFocus": "Guide this direction",
   "workspace.explore.target": "Research direction {p0}",

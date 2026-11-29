@@ -168,6 +168,8 @@
   "workspace.explore.treeOpen": "待解问题",
   "workspace.explore.treeResults": "结果",
   "workspace.explore.treeActive": "当前方向",
+  "workspace.explore.executingExperiments": "正在执行实验：{count}",
+  "workspace.explore.currentExperiments": "当前实验回执",
   "workspace.explore.treeEmpty": "尚未登记探索方向。",
   "workspace.explore.treeFocus": "干预此方向",
   "workspace.explore.target": "研究方向 {p0}",
