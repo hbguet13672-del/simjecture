@@ -574,8 +574,7 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
     assert recorded["nodes"][1]["status"] == "closed"
     assert not recorded["stop_recommended"]
     assert recorded["reflections"][-1]["direction"] == "mode"
-    with pytest.raises(ValueError, match="continuation_assessment"):
-        invoke(study, "deliver", **handoff())
+    assert not recorded["handoff_requirements"]["required"]
     request = Lab(study.root).review(
         [exp], "Can transport be distinguished?", disposition="unresolved"
     )
@@ -644,26 +643,8 @@ def test_close_is_local_and_feedback_from_native_review_can_ground_successor(
         measured = lab.explore("observe", {"direction": "impulse", "experiment": run["id"]})
         assert not measured["stop_recommended"] and measured["review_feedback"][0]["review"] == rid
         return
-    blocked_test = dict(
-        test=other["test"],
-        blocker="Stored samples have no spatial coordinate",
-        reconsider_when="Obtain a calibrated spatial coordinate",
-        direction="impulse",
-    )
-    with pytest.raises(ValueError, match="eligible direction"):
-        invoke(
-            study,
-            "deliver",
-            **handoff(),
-            continuation_assessment={
-                "tests": [dict(blocked_test, direction=None, review_refs=[rid])]
-            },
-        )
-    with pytest.raises(ValueError, match="independent review feedback"):
-        invoke(study, "deliver", **handoff(), continuation_assessment={"tests": [blocked_test]})
-    payload = dict(
-        **handoff(), continuation_assessment={"tests": [dict(blocked_test, review_refs=[rid])]}
-    )
+    # A partial result can explain the dominant limitation in prose.
+    payload = dict(handoff(), limitations=["Stored samples have no spatial coordinate."])
     done = exploration_command(study, "deliver", payload, key="bounded")
     assert done["delivery"]["status"] == "intermediate_evidence"
     assert [r["kind"] for r in done["delivery"]["results"]] == ["intermediate_result"]
@@ -759,8 +740,32 @@ def host_decision(study, tree, decision, refs, *, next_test=None):
     return identifier, packet
 
 
-def test_director_bound_handoff_requires_host_record_even_on_empty_tree(directed):
+def select_actionable_test(study):
+    invoke(study, "propose", directions=[direction("mode")])
+    return invoke(study, "select", direction="mode", reason="Resolve measured scale ambiguity")
+
+
+@pytest.mark.parametrize("condition", ["empty", "forecast_only", "unresolvable", "over_budget"])
+def test_handoff_without_actionable_alternative_needs_no_director(directed, condition):
+    if condition != "empty":
+        options = {}
+        if condition == "unresolvable":
+            options["resolution"] = dict(
+                predicted_difference=0.05, measurement_resolution=1.0, unit="mm"
+            )
+        if condition == "over_budget":
+            options["estimated_seconds"] = 100000
+        invoke(directed, "propose", directions=[direction("mode", **options)])
+        if condition == "unresolvable":
+            invoke(directed, "select", direction="mode", reason="Estimate instrument limits")
+    done = invoke(directed, "deliver", **handoff())
+    assert done["handoff_request"] is None and done["delivery"]["handoff_source"] == "worker_only"
+    assert not directed.status()["scientific_completed"]
+
+
+def test_director_bound_handoff_requires_host_record_for_actionable_test(directed):
     study = directed
+    select_actionable_test(study)
     proposed = exploration_command(study, "deliver", handoff(), key="first")
     request = proposed["handoff_request"]
     assert proposed["handoff_review_mode"] == "independent_director"
@@ -793,6 +798,7 @@ def test_director_continue_needs_new_material_for_reconsideration(directed):
     study = directed
     data_file = study.work / "observations.txt"
     data_file.write_text("No calibrated timing channel is available.")
+    select_actionable_test(study)
     payload = dict(**handoff(), source_files=["observations.txt", "timer.csv"])
     original = invoke(study, "deliver", **payload)
     refs = original["handoff_request"]["available_refs"]
@@ -810,13 +816,12 @@ def test_director_continue_needs_new_material_for_reconsideration(directed):
             "deliver",
             **dict(payload, summary="Reworded proposal", source_files=["invented_file.csv"]),
         )
-    invoke(study, "propose", directions=[direction("control")])
     modified = dict(
         **handoff(),
         continuation_assessment={
             "tests": [
                 {
-                    "direction": "control",
+                    "direction": "mode",
                     "test": "Compare amplitudes",
                     "blocker": "No calibrated trace",
                     "reconsider_when": "Trace is acquired",
@@ -881,6 +886,7 @@ def test_pending_draft_at_compute_boundary_keeps_authorship_without_director_app
     import conjecture_solver.autonomous_exploration as engine
 
     study = directed
+    select_actionable_test(study)
     unused = invoke(study, "deliver", **handoff())
     revised = dict(handoff(), summary="Updated investigator interpretation, no new proof")
     proposed = invoke(study, "deliver", **revised)
@@ -922,6 +928,7 @@ def test_rejected_handoff_unverified_notes_and_stale_proposals_cannot_reset_deci
 
     study = directed
     (study.work / "scratch.md").write_text("Initial investigator notes.")
+    select_actionable_test(study)
     draft = dict(**handoff(), source_files=["instrument.csv"])
     first = invoke(study, "deliver", **draft)
     rid, packet = host_decision(

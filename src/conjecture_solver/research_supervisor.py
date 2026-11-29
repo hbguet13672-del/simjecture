@@ -486,12 +486,11 @@ explanations remain and what observation could separate them within the availabl
 inputs. If such a test exists, propose an evidence-linked successor of the relevant branch
 (or an in-scope alternative), select it and run it before writing the final report. If a full
 test is infeasible, consider whether a bounded quantitative check would change a decision.
-When no further test can change a decision here, deliver the bounded findings. Include
-continuation_assessment.tests giving each deferred test, blocker and reconsider_when; link
-applicable direction and review_refs from handoff_requirements. See the action schema."""
+When no further test can change a decision here, deliver the bounded findings. Explain the
+most important open question and which new observation or resource would change your advice."""
         if tree.get("handoff_review_mode") == "independent_director" and not tree["delivery"]:
             next_step += (
-                " Before compute cutoff, deliver submits a proposal for a fresh Director decision. "
+                " A concrete alternative to delivery or an existing Director decision needs consideration. "
                 "Identify critical study-relative source_files. If returned, pursue the Director's "
                 "next_test or verify its blocker. Yield after submitting. Prepare the final report "
                 "once delivery is authorized."
@@ -550,10 +549,9 @@ Reflect on the evidence, unresolved alternatives and next question before a link
 successor or pivot. Replan on a contested change of scientific direction with the Director.
 When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
 result that changes the next human experiment is a legitimate bounded deliverable.
-While experiment time remains, inspect review_feedback and handoff_requirements. Test an
-attainable successor or record each deferred test, blocker, reconsider_when and applicable
-direction or review_refs in continuation_assessment.tests. Deliver the tree handoff before
-requesting its final report assessment.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
 Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
 the schema describes an optional theory_candidate with scope, discriminatory predictions,
 falsifiers and evidence references. Never self-certify novelty or scientific truth.

@@ -16,7 +16,7 @@ from conjecture_solver.web.application import SimjectureWebApplication
 from conjecture_solver.web.server import create_server
 from conjecture_solver.web.workspace import load
 from tests.test_autonomous_exploration import direction, handoff, host_decision, invoke, receipt
-from tests.test_autonomous_exploration import study as exploration_study
+from tests.test_autonomous_exploration import select_actionable_test, study as exploration_study
 
 
 @pytest.fixture
@@ -379,15 +379,16 @@ def test_monitor_updates_independent_handoff_without_changing_the_direction_tree
     expect(cards).to_have_count(1)
     expect(panel).to_have_count(0)
 
+    select_actionable_test(study)
     proposal = dict(handoff(), source_files=["timer.csv"])
     pending = invoke(study, "deliver", **proposal)
     page.evaluate("refreshSnapshot(true)")
     expect(panel).to_contain_text("等待 Director 独立审查")
     expect(panel).to_contain_text(proposal["summary"])
-    expect(host).to_contain_text("等待提前交付独立审查")
+    expect(host.locator(".exploration-choices")).to_contain_text("Mode decay at k=2")
     event = host.locator('[data-exploration-event="handoff_requested"]')
     expect(event).to_contain_text("已申请提前交付")
-    expect(cards).to_have_count(1)
+    expect(cards).to_have_count(2)
     director, packet = host_decision(
         study,
         pending,
@@ -404,7 +405,7 @@ def test_monitor_updates_independent_handoff_without_changing_the_direction_tree
     expect(host.locator('[data-exploration-event="handoff_review"]')).to_contain_text(
         "Director 已审查提前交付"
     )
-    expect(cards).to_have_count(1)
+    expect(cards).to_have_count(2)
 
     trace = study.work / "timer.csv"
     trace.write_text("time,signal\n0,2.0\n")
@@ -434,7 +435,7 @@ def test_monitor_updates_independent_handoff_without_changing_the_direction_tree
     expect(panel).to_contain_text(file_ref)
     expect(host.locator(".exploration-outcome")).to_contain_text("本次探索交付的评审")
     expect(host.locator(".exploration-choices")).to_have_count(0)
-    expect(cards).to_have_count(1)
+    expect(cards).to_have_count(2)
     page.set_viewport_size({"width": 390, "height": 780})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("[data-language-select]").select_option("en")
@@ -457,6 +458,8 @@ def test_handoff_display_preserves_cutoff_worker_and_legacy_provenance(
     manifest["director_policy"] = {"enabled": route == "compute_cutoff"}
     put(study.root / "research.json", manifest)
     token = app.registry.register(study.root)
+    if route == "compute_cutoff":
+        select_actionable_test(study)
     invoke(study, "deliver", **handoff())
     if route == "compute_cutoff":
         deadline = manifest["finalization_policy"]["compute_deadline"]
@@ -474,7 +477,7 @@ def test_handoff_display_preserves_cutoff_worker_and_legacy_provenance(
 
     page.goto(f"{base}/monitor?campaign={token}&lang=en")
     host = page.locator("#monitor-exploration")
-    expect(host.locator(".exploration-node-card")).to_have_count(1)
+    expect(host.locator(".exploration-node-card")).to_have_count(2 if route == "compute_cutoff" else 1)
     expect(host.locator(".exploration-delivery")).to_contain_text(handoff()["summary"])
     panel = host.locator(".exploration-handoff-decision")
     if route == "legacy":

@@ -703,7 +703,7 @@ def test_resumed_worker_sees_the_question_and_feedback_after_a_local_close(tmp_p
 
 
 @pytest.mark.parametrize("edit_report", [False, True])
-def test_existing_report_needs_a_new_review_for_the_delivered_tree(tmp_path, monkeypatch, edit_report):
+def test_handoff_only_reuses_the_review_of_an_unchanged_report(tmp_path, monkeypatch, edit_report):
     from tests.test_autonomous_exploration import handoff
 
     sup = fixture(tmp_path, completion_policy="explore")
@@ -726,6 +726,26 @@ def test_existing_report_needs_a_new_review_for_the_delivered_tree(tmp_path, mon
     if edit_report:
         report.write_text("New findings since the earlier report review.")
     sup.finalize_report()
-    assert calls == ([True, False, True] if edit_report else [True, True])
+    assert calls == ([True, False, True] if edit_report else [True])
     assert service.explore()["delivery"]["report_review"]["status"] == "accepted"
     assert service.status()["finalization"]["packet_sha256"] != early_request["packet_sha256"]
+    expected_review = None if edit_report else early_request["id"]
+    assert service.status()["finalization"]["reused_report_review"] == expected_review
+
+    if not edit_report:
+        from copy import deepcopy
+
+        # Different measurements, new steering, and a new theoretical claim each require a review.
+        _, packet = sup._report_packet()
+        for key, value in [
+            ("records", {"experiments": [["new", "new-evidence"]]}),
+            ("steering_ids", ["new-constraint"]),
+        ]:
+            changed = deepcopy(packet)
+            changed["record_identity"][key] = value
+            assert sup._prior_report_assessment(changed) is None
+        changed = deepcopy(packet)
+        changed["scientific_snapshot"]["exploration"]["delivery"]["theory_candidate"] = {
+            "prediction": "A new independently testable implication."
+        }
+        assert sup._prior_report_assessment(changed) is None

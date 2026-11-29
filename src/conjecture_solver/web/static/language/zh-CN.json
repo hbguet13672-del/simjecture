@@ -89,7 +89,7 @@
   "workspace.explore.handoffApproved": "Director 已批准提前交付",
   "workspace.explore.cutoffRequest": "实验时间已到，申请未经批准",
   "workspace.explore.byDirector": "Director 独立裁决",
-  "workspace.explore.byWorker": "Worker 交付（未启用 Director 独立审查）",
+  "workspace.explore.byWorker": "Worker 直接交付（本次未经 Director 独立审查）",
   "workspace.explore.atCutoff": "实验时限截止",
   "workspace.explore.handoffRoute": "实际交付依据",
   "workspace.explore.directorTest": "Director 要求的后续检验",

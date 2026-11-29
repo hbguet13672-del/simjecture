@@ -199,7 +199,7 @@ class ResearchFinalization:
         return self.service.freeze_report(report)
 
     def _reviewed_exploration_draft(self):
-        """Locate an unchanged draft that can go directly to a fresh handoff assessment."""
+        """Locate an independently reviewed draft with the same supporting records."""
         if not self.service.exploration_handoff_digest():
             return None
         source = working_report(self.root)
@@ -313,6 +313,50 @@ class ResearchFinalization:
             + json.dumps(packet_view(self.root, packet))
         )
 
+    def _prior_report_assessment(self, packet):
+        """Reuse independent review of the same report and scientific work across handoff."""
+        identity = packet["record_identity"]
+        current_tree = packet["scientific_snapshot"].get("exploration", {})
+        for entry in reversed(self.service._all("report_requests")):
+            if entry["status"] != "resolved" or entry.get("assessment", {}).get(
+                "decision"
+            ) != "accepted":
+                continue
+            if entry.get("report_sha256") != identity["report_sha256"]:
+                continue
+            try:
+                entry = self.service.report_assessment_status(entry["id"])
+            except (OSError, KeyError, ValueError):
+                continue
+            if not entry["current_report_unchanged"]:
+                continue
+            old = _read(self.root / entry["packet"])
+            previous = old.get("record_identity", {})
+            if previous == identity:
+                return entry
+            # A completed handoff can follow review of an unchanged draft. A new theory,
+            # reflection, experiment, change of budget, or operator input needs fresh review.
+            operational = {"exploration_revision", "exploration_handoff_sha256"}
+            if {k: v for k, v in previous.items() if k not in operational} != {
+                k: v for k, v in identity.items() if k not in operational
+            }:
+                continue
+            delivery = current_tree.get("delivery")
+            if (
+                not delivery or delivery.get("theory_candidate")
+                or previous.get("exploration_handoff_sha256")
+            ):
+                continue
+            earlier_tree = old.get("scientific_snapshot", {}).get("exploration", {})
+            if not earlier_tree or current_tree.get("nodes") != earlier_tree.get("nodes"):
+                continue
+            handoff_events = {"delivery", "handoff_requested", "handoff_accepted"}
+            if [e for e in current_tree["events"] if e["kind"] not in handoff_events] == [
+                e for e in earlier_tree["events"] if e["kind"] not in handoff_events
+            ]:
+                return entry
+        return None
+
     def _assess_report(self, seconds):
         from .agent_supervisor import parse_judge_stream
         from .research_service import put
@@ -320,15 +364,20 @@ class ResearchFinalization:
         self._finish_state(phase="independent report review")
         frozen, packet = self._report_packet()
         packet_sha256 = _sha(frozen / "packet.json")
-        prompt = self._report_review_prompt(frozen, seconds)
-        directory, rc = self._finish_call("review", prompt, seconds, judge=True)
-        if rc:
-            raise ValueError(f"Report reviewer exited with {rc}; report remains unreviewed")
-        verdict = ReportAssessment.model_validate(
-            parse_judge_stream(
-                directory / "response.json", self.review_backend(), allow_readonly_tools=True
+        previous = self._prior_report_assessment(packet)
+        if previous:
+            verdict = ReportAssessment.model_validate(previous["assessment"])
+            self.event("report_assessment_reused", report_request=previous["id"])
+        else:
+            prompt = self._report_review_prompt(frozen, seconds)
+            directory, rc = self._finish_call("review", prompt, seconds, judge=True)
+            if rc:
+                raise ValueError(f"Report reviewer exited with {rc}; report remains unreviewed")
+            verdict = ReportAssessment.model_validate(
+                parse_judge_stream(
+                    directory / "response.json", self.review_backend(), allow_readonly_tools=True
+                )
             )
-        )
         if _sha(frozen / "RESULTS.md") != packet["report_sha256"]:
             raise ReportSnapshotChanged("Report changed during assessment")
         if _sha(frozen / "packet.json") != packet_sha256:
@@ -353,6 +402,7 @@ class ResearchFinalization:
                 put(self.root / "report_requests" / (request["id"] + ".json"), request)
         self._finish_state(
             report_status="reviewed" if verdict.decision == "accepted" else "needs_revision",
+            reused_report_review=previous["id"] if previous else None,
             assessment=verdict.model_dump(mode="json"),
             report=str((frozen / "RESULTS.md").relative_to(self.root)),
             packet=str((frozen / "packet.json").relative_to(self.root)),
@@ -557,7 +607,6 @@ class ResearchFinalization:
                 )
             reviewed_draft = self._reviewed_exploration_draft() if exploration else None
             if reviewed_draft:
-                # The prose is reusable. Only the fresh review below can accept this handoff.
                 self.event("report_draft_retained", previous_report=reviewed_draft)
             else:
                 try:
@@ -568,8 +617,11 @@ class ResearchFinalization:
                     draft = working_report(self.root)
                     if not error.retryable or draft is None or not draft.stat().st_size:
                         raise
-                    self.event("report_draft_interrupted", error=str(error),
-                               source_report=str(draft.relative_to(self.root)))
+                    self.event(
+                        "report_draft_interrupted",
+                        error=str(error),
+                        source_report=str(draft.relative_to(self.root)),
+                    )
             self.service.cancel_active()
             if self.boundary():
                 return

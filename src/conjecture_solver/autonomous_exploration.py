@@ -1208,25 +1208,31 @@ def apply_handoff_assessment(service, director_id, packet):
 
 
 def _handoff_requirements(state, ranking, remaining):
-    directions = [r["direction"] for r in ranking if r["eligible"]]
-    review_refs = sorted(state.get("review_feedback", {}))
-    pending = state.get("pending_reviews", [])
-    unresolved_work = (state["evidence"] or state["reflections"]) and not any(
-        r["claim_id"] == "root" for r in state["reviews"].values()
-    )
+    # A forecast alone does not establish an actionable alternative to delivery. Use an
+    # affordable discriminating test selected for execution or grounded in recorded work.
+    directions = []
+    for candidate in ranking:
+        if not candidate["eligible"]:
+            continue
+        ratio = candidate["detectability_ratio"]
+        if ratio is not None and ratio < 1:
+            continue
+        node = state["directions"][candidate["direction"]]
+        if node["plan"] or node["evidence_refs"] or node["guidance_refs"]:
+            directions.append(node["id"])
+    prior = state.get("handoff_request") or {}
     return dict(
         required=bool(
-            not state["handoff"]
-            and remaining > 0
-            and (directions or review_refs or pending or unresolved_work)
+            not state["handoff"] and remaining > 0
+            and (directions or prior.get("status") in {"pending", "continue"})
         ),
         directions=directions,
-        review_refs=review_refs,
-        pending_review_refs=pending,
+        review_refs=sorted(state.get("review_feedback", {})),
+        pending_review_refs=state.get("pending_reviews", []),
     )
 
 
-def _check_early_handoff(state, requirements, spec):
+def _check_handoff_references(state, spec):
     tests = spec.continuation_assessment.tests if spec.continuation_assessment else []
     ids = {test.direction for test in tests if test.direction}
     refs = {ref for test in tests for ref in test.review_refs}
@@ -1234,23 +1240,6 @@ def _check_early_handoff(state, requirements, spec):
         raise ValueError("A deferred direction must already exist in the research tree")
     if refs - state.get("review_feedback", {}).keys():
         raise ValueError("A deferred test must cite current independent review feedback")
-    if not requirements["required"]:
-        return
-    if requirements["pending_review_refs"]:
-        raise ValueError("Await the pending independent claim review before early handoff")
-    if not tests:
-        raise ValueError(
-            "Before early handoff, compare a concrete follow-up test against its blocker and "
-            "reconsideration condition in continuation_assessment.tests, or pursue it"
-        )
-    if missing := set(requirements["directions"]) - ids:
-        raise ValueError(
-            f"Assess or investigate each eligible direction before handoff: {sorted(missing)}"
-        )
-    if refs != set(requirements["review_refs"]):
-        raise ValueError(
-            f"Address current independent review feedback: {requirements['review_refs']}"
-        )
 
 
 def _tree(service, state, revision):
@@ -1320,7 +1309,7 @@ def _tree(service, state, revision):
         and (bool(handoff) or remaining <= 0),
         handoff_requirements=requirements,
         handoff_review_mode="independent_director"
-        if _independent_handoffs(service)
+        if _independent_handoffs(service) and requirements["required"]
         else "worker_only",
         handoff_request=state.get("handoff_request"),
         handoff_review_history=[
@@ -1433,10 +1422,9 @@ def exploration_schema():
             "Observe actual receipts and reflect before branching. A single relevant experiment "
             "can support an intermediate handoff. Closing a direction only closes that test. "
             "Use review_feedback as a basis for successors. With compute time left, inspect "
-            "handoff_requirements: pursue attainable tests or explain each deferral using "
-            "continuation_assessment.tests (test, blocker, reconsider_when, applicable "
-            "direction and review_refs). In independent_director mode a proposed early handoff "
-            "requires independent feasibility review. Inspect handoff_request and its next test. "
+            "the attainable tests. Explain any scientifically important limitation and when "
+            "to revisit it in the handoff. A Director can weigh an actionable alternative "
+            "to delivery or follow up an existing decision. "
             "A cutoff can retain the draft and its limitations. Forecasts, feasibility "
             "reviews and report acceptance do not adjudicate scientific claims."
         ),
@@ -1535,7 +1523,10 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 raise ValueError("Candidate theory must identify actual verified observations")
             if not state["handoff"]:
                 ranking, remaining = _rank(service, state)
-                _check_early_handoff(state, _handoff_requirements(state, ranking, remaining), spec)
+                requirements = _handoff_requirements(state, ranking, remaining)
+                _check_handoff_references(state, spec)
+                if remaining > 0 and requirements["pending_review_refs"]:
+                    raise ValueError("Await the pending independent claim review before early handoff")
             # Preserve pre-existing handoff hashes and their immutable reviewed packets.
             proposal = spec.model_dump(mode="json")
             if spec.continuation_assessment is None:
@@ -1550,7 +1541,7 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                     "A submitted handoff is immutable; use an independent report assessment"
                 )
             if state["handoff"] != proposal:
-                if remaining > 0 and _independent_handoffs(service):
+                if requirements["required"] and _independent_handoffs(service):
                     _request_handoff(service, state, proposal)
                 else:
                     source = "compute_cutoff" if remaining <= 0 else "worker_only"

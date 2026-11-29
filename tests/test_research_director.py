@@ -40,7 +40,10 @@ def supervisor(tmp_path, *, wall_seconds=900, completion_policy="repair"):
 def test_early_handoff_triggers_native_director_and_routes_verdict(tmp_path, monkeypatch, choice):
     sup = supervisor(tmp_path, completion_policy="explore")
     service = sup.service
+    from tests.test_autonomous_exploration import select_actionable_test
+
     (service.work / "track.json").write_text("[1,2,3]")
+    select_actionable_test(service)
     proposal = dict(
         summary="One scale leaves the trend ambiguous.",
         limitations=["Model comparison remains open."],
