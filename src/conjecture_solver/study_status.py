@@ -535,7 +535,8 @@ def minimal_snapshot(root):
         phase_label=status["status"].replace("_", " ").title(),
         identity=RunIdentity(
             run_directory=str(root),
-            campaign_id=root.name,
+            campaign_id=(read(root / "study-launch.json").get("request", {}).get("campaign_id")
+                         or root.name),
             hypothesis=status["hypothesis"],
             campaign_instruction=manifest.get("operator_protocol"),
             config=dict(
