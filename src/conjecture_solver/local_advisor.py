@@ -6,7 +6,9 @@ import hashlib
 import http.client
 import json
 import math
+import shlex
 import time
+from copy import deepcopy
 from pathlib import Path
 from urllib import error, request
 
@@ -62,6 +64,38 @@ def decision_message(advice, check):
     return executor_advice_block(advice) + "\nWorker verification: " + guidance
 
 
+def science_file(path):
+    path = Path(path)
+    admin = {"sources", "index", "readme", "research_brief", "research_guide", "lab", "tool"}
+    return path.stem.casefold() not in admin and path.suffix.casefold() in {
+        ".txt", ".md", ".csv", ".tsv", ".json", ".jsonl", ".dat",
+    } and "tool_logs/context-pages/" not in path.as_posix()
+
+
+def terminal_scientific_source(command, output):
+    """Recognize a successful read of actual primary material in a native terminal receipt."""
+    status, _, body = output.partition("\n")
+    if status.strip() != "Exit code: 0" or not body.strip() or not isinstance(command, str):
+        return None
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|")
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        return None
+    readers = {"cat", "head", "tail", "grep", "rg", "sed", "awk", "less", "more"}
+    program = None
+    for token in tokens:
+        if token and all(c in ";&|" for c in token):
+            program = None
+        elif program is None:
+            program = Path(token).name
+        elif program in readers and not token.startswith("-") and science_file(token):
+            return token
+    return None
+
+
 def scientific_boundary(messages):
     """Find the latest completed native observation on which a scientific choice can be based."""
     calls = {}
@@ -89,20 +123,23 @@ def scientific_boundary(messages):
             structured = json.loads(output)
         except ValueError:
             structured = None
-        if isinstance(structured, dict) and (structured.get("ok") is False or structured.get("error")):
+        if isinstance(structured, dict) and (
+            structured.get("ok") is False or structured.get("error")
+        ):
             continue
         if name in {"propose_research_direction", "run_direction_probe", "analyze_research_data"}:
             return {"source_tool": name, "call_id": row["tool_call_id"]}
-        if name == "research_direction" and args.get("action") in {"observe", "measure", "reflect"}:
+        if name == "research_direction" and args.get("action") in {
+            "propose", "select", "observe", "measure", "reflect",
+        }:
             return {"source_tool": name, "action": args["action"], "call_id": row["tool_call_id"]}
-        # A data/primary-source read can inform the first choice before a direction exists.
-        if name == "read_file":
-            path = Path(str(args.get("path", "")))
-            admin = {"sources", "index", "readme", "research_brief", "research_guide", "lab"}
-            if path.stem.lower() not in admin and path.suffix.lower() in {
-                ".txt", ".md", ".csv", ".tsv", ".json", ".jsonl", ".dat",
-            }:
-                return {"source_tool": name, "path": str(path), "call_id": row["tool_call_id"]}
+        path = None
+        if name == "read_file" and science_file(str(args.get("path", ""))):
+            path = args["path"]
+        if name == "terminal":
+            path = terminal_scientific_source(args.get("command"), output)
+        if path:
+            return {"source_tool": name, "path": path, "call_id": row["tool_call_id"]}
     return None
 
 
@@ -135,7 +172,9 @@ class WorkerAdvisor:
         self.consulted = False
         self.at_decision = False
         self.pending = None
+        self.followup = None
         self.state_file = None
+        self.root = None
         self.last_oversize = None
 
     @classmethod
@@ -156,10 +195,15 @@ class WorkerAdvisor:
             return None
         instance = cls(mode, deadline, emit)
         instance.at_decision = True
+        instance.root = root
         if mode == "active":
             instance.state_file = root.parent / "supervisor" / "pending-advisor-review.json"
             if instance.state_file.is_file():
-                instance.pending = json.loads(instance.state_file.read_text())
+                saved = json.loads(instance.state_file.read_text())
+                if saved.get("phase") == "reviewed":
+                    instance.followup = saved
+                else:
+                    instance.pending = saved
                 instance.consulted = True
         return instance
 
@@ -191,10 +235,53 @@ class WorkerAdvisor:
         record = dict(**args, review_call_id=calls[0]["id"],
                       action_call_ids=[c["id"] for c in calls[1:]])
         self.emit("local_advisor_review", **record)
-        if self.state_file is not None:
-            self.state_file.unlink(missing_ok=True)
         self.pending = None
+        if args["decision"] in {"adopt", "revise"}:
+            self.followup = dict(phase="reviewed", **record)
+        self.save_followup()
         return record
+
+    def save_followup(self):
+        if self.state_file is None:
+            return
+        if self.followup is None:
+            self.state_file.unlink(missing_ok=True)
+        else:
+            from .research_service import put
+
+            put(self.state_file, self.followup)
+
+    def record_followup(self, event, review):
+        """Bind actual next actions to a reviewed suggestion; a receipt is not causal proof."""
+        if not self.followup or event.tool_call.name in {REVIEW_TOOL, "final_answer"}:
+            return
+        name = event.tool_call.name
+        raw = str(event.observation)
+        try:
+            result = json.loads(raw)
+        except ValueError:
+            result = None
+        result = result if isinstance(result, dict) else {}
+        experiment = (
+            result.get("id") if name in {"run_direction_probe", "analyze_research_data"} else None
+        )
+        if not isinstance(experiment, str) or not experiment.startswith("exp_"):
+            experiment = None
+        self.emit(
+            "local_advisor_followup_action",
+            advice_id=self.followup["advice_id"],
+            review_call_id=self.followup["review_call_id"],
+            decision=self.followup["decision"],
+            relation="same_review_batch" if review else "subsequent_action",
+            call_id=event.id,
+            tool=name,
+            observation_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+            experiment=experiment,
+            receipt_status=result.get("status") if experiment else None,
+        )
+        if experiment:
+            self.followup = None
+            self.save_followup()
 
     def with_pending(self, original):
         p = self.pending
@@ -209,19 +296,35 @@ class WorkerAdvisor:
     def prepare(self, original, request_id):
         if self.pending:
             return self.with_pending(original)
+        if self.followup:
+            followup = self.followup
+            context = (
+                f"Earlier 9B advice {followup['advice_id']} was reviewed as "
+                f"{followup['decision']}. Retained element: {followup['retained']}. "
+                f"Worker rationale: {followup['rationale']}. Continue the actual research "
+                "decision from current evidence. The next actions and first registered "
+                "experiment can be traced back to this review."
+            )
+            return dict(original, messages=[
+                *original["messages"], {"role": "user", "content": context},
+            ])
         if self.consulted:
             return original
         boundary = scientific_boundary(original["messages"]) if self.at_decision else None
         if self.at_decision and boundary is None:
             return original
-        request_size = len(canonical_executor_request(original))
-        if self.last_oversize is not None and request_size >= self.last_oversize:
+        request_bytes = canonical_executor_request(original)
+        request_size = len(request_bytes)
+        original_request_hash = hashlib.sha256(request_bytes).hexdigest()
+        if self.last_oversize == (request_size, (boundary or {}).get("call_id")):
             return original
         self.consulted = True
         started = time.monotonic()
         # Give the executor time to use the advice within the same turn.
         deadline = started + min(480, (self.deadline - time.time()) / 3)
         record = dict(mode=self.mode, request_id=request_id, model=MODEL)
+        record["original_chat_sha256"] = original_request_hash
+        record["advisor_chat_sha256"] = original_request_hash
         if boundary:
             record["scientific_boundary"] = boundary
         result = original
@@ -242,43 +345,70 @@ class WorkerAdvisor:
         try:
             if "input" in original or {"extra_headers", "api_key"} & original.keys():
                 raise ValueError("Unsupported worker transport fields")
-            # The built-in executor uses Chat Completions. Rename only its message-list
-            # key for the training observation; the original body is exactly recoverable.
-            payload = dict(original)
-            payload["input"] = payload.pop("messages")
-            observation = full_executor_observation(payload)
-            record.update(
-                observation_schema=observation["observation_schema"],
-                executor_request_sha256=observation["executor_request_sha256"],
-                original_chat_sha256=hashlib.sha256(
-                    canonical_executor_request(original)
-                ).hexdigest(),
-                input_encoding="chat_completions_messages_as_input_v1",
-            )
-            messages = [
-                {"role": "system", "content": RESEARCH_ADVISOR_PROMPT},
-                {
-                    "role": "user",
-                    "content": json.dumps(observation, ensure_ascii=False, sort_keys=True),
-                },
-            ]
-            chat = dict(messages=messages, chat_template_kwargs={"enable_thinking": False})
             props = call("/props")
             capacity = int(props["default_generation_settings"]["n_ctx"])
             # The GPU service reports its Windows path to the WSL client.
             basename = props.get("model_path", "").replace(chr(92), "/").split("/")[-1]
             if basename.casefold() != (MODEL + ".gguf").casefold():
                 raise ValueError("Unexpected local model")
-            rendered = call("/apply-template", chat)["prompt"]
-            tokens = call(
-                "/tokenize", dict(content=rendered, add_special=True, parse_special=True)
-            )["tokens"]
-            record.update(context_limit=capacity, prompt_tokens_preflight=len(tokens))
-            if len(tokens) + MAX_OUTPUT > capacity:
+
+            def preflight(original):
+                # The built-in executor uses Chat Completions. Rename only its message-list
+                # key for the training observation; the original body is exactly recoverable.
+                payload = dict(original)
+                payload["input"] = payload.pop("messages")
+                observation = full_executor_observation(payload)
+                record.update(
+                    observation_schema=observation["observation_schema"],
+                    executor_request_sha256=observation["executor_request_sha256"],
+                    executor_payload_bytes=len(canonical_executor_request(payload)),
+                    observation_bytes=len(json.dumps(
+                        observation, ensure_ascii=False, sort_keys=True
+                    ).encode()),
+                    input_encoding="chat_completions_messages_as_input_v1",
+                )
+                messages = [
+                    {"role": "system", "content": RESEARCH_ADVISOR_PROMPT},
+                    {
+                        "role": "user",
+                        "content": json.dumps(observation, ensure_ascii=False, sort_keys=True),
+                    },
+                ]
+                chat = dict(messages=messages, chat_template_kwargs={"enable_thinking": False})
+                rendered = call("/apply-template", chat)["prompt"]
+                record["rendered_prompt_bytes"] = len(rendered.encode())
+                tokens = call(
+                    "/tokenize", dict(content=rendered, add_special=True, parse_special=True)
+                )["tokens"]
+                return chat, len(tokens)
+
+            chat, token_count = preflight(original)
+            if token_count + MAX_OUTPUT > capacity and boundary and self.root:
+                from .workspace_protocol import page_scientific_history
+
+                advisor_request = deepcopy(original)
+                pages = {}
+                count = page_scientific_history(self.root, advisor_request["messages"], pages)
+                if count:
+                    record.update(
+                        original_prompt_tokens_preflight=token_count,
+                        original_executor_request_sha256=record["executor_request_sha256"],
+                        advisor_chat_sha256=hashlib.sha256(
+                            canonical_executor_request(advisor_request)
+                        ).hexdigest(),
+                        paged_tool_results=count,
+                        context_page_files=sorted({
+                            f"tool_logs/context-pages/{digest}.txt" for _, digest in pages
+                        }),
+                    )
+                    chat, token_count = preflight(advisor_request)
+
+            record.update(context_limit=capacity, prompt_tokens_preflight=token_count)
+            if token_count + MAX_OUTPUT > capacity:
                 record["status"] = "context_limit"
                 if self.at_decision:
                     # A genuinely shorter common Worker request can be consulted later.
-                    self.last_oversize = request_size
+                    self.last_oversize = (request_size, (boundary or {}).get("call_id"))
                     self.consulted = False
             else:
                 response = call(
@@ -295,7 +425,7 @@ class WorkerAdvisor:
                 usage = response["usage"]
                 record.update(usage=usage, finish_reason=choice.get("finish_reason"))
                 advice = (choice["message"].get("content") or "").strip()
-                if abs(usage["prompt_tokens"] - len(tokens)) > 1:
+                if abs(usage["prompt_tokens"] - token_count) > 1:
                     record["status"] = "input_length_mismatch"
                 elif choice.get("finish_reason") != "stop" or not advice:
                     record["status"] = "incomplete_output"

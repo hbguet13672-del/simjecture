@@ -27,16 +27,34 @@ def context_size_error(error):
     )
 
 
-def page_tool_observations(root, messages, pages):
-    """Keep native calls, operator text and full results; shorten only oversized tool turns."""
+def context_page(root, raw, suffix):
     root = Path(root).resolve()
     directory = root / "tool_logs" / "context-pages"
     if directory.is_symlink() or directory.parent.is_symlink():
         raise ValueError("Context pages must stay inside the research workspace")
+    digest = hashlib.sha256(raw).hexdigest()
+    directory.mkdir(exist_ok=True, parents=True)
+    dest = directory / (digest + suffix)
+    if (
+        not dest.is_file() or dest.is_symlink()
+        or hashlib.sha256(dest.read_bytes()).hexdigest() != digest
+    ):
+        with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
+            handle.write(raw)
+        os.replace(handle.name, dest)
+    return dest.relative_to(root).as_posix()
+
+
+def page_tool_observations(root, messages, pages, preserve_call_ids=()):
+    """Keep native calls, operator text and full results; shorten only oversized tool turns."""
     count = 0
     for row in messages:
         content = row.get("content")
-        if row["role"] != "tool" or not isinstance(content, str):
+        if (
+            row["role"] != "tool"
+            or row.get("tool_call_id") in preserve_call_ids
+            or not isinstance(content, str)
+        ):
             continue
         raw = content.encode()
         if len(raw) <= 4096:
@@ -44,16 +62,7 @@ def page_tool_observations(root, messages, pages):
         key = (row.get("tool_call_id"), hashlib.sha256(raw).hexdigest())
         if key in pages:
             continue
-        directory.mkdir(exist_ok=True, parents=True)
-        dest = directory / (key[1] + ".txt")
-        if (
-            not dest.is_file() or dest.is_symlink()
-            or hashlib.sha256(dest.read_bytes()).hexdigest() != key[1]
-        ):
-            with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
-                handle.write(raw)
-            os.replace(handle.name, dest)
-        relative = dest.relative_to(root).as_posix()
+        relative = context_page(root, raw, ".txt")
         # Tool results commonly end with a statistical summary, an error or an artifact path.
         # Keep both ends within the preview budget and expose a valid UTF-8 readback offset.
         head = raw[:700].decode(errors="ignore")
@@ -78,6 +87,26 @@ def inline_tool_pages(messages, pages):
             key = (row.get("tool_call_id"), hashlib.sha256(row["content"].encode()).hexdigest())
             if key in pages:
                 row["content"] = pages[key]
+
+
+def page_scientific_history(root, messages, pages):
+    """Page old large tool outputs while preserving the latest scientific result batch."""
+    from .local_advisor import scientific_boundary
+
+    boundary = scientific_boundary(messages)
+    if not boundary:
+        return 0
+    target = boundary["call_id"]
+    preserve = {target}
+    for row in messages:
+        if row["role"] == "assistant":
+            calls = row.get("tool_calls") or []
+            if any(call["id"] == target for call in calls):
+                preserve.update(call["id"] for call in calls)
+                break
+    count = page_tool_observations(root, messages, pages, preserve_call_ids=preserve)
+    inline_tool_pages(messages, pages)
+    return count
 
 
 class ProviderRequestFailure(BaseException):
@@ -223,7 +252,10 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
                     memory_step.observations = reason
                     memory_step.native_receipts = [
                         {"role": "assistant", "content": chat_message.content, "tool_calls": calls},
-                        *[{"role": "tool", "tool_call_id": c["id"], "content": reason} for c in calls],
+                        *[
+                            {"role": "tool", "tool_call_id": c["id"], "content": reason}
+                            for c in calls
+                        ],
                     ]
                     return
             outputs = {}
@@ -231,22 +263,8 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
                 for event in super().process_tool_calls(chat_message, memory_step):
                     if isinstance(event, ToolOutput):
                         outputs[event.id] = event.observation
-                        if review and event.id in review["action_call_ids"]:
-                            observation = str(event.observation)
-                            try:
-                                result = json.loads(observation)
-                            except ValueError:
-                                result = {}
-                            result = result if isinstance(result, dict) else {}
-                            advisor.emit(
-                                "local_advisor_followup_action",
-                                advice_id=review["advice_id"],
-                                review_call_id=review["review_call_id"],
-                                call_id=event.id,
-                                tool=event.tool_call.name,
-                                observation_sha256=hashlib.sha256(observation.encode()).hexdigest(),
-                                experiment=result.get("id") if str(result.get("id", "")).startswith("exp_") else None,
-                            )
+                        if advisor and advisor.mode == "active":
+                            advisor.record_followup(event, review)
                     yield event
             finally:
                 if calls:

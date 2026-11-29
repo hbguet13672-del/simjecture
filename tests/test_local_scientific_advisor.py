@@ -128,6 +128,51 @@ def test_resolution_check_keeps_useful_advice_and_labels_subthreshold_value():
     assert local.check_resolution(json.dumps(proposal)) is None
 
 
+@pytest.mark.parametrize(
+    ("command", "output", "expected"),
+    [
+        ("grep -inE 'Hall|shock' paper2023.txt", "Exit code: 0\nHall", "paper2023.txt"),
+        ("cat SOURCES.txt; cat athena/TOOL.md", "Exit code: 0\nsource list", None),
+        ("grep 'shock' paper2023.txt", "Exit code: 1\n", None),
+        ("cat paper2023.txt", "Exit code: 0\n", None),
+    ],
+)
+def test_terminal_scientific_source_needs_a_successful_material_read(
+    command, output, expected
+):
+    assert local.terminal_scientific_source(command, output) == expected
+
+
+def test_scientific_boundary_recognizes_native_terminal_and_proposal_receipts():
+    messages = [
+        {
+            "role": "assistant",
+            "tool_calls": [{
+                "id": "source",
+                "function": {
+                    "name": "terminal",
+                    "arguments": {"command": "grep 'shock' paper2023.txt"},
+                },
+            }],
+        },
+        {"role": "tool", "tool_call_id": "source", "content": "Exit code: 0\nshock"},
+    ]
+    assert local.scientific_boundary(messages) == {
+        "source_tool": "terminal", "path": "paper2023.txt", "call_id": "source",
+    }
+    messages.extend([
+        {
+            "role": "assistant",
+            "tool_calls": [{
+                "id": "proposal",
+                "function": {"name": "research_direction", "arguments": {"action": "propose"}},
+            }],
+        },
+        {"role": "tool", "tool_call_id": "proposal", "content": '{"ok": true}'},
+    ])
+    assert local.scientific_boundary(messages)["call_id"] == "proposal"
+
+
 def test_protected_report_budget_is_reserved_for_worker_and_reviewer(tmp_path):
     work = tmp_path / "research"
     work.mkdir()
@@ -136,3 +181,60 @@ def test_protected_report_budget_is_reserved_for_worker_and_reviewer(tmp_path):
     turn.mkdir()
     (turn / "purpose.json").write_text('{"role":"report_writer"}')
     assert local.WorkerAdvisor.for_study(work, time.time() + 60, None, study_turn=turn) is None
+
+@pytest.mark.parametrize("over_limit", [False, True])
+def test_paging_uses_raw_request_when_it_fits_and_changes_only_old_tool_results(
+    tmp_path, monkeypatch, over_limit,
+):
+    work = tmp_path / "research"
+    work.mkdir()
+    (tmp_path / "research.json").write_text('{"scientific_taste":{"local_advisor":"active"}}')
+    events, renders = [], []
+    advisor = local.WorkerAdvisor.for_study(work, time.time() + 50, lambda _, **e: events.append(e))
+    old = "old observation " * 1000
+    latest = "Exit code: 0\n" + "raw scientific material " * 350
+    def read(call_id, path, output):
+        return [
+            {"role": "assistant", "tool_calls": [{"id": call_id, "function": {
+                "name": "terminal", "arguments": json.dumps({"command": "cat " + path}),
+            }}]},
+            {"role": "tool", "tool_call_id": call_id, "content": output},
+        ]
+    original = {"model": "executor", "tools": [{"function": {"name": "terminal"}}],
+                "messages": [{"role": "system", "content": "All rules"},
+                             {"role": "user", "content": "Research goal"},
+                             *read("read1", "SOURCES.txt", old),
+                             *read("read2", "data.csv", latest)]}
+    copy = canonical_executor_request(original)
+    def fake(req, timeout):
+        if req.selector == "/props":
+            value = {"default_generation_settings": {"n_ctx": 4096},
+                     "model_path": local.MODEL + ".gguf"}
+        elif req.selector == "/apply-template":
+            obs = json.loads(json.loads(req.data)["messages"][1]["content"])
+            payload = obs["executor_request"]
+            assert payload["tools"] == original["tools"]
+            assert payload["input"][:2] == original["messages"][:2]
+            assert payload["input"][-2:] == original["messages"][-2:]
+            renders.append(payload["input"])
+            value = {"prompt": "complete"}
+        elif req.selector == "/tokenize":
+            value = {"tokens": [1] * (3500 if over_limit and len(renders) == 1 else 100)}
+        else:
+            value = {"usage": {"prompt_tokens": 100}, "choices": [{
+                "finish_reason": "stop", "message": {"content": "<NO_ADVICE>"},
+            }]}
+        return io.BytesIO(json.dumps(value).encode())
+    monkeypatch.setattr(local.local_http, "open", fake)
+    assert advisor.prepare(original, "r") is original
+    assert canonical_executor_request(original) == copy
+    assert renders[0] == original["messages"]
+    if over_limit:
+        assert len(renders) == 2
+        assert renders[-1][3]["content"].startswith("Full tool result")
+        saved = list((work / "tool_logs/context-pages").glob("*.txt"))
+        assert len(saved) == 1 and saved[0].read_text() == old
+        assert events[0]["original_prompt_tokens_preflight"] == 3500
+    else:
+        assert len(renders) == 1 and not (work / "tool_logs").exists()
+    assert events[0]["original_chat_sha256"] == hashlib.sha256(copy).hexdigest()

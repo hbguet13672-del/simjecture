@@ -1,5 +1,6 @@
 """Protocol boundaries: real HTTP serialization, missing results and saved-work pauses."""
 
+import hashlib
 import json
 import threading
 import time
@@ -8,7 +9,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from conjecture_solver import workspace_agent as wa
-from conjecture_solver.workspace_protocol import agent_type, native_messages, step_messages
+from conjecture_solver.workspace_protocol import (
+    agent_type,
+    native_messages,
+    page_scientific_history,
+    step_messages,
+)
 
 pytest.importorskip("smolagents")
 
@@ -236,6 +242,7 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
 
     # The suggested offset can be passed to read_file even across multibyte characters.
     import re
+
     from conjecture_solver.review_assets import decode_page
 
     readback = re.search(r'read_file\(path="([^"]+)", offset=(\d+), max_bytes=2048\)', preview)
@@ -586,15 +593,116 @@ def test_native_worker_reviews_advice_before_any_action_in_batch(tmp_path, monke
         response(review, ("ok", "write_file", {"path": "checked.txt", "content": "control"})),
         response(("finish", "final_answer", {"answer": "Completed"})),
     ])
-    result = wa.run_agent("Compare signal and resolution.", service.work,
-                          {"model": "executor", "base_url": url}, session_dir=study_turn.parent / "session",
-                          wall_seconds=80)
+    result = wa.run_agent(
+        "Compare signal and resolution.", service.work, {"model": "executor", "base_url": url},
+        session_dir=study_turn.parent / "session", wall_seconds=80,
+    )
     assert result == "Completed"
     assert not (service.work / "unreviewed.txt").exists()
     assert (service.work / "checked.txt").read_text() == "control"
-    assert not pending.exists()
+    assert json.loads(pending.read_text())["phase"] == "reviewed"
     assert [kind for kind, _ in events] == [
         "local_advisor_review_blocked", "local_advisor_review_blocked",
         "local_advisor_review", "local_advisor_followup_action",
     ]
     assert events[-1][1]["advice_id"] == "q9" and events[-1][1]["call_id"] == "ok"
+
+
+def test_scientific_paging_preserves_native_history_and_latest_result(tmp_path):
+    messages = [
+        {"role": "system", "content": "Keep all worker instructions."},
+        {"role": "user", "content": "Objective and limits."},
+    ]
+    batches = [
+        ("read-1", "terminal", {"command": "cat paper2023.txt"}, "paper paragraph A " * 300),
+        ("read-2", "terminal", {"command": "cat data.csv"}, "measurement row B " * 300),
+        (
+            "decision", "research_direction", {"action": "propose"},
+            json.dumps({"revision": 6, "recommended": "trajectory"}),
+        ),
+        (
+            "measurement", "run_direction_probe", {"experiment_id": "exp-current"},
+            json.dumps({"id": "exp-current", "status": "succeeded",
+                        "measurements": {"stand_off_mm": 4.8}}),
+        ),
+    ]
+    for call_id, name, arguments, content in batches:
+        messages.extend([
+            {
+                "role": "assistant",
+                "tool_calls": [{
+                    "id": call_id,
+                    "function": {"name": name, "arguments": arguments},
+                }],
+            },
+            {"role": "tool", "tool_call_id": call_id, "content": content},
+        ])
+    original = json.loads(json.dumps(messages))
+    pages = {}
+    count = page_scientific_history(tmp_path / "research", messages, pages)
+
+    assert count == 2
+    assert messages[0:2] == original[0:2]
+    prepared_calls = {
+        call["id"]
+        for row in messages
+        for call in row.get("tool_calls", [])
+    }
+    assert {"read-1", "read-2"} <= prepared_calls
+    assert {"decision", "measurement"} <= prepared_calls
+    assert messages[-1] == original[-1]
+    assert messages[3]["content"].startswith("Full tool result")
+    assert "stand_off_mm" in messages[-1]["content"]
+    saved = list((tmp_path / "research" / "tool_logs" / "context-pages").glob("*.txt"))
+    assert len(saved) == 2
+    restored = {path.read_text() for path in saved}
+    assert restored == {original[3]["content"], original[5]["content"]}
+    assert set(pages) == {
+        (original[3]["tool_call_id"], hashlib.sha256(original[3]["content"].encode()).hexdigest()),
+        (original[5]["tool_call_id"], hashlib.sha256(original[5]["content"].encode()).hexdigest()),
+    }
+
+
+def test_review_only_then_actual_experiment_in_resumed_worker(tmp_path, monkeypatch, api):
+    from conjecture_solver.research_service import ResearchService, put
+
+    service = ResearchService.create(tmp_path / "study", "Measure a conditional offset")
+    manifest = dict(service.manifest, completion_policy="explore",
+                    scientific_taste={"local_advisor": "active"})
+    put(service.root / "research.json", manifest)
+    supervisor = service.root / "supervisor"
+    supervisor.mkdir(exist_ok=True)
+    pending = supervisor / "pending-advisor-review.json"
+    put(pending, {"id": "q9", "message": "Compute the offset from the curve."})
+    events = []
+    monkeypatch.setattr(wa, "emit", lambda event, **e: events.append((event, e)))
+    url, _, responses = api
+    config = {"model": "executor", "base_url": url}
+    session = supervisor / "worker-session"
+    responses.append(response(("review", "examine_scientific_advice", {
+        "advice_id": "q9", "decision": "revise", "retained": "Measure a half-unit control.",
+        "rationale": "The original forecast was below resolution.",
+    })))
+    wa.run_agent("Check the measurement.", service.work, config, session_dir=session,
+                 action_limit=1, wall_seconds=50)
+    assert json.loads(pending.read_text())["phase"] == "reviewed"
+    (service.work / "analysis.py").write_text(
+        "import json\nfrom pathlib import Path\n"
+        "Path('value.json').write_text(json.dumps({'offset': 0.5}))\n"
+    )
+    responses.extend([
+        response(("actual", "analyze_research_data", {
+            "source": "analysis.py", "inputs": [], "outputs": ["value.json"],
+            "measurements": {"offset": ["value.json", "offset"]},
+        })),
+        response(("finish", "final_answer", {"answer": "Recorded the control."})),
+    ])
+    wa.run_agent("Continue the chosen run.", service.work, config, session_dir=session,
+                 wall_seconds=50)
+    actions = [e for event, e in events if event == "local_advisor_followup_action"]
+    assert [(e["advice_id"], e["call_id"], e["relation"]) for e in actions] == [
+        ("q9", "actual", "subsequent_action")
+    ]
+    assert actions[0]["experiment"].startswith("exp_")
+    assert actions[0]["receipt_status"] in {"running", "succeeded", "queued"}
+    assert not pending.exists()
