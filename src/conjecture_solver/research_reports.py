@@ -261,6 +261,7 @@ class ReportService:
     def assess_report(
         self, report="RESULTS.md", *, reason="Assess the retained scientific findings and limits"
     ):
+        from .research_finalization import execution_deadline, report_status
         from .research_service import put, sha
 
         if not isinstance(reason, str) or not 8 <= len(reason.strip()) <= 2400:
@@ -289,6 +290,18 @@ class ReportService:
                         authority="Report review only; never scientific claim acceptance",
                     ),
                 )
+            else:
+                record = json.loads(path.read_text())
+                if record["status"] == "deferred" and time.time() < execution_deadline(self.manifest):
+                    final = report_status(self.root, self.manifest)
+                    if final.get("trigger") == "handoff" and final.get("report_status") == "unreviewed":
+                        # A failed early handoff leaves the ordinary review queue available.
+                        # Reuse this exact packet when its author asks for assessment again.
+                        record["last_deferral"] = {
+                            key: record.pop(key) for key in ("resolved_at", "error") if key in record
+                        }
+                        record.update(status="queued", reason=reason.strip())
+                        put(path, record)
         return self.report_assessment_status(identifier)
 
     def report_assessment_status(self, identifier):

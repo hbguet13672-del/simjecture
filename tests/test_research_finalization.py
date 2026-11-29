@@ -336,6 +336,37 @@ def test_unreviewed_separate_report_is_deferred_when_finalization_ends(tmp_path,
     assert "assessment" not in record
 
 
+def test_explicit_retry_of_deferred_handoff_report_uses_existing_review_queue(tmp_path, monkeypatch):
+    sup = fixture(tmp_path, completion_policy="explore")
+    (sup.service.work / "RESULTS.md").write_text("The bounded experiment remains inconclusive.")
+    original = sup.service.assess_report()
+    path = sup.root / "report_requests" / (original["id"] + ".json")
+    record = json.loads(path.read_text())
+    record.update(status="deferred", error="Earlier reviewer returned an invalid verdict.", resolved_at=time.time())
+    put(path, record)
+    final = dict(phase="finished", report_status="unreviewed", trigger="cutoff", budget_revision=0)
+    put(sup.root / "finalization.json", final)
+    assert sup.service.assess_report()["status"] == "deferred"
+    put(sup.root / "finalization.json", dict(final, trigger="handoff"))
+    retried = sup.service.assess_report()
+    assert retried["id"] == original["id"] and retried["packet_sha256"] == original["packet_sha256"]
+    assert retried["status"] == "queued" and retried["last_deferral"]["error"] == record["error"]
+    assert sup.service.assess_report() == retried
+    calls = []
+
+    def launch(directory, prompt, judge=False):
+        assert judge
+        calls.append(directory)
+        answer(directory)
+        return 0
+
+    monkeypatch.setattr(sup, "launch", launch)
+    sup.process_report_requests()
+    assert sup.service.assess_report()["assessment"]["decision"] == "accepted"
+    sup.process_report_requests()
+    assert len(calls) == 1
+
+
 def test_failed_early_assessment_is_fulfilled_by_matching_final_review(tmp_path, monkeypatch):
     sup = fixture(tmp_path)
     (sup.service.work / "RESULTS.md").write_text("Unresolved, with a bounded next test.")
