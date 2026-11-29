@@ -1512,6 +1512,7 @@
   "ui.simjecture-runs-the-pinned-installer-in-its-own-runtime-folder-then-": "Simjecture runs the pinned installer in its own runtime folder, then checks that the tool works. Progress and output appear here; you can close this window or stop setup at any time.",
   "ui.simulate-a-double-pendulum": "Simulate a double pendulum",
   "ui.simulation": "SIMULATION",
+  "ui.bound-instrument": "Bound instrument: {name}",
   "ui.simulation-2": "Simulation",
   "ui.simulation-console": "Simulation console",
   "ui.simulation-examples": "Simulation examples",

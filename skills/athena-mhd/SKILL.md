@@ -5,14 +5,14 @@ description: Run an installed Princeton Athena C solver or compile a new workspa
 
 # Native Athena C
 
-The original installed capability is `athena-mhd-bb328f4`. The revised builder is separately discoverable as `athena-mhd-bb328f4-r2`. Pass the selected name to the experiment call. It runs a Python driver with the system Python standard library and can invoke the native solver through `subprocess.run`. Use the capability argument on the experiment call so its runtime and source are mounted and recorded.
+Select the Athena registration enabled for the study in the workspace tool catalog. The current local builder is registered as `athena-mhd-bb328f4-r2`. Studies configured with the original registration use `athena-mhd-bb328f4`. Pass the selected name to the experiment call. It runs a Python driver with the system Python standard library and can invoke the native solver through `subprocess.run`. Use the capability argument on the experiment call so its runtime and source are mounted and recorded.
 
 ```python
-lab.run("driver.py", capability="athena-mhd-bb328f4", stage="exploration",
+lab.run("driver.py", capability="athena-mhd-bb328f4-r2", stage="exploration",
         outputs=["measurement.json"], key="native-pilot")
 ```
 
-Inside `driver.py`, the instrument root is `/opt/acs-capabilities/athena-mhd-bb328f4`. For example, this runs the supplied periodic wave case in a fresh directory.
+The revised driver receives its instrument root through `ATHENA_RUNTIME`. The fallback in the example supports the original installation. For example, this runs the supplied periodic wave case in a fresh directory.
 
 ```python
 import os

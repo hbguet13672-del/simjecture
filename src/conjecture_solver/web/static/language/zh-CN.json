@@ -1512,6 +1512,7 @@
   "ui.simjecture-runs-the-pinned-installer-in-its-own-runtime-folder-then-": "Simjecture 在独立运行环境目录中执行固定版本的安装程序，随后检查工具是否可用。此处显示进度和输出，你可随时关闭窗口或停止配置。",
   "ui.simulate-a-double-pendulum": "仿真双摆运动",
   "ui.simulation": "仿真",
+  "ui.bound-instrument": "已绑定仪器：{name}",
   "ui.simulation-2": "仿真",
   "ui.simulation-console": "仿真控制台",
   "ui.simulation-examples": "仿真示例",

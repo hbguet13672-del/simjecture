@@ -1534,6 +1534,7 @@ function renderExecutions() {
       SimjectureI18n.t("ui.iteration-2", {p0: item.iteration}),
       item.stage,
       item.active_claim_id,
+      item.capability ? SimjectureI18n.t("ui.bound-instrument", {name: item.capability}) : null,
       item.machine,
       item.transport_status === "unreachable" ? SimjectureI18n.t("ui.ssh-connection-unavailable") : null,
     ].filter(Boolean).join(" · ");
@@ -1621,6 +1622,7 @@ function renderExecutionConsole(container, item) {
 
   const binding = element("p", "execution-binding");
   const bindingParts = () => [
+    item.capability ? SimjectureI18n.t("ui.bound-instrument", {name: item.capability}) : null,
     item.active_claim_id ? SimjectureI18n.t("ui.claim-3", {p0: item.active_claim_id}) : SimjectureI18n.t("ui.no-claim-binding"),
     item.stage ? SimjectureI18n.t("ui.stage", {p0: item.stage}) : null,
     item.model ? SimjectureI18n.t("ui.model-3", {p0: item.model}) : null,
@@ -1841,12 +1843,18 @@ function renderResearchTrace() {
     panel.append(development);
   }
   if (engine.receipt_progress?.length || engine.execution_costs?.length || engine.live_experiments?.length) {
+    const instruments = new Map((state.snapshot.executions?.items || []).map(item => [item.id, item.capability]));
+    const appendInstrument = (copy, id) => {
+      const name = instruments.get(id);
+      if (name) copy.append(element("p", "field-help", SimjectureI18n.message("ui.bound-instrument", {name})));
+    };
     const coverage = element("section", "scientific-progress");
     coverage.append(element("h3", null, SimjectureI18n.message("ui.scientific-coverage-cost")),
       window.SimjectureI18n.text(element("p", "field-help"), "monitor.telemetryHelp"));
     for (const e of engine.live_experiments || []) {
       const t = e.telemetry, copy = element("div", "trace-copy"), card = element("article", "trace-event");
       copy.append(element("strong", null, SimjectureI18n.live(() => `${e.id} · ${SimjectureI18n.label(e.status)}`)));
+      appendInstrument(copy, e.id);
       if (t?.available) copy.append(element("p", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.target", {p0: t.quantity, p1: t.value, p2: t.unit, p3: t.target, p4: t.unit}))),
         element("p", "field-help", SimjectureI18n.live(() => SimjectureI18n.t("ui.elapsed-estimated-additional", {p0: formatDuration(t.elapsed_seconds), p1: (t.estimated_additional_seconds == null ? SimjectureI18n.t("status.unknown") : formatDuration(t.estimated_additional_seconds)), p2: t.authority}))));
       else copy.append(element("p", "field-help", SimjectureI18n.live(() => t?.error || SimjectureI18n.t("ui.awaiting-operational-timing-telemetry"))));
@@ -1857,6 +1865,7 @@ function renderResearchTrace() {
       const card = element("article", "trace-event");
       const copy = element("div", "trace-copy");
       copy.append(element("strong", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.target", {p0: row.quantity, p1: row.value, p2: row.unit, p3: row.target, p4: row.unit}))));
+      appendInstrument(copy, row.experiment);
       if (row.measured_wall_seconds != null) copy.append(element("p", "field-help",
         SimjectureI18n.live(() => SimjectureI18n.t("ui.measured-execution", {p0: formatDuration(row.measured_wall_seconds), p1: (row.machine || "local")}))));
       const cost = (engine.execution_costs || []).find(c => c.id === row.experiment);
@@ -1887,6 +1896,7 @@ function renderResearchTrace() {
       const copy = element("div", "trace-copy");
       copy.append(element("strong", null, [row.source, ...(row.args || [])].filter(Boolean).join(" ")),
         element("p", "field-help", SimjectureI18n.live(() => SimjectureI18n.t("ui.measured-execution-2", {p0: formatDuration(row.wall_seconds), p1: row.machine, p2: SimjectureI18n.label(row.status), p3: SimjectureI18n.label(row.stage || "recorded")}))));
+      appendInstrument(copy, row.id);
       if (row.end_to_end_seconds != null) copy.append(element("p", "field-help",
         SimjectureI18n.live(() => SimjectureI18n.t("ui.submission-to-result-includes-admission-transfer-and-result-collecti", {p0: formatDuration(row.end_to_end_seconds)}))));
       const link = element("a", null, SimjectureI18n.message("ui.view-execution-receipt"));

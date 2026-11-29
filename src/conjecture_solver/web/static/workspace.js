@@ -2177,6 +2177,9 @@ async function renderStudies() {
           SimjectureI18n.live(() => `${(index + 1)}. ${((experiment.key || experiment.binding?.source) || SimjectureI18n.t("ui.simulation-2"))} · ${SimjectureI18n.label(experiment.status)}`),
         ),
       );
+      if (experiment.binding?.capability) {
+        files.append(el("small", SimjectureI18n.message("ui.bound-instrument", {name: experiment.binding.capability})));
+      }
       for (const output of experiment.outputs || [])
         files.append(
           linkFile(`experiments/${experiment.id}/workspace/${output}`, output),

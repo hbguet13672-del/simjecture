@@ -82,7 +82,7 @@ def test_recorded_progress_and_cost_are_visible(tmp_path, width, register_target
             status="succeeded",
             created_at=time.time(),
             stage="exploration",
-            binding=s._binding("calc.py", (), (), None),
+            binding=s._binding("calc.py", (), (), None) | {"capability": candidate},
             outputs=["result.json"],
             execution={"wall_seconds": 13500},
             finished_at=time.time() + 14000,
@@ -196,6 +196,7 @@ def test_recorded_progress_and_cost_are_visible(tmp_path, width, register_target
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(f"http://127.0.0.1:{server.server_port}/monitor?campaign={campaign}")
             panel = page.locator(".scientific-progress")
+            playwright.expect(panel).to_contain_text("Bound instrument: python-transport-repair")
             playwright.expect(panel).to_contain_text("Measured execution:")
             playwright.expect(panel).to_contain_text("Live 3D time: 2 ns / target 40 ns")
             playwright.expect(panel).to_contain_text("not scientific evidence")
