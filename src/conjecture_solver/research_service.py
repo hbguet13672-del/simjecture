@@ -33,7 +33,7 @@ from .research_development import DevelopmentService
 from .research_guidance import GuidedResearch
 from .research_helpers import HelpService
 from .research_methods import MethodService
-from .research_notebook import NotebookService
+from .research_notebook import NotebookService, validate_measurements
 from .research_progress import ProgressService
 from .research_reports import ReportService
 from .research_resources import ResourceService
@@ -533,6 +533,7 @@ class ResearchService(
         resources=None,
         monitor=None,
         remote_inputs=None,
+        measurements=None,
     ):
         """Snapshot inputs, launch a bounded experiment, return an immediate receipt."""
         if self.campaign_closeout():
@@ -583,6 +584,9 @@ class ResearchService(
             if binding not in frozen["bindings"]:
                 raise ValueError("Execution differs from the prospective commitment")
         identity = dict(binding=binding, outputs=list(outputs), commitment=commitment, key=key)
+        if measurements is not None:
+            validate_measurements(measurements, outputs)
+            identity["measurements"] = measurements
         if monitor is not None:
             identity["monitor"] = ExperimentMonitor.model_validate(monitor).model_dump(mode="json")
         if resources is not None:

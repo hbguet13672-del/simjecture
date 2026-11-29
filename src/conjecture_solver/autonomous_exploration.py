@@ -692,10 +692,11 @@ def _refresh(service, state):
     pending_directions = set()
     for experiment, receipt in receipts.items():
         node = plans.get(receipt.get("plan"))
+        diagnostic = receipt.get("stage") == "exploration" and receipt.get("purpose") == "diagnostic"
         if (
             node is None
             or receipt["created_at"] < node["selected_at"]
-            or (receipt.get("commitment") or "root") != node["claim_id"]
+            or (not diagnostic and (receipt.get("commitment") or "root") != node["claim_id"])
         ):
             continue
         if receipt["status"] in {"queued", "running"}:
@@ -708,15 +709,26 @@ def _refresh(service, state):
             try:
                 # Validate the actual artifact manifest and source/method bindings. For a child
                 # commitment, complete coverage of its cases is assessed in the independent review.
-                service._taste_evidence([experiment], qualified=True, claim="root")
+                if not diagnostic:
+                    service._taste_evidence([experiment], qualified=True, claim="root")
                 if not receipt.get("artifacts"):
                     raise ValueError("No recorded output artifacts")
-                if node.get("metrics"):
-                    cells = service.compare([experiment], node["metrics"])["rows"][0]["metrics"]
+                declared = dict(receipt.get("measurements", {}))
+                prospective = node.get("metrics", {})
+                if any(k in declared and declared[k] != v for k, v in prospective.items()):
+                    raise ValueError("Receipt redefines a prospective directional metric")
+                declared.update(prospective)
+                if declared:
+                    cells = service.compare([experiment], declared)["rows"][0]["metrics"]
                     if any(c["status"] != "available" for c in cells.values()):
-                        raise ValueError("Prospectively specified observation is unavailable")
+                        raise ValueError("Specified observation is unavailable")
                     metrics = {name: c["value"] for name, c in cells.items()}
-                status, reason = "checked_observation", "Host verified the recorded artifacts"
+                if diagnostic:
+                    if not metrics:
+                        raise ValueError("Diagnostic has no verified metric")
+                    status, reason = "checked_diagnostic", "Host verified exploratory output fields"
+                else:
+                    status, reason = "checked_observation", "Host verified the recorded artifacts"
             except (ValueError, OSError, KeyError) as error:
                 reason = f"Evidence check failed ({type(error).__name__})"
         row = dict(
@@ -737,7 +749,7 @@ def _refresh(service, state):
             node["status"] = (
                 "observed"
                 if any(
-                    x["status"] == "checked_observation"
+                    x["status"] in {"checked_observation", "checked_diagnostic"}
                     for x in evidence.values()
                     if x["direction"] == node["id"]
                 )
@@ -884,6 +896,8 @@ def _results(state):
     for receipt in state["evidence"].values():
         if receipt["status"] == "checked_observation":
             rows.append(dict(kind="intermediate_result", **receipt))
+        elif receipt["status"] == "checked_diagnostic":
+            rows.append(dict(kind="exploratory_diagnostic", **receipt))
     for review in state["reviews"].values():
         kind = (
             "counterexample" if review["status"] == "independently_falsified" else "supported_claim"

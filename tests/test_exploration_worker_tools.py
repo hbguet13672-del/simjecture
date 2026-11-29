@@ -71,6 +71,59 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     assert tree["nodes"][-1]["evidence_refs"] == [receipt["id"]]
 
 
+def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
+    pytest.importorskip("smolagents")
+    from .test_autonomous_exploration import direction
+
+    service = ResearchService.create(
+        tmp_path, "Measure a coordinate drift", wall_seconds=90, completion_policy="explore",
+        execution_backend="process-cooperative",
+    )
+    service.freeze_protocol("Compare matched-time positions and report diagnostic limits.")
+    tools = {tool.name: tool for tool in agent_tools(service.work, time.time() + 60)}
+    analyze = tools["analyze_research_data"].forward
+    act = tools["research_direction"].forward
+    (service.work / "positions.json").write_text("[-2, 0, 5]")
+    (service.work / "fit.py").write_text(
+        "import json, statistics\nfrom pathlib import Path\n"
+        "x = json.loads(Path('positions.json').read_text())\n"
+        "Path('result.json').write_text(json.dumps({'mean': statistics.mean(x)}))\n"
+    )
+    params = dict(source="fit.py", inputs=["positions.json"], outputs=["result.json"],
+                  measurements={"mean_mm": ["result.json", "mean"]})
+    with pytest.raises(ValueError, match="Select"):
+        analyze(**params, direction="fit")
+    act("propose", {"directions": [direction("fit")]})
+    selected = json.loads(act("select", {"direction": "fit", "reason": "Compare positions"}))
+    receipt = json.loads(analyze(**params, direction="fit"))
+    assert receipt["id"] == json.loads(analyze(**params, direction="fit"))["id"]
+    assert receipt["plan"] == selected["plan"]
+    assert receipt["stage"] == "exploration" and receipt["purpose"] == "diagnostic"
+    until = time.monotonic() + 8
+    while service._read("experiments", receipt["id"])["status"] in {"queued", "running"}:
+        if time.monotonic() >= until:
+            pytest.fail("Python postprocessing did not finish")
+        time.sleep(0.05)
+    restarted = ResearchService(tmp_path)
+    tree = restarted.explore("checkpoint")
+    observation, = tree["nodes"][1]["observations"]
+    assert observation["status"] == "checked_diagnostic"
+    assert observation["observed_metrics"] == {"mean_mm": 1}
+    assert restarted.measurement_context() == [
+        {"experiment": receipt["id"], "stage": "exploration", "values": {"mean_mm": 1}}
+    ]
+    with pytest.raises(ValueError):
+        restarted._taste_evidence([receipt["id"]], qualified=True)
+    (service.work / "RESULTS.md").write_text("Diagnostic mean 1 mm. Cause unresolved.")
+    _, packet = restarted.freeze_report()
+    cell = packet["recorded_measurements"][0]["metrics"]["mean_mm"]
+    assert cell["value"] == 1 and cell["path"] == "mean" and cell["sha256"]
+    experiment = service.root / "experiments" / receipt["id"] / "workspace"
+    (experiment / "result.json").write_text('{"mean": -10}')
+    assert restarted.measurement_context() == []
+    assert restarted.explore("checkpoint")["nodes"][1]["observations"][0]["status"] == "inconclusive"
+
+
 def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
     pytest.importorskip("smolagents")
     from smolagents.models import get_tool_json_schema

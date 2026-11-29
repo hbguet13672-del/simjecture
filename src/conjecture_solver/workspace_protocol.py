@@ -54,10 +54,19 @@ def page_tool_observations(root, messages, pages):
                 handle.write(raw)
             os.replace(handle.name, dest)
         relative = dest.relative_to(root).as_posix()
+        # Tool results commonly end with a statistical summary, an error or an artifact path.
+        # Keep both ends within the preview budget and expose a valid UTF-8 readback offset.
+        head = raw[:700].decode(errors="ignore")
+        tail = raw[-700:].decode(errors="ignore")
+        next_offset = len(head.encode())
+        tail_offset = len(raw) - len(tail.encode())
         pages[key] = (
-            f"Full tool result ({len(raw)} bytes, sha256 {key[1]}) retained in {relative}. "
-            "Use read_file(path, offset, max_bytes=2048) for further pages. UTF-8 preview:\n"
-            + raw[:1400].decode(errors="ignore")
+            f"Full tool result ({len(raw)} bytes, sha256 {key[1]}) retained in {relative}.\n"
+            f"First {next_offset} bytes:\n{head}\n"
+            f"[Bytes {next_offset}..{tail_offset - 1} omitted. "
+            f"Use read_file(path={json.dumps(relative)}, offset={next_offset}, max_bytes=2048) "
+            f"and follow next_offset to read them.]\n"
+            f"Last {len(raw) - tail_offset} bytes:\n{tail}"
         )
         count += 1
     return count

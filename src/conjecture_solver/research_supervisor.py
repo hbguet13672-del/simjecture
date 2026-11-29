@@ -409,6 +409,10 @@ lab = Client()
         active = next((n for n in tree["nodes"] if n["id"] == tree["active"]), {})
         state["active_evidence"] = active.get("evidence_refs", [])
         state["active_reviews"] = active.get("review_refs", [])
+        # Recover exact values across worker turns even when the underlying tool text is paged.
+        recent = self.service.measurement_context()
+        if recent:
+            state["recent_measurements"] = recent
         if tree.get("reflections"):
             state["latest_reflection"] = {
                 k: tree["reflections"][-1][k]
@@ -437,12 +441,16 @@ lab = Client()
             "run the chosen program with run_direction_probe(direction, source, args, outputs, "
             "timeout, inputs=[...]). Include the data files the program actually reads and "
             "write the declared outputs; prints alone cannot supply a measured result. "
+            "For data fitting, arithmetic or diagnostic Python use analyze_research_data with "
+            "measurements={NAME_WITH_UNIT: [OUTPUT, FIELD]} and the selected direction if any. "
+            "This preserves the script, inputs and actual values across turns. "
             "Read its receipt with research_direction('measure', "
             "{'experiment': ID, 'metrics': {NAME: [OUTPUT, FIELD]}})."
             if native
             else "Use the local Python client: from lab import lab; lab.explore(action, inputs). "
             "After selection call lab.run(source, args, outputs=..., plan=selected['plan']); "
             "use lab.compare([receipt['id']], {NAME: [OUTPUT, FIELD]}) to read measurements. "
+            "Use lab.analyze with measurements and the selected plan for exploratory calculations. "
             "lab.explore('schema') gives full action schemas."
         )
         if pending_handoff(tree):
@@ -642,7 +650,9 @@ Write source normally here. All recorded numerical experiments use the existing 
   experiments do not acquire a methods gate merely because other tools are available.
   An older study's frozen whole-study methods policy still applies after resume.
   Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
-  to preserve frozen postprocessing, arithmetic checks and diagnostic receipts before
+  with measurements={{'mean_mm': ['analysis.json', 'mean_mm']}} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
   method approval. These are exploration, never claim evidence. Link the source experiment
   with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
   run fresh evidence; never relabel old exploratory output or bypass review.

@@ -6,6 +6,7 @@ import time
 
 import pytest
 
+from conjecture_solver.provider_retry import ProviderFailure
 from conjecture_solver.research_finalization import (
     ReportAssessment,
     default_report_reserve,
@@ -94,6 +95,31 @@ def test_final_report_status_tracks_the_actual_reviewed_source(tmp_path, monkeyp
         assert sup.service.status()["finalization"]["report_status"] == "reviewed"
     report.write_text("The actual reviewed source changed after assessment.")
     assert sup.service.status()["finalization"]["report_status"] == "changed_since_review"
+
+
+@pytest.mark.parametrize("saved", [False, True])
+def test_draft_timeout_uses_remaining_review_window_for_saved_report(tmp_path, monkeypatch, saved):
+    sup = fixture(tmp_path)
+    calls = []
+
+    def launch(directory, prompt, judge=False):
+        calls.append(judge)
+        if not judge:
+            if saved:
+                (sup.service.work / "RESULTS.md").write_text("Bounded analysis of measured data.")
+            raise ProviderFailure(returncode=124)
+        # Even the first review can time out. The retry must use the same frozen draft.
+        if len(calls) == 2:
+            raise ProviderFailure(returncode=124)
+        answer(directory, decision="accepted")
+        return 0
+
+    monkeypatch.setattr(sup, "launch", launch)
+    sup.finalize_report()
+    result = sup.service.status()
+    assert calls == ([False, True, True] if saved else [False])
+    assert result["finalization"]["report_status"] == ("reviewed" if saved else "unreviewed")
+    assert not result["completed"]
 
 
 def test_report_requests_bind_identical_contents_to_the_requested_source(tmp_path):

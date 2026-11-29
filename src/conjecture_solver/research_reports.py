@@ -224,6 +224,9 @@ class ReportService:
             record_identity=identity,
             scope="Report assessment only; does not approve claims or change evidence stages.",
         )
+        measurements = self.recorded_measurements()
+        if measurements:
+            packet["recorded_measurements"] = measurements
         with self.lock():
             directory.mkdir(parents=True, exist_ok=True)
             if (directory / "packet.json").exists():

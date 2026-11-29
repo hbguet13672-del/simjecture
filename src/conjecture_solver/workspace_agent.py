@@ -777,7 +777,37 @@ def agent_tools(
             )
             return json.dumps(result, ensure_ascii=False)
 
-        tools.extend((propose_research_direction, research_direction, run_direction_probe))
+        @tool
+        def analyze_research_data(
+            source: str, inputs: list[str], outputs: list[str], measurements: dict,
+            direction: str | None = None, args: list[str] | None = None, timeout: float = 120,
+        ) -> str:
+            """Execute Python postprocessing and retain its values for the tree and report.
+
+            Args:
+                source: Study-relative Python file written by the investigator.
+                inputs: Study-relative files the code reads.
+                outputs: Files the program writes, including its JSON results.
+                measurements: Names with units mapped to [declared output, JSON field path].
+                direction: Selected direction ID, or omit for preliminary standalone analysis.
+                args: Command-line arguments.
+                timeout: Wall seconds allowed for execution.
+            """
+            plan = None
+            if direction is not None:
+                tree = lab.explore("tree")
+                if tree["active"] != direction or not tree["plan"]:
+                    raise ValueError("Select this direction before attaching its diagnostic")
+                plan = tree["plan"]
+            result = lab.analyze(
+                source, args=args or [], inputs=inputs, outputs=outputs, measurements=measurements,
+                plan=plan, timeout=timeout,
+            )
+            return json.dumps(result, ensure_ascii=False)
+
+        tools.extend(
+            (propose_research_direction, research_direction, run_direction_probe, analyze_research_data)
+        )
     if project is not None and workspace is not None:
 
         @tool

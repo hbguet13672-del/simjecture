@@ -14,8 +14,26 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .evidence_paths import evidence_value
+from .evidence_paths import evidence_path_parts, evidence_value
 from .research_audit import strict_json
+
+
+def validate_measurements(metrics, outputs):
+    """Validate output references before admitting a measurement-bearing program."""
+    if not isinstance(metrics, dict) or not 1 <= len(metrics) <= 12:
+        raise ValueError("Declare 1..12 named measurements")
+    for name, spec in metrics.items():
+        if not isinstance(name, str) or not name.strip() or len(name) > 160:
+            raise ValueError("A measurement needs a short descriptive name and unit if applicable")
+        if not isinstance(spec, (tuple, list)) or len(spec) != 2:
+            raise ValueError("Declare each measurement as [output.json, JSON path]")
+        output, path = spec
+        if (
+            not isinstance(output, str) or output not in outputs or not output.endswith(".json")
+            or not isinstance(path, str)
+        ):
+            raise ValueError("Measurements must reference declared JSON outputs and field paths")
+        evidence_path_parts(path)
 
 
 class ResearchNote(BaseModel):
@@ -189,6 +207,37 @@ class NotebookService:
                 )
             )
         return dict(rows=rows, authority="Recorded values; not a scientific adjudication")
+
+    def recorded_measurements(self, *, limit=None):
+        """Reread declared fields from successful receipts, including exploratory diagnostics."""
+        receipts = sorted(
+            (
+                r for r in self._all("experiments")
+                if r.get("measurements") and r["status"] == "succeeded"
+            ),
+            key=lambda r: (r["created_at"], r["id"]), reverse=True,
+        )
+        rows = []
+        for receipt in receipts[:limit]:
+            try:
+                row = self.compare([receipt["id"]], receipt["measurements"])["rows"][0]
+            except (ValueError, OSError) as exc:
+                rows.append(dict(id=receipt["id"], status="unavailable", reason=str(exc)))
+                continue
+            rows.append(row)
+        return rows
+
+    def measurement_context(self):
+        """Compact numeric context; the report packet retains each field and artifact hash."""
+        rows = []
+        for row in self.recorded_measurements(limit=4):
+            values = {
+                name: cell["value"] for name, cell in row.get("metrics", {}).items()
+                if cell["status"] == "available" and type(cell["value"]) in {int, float}
+            }
+            if values:
+                rows.append(dict(experiment=row["id"], stage=row["stage"], values=values))
+        return rows
 
     def brief(self, *, max_bytes=16000):
         """Bounded recovery context without code/log duplication or invented summaries."""

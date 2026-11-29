@@ -197,7 +197,8 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
     from openai import OpenAI
 
     requests = []
-    source = "研究测量，保留单位与符号。" * 5000
+    measured = "mean difference = +0.505 mm, std = 1.311 mm"
+    source = "Exit code: 0\n" + "研究测量，保留单位与符号。" * 5000 + "\n" + measured
 
     def provider(request):
         body = json.loads(request.content)
@@ -227,9 +228,27 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
     assert len(requests) == 2 and messages[-1]["content"] == source
     first, second = [body["messages"] for body in requests]
     assert first[:-1] == second[:-1] and second[-1]["tool_call_id"] == "reading"
-    assert "max_bytes=2048" in second[-1]["content"]
+    preview = second[-1]["content"]
+    assert "Exit code: 0" in preview and measured in preview
+    assert len(preview.encode()) < 2048
     page, = (tmp_path / "tool_logs/context-pages").iterdir()
-    assert page.name in second[-1]["content"] and page.read_text() == source
+    assert page.name in preview and page.read_text() == source
+
+    # The suggested offset can be passed to read_file even across multibyte characters.
+    import re
+    from conjecture_solver.review_assets import decode_page
+
+    readback = re.search(r'read_file\(path="([^"]+)", offset=(\d+), max_bytes=2048\)', preview)
+    assert readback and tmp_path / readback[1] == page
+    start = int(readback[2])
+    raw = page.read_bytes()
+    head = raw[:start].decode()
+    missing = int(re.search(r"\.\.(\d+) omitted", preview)[1]) + 1
+    tail = raw[missing:].decode()
+    assert head in preview and preview.endswith(tail)
+    text, consumed = decode_page(raw[start : start + 2051], 2048)
+    assert head + text == raw[:start + consumed].decode()
+
 
 
 @pytest.mark.parametrize("role", ["researcher", "reviewer"])

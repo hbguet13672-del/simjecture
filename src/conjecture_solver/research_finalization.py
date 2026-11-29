@@ -10,6 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from .provider_retry import ProviderFailure
+
 
 def default_report_reserve(wall_seconds):
     return min(wall_seconds / 2, 600, max(120, wall_seconds / 4))
@@ -262,6 +264,7 @@ class ResearchFinalization:
                 "actual results "
                 "into RESULTS.md before returning: "
                 + json.dumps(sorted(identifiers))
+                + "\nVerified numeric fields: " + json.dumps(self.service.measurement_context())
                 + ". Replace stale pending/running statements, link the finished figures, and keep "
                 "their original evidence stages. Do not launch new simulations or change the claim."
             )
@@ -361,7 +364,6 @@ class ResearchFinalization:
     def process_report_requests(self):
         """Process explicit assessments during research without closing the claim."""
         from .agent_supervisor import parse_judge_stream
-        from .provider_retry import ProviderFailure
         from .research_service import put
 
         requests = sorted(self.service._all("report_requests"), key=lambda r: r["created_at"])
@@ -536,6 +538,13 @@ class ResearchFinalization:
                 "Bounded lab.analyze postprocessing is available during drafting. "
                 "A separate reviewer will assess the report within this same wall budget."
             )
+            measured = [] if exploration else self.service.measurement_context()
+            if measured:
+                prompt += (
+                    "\nUse the following recorded values for the corresponding quantities. "
+                    "Verify any additional numerical summary with code and cite its receipt.\n"
+                    + json.dumps(measured, ensure_ascii=False)
+                )
             if exploration:
                 prompt += (
                     "\nInspect lab.explore('tree') and preserve quantitative observations, "
@@ -551,7 +560,16 @@ class ResearchFinalization:
                 # The prose is reusable. Only the fresh review below can accept this handoff.
                 self.event("report_draft_retained", previous_report=reviewed_draft)
             else:
-                self._draft_report(prompt, budget * 0.4)
+                try:
+                    self._draft_report(prompt, budget * 0.4)
+                except ProviderFailure as error:
+                    # A writer can save RESULTS.md before its final model call times out.
+                    # The separate reviewer can still assess those exact bytes.
+                    draft = working_report(self.root)
+                    if not error.retryable or draft is None or not draft.stat().st_size:
+                        raise
+                    self.event("report_draft_interrupted", error=str(error),
+                               source_report=str(draft.relative_to(self.root)))
             self.service.cancel_active()
             if self.boundary():
                 return
@@ -579,7 +597,9 @@ class ResearchFinalization:
                 verdict = self._assess_report(left * 0.65)
             except ReportSnapshotChanged:
                 raise
-            except ValueError as error:
+            except (ValueError, ProviderFailure) as error:
+                if isinstance(error, ProviderFailure) and not error.retryable:
+                    raise
                 left = finish_deadline - time.time()
                 if left < 20 or self.boundary():
                     raise
