@@ -487,8 +487,8 @@ use the available controls or a bounded calibration to estimate it. Select a fea
             next_step = """Read the operator intervention in tree. Use respond_intervention
 with intervention, decision (adopt, clarify or defer), reason and next_action before a new run."""
         elif tree["delivery"]:
-            next_step = """Write or revise RESULTS.md using the actual measurements, receipt IDs,
-uncertainty and next human decision. Independent report review checks this handoff."""
+            next_step = """Open RESULTS.md with the answer the measurements support for the
+original question. Explain its scope and cite the receipts before discussing the next human decision."""
         else:
             next_step = """Read pending or finished receipts first. A closed branch settles only
 its own question. Use the last reflection and the reviewer's gaps to identify which competing
@@ -568,8 +568,10 @@ revisit it. Request independent report assessment on the delivered tree.
 Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
 the schema describes an optional theory_candidate with scope, discriminatory predictions,
 falsifiers and evidence references. Never self-certify novelty or scientific truth.
-Write RESULTS.md with the observed quantities, alternative explanations, receipt IDs and
-what to do next. Submit it to independent report assessment. Preserve unresolved and failed
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
 outcomes, deadlines and operator guidance. Report acceptance is separate from claim review."""
         header = f"""You own this investigation. Choose your plan and use your native tools freely.
 Read the current remaining_seconds from lab.status() when budgeting a test.
