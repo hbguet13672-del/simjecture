@@ -143,6 +143,72 @@ def scientific_boundary(messages):
     return None
 
 
+def decision_boundary(messages):
+    """Use competing designs or new measured outcomes to identify a scientific choice."""
+    functions = {
+        call["id"]: call["function"]
+        for row in messages if row.get("role") == "assistant"
+        for call in row.get("tool_calls") or []
+    }
+    for row in reversed(messages):
+        if row.get("role") != "tool":
+            continue
+        call = functions.get(row.get("tool_call_id"), {})
+        if call.get("name") not in {"research_direction", "analyze_research_data"}:
+            continue
+        try:
+            output = json.loads(row.get("content", ""))
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(output, dict) or output.get("ok") is False or output.get("error"):
+            continue
+        choices = []
+        observed = {}
+        for node in output.get("nodes", []):
+            if node.get("kind") != "direction":
+                continue
+            if (
+                node.get("status") in {"open", "active"}
+                and node.get("test") and node.get("mechanism")
+            ):
+                choices.append({
+                    key: node.get(key) for key in (
+                        "mechanism", "observable", "test", "controls", "predictions", "outcomes",
+                    )
+                })
+            for result in node.get("observations") or []:
+                if result.get("status") in {"checked_diagnostic", "checked_observation"}:
+                    values = result.get("observed_metrics") or {}
+                    if values:
+                        observed[result["experiment"]] = values
+        for measured in output.get("rows", []):
+            if measured.get("execution") != "succeeded":
+                continue
+            values = {
+                name: cell["value"] for name, cell in (measured.get("metrics") or {}).items()
+                if cell.get("status") == "available" and cell.get("value") is not None
+            }
+            if values and measured.get("id"):
+                observed[measured["id"]] = values
+        alternatives = sorted({json.dumps(c, sort_keys=True, ensure_ascii=False) for c in choices})
+        if observed:
+            # A fresh receipt changes what can be inferred. Re-reading the tree versus the same
+            # measured result must not spend another consultation on the same evidence.
+            basis = {"measured": observed}
+            kind = "measured_result"
+        elif len(alternatives) >= 2:
+            basis = {"alternatives": alternatives}
+            kind = "competing_directions"
+        else:
+            continue
+        return dict(
+            source_tool=call["name"], call_id=row["tool_call_id"], kind=kind,
+            decision_sha256=hashlib.sha256(canonical_executor_request(basis)).hexdigest(),
+            evidence=observed,
+        )
+    return None
+
+
 def review_tool():
     from smolagents import tool
 
@@ -176,6 +242,9 @@ class WorkerAdvisor:
         self.state_file = None
         self.root = None
         self.last_oversize = None
+        self.seen = set()
+        self.seen_evidence = {}
+        self.history_file = None
 
     @classmethod
     def for_study(cls, root, deadline, emit, *, study_turn=None):
@@ -196,6 +265,12 @@ class WorkerAdvisor:
         instance = cls(mode, deadline, emit)
         instance.at_decision = True
         instance.root = root
+        instance.history_file = root.parent / "supervisor" / "advisor-decisions.json"
+        if instance.history_file.is_file():
+            data = json.loads(instance.history_file.read_text())
+            instance.seen = set(data["decisions"] if isinstance(data, dict) else data)
+            if isinstance(data, dict):
+                instance.seen_evidence = data.get("evidence", {})
         if mode == "active":
             instance.state_file = root.parent / "supervisor" / "pending-advisor-review.json"
             if instance.state_file.is_file():
@@ -236,6 +311,7 @@ class WorkerAdvisor:
                       action_call_ids=[c["id"] for c in calls[1:]])
         self.emit("local_advisor_review", **record)
         self.pending = None
+        self.followup = None
         if args["decision"] in {"adopt", "revise"}:
             self.followup = dict(phase="reviewed", **record)
         self.save_followup()
@@ -296,7 +372,18 @@ class WorkerAdvisor:
     def prepare(self, original, request_id):
         if self.pending:
             return self.with_pending(original)
-        if self.followup:
+        boundary = decision_boundary(original["messages"]) if self.at_decision else None
+        if boundary and (
+            boundary["decision_sha256"] in self.seen or (
+                boundary["evidence"] and all(
+                    cell == self.seen_evidence.get(experiment, {}).get(key)
+                    for experiment, values in boundary["evidence"].items()
+                    for key, cell in values.items()
+                )
+            )
+        ):
+            boundary = None
+        if self.followup and boundary is None:
             followup = self.followup
             context = (
                 f"Earlier 9B advice {followup['advice_id']} was reviewed as "
@@ -308,15 +395,17 @@ class WorkerAdvisor:
             return dict(original, messages=[
                 *original["messages"], {"role": "user", "content": context},
             ])
-        if self.consulted:
+        if self.consulted and not self.at_decision:
             return original
-        boundary = scientific_boundary(original["messages"]) if self.at_decision else None
         if self.at_decision and boundary is None:
             return original
         request_bytes = canonical_executor_request(original)
         request_size = len(request_bytes)
         original_request_hash = hashlib.sha256(request_bytes).hexdigest()
-        if self.last_oversize == (request_size, (boundary or {}).get("call_id")):
+        if self.last_oversize and (
+            self.last_oversize[1] == (boundary or {}).get("decision_sha256")
+            and request_size >= self.last_oversize[0]
+        ):
             return original
         self.consulted = True
         started = time.monotonic()
@@ -408,7 +497,7 @@ class WorkerAdvisor:
                 record["status"] = "context_limit"
                 if self.at_decision:
                     # A genuinely shorter common Worker request can be consulted later.
-                    self.last_oversize = (request_size, (boundary or {}).get("call_id"))
+                    self.last_oversize = (request_size, (boundary or {}).get("decision_sha256"))
                     self.consulted = False
             else:
                 response = call(
@@ -421,6 +510,17 @@ class WorkerAdvisor:
                         stream=False,
                     ),
                 )
+                if boundary:
+                    self.seen.add(boundary["decision_sha256"])
+                    if self.history_file is not None:
+                        from .research_service import put
+
+                        self.history_file.parent.mkdir(parents=True, exist_ok=True)
+                        for exp, values in boundary["evidence"].items():
+                            self.seen_evidence.setdefault(exp, {}).update(values)
+                        put(self.history_file, {
+                            "decisions": sorted(self.seen), "evidence": self.seen_evidence,
+                        })
                 choice = response["choices"][0]
                 usage = response["usage"]
                 record.update(usage=usage, finish_reason=choice.get("finish_reason"))

@@ -9,6 +9,18 @@ from conjecture_solver import local_advisor as local
 from conjecture_solver.advisor_observation import canonical_executor_request
 
 
+def decision_receipt(call_id="choice", first="model A"):
+    return [
+        {"role": "assistant", "tool_calls": [{"id": call_id, "function": {
+            "name": "research_direction", "arguments": {"action": "propose"},
+        }}]},
+        {"role": "tool", "tool_call_id": call_id, "content": json.dumps({"nodes": [
+            {"kind": "direction", "status": "open", "mechanism": first, "test": "test A"},
+            {"kind": "direction", "status": "open", "mechanism": "model B", "test": "test B"},
+        ]})},
+    ]
+
+
 @pytest.mark.parametrize(
     ("mode", "capacity", "text", "finish", "status"),
     [
@@ -100,6 +112,8 @@ def test_off_and_outage_leave_worker_available(tmp_path, monkeypatch):
             "name": "read_file", "arguments": {"path": "measurements.csv"}}}]},
         {"role": "tool", "tool_call_id": "read", "content": "seconds,mm\n0,2.5"},
     ])
+    assert advisor.prepare(current, "read") is current and not events
+    current["messages"].extend(decision_receipt())
     assert advisor.prepare(current, "test") is current
     assert events[0]["status"] == "unavailable" and "advice" not in events[0]
 
@@ -204,7 +218,7 @@ def test_paging_uses_raw_request_when_it_fits_and_changes_only_old_tool_results(
                 "messages": [{"role": "system", "content": "All rules"},
                              {"role": "user", "content": "Research goal"},
                              *read("read1", "SOURCES.txt", old),
-                             *read("read2", "data.csv", latest)]}
+                             *read("read2", "data.csv", latest), *decision_receipt()]}
     copy = canonical_executor_request(original)
     def fake(req, timeout):
         if req.selector == "/props":
@@ -233,8 +247,55 @@ def test_paging_uses_raw_request_when_it_fits_and_changes_only_old_tool_results(
         assert len(renders) == 2
         assert renders[-1][3]["content"].startswith("Full tool result")
         saved = list((work / "tool_logs/context-pages").glob("*.txt"))
-        assert len(saved) == 1 and saved[0].read_text() == old
+        assert {page.read_text() for page in saved} == {old, latest}
         assert events[0]["original_prompt_tokens_preflight"] == 3500
     else:
         assert len(renders) == 1 and not (work / "tool_logs").exists()
     assert events[0]["original_chat_sha256"] == hashlib.sha256(copy).hexdigest()
+
+def test_same_decision_is_deduplicated_across_turns_and_new_evidence_can_reopen(
+    tmp_path, monkeypatch,
+):
+    work = tmp_path / "research"
+    work.mkdir()
+    (tmp_path / "research.json").write_text('{"scientific_taste":{"local_advisor":"shadow"}}')
+    events = []
+    def make():
+        return local.WorkerAdvisor.for_study(work, time.time()+50, lambda _, **e: events.append(e))
+    def respond(req, timeout):
+        routes = {
+            "/props": {"default_generation_settings": {"n_ctx": 4096},
+                       "model_path": local.MODEL+".gguf"},
+            "/apply-template": {"prompt": "compare options"},
+            "/tokenize": {"tokens": [1]*100},
+            "/v1/chat/completions": {"usage": {"prompt_tokens": 100}, "choices": [
+                {"message": {"content": "Use a matched control."}, "finish_reason": "stop"},
+            ]},
+        }
+        return io.BytesIO(json.dumps(routes[req.selector]).encode())
+    monkeypatch.setattr(local.local_http, "open", respond)
+    messages = [{"role": "user", "content": "Determine the discriminating test."}]
+    request = {"messages": messages, "tools": []}
+    advisor = make()
+    advisor.prepare(request, "start")
+    assert not events
+    messages.extend(decision_receipt())
+    advisor.prepare(request, "a")
+    messages.extend(decision_receipt("reread"))
+    advisor.prepare(request, "b")
+    make().prepare(request, "c")
+    assert [e["status"] for e in events] == ["shadow"]
+    measured = {"rows": [{"id": "exp_1", "execution": "succeeded", "metrics": {
+        "gap_mm": {"status": "available", "value": 0.5},
+    }}]}
+    messages.extend([
+        {"role": "assistant", "tool_calls": [{"id": "measure", "function": {
+            "name": "research_direction", "arguments": {"action": "measure"},
+        }}]},
+        {"role": "tool", "tool_call_id": "measure", "content": json.dumps(measured)},
+    ])
+    advisor.prepare(request, "d")
+    make().prepare(request, "e")
+    assert [e["scientific_boundary"]["kind"] for e in events] == [
+        "competing_directions", "measured_result",
+    ]
