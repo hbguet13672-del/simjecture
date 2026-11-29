@@ -44,7 +44,7 @@ window.ExplorationTree = (() => {
     const key = kinds[value] || "workspace.explore." + value;
     SimjectureI18n.bindText(node, () => {
       const translated = SimjectureI18n.t(key);
-      return translated === key ? (value || "") : translated;
+      return translated === key ? SimjectureI18n.label(value, value || "") : translated;
     });
     return node;
   }
@@ -124,7 +124,15 @@ window.ExplorationTree = (() => {
       item.dataset.receipt = getID(row);
       item.append(element("code", getID(row)), status(row.status));
       observations(item, row, selectors);
-      if (row.conclusion || row.reason) item.append(element("p", display(row.conclusion || row.reason)));
+      if (row.conclusion || row.reason) {
+        const reasonKeys = {
+          "Host verified exploratory output fields": "workspace.explore.checkedDiagnosticFields",
+          "Host verified the recorded artifacts": "workspace.explore.checkedArtifactFields",
+          failed: "status.failed",
+        };
+        const reason = !row.conclusion && reasonKeys[row.reason];
+        item.append(reason ? label("p", reason) : element("p", display(row.conclusion || row.reason)));
+      }
       list.append(item);
     }
     host.append(list);
