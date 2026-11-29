@@ -21,6 +21,7 @@ def models(client, port):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--upstream-port", type=int)
     parser.add_argument("--windows-python", required=True)
     parser.add_argument("--windows-script", required=True)
     parser.add_argument("--bridge", required=True)
@@ -46,6 +47,7 @@ def main():
                 args.windows_python,
                 "--windows-script",
                 args.windows_script,
+                *(["--upstream-port", str(args.upstream_port)] if args.upstream_port else []),
             ],
             stdin=subprocess.DEVNULL,
             stdout=log,

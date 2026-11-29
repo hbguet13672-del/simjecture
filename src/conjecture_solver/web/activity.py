@@ -88,7 +88,7 @@ def describe_tool(name, arguments):
     elif normalized == "review_work":
         label = "Independent review"
         detail = args.get("claim", "")
-    elif "web" in normalized or normalized == "fetch_page":
+    elif "web" in normalized or normalized in {"fetch_page", "search_literature"}:
         label, detail = "Searching or reading the web", args.get("query") or args.get("url", "")
     elif normalized == "progress_update":
         label, detail = "Progress update", args.get("message", "")

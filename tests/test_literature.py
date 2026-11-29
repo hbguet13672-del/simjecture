@@ -41,6 +41,16 @@ def _openalex_payload() -> dict[str, object]:
     }
 
 
+def test_openalex_prefers_public_pdf_over_content_service():
+    payload = _openalex_payload()
+    payload["results"][0]["content_urls"] = {
+        "grobid_xml": "https://content.openalex.org/works/W1.grobid-xml",
+        "pdf": "https://content.openalex.org/works/W1.pdf",
+    }
+    result = PublicLiteratureSearchClient._openalex_sources(payload)
+    assert result[0].full_text_url == "https://example.org/reference.pdf"
+
+
 def _handler(request: httpx.Request) -> httpx.Response:
     if request.url.host == "api.openalex.org":
         return httpx.Response(200, json=_openalex_payload())

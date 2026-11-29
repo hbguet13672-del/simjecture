@@ -10,9 +10,12 @@ from __future__ import annotations
 
 import hashlib
 import html
+import os
+import tempfile
 from datetime import datetime
 from enum import StrEnum
 from html.parser import HTMLParser
+from pathlib import Path
 from typing import Annotated, Any, Literal, Protocol
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -279,10 +282,11 @@ class PublicLiteratureSearchClient:
                 or str(item["id"])
             )
             full_text_url = (
-                content_urls.get("grobid_xml")
-                or content_urls.get("pdf")
-                or best.get("pdf_url")
+                best.get("pdf_url")
                 or primary.get("pdf_url")
+                or (item.get("open_access") or {}).get("oa_url")
+                or content_urls.get("pdf")
+                or content_urls.get("grobid_xml")
             )
             source = primary.get("source") or {}
             open_access = item.get("open_access") or {}
@@ -525,3 +529,63 @@ class PublicLiteratureSearchClient:
             errors=tuple(errors),
             searched_at=searched_at,
         )
+
+
+def record_search(root, query, purpose, *, hypothesis="", max_results=5):
+    """Keep retrievable sources and provider failures with the research files."""
+    from .research_service import put
+
+    root = Path(root)
+    result = PublicLiteratureSearchClient().search(
+        hypothesis=hypothesis, query=query, purpose=purpose, max_results=max_results
+    )
+    record = result.model_dump(mode="json")
+    from .workspace_agent import contained
+
+    destination = contained(root, "literature_searches/" + result.id + ".json")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    put(destination, record)
+    return record | {
+        "record_file": destination.relative_to(root).as_posix(),
+        "diagnostics": result.diagnostics(),
+    }
+
+
+def save_pdf(root, url, body):
+    """Preserve the downloaded original and extract page-labelled text without summarizing."""
+    from pypdf import PdfReader
+
+    from .research_service import put
+    from .workspace_agent import contained
+
+    root = Path(root)
+    identity = hashlib.sha256(body).hexdigest()
+    pdf = contained(root, "literature/" + identity + ".pdf")
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=pdf.parent, delete=False) as temporary:
+        temporary.write(body)
+    os.replace(temporary.name, pdf)
+    reader = PdfReader(pdf)
+    text = "\n\n".join(
+        f"=== PDF page {index + 1} ===\n" + (page.extract_text() or "")
+        for index, page in enumerate(reader.pages)
+    )
+    text_file = contained(root, "literature/" + identity + ".txt")
+    with tempfile.NamedTemporaryFile(
+        dir=pdf.parent, mode="w", encoding="utf-8", delete=False
+    ) as temporary:
+        temporary.write(text)
+    os.replace(temporary.name, text_file)
+    record = dict(
+        url=url, pdf_file=pdf.relative_to(root).as_posix(),
+        text_file=text_file.relative_to(root).as_posix(), sha256=identity,
+        pages=len(reader.pages), bytes=len(body), retrieved_at=utc_now().isoformat(),
+        scientific_evidence_eligible=False,
+    )
+    put(contained(root, "literature/" + identity + ".json"), record)
+    return record | {
+        "content": text[:4096],
+        "read_more": "Use read_file with text_file and follow next_offset. "
+        "Read the PDF figures for layout-dependent claims.",
+        "next_offset": None,
+    }

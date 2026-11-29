@@ -623,8 +623,27 @@ def agent_tools(
         )
 
     @tool
+    def search_literature(query: str, purpose: str, max_results: int = 5) -> str:
+        """Find public papers and full-text links, retaining the search record.
+
+        Args:
+            query: Scientific search terms, paper title, author or DOI.
+            purpose: The uncertainty or method this search should inform.
+            max_results: Number of references to return, 1 to 20.
+        """
+        from .literature import record_search
+
+        hypothesis = (
+            json.loads((root.parent / "research.json").read_text())["hypothesis"]
+            if scientific_source else ""
+        )
+        return json.dumps(record_search(
+            root, query, purpose, hypothesis=hypothesis, max_results=max_results
+        ))
+
+    @tool
     def fetch_page(url: str, offset: int = 0) -> str:
-        """Fetch a public web page or textual resource for research, preserving its URL.
+        """Read public web text or download a PDF with its full page-labelled extraction.
 
         Args:
             url: HTTP or HTTPS URL to retrieve.
@@ -641,19 +660,29 @@ def agent_tools(
         with httpx.stream(
             "GET",
             url,
-            headers={"Range": f"bytes={offset}-{offset + 100003}"},
+            headers={"Range": f"bytes={offset}-{offset + 100003}"} if offset else {},
             follow_redirects=True,
             timeout=30,
         ) as response:
             response.raise_for_status()
             body = b""
             skip = 0 if response.status_code == 206 else offset
+            is_pdf = response.headers.get("content-type", "").split(";")[0] == "application/pdf"
+            if is_pdf and offset:
+                raise ValueError("Fetch a PDF with offset=0, then read its extracted text_file")
             for chunk in response.iter_bytes(chunk_size=65536):
                 removed = min(skip, len(chunk))
                 skip -= removed
                 body += chunk[removed:]
-                if len(body) >= 100004:
+                is_pdf = is_pdf or body.startswith(b"%PDF-")
+                if time.time() >= deadline:
+                    raise TimeoutError("Research time budget reached while downloading")
+                if not is_pdf and len(body) >= 100004:
                     break
+            if is_pdf:
+                from .literature import save_pdf
+
+                return json.dumps(save_pdf(root, str(response.url), body))
         content, consumed = decode_page(body, 100000)
         return json.dumps(
             dict(
@@ -664,7 +693,7 @@ def agent_tools(
             )
         )
 
-    tools = [read_file, write_file, terminal, fetch_page, read_skill]
+    tools = [read_file, write_file, terminal, search_literature, fetch_page, read_skill]
     research_dir = root.resolve()
     if _exploring_worker(research_dir, project, workspace):
         from pydantic import ValidationError

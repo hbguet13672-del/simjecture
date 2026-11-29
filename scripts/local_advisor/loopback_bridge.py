@@ -49,7 +49,7 @@ def interop_env():
     return env
 
 
-async def serve(port, windows_python, windows_script):
+async def serve(port, windows_python, windows_script, upstream_port=None):
     async def forward(reader, writer):
         process = None
         tasks = set()
@@ -60,7 +60,7 @@ async def serve(port, windows_python, windows_script):
                 windows_script,
                 "stream",
                 "--port",
-                str(port),
+                str(upstream_port or port),
                 stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE,
                 env=interop_env(),
@@ -115,8 +115,9 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--windows-python")
     parser.add_argument("--windows-script")
+    parser.add_argument("--upstream-port", type=int)
     args = parser.parse_args()
     if args.mode == "stream":
         windows_stream(args.port)
     else:
-        asyncio.run(serve(args.port, args.windows_python, args.windows_script))
+        asyncio.run(serve(args.port, args.windows_python, args.windows_script, args.upstream_port))

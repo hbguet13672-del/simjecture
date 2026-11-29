@@ -342,6 +342,14 @@ class ResearchService(
     def _all(self, kind):
         return [json.loads(p.read_text()) for p in sorted((self.root / kind).glob("*.json"))]
 
+    def search_literature(self, query, purpose, max_results=5):
+        from .literature import record_search
+
+        return record_search(
+            self.work, query, purpose, hypothesis=self.manifest["hypothesis"],
+            max_results=max_results,
+        )
+
     def freeze_protocol(self, protocol):
         """Bind operator requirements before research begins, including reviewer context."""
         if not isinstance(protocol, str):
@@ -1381,6 +1389,9 @@ class Lab:
     def run(self, source, args=(), **kwargs):
         return self._service.run(source, args, **kwargs)
 
+    def search_literature(self, query, purpose, max_results=5):
+        return self._service.search_literature(query, purpose, max_results)
+
     def analyze(self, source, args=(), **kwargs):
         return self._service.analyze(source, args, **kwargs)
 
@@ -1480,6 +1491,7 @@ def main():
     group.add_argument(
         "--call",
         choices=[
+            "search_literature",
             "run",
             "cancel",
             "director_status",

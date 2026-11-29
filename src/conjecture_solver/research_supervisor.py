@@ -192,6 +192,9 @@ class Client:
         if not receipt['ok']: raise RuntimeError(receipt['error'])
         return receipt['result']
     def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
     def analyze(self, source, args=(), **kw):
         # Frozen exploratory analysis; cannot approve or support a claim.
         return self._call('analyze', source=source, args=args, **kw)
@@ -503,7 +506,7 @@ When no further test can change a decision here, deliver the bounded findings. E
 most important open question and which new observation or resource would change your advice."""
         if tree.get("handoff_review_mode") == "independent_director" and not tree["delivery"]:
             next_step += (
-                " A concrete alternative to delivery or an existing Director decision needs consideration. "
+                " The existing Director weighs attainable scientific work before early delivery. "
                 "Identify critical study-relative source_files. If returned, pursue the Director's "
                 "next_test or verify its blocker. Yield after submitting. Prepare the final report "
                 "once delivery is authorized."

@@ -1367,7 +1367,7 @@ def _tested_review_requests(state):
     return tested
 
 
-def _handoff_requirements(state, ranking, remaining):
+def _handoff_requirements(state, ranking, remaining, *, director_enabled=False):
     # An unselected contrast can still be feasible. Keep explicit opposing decisions
     # with a resolvable predicted effect available to the handoff Director.
     directions = []
@@ -1392,9 +1392,12 @@ def _handoff_requirements(state, ranking, remaining):
     ]
     prior = state.get("handoff_request") or {}
     return dict(
+        # A Worker can empty its candidate queue by pausing directions. The existing
+        # Director judges whether a new attainable test is worthwhile before early delivery.
         required=bool(
             not state["handoff"] and remaining > 0
-            and (directions or untested_reviews or prior.get("status") in {"pending", "continue"})
+            and (director_enabled or directions or untested_reviews
+                 or prior.get("status") in {"pending", "continue"})
         ),
         directions=directions,
         untested_review_refs=untested_reviews,
@@ -1419,7 +1422,9 @@ def _tree(service, state, revision):
     active = state["active"]
     recommended = next((r["direction"] for r in ranking if r["eligible"]), None)
     results = _results(state)
-    requirements = _handoff_requirements(state, ranking, remaining)
+    requirements = _handoff_requirements(
+        state, ranking, remaining, director_enabled=_independent_handoffs(service)
+    )
     handoff = state["handoff"]
     pending = state.get("pending", [])
     interventions = _interventions(service, state)
@@ -1696,7 +1701,9 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 raise ValueError("Candidate theory must identify actual verified observations")
             if not state["handoff"]:
                 ranking, remaining = _rank(service, state)
-                requirements = _handoff_requirements(state, ranking, remaining)
+                requirements = _handoff_requirements(
+                    state, ranking, remaining, director_enabled=_independent_handoffs(service)
+                )
                 _check_handoff_references(state, spec)
                 if remaining > 0 and requirements["pending_review_refs"]:
                     raise ValueError("Await the pending independent claim review before early handoff")

@@ -801,7 +801,7 @@ def select_actionable_test(study):
 
 
 @pytest.mark.parametrize("condition", ["empty", "forecast_only", "unresolvable", "over_budget"])
-def test_handoff_without_actionable_alternative_needs_no_director(directed, condition):
+def test_early_handoff_with_no_eligible_queue_still_uses_director(directed, condition):
     if condition != "empty":
         options = {}
         if condition == "unresolvable":
@@ -814,7 +814,11 @@ def test_handoff_without_actionable_alternative_needs_no_director(directed, cond
         if condition == "unresolvable":
             invoke(directed, "select", direction="mode", reason="Estimate instrument limits")
     done = invoke(directed, "deliver", **handoff())
-    assert done["handoff_request"] is None and done["delivery"]["handoff_source"] == "worker_only"
+    assert done["handoff_request"]["status"] == "pending"
+    assert done["delivery"] is None
+    identifier, packet = host_decision(directed, done, "accept", ["protocol"])
+    accepted = apply_handoff_assessment(directed, identifier, packet)
+    assert accepted["delivery"]["handoff_source"] == "independent_director"
     assert not directed.status()["scientific_completed"]
 
 
@@ -877,11 +881,8 @@ def test_handoff_uses_decision_linked_rival_intervals(directed, case, required):
     options["predictions"] = [low, high]
     invoke(directed, "propose", directions=[options])
     result = invoke(directed, "deliver", **handoff())
-    assert result["handoff_requirements"]["required"] == required
-    if required:
-        assert result["handoff_request"]["status"] == "pending"
-    else:
-        assert result["delivery"]["handoff_source"] == "worker_only"
+    assert ("contrast" in result["handoff_requirements"]["directions"]) == required
+    assert result["handoff_request"]["status"] == "pending"
 
 
 def test_director_bound_handoff_requires_host_record_for_actionable_test(directed):
