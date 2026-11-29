@@ -143,8 +143,9 @@ def scientific_boundary(messages):
     return None
 
 
-def decision_boundary(messages):
+def decision_boundary(messages, seen=(), seen_evidence=None):
     """Use competing designs or new measured outcomes to identify a scientific choice."""
+    seen_evidence = seen_evidence or {}
     functions = {
         call["id"]: call["function"]
         for row in messages if row.get("role") == "assistant"
@@ -191,6 +192,9 @@ def decision_boundary(messages):
             if values and measured.get("id"):
                 observed[measured["id"]] = values
         alternatives = sorted({json.dumps(c, sort_keys=True, ensure_ascii=False) for c in choices})
+        for exp, values in list(observed.items()):
+            if all(value == seen_evidence.get(exp, {}).get(key) for key, value in values.items()):
+                del observed[exp]
         if observed:
             # A fresh receipt changes what can be inferred. Re-reading the tree versus the same
             # measured result must not spend another consultation on the same evidence.
@@ -201,9 +205,12 @@ def decision_boundary(messages):
             kind = "competing_directions"
         else:
             continue
+        digest = hashlib.sha256(canonical_executor_request(basis)).hexdigest()
+        if digest in seen:
+            return None
         return dict(
             source_tool=call["name"], call_id=row["tool_call_id"], kind=kind,
-            decision_sha256=hashlib.sha256(canonical_executor_request(basis)).hexdigest(),
+            decision_sha256=digest,
             evidence=observed,
         )
     return None
@@ -372,17 +379,10 @@ class WorkerAdvisor:
     def prepare(self, original, request_id):
         if self.pending:
             return self.with_pending(original)
-        boundary = decision_boundary(original["messages"]) if self.at_decision else None
-        if boundary and (
-            boundary["decision_sha256"] in self.seen or (
-                boundary["evidence"] and all(
-                    cell == self.seen_evidence.get(experiment, {}).get(key)
-                    for experiment, values in boundary["evidence"].items()
-                    for key, cell in values.items()
-                )
-            )
-        ):
-            boundary = None
+        boundary = (
+            decision_boundary(original["messages"], self.seen, self.seen_evidence)
+            if self.at_decision else None
+        )
         if self.followup and boundary is None:
             followup = self.followup
             context = (

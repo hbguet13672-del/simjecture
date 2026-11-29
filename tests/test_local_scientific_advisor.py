@@ -299,3 +299,23 @@ def test_same_decision_is_deduplicated_across_turns_and_new_evidence_can_reopen(
     assert [e["scientific_boundary"]["kind"] for e in events] == [
         "competing_directions", "measured_result",
     ]
+
+def test_new_competitors_after_a_previously_reviewed_measurement_can_trigger():
+    receipt = decision_receipt()
+    tree = json.loads(receipt[1]["content"])
+    tree["nodes"][0]["observations"] = [{
+        "experiment": "exp_prior", "status": "checked_observation",
+        "observed_metrics": {"position_mm": 0.5},
+    }]
+    receipt[1]["content"] = json.dumps(tree)
+    first = local.decision_boundary(receipt)
+    assert first["kind"] == "measured_result"
+    second = local.decision_boundary(receipt, {first["decision_sha256"]}, first["evidence"])
+    assert second["kind"] == "competing_directions"
+    seen = {first["decision_sha256"], second["decision_sha256"]}
+    assert local.decision_boundary(receipt, seen, first["evidence"]) is None
+    tree["nodes"][1]["test"] = "New physical intervention"
+    receipt[1]["content"] = json.dumps(tree)
+    new = local.decision_boundary(receipt, seen, first["evidence"])
+    assert new["kind"] == "competing_directions"
+    assert new["decision_sha256"] not in seen
