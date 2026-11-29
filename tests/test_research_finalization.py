@@ -749,3 +749,61 @@ def test_handoff_only_reuses_the_review_of_an_unchanged_report(tmp_path, monkeyp
             "prediction": "A new independently testable implication."
         }
         assert sup._prior_report_assessment(changed) is None
+
+
+def test_frozen_report_assets_are_readable_by_native_reviewer(tmp_path):
+    import time
+
+    from conjecture_solver.review_assets import read_asset
+
+    s = ResearchService.create(
+        tmp_path / "verified", "Test a profile", execution_backend="process-cooperative"
+    )
+    s.freeze_protocol("Look up the public paper and verify the calculation.")
+    (s.work / "measured values.txt").write_text("Original observations")
+    (s.work / "sample.py").write_text("open('value.json', 'w').write('{\"value\":0.5}')")
+    e = s.run("sample.py", outputs=["value.json"])
+    for _ in range(300):
+        receipt = s._read("experiments", e["id"])
+        if receipt["status"] not in ("running", "queued"):
+            break
+        time.sleep(0.02)
+    assert receipt["status"] == "succeeded"
+    (s.work / "observation.pdf").write_bytes(b"%PDF-1.7 synthetic binary fixture")
+    (s.work / "RESULTS.md").write_text(
+        "See `measured values.txt`, [figure](observation.pdf) and value.json for result 0.5."
+    )
+    _, packet = s.freeze_report()
+    refs = packet["review_assets"]["available"]
+    assert not packet["review_assets"]["unavailable"]
+    source = refs["research/measured values.txt"]["sha256"]
+    assert read_asset(s.root, source)["content"] == "Original observations"
+    assert read_asset(s.root, receipt["binding"]["inputs"]["sample.py"])["content"].startswith(
+        "open"
+    )
+    assert (
+        read_asset(s.root, receipt["artifacts"]["value.json"]["sha256"], json_path="value")[
+            "content"
+        ]
+        == "0.5"
+    )
+    eid = e["id"]
+    assert (
+        json.loads(read_asset(s.root, refs[f"experiments/{eid}.json"]["sha256"])["content"])["id"]
+        == eid
+    )
+    original = read_asset(s.root, refs["research/observation.pdf"]["sha256"])
+    assert original["view"] == "binary" and "content" not in original
+    assert original["total_bytes"] == (s.work / "observation.pdf").stat().st_size
+
+    (s.work / "measured values.txt").write_text("Revised source")
+    _, updated = s.freeze_report()
+    assert updated["record_identity"] != packet["record_identity"]
+    assert read_asset(s.root, source)["content"] == "Original observations"
+    artifact = f"experiments/{eid}/workspace/value.json"
+    (s.root / artifact).write_text('{"value":7}')
+    _, changed = s.freeze_report()
+    assert artifact not in changed["review_assets"]["available"]
+    assert "changed" in changed["review_assets"]["unavailable"][artifact]["reason"]
+    old = read_asset(s.root, refs[artifact]["sha256"], json_path="value")
+    assert old["content"] == "0.5"

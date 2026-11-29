@@ -40,22 +40,25 @@ def freeze_file(root, source, *, expected_sha256=None):
     from .research_service import sha
 
     source = Path(source)
-    digest = sha(source)
-    if expected_sha256 is not None and digest != expected_sha256:
-        raise ValueError("Review source changed from its frozen binding")
+    if expected_sha256 is not None and not re.fullmatch(r"[a-f0-9]{64}", expected_sha256):
+        raise ValueError("Invalid frozen source binding")
+    digest = expected_sha256 or sha(source)
     directory = object_directory(root)
     target = directory / digest
-    if not target.exists():
+    if target.exists():
+        if expected_sha256 and sha(source) != digest:
+            raise ValueError("Review source changed from its frozen binding")
+        if target.is_symlink() or sha(target) != digest:
+            raise ValueError("Immutable review object changed")
+    else:
         temporary = directory / ("." + uuid.uuid4().hex)
         try:
             shutil.copyfile(source, temporary)
             if sha(temporary) != digest:
-                raise ValueError("Review source changed while freezing")
+                raise ValueError("Review source changed from its frozen binding")
             os.replace(temporary, target)
         finally:
             temporary.unlink(missing_ok=True)
-    if target.is_symlink() or sha(target) != digest:
-        raise ValueError("Immutable review object changed")
     return dict(
         path=f"review_objects/{digest}", sha256=digest, bytes=target.stat().st_size, read_only=True
     )
@@ -87,6 +90,76 @@ def source_views(root, workspace, bindings, names):
     return sources, references
 
 
+def report_references(service, body, records, source_report):
+    """Index receipt-bound material and local, explicitly cited report sources."""
+    refs = {}
+    unavailable = {}
+
+    def include(name, path, expected=None):
+        try:
+            if path.is_symlink() or not path.resolve().is_relative_to(service.root):
+                raise ValueError("Source lies outside its recorded location")
+            reference = freeze_file(service.root, path, expected_sha256=expected)
+            refs[name] = reference
+            return reference
+        except (OSError, ValueError) as exc:
+            reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+            unavailable[name] = dict(sha256=expected, reason=reason)
+            return None
+
+    include(source_report, service.root / source_report, hashlib.sha256(body).hexdigest())
+    for kind, terms in records.items():
+        if kind not in {"experiments", "methods", "reviews", "commitments"}:
+            continue
+        for identifier, digest in terms:
+            receipt = service.root / kind / (identifier + ".json")
+            reference = include(str(receipt.relative_to(service.root)), receipt, digest)
+            if kind != "experiments" or reference is None:
+                continue
+            row = json.loads((service.root / reference["path"]).read_bytes())
+            workspace = receipt.parent / identifier / "workspace"
+            fields = dict((row.get("binding") or {}).get("inputs", {}))
+            for output in row.get("outputs", []):
+                info = (row.get("artifacts") or {}).get(output)
+                if info and info.get("sha256"):
+                    fields[output] = info["sha256"]
+                else:
+                    key = str((workspace / output).relative_to(service.root))
+                    unavailable[key] = dict(sha256=None, reason="No output recorded in receipt")
+            for name, expected in fields.items():
+                path = workspace / name
+                if path.resolve().is_relative_to(workspace.resolve()):
+                    include(str(path.relative_to(service.root)), path, expected)
+
+    # Support Markdown links, inline filenames with spaces, and plain relative
+    # filenames in prose. Resolve against the public research workspace only.
+    text = body.decode()
+    cited = set()
+    cited.update(re.findall(r"`([^`\n]+)`", text))
+    cited.update(re.findall(r"\]\(<?([^)>\n]+)>?\)", text))
+    cited.update(re.findall(r"(?<![\w/.-])(?:[\w-]+/)*[\w-]+(?:\.[\w-]+)+", text))
+    for name in sorted(cited):
+        name = name.removeprefix("research/")
+        rel = Path(name)
+        if (
+            not rel.suffix
+            or rel.is_absolute()
+            or len(name) > 512
+            or any(part.startswith(".") for part in rel.parts)
+        ):
+            continue
+        path = service.work / rel
+        try:
+            is_source = path.is_file() and path.resolve().is_relative_to(service.work)
+        except (OSError, ValueError):
+            continue
+        if is_source:
+            key = str(path.relative_to(service.root))
+            if key not in refs and key not in unavailable:
+                include(key, path)
+    return dict(available=refs, unavailable=unavailable)
+
+
 def packet_view(root, packet):
     """Bound model input, never the authoritative packet or acceptance hash."""
     if len(json.dumps(packet).encode()) <= INLINE_PACKET_BYTES:
@@ -116,7 +189,6 @@ def packet_view(root, packet):
                 items=len(value) if isinstance(value, (list, dict)) else None,
             )
     return view
-
 
 
 def shorten_review_pages(messages):
@@ -156,6 +228,20 @@ def read_asset(root, digest, *, json_path=None, offset=0, max_bytes=16384):
     path = object_directory(root) / digest
     if path.is_symlink() or not path.is_file() or sha(path) != digest:
         raise ValueError("Review object missing or changed")
+    with path.open("rb") as stream:
+        header = stream.read(256)
+    if header.startswith((b"%PDF-", b"PK\x03\x04")) or b"\x00" in header:
+        return dict(
+            sha256=digest,
+            path=f"review_objects/{digest}",
+            total_bytes=path.stat().st_size,
+            next_offset=None,
+            view="binary",
+            authority=(
+                "Original bytes verified. This tool provides text pages. Inspect binary content "
+                "with an available format-aware reader or consult the recorded numerical data."
+            ),
+        )
     if json_path:
         value = evidence_value(strict_json(path.read_text()), json_path)
         data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode()

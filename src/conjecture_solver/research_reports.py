@@ -219,6 +219,10 @@ class ReportService:
                 steering_ids=[m["id"] for m in steering(self.root)],
                 budget_revision=len(self.manifest.get("budget_extensions", [])),
             )
+        from .review_assets import report_references
+
+        references = report_references(self, body, identity["records"], identity["source_report"])
+        identity["report_references_sha256"] = fingerprint(references)
         measurements = self.recorded_measurements()
         if measurements:
             identity["recorded_measurements_sha256"] = fingerprint(measurements)
@@ -229,6 +233,7 @@ class ReportService:
             operator_protocol=self.manifest.get("operator_protocol"),
             study_root=str(self.root),
             scientific_snapshot=snapshot,
+            review_assets=references,
             continuation=self.manifest.get("continuation", {}),
             report=body.decode(),
             report_sha256=identity["report_sha256"],
