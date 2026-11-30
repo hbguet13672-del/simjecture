@@ -895,6 +895,11 @@ function renderProject(force = false) {
     $("brief-criteria").value = b.success_criteria || "";
     $("brief-constraints").value = b.constraints || "";
     $("brief-hours").value = b.hours ?? 1;
+    const free = b.free_exploration || {};
+    $("free-hypothesis-scope").value = Object.values(free.hypothesis_scope || {}).join("\n");
+    $("free-excluded").value = (free.excluded || []).join("\n");
+    $("free-max-experiments").value = free.max_experiments ?? 64;
+    $("free-max-directions").value = free.max_directions ?? 128;
     state.briefPolicy = b.completion_policy || null;
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
@@ -1903,13 +1908,25 @@ setInterval(()=>{
 },1000);
 
 function briefPayload() {
+  const policy = state.briefPolicy || $("brief-policy").value;
+  const lines = id => $(id).value.split("\n").map(s => s.trim()).filter(Boolean);
+  const scope = lines("free-hypothesis-scope");
+  const free = policy === "explore" && explorationAvailable() ? {
+    ...(state.project.brief?.free_exploration || {}),
+    hypothesis_scope: scope.length ? Object.fromEntries(scope.map((s, i) => ["scope_" + (i + 1), s]))
+      : {goal: $("brief-question").value.trim()},
+    excluded: lines("free-excluded"),
+    max_experiments: Number($("free-max-experiments").value),
+    max_directions: Number($("free-max-directions").value),
+  } : null;
   return {
     project: state.project.id,
     question: $("brief-question").value,
     success_criteria: $("brief-criteria").value,
     constraints: $("brief-constraints").value,
     hours: Number($("brief-hours").value),
-    completion_policy: state.briefPolicy || $("brief-policy").value,
+    completion_policy: policy,
+    ...(free ? {free_exploration: free} : {}),
     allow_solver_development: $("solver-development").checked,
     capability_directory: $("study-tools").value,
     machine_ids: [...$("study-machines").selectedOptions].map(o=>o.value).filter(Boolean),
@@ -2644,6 +2661,12 @@ $("new-study").onclick = () =>
   });
 function renderExplorationBrief() {
   const exploring = explorationAvailable() && $("brief-policy").value === "explore";
+  $("free-exploration-settings").hidden = !exploring;
+  for (const input of $("free-exploration-settings").querySelectorAll("input, textarea")) {
+    input.disabled = !exploring || state.readonly;
+  }
+  if (exploring) $("research-director").checked = true;
+  $("research-director").disabled = exploring || state.readonly;
   const labels = [
     ["brief-question", "workspace.explore.direction", "ui.question-or-claim-to-test"],
     ["brief-criteria", "workspace.explore.criteria", "ui.what-evidence-would-answer-it"],

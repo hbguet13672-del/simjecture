@@ -389,6 +389,8 @@ lab = Client()
 
     def exploration_prompt(self, feedback):
         """Start and resume at the next research decision, with the full contract on demand."""
+        from .goal_exploration import worker_guidance
+
         tree = self.service.explore()
         manifest = self.service.manifest
         state = {
@@ -407,8 +409,22 @@ lab = Client()
         }
         if manifest.get("requirements"):
             state["operator_requirements"] = manifest["requirements"]
+        if free := tree.get("free_exploration"):
+            state["free_exploration"] = {
+                k: free[k] for k in ("phase", "config", "decomposition", "budget",
+                                     "redecomposition_reasons", "goal_review")
+            }
+            state["cross_branch_inferences"] = free["cross_branch_inferences"][-16:]
         request = tree.get("handoff_request") or {}
-        if pending_handoff(tree):
+        if tree["phase"] in {"macro_decomposition", "macro_redecomposition"}:
+            next_step = (
+                "Read the decompose action schema and autonomously partition or revise the "
+                "original scientific question. Use current evidence and synthesis feedback. "
+                "Return the complete macro tree, lineage and explicit branch reassignments."
+            )
+        elif tree["phase"] == "budget_closeout":
+            next_step = "Resource limit reached. Deliver the supported answer and unresolved gaps."
+        elif pending_handoff(tree):
             state["handoff_under_review"] = request["id"]
         if request.get("assessment"):
             state["last_handoff_assessment"] = {
@@ -523,6 +539,7 @@ most important open question and which new observation or resource would change 
             + interface
             + "\n"
             + next_step
+            + "\n" + worker_guidance(self.service)
             + "\n"
             "Observe with direction and experiment IDs; reflect on contrary evidence and pivot "
             "when justified. Deliver the tree handoff before requesting final report assessment. "
@@ -584,6 +601,10 @@ say which explanation the evidence favors and why, or what the evidence establis
 if the causes remain indistinguishable. Cite the measurements and receipts before proposing
 further work. Submit it to independent report assessment. Preserve unresolved and failed
 outcomes, deadlines and operator guidance. Report acceptance is separate from claim review."""
+        if self.service.manifest.get("free_exploration"):
+            from .goal_exploration import worker_guidance
+
+            completion_rule += worker_guidance(self.service)
         header = f"""You own this investigation. Choose your plan and use your native tools freely.
 Read the current remaining_seconds from lab.status() when budgeting a test.
 Use the documented lab API below directly; it is sufficient for ordinary Python studies.

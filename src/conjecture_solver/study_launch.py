@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .agent_routes import review_route
+from .goal_exploration import FreeExplorationConfig
 from .mvp_launch import (
     MVPLaunchPlan,
     MVPLaunchRequest,
@@ -50,6 +51,7 @@ class NativeStudyRequest(MVPLaunchRequest):
     director_enabled: bool = Field(default=True, strict=True)
     attention_config: str | None = None
     scientific_taste: TasteConfig | None = None
+    free_exploration: FreeExplorationConfig | None = None
     allow_solver_development: bool | None = Field(default=True, strict=True)
     agent_executable: str | None = None
     machine_registry: str | None = None
@@ -65,6 +67,13 @@ class NativeStudyRequest(MVPLaunchRequest):
 
     @model_validator(mode="after")
     def validate_initial_budgets(self):
+        if self.free_exploration is not None and (
+            self.completion_policy != "explore" or self.workflow_version != "enhanced"
+            or not self.director_enabled
+        ):
+            raise ValueError(
+                "Free exploration uses the enhanced explore workflow and independent Director"
+            )
         if (
             self.max_experiment_bytes is not None
             and self.max_total_bytes is not None
@@ -91,6 +100,14 @@ def materialize_native(request, *, resume=False):
     root = Path(request.output_directory).expanduser().resolve()
     record = root / "study-launch.json"
     existing = read(record)
+    if request.completion_policy == "explore" and not resume and request.free_exploration is None:
+        if not request.director_enabled:
+            raise ValueError("Free exploration requires the independent Director")
+        request = request.model_copy(update={
+            "free_exploration": FreeExplorationConfig(hypothesis_scope={
+                "goal": request.hypothesis[:2400]
+            })
+        })
     if existing.get("workflow_version", "enhanced") != request.workflow_version:
         raise ValueError("Existing study research version differs")
     if (
@@ -159,6 +176,12 @@ def materialize_native(request, *, resume=False):
     if saved_request:
         # Omitted optional fields inherit the saved launch contract on resume.
         if resume:
+            if "free_exploration" not in request.model_fields_set:
+                raw_exploration = saved_request.get("free_exploration")
+                request = request.model_copy(update={
+                    "free_exploration": FreeExplorationConfig.model_validate(raw_exploration)
+                    if raw_exploration is not None else None
+                })
             request = request.model_copy(
                 update={
                     name: saved_request.get(name)
@@ -231,6 +254,8 @@ def materialize_native(request, *, resume=False):
             scientific_taste=request.scientific_taste.model_dump(mode="json")
             if request.scientific_taste is not None
             else None,
+            free_exploration=request.free_exploration.model_dump(mode="json")
+            if request.free_exploration is not None else None,
         )
         service.freeze_protocol(protocol)
     directory = Path(existing.get("state_dir") or root / "supervisor")
@@ -310,6 +335,11 @@ def materialize_native(request, *, resume=False):
         if value:
             argv += ["--" + name.replace("_", "-"), value]
     argv += ["--director" if request.director_enabled else "--no-director"]
+    if request.free_exploration is not None:
+        exploration_path = operator / "free-exploration.json"
+        if not resume:
+            put(exploration_path, request.free_exploration.model_dump(mode="json"))
+        argv += ["--free-exploration-config", str(exploration_path)]
     if request.scientific_taste is not None:
         taste_path = operator / "scientific-taste.json"
         if not resume:

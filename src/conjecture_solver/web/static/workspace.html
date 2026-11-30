@@ -888,6 +888,20 @@
                         />
                       </div>
                     </div>
+                    <fieldset id="free-exploration-settings" hidden>
+                      <legend data-i18n="workspace.free.contract">Goal-constrained free exploration</legend>
+                      <label for="free-hypothesis-scope" data-i18n="workspace.free.scope">Allowed hypothesis range (one per line)</label>
+                      <textarea id="free-hypothesis-scope" rows="3"></textarea>
+                      <label for="free-excluded" data-i18n="workspace.free.excluded">Excluded questions or assumptions (one per line)</label>
+                      <textarea id="free-excluded" rows="2"></textarea>
+                      <div class="two-fields">
+                        <div><label for="free-max-experiments" data-i18n="workspace.free.maxExperiments">Maximum experiments</label>
+                          <input id="free-max-experiments" type="number" min="1" max="100000" step="1" value="64"></div>
+                        <div><label for="free-max-directions" data-i18n="workspace.free.maxDirections">Maximum research branches</label>
+                          <input id="free-max-directions" type="number" min="2" max="10000" step="1" value="128"></div>
+                      </div>
+                      <p class="field-help" data-i18n="workspace.free.setupHelp">The AI decomposes the question, tests alternatives, revises its research tree and requests independent scientific synthesis within these limits.</p>
+                    </fieldset>
                     <label class="research-director-option"><input id="solver-development" type="checkbox" checked /><span data-i18n="ui.allow-experimental-solver-development">Allow experimental solver development</span></label>
                     <p id="solver-development-help" class="field-help" data-i18n="workspace.solverHelp">The agent may change its own copy of a solver. Your installed solvers are never modified, and results from a changed solver are checked before they count as evidence.</p>
                     <p class="field-help" data-i18n="workspace.installedToolsGuide">The agent can use all available installed tools and choose which ones each experiment needs.</p>

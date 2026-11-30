@@ -16,13 +16,14 @@ from typing import Literal
 from pydantic import Field
 
 from .autonomous_exploration import Direction
+from .goal_exploration import ScientificAssessment
 from .harness_context import Curation, Reflection, Trace
 from .harness_ideas import Paper, Rank, RepairSpec
 from .harness_memory import Completion, Operation
 from .harness_progress import Comparison
 from .harness_science import Contribution, ScientificInputs, current_conditions, source_text
 from .research_experiment_search import Control, Mechanism, Score
-from .research_issues import Identifier, IssueChange, TasteModel, Text
+from .research_issues import Identifier, IssueChange, ScientificIssue, TasteModel, Text
 
 
 class ScientificEntity(TasteModel):
@@ -75,6 +76,10 @@ class Portfolio(TasteModel):
     selection_reason: Text
 
 
+class MacroPortfolio(Portfolio):
+    mechanisms: list[Mechanism] = Field(min_length=1, max_length=16)
+
+
 class ReflectedOutcome(TasteModel):
     finding: Text
     diagnosis: Text
@@ -83,6 +88,7 @@ class ReflectedOutcome(TasteModel):
     contributions: list[Contribution] = Field(default_factory=list, max_length=8)
     completion: Completion
     repair: RepairSpec | None = None
+    branch_assessment: ScientificAssessment | None = None
 
 
 class ExtractionOperations(TasteModel):
@@ -213,6 +219,22 @@ class ScientificWorkflow:
         from .research_harness import Journal
 
         return Journal(self.service, "active").snapshot("workflow")[1]
+
+    @staticmethod
+    def _research_tree(tree):
+        """The UI's macro grouping is distinct from an experiment's immutable ancestry."""
+        assignments = tree.get("free_exploration", {}).get("assignments", {})
+        nodes = [
+            dict(
+                n,
+                parent=n.get("research_parent", n.get("parent")),
+                subproblem=assignments.get(n["id"], n.get("subproblem")),
+            )
+            if n.get("kind") == "direction"
+            else n
+            for n in tree["nodes"]
+        ]
+        return dict(tree, nodes=nodes)
 
     def _save(self, operation, inputs, update):
         from .research_harness import transact
@@ -581,7 +603,7 @@ class ScientificWorkflow:
         self.settle()
         if self._state().get("outcomes"):
             self.compare_strategy()
-        tree = self.service.explore("tree")
+        tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
         if requested.get("plan"):
             return None
@@ -606,9 +628,20 @@ class ScientificWorkflow:
             )
         previous = self._state().get("portfolios", {}).get(requested_id)
         if previous:
+            prior_search = self.service._taste_load()["searches"].get(previous["search_id"], {})
+            selected = prior_search.get("selected")
+            if selected is not None and selected != previous["candidates"].get(requested_id):
+                # Each executed alternative needs its own immutable choice and feedback.
+                previous = None
+        if previous and self.service.manifest.get("free_exploration"):
+            current_revision = tree["free_exploration"]["decomposition"]["revision"]
+            if previous.get("macro_revision") != current_revision:
+                previous = None
+        if previous:
             self._predictive_design(previous["search_id"], previous["candidates"])
             return previous
         inspiration = self._inspiration(requested)
+        macro = self._macro_contract(tree, requested)
         data = dict(
             goal=self.service.manifest["hypothesis"],
             protocol=self.service.manifest.get("operator_protocol"),
@@ -618,6 +651,7 @@ class ScientificWorkflow:
             scientific_inputs=self._science("state", {}),
             inspirations=inspiration,
             memories=self.recall(requested["question"]),
+            macro_contract=macro,
         )
         from .research_harness import Journal
 
@@ -640,10 +674,17 @@ class ScientificWorkflow:
             "required yet. Scientific scores and time are forecasts with reasons, not calibrated "
             "probabilities. Every design targets the same issue_id. Respect operator intervention "
             "and Director authority for contested pivots. "
+            "When macro_contract is present, every candidate must stay within its active leaf, "
+            "hypothesis_ids and scope_refs. Reuse available existing sibling direction IDs and "
+            "their exact scientific meanings before proposing new branches; never exceed the "
+            "remaining progressive-widening capacity. Tested siblings can be historical "
+            "comparators with their frozen predictions, never proposals to rerun them. Only "
+            "an MCTS-eligible candidate may execute. If a leaf has one registered hypothesis, "
+            "compare distinct tests of it without inventing additional frozen hypotheses. "
             "Include a relevant reactivated historical "
             "idea when changed conditions now make it useful; reactivation permits a new test, "
             "never inherited scientific approval. Choose a direction and explain the choice.",
-            Portfolio,
+            MacroPortfolio if macro else Portfolio,
             data,
         )
         target_design = next(d for d in bundle.designs if d.direction.id == requested_id)
@@ -656,6 +697,8 @@ class ScientificWorkflow:
         if len(targets) != 1 or None in targets:
             raise ValueError("Compare candidate experiments on one named scientific uncertainty")
         target = next(iter(targets))
+        if macro:
+            target = self._bind_macro_portfolio(bundle, macro, tree)
         if not self.config.ledger:
             target = self.service.note(requested["question"], kind="question")["id"]
             for design in bundle.designs:
@@ -672,6 +715,13 @@ class ScientificWorkflow:
         for design in bundle.designs:
             original_id = design.direction.id
             revised = self._novel_design(design, inspiration)
+            if macro and any(
+                getattr(revised.direction, k) != getattr(design.direction, k)
+                for k in ("subproblem", "scope_refs", "hypothesis_ids")
+            ):
+                raise ValueError(
+                    "A novelty revision cannot silently change the macro research scope"
+                )
             if design.direction.id == requested_id and any(
                 getattr(revised.direction, k) != requested[k]
                 for k in ("question", "mechanism", "test", "observable")
@@ -689,21 +739,27 @@ class ScientificWorkflow:
                 raise ValueError("A selected experiment's prospective predictions are frozen")
             current = next((d.direction for d in designs if d.direction.id == requested_id), None)
             if current is None:
+                replacement = revised_ids[requested_id]
                 node.update(
                     status="closed",
+                    superseded_by=replacement,
                     superseded_reason=(
                         "Literature comparison produced a revised design with a fresh ID"
                     ),
                 )
             else:
-                for field in (
-                    "issue_id",
-                    "metrics",
-                    "measurement_definitions",
-                    "predictions",
-                    "resolution",
-                ):
-                    node[field] = current.model_dump(mode="json")[field]
+                for design in designs:
+                    old = state["directions"].get(design.direction.id)
+                    if old is None or old.get("plan"):
+                        continue
+                    for field in (
+                        "issue_id",
+                        "metrics",
+                        "measurement_definitions",
+                        "predictions",
+                        "resolution",
+                    ):
+                        old[field] = design.direction.model_dump(mode="json")[field]
             return {"direction": requested_id, "issue_id": target}
 
         transact(
@@ -714,12 +770,24 @@ class ScientificWorkflow:
             {"direction": requested_id},
             enrich,
         )
+        existing_ids = {n["id"] for n in tree["nodes"]}
         alternatives = [
-            d.direction.model_dump(mode="json") for d in designs if d.direction.id != requested_id
+            d.direction.model_dump(mode="json")
+            for d in designs
+            if d.direction.id not in existing_ids
         ]
         if alternatives:
             self.service.explore("propose", {"directions": alternatives})
-        search_id = "choice_" + _key([requested_id, bundle.model_dump(mode="json")])[:24]
+        search_id = (
+            "choice_"
+            + _key(
+                [
+                    requested_id,
+                    bundle.model_dump(mode="json"),
+                    self.service._taste_load()["revision"],
+                ]
+            )[:24]
+        )
         candidates = [
             dict(
                 candidate_id="candidate_" + _key([search_id, d.direction.id])[:24],
@@ -728,7 +796,17 @@ class ScientificWorkflow:
                 distinctness=d.direction.distinctness,
                 execution=None,
                 metrics=d.direction.metrics,
-                predictions=[p.model_dump(mode="json") for p in d.direction.predictions],
+                predictions=[
+                    dict(
+                        p.model_dump(mode="json"),
+                        mechanism=(
+                            self._macro_mechanism_id(macro["problem"], p.mechanism)
+                            if macro
+                            else p.mechanism
+                        ),
+                    )
+                    for p in d.direction.predictions
+                ],
                 missing_predictions_reason=None
                 if d.direction.predictions
                 else "Predictive resolution is not yet known; a pilot must establish it",
@@ -770,6 +848,10 @@ class ScientificWorkflow:
             designs=[d.model_dump(mode="json") for d in designs],
             scientific_target=target,
         )
+        if macro:
+            result["macro_revision"] = macro["revision"]
+            result["host_recommended"] = self.service.explore("tree")["recommended"]
+            result["selection_authority"] = "Use the current goal-search MCTS recommendation"
         self._predictive_design(search_id, result["candidates"])
         self._save(
             "decision.portfolio",
@@ -779,6 +861,146 @@ class ScientificWorkflow:
             ),
         )
         return dict(result, newly_prepared=True)
+
+    @staticmethod
+    def _macro_mechanism_id(problem, hypothesis):
+        meaning = next(h for h in problem["hypotheses"] if h["id"] == hypothesis)
+        return "mechanism_" + _key([problem["id"], meaning])[:24]
+
+    def _macro_contract(self, tree, requested):
+        free = tree.get("free_exploration")
+        if not free:
+            return None
+        from .goal_exploration import FreeExplorationConfig, widening_limit
+
+        decomposition = free["decomposition"]
+        problem_id = free["assignments"].get(requested["id"], requested.get("subproblem"))
+        problem = next(p for p in decomposition["subproblems"] if p["id"] == problem_id)
+        siblings = [
+            n
+            for n in tree["nodes"]
+            if n.get("kind") == "direction"
+            and free["assignments"].get(n["id"]) == problem_id
+            and n["parent"] == requested["parent"]
+        ]
+        parent_key = (
+            "problem:" + problem_id
+            if requested["parent"] == "root"
+            else "direction:" + requested["parent"]
+        )
+        config = FreeExplorationConfig.model_validate(free["config"])
+        limit = widening_limit(config, free["statistics"].get(parent_key, {}).get("visits", 0))
+        retained = [n for n in siblings if not n.get("superseded_by")]
+        return dict(
+            problem=problem,
+            revision=decomposition["revision"],
+            new_branch_capacity=max(
+                0, min(limit - len(retained), config.max_directions - free["budget"]["directions"])
+            ),
+            existing_siblings=retained,
+            host_recommended=tree["recommended"],
+            search_phase=free["phase"],
+            config=free["config"],
+        )
+
+    def _bind_macro_portfolio(self, bundle, macro, tree):
+        """Use macro hypotheses as the scientific identities across both planning interfaces."""
+        problem = macro["problem"]
+        allowed = {h["id"]: h for h in problem["hypotheses"]}
+        existing = {n["id"]: n for n in tree["nodes"]}
+        new = [d for d in bundle.designs if d.direction.id not in existing]
+        if len(new) > macro["new_branch_capacity"]:
+            raise ValueError("Candidate portfolio exceeds goal-search progressive widening")
+        for design in bundle.designs:
+            direction = design.direction
+            if (
+                direction.subproblem != problem["id"]
+                or not direction.scope_refs
+                or set(direction.scope_refs) - set(problem["scope_refs"])
+                or not direction.hypothesis_ids
+                or set(direction.hypothesis_ids) - allowed.keys()
+                or any(p.mechanism not in direction.hypothesis_ids for p in direction.predictions)
+            ):
+                raise ValueError(
+                    "Candidate experiments must retain the frozen macro hypotheses and scope"
+                )
+            old = existing.get(direction.id)
+            if old:
+                if any(
+                    getattr(direction, k) != old[k]
+                    for k in (
+                        "question",
+                        "mechanism",
+                        "test",
+                        "observable",
+                        "parent",
+                        "subproblem",
+                        "hypothesis_ids",
+                        "scope_refs",
+                    )
+                ):
+                    raise ValueError("Existing macro branch meanings and assignments are immutable")
+                if old.get("plan") and any(
+                    direction.model_dump(mode="json")[k] != old[k]
+                    for k in ("metrics", "measurement_definitions", "predictions", "resolution")
+                ):
+                    raise ValueError(
+                        "Tested macro comparator predictions and measurements are immutable"
+                    )
+        target = (
+            "macro_" + _key([problem["id"], problem["question"], problem["success_criteria"]])[:24]
+        )
+        state = self.service._taste_load()
+        if self.config.ledger:
+            old = state["issues"].get(target)
+            issue = (
+                {k: old[k] for k in ScientificIssue.model_fields}
+                if old
+                else dict(
+                    issue_id=target,
+                    question=problem["question"],
+                    priority="P0",
+                    evidence_gap="Controlled discrimination under the macro success criteria",
+                    resolution_criteria=problem["success_criteria"],
+                )
+            )
+            bundle.issues = [
+                IssueChange(
+                    issue=issue, reason="Link the experiment portfolio to its frozen macro problem"
+                )
+            ]
+        used = {p.mechanism for d in bundle.designs for p in d.direction.predictions}
+        mechanisms = []
+        for hid in sorted(used):
+            identity = self._macro_mechanism_id(problem, hid)
+            old = state["mechanisms"].get(identity)
+            hypothesis = allowed[hid]
+            mechanisms.append(
+                Mechanism.model_validate(
+                    {k: old[k] for k in Mechanism.model_fields}
+                    if old
+                    else dict(
+                        mechanism_id=identity,
+                        target=target,
+                        explanation=hypothesis["statement"],
+                        applicable_conditions="; ".join(hypothesis["assumptions"]),
+                        observable_predictions=[
+                            p.expected or p.unknown_reason
+                            for d in bundle.designs
+                            for p in d.direction.predictions
+                            if p.mechanism == hid
+                        ][:16],
+                        coexistence=(
+                            "Macro hypothesis identity retained; mixtures and unknown causes "
+                            "require explicit review"
+                        ),
+                    )
+                )
+            )
+        bundle.mechanisms = mechanisms
+        for design in bundle.designs:
+            design.direction.issue_id = target if self.config.ledger else None
+        return target
 
     def _prepare_standalone_idea(self, requested):
         if "novelty" not in self.modules or requested["id"] in self._state().get(
@@ -819,6 +1041,7 @@ class ScientificWorkflow:
         )
 
     def selected(self, tree, reason):
+        tree = self._research_tree(tree)
         if not self.modules.intersection(
             {"experience", "context", "repair", "progress"}
         ) or not tree.get("active"):
@@ -914,9 +1137,8 @@ class ScientificWorkflow:
         from .research_harness import Journal
         from .research_journal import result_excerpt
 
-        node = next(
-            n for n in self.service.explore("tree")["nodes"] if n["id"] == choice["direction"]
-        )
+        tree = self._research_tree(self.service.explore("tree"))
+        node = next(n for n in tree["nodes"] if n["id"] == choice["direction"])
         legacy = self.service._taste_load()
         search = legacy["searches"].get(choice["search"])
         for receipt in rows:
@@ -956,7 +1178,12 @@ class ScientificWorkflow:
             "If prior_experience exists, retain its trajectory as an exact prefix and append new "
             "observations; retain its settled contribution identity. Existing scientific "
             "contribution IDs are immutable: emit new IDs only for new statements, and omit "
-            "unchanged contributions instead of rewording them under old IDs.",
+            "unchanged contributions instead of rewording them under old IDs. When "
+            "free_exploration is supplied and the direction has checked scientific observations "
+            "or independent scientific reviews, include branch_assessment using only those "
+            "actual evidence_refs, the explanatory/discriminating value, unresolved questions "
+            "and follow-up potential. Diagnostic execution alone is not scientific reward; "
+            "leave branch_assessment null without eligible scientific evidence.",
             ReflectedOutcome,
             dict(
                 goal=self.service.manifest["hypothesis"],
@@ -974,12 +1201,19 @@ class ScientificWorkflow:
                 reviews=self.service._all("reviews"),
                 prior_knowledge=cognition.get("knowledge_contributions", {}),
                 raw_input=self._science("state", {}),
+                free_exploration=tree.get("free_exploration"),
                 prior_experience=Journal(self.service, "active")
                 .snapshot("memory")[1]
                 .get("experiences", {})
                 .get(did),
             ),
         )
+        if reflected.branch_assessment and tree.get("free_exploration"):
+            if reflected.branch_assessment.direction != node["id"]:
+                raise ValueError(
+                    "A scientific value assessment must address the actual tested branch"
+                )
+            self.service.explore("assess", reflected.branch_assessment.model_dump(mode="json"))
         if "progress" in self.modules:
             for contribution in reflected.contributions:
                 if not set(contribution.experiments) <= {r["id"] for r in rows}:
@@ -1014,7 +1248,9 @@ class ScientificWorkflow:
                     "IDs, the failed direction as parent, and its experiment IDs as evidence_refs. "
                     "Set repair_case and repair_candidate to the exact supplied search case and "
                     "candidate fingerprint. Include equivalence tests; these are not scientific "
-                    "results or new hypotheses.",
+                    "results or new hypotheses. In goal-constrained mode, retain the parent's "
+                    "current subproblem, declared hypothesis_ids and scope_refs; the repaired "
+                    "execution consumes the same progressive-widening and resource allowances.",
                     RepairImplementations,
                     dict(
                         core=reflected.repair.core.model_dump(mode="json"),
@@ -1513,6 +1749,28 @@ class ScientificWorkflow:
             capabilities=self.service.capability_hashes(),
             finalization_policy=self.service.manifest.get("finalization_policy"),
         )
+        if self.service.manifest.get("free_exploration"):
+            from .goal_exploration import worker_guidance
+
+            tree = self.service.explore("tree")
+            free = tree["free_exploration"]
+            continuity["goal_exploration"] = {
+                k: free[k]
+                for k in (
+                    "phase",
+                    "config",
+                    "decomposition",
+                    "assignments",
+                    "budget",
+                    "redecomposition_reasons",
+                    "goal_review",
+                    "cross_branch_inferences",
+                )
+            }
+            continuity["macro_selection"] = dict(
+                recommended=tree["recommended"], ranking=tree["ranking"], active=tree["active"]
+            )
+            continuity["goal_workflow"] = worker_guidance(self.service)
         continuity["independent_idea_reviews"] = self._state().get("reunions", {})
         if "novelty" in self.modules:
             continuity["idea_revisions"] = self._state().get("standalone_ideas", {})

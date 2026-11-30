@@ -1,0 +1,12 @@
+{
+  "hypothesis_scope": {
+    "transport": "Periodic diffusion, uniform damping and finite-domain validity"
+  },
+  "excluded": ["Instrument causality without calibration data"],
+  "max_experiments": 24,
+  "max_directions": 64,
+  "max_decompositions": 8,
+  "dynamic_redecomposition": true,
+  "cross_branch_evidence": true,
+  "reward_policy": "scientific_value"
+}

@@ -355,6 +355,51 @@ window.ExplorationTree = (() => {
     host.append(panel);
   }
 
+  function goalSearch(tree, open, key) {
+    const free = tree.free_exploration;
+    if (!free) return null;
+    const panel = element("section", undefined, "exploration-outcome");
+    panel.dataset.goalSearch = "true";
+    panel.append(label("h4", "workspace.free.contract"));
+    panel.append(label("p", free.goal_answered ? "workspace.free.answered" : "workspace.free.unanswered"));
+    const budget = free.budget;
+    field(panel, "workspace.free.experiments", `${budget.admitted_experiments} / ${budget.max_experiments}`);
+    field(panel, "workspace.free.branches", `${budget.directions} / ${budget.max_directions}`);
+    field(panel, "workspace.free.revisions", `${budget.decomposition_revisions} / ${budget.max_decompositions}`);
+    if (free.goal_review) {
+      field(panel, "workspace.free.synthesis", free.goal_review.assessment.answer);
+      entries(panel, "workspace.explore.treeOpen", free.goal_review.assessment.unresolved_questions);
+      entries(panel, "workspace.free.nextDecomposition", free.goal_review.assessment.next_decomposition);
+    }
+    const history = element("details");
+    history.dataset.key = key + "-macro-history";
+    history.open = open.has(history.dataset.key);
+    history.append(label("summary", "workspace.free.researchStructure"));
+    for (const revision of free.decomposition_history) {
+      const row = element("section");
+      row.append(element("strong", `${revision.revision}. ${revision.rationale}`));
+      entries(row, "workspace.free.subproblems", revision.subproblems.map(p => p.question));
+      entries(row, "workspace.explore.treeEvidence", revision.evidence_refs);
+      history.append(row);
+    }
+    panel.append(history);
+    const shared = free.cross_branch_inferences.filter(row => row.shared);
+    if (shared.length) {
+      const detail = element("details");
+      detail.dataset.key = key + "-shared-evidence";
+      detail.open = open.has(detail.dataset.key);
+      detail.append(label("summary", "workspace.free.sharedEvidence"));
+      detail.append(label("p", "workspace.free.provisional"));
+      for (const row of shared) {
+        const line = element("p", `${row.source_direction} → ${row.direction}: ${row.hypothesis} `);
+        line.append(status(row.result), element("code", ` ${row.experiment}`));
+        detail.append(line);
+      }
+      panel.append(detail);
+    }
+    return panel;
+  }
+
   function render(host, tree, options = {}) {
     const key = options.key || "explore";
     const open = options.openDetails || new Set(
@@ -371,7 +416,7 @@ window.ExplorationTree = (() => {
     const previous = options.selectedNode || (host.dataset.treeKey === key ? host.dataset.selectedNode : null);
     const sig = JSON.stringify([key, Boolean(options.onGuide), SimjectureI18n.getLanguage(), tree.nodes, tree.edges, tree.active, tree.phase,
       tree.constraints, tree.events, tree.interventions, tree.delivery, tree.review_feedback, tree.selections, tree.reflections, tree.ranking,
-      tree.handoff_request, tree.handoff_review_history,
+      tree.handoff_request, tree.handoff_review_history, tree.free_exploration,
       options.engine?.status, options.engine?.original_disposition, options.engine?.report_assessments,
       options.engine?.director_decisions, options.engine?.finalization]);
     if (host.explorationSignature === sig && host.childElementCount) return;
@@ -393,7 +438,7 @@ window.ExplorationTree = (() => {
       }
     }
     SimjectureI18n.text(stats, "workspace.explore.counts", {
-      directions: Array.from(nodes.keys()).filter(id => id !== tree.root).length,
+      directions: Array.from(nodes.values()).filter(node => node.kind === "direction").length,
       observations: checked.size,
     });
     header.append(label("h3", "workspace.explore.tree"), stats);
@@ -403,6 +448,8 @@ window.ExplorationTree = (() => {
       header.append(diagnosticStats);
     }
     ui.append(header);
+    const goal = goalSearch(tree, open, key);
+    if (goal) ui.append(goal);
     const children = new Map();
     for (const edge of tree.edges || []) {
       if (!nodes.has(edge.source) || !nodes.has(edge.target)) continue;
@@ -476,6 +523,10 @@ window.ExplorationTree = (() => {
         }
         field(details, "workspace.explore.question", original(node.question));
         field(details, "workspace.explore.goalLink", original(node.goal_link));
+        if (node.kind === "subproblem") {
+          entries(details, "workspace.free.successCriteria", node.success_criteria);
+          entries(details, "workspace.free.hypotheses", node.hypotheses.map(h => h.statement));
+        }
         field(details, "workspace.explore.decisionTarget", original(node.decision_target));
         field(details, "workspace.explore.mechanism", original(node.mechanism));
         field(details, "workspace.explore.observable", original(node.observable));
@@ -502,7 +553,7 @@ window.ExplorationTree = (() => {
         }
         details.append(intervention);
       }
-      if (options.onGuide) {
+      if (options.onGuide && node.kind !== "subproblem") {
         const button = label("button", "workspace.explore.treeFocus");
         button.className = "secondary";
         button.type = "button";

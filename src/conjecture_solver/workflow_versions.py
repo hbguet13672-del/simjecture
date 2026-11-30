@@ -51,6 +51,8 @@ def materialize_original(request, *, resume=False):
         raise ValueError("Original v0.8.0 supports answer or repair completion")
     if request.scientific_taste is not None:
         raise ValueError("Harness and local advisor require the enhanced workflow")
+    if request.free_exploration is not None:
+        raise ValueError("Goal-constrained free exploration requires the enhanced workflow")
     root = Path(request.output_directory).expanduser().resolve()
     saved = read(root / "study-launch.json")
     if saved and saved.get("workflow_version", "enhanced") != "original":
@@ -63,7 +65,8 @@ def materialize_original(request, *, resume=False):
         input=json.dumps(
             dict(
                 request=request.model_dump(
-                    mode="json", exclude={"workflow_version", "scientific_taste"}
+                    mode="json",
+                    exclude={"workflow_version", "scientific_taste", "free_exploration"},
                 ),
                 resume=resume,
             )

@@ -10,6 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from .goal_exploration import GoalSynthesis
 from .harness_science import KnowledgeAssessment
 from .provider_retry import ProviderFailure
 
@@ -108,6 +109,7 @@ class ReportAssessment(BaseModel):
         default_factory=list,
         description="Assess supplied contribution IDs individually within their explicit scope; never approve the original claim through this field.",
     )
+    goal_assessment: GoalSynthesis | None = None
 
     @model_validator(mode="after")
     def coherent(self):
@@ -123,6 +125,26 @@ class ReportSnapshotChanged(ValueError):
 
 
 class ResearchFinalization:
+    def _validate_goal_report_assessment(self, verdict, packet):
+        if not self.service.manifest.get("free_exploration"):
+            return
+        from .autonomous_exploration import FAMILY
+        from .goal_exploration import validate_goal_assessment
+        from .research_harness import Journal
+
+        if verdict.goal_assessment is None:
+            raise ValueError(
+                "Free exploration report review must assess the original scientific goal"
+            )
+        _, state = Journal(self.service, "active").snapshot(FAMILY)
+        frozen = packet.get("scientific_snapshot", {}).get("exploration", {})
+        if frozen.get("revision") != self.service.explore_revision():
+            raise ReportSnapshotChanged("The research tree changed during goal synthesis")
+        if verdict.decision == "accepted":
+            validate_goal_assessment(self.service, state, dict(
+                decision="accept", goal_assessment=verdict.goal_assessment.model_dump(mode="json")
+            ))
+
     def finalization_due(self):
         policy = self.service.manifest.get("finalization_policy")
         if policy and time.time() >= policy["compute_deadline"]:
@@ -321,7 +343,15 @@ class ResearchFinalization:
             "statement against its cited outputs, assumptions, uncertainty and limitations in "
             "knowledge_assessments. Accept a scoped diagnostic or theoretical result only within "
             "that scope; reject causal attribution beyond its controls. This uses the same report "
-            "review, not an additional review pass. Return only JSON matching this schema:\n"
+            "review, not an additional review pass. "
+            + ("For goal-constrained free exploration, include goal_assessment: independently "
+               "judge the ORIGINAL question against every current leaf subproblem's success "
+               "criteria and current independent claim reviews. Use coverage mapping leaf IDs "
+               "to their own claim-review IDs for answered=true. If unanswered and resources "
+               "remain, request revision and macro redecomposition. At a resource ceiling an "
+               "honest unanswered report is acceptable; state gaps and next_decomposition. "
+               if self.service.manifest.get("free_exploration") else "")
+            + "Return only JSON matching this schema:\n"
             + json.dumps(ReportAssessment.model_json_schema())
             + "\nRead the frozen packet at: "
             + str(frozen / "packet.json")
@@ -397,6 +427,7 @@ class ResearchFinalization:
                     directory / "response.json", self.review_backend(), allow_readonly_tools=True
                 )
             )
+        self._validate_goal_report_assessment(verdict, packet)
         if _sha(frozen / "RESULTS.md") != packet["report_sha256"]:
             raise ReportSnapshotChanged("Report changed during assessment")
         if _sha(frozen / "packet.json") != packet_sha256:
@@ -481,6 +512,9 @@ class ResearchFinalization:
                         self.review_backend(),
                         allow_readonly_tools=True,
                     )
+                )
+                self._validate_goal_report_assessment(
+                    verdict, json.loads((frozen / "packet.json").read_text())
                 )
                 self.service.report_assessment_status(request["id"])
                 request.update(

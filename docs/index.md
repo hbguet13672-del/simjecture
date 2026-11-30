@@ -125,6 +125,7 @@ research/status
 how-to/headless-studies
 how-to/projects-and-workspaces
 how-to/research-service
+how-to/goal-constrained-free-exploration
 how-to/minimal-migration
 how-to/continuation-steering
 how-to/extend-study
