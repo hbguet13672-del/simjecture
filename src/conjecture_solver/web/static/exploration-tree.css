@@ -104,3 +104,8 @@
 .exploration-tree .exploration-intervention { border-inline-start: 2px solid currentColor; padding-inline-start: .6rem; margin-block: .65rem; }
 .exploration-tree p { margin-block: .3rem .55rem; white-space: pre-wrap; }
 .exploration-tree .exploration-delivery { margin-top: .85rem; border-top: 1px solid var(--line, #aeb9ba); padding-top: .55rem; }
+.exploration-review-refs code { display: block; margin-block: .35rem; font-size: .8rem; }
+.exploration-delivery-evidence { margin-block: .75rem; padding: .6rem; border: 1px solid var(--line); border-radius: .5rem; }
+.exploration-delivery-evidence > .exploration-field { padding-block: .7rem; border-bottom: 1px solid var(--line); }
+.exploration-tree .exploration-metrics { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.exploration-tree .exploration-field, .exploration-tree li { line-height: 1.65; }

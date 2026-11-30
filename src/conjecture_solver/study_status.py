@@ -524,9 +524,21 @@ def minimal_snapshot(root):
                 f"Report: {finishing.get('report_status', 'not_started').replace('_', ' ')}. "
                 "Report assessment and scientific claim approval are separate.\n\n" + conclusion
             )
+        from .research_finalization import working_report
+
+        source = working_report(root, finishing)
+        # The terminal view must show the report that was actually reviewed, rather
+        # than a host-generated approval sentence or a later mutable draft.
+        if finishing.get("report_status") == "reviewed":
+            source = root / finishing["report"]
+        try:
+            report_text = source.read_text(encoding="utf-8") if source else ""
+        except (OSError, UnicodeError):
+            report_text = ""
         report = TerminalReportSummary(
             status=status["status"],
-            final_answer=conclusion or "No accepted scientific conclusion.",
+            final_answer=report_text or conclusion or "No accepted scientific conclusion.",
+            source_path=source.relative_to(root).as_posix() if report_text else None,
             iterations=status["round"],
             elapsed_wall_seconds=status["elapsed"],
         )

@@ -2066,5 +2066,21 @@
   "taste.both": "Issue ledger and experiment search",
   "taste.ledger": "Issue ledger only",
   "taste.search": "Experiment search only",
-  "taste.help": "Shadow records are evaluated separately and do not guide this study."
+  "taste.help": "Shadow records are evaluated separately and do not guide this study.",
+  "monitor.stageDelivered": "Stage delivered",
+  "monitor.resultSummary": "Outcome summary",
+  "monitor.unresolvedDelivery": "This stage delivered bounded results. The original scientific question remains unresolved; report acceptance does not establish its cause.",
+  "monitor.problemUnresolved": "Original scientific question unresolved",
+  "monitor.readFinalReport": "Read the final report",
+  "monitor.openReportFile": "Open the original report file",
+  "monitor.evidenceReceipts": "Measurements, source IDs and files ({count} receipts)",
+  "monitor.diagnosticCount": "Checked diagnostic receipts {count}",
+  "monitor.finishedUnresolved": "Finished - hypothesis unresolved",
+  "status.reviewed": "reviewed",
+  "status.feasible": "feasible",
+  "status.at_risk": "at risk",
+  "status.infeasible": "infeasible",
+  "status.exploratory_diagnostic": "Exploratory diagnostic",
+  "workspace.explore.exploratory_diagnostic": "Exploratory diagnostic",
+  "monitor.evidenceNumber": "Evidence {number}"
 }

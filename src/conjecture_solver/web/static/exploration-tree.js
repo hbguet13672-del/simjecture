@@ -103,7 +103,10 @@ window.ExplorationTree = (() => {
       for (const [name, value] of metrics) {
         list.append(element("dt", name));
         const item = element("dd");
-        item.append(element("output", typeof value === "object" ? JSON.stringify(value) : value));
+        const output = element("output", typeof value === "number" && !Number.isInteger(value)
+          ? Number(value.toPrecision(6)) : typeof value === "object" ? JSON.stringify(value) : value);
+        output.title = String(value);
+        item.append(output);
         const source = selectors[name];
         if (Array.isArray(source) && source.length === 2) {
           item.append(label("small", "workspace.explore.source"), element("code", source.join(" → ")));
@@ -252,8 +255,10 @@ window.ExplorationTree = (() => {
       const references = [...new Set([row.id, row.assessment?.director_ref,
         ...(row.assessment?.evidence_refs || [])].filter(Boolean))];
       if (references.length) {
-        const meta = element("small", undefined, "exploration-review-refs");
-        meta.append(label("span", "workspace.explore.reviewRecords"), document.createTextNode(" "));
+        const meta = element("details", undefined, "exploration-review-refs");
+        meta.dataset.key = key + "-handoff-refs-" + row.id;
+        meta.open = open.has(meta.dataset.key);
+        meta.append(label("summary", "workspace.explore.reviewRecords"));
         references.forEach((ref, i) => {
           if (i) meta.append(document.createTextNode(" · "));
           meta.append(element("code", ref));
@@ -282,7 +287,7 @@ window.ExplorationTree = (() => {
     return section;
   }
 
-  function delivery(host, row, nodes, selectDirection, display, hasOutcome) {
+  function delivery(host, row, nodes, selectDirection, display, hasOutcome, open, key) {
     const panel = element("section", undefined, "exploration-delivery");
     panel.append(label("h4", "workspace.explore.treeDelivery"));
     if (row.status) panel.append(status(row.status));
@@ -292,6 +297,12 @@ window.ExplorationTree = (() => {
       panel.append(review);
     }
     panel.append(element("p", display(row.summary)));
+    const evidence = element("details", undefined, "exploration-delivery-evidence");
+    evidence.dataset.key = key + "-delivery-evidence";
+    evidence.open = open.has(evidence.dataset.key);
+    const evidenceHeading = element("summary");
+    SimjectureI18n.text(evidenceHeading, "monitor.evidenceReceipts", {count: (row.results || []).length});
+    evidence.append(evidenceHeading);
     for (const result of row.results || []) {
       const entry = element("div", undefined, "exploration-field");
       entry.append(status(result.kind || result.type || result.status));
@@ -316,8 +327,9 @@ window.ExplorationTree = (() => {
       }
       observations(entry, result, nodes.get(result.direction)?.metrics);
       if (result.conclusion || result.statement) entry.append(element("p", result.conclusion || result.statement));
-      panel.append(entry);
+      evidence.append(entry);
     }
+    if (row.results?.length) panel.append(evidence);
     const theory = row.theory_candidate;
     if (theory) {
       const candidate = element("section", undefined, "exploration-theory");
@@ -373,9 +385,11 @@ window.ExplorationTree = (() => {
     const header = element("header", undefined, "exploration-heading");
     const stats = element("span");
     const checked = new Set();
+    const diagnostics = new Set();
     for (const node of nodes.values()) {
       for (const row of node.observations || []) {
         if (row.status === "checked_observation") checked.add(row.experiment);
+        if (row.status === "checked_diagnostic") diagnostics.add(row.experiment);
       }
     }
     SimjectureI18n.text(stats, "workspace.explore.counts", {
@@ -383,6 +397,11 @@ window.ExplorationTree = (() => {
       observations: checked.size,
     });
     header.append(label("h3", "workspace.explore.tree"), stats);
+    if (diagnostics.size) {
+      const diagnosticStats = element("span");
+      SimjectureI18n.text(diagnosticStats, "monitor.diagnosticCount", {count: diagnostics.size});
+      header.append(diagnosticStats);
+    }
     ui.append(header);
     const children = new Map();
     for (const edge of tree.edges || []) {
@@ -536,7 +555,7 @@ window.ExplorationTree = (() => {
       log.append(list);
       ui.append(log);
     }
-    if (tree.delivery) delivery(ui, tree.delivery, nodes, selectNode, original, Boolean(outcome));
+    if (tree.delivery) delivery(ui, tree.delivery, nodes, selectNode, original, Boolean(outcome), open, key);
     if (originals.size && SimjectureI18n.getLanguage() !== "en") {
       const source = element("details", undefined, "exploration-original");
       source.dataset.key = key + "-source";

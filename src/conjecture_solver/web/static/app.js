@@ -12,6 +12,7 @@ const state = {
   controlToken: null,
   allowMutations: false,
   activeTab: "artifacts",
+  recordTabChosen: false,
   showAllClaims: true,
   claimViewCampaign: null,
   graphZoom: 1,
@@ -130,7 +131,7 @@ function bindEvents() {
   ui["graph-viewport"].addEventListener("wheel", handleGraphWheel, { passive: false });
   bindGraphCanvasPan();
   for (const tab of ui.tabs) {
-    tab.addEventListener("click", () => setTab(tab.dataset.tab));
+    tab.addEventListener("click", () => { state.recordTabChosen = true; setTab(tab.dataset.tab); });
   }
   window.addEventListener("popstate", () => {
     const campaign = new URLSearchParams(location.search).get("campaign");
@@ -280,6 +281,7 @@ async function selectCampaign(token, { history: updateHistory = true } = {}) {
 }
 
 function resetRenderSignatures() {
+  state.recordTabChosen = false;
   state.graphSignature = null;
   state.inspectorSignature = null;
   state.executionSignature = null;
@@ -343,6 +345,10 @@ function renderSnapshot(force) {
   const execution = snapshot.execution_status;
   const displayStatus = execution === "terminal" ? snapshot.phase : execution;
   setBadge(ui["campaign-status"], displayStatus, displayStatus);
+  if (data.exploration && data.engine?.status === "completed" &&
+      !["supported", "falsified"].includes(data.engine.original_disposition)) {
+    SimjectureI18n.text(ui["campaign-status"], "monitor.stageDelivered");
+  }
   renderStudyRoute(data);
   SimjectureI18n.bindText(ui["campaign-id"], () => snapshot.identity.campaign_id || state.selectedCampaign || SimjectureI18n.t("ui.unnamed-campaign"));
   renderMarkdown(
@@ -357,6 +363,7 @@ function renderSnapshot(force) {
     SimjectureI18n.t("ui.guidance", {p0: window.ExplorationTree.demoCopy(data.exploration, instruction)})));
 
   renderCurrentAction(snapshot);
+  renderStudyResult(data);
   renderLoopProgress(data);
   renderMetrics(data);
   renderControls(data.controls);
@@ -420,6 +427,50 @@ function renderSnapshot(force) {
     state.conclusionSignature = conclusionSignature;
     renderConclusion();
   }
+  if (!state.recordTabChosen && snapshot.report) setTab("conclusion");
+}
+
+function renderStudyResult(data) {
+  const host = document.getElementById("study-result");
+  const report = data.snapshot.report;
+  host.hidden = !report;
+  if (!report) return;
+  const sig = signature([report, data.engine?.original_disposition, data.exploration?.delivery]);
+  if (host.dataset.signature === sig) return;
+  host.dataset.signature = sig;
+  clear(host);
+  const heading = element("h2");
+  heading.id = "study-result-title";
+  SimjectureI18n.text(heading, "monitor.resultSummary");
+  host.append(heading);
+  if (data.exploration && !["supported", "falsified"].includes(data.engine?.original_disposition)) {
+    host.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.unresolvedDelivery")));
+  }
+  const sourceText = report.source_path ? report.final_answer : data.exploration?.delivery?.summary;
+  if (sourceText) {
+    const lead = sourceText.split(/\n\s*\n/).find(p => p.trim() && !p.trim().startsWith("#"));
+    if (lead) host.append(markdownBlock(lead.length > 1200 ? lead.slice(0, 1200) + "…" : lead));
+    let evidenceIndex = 0;
+    for (const ref of host.querySelectorAll("code")) {
+      if (!/^exp_[a-f0-9]+$/.test(ref.textContent)) continue;
+      const id = ref.textContent;
+      const link = element("a", "study-evidence-link", SimjectureI18n.message("monitor.evidenceNumber", {
+        number: ++evidenceIndex,
+      }));
+      link.href = artifactUrl("experiments/" + id + ".json");
+      link.title = id; link.target = "_blank"; link.rel = "noopener";
+      ref.replaceWith(link);
+    }
+  }
+  const button = element("button", "button secondary", SimjectureI18n.message("monitor.readFinalReport"));
+  button.type = "button";
+  button.onclick = () => {
+    state.recordTabChosen = true;
+    setTab("conclusion");
+    ui["conclusion-panel"].scrollIntoView({block: "start", behavior: "smooth"});
+    ui.tabs.find(tab => tab.dataset.tab === "conclusion")?.focus({preventScroll: true});
+  };
+  host.append(button);
 }
 
 function renderLoopProgress(data) {
@@ -431,7 +482,10 @@ function renderLoopProgress(data) {
     const heading = element("div", "loop-heading");
     heading.append(element("strong", null, SimjectureI18n.message("ui.agent-owned-investigation")),
       element("span", "role-badge", SimjectureI18n.live(() => SimjectureI18n.label(engine.status) || SimjectureI18n.t("status.initialized"))));
-    container.append(heading, paragraph("loop-detail", SimjectureI18n.live(() => engine.current_activity === engine.status ? SimjectureI18n.label(engine.status) : engine.current_activity || SimjectureI18n.t("ui.reading-durable-state"))));
+    container.append(heading, paragraph("loop-detail", SimjectureI18n.live(() =>
+      engine.current_activity === engine.status ? SimjectureI18n.label(engine.status)
+      : SimjectureI18n.known("monitor.finishedUnresolved", engine.current_activity)
+        || SimjectureI18n.t("ui.reading-durable-state"))));
     return;
   }
   const loop = snapshot.loop_state || {
@@ -501,6 +555,14 @@ function renderCurrentAction(snapshot) {
   const symbol = container.querySelector(".action-symbol");
   const label = container.querySelector("small");
   const value = container.querySelector("strong");
+  const engine = state.snapshot?.engine;
+  if (engine?.status === "completed" && state.snapshot.exploration) {
+    SimjectureI18n.content(symbol, "◆");
+    SimjectureI18n.text(label, "monitor.stageDelivered");
+    SimjectureI18n.text(value, ["supported", "falsified"].includes(engine.original_disposition)
+      ? "monitor.readFinalReport" : "monitor.problemUnresolved");
+    return;
+  }
   if (snapshot.current_action) {
     SimjectureI18n.content(symbol, snapshot.current_action.pending ? "◈" : "◇");
     const wait = snapshot.current_action.wait_elapsed_seconds == null
@@ -1812,7 +1874,7 @@ function renderResearchTrace() {
     if (!engine.director_decisions?.length) director.append(element("p", "field-help", SimjectureI18n.message("ui.enabled-awaiting-the-first-strategy-review")));
     for (const d of engine.director_decisions || []) {
       const card = element("article", "trace-event"), copy = element("div", "trace-copy");
-      copy.append(element("strong", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.budget-science", {p0: (d.decision === "replan" ? SimjectureI18n.t("ui.stop-replan") : SimjectureI18n.t("ui.continue-strategy")), p1: d.budget_feasibility, p2: d.scientific_feasibility}))),
+      copy.append(element("strong", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.budget-science", {p0: (d.decision === "replan" ? SimjectureI18n.t("ui.stop-replan") : SimjectureI18n.t("ui.continue-strategy")), p1: SimjectureI18n.label(d.budget_feasibility), p2: SimjectureI18n.label(d.scientific_feasibility)}))),
         element("p", null, d.rationale), element("p", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.next-action", {p0: d.next_action}))));
       if (d.wake_worker) copy.append(element("p", "field-help", SimjectureI18n.message("ui.worker-wake-up-requested-prepare-or-analyze-work-while-experiments-c")));
       if (d.worker_wait_action?.status === "parked") copy.append(element("p", "field-help", SimjectureI18n.message("ui.worker-parked-until-feedback-campaign-clock-and-experiments-continue")));
@@ -2059,10 +2121,33 @@ function renderConclusion() {
     return;
   }
   const conclusion = element("article", "conclusion");
-  conclusion.append(markdownBlock(
-    report.final_answer || SimjectureI18n.live(() => SimjectureI18n.t("ui.no-final-answer-was-recorded")),
-    "conclusion-markdown",
-  ));
+  if (state.snapshot.exploration && !["supported", "falsified"].includes(state.snapshot.engine?.original_disposition)) {
+    conclusion.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.unresolvedDelivery")));
+  }
+  const body = element("div", "conclusion-markdown");
+  if (report.source_path && window.WorkspaceRich) {
+    const base = report.source_path.startsWith("report_reviews/")
+      ? state.snapshot.engine?.finalization?.source_report || "research/RESULTS.md"
+      : report.source_path;
+    // Reuse the existing safe local figure renderer; never turn arbitrary HTML into images.
+    const source = report.final_answer.replace(
+      /```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`|(!?)\[([^\]]*)\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g,
+      (full, image, caption, path) => {
+        if (!path || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(path)) return full;
+        const local = new URL(path, "http://study.local/" + base).pathname.slice(1);
+        return `${image}[${caption}](study:${state.selectedCampaign}/${local})`;
+      });
+    window.WorkspaceRich.render(body, source, {id: state.selectedCampaign,
+      studies: [{campaign: state.selectedCampaign}]});
+  } else {
+    renderMarkdown(body, report.final_answer || SimjectureI18n.message("ui.no-final-answer-was-recorded"));
+  }
+  conclusion.append(body);
+  if (report.source_path) {
+    const raw = element("a", null, SimjectureI18n.message("monitor.openReportFile"));
+    raw.href = artifactUrl(report.source_path); raw.target = "_blank"; raw.rel = "noopener";
+    conclusion.prepend(raw);
+  }
   panel.append(conclusion);
 }
 

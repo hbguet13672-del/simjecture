@@ -2066,5 +2066,21 @@
   "taste.both": "问题账本与实验搜索",
   "taste.ledger": "仅问题账本",
   "taste.search": "仅实验搜索",
-  "taste.help": "影子记录单独评价，不参与本次研究决策。"
+  "taste.help": "影子记录单独评价，不参与本次研究决策。",
+  "monitor.stageDelivered": "本轮已交付",
+  "monitor.resultSummary": "本轮结论摘要",
+  "monitor.unresolvedDelivery": "本轮已交付有限结果，原始科学问题仍未决。报告审查接受不等于因果归因已经成立。",
+  "monitor.problemUnresolved": "原始科学问题仍未决",
+  "monitor.readFinalReport": "阅读完整研究报告",
+  "monitor.openReportFile": "打开报告原文件",
+  "monitor.evidenceReceipts": "测量明细、来源编号与文件（{count}项回执）",
+  "monitor.diagnosticCount": "已核验诊断回执 {count} 项",
+  "monitor.finishedUnresolved": "本轮研究已结束，原始问题仍未决",
+  "status.reviewed": "已审查",
+  "status.feasible": "可行",
+  "status.at_risk": "存在风险",
+  "status.infeasible": "不可行",
+  "status.exploratory_diagnostic": "探索性诊断",
+  "workspace.explore.exploratory_diagnostic": "探索性诊断",
+  "monitor.evidenceNumber": "证据{number}"
 }

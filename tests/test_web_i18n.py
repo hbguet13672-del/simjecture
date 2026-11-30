@@ -1167,6 +1167,7 @@ def test_monitor_launch_form_keeps_raw_contract(language_site, language_page, la
         return {mode:'minimal', backend:'codex', model:'fixture-model',
           execution_backend:data.execution_backend, capability_directory:null,
           hypothesis:'Keep this hypothesis in English',
+          completion_policy:data.completion_policy,
           instruction:'Keep exact scientific instructions',
           campaign_id:null, max_wall_seconds:Number(data.max_wall_seconds),
           max_command_seconds:Number(data.max_command_seconds), allow_solver_development:false};

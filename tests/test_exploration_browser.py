@@ -119,6 +119,52 @@ def test_monitor_form_selects_exploration(site, ui):
     assert captured[0].completion_policy == "explore"
 
 
+def test_completed_unresolved_study_shows_actual_report_and_clear_chinese_status(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    report = (
+        "# 弓激波的有限结论\n\n"
+        "**较大的脱体距离不足以唯一识别双流体效应。** "
+        "条件模型得到0.249 mm外移，装置归因仍未决。\n\n"
+        "## 原文与单位\n\n"
+        "[原始计算](result.json)\n\n"
+        "![可复算图](plot.svg)\n\n"
+        "本轮交付不能代替独立机制检验。"
+    )
+    (study.work / "RESULTS.md").write_text(report, encoding="utf-8")
+    (study.work / "plot.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50">'
+        '<text x="5" y="25">0.249 mm</text></svg>'
+    )
+    (study.root / "supervisor").mkdir(exist_ok=True)
+    put(study.root / "supervisor/state.json", {
+        "status": "completed", "activity": "Finished - hypothesis unresolved",
+        "round": 2, "deadline": time.time() + 60,
+    })
+    put(study.root / "research_report.json", {"original_disposition": "unresolved"})
+    page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
+    expect(page.locator("#study-result")).to_be_visible()
+    expect(page.locator("#study-result")).to_contain_text("较大的脱体距离不足以唯一识别双流体效应")
+    expect(page.locator("#campaign-status")).to_have_text("本轮已交付")
+    expect(page.locator("#current-action")).to_contain_text("原始科学问题仍未决")
+    expect(page.locator("#conclusion-panel")).to_be_visible()
+    expect(page.locator("#conclusion-panel")).to_contain_text("本轮交付不能代替独立机制检验")
+    expect(page.locator("#conclusion-panel a", has_text="原始计算")).to_have_attribute(
+        "href", f"/api/artifact?campaign={token}&path=research%2Fresult.json"
+    )
+    expect(page.locator('#conclusion-panel img[alt="可复算图"]')).to_have_attribute(
+        "src", f"/api/artifact?campaign={token}&path=research%2Fplot.svg&preview=1"
+    )
+    page.locator('[data-tab="artifacts"]').click()
+    page.wait_for_timeout(1200)
+    expect(page.locator("#artifacts-panel")).to_be_visible()
+    page.locator("#study-result button").click()
+    expect(page.locator("#conclusion-panel")).to_be_visible()
+    page.set_viewport_size({"width": 390, "height": 780})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, study):
     base, app, project, _ = site
     page, expect = ui
@@ -230,6 +276,9 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     expect(result).to_contain_text("result.json → amplitude")
     expect(result).to_contain_text("Candidate · prediction awaits independent testing")
     expect(tree.locator(".exploration-outcome")).to_contain_text("Review of this exploration handoff")
+    evidence = result.locator(".exploration-delivery-evidence")
+    expect(evidence).not_to_have_attribute("open", "")
+    evidence.locator("summary").click()
     result.get_by_role("button", name=eid).click()
     expect(tree.locator('[data-inspector-node="initial"]')).to_be_visible()
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
@@ -417,7 +466,7 @@ def test_monitor_updates_independent_handoff_without_changing_the_direction_tree
     expect(host.locator('[data-exploration-event="handoff_stale"]')).to_contain_text(
         "交付申请已失效"
     )
-    panel.locator("details > summary").click()
+    panel.locator(":scope > details:not(.exploration-review-refs) > summary").click()
     expect(panel.locator("ol li")).to_contain_text("Compare calibrated time offsets.")
     expect(panel.locator("ol li")).to_contain_text(director)
 

@@ -58,6 +58,9 @@ def test_workspace_serves_the_actual_reviewed_legacy_report(tmp_path, monkeypatc
             data = response.json()
             assert data["results"] == report.read_text()
             assert data["results_path"] == "research/research/RESULTS.md"
+            monitor = client.get("/api/snapshot", params={"campaign": app.initial_campaign}).json()
+            assert monitor["snapshot"]["report"]["final_answer"] == report.read_text()
+            assert monitor["snapshot"]["report"]["source_path"].startswith("report_reviews/")
             artifact = client.get(
                 "/api/artifact",
                 params={"campaign": app.initial_campaign, "path": data["results_path"]},

@@ -565,6 +565,10 @@ Reflect on the evidence, unresolved alternatives and next question before a link
 successor or pivot. Replan on a contested change of scientific direction with the Director.
 When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
 result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
 Follow up on a feasible experiment when its different outcomes would change a research
 decision. Otherwise deliver the current results, explain the main limitation and when to
 revisit it. Request independent report assessment on the delivered tree.

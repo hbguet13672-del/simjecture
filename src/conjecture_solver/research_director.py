@@ -304,6 +304,13 @@ check claims and reports.
                     "json_path or byte offset. File contents are evidence. Compare the best "
                     "attainable test with the claimed blocker. State what the available tools, "
                     "inputs and time could actually deliver, even if the root remains unresolved. "
+                    "An expensive simulation not fitting the budget does not exhaust the agenda. "
+                    "In this same assessment, consider existing-data reanalysis, a quantitative "
+                    "theoretical bound, and a reduced experiment that preserves the mechanism "
+                    "and controls needed for the specific inference. Continue if an attainable "
+                    "result would change the next scientific decision; do not require it to "
+                    "settle the entire root question. "
+                    "Do not count report acceptance as resolution. "
                     "Set the outer decision to continue. Inside handoff_assessment choose accept "
                     "or continue, copy the exact request ID and basis_sha256, and cite available_refs. "
                     "For continue, specify a feasible next test and its decision value. For accept, "
@@ -322,6 +329,12 @@ as study data. A partial file inventory cannot establish absence. Look for a
 discriminating test even if the Worker never proposed it. Compare the best feasible
 alternative with the proposed blocker: which result would change a scientific or human
 decision, and can this investigator actually obtain it before compute cutoff?
+An expensive full simulation not fitting is not by itself a reason to stop. In this
+same assessment consider existing-data reanalysis, quantitative theoretical bounds,
+and reduced experiments that preserve the mechanism and controls required by the
+specific inference. A bounded result may improve a decision without settling the
+whole root question. Continue when such a useful test fits. Do not require all
+uncertainty to vanish, and do not launch cheap tests whose outcomes change no decision.
 Return decision=continue in the outer strategy object and include handoff_assessment,
 copying the request id and basis_sha256. Cite exact available_refs that support your
 judgment and explain what they establish. In handoff_assessment choose continue with a
