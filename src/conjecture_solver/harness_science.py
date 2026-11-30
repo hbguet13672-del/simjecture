@@ -136,9 +136,28 @@ def register_inputs(service, store, records):
     return result
 
 
-def derived_helper_sources(service):
-    """Helper analyses are attributed handoffs, not primary scientific observations."""
-    return {r["destination"] for r in service._all("helper_imports") if r.get("destination")}
+def derived_helper_sources(service, names=()):
+    """Handoffs and copied host decisions are derived context, never primary observations."""
+    derived = {r["destination"] for r in service._all("helper_imports") if r.get("destination")}
+    for name in names:
+        if Path(name).suffix.lower() != ".json":
+            continue
+        try:
+            path = service.work / name
+            if path.stat().st_size > 262144:
+                continue
+            document = json.loads(source_text(service, name))
+        except (OSError, ValueError, UnicodeError):
+            continue
+        rows = document if isinstance(document, list) else [document]
+        if rows and all(
+            isinstance(row, dict) and str(row.get("id", "")).startswith("director_")
+            and row.get("decision") in {"continue", "replan", "finish"}
+            and row.get("authority")
+            for row in rows
+        ):
+            derived.add(name)
+    return derived
 
 
 def raw_inputs(service, store=None):
@@ -147,7 +166,9 @@ def raw_inputs(service, store=None):
 
         store = Journal(service, getattr(service, "lane", "active")).snapshot("cognition")[1]
     observations, constraints = [], []
-    derived = derived_helper_sources(service)
+    derived = derived_helper_sources(
+        service, {row["source"] for row in store.get("scientific_inputs", {}).values()}
+    )
     for row in store.get("scientific_inputs", {}).values():
         if row["source"] in derived:
             continue

@@ -992,3 +992,18 @@ def test_runtime_recovery_archives_old_failure_instead_of_presenting_it_as_new(t
     state = json.loads(view["messages"][1]["content"].split("\n", 1)[1])
     assert "not a new failed call" in state["runtime_recovery"]
     assert json.loads((service.work / state["history_archive"]["path"]).read_text()) == messages
+
+
+def test_copied_director_snapshot_is_context_and_never_a_primary_observation(tmp_path):
+    from conjecture_solver.harness_science import derived_helper_sources
+
+    service = study(tmp_path, visibility="active")
+    source = service.work / "current.json"
+    source.write_text(json.dumps([dict(
+        id="director_fixture", decision="replan", authority="Independent strategic oversight",
+        rationale="An unreviewed interpretation, not a measurement",
+    )]))
+    assert "current.json" in derived_helper_sources(service, ["current.json"])
+    flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
+    flow.observe_source(source)
+    assert "current.json" not in flow.sources

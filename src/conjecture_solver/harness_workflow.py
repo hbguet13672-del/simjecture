@@ -294,7 +294,7 @@ class ScientificWorkflow:
             return
         from .harness_science import derived_helper_sources
 
-        if name in derived_helper_sources(self.service):
+        if name in derived_helper_sources(self.service, [name]):
             return
         # Generated conclusions, code, guides and summaries are not raw observations.
         if path.name.casefold() in {
@@ -338,7 +338,7 @@ class ScientificWorkflow:
             self.sources.add("operator_protocol")
         from .harness_science import derived_helper_sources
 
-        derived = derived_helper_sources(self.service)
+        derived = derived_helper_sources(self.service, self.sources)
         processed = 0
         for name in sorted(self.sources, key=lambda n: (n.startswith("literature/"), n)):
             if name in derived:
@@ -732,6 +732,11 @@ class ScientificWorkflow:
             )
         bundle_type = MacroPortfolio if macro else Portfolio
         source_names = set(self._state().get("observed_sources", {}))
+        from .harness_science import derived_helper_sources
+
+        # A copied status/Director snapshot can change on every retry without
+        # changing scientific source evidence. It cannot invalidate a proposal.
+        source_names -= derived_helper_sources(self.service, source_names)
         if self.service.manifest.get("operator_protocol"):
             source_names.add("operator_protocol")
         basis = _key([
