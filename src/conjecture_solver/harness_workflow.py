@@ -125,6 +125,20 @@ class FullEvidenceReunion(TasteModel):
     contradictions: list[Text] = Field(default_factory=list, max_length=24)
 
 
+class GoalBoundDirection(Direction):
+    subproblem: Identifier
+    hypothesis_ids: list[Identifier] = Field(min_length=1, max_length=64)
+    scope_refs: list[Identifier] = Field(min_length=1, max_length=64)
+
+
+class GoalReunitedProposal(ReunitedProposal):
+    direction: GoalBoundDirection | None = None
+
+
+class GoalEvidenceReunion(FullEvidenceReunion):
+    proposals: list[GoalReunitedProposal] = Field(min_length=1, max_length=8)
+
+
 def _key(obj):
     from .research_harness import digest
 
@@ -1431,6 +1445,10 @@ class ScientificWorkflow:
                 proposals.append(
                     dict(helper=record["id"], view=record["ideation_view"], texts=texts)
                 )
+            macro_tree = (
+                self._research_tree(self.service.explore("tree"))
+                if self.service.manifest.get("free_exploration") else None
+            )
             verdict = self._request(
                 "Reunite independent ideation using the restored full scientific evidence. "
                 "Review EVERY helper proposal against original observations, physical constraints, "
@@ -1439,8 +1457,13 @@ class ScientificWorkflow:
                 "defects, or reject it with reasons. A retained idea must supply a fresh "
                 "executable Direction under the original research goal, citing only existing "
                 "evidence and respecting Director authority for contested pivots. This is strong "
-                "Worker judgment before execution, never independent scientific acceptance.",
-                FullEvidenceReunion,
+                "Worker judgment before execution, never independent scientific acceptance. "
+                "When macro_tree is present, bind every retained Direction to an actual active "
+                "leaf subproblem, its frozen hypothesis_ids and scope_refs. Respect the branch "
+                "allowances and exact existing scientific meanings. If the idea requires a "
+                "different decomposition, reject immediate execution and explain the reframe "
+                "for the Director; never invent a macro assignment to force admission.",
+                GoalEvidenceReunion if macro_tree else FullEvidenceReunion,
                 dict(
                     request=request,
                     proposals=proposals,
@@ -1448,28 +1471,50 @@ class ScientificWorkflow:
                     primary_sources=sources,
                     current_scientific_state=self.service.recovery_brief(max_bytes=64000),
                     original_protocol=self.service.manifest.get("operator_protocol"),
+                    **({"macro_tree": macro_tree} if macro_tree else {}),
                 ),
             )
-            if verdict.request != request["id"] or {p.helper for p in verdict.proposals} != set(
-                request["tasks"]
-            ):
-                raise ValueError("Reunion must review every helper from this exact request")
-            retained = [p.direction for p in verdict.proposals if p.decision in {"adopt", "revise"}]
-            if any(d is None for d in retained):
-                raise ValueError("A retained independent idea needs a concrete reviewed direction")
-            if retained:
+            self._record_reunion(verdict)
+
+    def _record_reunion(self, verdict):
+        """Persist a real strong-model review even when its proposed branches need a reframe."""
+        request = self.service._read("help_requests", verdict.request)
+        if verdict.request in self._state().get("reunions", {}):
+            return
+        if not request.get("independent_ideas") or request["status"] != "resolved":
+            raise ValueError("Reunion requires a resolved independent ideation request")
+        if verdict.request != request["id"] or {p.helper for p in verdict.proposals} != set(
+            request["tasks"]
+        ):
+            raise ValueError("Reunion must review every helper from this exact request")
+        retained = [p.direction for p in verdict.proposals if p.decision in {"adopt", "revise"}]
+        if any(d is None for d in retained):
+            raise ValueError("A retained independent idea needs a concrete reviewed direction")
+        admission = dict(status="no_retained_directions", directions=[])
+        if retained:
+            try:
                 self.service.explore(
                     "propose", {"directions": [d.model_dump(mode="json") for d in retained]}
                 )
-            frozen_verdict = verdict.model_dump(mode="json")
-            request_id = request["id"]
-            self._save(
-                "ideation.full_evidence_reunion",
-                {"request": request_id},
-                lambda s, v=frozen_verdict, rid=request_id: s.setdefault("reunions", {}).update(
-                    {rid: v}
-                ),
-            )
+                admission = dict(status="admitted", directions=[d.id for d in retained])
+            except ValueError as error:
+                # Proposal admission still enforces scope, hypotheses and widening.
+                # A suggestion that cannot enter the tree must not poison every
+                # later select/run action or spend another paid review on each retry.
+                admission = dict(
+                    status="deferred", directions=[], reason=str(error),
+                    next_action="Bind a fresh in-scope proposal or ask the Director to reframe; continue valid existing branches.",
+                )
+                self.emit("scientific_workflow_deferred", phase="ideation_admission", **admission)
+        frozen_verdict = dict(verdict.model_dump(mode="json"), admission=admission)
+        request_id = request["id"]
+        self._save(
+            "ideation.full_evidence_reunion",
+            {"request": request_id},
+            lambda s, v=frozen_verdict, rid=request_id: s.setdefault("reunions", {}).update(
+                {rid: v}
+            ),
+        )
 
     def _automatic_memory(self):
         from .research_harness import Journal

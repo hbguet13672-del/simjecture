@@ -3,6 +3,8 @@
 import json
 import time
 
+import pytest
+
 from conjecture_solver.autonomous_exploration import Direction
 from conjecture_solver.harness_workflow import ScientificWorkflow
 from conjecture_solver.research_finalization import ReportAssessment
@@ -33,6 +35,77 @@ def combined_study(tmp_path):
     put(service.root / "research.json", {**service.manifest, "director_policy": {"enabled": True}})
     service.freeze_protocol("Physical constraint: preserve the periodic domain and controls")
     return service
+
+
+@pytest.mark.parametrize("fits_macro", [True, False])
+def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_path, fits_macro):
+    from tests.test_research_helpers import assignment, request, result
+
+    service = ResearchService.create(
+        tmp_path / "reunion", "Distinguish transport mechanisms",
+        completion_policy="explore", wall_seconds=360,
+        execution_backend="process-cooperative",
+        free_exploration={"hypothesis_scope": {"transport": "Periodic diffusion and damping"}},
+        scientific_taste={"extensions": {"isolation": "active", "visibility": "active"}},
+    )
+    put(service.root / "research.json", {**service.manifest, "director_policy": {"enabled": True}})
+    service.freeze_protocol("Physical constraint: preserve the periodic domain")
+    (service.work / "calc.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    initialize(service)
+    service.explore("propose", {"directions": [proposal("existing"), proposal(
+        "limit", "limits",
+        question="When do finite boundaries change the inferred decay?",
+        mechanism="Changing domain topology separates boundary effects from local transport",
+        observable="Amplitude sensitivity to domain topology",
+        test="Compare two domain topologies at fixed diffusivity and physical time",
+    )]})
+    item = request(service, independent_ideas=True)
+    ids = service.assign_helpers(
+        [assignment(item["id"], name) for name in ["full.txt", "raw.txt"]], [], director="fixture"
+    )
+    for identifier in ids:
+        result(service, identifier)
+    service.help_status(item["id"])
+    reviewed = []
+
+    def decide(task, schema, data):
+        if schema["title"] == "ScientificInputs":
+            return {"records": []}
+        assert schema["title"] == "GoalEvidenceReunion"
+        assert data["macro_tree"]["free_exploration"]["decomposition"]["revision"] == 1
+        reviewed.append(data)
+        retained = proposal(
+            "independent", "spatial" if fits_macro else "nonexistent_leaf",
+            question="Does a second spatial harmonic separate the two mechanisms?",
+            mechanism="Compare two registered Fourier modes under identical transport",
+            test="Measure relative second-mode decay in the same periodic domain",
+            observable="Relative Fourier-mode amplitude",
+        )
+        return dict(request=item["id"], proposals=[
+            dict(helper=ids[0], decision="revise", direction=retained,
+                 rationale="Retain a distinct spatial discriminator with explicit controls"),
+            dict(helper=ids[1], decision="reject",
+                 rationale="This proposal lacks a distinct executable discriminator"),
+        ])
+
+    flow = ScientificWorkflow(service, decide, time.time() + 60)
+    flow.settle()
+    flow.settle()
+    admission = flow._state()["reunions"][item["id"]]["admission"]
+    assert admission["status"] == ("admitted" if fits_macro else "deferred")
+    assert len(reviewed) == 1
+    assert ("independent" in service.explore()["free_exploration"]["assignments"]) == fits_macro
+    tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
+    chosen = service.explore()["recommended"]
+    json.loads(tools["research_direction"].forward("select", {"direction": chosen, "reason": "Run the existing in-scope test"}))
+    record = json.loads(tools["run_direction_probe"].forward(
+        chosen, "calc.py", [], ["result.json"], 5, stage="exploration",
+    ))
+    finish(service, record["id"])
+    assert service._read("experiments", record["id"])["status"] == "succeeded"
+    assert len(reviewed) == 1
 
 
 def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scoped(tmp_path):
