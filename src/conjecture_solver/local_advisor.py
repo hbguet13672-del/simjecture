@@ -21,10 +21,13 @@ from .advisor_observation import (
 MODEL = "Simjecture-Qwen3.5-9B-RL16-Q4_K_M"
 ENDPOINT = "http://127.0.0.1:18765"
 MAX_OUTPUT = 1024
-# On the 8 GiB local runtime a nearly full 128K prompt takes minutes to prefill.
+# On the 8 GiB local runtime even a 62K prompt exceeds the consultation's
+# time allowance once readback and generation are included. Measured prefill
+# fell below 170 token/s after 40K tokens in the six-hour bow-shock run.
 # Keep complete-input conditioning for ordinary requests; use explicit readback for
 # larger ones even when the server's physical window could hold them.
-FULL_INPUT_TOKEN_LIMIT = 65536
+FULL_INPUT_TOKEN_LIMIT = 16384
+PAGED_INPUT_TOKEN_TARGET = 8192
 REVIEW_TOOL = "examine_scientific_advice"
 
 
@@ -509,7 +512,8 @@ class WorkerAdvisor:
                     readback_control="constrained_json_v1",
                 )
                 # Leave room for actual readback and tool-call turns, not just generation.
-                target = min(32768, max(0, (capacity - MAX_OUTPUT) // 2))
+                target = min(PAGED_INPUT_TOKEN_TARGET, max(0, (capacity - MAX_OUTPUT) // 2))
+                record["initial_page_token_target"] = target
                 byte_budget = min(98304, max(2048, target * 3))
                 while True:
                     packet = archive.packet(byte_budget, boundary)

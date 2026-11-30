@@ -242,7 +242,7 @@ def test_paging_reads_original_counterevidence_and_preserves_worker_request(
             value = {"prompt": "complete"}
         elif req.selector == "/tokenize":
             value = {"tokens": [1] * (
-                (70000 if over_limit == "latency" else 3500)
+                (62000 if over_limit == "latency" else 3500)
                 if over_limit and len(renders) == 1 else 100)}
         else:
             chat = json.loads(req.data)
@@ -289,7 +289,7 @@ def test_paging_reads_original_counterevidence_and_preserves_worker_request(
         saved = json.loads((work / events[0]["complete_request_path"]).read_text())
         assert saved["input"] == original["messages"] and saved["tools"] == original["tools"]
         assert events[0]["original_prompt_tokens_preflight"] == (
-            70000 if over_limit == "latency" else 3500)
+            62000 if over_limit == "latency" else 3500)
         assert events[0]["paging_trigger"] == (
             "local_prefill_time_budget" if over_limit == "latency" else "physical_context_limit")
         assert events[0]["executor_request_sha256"] == hashlib.sha256(
