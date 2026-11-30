@@ -362,6 +362,9 @@ def test_source_extraction_resumes_completed_pages_and_ignores_unread_downloads(
         flow.prepare_inputs()
     checkpoint = flow._state()["input_sources"]["paper.txt"]
     assert 0 < checkpoint["offset"] < len(original) and not checkpoint["complete"]
+    # A new Worker process must retain the observed-source queue as well as
+    # completed page offsets; rereading every input after a checkpoint is wasteful.
+    flow = ScientificWorkflow(s, extract, time.time() + 60)
     flow.prepare_inputs()
     pages = [d for d in successful if d["source"] == "paper.txt"]
     assert "".join(d["text"] for d in pages) == original

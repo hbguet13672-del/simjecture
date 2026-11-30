@@ -173,7 +173,7 @@ class ScientificWorkflow:
         self.modules = {k for k, v in self.config.extensions.items() if v == "active"}
         self.enabled = bool(self.modules or self.config.mode == "active")
         self.busy = False
-        self.sources = set()
+        self.sources = set(self._state().get("observed_sources", {}))
         self.last_stage = None
         self.rebased = False
         self.history_anchor = None
@@ -304,7 +304,12 @@ class ScientificWorkflow:
         if any(name in row.get("outputs", []) for row in self.service._all("experiments")):
             # Computed outputs enter via their receipts rather than as primary observations.
             return
-        self.sources.add(name)
+        if name not in self.sources:
+            self.sources.add(name)
+            self._save(
+                "source.observed", {"source": name},
+                lambda store: store.setdefault("observed_sources", {}).update({name: True}),
+            )
 
     def observe_call(self, arguments):
         if isinstance(arguments, dict):
@@ -318,6 +323,7 @@ class ScientificWorkflow:
     def prepare_inputs(self):
         if not self.modules.intersection({"context", "isolation", "visibility", "progress"}):
             return
+        self.sources.update(self._state().get("observed_sources", {}))
         # Downloads alone do not make every paper a prerequisite to the current
         # decision. Read sources enter through observe_source; SciMON separately
         # retrieves its literature. Preserve the full files without forcing a
