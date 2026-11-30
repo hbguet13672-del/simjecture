@@ -444,6 +444,7 @@ class AgentSupervisor:
             stream_offset = 0
             pending_line = ""
             handoff_since = None
+            native_batch_active = False
             try:
                 while child.poll() is None:
                     if not judge:
@@ -464,6 +465,10 @@ class AgentSupervisor:
                                 event = json.loads(line)
                             except ValueError:
                                 continue
+                            if event.get("type") == "tool_batch_started":
+                                native_batch_active = True
+                            elif event.get("type") == "tool_batch_finished":
+                                native_batch_active = False
                             item = event.get("item", {})
                             kind = item.get("type")
                             if not judge and kind in {
@@ -498,7 +503,15 @@ class AgentSupervisor:
                         not judge and getattr(self, "worker_checkpoint_requested", lambda: False)()
                     )
                     handoff_since = (handoff_since or time.monotonic()) if handoff else None
-                    handoff = handoff_since is not None and time.monotonic() - handoff_since >= 2
+                    handoff = (
+                        handoff_since is not None
+                        and time.monotonic() - handoff_since >= 2
+                        and not native_batch_active
+                    )
+                    # Research replan/review and periodic checkpoints are soft
+                    # boundaries. Preserve a running structured workflow and its
+                    # durable tool result. User controls and deadlines remain hard.
+                    slice_due = time.monotonic() >= slice_limit and not native_batch_active
                     call_expired = (
                         getattr(self, "launch_deadline", None) is not None
                         and time.time() >= self.launch_deadline
@@ -508,7 +521,8 @@ class AgentSupervisor:
                         or steering_due
                         or handoff
                         or call_expired
-                        or time.monotonic() >= min(limit, slice_limit)
+                        or time.monotonic() >= limit
+                        or slice_due
                     ):
                         turn_timed_out = boundary is None and not steering_due
                         interruption_reason = (
@@ -521,7 +535,7 @@ class AgentSupervisor:
                             else "absolute_call_boundary"
                             if call_expired
                             else "host_checkpoint"
-                            if time.monotonic() >= slice_limit
+                            if slice_due
                             else "inactivity"
                             if self.workflow == "frontier"
                             else "turn_allowance"

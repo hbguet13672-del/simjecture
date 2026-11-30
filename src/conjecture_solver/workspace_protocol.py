@@ -258,6 +258,9 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
                         ],
                     ]
                     return
+            from .workspace_agent import emit
+
+            emit("tool_batch_started", call_ids=[c["id"] for c in calls])
             outputs = {}
             try:
                 for event in super().process_tool_calls(chat_message, memory_step):
@@ -288,6 +291,7 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
                             for call in calls
                         ],
                     ]
+                emit("tool_batch_finished", call_ids=[c["id"] for c in calls])
 
         def provide_final_answer(self, task):
             if not checkpoint:

@@ -624,3 +624,37 @@ def test_review_handoff_records_effective_status_and_unknown_native_usage(tmp_pa
     assert receipt["interruption_reason"] == "review_handoff"
     assert receipt["usage"] is None and receipt["missing_usage"]
     assert supervisor.state["usage_unreported_threads"] == {"synthetic-thread": "worker"}
+
+
+def test_director_handoff_waits_for_current_native_tool_batch(tmp_path, monkeypatch):
+    import sys
+
+    root = tmp_path / "campaign"
+    root.mkdir()
+    completed = tmp_path / "tool-completed.txt"
+    fake = tmp_path / "fake-codex-tool"
+    fake.write_text(
+        f"#!{sys.executable}\n"
+        "import json, signal, sys, time\n"
+        "from pathlib import Path\n"
+        "signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))\n"
+        "print(json.dumps({'type':'tool_batch_started','call_ids':['calc']}),flush=True)\n"
+        "time.sleep(3)\n"
+        f"Path({str(completed)!r}).write_text('Durable result survived the replan')\n"
+        "print(json.dumps({'type':'tool_batch_finished','call_ids':['calc']}),flush=True)\n"
+        "while True: time.sleep(0.1)\n"
+    )
+    fake.chmod(0o700)
+    args = argparse.Namespace(
+        campaign=root, state_dir=tmp_path / "supervisor", wall_seconds=30, turn_seconds=20,
+        executable=str(fake), backend="codex", model="synthetic", judge_model="synthetic",
+        workflow="frontier",
+    )
+    supervisor = AgentSupervisor(args)
+    monkeypatch.setattr(supervisor, "worker_checkpoint_requested", lambda: True, raising=False)
+    directory = supervisor.directory / "turn-00001"
+    directory.mkdir()
+    assert supervisor.launch(directory, "Replan at a natural action boundary") == 124
+    assert completed.read_text() == "Durable result survived the replan"
+    receipt = json.loads((directory / "usage.json").read_text())
+    assert receipt["interruption_reason"] == "review_handoff"
