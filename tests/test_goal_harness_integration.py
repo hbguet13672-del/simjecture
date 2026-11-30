@@ -108,7 +108,10 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
     assert len(reviewed) == 1
 
 
-def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scoped(tmp_path):
+@pytest.mark.parametrize("ledger_prediction_ids", [False, True])
+def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scoped(
+    tmp_path, ledger_prediction_ids,
+):
     service = combined_study(tmp_path)
     initialize(service)
     first = proposal("amplitude")
@@ -130,6 +133,13 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
                 k: data["requested"][k] for k in Direction.model_fields if k in data["requested"]
             }
             bundle = portfolio(requested)
+            if ledger_prediction_ids:
+                problem = data["macro_contract"]["problem"]
+                for design in bundle["designs"]:
+                    for p in design["direction"]["predictions"]:
+                        p["mechanism"] = ScientificWorkflow._macro_mechanism_id(
+                            problem, p["mechanism"]
+                        )
             leaf = data["macro_contract"]["problem"]["id"]
             if data["macro_contract"]["new_branch_capacity"] == 0:
                 siblings = data["macro_contract"]["existing_siblings"]
@@ -365,3 +375,40 @@ def test_novelty_revision_replaces_an_unexecuted_widening_slot_and_retains_histo
     assert old["superseded_by"] in tree["free_exploration"]["assignments"]
     assert tree["free_exploration"]["budget"]["directions"] == 4
     assert tree["free_exploration"]["statistics"] == {}
+
+
+def test_completed_candidate_generation_survives_host_retry_without_another_model_call(
+    tmp_path, monkeypatch,
+):
+    service = combined_study(tmp_path)
+    initialize(service)
+    first = proposal("amplitude")
+    service.explore("propose", {"directions": [first, proposal(
+        "limits_test", "limits", question="When does a boundary limit matter?",
+        mechanism="Finite boundaries perturb local decay", test="Compare boundary residuals",
+    )]})
+    generated = []
+
+    def decide(task, schema, data):
+        if schema["title"] == "ScientificInputs":
+            return {"records": []}
+        assert schema["title"] == "MacroPortfolio"
+        generated.append(data)
+        bundle = portfolio(first)
+        bundle["designs"][1]["direction"].update(
+            subproblem="spatial", scope_refs=first["scope_refs"],
+            hypothesis_ids=first["hypothesis_ids"],
+        )
+        return bundle
+
+    flow = ScientificWorkflow(service, decide, time.time() + 90)
+    monkeypatch.setattr(flow, "_bind_macro_portfolio", lambda *a: (_ for _ in ()).throw(
+        RuntimeError("Host transfer interrupted after candidate generation")
+    ))
+    with pytest.raises(RuntimeError, match="Host transfer interrupted"):
+        flow.prepare_selection("amplitude")
+    recovered = ScientificWorkflow(service, decide, time.time() + 90)
+    prepared = recovered.prepare_selection("amplitude")
+    assert prepared["newly_prepared"]
+    assert len(generated) == 1
+    assert len(prepared["candidates"]) == 2

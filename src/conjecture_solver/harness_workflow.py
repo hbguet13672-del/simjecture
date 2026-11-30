@@ -728,31 +728,59 @@ class ScientificWorkflow:
                 .get("reactivations", {})
                 .values()
             )
-        bundle = self._request(
-            "Before choosing the next substantive experiment, construct 2-4 genuinely different "
-            "candidate experiments for the SAME scientific uncertainty. Register the original "
-            "core question as P0 if absent, and meaningful competing mechanisms with different "
-            "predictions, conditions, controls and downstream decisions. Include the requested "
-            "direction unchanged in its question/mechanism/test/observable/parent, and fill its "
-            "prospective metrics, units and rival prediction matrix. Alternatives must differ in "
-            "scientific method or mechanism discrimination, not random parameters. Reuse existing "
-            "issue/mechanism IDs only with their exact meanings. No implementation files are "
-            "required yet. Scientific scores and time are forecasts with reasons, not calibrated "
-            "probabilities. Every design targets the same issue_id. Respect operator intervention "
-            "and Director authority for contested pivots. "
-            "When macro_contract is present, every candidate must stay within its active leaf, "
-            "hypothesis_ids and scope_refs. Reuse available existing sibling direction IDs and "
-            "their exact scientific meanings before proposing new branches; never exceed the "
-            "remaining progressive-widening capacity. Tested siblings can be historical "
-            "comparators with their frozen predictions, never proposals to rerun them. Only "
-            "an MCTS-eligible candidate may execute. If a leaf has one registered hypothesis, "
-            "compare distinct tests of it without inventing additional frozen hypotheses. "
-            "Include a relevant reactivated historical "
-            "idea when changed conditions now make it useful; reactivation permits a new test, "
-            "never inherited scientific approval. Choose a direction and explain the choice.",
-            MacroPortfolio if macro else Portfolio,
-            data,
-        )
+        bundle_type = MacroPortfolio if macro else Portfolio
+        source_names = set(self._state().get("observed_sources", {}))
+        if self.service.manifest.get("operator_protocol"):
+            source_names.add("operator_protocol")
+        basis = _key([
+            {k: requested[k] for k in (
+                "id", "question", "mechanism", "test", "observable", "parent"
+            )},
+            {k: macro[k] for k in ("problem", "revision")} if macro else None,
+            self.service._all("experiments"), self.service._all("reviews"),
+            {name: _key(source_text(self.service, name)) for name in sorted(source_names)},
+        ])
+        draft = self._state().get("portfolio_drafts", {}).get(requested_id)
+        if draft and draft["basis"] == basis:
+            bundle = bundle_type.model_validate(draft["result"])
+        else:
+            bundle = self._request(
+                "Before choosing the next substantive experiment, construct 2-4 genuinely "
+                "different "
+                "candidate experiments for the SAME scientific uncertainty. Register the original "
+                "core question as P0 if absent, and meaningful competing mechanisms with different "
+                "predictions, conditions, controls and downstream decisions. Include the requested "
+                "direction unchanged in its question/mechanism/test/observable/parent, and "
+                "fill its "
+                "prospective metrics, units and rival prediction matrix. Alternatives must "
+                "differ in "
+                "scientific method or mechanism discrimination, not random parameters. Reuse "
+                "existing "
+                "issue/mechanism IDs only with their exact meanings. No implementation files are "
+                "required yet. Scientific scores and time are forecasts with reasons, not "
+                "calibrated "
+                "probabilities. Every design targets the same issue_id. Respect operator "
+                "intervention "
+                "and Director authority for contested pivots. "
+                "When macro_contract is present, every candidate must stay within its active leaf, "
+                "hypothesis_ids and scope_refs. Reuse available existing sibling direction IDs and "
+                "their exact scientific meanings before proposing new branches; never exceed the "
+                "remaining progressive-widening capacity. Tested siblings can be historical "
+                "comparators with their frozen predictions, never proposals to rerun them. Only "
+                "an MCTS-eligible candidate may execute. If a leaf has one registered hypothesis, "
+                "compare distinct tests of it without inventing additional frozen hypotheses. "
+                "Include a relevant reactivated historical "
+                "idea when changed conditions now make it useful; reactivation permits a new test, "
+                "never inherited scientific approval. Choose a direction and explain the choice.",
+                bundle_type,
+                data,
+            )
+            self._save(
+                "decision.portfolio_draft", {"direction": requested_id, "basis": basis},
+                lambda store: store.setdefault("portfolio_drafts", {}).update({requested_id: dict(
+                    basis=basis, result=bundle.model_dump(mode="json"),
+                )}),
+            )
         target_design = next(d for d in bundle.designs if d.direction.id == requested_id)
         for field in ("question", "mechanism", "test", "observable", "parent"):
             if getattr(target_design.direction, field) != requested[field]:
@@ -973,6 +1001,16 @@ class ScientificWorkflow:
         """Use macro hypotheses as the scientific identities across both planning interfaces."""
         problem = macro["problem"]
         allowed = {h["id"]: h for h in problem["hypotheses"]}
+        # The tree and ledger expose two deterministic IDs for the same frozen
+        # hypothesis. Translate exact host-derived aliases before scope checks;
+        # unknown/new hypotheses remain rejected and the raw model result is kept.
+        aliases = {self._macro_mechanism_id(problem, hid): hid for hid in allowed}
+        for design in bundle.designs:
+            design.direction.hypothesis_ids = [
+                aliases.get(hid, hid) for hid in design.direction.hypothesis_ids
+            ]
+            for prediction in design.direction.predictions:
+                prediction.mechanism = aliases.get(prediction.mechanism, prediction.mechanism)
         existing = {n["id"]: n for n in tree["nodes"]}
         new = [d for d in bundle.designs if d.direction.id not in existing]
         if len(new) > macro["new_branch_capacity"]:
