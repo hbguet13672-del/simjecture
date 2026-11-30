@@ -9,6 +9,7 @@ separately from the immutable experimental/claim-review records.
 from __future__ import annotations
 
 import math
+import re
 import time
 from collections import defaultdict
 from typing import Annotated, Literal
@@ -840,8 +841,21 @@ def before_select(service, state, spec, ranking):
         return
     recommended = next((r["direction"] for r in ranking if r["eligible"]), None)
     if spec.direction is not None and spec.direction != recommended:
+        node = state["directions"].get(spec.direction)
+        if node and spec.director_ref:
+            record = service._read("director", spec.director_ref)
+            if (record.get("decision") == "replan"
+                    and record.get("created_at", 0) >= node["proposed_at"]
+                    and spec.direction in re.findall(
+                        r"[a-z][a-z0-9_-]*",
+                        record.get("rationale", "") + " " + record.get("next_action", ""),
+                    )):
+                # MCTS is scheduling advice. A current independent Director
+                # retains its existing authority to choose another eligible test.
+                return
         raise ValueError(
-            "Use the MCTS recommended branch; revise the evidence-linked assessment first"
+            "Use the MCTS recommended branch, a current Director replan naming this "
+            "direction, or revise the evidence-linked assessment first"
         )
 
 

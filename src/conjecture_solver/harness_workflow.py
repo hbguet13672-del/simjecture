@@ -643,13 +643,24 @@ class ScientificWorkflow:
             result = None
         raise TimeoutError("Novelty optimization retained its partial journal at the deadline")
 
+    def _prepare_selection_inputs(self, requested_id):
+        # A retry of the same prospective decision is not a new occasion to
+        # serially extract another source page before retrying the failed step.
+        if requested_id in self._state().get("selection_inputs_prepared", {}):
+            return
+        self.prepare_inputs(max_pages=1)
+        self._save(
+            "selection.inputs_prepared", {"direction": requested_id},
+            lambda s: s.setdefault("selection_inputs_prepared", {}).update({requested_id: True}),
+        )
+
     def prepare_selection(self, requested_id):
         tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
         if requested.get("plan"):
             return None
         if not self.config.search or self.config.mode != "active":
-            self.prepare_inputs(max_pages=1)
+            self._prepare_selection_inputs(requested_id)
             self.settle()
             if self._state().get("outcomes"):
                 self.compare_strategy()
@@ -688,7 +699,7 @@ class ScientificWorkflow:
         # A new decision incrementally updates its source index. Selecting an
         # already frozen portfolio/plan must not wait for another full document
         # extraction. Full raw-view preparation remains available before help.
-        self.prepare_inputs(max_pages=1)
+        self._prepare_selection_inputs(requested_id)
         self.settle()
         if self._state().get("outcomes"):
             self.compare_strategy()
@@ -1765,6 +1776,15 @@ class ScientificWorkflow:
             tree = self.service.explore("tree")
             chosen = inputs.get("direction") or tree.get("recommended")
             if chosen:
+                if self.service.manifest.get("free_exploration"):
+                    from . import goal_exploration
+                    from .autonomous_exploration import Select
+                    from .research_harness import Journal
+
+                    state = Journal(self.service, "active").snapshot("autonomous_exploration")[1]
+                    goal_exploration.before_select(
+                        self.service, state, Select.model_validate(inputs), tree["ranking"]
+                    )
                 return self.prepare_selection(chosen)
         if action in {"reflect", "deliver"}:
             self.settle()

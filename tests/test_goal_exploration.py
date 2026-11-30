@@ -770,3 +770,29 @@ def test_auto_discovery_surprise_matches_beta_belief_shift_rule():
     assert shifted["posterior_beta"] == [7, 5]
     assert shifted["reward"] == 1 and shifted["belief_shift"]
     assert surprisal([], [True])["reward"] == 0
+
+
+def test_current_director_can_choose_another_eligible_branch_without_changing_rewards(study):
+    initialize(study)
+    study.explore("propose", {"directions": [proposal("decay"), proposal(
+        "limits_test", "limits", mechanism="Boundary terms perturb the reference model",
+        observable="Box sensitivity", test="Probe the grid boundary residual",
+    )]})
+    tree = study.explore("tree")
+    alternative = next(r["direction"] for r in tree["ranking"]
+                       if r["eligible"] and r["direction"] != tree["recommended"])
+    with pytest.raises(ValueError, match="MCTS recommended"):
+        study.explore("select", {"direction": alternative, "reason": "A preference only"})
+    (study.root / "director").mkdir(exist_ok=True)
+    put(study.root / "director/director_fixture.json", dict(
+        id="director_fixture", decision="replan", created_at=time.time(),
+        rationale="Run " + alternative + " because its implementation is ready",
+        next_action="Run the matched controlled test",
+    ))
+    selected = study.explore("select", dict(
+        direction=alternative, reason="Follow the current independent replan",
+        director_ref="director_fixture",
+    ))
+    assert selected["active"] == alternative
+    assert not selected["free_exploration"]["cross_branch_inferences"]
+    assert not selected["free_exploration"]["statistics"]

@@ -922,3 +922,26 @@ def test_contribution_schema_requires_output_path_pairs():
 
     schema = Contribution.model_json_schema()["properties"]["metrics"]["additionalProperties"]
     assert schema["minItems"] == schema["maxItems"] == 2
+
+
+def test_retry_of_same_selection_does_not_extract_another_source_page(tmp_path):
+    service = study(tmp_path, context="active", isolation="active")
+    calls = []
+
+    def extract(task, schema, data):
+        calls.append((data["source"], data["offset"]))
+        return {"records": []}
+
+    source = service.work / "paper.txt"
+    source.write_text("Unprocessed primary source.\n" * 2000)
+    flow = ScientificWorkflow(service, extract, time.time() + 60)
+    flow.observe_source(source)
+    flow._prepare_selection_inputs("same_decision")
+    after = list(calls)
+    recovered = ScientificWorkflow(service, extract, time.time() + 60)
+    recovered._prepare_selection_inputs("same_decision")
+    assert calls == after
+    assert not flow._state()["input_sources"].get("paper.txt", {}).get("complete", False)
+    # The complete queue remains available when constructing an independent raw view.
+    recovered.prepare_inputs()
+    assert recovered._state()["input_sources"]["paper.txt"]["complete"]
