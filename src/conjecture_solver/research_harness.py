@@ -266,6 +266,11 @@ def exchange_record(service, lane, payload):
                     ),
                     None,
                 )
+        elif kind in {"observation", "knowledge", "decision"}:
+            family = "workflow" if kind == "decision" else "cognition"
+            revision, store = Journal(service, lane).snapshot(family)
+            field = {"observation": "scientific_inputs", "knowledge": "knowledge_contributions", "decision": "decisions"}[kind]
+            row = store.get(field, {}).get(identity)
         else:
             raise ValueError(f"Record kind unavailable in {lane}: {kind}")
     if row is None:
@@ -284,9 +289,11 @@ def exchange_record(service, lane, payload):
 
 
 def checkpoint(service, lane="active"):
+    from .harness_harvest import memory_checkpoint
+
     modules = COGNITION.intersection(enabled(service, lane))
     if not modules:
-        return {}
+        return memory_checkpoint(service, lane)
     from .harness_progress import cognition_checkpoint
 
     source = SourceView(service, lane)
@@ -296,7 +303,9 @@ def checkpoint(service, lane="active"):
         store["host_review_key"] = report.get("director_review_key")
         return report
 
-    return transact(service, lane, "cognition", "host.checkpoint", {}, update)["data"]
+    result = transact(service, lane, "cognition", "host.checkpoint", {}, update)["data"]
+    memory_checkpoint(service, lane)
+    return result
 
 
 def brief(service, *, director=False, max_bytes=2500):
@@ -321,6 +330,11 @@ def brief(service, *, director=False, max_bytes=2500):
             body["frontier"] = director_frontier(SourceView(service, "active"), store, set(modules))
         if store.get("host_review_key") and "stagnation" in modules:
             body["director_review_key"] = store["host_review_key"]
+    if {"experience", "reactivation"}.intersection(modules):
+        memory = Journal(service, "active").snapshot("memory")[1]
+        pending = [r for r in memory.get("reactivations", {}).values() if r.get("status") == "eligible_for_retest"]
+        if pending:
+            body["reactivated_ideas"] = pending[-4:]
     return body
 
 
@@ -436,6 +450,13 @@ def guidance(config, *, director):
                 "  When granting an independent idea request assign at least two helpers "
                 "together for full-context and observation-only proposals."
             )
+    if director and "strategy" in modules:
+        text += (
+            " Include strategic_comparison in your existing verdict, with four scientifically "
+            "distinct routes, outcome-contingent issue resolution, execution and switch costs. "
+            "Give probability_lower/probability_upper for uncertain subjective forecasts. "
+            "The host computes the comparison in this same Director cycle; it adds no reviewer."
+        )
     return text + "\n"
 
 

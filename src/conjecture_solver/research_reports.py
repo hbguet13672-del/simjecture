@@ -9,7 +9,7 @@ import time
 
 class ReportService:
     def report_record_identity(self):
-        from .research_service import sha
+        from .research_service import fingerprint, sha
 
         records = {
             kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
@@ -20,14 +20,20 @@ class ReportService:
                        if n.get("measured_fields")]
         if annotations:
             records["inspected_measurements"] = [list(pair) for pair in sorted(annotations)]
+        if self.taste_config().extensions.get("progress") == "active":
+            from .research_harness import Journal
+
+            rows = Journal(self, "active").snapshot("cognition")[1].get("knowledge_contributions", {})
+            if rows:
+                records["knowledge_contributions"] = [[i, fingerprint(r)] for i, r in sorted(rows.items())]
         return records
 
     def exploration_report_current(self, packet):
         """Bind bounded completion to the delivered work, live receipts and operator guidance."""
         from .autonomous_exploration import pending_exploration_interventions
         from .research_continuation import steering
-        from .research_service import fingerprint
         from .research_finalization import execution_deadline
+        from .research_service import fingerprint
 
         identity = packet.get("record_identity", {})
         handoff = self.exploration_handoff_digest()
@@ -226,6 +232,14 @@ class ReportService:
         measurements = self.recorded_measurements()
         if measurements:
             identity["recorded_measurements_sha256"] = fingerprint(measurements)
+        contributions = []
+        if self.taste_config().extensions.get("progress") == "active":
+            from .research_harness import Journal
+
+            cognition = Journal(self, "active").snapshot("cognition")[1]
+            contributions = list(cognition.get("knowledge_contributions", {}).values())
+            if contributions:
+                identity["knowledge_contributions_sha256"] = fingerprint(contributions)
         identifier = fingerprint(identity)
         directory = self.root / "report_reviews" / identifier
         packet = dict(
@@ -243,6 +257,8 @@ class ReportService:
         )
         if measurements:
             packet["recorded_measurements"] = measurements
+        if contributions:
+            packet["knowledge_contributions"] = contributions
         with self.lock():
             directory.mkdir(parents=True, exist_ok=True)
             if (directory / "packet.json").exists():

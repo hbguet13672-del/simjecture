@@ -37,11 +37,17 @@ class Scenario(TasteModel):
     outcome: Text
     probability: Unit
     resolves: list[Identifier] = Field(max_length=32)
+    probability_lower: Unit | None = None
+    probability_upper: Unit | None = None
 
     @model_validator(mode="after")
     def unique_issues(self):
         if len(set(self.resolves)) != len(self.resolves):
             raise ValueError("Duplicate resolved issue in one outcome")
+        lo = self.probability if self.probability_lower is None else self.probability_lower
+        hi = self.probability if self.probability_upper is None else self.probability_upper
+        if not lo <= self.probability <= hi:
+            raise ValueError("Forecast probability must lie within its uncertainty interval")
         return self
 
 
@@ -59,6 +65,9 @@ class Route(TasteModel):
             raise ValueError("Outcome probabilities must sum to one")
         if len({s.outcome.casefold() for s in self.scenarios}) != len(self.scenarios):
             raise ValueError("Duplicated outcome in route distribution")
+        if (sum(s.probability if s.probability_lower is None else s.probability_lower for s in self.scenarios) > 1 + 1e-9
+                or sum(s.probability if s.probability_upper is None else s.probability_upper for s in self.scenarios) < 1 - 1e-9):
+            raise ValueError("Probability intervals must contain a normalized distribution")
         return self
 
 
@@ -270,8 +279,8 @@ def _predictions(service, taste, receipts):
             if search:
                 candidate = next(c for c in search["candidates"] if c["candidate_id"] == search["selected"])
                 if (receipt["binding"] == search["bindings"][search["selected"]]
-                        and receipt.get("stage", "evidence") == candidate["execution"]["stage"]
-                        and receipt.get("method") == candidate["execution"]["method"]):
+                        and receipt.get("stage", "evidence") == (candidate["execution"] or search.get("admitted_execution", {})).get("stage", "evidence")
+                        and receipt.get("method") == (candidate["execution"] or search.get("admitted_execution", {})).get("method")):
                     predictions = candidate["predictions"]
                 else:
                     predictions = []
@@ -458,9 +467,23 @@ def _knowledge_state(service, store):
     verified = _frontier(taste, approvals)
     observations, splits, problems = _predictions(service, taste, receipts)
     errors.update(problems)
-    signature = key([sorted(verified), sorted(splits)])
+    from .harness_science import contribution_projection
+
+    scoped, provisional, invalid = contribution_projection(service, store)
+    errors.update(invalid)
+    # Scoped inferences keep their own authority; they do not approve the root.
+    identities = sorted({r["semantic_identity"] for r in scoped.values()})
+    signature = key([sorted(verified), sorted(splits), identities]) if identities else key([sorted(verified), sorted(splits)])
     previous = store.get("cognitive_state")
-    epoch = _epoch(service, taste, verified, splits, reviews, receipts, previous, signature)
+    first_seen = store.setdefault("scoped_first_seen", {}) if scoped else store.get("scoped_first_seen", {})
+    scoped_frontier = {}
+    for result in scoped.values():
+        semantic = result["semantic_identity"]
+        first_seen[semantic] = min(first_seen.get(semantic, float("inf")), result["authority"]["at"])
+        scoped_frontier["knowledge/" + semantic] = dict(result, first_at=first_seen[semantic])
+    if previous and set(previous.get("scoped_knowledge", {})) - set(scoped):
+        previous = dict(previous, epoch_start=max(previous["epoch_start"], time.time()))
+    epoch = _epoch(service, taste, {**verified, **scoped_frontier}, splits, reviews, receipts, previous, signature)
     previous_facts = set(previous["verified"]) if previous else set()
     previous_splits = set(previous["splits"]) if previous else set()
     delta = dict(
@@ -484,6 +507,8 @@ def _knowledge_state(service, store):
         phase = "mechanism_exploration"
     state = dict(
         verified=verified,
+        scoped_knowledge=scoped,
+        provisional_knowledge=provisional,
         splits=splits,
         observations=observations,
         review_errors=errors,
@@ -528,6 +553,21 @@ def _compare(service, state, spec):
             u = sum(unresolved.get(i, 0) for i in scenario.resolves)
             distribution.append((scenario.probability, u))
         mean = sum(p * u for p, u in distribution)
+        bounds = [(s.probability if s.probability_lower is None else s.probability_lower,
+                   s.probability if s.probability_upper is None else s.probability_upper)
+                  for s in route.scenarios]
+
+        def extreme(reverse=False, bounds=bounds, distribution=distribution):
+            # Exact linear-program optimum over the bounded probability simplex.
+            probabilities = [lo for lo, hi in bounds]
+            left = max(0.0, 1.0 - sum(probabilities))
+            for i in sorted(range(len(distribution)), key=lambda i: distribution[i][1], reverse=reverse):
+                extra = min(left, bounds[i][1] - probabilities[i])
+                probabilities[i] += extra
+                left -= extra
+            return sum(p * distribution[i][1] for i, p in enumerate(probabilities))
+
+        lower_mean, upper_mean = extreme(), extreme(True)
         downside = sum(p * max(mean - u, 0) for p, u in distribution)
         net = mean - price * t
         rows.append(
@@ -537,10 +577,12 @@ def _compare(service, state, spec):
                 eligible=t <= remaining,
                 seconds=t,
                 expected_gain=mean,
+                expected_gain_range=[lower_mean, upper_mean],
                 downside=downside,
                 net=net,
                 risk_adjusted=net - spec.risk_aversion * downside,
-                utility_range=[net - downside, net],
+                utility_range=[lower_mean - price * t - downside, upper_mean - price * t],
+                probability_authority="Elicited forecast intervals; not calibrated posterior probabilities",
                 basis=route.rationale,
             )
         )
@@ -581,6 +623,8 @@ def cognition_checkpoint(service, store, modules):
             provisional_splits=state["splits"],
             observations=_recent_observations(state),
             observation_count=len(state["observations"]),
+            scoped_knowledge=state["scoped_knowledge"],
+            provisional_knowledge=state["provisional_knowledge"],
             engineering_receipts=state["terminal_receipts"],
             errors=state["review_errors"],
         )
@@ -599,6 +643,7 @@ def cognition_checkpoint(service, store, modules):
                 )
             }
         )
+        packet["plateau_basis"] = "Evidence frontier and opportunity exposure; the gain probability is an uncalibrated model-based heuristic"
     if "strategy" in modules and "strategy_forecast" in store:
         packet["strategy"] = _compare(
             service, state, Comparison.model_validate(store["strategy_forecast"])
@@ -629,6 +674,8 @@ def director_frontier(service, store, modules):
     if "progress" in modules:
         summary.update(
             verified_count=len(state["verified"]),
+            scoped_knowledge_count=len(state.get("scoped_knowledge", {})),
+            provisional_knowledge_count=len(state.get("provisional_knowledge", {})),
             verified_ids=sorted(state["verified"])[:8],
             prediction_splits=len(state["splits"]),
             observation_count=len(state["observations"]),

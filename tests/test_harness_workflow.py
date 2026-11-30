@@ -1,0 +1,770 @@
+"""Engineering regressions: real native computation, scripted structured model decisions.
+
+These tests exercise scientific data flow, not module effectiveness or ablation.
+"""
+
+import copy
+import json
+import time
+
+import pytest
+
+from conjecture_solver.harness_progress import cognition_command
+from conjecture_solver.harness_science import raw_inputs
+from conjecture_solver.harness_workflow import ScientificWorkflow
+from conjecture_solver.research_harness import Journal
+from conjecture_solver.research_service import ResearchService, put, sha
+from tests.test_autonomous_exploration import direction
+
+
+def study(tmp_path, **extensions):
+    s = ResearchService.create(
+        tmp_path / "study",
+        "Distinguish diffusion and local damping",
+        wall_seconds=360,
+        completion_policy="explore",
+        execution_backend="process-cooperative",
+        scientific_taste={"mode": "active", "extensions": extensions},
+    )
+    put(s.root / "research.json", {**s.manifest, "director_policy": {"enabled": True}})
+    s.freeze_protocol(
+        "Physical constraint: conserve total mass\nPreserve the original research question"
+    )
+    return s
+
+
+def prediction(mechanism, lower, upper):
+    return dict(
+        mechanism=mechanism,
+        observable="normalized amplitude",
+        expected=mechanism + " range",
+        conditions="fixed time and periodic geometry",
+        numerical_controls=["two grids"],
+        discriminator="nonoverlapping preregistered amplitude ranges",
+        metric="amplitude",
+        lower=lower,
+        upper=upper,
+    )
+
+
+def portfolio(first):
+    first = dict(
+        first,
+        issue_id="contrast",
+        metrics={"amplitude": ["result.json", "amplitude"]},
+        measurement_definitions={
+            "amplitude": dict(unit="1", definition="normalized Fourier amplitude")
+        },
+        predictions=[prediction("diffusion", 0.4, 0.6), prediction("damping", 0.8, 1.0)],
+    )
+    second = direction(
+        "spectral",
+        issue_id="contrast",
+        title="Full spectral decay",
+        mechanism="Recover decay rates from the full diffusion spectrum and a matched control",
+        observable="ratio of two mode decay rates",
+        test="Fit two Fourier harmonics under equal elapsed time",
+        distinctness="Estimate a spectral scaling law rather than single-mode amplitude",
+        predictions=[prediction("diffusion", 0.4, 0.6), prediction("damping", 0.8, 1.0)],
+        metrics={"amplitude": ["spectrum.json", "amplitude"]},
+    )
+    control = [
+        dict(name="two periodic grids", kind="numerical", arrangement="Double spatial resolution")
+    ]
+    return dict(
+        issues=[
+            dict(
+                issue=dict(
+                    issue_id="contrast",
+                    question="Which transport mechanism fits the controlled mode?",
+                    priority="P0",
+                    evidence_gap="No matched amplitude yet",
+                    resolution_criteria=["Separate calibrated predictions with controls"],
+                ),
+                reason="Core uncertainty",
+            )
+        ],
+        mechanisms=[
+            dict(
+                mechanism_id=m,
+                target="contrast",
+                explanation=e,
+                applicable_conditions="periodic linear regime",
+                observable_predictions=[m + " range"],
+                coexistence="Mixtures and unknown explanations remain possible",
+            )
+            for m, e in [
+                ("diffusion", "spatial gradients cause transport"),
+                ("damping", "local amplitude loss"),
+            ]
+        ],
+        designs=[
+            dict(
+                direction=d,
+                controls=control,
+                score=dict(
+                    D=0.9,
+                    I=1.0,
+                    U=0.8,
+                    F=0.8,
+                    reasons={k: "matched controlled prediction" for k in "DIUF"},
+                ),
+                cheaper_alternative="Reuse the prior computed control before an additional run",
+            )
+            for d in [first, second]
+        ],
+        selected_direction=first["id"],
+        selection_reason="The first controlled contrast addresses the core uncertainty",
+    )
+
+
+class Decisions:
+    """Script only semantic model outputs; all host storage, tools and numbers are real."""
+
+    def __init__(self, first):
+        self.first = first
+        self.calls = []
+        self.experiment = None
+
+    def __call__(self, task, schema, data):
+        self.calls.append(task)
+        title = schema["title"]
+        if title == "ScientificInputs":
+            if "measured" not in data["text"]:
+                return {"records": []}
+            return {
+                "records": [
+                    dict(
+                        id="temperature",
+                        kind="observation",
+                        quantity="temperature",
+                        value=20.0,
+                        unit="eV",
+                        uncertainty="2 eV",
+                        conditions={"time_ns": 100.0},
+                        source=data["source"],
+                        quote="At 100 ns the measured temperature was 20 ± 2 eV.",
+                        locator="paragraph 1",
+                    )
+                ]
+            }
+        if title == "Portfolio":
+            return portfolio(self.first)
+        if title == "ReflectedOutcome":
+            eid = data["receipts"][0]["id"]
+            self.experiment = eid
+            contribution = dict(
+                id="bounded_amplitude",
+                kind="conditional_result",
+                statement="The normalized amplitude is 0.5",
+                scope="This controlled computation only",
+                assumptions=["periodic linear problem"],
+                limitations=["No identification of the laboratory cause"],
+                issue_id="contrast",
+                experiments=[eid],
+                metrics={"amplitude": ["result.json", "amplitude"]},
+                next_decision="Prioritize the gradient-dependent mechanism",
+            )
+            return dict(
+                finding="Measured 0.5 in the controlled calculation",
+                diagnosis="The observed value separates the proposed intervals",
+                lesson="Use matched conditions before mechanism attribution",
+                boundary="Controlled simulation, not the device",
+                contributions=[contribution],
+                completion=dict(
+                    trajectory=["Computed amplitude=0.5"],
+                    result="A bounded diagnostic result is awaiting independent scoped review",
+                    status="observed",
+                    evidence_refs=[eid],
+                    contribution_ref="bounded_amplitude",
+                ),
+            )
+        if title == "CuratedOutcome":
+            reflection = data.get("reflection")
+            if reflection:
+                return dict(
+                    curation=dict(
+                        reflection=reflection,
+                        edits=[
+                            dict(
+                                operation="add",
+                                item="matched_control",
+                                expected_revision=0,
+                                kind="decision_experience",
+                                text="Compare mechanisms under matched conditions",
+                                scope="Linear transport experiments",
+                                stance="conditional",
+                            )
+                        ],
+                    ),
+                    extractions=[],
+                )
+            return dict(curation=None, extractions=[])
+        raise AssertionError(title)
+
+
+def finish(s, eid):
+    until = time.monotonic() + 10
+    while time.monotonic() < until:
+        r = s._read("experiments", eid)
+        if r["status"] not in {"running", "queued"}:
+            assert r["status"] == "succeeded"
+            return r
+        time.sleep(0.02)
+    pytest.fail("Native experiment did not finish")
+
+
+def test_complete_decision_flow_and_scoped_review_without_root_approval(tmp_path):
+    s = study(
+        tmp_path, progress="active", context="active", experience="active", reactivation="active"
+    )
+    initial = direction("amplitude")
+    s.explore("propose", {"directions": [initial]})
+    decisions = Decisions(initial)
+    flow = ScientificWorkflow(s, decisions, time.time() + 120)
+    prepared = flow.before_action("select", {"direction": "amplitude"})
+    assert prepared["newly_prepared"] and len(prepared["candidates"]) == 2
+    assert len(s._taste_load()["searches"]) == 1
+    calls = len(decisions.calls)
+    assert not flow.before_action("select", {"direction": "amplitude"}).get("newly_prepared")
+    assert len(decisions.calls) == calls
+    selected = s.explore(
+        "select", {"direction": "amplitude", "reason": "Use the first controlled contrast"}
+    )
+    flow.after_action("select", selected, {"reason": "Use the controlled contrast"})
+    (s.work / "calc.py").write_text(
+        "import json\nfrom pathlib import Path\n"
+        "Path('result.json').write_text(json.dumps({'amplitude':0.5}))"
+    )
+    r = s.run(
+        "calc.py",
+        args=[],
+        inputs=[],
+        outputs=["result.json"],
+        timeout=5,
+        stage="exploration",
+        plan=selected["plan"],
+    )
+    r = finish(s, r["id"])
+    assert r["scientific_taste"]["matches_selected_command"]
+    assert r["scientific_taste"]["current_at_admission"]
+    flow.settle()
+    cognitive = Journal(s, "active").snapshot("cognition")[1]
+    assert (
+        len(cognitive["playbook"]["traces"])
+        == len(cognitive["playbook"]["reflections"])
+        == len(cognitive["playbook"]["items"])
+        == 1
+    )
+    assert cognitive["cognitive_state"]["verified"] == {}
+    assert cognitive["cognitive_state"]["provisional_knowledge"]["bounded_amplitude"]["metrics"][
+        "amplitude"
+    ] == ["result.json", "amplitude"]
+    assert len(s._taste_load()["feedback"]) == 1
+    experience = next(iter(Journal(s, "active").snapshot("memory")[1]["experiences"].values()))
+    assert experience["outcome"] == "pending"
+    count = len(decisions.calls)
+    flow.settle()
+    assert len(decisions.calls) == count
+
+    (s.work / "RESULTS.md").write_text(
+        "The controlled amplitude was 0.5. Laboratory attribution remains unresolved."
+    )
+    frozen, packet = s.freeze_report()
+    assert packet["knowledge_contributions"][0]["id"] == "bounded_amplitude"
+    # Explicit independent-review fixture: report acceptance alone does NOT award knowledge.
+    request = dict(
+        id="report_fixture",
+        status="resolved",
+        resolved_at=time.time(),
+        packet=str((frozen / "packet.json").relative_to(s.root)),
+        packet_sha256=sha(frozen / "packet.json"),
+        assessment=dict(decision="accepted", summary="Fixture scoped review", issues=[]),
+    )
+    (s.root / "report_requests").mkdir(exist_ok=True)
+    put(s.root / "report_requests/report_fixture.json", request)
+    s.taste_checkpoint()
+    assert not Journal(s, "active").snapshot("cognition")[1]["cognitive_state"]["scoped_knowledge"]
+    request["assessment"]["knowledge_assessments"] = [
+        dict(
+            contribution="bounded_amplitude",
+            decision="supported_within_scope",
+            rationale="The host output contains 0.5; the scope is the controlled calculation only",
+        )
+    ]
+    put(s.root / "report_requests/report_fixture.json", request)
+    flow.settle()
+    state = Journal(s, "active").snapshot("cognition")[1]["cognitive_state"]
+    assert state["scoped_knowledge"]["bounded_amplitude"]["status"] == "supported_within_scope"
+    assert not state["verified"]
+    experience = next(iter(Journal(s, "active").snapshot("memory")[1]["experiences"].values()))
+    assert experience["outcome"] == "success"
+    assert experience["source"]["kind"] == "reviewed_scoped_contribution"
+    # Replacing the actual numeric artifact withdraws scoped knowledge and memory authority.
+    (s.root / "experiments" / r["id"] / "workspace/result.json").write_text('{"amplitude":50}')
+    flow.settle()
+    assert not Journal(s, "active").snapshot("cognition")[1]["cognitive_state"]["scoped_knowledge"]
+    experience = next(iter(Journal(s, "active").snapshot("memory")[1]["experiences"].values()))
+    assert experience["outcome"] == "pending"
+
+
+def test_primary_observations_reach_raw_view_and_exclude_historical_explanations(tmp_path):
+    s = study(tmp_path, isolation="active", context="active")
+    primary = s.work / "paper.txt"
+    primary.write_text(
+        "At 100 ns the measured temperature was 20 ± 2 eV.\n"
+        "The preferred mechanism is HIDDEN_EXPLANATION."
+    )
+    flow = ScientificWorkflow(s, Decisions(direction("trial")), time.time() + 60)
+    flow.observe_source(primary)
+    flow.prepare_inputs()
+    from conjecture_solver.harness_context import isolated_context
+
+    view = isolated_context(s, Journal(s, "active").snapshot("cognition")[1])
+    assert view["observations"][0]["value"] == 20
+    assert view["observations"][0]["unit"] == "eV"
+    assert view["observations"][0]["conditions"] == {"time_ns": 100.0}
+    assert "HIDDEN_EXPLANATION" not in json.dumps(view)
+    assert "conserve total mass" in view["constraints"]
+    primary.write_text("Changed primary source")
+    assert raw_inputs(s)[0] == []
+
+
+def test_visibility_rebases_old_interpretation_but_keeps_complete_recent_tool_groups(tmp_path):
+    s = study(tmp_path, visibility="active")
+    flow = ScientificWorkflow(s, lambda *a: None, time.time() + 60)
+    messages = [
+        dict(role="system", content="native instructions"),
+        dict(role="user", content="HIDDEN_OLD_PREFERENCE"),
+        dict(
+            role="assistant",
+            content="",
+            tool_calls=[
+                dict(id="recent", type="function", function=dict(name="read_file", arguments="{}"))
+            ],
+        ),
+        dict(role="tool", tool_call_id="recent", content="current output"),
+    ]
+    view = flow.visibility({"messages": copy.deepcopy(messages)})
+    assert "HIDDEN_OLD_PREFERENCE" not in json.dumps(view)
+    assert view["messages"][-1]["tool_call_id"] == "recent"
+    messages.extend(
+        [
+            dict(
+                role="assistant",
+                content="",
+                tool_calls=[
+                    dict(id="next", type="function", function=dict(name="terminal", arguments="{}"))
+                ],
+            ),
+            dict(role="tool", tool_call_id="next", content="new computation"),
+        ]
+    )
+    view = flow.visibility({"messages": copy.deepcopy(messages)})
+    assert {m.get("tool_call_id") for m in view["messages"] if m["role"] == "tool"} == {
+        "recent",
+        "next",
+    }
+    assert "HIDDEN_OLD_PREFERENCE" in json.dumps(messages)
+
+
+def test_uncertain_strategy_rank_uses_probability_simplex_bounds(tmp_path):
+    s = study(tmp_path, strategy="active")
+    s.taste(
+        "issue",
+        dict(
+            issue=dict(
+                issue_id="contrast",
+                question="Which mechanism?",
+                evidence_gap="No measurement",
+                resolution_criteria=["Controlled separation"],
+            ),
+            reason="Original core",
+        ),
+    )
+    routes = [
+        dict(
+            strategy=k,
+            operation="Scientific operation " + k,
+            rationale="Conditional mechanism information",
+            seconds=1.0,
+            switch_seconds=0.0,
+            scenarios=[
+                dict(
+                    outcome="informative",
+                    probability=0.5,
+                    probability_lower=0.1,
+                    probability_upper=0.9,
+                    resolves=["contrast"],
+                ),
+                dict(
+                    outcome="ambiguous",
+                    probability=0.5,
+                    probability_lower=0.1,
+                    probability_upper=0.9,
+                    resolves=[],
+                ),
+            ],
+        )
+        for k in ["deepen", "change_method", "reframe", "explore"]
+    ]
+    result = cognition_command("strategy", "compare", {"routes": routes}, {}, service=s)
+    assert result["routes"][0]["expected_gain_range"] == pytest.approx([0.4, 3.6])
+    assert not result["robust_preference"]
+
+
+def test_native_tree_tools_compare_before_execution_and_capture_the_actual_choice(tmp_path):
+    from conjecture_solver.workspace_agent import agent_tools
+
+    s = study(tmp_path, progress="active", experience="active")
+    first = direction("amplitude")
+    flow = ScientificWorkflow(s, Decisions(first), time.time() + 90)
+    tools = {t.name: t for t in agent_tools(s.work, flow.deadline, scientific_workflow=flow)}
+    assert json.loads(tools["propose_research_direction"].forward(first))["ok"]
+    result = json.loads(
+        tools["research_direction"].forward(
+            "select", {"direction": "amplitude", "reason": "First proposed test"}
+        )
+    )
+    assert result["selection_pending"]
+    assert s.explore("tree")["active"] is None
+    assert len(result["portfolio"]["candidates"]) == 2
+    selected = json.loads(
+        tools["research_direction"].forward(
+            "select", {"direction": "amplitude", "reason": "Compared both scientific alternatives"}
+        )
+    )
+    assert selected["active"] == "amplitude"
+    (s.work / "calc.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    row = json.loads(
+        tools["run_direction_probe"].forward(
+            "amplitude", "calc.py", [], ["result.json"], 5, stage="exploration"
+        )
+    )
+    finish(s, row["id"])
+    flow.settle()
+    assert s.measurement_context()[0]["values"]["amplitude"] == 0.5
+    assert len(Journal(s, "active").snapshot("memory")[1]["experiences"]) == 1
+
+
+def test_native_public_search_is_available_to_scimon_without_operator_registration(
+    tmp_path, monkeypatch
+):
+    from datetime import UTC, datetime
+
+    from conjecture_solver.literature import LiteratureSearchRecord, PublicLiteratureSearchClient
+    from conjecture_solver.workspace_agent import agent_tools
+
+    s = study(tmp_path, novelty="active")
+    result = LiteratureSearchRecord(
+        id="literature_search_1234567890abcdef",
+        hypothesis_sha256="0" * 64,
+        query="plasma shocks",
+        purpose="Find competing transport mechanisms",
+        requested_results=3,
+        status="completed",
+        provider_status={"openalex": "ok:0"},
+        searched_at=datetime.now(UTC),
+    )
+    monkeypatch.setattr(PublicLiteratureSearchClient, "search", lambda *a, **k: result)
+    flow = ScientificWorkflow(s, lambda *a: None, time.time() + 30)
+    tools = {t.name: t for t in agent_tools(s.work, flow.deadline, scientific_workflow=flow)}
+    tools["search_literature"].forward("plasma shocks", "Find competing transport mechanisms", 3)
+    receipt = s.taste(
+        "extension",
+        dict(module="novelty", action="search_sources", inputs={"query": "plasma shocks"}),
+    )["data"]
+    assert receipt["id"] == result.id and receipt["status"] == "completed"
+    assert not receipt["diagnostics"]["supports_absence_or_novelty_claim"]
+
+
+def test_condition_change_reactivates_in_host_loop_without_a_model_call(tmp_path):
+    s = study(tmp_path, reactivation="active")
+    row = dict(
+        id="larger_sample",
+        task_id="transport",
+        scenario="Resolve a noisy spectrum",
+        core_proposition="A resolved spectral slope can discriminate mechanisms",
+        candidates={"wait": "Wait for more samples", "measure": "Measure resolved spectrum"},
+        choice="wait",
+        rationale="Too few samples",
+        trajectory=["Observed two samples"],
+        result="Currently untestable",
+        boundaries="Need ten independent samples",
+        conditions={"resources": {"samples": 2.0}},
+        applicable_when={"min_resources": {"samples": 10.0}},
+        status="resource_blocked",
+    )
+    # Record-only fixture: no review or fabricated scientific success is attached.
+    from conjecture_solver.harness_memory import record_experience
+    from conjecture_solver.research_harness import transact
+
+    transact(
+        s,
+        "active",
+        "memory",
+        "fixture.record",
+        {},
+        lambda store: record_experience(store, row, service=s),
+    )
+    s.taste("science", {"action": "conditions", "inputs": {"resources": {"samples": 2.0}}})
+    s.taste_checkpoint()
+    s.taste("science", {"action": "conditions", "inputs": {"resources": {"samples": 10.0}}})
+    s.taste_checkpoint()
+    memory = Journal(s, "active").snapshot("memory")[1]
+    assert len(memory["reactivations"]) == 1
+    revived = next(iter(memory["reactivations"].values()))
+    assert revived["experience"] == "larger_sample" and revived["status"] == "eligible_for_retest"
+    assert memory["experiences"]["larger_sample"]["outcome"] == "pending"
+
+
+def test_scientific_workflow_never_attaches_to_the_report_writer(tmp_path):
+    s = study(tmp_path, context="active", visibility="active")
+    report_turn = tmp_path / "report"
+    report_turn.mkdir()
+    put(report_turn / "purpose.json", {"role": "report_writer"})
+    assert (
+        ScientificWorkflow.native(
+            s.work, {}, None, time.time() + 30, lambda *a, **k: None, study_turn=report_turn
+        )
+        is None
+    )
+
+
+def test_probability_design_added_after_portfolio_guides_real_selection_and_posterior(tmp_path):
+    s = study(tmp_path, progress="active", experience="active", oed="active")
+    first = direction("amplitude")
+    s.explore("propose", {"directions": [first]})
+    flow = ScientificWorkflow(s, Decisions(first), time.time() + 90)
+    prepared = flow.before_action("select", {"direction": "amplitude"})
+    laws = {}
+    for name, path, probability in [
+        ("amplitude", "result.json", 0.95),
+        ("spectral", "spectrum.json", 0.6),
+    ]:
+        laws[name] = dict(
+            metric="amplitude",
+            metric_path=[path, "amplitude"],
+            boundaries=[0.7],
+            laws={
+                m: dict(
+                    mass=mass,
+                    provenance="Explicit synthetic probability law for this engineering fixture",
+                    conditioning="No earlier observations",
+                )
+                for m, mass in [
+                    ("diffusion", [probability, 1 - probability]),
+                    ("damping", [1 - probability, probability]),
+                ]
+            },
+        )
+    predictive = dict(
+        provenance="Synthetic analytic model, not empirical scientific validation",
+        analytic_model=dict(
+            equations="Two model-conditional categorical laws",
+            parameter_prior="Equal model mass",
+            observation_noise="Already integrated in bin masses",
+            marginalization="Exact sum",
+            domain="This numerical fixture",
+        ),
+        prior={"diffusion": 0.5, "damping": 0.5},
+        prior_source="Fixture symmetric prior",
+        model_space=(
+            "Two mutually exclusive synthetic laws; real-world mixtures outside this fixture"
+        ),
+        cost_unit="wall_seconds",
+        criterion="gain_within_budget",
+        designs=laws,
+    )
+    (s.work / "predictive_designs.json").write_text(json.dumps(predictive))
+    flow.before_action("select", {"direction": "amplitude"})
+    ideas = Journal(s, "active").snapshot("ideas")[1]
+    assert (
+        ideas["bayesian_designs"][prepared["search_id"]]["recommended"]
+        == prepared["candidates"]["amplitude"]
+    )
+    selected = s.explore(
+        "select", {"direction": "amplitude", "reason": "Use exact fixture information gain"}
+    )
+    flow.after_action("select", selected, {"reason": "Highest expected mechanism information"})
+    (s.work / "calc.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    row = s.run(
+        "calc.py", args=[], inputs=[], outputs=["result.json"], timeout=5, plan=selected["plan"]
+    )
+    finish(s, row["id"])
+    flow.settle()
+    posterior = Journal(s, "active").snapshot("ideas")[1]["bayesian_observations"][row["id"]][
+        "posterior"
+    ]
+    assert posterior["diffusion"] == pytest.approx(0.95)
+    assert not Journal(s, "active").snapshot("cognition")[1]["cognitive_state"]["verified"]
+
+
+def test_actual_local_failure_searches_repairs_without_rewriting_scientific_core(tmp_path):
+    s = study(tmp_path, repair="active", experience="active")
+    first = direction("amplitude")
+    s.explore("propose", {"directions": [first]})
+    normal = Decisions(first)
+
+    def decisions(task, schema, data):
+        if schema["title"] == "ReflectedOutcome":
+            eid = data["receipts"][0]["id"]
+            core = dict(
+                proposition=first["question"],
+                mechanism=first["mechanism"],
+                domain="periodic linear regime",
+                observable=first["observable"],
+                falsifier="A controlled amplitude outside the prediction",
+                invariant_controls=first["controls"],
+            )
+            return dict(
+                finding=(
+                    "The implementation raised an exception; there is no scientific counterexample"
+                ),
+                diagnosis="A local program defect",
+                lesson="Repair implementation while keeping the same scientific question",
+                boundary="No physical inference from a failed run",
+                contributions=[],
+                completion=dict(
+                    trajectory=["Native execution failed"],
+                    result="Local implementation failure",
+                    status="observed",
+                    failure_kind="implementation",
+                    evidence_refs=[eid],
+                ),
+                repair=dict(
+                    case="local_program",
+                    core=core,
+                    domains={
+                        "implementation": {
+                            "original": dict(
+                                implementation="Original broken program",
+                                test="Same two-grid amplitude comparison",
+                                cost=1.0,
+                                edit_penalty=0.0,
+                            ),
+                            "fixed": dict(
+                                implementation="Fix the program's invalid variable",
+                                test="Same two-grid amplitude comparison",
+                                cost=1.0,
+                                edit_penalty=1.0,
+                            ),
+                        }
+                    },
+                    original={"implementation": "original"},
+                    conflicts=[
+                        dict(
+                            assignments={"implementation": "original"},
+                            defect="Recorded exception",
+                            source=eid,
+                        )
+                    ],
+                    budget=30.0,
+                    unit="wall_seconds",
+                ),
+            )
+        if schema["title"] == "RepairImplementations":
+            candidate = data["repairs"]["proposals"][0]["candidate"]
+            child = dict(
+                first,
+                id="fixed_program",
+                parent=first["id"],
+                evidence_refs=data["receipts"],
+                repair_case="local_program",
+                repair_candidate=candidate,
+                test=first["test"],
+                distinctness="Execution-only correction of a recorded local defect",
+            )
+            return dict(
+                designs=[
+                    dict(
+                        direction=child,
+                        controls=[
+                            dict(
+                                name="Preserve grids",
+                                kind="numerical",
+                                arrangement="Original two grids",
+                            )
+                        ],
+                        score=dict(
+                            D=None,
+                            I=None,
+                            U=None,
+                            F=None,
+                            unknown_reason="Repair requires validation",
+                            reasons={k: "Not yet measured" for k in "DIUF"},
+                        ),
+                        cheaper_alternative="Repair rather than discard the core",
+                    )
+                ]
+            )
+        return normal(task, schema, data)
+
+    flow = ScientificWorkflow(s, decisions, time.time() + 90)
+    flow.before_action("select", {"direction": "amplitude"})
+    selected = s.explore(
+        "select", {"direction": "amplitude", "reason": "Test the controlled signature"}
+    )
+    flow.after_action("select", selected, {"reason": "Test the controlled signature"})
+    (s.work / "broken.py").write_text("raise ValueError('local implementation defect')")
+    row = s.run(
+        "broken.py", outputs=["result.json"], timeout=5, stage="exploration", plan=selected["plan"]
+    )
+    until = time.monotonic() + 10
+    while (
+        s._read("experiments", row["id"])["status"] in {"queued", "running"}
+        and time.monotonic() < until
+    ):
+        time.sleep(0.02)
+    assert s._read("experiments", row["id"])["status"] == "failed"
+    flow.settle()
+    repaired = next(n for n in s.explore("tree")["nodes"] if n["id"] == "fixed_program")
+    assert repaired["mechanism"] == first["mechanism"]
+    assert repaired["question"] == first["question"]
+    assert repaired["repair_case"] == "local_program"
+    memory = next(iter(Journal(s, "active").snapshot("memory")[1]["experiences"].values()))
+    assert memory["outcome"] == "failure" and memory["status"] != "proposition_falsified"
+
+
+def test_independent_views_rejoin_full_sources_and_receive_strong_worker_review(tmp_path):
+    from tests.test_research_helpers import assignment, request, result
+
+    s = study(tmp_path, isolation="active", visibility="active")
+    (s.work / "calc.py").write_text("# Historical preference HIDDEN_CLOSURE; not a raw observation")
+    req = request(s, independent_ideas=True)
+    ids = s.assign_helpers(
+        [assignment(req["id"], name) for name in ["full.txt", "raw.txt"]], [], director="fixture"
+    )
+    for task in ids:
+        result(s, task)
+    s.help_status(req["id"])
+    seen = []
+
+    def review(task, schema, data):
+        assert schema["title"] == "FullEvidenceReunion"
+        assert "HIDDEN_CLOSURE" in data["primary_sources"]["calc.py"]
+        assert {p["view"] for p in data["proposals"]} == {"full", "observations"}
+        assert data["original_protocol"] == s.manifest["operator_protocol"]
+        seen.append(data)
+        return dict(
+            request=req["id"],
+            proposals=[
+                dict(
+                    helper=i,
+                    decision="reject",
+                    rationale="The fixture text has no concrete mechanism prediction to execute",
+                )
+                for i in ids
+            ],
+        )
+
+    flow = ScientificWorkflow(s, review, time.time() + 60)
+    flow.settle()
+    flow.settle()
+    assert len(seen) == 1
+    assert flow._state()["reunions"][req["id"]]["proposals"][0]["decision"] == "reject"
+    assert s._all("experiments") == []

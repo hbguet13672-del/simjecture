@@ -135,6 +135,13 @@ class JournalSynthesis(BaseModel):
 class AutomaticJournal:
     def maintain_journal(self):
         sync_journal(self.service)
+        if self.service.taste_config().extensions.get("context") == "active":
+            from .research_harness import Journal
+
+            if Journal(self.service, "active").snapshot("workflow")[1].get("decisions"):
+                # ACE now consumes the same native outcomes. Keep deterministic receipts,
+                # but do not pay for a second summary of the same decision stream.
+                return
         entries = journal_entries(self.service)
         completed = [e for e in entries if e["execution"] in TERMINAL]
         if not completed or self.boundary() or self.worker_checkpoint_requested():

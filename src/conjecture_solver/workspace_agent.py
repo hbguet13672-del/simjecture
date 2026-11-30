@@ -133,6 +133,9 @@ def model_for(
                     # reused provider call IDs must not rewrite the cached prefix.
                     message["reasoning_content"] = self.reasoning_messages[key]
             advisor = getattr(self, "local_advisor", None)
+            workflow = getattr(self, "scientific_workflow", None)
+            if workflow is not None:
+                request = workflow.visibility(request)
             if advisor is not None:
                 request = advisor.prepare(request, self.usage_request_id)
             from .provider_usage import context_metadata
@@ -435,6 +438,7 @@ def agent_tools(
     swarm_dir=None,
     swarm_member=None,
     swarm_role=None,
+    scientific_workflow=None,
 ):
     from smolagents import tool
 
@@ -468,6 +472,8 @@ def agent_tools(
             max_bytes: File page size, 1..256000; follow next_offset for more.
         """
         p = readable_study_path(root, path, project=project)
+        if scientific_workflow is not None and p.is_file():
+            scientific_workflow.observe_source(p)
         if type(offset) is not int or offset < 0 or not 1 <= max_bytes <= 256000:
             raise ValueError("Choose a nonnegative offset and a bounded page size")
         if p.is_dir():
@@ -637,9 +643,14 @@ def agent_tools(
             json.loads((root.parent / "research.json").read_text())["hypothesis"]
             if scientific_source else ""
         )
-        return json.dumps(record_search(
+        result = record_search(
             root, query, purpose, hypothesis=hypothesis, max_results=max_results
-        ))
+        )
+        if scientific_workflow is not None:
+            from .harness_workflow import bind_search_receipt
+
+            bind_search_receipt(scientific_workflow.service, result)
+        return json.dumps(result)
 
     @tool
     def fetch_page(url: str, offset: int = 0) -> str:
@@ -694,6 +705,25 @@ def agent_tools(
         )
 
     tools = [read_file, write_file, terminal, search_literature, fetch_page, read_skill]
+    if scientific_workflow is not None:
+        @tool
+        def independent_scientific_ideas(question: str, success_criteria: str, files: list[str]) -> str:
+            """Request full-context and raw-observation ideation through the existing Director.
+
+            Args:
+                question: The unresolved scientific decision to inform.
+                success_criteria: Observable features of useful competing ideas.
+                files: Study-relative primary-source text or data for the full-context view.
+            """
+            for name in files:
+                scientific_workflow.observe_source(root / name)
+            scientific_workflow.before_help()
+            return json.dumps(scientific_workflow.service.request_help(
+                question, success_criteria=success_criteria, files=files,
+                independent_ideas=True, feedback_requirement="advisory",
+            ), ensure_ascii=False)
+
+        tools.append(independent_scientific_ideas)
     research_dir = root.resolve()
     if _exploring_worker(research_dir, project, workspace):
         from pydantic import ValidationError
@@ -776,7 +806,17 @@ def agent_tools(
                 if inputs["action"] not in schema:
                     raise ValueError("Available actions: " + ", ".join(sorted(schema)))
                 return json.dumps(schema[inputs["action"]], ensure_ascii=False)
-            return json.dumps(lab.explore(action, inputs), ensure_ascii=False)
+            if scientific_workflow is not None:
+                prepared = scientific_workflow.before_action(action, inputs)
+                if prepared and prepared.get("newly_prepared"):
+                    return json.dumps(dict(
+                        selection_pending=True, portfolio=prepared,
+                        next="Compare the returned alternatives and ranking, then select the chosen direction with a scientific reason.",
+                    ), ensure_ascii=False)
+            result = lab.explore(action, inputs)
+            if scientific_workflow is not None:
+                result = scientific_workflow.after_action(action, result, inputs)
+            return json.dumps(result, ensure_ascii=False)
 
         @tool
         def run_direction_probe(
@@ -1521,6 +1561,12 @@ def run_agent(
         from .local_advisor import WorkerAdvisor
 
         llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit, study_turn=study_turn)
+    workflow = None
+    if study_worker or exploring:
+        from .harness_workflow import ScientificWorkflow
+
+        workflow = ScientificWorkflow.native(root, config, model, deadline, emit, study_turn=study_turn)
+        llm.scientific_workflow = workflow
 
     action_limit = action_limit if action_limit is not None else config.get("action_limit")
     if action_limit is not None and (type(action_limit) is not int or action_limit < 1):
@@ -1539,6 +1585,8 @@ def run_agent(
         if time.time() >= deadline:
             raise TimeoutError("Turn deadline reached")
         for call in step.tool_calls or []:
+            if workflow is not None:
+                workflow.observe_call(call.arguments)
             # final_answer contains prose rather than an operation.
             if call.name != "final_answer":
                 emit("tool", name=call.name, arguments=call.arguments)
@@ -1553,12 +1601,33 @@ def run_agent(
 
     available_tools = agent_tools(
         root, deadline, project, workspace, turn_dir=turn_dir, swarm_dir=swarm_dir,
-        swarm_member=swarm_member, swarm_role=swarm_role,
+        swarm_member=swarm_member, swarm_role=swarm_role, scientific_workflow=workflow,
     )
     if getattr(llm, "local_advisor", None) and llm.local_advisor.mode == "active":
         from .local_advisor import review_tool
 
         available_tools.append(review_tool())
+    if workflow is not None:
+        from smolagents import tool
+
+        @tool
+        def scientific_record(action: str, inputs: dict) -> str:
+            """Register raw inputs, scoped knowledge or changed scientific conditions.
+
+            Args:
+                action: schema, inputs, contribution, conditions, state, or settle.
+                inputs: Fields from schema. Knowledge cites actual completed experiments.
+            """
+            if action == "schema":
+                from .harness_science import schema
+
+                return json.dumps(schema())
+            if action == "settle":
+                workflow.settle()
+                return json.dumps(workflow._state())
+            return json.dumps(workflow._science(action, inputs), ensure_ascii=False)
+
+        available_tools.append(scientific_record)
     agent = ToolCallingAgent(
         tools=available_tools,
         model=llm,
@@ -1631,6 +1700,11 @@ def run_agent(
             transport_failed = True
             raise error.cause from None
         finally:
+            if workflow is not None and not transport_failed and time.time() < deadline:
+                try:
+                    workflow.settle()
+                except (ValueError, OSError, TimeoutError) as error:
+                    workflow.service.taste_error("automatic_scientific_memory", error)
             if session_root is not None:
                 # Research turns already receive a fresh durable evidence brief.
                 # Retain the preceding turn's exact calls/results for continuity,

@@ -50,6 +50,7 @@ class LiteratureSource(StrictModel):
     source_name: str | None = Field(default=None, max_length=1000)
     cited_by_count: int | None = Field(default=None, ge=0)
     open_access: bool | None = None
+    references: tuple[str, ...] = Field(default=(), max_length=1000)
 
 
 class LiteratureSearchRecord(StrictModel):
@@ -310,6 +311,8 @@ class PublicLiteratureSearchClient:
                         else None
                     ),
                     cited_by_count=item.get("cited_by_count"),
+                    references=tuple("openalex:" + str(r).rstrip("/").rsplit("/", 1)[-1]
+                                     for r in (item.get("referenced_works") or [])[:1000]),
                     open_access=(
                         bool(open_access.get("is_oa"))
                         if "is_oa" in open_access

@@ -38,7 +38,7 @@ class ExtensionCommand(BaseModel):
 
 class RecordRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    kind: Literal["problem", "hypothesis", "candidate", "receipt", "progress", "experience"]
+    kind: Literal["problem", "hypothesis", "candidate", "receipt", "progress", "experience", "observation", "knowledge", "decision"]
     id: str = Field(min_length=1, max_length=240)
     search_id: str | None = None
 

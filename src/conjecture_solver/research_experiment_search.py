@@ -103,7 +103,11 @@ class Candidate(TasteModel):
     target: Identifier
     operation: Text
     distinctness: Text
-    execution: ExecutionPlan
+    execution: ExecutionPlan | None = Field(
+        default=None,
+        description="Omit before implementation. The selected plan binds its first actual program at native run admission; unchosen alternatives need no dummy programs.",
+    )
+    metrics: dict[str, list[str]] = Field(default_factory=dict, max_length=12)
     predictions: Annotated[list[Prediction], Field(max_length=16)]
     missing_predictions_reason: Text | None = None
     controls: Annotated[list[Control], Field(min_length=1, max_length=16)]
@@ -123,8 +127,8 @@ class Candidate(TasteModel):
     def honest_unknowns(self):
         if not self.predictions and not self.missing_predictions_reason:
             raise ValueError("Missing predictions require an explicit reason")
-        if len({p.mechanism for p in self.predictions}) != len(self.predictions):
-            raise ValueError("Duplicate mechanism in prediction matrix row")
+        if len({(p.mechanism, p.metric, p.conditions) for p in self.predictions}) != len(self.predictions):
+            raise ValueError("Duplicate mechanism, metric and conditions in prediction matrix row")
         if (
             self.estimated_seconds is None
             or self.estimated_storage_bytes is None

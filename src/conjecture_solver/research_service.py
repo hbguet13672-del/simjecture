@@ -24,6 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .harness_science import KnowledgeAssessment
 from .mvp_agent import BubblewrapSandbox
 from .mvp_skills import MVPCapabilityRegistry
 from .research_artifacts import ArtifactService
@@ -50,6 +51,7 @@ class ResearchVerdict(BaseModel):
     rationale: str = Field(min_length=16)
     evidence_gaps: list[str]
     next_test: str | None
+    knowledge_assessments: list[KnowledgeAssessment] = Field(default_factory=list, max_length=64)
     next_test_metrics: dict[Identifier, Text] = Field(
         default_factory=dict, max_length=12,
         description="Optional named numeric measurements and exact units needed in next_test.",
@@ -858,6 +860,14 @@ class ResearchService(
             # Later pivots are planning input. Keep the original reviewer's evidence view
             # reconstructible after new guidance or delivery acknowledgments.
             body["steering_at_request"] = steering(self.root)
+        if self.taste_config().extensions.get("progress") == "active":
+            from .research_harness import Journal
+
+            cognition = Journal(self, "active").snapshot("cognition")[1]
+            scoped = [r for r in cognition.get("knowledge_contributions", {}).values()
+                      if r["claim_id"] == claim and set(r["experiments"]) <= set(experiments)]
+            if scoped:
+                body["knowledge_contributions"] = scoped
         # Validate before issuing a receipt; the host revalidates before judging.
         self.packet(body)
         identifier = "review_" + fingerprint(body)[:24]
@@ -904,7 +914,7 @@ class ResearchService(
             k: request[k]
             for k in (
                 "experiments", "conclusion", "claim", "disposition",
-                "challenge", "steering_at_request",
+                "challenge", "steering_at_request", "knowledge_contributions",
             )
             if k in request
         }
@@ -1025,6 +1035,8 @@ class ResearchService(
             tested = [e["record"]["binding"] for e in packet["experiments"]]
             if any(b not in tested for b in commitment["bindings"]):
                 raise ValueError("Repair evidence omits a prospectively required case")
+        if request.get("knowledge_contributions"):
+            packet["knowledge_contributions"] = request["knowledge_contributions"]
         return packet
 
     def record_verdict(self, identifier, verdict, *, packet_sha256):
@@ -1035,6 +1047,9 @@ class ResearchService(
             packet = self.packet(self.review_body(request))
             if fingerprint(packet) != packet_sha256:
                 raise ValueError("Review packet changed")
+            known_contributions = {r["id"] for r in packet.get("knowledge_contributions", [])}
+            if any(v["contribution"] not in known_contributions for v in verdict.get("knowledge_assessments", [])):
+                raise ValueError("A scoped assessment must identify a supplied knowledge contribution")
             if request["status"] != "queued":
                 raise ValueError("Review is already resolved")
             if verdict["claim_id"] != request["claim"]:

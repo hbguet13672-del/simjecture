@@ -92,6 +92,10 @@ An eligibility_annotation is worker-authored metadata, not a host stage change: 
 its meaning from the recorded implementation and limitations. A stale copied annotation
 alone requires no solver rerun; an actual scientific limitation still blocks acceptance.
 
+If knowledge_contributions are supplied, assess each bounded statement against its exact
+outputs and stated scope in knowledge_assessments. A useful local result can be supported
+within its scope while the target claim still needs_revision. This never promotes diagnostic
+stages or approves the target; keep the original scientific standards and authority.
 Return only JSON matching the schema. If evidence for THIS TARGET is insufficient,
 choose needs_revision, disposition unresolved, explicit gaps and next_test.
 The schema also has these coherence rules: approved requires evidence_gaps=[] and

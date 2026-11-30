@@ -152,6 +152,13 @@ class HelpService:
                 views = {}
                 if "isolation" in active:
                     views["observations"] = helper_context(source, store, active)
+                    raw = views["observations"]
+                    if not raw["observations"] and not raw["constraints"]:
+                        raise ValueError(
+                            "Independent ideation needs source-grounded observations or physical "
+                            "constraints. Read the primary sources so the scientific workflow can "
+                            "extract them, or register them with lab.taste('science')."
+                        )
                 if "visibility" in active:
                     views["scheduled"] = context_projection(source, store, active, audience="worker")
                 put(directory / "IDEATION_VIEWS.json", views)

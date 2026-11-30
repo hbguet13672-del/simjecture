@@ -100,6 +100,8 @@ class Experience(TasteModel):
     failed_when: Predicate = Field(default_factory=Predicate)
     evidence_refs: References = Field(default_factory=list)
     review_ref: Identifier | None = None
+    contribution_ref: Identifier | None = None
+    failure_kind: Literal["scientific", "implementation"] = "scientific"
 
     @model_validator(mode="after")
     def valid(self):
@@ -140,6 +142,20 @@ def _parse(cls, obj):
 
 
 def _verdict(row, service):
+    if service is not None and row.get("failure_kind") == "implementation" and row["evidence_refs"]:
+        receipts = [service._taste_reference("experiments", e) for e in row["evidence_refs"]]
+        if all(r["status"] == "failed" for r in receipts) and row["status"] != "proposition_falsified":
+            return dict(outcome="failure", source=dict(kind="host_execution_failure", scope="Implementation only; no scientific falsification"))
+    if service is not None and row.get("contribution_ref") and not row["review_ref"]:
+        from .harness_science import contribution_projection
+        from .research_harness import Journal
+
+        cognition = Journal(service, getattr(service, "lane", "active")).snapshot("cognition")[1]
+        approved, _, _ = contribution_projection(service, cognition)
+        scoped = approved.get(row["contribution_ref"])
+        if scoped and set(row["evidence_refs"]) <= set(scoped["experiments"]) and row["status"] != "proposition_falsified":
+            return dict(outcome="success", source=dict(kind="reviewed_scoped_contribution", contribution=scoped["id"],
+                                                       scope=scoped["scope"], review=scoped["authority"]))
     if not row["review_ref"]:
         return dict(outcome="pending", source=None)
     if service is None:
@@ -171,6 +187,20 @@ def _verdict(row, service):
     )
 
 
+def refresh_verdicts(store, service):
+    """Refresh derived authority without rewriting frozen choices or historic banks."""
+    if service is None:
+        return
+    for row in store.get("experiences", {}).values():
+        try:
+            verdict = _verdict(row, service)
+            row.pop("evidence_error", None)
+        except (OSError, ValueError, KeyError) as exc:
+            verdict = dict(outcome="pending", source=None)
+            row["evidence_error"] = str(exc)[:1000]
+        row.update(verdict)
+
+
 def record_experience(store, experience, *, service=None):
     row = _parse(Experience, experience)
     verdict = _verdict(row, service)
@@ -194,11 +224,13 @@ def record_experience(store, experience, *, service=None):
             "status",
             "failed_when",
             "trajectory",
+            "contribution_ref",
+            "failure_kind",
         }
         extends_trace = entry["trajectory"][: len(prior["trajectory"])] == prior["trajectory"]
         if (
             prior["outcome"] != "pending"
-            or not row["review_ref"]
+            or not (row["review_ref"] or row.get("contribution_ref"))
             or not extends_trace
             or any(prior[k] != entry[k] for k in prior if k not in mutable)
         ):
@@ -229,6 +261,8 @@ class Completion(TasteModel):
     failed_when: Predicate = Field(default_factory=Predicate)
     evidence_refs: References = Field(default_factory=list)
     review_ref: Identifier | None = None
+    contribution_ref: Identifier | None = None
+    failure_kind: Literal["scientific", "implementation"] = "scientific"
 
 
 def precommit(store, decision, service):
@@ -286,7 +320,7 @@ def complete(store, key, completion, service):
         and prior != entry
         and (
             prior["outcome"] != "pending"
-            or not row["review_ref"]
+            or not (row["review_ref"] or row.get("contribution_ref"))
             or prior["trajectory"] != row["trajectory"][: len(prior["trajectory"])]
         )
     ):
@@ -504,11 +538,12 @@ def recall(store, query, k=3, embed=None, *, use_feedback=True):
         for r in records.values()
         if r["outcome"] == "success" and _eligible(r, query["conditions"])
     ]
-    applicable = {r["id"] for r in records.values() if _eligible(r, query["conditions"])}
+    valid_sources = {r["id"] for r in records.values() if r["outcome"] in {"success", "failure"}}
+    applicable = {r["id"] for r in records.values() if r["id"] in valid_sources and _eligible(r, query["conditions"])}
     rules = [
         r
         for r in _pool(store, "insights").values()
-        if r["importance"] > 0 and applicable.intersection(r["sources"])
+        if r["importance"] > 0 and set(r["sources"]) <= valid_sources and applicable.intersection(r["sources"])
     ]
     ranked_rules = sorted(
         rules,
@@ -808,6 +843,7 @@ def memory_command(module, action, payload, store, *, service=None):
     if action == "record":
         return {"experience": record_experience(store, payload["experience"], service=service)}
     if action == "recall":
+        refresh_verdicts(store, service)
         modes = service.frozen_taste_config().extensions if service is not None else {}
         credit_enabled = modes.get("value_feedback", "off") == getattr(service, "lane", "active")
         return recall(store, payload["query"], payload.get("k", 3), use_feedback=credit_enabled)

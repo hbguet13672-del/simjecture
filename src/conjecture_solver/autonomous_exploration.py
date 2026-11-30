@@ -60,6 +60,7 @@ class MeasurementDefinition(TasteModel):
     unit: Text
     definition: Text
     uncertainty: Text | None = None
+    conditions: dict[str, float | str | bool] = Field(default_factory=dict, max_length=32)
 
 
 class Direction(TasteModel):
@@ -100,12 +101,16 @@ class Direction(TasteModel):
     discrimination_test: DiscriminationTest | None = None
     replication_of: Identifier | None = None
     replication_rationale: Text | None = None
+    repair_case: Identifier | None = None
+    repair_candidate: Text | None = None
     decision_relevance: Unit = 1.0
     resolution: Resolution | None = None
     evidence_refs: Refs = Field(default_factory=list)
 
     @model_validator(mode="after")
     def meaningful_branches(self):
+        if bool(self.repair_case) != bool(self.repair_candidate):
+            raise ValueError("An execution repair names both its case and searched candidate")
         if self.resolution and self.resolution.metric and self.resolution.metric not in self.metrics:
             raise ValueError("Resolve a named prospective metric")
         if set(self.measurement_definitions) - self.metrics.keys():
@@ -468,6 +473,20 @@ def _propose(service, state, spec):
     director = {r["id"]: r for r in service._all("director") if r.get("decision") == "replan"}
     for proposal in spec.directions:
         row = proposal.model_dump(mode="json")
+        execution_repair = False
+        if proposal.repair_case:
+            if service.taste_config().extensions.get("repair") != "active":
+                raise ValueError("Execution repair requires the active repair module")
+            case = Journal(service, "active").snapshot("ideas")[1].get("repair_cases", {}).get(proposal.repair_case)
+            if not case or case["status"] != "open":
+                raise ValueError("Unknown or suspended execution repair case")
+            repair = next((p for p in case["rounds"][-1]["proposals"] if p["candidate"] == proposal.repair_candidate), None)
+            core = case["spec"]["core"]
+            if not repair or any(row[field] != core[name] for field, name in (
+                ("question", "proposition"), ("mechanism", "mechanism"), ("observable", "observable")
+            )) or not set(core["invariant_controls"]) <= set(proposal.controls):
+                raise ValueError("Execution repair must retain the searched scientific core and controls")
+            execution_repair = True
         if row["id"] in state["directions"]:
             raise ValueError("Direction IDs are immutable; use a new ID for a changed test")
         if any(ref not in steer and ref not in director for ref in proposal.guidance_refs):
@@ -535,7 +554,7 @@ def _propose(service, state, spec):
                 _similarity(_parameter_template(row[k]), _parameter_template(previous[k])) >= 0.76
                 for k in ("mechanism", "observable", "test")
             )
-            if same_design and not (proposal.replication_of or proposal.discrimination_test):
+            if same_design and not (proposal.replication_of or proposal.discrimination_test or execution_repair):
                 raise ValueError(
                     "Parameter variants need a preregistered threshold and opposite decisions"
                 )
@@ -548,13 +567,14 @@ def _propose(service, state, spec):
                 and _parameter_template(row["discrimination_test"]["threshold"])
                 == _parameter_template(previous["discrimination_test"]["threshold"])
                 and not new_basis
+                and not execution_repair
             ):
                 raise ValueError("Repeated thresholds require new evidence changing the decision")
             identical_action = all(
                 _norm(row[k]) == _norm(previous[k]) for k in ("mechanism", "observable", "test")
             )
             predeclared_contrast = proposal.discrimination_test and not identical_action
-            if not proposal.replication_of and (
+            if not proposal.replication_of and not execution_repair and (
                 identical_action
                 or (all(s >= 0.9 for s in comparisons) and not predeclared_contrast)
             ):

@@ -267,6 +267,15 @@ def isolated_context(service, store):
             continue
         if re.fullmatch(r"[\w.%-]{1,80}", record["metric"]):
             obs = {k: record[k] for k in ("experiment", "metric", "value", "artifact")}
+            try:
+                receipt = service._read("experiments", record["experiment"])
+                node = service.direction_plans().get(receipt.get("plan"), {})
+                definition = node.get("measurement_definitions", {}).get(record["metric"], {})
+            except (AttributeError, OSError, ValueError, KeyError):
+                definition = {}
+            obs.update(unit=definition.get("unit", "not_reported"),
+                       definition=definition.get("definition", record["metric"]),
+                       uncertainty=definition.get("uncertainty"), conditions=definition.get("conditions", {}))
             observations[key(obs)] = obs
     for registration in store.get("measurement_registrations", {}).values():
         try:
@@ -274,6 +283,9 @@ def isolated_context(service, store):
                 observations[key(obs)] = obs
         except (OSError, KeyError, ValueError):
             continue
+    from .harness_science import raw_inputs
+
+    source_observations, source_constraints = raw_inputs(service, store)
     constraints = []
     # Operator-specified atomic physical constraints are safe to project. The full arbitrary
     # protocol can contain preferred mechanisms, prior work or implementation instructions.
@@ -289,8 +301,8 @@ def isolated_context(service, store):
             constraints.append(match.group(1))
     return dict(
         goal=service.manifest["hypothesis"],
-        constraints=constraints,
-        observations=list(observations.values()),
+        constraints=[*constraints, *source_constraints],
+        observations=[*source_observations, *observations.values()],
     )
 
 
@@ -339,6 +351,10 @@ def project(service, store, modules, *, audience="worker", max_bytes=12000, quer
 
     for i, fact in state.get("verified", {}).items():
         append("fact/" + i, "verified_fact", fact | {"evidence_kind": fact["kind"]})
+    for i, result in state.get("scoped_knowledge", {}).items():
+        append("knowledge/" + i, "verified_fact", result | {"evidence_kind": "supported_within_scope"})
+    for i, result in state.get("provisional_knowledge", {}).items():
+        append("provisional/" + i, "tentative_explanation", result | {"authority": "unreviewed_inference"})
     for i, issue in taste.get("issues", {}).items():
         if "resolved_issue/" + i not in state.get("verified", {}):
             append(

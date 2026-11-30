@@ -11,6 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .agent_supervisor import AgentSupervisor, parse_judge_stream
+from .harness_progress import Comparison
 from .research_development import development_guidance
 from .research_helpers import HelperAssignment, HelpReply
 from .research_limits import OperatingLimits, configure_limits, operating_limits
@@ -94,6 +95,10 @@ class DirectorVerdict(BaseModel):
     )
     helper_tasks: list[HelperAssignment] = Field(default_factory=list, max_length=8)
     help_replies: list[HelpReply] = Field(default_factory=list, max_length=8)
+    strategic_comparison: Comparison | None = Field(
+        default=None,
+        description="When Harness strategy is active, supply deepen/change_method/reframe/explore forecasts with scientific gains, switching costs and probability uncertainty intervals.",
+    )
 
     @model_validator(mode="after")
     def coherent(self):
@@ -890,6 +895,16 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 **verdict,
             )
             put(folder / (identifier + ".json"), record)
+            if (validated.strategic_comparison is not None
+                    and self.service.taste_config().extensions.get("strategy") == "active"):
+                try:
+                    record["strategic_comparison_result"] = self.service.taste("extension", {
+                        "module": "strategy", "action": "compare",
+                        "inputs": validated.strategic_comparison.model_dump(mode="json"),
+                    })["data"]
+                except (OSError, ValueError, KeyError) as error:
+                    record["strategic_comparison_error"] = str(error)[:1000]
+                put(folder / (identifier + ".json"), record)
             if assessment:
                 from .autonomous_exploration import apply_handoff_assessment
 

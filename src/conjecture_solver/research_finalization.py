@@ -10,6 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from .harness_science import KnowledgeAssessment
 from .provider_retry import ProviderFailure
 
 
@@ -103,6 +104,10 @@ class ReportAssessment(BaseModel):
         "Only blocking issues requiring correction. Return [] for accepted; "
         "for needs_revision list the specific corrections."
     ))
+    knowledge_assessments: list[KnowledgeAssessment] = Field(
+        default_factory=list,
+        description="Assess supplied contribution IDs individually within their explicit scope; never approve the original claim through this field.",
+    )
 
     @model_validator(mode="after")
     def coherent(self):
@@ -312,7 +317,11 @@ class ResearchFinalization:
             "bounded report. "
             "Report acceptance does not establish scientific claim "
             "support/falsification or promote "
-            "experiment stages. Return only JSON matching this schema:\n"
+            "experiment stages. When knowledge_contributions are supplied, assess each specific "
+            "statement against its cited outputs, assumptions, uncertainty and limitations in "
+            "knowledge_assessments. Accept a scoped diagnostic or theoretical result only within "
+            "that scope; reject causal attribution beyond its controls. This uses the same report "
+            "review, not an additional review pass. Return only JSON matching this schema:\n"
             + json.dumps(ReportAssessment.model_json_schema())
             + "\nRead the frozen packet at: "
             + str(frozen / "packet.json")

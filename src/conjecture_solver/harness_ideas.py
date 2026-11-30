@@ -220,7 +220,7 @@ def operator_literature_search(service, query, max_results=10):
 
 
 def register_literature_receipt(store, receipt):
-    """Persist a native operator-sourced result; deliberately absent from Worker actions."""
+    """Persist a host-sourced search result; native search and operator CLI share this path."""
     from .literature import LiteratureSearchRecord
 
     record = LiteratureSearchRecord.model_validate(receipt)
@@ -947,7 +947,9 @@ def _oed(action, p, store, service):
             raise ValueError(
                 "Predictive laws must condition on the complete registered experiment history"
             )
-        if d.metric_path[0] not in candidate["execution"]["outputs"]:
+        if (candidate["execution"] is not None and d.metric_path[0] not in candidate["execution"]["outputs"]) or (
+            candidate["execution"] is None and candidate.get("metrics", {}).get(d.metric) != d.metric_path
+        ):
             raise ValueError("Metric must refer to an output declared by the candidate")
         predictions = {
             x["mechanism"] for x in candidate["predictions"] if x.get("metric") == d.metric
