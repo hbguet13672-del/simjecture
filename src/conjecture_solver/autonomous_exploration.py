@@ -873,7 +873,10 @@ def _refresh(service, state):
             reason=reason,
             sha256=fingerprint(receipt),
             claim_id=node["claim_id"],
-            outputs=sorted(receipt.get("artifacts", {})),
+            outputs=sorted(name for name in receipt.get("outputs", [])
+                           if name in receipt.get("artifacts", {})),
+            artifact_count=len(receipt.get("artifacts", {})),
+            artifact_manifest="experiments/" + experiment + ".json",
             observed_metrics=metrics,
             wall_seconds=(receipt.get("execution") or {}).get("wall_seconds"),
         )

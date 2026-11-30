@@ -796,3 +796,31 @@ def test_current_director_can_choose_another_eligible_branch_without_changing_re
     assert selected["active"] == alternative
     assert not selected["free_exploration"]["cross_branch_inferences"]
     assert not selected["free_exploration"]["statistics"]
+
+
+def test_selected_direction_allows_its_preregistered_numerical_controls_after_checkpoint(study):
+    initialize(study)
+    study.explore("propose", {"directions": [proposal("decay"), proposal(
+        "limits_test", "limits", mechanism="Boundary terms perturb the reference model",
+        observable="Box sensitivity", test="Probe the grid boundary residual",
+    )]})
+    selected = study.explore("select", {"reason": "Run matched grids under one frozen plan"})
+    initial = study.run("solver.py", args=["2"], outputs=["result.json"],
+                        plan=selected["plan"], stage="exploration", purpose="diagnostic")
+    until = time.monotonic() + 10
+    while study._read("experiments", initial["id"])["status"] in {"queued", "running"}:
+        assert time.monotonic() < until
+        time.sleep(0.025)
+    tree = study.explore("checkpoint")
+    node = next(n for n in tree["nodes"] if n["id"] == selected["active"])
+    assert node["status"] == "observed"
+    control = study.run("solver.py", args=["4"], outputs=["result.json"],
+                        plan=selected["plan"], stage="exploration", purpose="diagnostic")
+    assert control["id"] != initial["id"] and control["plan"] == initial["plan"]
+    until = time.monotonic() + 10
+    while study._read("experiments", control["id"])["status"] in {"queued", "running"}:
+        assert time.monotonic() < until
+        time.sleep(0.025)
+    assert study._read("experiments", control["id"])["status"] == "succeeded"
+    with pytest.raises(ValueError, match="immutable plan"):
+        study.run("solver.py", args=["8"], outputs=["result.json"], stage="exploration")

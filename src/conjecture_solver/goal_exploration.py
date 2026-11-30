@@ -878,7 +878,8 @@ def admission_guard(service, *, state=None, plan=None, stage="evidence", purpose
         raise ValueError("Goal search requires budget closeout or macro redecomposition")
     active = state.get("active")
     node = state["directions"].get(active, {})
-    if not plan or plan != node.get("plan") or node.get("status") != "active":
+    if (not plan or plan != node.get("plan")
+            or node.get("status") not in {"active", "observed", "blocked"}):
         raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
 
 

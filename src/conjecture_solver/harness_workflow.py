@@ -1907,8 +1907,9 @@ class ScientificWorkflow:
         maintenance_changed = bool(
             maintenance and self.maintenance_revision != maintenance_revision
         )
+        recovering_runtime = maintenance_changed and self.maintenance_revision is None
         self.maintenance_revision = maintenance_revision
-        if maintenance_changed:
+        if recovering_runtime:
             # Historical tool errors predate a maintenance recovery. Retain their
             # exact archive, but restart from current host state so they cannot
             # masquerade as newly reproduced failures after the fix.
@@ -1957,6 +1958,15 @@ class ScientificWorkflow:
             from .goal_exploration import worker_guidance
 
             tree = self.service.explore("tree")
+            continuity["recent_actual_measurements"] = self.service.measurement_context()
+            continuity["execution_continuity"] = (
+                "This is the same ongoing investigation, not a new launch. The original "
+                "protocol's initial-reading instruction is historical; reuse already inspected "
+                "unchanged sources and re-open them when a concrete calculation needs a detail. "
+                "Read the current actual receipts and perform the next unfinished operation "
+                "of the selected immutable experiment. A checkpoint, status change or runtime "
+                "notice does not restart the scientific plan."
+            )
             free = tree["free_exploration"]
             continuity["goal_exploration"] = {
                 k: free[k]
@@ -1985,7 +1995,7 @@ class ScientificWorkflow:
 
         continuity["operator_steering"] = steering(self.service.root)
         continuity["engineering_notices"] = maintenance
-        if maintenance_changed:
+        if recovering_runtime:
             continuity["runtime_recovery"] = (
                 "Current host state is authoritative. Historical errors in the archive predate "
                 "the supplied runtime notices; they are not a new failed call. Reproduce an "
