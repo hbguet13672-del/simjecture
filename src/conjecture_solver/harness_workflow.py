@@ -25,6 +25,8 @@ from .harness_science import Contribution, ScientificInputs, current_conditions,
 from .research_experiment_search import Control, Mechanism, Score
 from .research_issues import Identifier, IssueChange, ScientificIssue, TasteModel, Text
 
+SOURCE_INPUT_PAGE_CHARS = 12000
+
 
 class ScientificEntity(TasteModel):
     term: Text
@@ -302,13 +304,13 @@ class ScientificWorkflow:
     def prepare_inputs(self):
         if not self.modules.intersection({"context", "isolation", "visibility", "progress"}):
             return
-        self.sources.update(
-            p.relative_to(self.service.work).as_posix()
-            for p in (self.service.work / "literature").glob("*.txt")
-        )
+        # Downloads alone do not make every paper a prerequisite to the current
+        # decision. Read sources enter through observe_source; SciMON separately
+        # retrieves its literature. Preserve the full files without forcing a
+        # serial extraction of the growing download directory before any help/run.
         if self.service.manifest.get("operator_protocol"):
             self.sources.add("operator_protocol")
-        for name in sorted(self.sources):
+        for name in sorted(self.sources, key=lambda n: (n.startswith("literature/"), n)):
             document = source_text(self.service, name)
             digest = _key(document)
             checkpoint = self._state().get("input_sources", {}).get(name, {})
@@ -316,7 +318,17 @@ class ScientificWorkflow:
                 continue
             offset = checkpoint.get("offset", 0) if checkpoint.get("sha256") == digest else 0
             while offset < len(document):
-                text = document[offset : offset + 48000]
+                text = document[offset : offset + SOURCE_INPUT_PAGE_CHARS]
+                if offset + len(text) < len(document):
+                    # Keep complete source paragraphs where possible. The offset
+                    # advances only after verified records and their checkpoint
+                    # are committed, so a failed later page never repeats earlier
+                    # extraction or marks an unprocessed source complete.
+                    boundary = text.rfind("\n\n")
+                    if boundary < len(text) // 2:
+                        boundary = text.rfind("\n")
+                    if boundary >= len(text) // 2:
+                        text = text[: boundary + 1]
                 package = self._request(
                     "Extract original scientific observations and necessary physical constraints. "
                     "Copy values and units as reported; use not_reported when absent. Every datum "

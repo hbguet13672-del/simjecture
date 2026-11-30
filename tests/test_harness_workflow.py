@@ -330,6 +330,50 @@ def test_primary_observations_reach_raw_view_and_exclude_historical_explanations
     assert raw_inputs(s)[0] == []
 
 
+def test_source_extraction_resumes_completed_pages_and_ignores_unread_downloads(tmp_path):
+    s = study(tmp_path, isolation="active", context="active")
+    primary = s.work / "paper.txt"
+    original = "At 100 ns the measured temperature was 20 eV.\n\n" * 1200
+    primary.write_text(original)
+    literature = s.work / "literature"
+    literature.mkdir()
+    unread = literature / "unread.txt"
+    unread.write_text("A downloaded paper that has not been read for this decision.")
+    successful, attempted = [], []
+    failed_once = False
+
+    def extract(task, schema, data):
+        nonlocal failed_once
+        assert schema["title"] == "ScientificInputs"
+        attempted.append((data["source"], data["offset"]))
+        # Models can time out on dense 48K-character extraction responses even
+        # though the request fits their context window.
+        if len(data["text"]) > 16000:
+            raise TimeoutError("Extraction response did not fit the provider time allowance")
+        if data["source"] == "paper.txt" and data["offset"] and not failed_once:
+            failed_once = True
+            raise TimeoutError("A transient provider interruption on a later page")
+        successful.append(data)
+        return {"records": []}
+
+    flow = ScientificWorkflow(s, extract, time.time() + 60)
+    flow.observe_source(primary)
+    with pytest.raises(TimeoutError):
+        flow.prepare_inputs()
+    checkpoint = flow._state()["input_sources"]["paper.txt"]
+    assert 0 < checkpoint["offset"] < len(original) and not checkpoint["complete"]
+    flow.prepare_inputs()
+    pages = [d for d in successful if d["source"] == "paper.txt"]
+    assert "".join(d["text"] for d in pages) == original
+    assert attempted.count(("paper.txt", 0)) == 1
+    assert flow._state()["input_sources"]["paper.txt"]["complete"]
+    assert all(source != "literature/unread.txt" for source, _ in attempted)
+    # An explicit read still makes the complete downloaded source eligible.
+    flow.observe_source(unread)
+    flow.prepare_inputs()
+    assert any(d["source"] == "literature/unread.txt" for d in successful)
+
+
 def test_visibility_rebases_old_interpretation_but_keeps_complete_recent_tool_groups(tmp_path):
     s = study(tmp_path, visibility="active")
     flow = ScientificWorkflow(s, lambda *a: None, time.time() + 60)

@@ -47,7 +47,15 @@ class HelperResult(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     status: Literal["completed", "blocked"]
     summary: str = Field(min_length=16, max_length=8000)
-    artifacts: list[str] = Field(default_factory=list, max_length=32)
+    artifacts: list[str] = Field(
+        default_factory=list,
+        max_length=32,
+        description=(
+            "Private-workspace relative regular files to hand off. Include all required "
+            "deliverables. Never list directories, inputs/, CONTEXT.json or HELPER_RESULT.json. "
+            "Package supporting file collections in an archive and list that archive file."
+        ),
+    )
     checks: list[str] = Field(default_factory=list, max_length=32)
     unresolved: list[str] = Field(default_factory=list, max_length=32)
 
@@ -201,11 +209,43 @@ class HelpService:
             put(path, record)
         return record
 
+    def _help_review_sources(self, request):
+        """Make frozen helper context readable by the API Director's asset tool."""
+        from .review_assets import freeze_file
+
+        directory = self.root / "help_context" / request["id"]
+        bindings = {"CONTEXT.json": request["context_sha256"]}
+        if request.get("views_sha256"):
+            bindings["IDEATION_VIEWS.json"] = request["views_sha256"]
+        bindings.update({"inputs/" + name: digest for name, digest in request["files"].items()})
+        available, unavailable = {}, {}
+        for name, expected in bindings.items():
+            try:
+                source = directory / relative_path(name)
+                if (
+                    directory.is_symlink()
+                    or not directory.resolve().is_relative_to(self.root)
+                    or source.is_symlink()
+                    or not source.resolve().is_relative_to(directory.resolve())
+                ):
+                    raise ValueError("Helper context source escapes its frozen directory")
+                available[name] = freeze_file(self.root, source, expected_sha256=expected)
+            except (OSError, ValueError) as error:
+                unavailable[name] = dict(
+                    sha256=expected,
+                    reason=str(error) if isinstance(error, ValueError) else type(error).__name__,
+                )
+        return dict(available=available, unavailable=unavailable)
+
     def help_status(self, identifier=None):
         self.reconcile_helpers()
         if identifier:
             request = self._read("help_requests", identifier)
-            result = dict(request, helpers=[self._read("helper_tasks", i) for i in request["tasks"]])
+            result = dict(
+                request,
+                helpers=[self._read("helper_tasks", i) for i in request["tasks"]],
+                review_sources=self._help_review_sources(request),
+            )
             if request.get("independent_ideas") and request["status"] == "resolved":
                 result["reunion"] = {
                     "original_context": request["context_file"],
@@ -219,7 +259,13 @@ class HelpService:
                     ],
                 }
             return result
-        return dict(requests=self._all("help_requests"), tasks=self._all("helper_tasks"))
+        return dict(
+            requests=[
+                dict(request, review_sources=self._help_review_sources(request))
+                for request in self._all("help_requests")
+            ],
+            tasks=self._all("helper_tasks"),
+        )
 
     def pending_help(self):
         return [r for r in self._all("help_requests") if r["status"] == "queued"]
@@ -624,6 +670,7 @@ def finish_helper(service, identifier, returncode, *, usage=None, timed_out=Fals
                 record.update(
                     status=result.status, result=dict(result.model_dump(), artifacts=artifacts)
                 )
+                record.pop("error", None)
         except (OSError, ValueError) as error:
             record.update(status="failed", error=str(error))
         put(service.root / "helper_tasks" / f"{identifier}.json", record)
@@ -690,6 +737,10 @@ artifacts for the parent to inspect.
 {skill_context()}
 Before exiting, write HELPER_RESULT.json matching this schema:
 {json.dumps(HelperResult.model_json_schema())}
+List only existing regular deliverable files under your private workspace in artifacts.
+Do not list directories, inputs/, CONTEXT.json, or HELPER_RESULT.json itself. For a
+collection of papers, source trees or run outputs, create an archive and list that file
+alongside the required top-level deliverables. Keep the list within 32 files.
 Use completed only when the specified deliverables and criteria are met; list
 the checks actually performed and remaining limitations. Otherwise use blocked
 and explain the obstacle. Process exit or saying 'done' is not a handoff.

@@ -122,6 +122,58 @@ def test_no_unroutable_help_request_without_director(tmp_path):
     assert not s._all("help_requests")
 
 
+def test_director_can_read_bound_helper_inputs_and_reports_tampering(tmp_path):
+    from conjecture_solver.review_assets import read_asset
+
+    sup = supervisor(tmp_path)
+    service = sup.service
+    item = request(service)
+    packet = sup.director_packet()
+    sources = packet["help_requests"]["requests"][0]["review_sources"]
+    assert not sources["unavailable"]
+    refs = sources["available"]
+    assert read_asset(service.root, refs["inputs/calc.py"]["sha256"])["content"] == "print(1)\n"
+    context = read_asset(service.root, refs["CONTEXT.json"]["sha256"], json_path="question")
+    assert json.loads(context["content"]) == item["question"]
+    frozen = service.root / "help_context" / item["id"] / "inputs/calc.py"
+    frozen.write_text("changed after the help request")
+    changed = service.help_status(item["id"])["review_sources"]
+    assert "inputs/calc.py" not in changed["available"]
+    assert "changed" in changed["unavailable"]["inputs/calc.py"]["reason"]
+
+
+def test_independent_ideation_views_are_readable_by_api_director(tmp_path):
+    from conjecture_solver.review_assets import read_asset
+    from tests.test_harness_progress_context import _ideation_jobs
+
+    service, _ = _ideation_jobs(tmp_path)
+    item = service._all("help_requests")[0]
+    sources = service.help_status(item["id"])["review_sources"]
+    reference = sources["available"]["IDEATION_VIEWS.json"]
+    assert reference["sha256"] == item["views_sha256"]
+    raw = read_asset(service.root, reference["sha256"], json_path="observations")
+    observation_view = json.loads(raw["content"])
+    assert set(observation_view) == {"goal", "observations", "constraints"}
+    assert "PRIVATE_PARENT_MECHANISM" not in raw["content"]
+
+
+def test_corrected_file_handoff_clears_old_transfer_error(tmp_path):
+    service = supervisor(tmp_path).service
+    item = request(service)
+    task = service.assign_helpers([assignment(item["id"])], [], director="fixture")[0]
+    work = service.root / service._read("helper_tasks", task)["workspace"]
+    (work / "support").mkdir()
+    (work / "answer.txt").write_text("An unreviewed helper calculation.")
+    put(work / "HELPER_RESULT.json", dict(
+        status="completed", summary="Wrote the requested calculation and supporting files.",
+        artifacts=["answer.txt", "support/"], checks=[], unresolved=[],
+    ))
+    assert finish_helper(service, task, 0)["status"] == "failed"
+    corrected = result(service, task)
+    assert corrected["status"] == "completed" and "error" not in corrected
+    assert not service.status()["scientific_completed"]
+
+
 def test_help_wakes_director_before_periodic_interval_and_assigns_two_jobs(tmp_path, monkeypatch):
     sup = supervisor(tmp_path)
     item = request(sup.service)
