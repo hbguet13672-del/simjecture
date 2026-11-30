@@ -314,6 +314,9 @@ class Workspace(MachineWorkspace, ProjectCollections):
             scientific_taste=(
                 None if version == "original" else self.launch_scientific_taste(payload)
             ),
+            **({"free_exploration": payload["free_exploration"]}
+               if version == "enhanced" and completion_policy == "explore"
+               and "free_exploration" in payload else {}),
         )
 
     def scientific_taste_default(self):
@@ -1953,6 +1956,14 @@ class Workspace(MachineWorkspace, ProjectCollections):
             if policy not in {"answer", "repair", "explore"}:
                 raise ValueError("Choose answer, repair or explore completion")
             brief["completion_policy"] = policy
+            if policy == "explore" and self.research_version() == "enhanced":
+                from ..goal_exploration import FreeExplorationConfig
+
+                raw_exploration = payload.get("free_exploration", prior.get("free_exploration"))
+                if raw_exploration is not None:
+                    brief["free_exploration"] = FreeExplorationConfig.model_validate(
+                        raw_exploration
+                    ).model_dump(mode="json")
             if "capability_directory" not in payload:
                 brief["capability_directory"] = prior.get("capability_directory", "auto")
             if not instrument and prior.get("instrument") and brief["capability_directory"]:
@@ -2612,7 +2623,9 @@ class Workspace(MachineWorkspace, ProjectCollections):
                     reasoning_effort=config.get("reasoning_effort") or None,
                     judge_reasoning_effort=payload.get("judge_reasoning_effort") or None,
                     director_enabled=payload.get("director_enabled", True),
-                    **self.research_launch_options(payload, brief["completion_policy"]),
+                    **self.research_launch_options(
+                        {**brief, **payload}, brief["completion_policy"]
+                    ),
                     allow_solver_development=payload.get(
                         "allow_solver_development", brief.get("allow_solver_development", True)
                     ),

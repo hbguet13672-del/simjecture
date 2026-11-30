@@ -97,6 +97,10 @@ def configure_parser(parser):
     )
     parser.add_argument("--provider-config")
     parser.add_argument("--completion-policy", choices=["answer", "repair", "explore"])
+    parser.add_argument(
+        "--free-exploration-config", type=Path,
+        help="Frozen JSON hypothesis range, MCTS settings and experiment/tree budgets for explore",
+    )
     parser.add_argument("--model")
     parser.add_argument("--judge-model")
     parser.add_argument("--director-model")
@@ -448,6 +452,15 @@ def _run(args):
     reserve = getattr(args, "report_reserve_seconds", None)
     if reserve is None and not existing_research:
         reserve = default_report_reserve(args.wall_seconds)
+    free_exploration = None
+    if getattr(args, "free_exploration_config", None):
+        free_exploration = json.loads(args.free_exploration_config.read_text())
+    elif not existing_research and getattr(args, "completion_policy", None) == "explore":
+        free_exploration = {"hypothesis_scope": {"goal": hypothesis}}
+    if (
+        free_exploration or existing_research.get("free_exploration")
+    ) and not args.director_enabled:
+        raise ValueError("Free exploration requires independent automated scientific oversight")
     service = ResearchService.create(
         args.campaign,
         hypothesis if hypothesis is not None else existing_research["hypothesis"],
@@ -464,6 +477,7 @@ def _run(args):
         scientific_taste=json.loads(args.scientific_taste_config.read_text())
         if getattr(args, "scientific_taste_config", None)
         else None,
+        free_exploration=free_exploration,
         method_review_scope=existing_research.get("method_review_scope", "study")
         if existing_research
         else "used_instruments",
@@ -519,6 +533,7 @@ def _run(args):
             director_enabled=args.director_enabled,
             attention_config=args.attention_config,
             scientific_taste=service.manifest.get("scientific_taste"),
+            free_exploration=service.manifest.get("free_exploration"),
             allow_solver_development=args.allow_solver_development,
             capability_directory=str(args.capabilities) if args.capabilities else None,
             method_review_scope=supervisor.service.manifest.get("method_review_scope", "study"),

@@ -85,6 +85,9 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     }
     for field, value in fields.items():
         page.locator("#brief-" + field).fill(value)
+    page.locator("#free-hypothesis-scope").fill("Periodic diffusion\nUniform damping")
+    page.locator("#free-excluded").fill("Unknown calibration drift")
+    page.locator("#free-max-experiments").fill("9")
     with page.expect_response(lambda r: "/api/workspace/brief" in r.url) as saved:
         page.locator("#save-brief").click()
     assert saved.value.ok
@@ -96,6 +99,11 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     assert len(captured) == 1
     assert captured[0].completion_policy == "explore"
     assert captured[0].hypothesis == fields["question"]
+    assert captured[0].free_exploration.max_experiments == 9
+    assert captured[0].free_exploration.hypothesis_scope == {
+        "scope_1": "Periodic diffusion", "scope_2": "Uniform damping",
+    }
+    assert captured[0].free_exploration.excluded == ["Unknown calibration drift"]
     assert fields["constraints"] in captured[0].instruction
     assert fields["criteria"] in captured[0].instruction
 

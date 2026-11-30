@@ -1,0 +1,44 @@
+# Pytest discovers these imported fixtures under the same names as test parameters.
+# ruff: noqa: F811
+import os
+from pathlib import Path
+
+from tests.test_exploration_browser import site, ui  # noqa: F401
+from tests.test_goal_exploration import initialize, scientific_run
+from tests.test_goal_exploration import study as goal_study  # noqa: F401
+
+
+def test_macro_structure_budget_and_unanswered_status_are_visible_in_both_languages(
+    site, ui, goal_study
+):
+    base, app, _, _ = site
+    initialize(goal_study)
+    scientific_run(goal_study)
+    token = app.registry.register(goal_study.root)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={token}")
+    panel = page.locator('#monitor-exploration [data-goal-search="true"]')
+    expect(panel).to_be_visible()
+    expect(panel).to_contain_text("The original question remains unresolved")
+    expect(panel).to_contain_text("1 / 64")
+    tree = page.locator("#monitor-exploration")
+    expect(tree.locator('[data-exploration-node="macro:spatial"]')).to_be_visible()
+    expect(tree.locator('[data-exploration-node="macro:limits"]')).to_be_visible()
+    tree.locator('[data-exploration-node="macro:spatial"] > button').click()
+    details = tree.locator('[data-inspector-node="macro:spatial"]')
+    expect(details).to_contain_text("Discriminate the rival decay mechanisms")
+    expect(details.get_by_role("button", name="Guide this direction")).to_have_count(0)
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(panel).to_contain_text("原始问题仍未解决")
+    expect(panel).to_contain_text("给定问题下的自由探索")
+    screenshot_dir = os.environ.get("SIMJECTURE_TEST_SCREENSHOT_DIR")
+    if screenshot_dir:
+        destination = Path(screenshot_dir)
+        destination.mkdir(parents=True, exist_ok=True)
+        tree.screenshot(path=str(destination / "goal-exploration-desktop.png"))
+    page.set_viewport_size({"width": 390, "height": 780})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if screenshot_dir:
+        page.screenshot(
+            path=str(Path(screenshot_dir) / "goal-exploration-mobile.png"), full_page=True
+        )

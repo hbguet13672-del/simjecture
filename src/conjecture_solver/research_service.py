@@ -163,7 +163,16 @@ class ResearchService(
         method_review_scope=None,
         artifact_policy=None,
         scientific_taste=None,
+        free_exploration=None,
     ):
+        from .goal_exploration import FreeExplorationConfig
+
+        exploration_config = (
+            FreeExplorationConfig.model_validate(free_exploration).model_dump(mode="json")
+            if free_exploration is not None else None
+        )
+        if exploration_config and completion_policy not in {None, "explore"}:
+            raise ValueError("Free exploration requires completion_policy=explore")
         taste_config = TasteConfig.model_validate(
             {} if scientific_taste is None else scientific_taste
         ).model_dump(mode="json")
@@ -186,6 +195,10 @@ class ResearchService(
         root.mkdir(parents=True, exist_ok=True)
         if (root / "research.json").exists():
             existing = cls(root)
+            if exploration_config is not None and (
+                exploration_config != existing.manifest.get("free_exploration")
+            ):
+                raise ValueError("Free exploration scope and search budgets are immutable")
             if (
                 scientific_taste is not None
                 and taste_config != existing.frozen_taste_config().model_dump(mode="json")
@@ -234,6 +247,8 @@ class ResearchService(
             return existing
         execution_backend = execution_backend or "bubblewrap"
         completion_policy = completion_policy or "repair"
+        if exploration_config and completion_policy != "explore":
+            raise ValueError("Free exploration requires completion_policy=explore")
         if completion_policy not in {"answer", "repair", "explore"}:
             raise ValueError("Unknown completion policy")
         if execution_backend not in {"bubblewrap", "proot-cooperative", "process-cooperative"}:
@@ -289,6 +304,7 @@ class ResearchService(
             root / "research.json",
             dict(
                 **({"scientific_taste": taste_config} if scientific_taste is not None else {}),
+                **({"free_exploration": exploration_config} if exploration_config else {}),
                 schema_version=3,
                 study_id=uuid.uuid4().hex,
                 methods_required=bool(registry.hashes or remote_capabilities),
@@ -621,6 +637,9 @@ class ResearchService(
                 raise ValueError("Investigation finished; use a continuation for new experiments")
             if self.manifest.get("completion_policy") == "explore":
                 from .autonomous_exploration import pending_exploration_interventions
+                from .goal_exploration import admission_guard
+
+                admission_guard(self, plan=plan, stage=stage, purpose=purpose)
 
                 if pending_exploration_interventions(self):
                     raise ValueError(

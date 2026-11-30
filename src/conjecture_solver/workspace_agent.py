@@ -761,7 +761,8 @@ def agent_tools(
             """Work directly on the scientific exploration tree. Use schema to inspect an action.
 
             Args:
-                action: schema, tree, propose, select, measure, observe, reflect,
+                action: schema, tree, decompose, propose, select, measure, observe, assess,
+                    link_evidence, reflect,
                     respond_intervention, or deliver.
                 inputs: Actual action fields. For schema use {"action":"propose"} to inspect
                     only that operation. For measure use experiment and metrics mapping names

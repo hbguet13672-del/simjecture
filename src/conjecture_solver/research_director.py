@@ -11,6 +11,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .agent_supervisor import AgentSupervisor, parse_judge_stream
+from .goal_exploration import GoalSynthesis
+from .goal_exploration import configuration as exploration_configuration
 from .research_development import development_guidance
 from .research_helpers import HelperAssignment, HelpReply
 from .research_limits import OperatingLimits, configure_limits, operating_limits
@@ -33,6 +35,7 @@ class HandoffAssessment(BaseModel):
     rationale: str = Field(min_length=16, max_length=3000)
     evidence_refs: list[str] = Field(min_length=1, max_length=64)
     next_test: str | None = Field(default=None, min_length=1, max_length=2400)
+    goal_assessment: GoalSynthesis | None = None
 
     @model_validator(mode="after")
     def require_attainable_test(self):
@@ -135,6 +138,26 @@ class DirectorVerdict(BaseModel):
 
 
 class ResearchDirector:
+    def goal_synthesis_guidance(self, packet):
+        if not exploration_configuration(self.service):
+            return ""
+        return (
+            "\nThis is goal-constrained free exploration. Include goal_assessment in the "
+            "handoff assessment. Independently decide whether the combined reviewed branch "
+            "conclusions answer the ORIGINAL question within the frozen hypothesis range. "
+            "Read the current macro decomposition, its success criteria, contradictory "
+            "results and cross-branch evidence. For answered=true, coverage must map EVERY "
+            "current leaf subproblem ID to current independent scientific claim-review IDs "
+            "belonging to that subproblem. Report acceptance, execution success, a forecast "
+            "or a transferred provisional observation cannot establish goal resolution. "
+            "If unanswered and the free_exploration budget is not exhausted, choose continue "
+            "and provide next_decomposition suggestions plus a concrete next_test. The worker "
+            "must reconsider the macro structure autonomously. At a resource limit, accept "
+            "an honest bounded report with answered=false, explicit unresolved_questions, "
+            "and next_decomposition suggestions for future work. Do not ask the operator "
+            "to choose scientific branches. Return answer and unresolved_questions in all cases.\n"
+        )
+
     def director_packet(self):
         from .research_continuation import steering
         from .research_harness import safe_brief, state_index
@@ -293,7 +316,7 @@ check claims and reports.
                 properties["handoff_assessment"] = {"$ref": "#/$defs/HandoffAssessment"}
                 review_schema = {
                     "type": "object", "required": required, "properties": properties,
-                    "$defs": {"HandoffAssessment": schema["$defs"]["HandoffAssessment"]},
+                    "$defs": schema["$defs"],
                     "additionalProperties": False,
                 }
                 view = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})
@@ -316,6 +339,7 @@ check claims and reports.
                     "For continue, specify a feasible next test and its decision value. For accept, "
                     "state the supported scope and the condition that could reopen it. Independent "
                     "claim and report review follow separately. Return only the fields in this schema."
+                    + self.goal_synthesis_guidance(packet)
                     + "\nSCHEMA:\n" + json.dumps(review_schema)
                     + "\nPACKET:\n" + json.dumps(view)
                 )
@@ -342,6 +366,7 @@ specific next_test when obtainable; choose accept when the attainable result is 
 sufficient or the evidence supports deferral, and explain the scope and reopening condition.
 Acceptance permits report preparation only. Independent claim and report reviews still apply.
 """
+                exploration_prompt += self.goal_synthesis_guidance(packet)
         development_policy = packet["solver_development"]["policy"]
         packet = packet_view(self.root, {k: v for k, v in packet.items() if k != "record_index"})
         return (
@@ -836,6 +861,13 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                     raise ValueError(
                         "Handoff assessment must cite the current request, basis and evidence"
                     )
+                if exploration_configuration(self.service):
+                    from .autonomous_exploration import FAMILY
+                    from .goal_exploration import validate_goal_assessment
+                    from .research_harness import Journal
+
+                    _, current_tree = Journal(self.service, "active").snapshot(FAMILY)
+                    validate_goal_assessment(self.service, current_tree, assessment.model_dump())
             self.service.validate_help_plan(validated.helper_tasks, validated.help_replies)
             pending_help = {
                 r["id"]

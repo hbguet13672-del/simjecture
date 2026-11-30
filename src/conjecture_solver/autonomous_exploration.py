@@ -13,12 +13,12 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from . import goal_exploration as goal_search
 from .harness_progress import _reviewed
 from .research_continuation import steering
-from .research_experiment_search import DEFAULT_TIE_TOLERANCE, order_by_scientific_value
+from .research_experiment_search import DEFAULT_TIE_TOLERANCE, Prediction, order_by_scientific_value
 from .research_finalization import execution_deadline, report_status
 from .research_harness import Journal, digest
-from .research_experiment_search import Prediction
 from .research_issues import Identifier, TasteModel, Text
 from .research_notebook import ResearchNote
 
@@ -103,6 +103,11 @@ class Direction(TasteModel):
     decision_relevance: Unit = 1.0
     resolution: Resolution | None = None
     evidence_refs: Refs = Field(default_factory=list)
+    subproblem: Identifier | None = None
+    hypothesis_ids: Refs = Field(default_factory=list)
+    scope_refs: Refs = Field(default_factory=list)
+    evidence_context: Text | None = None
+    belief_prior_samples: list[bool] = Field(default_factory=list, max_length=256)
 
     @model_validator(mode="after")
     def meaningful_branches(self):
@@ -224,6 +229,7 @@ MODELS = dict(
     observe=Observe,
     deliver=Deliver,
     respond_intervention=InterventionResponse,
+    **goal_search.MODELS,
 )
 
 
@@ -264,6 +270,7 @@ def _scope(service):
 
 def _initialize(service, state):
     contract = _scope(service)
+    goal_search.initialize(service, state)
     if "scope" in state:
         if state["scope"] != contract:
             raise ValueError("Frozen operator objective or protocol changed")
@@ -459,10 +466,11 @@ def _rank(service, state):
                 group, tolerance, score=lambda r: r[field],
                 cost=lambda r: (r["estimated_seconds"], r["direction"]),
             ))
-    return order, remaining
+    return goal_search.rank(service, state, order), remaining
 
 
 def _propose(service, state, spec):
+    goal_search.before_propose(service, state, spec)
     history = list(state["directions"].values())
     steer = {r["id"]: r for r in steering(service.root)}
     director = {r["id"]: r for r in service._all("director") if r.get("decision") == "replan"}
@@ -481,7 +489,8 @@ def _propose(service, state, spec):
             for ref in [*n["evidence_refs"], *n["guidance_refs"]]
         }
         new_basis = (set(proposal.evidence_refs) | set(proposal.guidance_refs)) - prior_bases
-        if state["selections"] and proposal.parent == "root" and not new_basis:
+        if (state["selections"] and proposal.parent == "root" and not new_basis
+                and "goal_search" not in state):
             raise ValueError(
                 "Additional root directions need new evidence or operator/Director guidance"
             )
@@ -498,6 +507,7 @@ def _propose(service, state, spec):
                 for ref, row in state.get("review_feedback", {}).items()
                 if parent["id"] in row["directions"]
             )
+            inherited.update(goal_search.related_evidence(state, parent["id"]))
             if not (inherited.intersection(proposal.evidence_refs) or proposal.guidance_refs):
                 raise ValueError(
                     "A child direction must address its parent's recorded evidence or reflection"
@@ -572,10 +582,12 @@ def _propose(service, state, spec):
             source=proposal.parent,
             target=proposal.id,
         )
+    goal_search.after_propose(state, spec)
 
 
 def _select(service, state, spec):
     ranking, _ = _rank(service, state)
+    goal_search.before_select(service, state, spec, ranking)
     chosen = spec.direction or next((r["direction"] for r in ranking if r["eligible"]), None)
     entry = next((r for r in ranking if r["direction"] == chosen), None)
     authorizing = bool(
@@ -687,6 +699,7 @@ def _select(service, state, spec):
     node.pop("suspended_by_selection", None)
     node.update(plan=note["id"], claim_id=spec.claim_id, status="active")
     state["active"] = chosen
+    goal_search.record_selection(state)
     state["selections"].append(
         dict(
             direction=chosen,
@@ -711,6 +724,14 @@ def _select(service, state, spec):
                 }
                 for candidate in ranking
             ],
+            **({"mcts_selection": {
+                "decomposition_revision": state["goal_search"]["decompositions"][-1]["revision"],
+                "candidates": [
+                    {k: r[k] for k in ("direction", "eligible", "reason", "mcts_path",
+                                      "mcts_visits", "mcts_mean_value", "mcts_uct")}
+                    for r in ranking
+                ],
+            }} if "goal_search" in state else {}),
         )
     )
     _event(
@@ -900,6 +921,7 @@ def _refresh(service, state):
         reviews=reviews,
         pending=sorted(pending),
     )
+    goal_search.synchronize(service, state)
     known = {e["record_id"] for e in state["events"] if e["kind"] == "operator_steer"}
     for message in steering(service.root):
         if message["id"] not in known:
@@ -1036,6 +1058,8 @@ def _report_state(service, handoff_hash):
                 report_sha256=row["report_sha256"],
                 report=row["report"],
                 report_id=row.get("id"),
+                **({"goal_assessment": row["assessment"]["goal_assessment"]}
+                   if (row.get("assessment") or {}).get("goal_assessment") else {}),
             )
         except (ValueError, KeyError, OSError):
             continue
@@ -1043,7 +1067,9 @@ def _report_state(service, handoff_hash):
 
 
 def _independent_handoffs(service):
-    return bool(service.manifest.get("director_policy", {}).get("enabled"))
+    return bool(service.manifest.get("free_exploration")) or bool(
+        service.manifest.get("director_policy", {}).get("enabled")
+    )
 
 
 def _request_basis(service, state, proposal):
@@ -1069,6 +1095,7 @@ def _request_basis(service, state, proposal):
         cutoff=execution_deadline(service.manifest),
         budget=service.manifest.get("budget_extensions", []),
         support=support,
+        **({"goal_search": state["goal_search"]} if "goal_search" in state else {}),
     )
     # Every supplied file binds this particular request. Merely changing the list
     # of cited files, forecasts or prose cannot overturn a Director's rejection.
@@ -1184,7 +1211,8 @@ def _request_handoff(service, state, proposal):
         ),
         None,
     )
-    if rejection and not _reconsideration_allowed(service, state, rejection):
+    exhausted = "goal_search" in state and goal_search.budget_status(service, state)["exhausted"]
+    if rejection and not exhausted and not _reconsideration_allowed(service, state, rejection):
         raise ValueError(
             "The Director requested further investigation. Address its next test with "
             "new evidence, a verified blocker, or changed resources before resubmitting"
@@ -1262,6 +1290,7 @@ def apply_handoff_assessment(service, director_id, packet):
         if current.get("status") == "pending" and current["id"] == requested["id"]:
             if current != requested:
                 raise ValueError("Current handoff request differs from the Director packet")
+            goal_search.apply_goal_assessment(service, state, assessment, director_id)
             current.update(
                 status="accepted" if decision == "accept" else "continue",
                 assessment={**assessment, "director_ref": director_id},
@@ -1523,6 +1552,24 @@ def _tree(service, state, revision):
         edges=[],
         delivery=None,
     )
+    if free := goal_search.view(service, state):
+        data["free_exploration"] = free
+        for problem in (free["decomposition"] or {}).get("subproblems", []):
+            parent = "root" if problem["parent"] == "root" else "macro:" + problem["parent"]
+            key = "macro:" + problem["id"]
+            data["nodes"].append(dict(
+                id=key, parent=parent, kind="subproblem", title=problem["question"],
+                question=problem["question"], goal_link=problem["goal_contribution"],
+                status="subproblem", hypotheses=problem["hypotheses"],
+                success_criteria=problem["success_criteria"], evidence_refs=[], review_refs=[],
+            ))
+            data["edges"].append(dict(source=parent, target=key, kind="decomposition"))
+        if free["phase"] in {"macro_decomposition", "macro_redecomposition", "budget_closeout"}:
+            data["phase"] = free["phase"]
+            data["decision_reason"] = "; ".join(free["redecomposition_reasons"]) or free["phase"]
+        data["stop_recommended"] = not pending and (
+            free["budget"]["exhausted"] or free["goal_answered"] or bool(handoff)
+        )
     current_experiments = defaultdict(list)
     for experiment in service._all("experiments"):
         if experiment["status"] in {"queued", "running"} and experiment.get("research_direction"):
@@ -1544,7 +1591,14 @@ def _tree(service, state, revision):
                 priority=by_id[node["id"]]["marginal_value"],
             )
         )
-        data["edges"].append(dict(source=node["parent"], target=node["id"], kind="direction"))
+        parent = node["parent"]
+        if free and (
+            parent == "root"
+            or free["assignments"][parent] != free["assignments"][node["id"]]
+        ):
+            parent = "macro:" + free["assignments"][node["id"]]
+        data["nodes"][-1]["parent"] = parent
+        data["edges"].append(dict(source=parent, target=node["id"], kind="direction"))
     if handoff:
         status = (
             "independently_reviewed"
@@ -1555,6 +1609,13 @@ def _tree(service, state, revision):
         )
         handoff_hash = digest(handoff)
         report = _report_state(service, handoff_hash)
+        if free and report.get("goal_assessment"):
+            synthesis = report["goal_assessment"]
+            free["goal_answered"] = bool(synthesis["answered"] and report["status"] == "accepted")
+            free["goal_review"] = dict(
+                assessment=synthesis, report_ref=report.get("report_id"),
+                packet_sha256=report["packet_sha256"], source="independent_report_review",
+            )
         theory = handoff.get("theory_candidate")
         if theory:
             valid = {
@@ -1585,6 +1646,8 @@ def _tree(service, state, revision):
             unresolved_interventions=unanswered,
             unresolved_at_handoff=state.get("unanswered_at_handoff", []),
             pending_independent_report_review=report["status"] != "accepted",
+            **({"goal_answered": free["goal_answered"], "goal_review": free["goal_review"]}
+               if free else {}),
         )
     return data
 
@@ -1659,6 +1722,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
             )
         if action == "propose":
             _propose(service, state, spec)
+        elif action in goal_search.MODELS:
+            goal_search.command(service, state, action, spec)
         elif action == "select":
             if any(row["response"] is None for row in _interventions(service, state)):
                 raise ValueError(
