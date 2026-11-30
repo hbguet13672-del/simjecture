@@ -1006,6 +1006,19 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
         base = root / directory
         if base.is_symlink() or not base.is_dir():
             continue
+        if directory == "experiments":
+            receipts = sorted(base.glob("*.json"))
+            for receipt in receipts:
+                row = load_json_object(receipt) or {}
+                if not row.get("id") or not isinstance(row.get("outputs"), list):
+                    continue
+                include("experiments/" + receipt.name, category="record")
+                for name in row["outputs"]:
+                    include(f"experiments/{row['id']}/workspace/{name}", category="experiment")
+                for name in row.get("binding", {}).get("inputs", {}):
+                    include(f"experiments/{row['id']}/workspace/{name}", category="record")
+            if receipts:
+                continue
         for artifact in list_contained_artifacts(base, max_entries=600):
             if artifact.kind != "file":
                 continue

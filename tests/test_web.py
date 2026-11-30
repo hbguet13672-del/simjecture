@@ -747,3 +747,26 @@ def test_web_server_rejects_non_loopback_bind(tmp_path: Path) -> None:
     application = SimjectureWebApplication(scan_roots=(tmp_path,))
     with pytest.raises(ValueError, match="localhost only"):
         create_server(application, host="0.0.0.0", port=0)
+
+
+def test_native_declared_outputs_survive_earlier_solver_build_file_volume(tmp_path):
+    from conjecture_solver.research_service import put
+    from conjecture_solver.web.application import _artifact_index
+
+    root = tmp_path / "study"
+    root.mkdir()
+    for eid in ["exp_first", "exp_later"]:
+        workspace = root / "experiments" / eid / "workspace"
+        workspace.mkdir(parents=True)
+        (workspace / "measurement.json").write_text('{"value":0.5}')
+        put(root / "experiments" / (eid + ".json"), dict(
+            id=eid, outputs=["measurement.json"], binding={"inputs": {}},
+        ))
+    build = root / "experiments/exp_first/workspace/private_build"
+    build.mkdir()
+    for i in range(650):
+        (build / f"source-{i:04d}.c").write_text("/* unreported build source */")
+    artifacts = {r["path"]: r for r in _artifact_index(root, raw_claims=[])}
+    assert artifacts["experiments/exp_first/workspace/measurement.json"]["preview"] == "text"
+    assert artifacts["experiments/exp_later/workspace/measurement.json"]["preview_text"]
+    assert not any("private_build" in name for name in artifacts)
