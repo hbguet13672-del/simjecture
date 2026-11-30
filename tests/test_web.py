@@ -442,6 +442,39 @@ def test_web_artifacts_are_contained_and_symlinks_are_rejected(tmp_path: Path) -
         application.artifact(token, "workspace/escape.txt")
 
 
+def test_native_products_survive_private_build_volume_and_status_is_not_a_conclusion(tmp_path):
+    from tests.test_research_director import supervisor
+    from tests.test_research_helpers import assignment, request, result
+
+    sup = supervisor(tmp_path)
+    service = sup.service
+    item = request(service)
+    helper = service.assign_helpers([assignment(item["id"])], [], director="fixture")[0]
+    result(service, helper)
+    build = service.root / "helpers/private-build"
+    build.mkdir()
+    for i in range(650):
+        (build / f"private-{i:04d}.o").write_bytes(b"private compiler output")
+    (service.work / "analysis.c").write_text("/* Actual research source */\n")
+    sup.report()
+    app = SimjectureWebApplication(initial_run=service.root, scan_roots=(tmp_path,))
+    payload = app.campaign_snapshot(app.initial_campaign)
+    assert (service.root / "research_report.json").is_file()
+    assert payload["snapshot"]["report"] is None
+    artifacts = {row["path"]: row for row in payload["artifacts"]}
+    name = f"helper_results/{helper}/answer.txt"
+    assert artifacts[name]["category"] == "helper"
+    assert artifacts[name]["helper_status"] == "completed"
+    assert artifacts[name]["preview_text"]
+    assert app.artifact(app.initial_campaign, name).path.read_text()
+    assert artifacts["research/analysis.c"]["preview"] == "text"
+    assert not any("private-build" in path for path in artifacts)
+    (service.work / "RESULTS.md").write_text("# Draft findings\nAn unreviewed interpretation.\n")
+    draft = app.campaign_snapshot(app.initial_campaign)["snapshot"]["report"]
+    assert draft["kind"] == "draft" and draft["review_status"] == "not_started"
+    assert draft["source_path"] == "research/RESULTS.md"
+
+
 def test_read_only_web_application_rejects_mutations(tmp_path: Path) -> None:
     root = _campaign(tmp_path / "run")
     application = SimjectureWebApplication(

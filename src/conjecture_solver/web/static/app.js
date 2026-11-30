@@ -441,12 +441,15 @@ function renderStudyResult(data) {
   clear(host);
   const heading = element("h2");
   heading.id = "study-result-title";
-  SimjectureI18n.text(heading, "monitor.resultSummary");
+  SimjectureI18n.text(heading, report.kind === "draft" ? "monitor.draftSummary"
+    : report.kind === "approved_claims" ? "monitor.approvedFindings" : "monitor.resultSummary");
   host.append(heading);
-  if (data.exploration && !["supported", "falsified"].includes(data.engine?.original_disposition)) {
+  if (report.kind === "draft") {
+    host.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.draftScope")));
+  } else if (data.exploration && !["supported", "falsified"].includes(data.engine?.original_disposition)) {
     host.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.unresolvedDelivery")));
   }
-  const sourceText = report.source_path ? report.final_answer : data.exploration?.delivery?.summary;
+  const sourceText = report.final_answer;
   if (sourceText) {
     const lead = sourceText.split(/\n\s*\n/).find(p => p.trim() && !p.trim().startsWith("#"));
     if (lead) host.append(markdownBlock(lead.length > 1200 ? lead.slice(0, 1200) + "…" : lead));
@@ -462,7 +465,9 @@ function renderStudyResult(data) {
       ref.replaceWith(link);
     }
   }
-  const button = element("button", "button secondary", SimjectureI18n.message("monitor.readFinalReport"));
+  const button = element("button", "button secondary", SimjectureI18n.message(
+    report.kind === "draft" ? "monitor.readDraftReport" : report.kind === "approved_claims"
+      ? "monitor.readFindings" : "monitor.readFinalReport"));
   button.type = "button";
   button.onclick = () => {
     state.recordTabChosen = true;
@@ -2081,7 +2086,21 @@ function renderArtifacts() {
     panel.append(window.SimjectureI18n.text(paragraph("panel-placeholder", ""), "monitor.noArtifacts"));
     return;
   }
-  const grid = element("div", "artifact-grid");
+  const groups = new Map();
+  const records = element("details", "artifact-records");
+  records.append(element("summary", null, SimjectureI18n.message("monitor.artifactRecords")));
+  for (const [key, title] of [["helper", "monitor.artifactHelpers"],
+      ["research", "monitor.artifactResearch"], ["record", "monitor.artifactRecords"]]) {
+    const entries = artifacts.filter(a => (a.category === "helper" ? "helper"
+      : a.category === "record" ? "record" : "research") === key);
+    if (!entries.length) continue;
+    const section = key === "record" ? records : element("section", "artifact-section");
+    if (key !== "record") section.append(element("h3", null, SimjectureI18n.message(title)));
+    const grid = element("div", "artifact-grid");
+    section.append(grid);
+    groups.set(key, grid);
+    panel.append(section);
+  }
   for (const artifact of artifacts) {
     const card = element("article", "artifact-card");
     const preview = element("div", "artifact-preview");
@@ -2091,11 +2110,21 @@ function renderArtifacts() {
       image.alt = artifact.name;
       image.loading = "lazy";
       preview.append(image);
+    } else if (artifact.preview_text) {
+      preview.classList.add("artifact-preview-text");
+      preview.append(element("pre", "artifact-excerpt", artifact.preview_text));
     } else {
-      preview.append(element("span", null, artifact.preview === "text" ? "¶" : "◇"));
+      preview.classList.add("artifact-preview-file");
+      preview.append(element("span", null, artifact.name.split(".").pop().toUpperCase()));
     }
     const copy = element("div", "artifact-copy");
     copy.append(element("strong", null, artifact.name));
+    const origin = artifact.category === "helper"
+      ? (artifact.helper_status === "blocked" ? "monitor.artifactPartialHelper" : "monitor.artifactUnreviewedHelper")
+      : artifact.category === "experiment" ? "monitor.artifactExperiment"
+      : artifact.category === "record" ? "monitor.artifactRecord" : "monitor.artifactWorkFile";
+    copy.append(element("small", "artifact-origin", SimjectureI18n.message(origin)));
+    copy.append(element("small", "artifact-path", artifact.path));
     const claimed = SimjectureI18n.live(() => artifact.claimed_by?.length ? SimjectureI18n.t("ui.evidence-for", {p0: artifact.claimed_by.join(", ")}) : "");
     const meta = element("small", artifact.claimed_by?.length ? "claim-links" : null);
     SimjectureI18n.bindText(meta, () => `${artifact.size_label}${claimed}`);
@@ -2106,9 +2135,8 @@ function renderArtifacts() {
     link.rel = "noopener";
     copy.append(link);
     card.append(preview, copy);
-    grid.append(card);
+    groups.get(artifact.category === "helper" ? "helper" : artifact.category === "record" ? "record" : "research").append(card);
   }
-  panel.append(grid);
 }
 
 function renderConclusion() {
@@ -2121,7 +2149,9 @@ function renderConclusion() {
     return;
   }
   const conclusion = element("article", "conclusion");
-  if (state.snapshot.exploration && !["supported", "falsified"].includes(state.snapshot.engine?.original_disposition)) {
+  if (report.kind === "draft") {
+    conclusion.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.draftScope")));
+  } else if (state.snapshot.exploration && !["supported", "falsified"].includes(state.snapshot.engine?.original_disposition)) {
     conclusion.append(paragraph("study-result-scope", SimjectureI18n.message("monitor.unresolvedDelivery")));
   }
   const body = element("div", "conclusion-markdown");

@@ -312,22 +312,46 @@ lab = Client()
             else ""
         )
         if self.service.manifest.get("director_policy", {}).get("enabled"):
+            decisions = self.service.director_status()[:2]
+            # The comparison input is repeated in its result and in the stored
+            # Director record. Keep the decision, result, rationale and controls;
+            # the complete unmodified record remains available through the client.
+            decision_view = [
+                {k: v for k, v in r.items() if k != "strategic_comparison"}
+                for r in decisions
+            ]
             feedback += "\nResearch director decisions and required responses:\n" + json.dumps(
-                self.service.director_status()[:2]
+                decision_view, ensure_ascii=False
             )
             pending = self.service.pending_director_replan()
             if pending:
-                feedback += "\nPending replan requiring a worker response:\n" + json.dumps(pending)
+                pending_view = (
+                    {"id": pending["id"], "readback": "Decision supplied above; respond to it"}
+                    if any(r["id"] == pending["id"] for r in decisions)
+                    else pending
+                )
+                feedback += "\nPending replan requiring a worker response:\n" + json.dumps(
+                    pending_view, ensure_ascii=False
+                )
             help_feedback = self.helper_feedback()
             if help_feedback:
                 feedback += (
                     "\nRequested help and temporary-worker results (unreviewed):\n"
-                    + json.dumps(help_feedback)
+                    + json.dumps(help_feedback, ensure_ascii=False)
                 )
         if steering:
             feedback += (
                 "\nNew operator guidance (advisory, not evidence or changed contracts): "
-                + json.dumps(steering)
+                + json.dumps(steering, ensure_ascii=False)
+            )
+        from .research_maintenance import notices
+
+        maintenance = notices(self.root)
+        if maintenance:
+            feedback += (
+                "\nEngineering runtime notices (not human scientific interventions, evidence, "
+                "or permission to change the scientific goal/criteria):\n"
+                + json.dumps(maintenance[-6:], ensure_ascii=False)
             )
         if self.service.manifest.get("continuation"):
             feedback += (
@@ -353,7 +377,7 @@ lab = Client()
         guided = self.service.manifest.get("guided_commissioning")
         if guided:
             feedback += "\nGuided starting instrument (not hypothesis evidence): " + json.dumps(
-                guided
+                guided, ensure_ascii=False
             )
             feedback += (
                 "\nFirst call lab.reproduce_anchor(timeout=600) to reproduce the exact anchor "

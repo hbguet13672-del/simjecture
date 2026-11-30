@@ -535,13 +535,19 @@ def minimal_snapshot(root):
             report_text = source.read_text(encoding="utf-8") if source else ""
         except (OSError, UnicodeError):
             report_text = ""
-        report = TerminalReportSummary(
-            status=status["status"],
-            final_answer=report_text or conclusion or "No accepted scientific conclusion.",
-            source_path=source.relative_to(root).as_posix() if report_text else None,
-            iterations=status["round"],
-            elapsed_wall_seconds=status["elapsed"],
-        )
+        # research_report.json is an operational snapshot written from launch.
+        # Its existence does not mean a scientific report or conclusion exists.
+        if report_text.strip() or accepted:
+            report = TerminalReportSummary(
+                status=status["status"],
+                final_answer=report_text if report_text.strip() else conclusion,
+                source_path=source.relative_to(root).as_posix() if report_text.strip() else None,
+                kind=("report" if finishing.get("report_status") == "reviewed" else "draft")
+                if report_text.strip() else "approved_claims",
+                review_status=finishing.get("report_status", "not_started"),
+                iterations=status["round"],
+                elapsed_wall_seconds=status["elapsed"],
+            )
     return MVPRunSnapshot(
         phase=phase,
         phase_label=status["status"].replace("_", " ").title(),

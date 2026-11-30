@@ -165,6 +165,7 @@ class ResearchDirector:
 
     def director_packet(self):
         from .research_continuation import steering
+        from .research_maintenance import notices
         from .research_harness import safe_brief, state_index
 
         snapshot = self.service.status(compact=True)
@@ -241,6 +242,7 @@ class ResearchDirector:
             original_hypothesis=self.service.manifest["hypothesis"],
             operator_protocol=self.service.manifest.get("operator_protocol"),
             operator_steering=steering(self.service.root),
+            engineering_notices=notices(self.service.root)[-6:],
             remaining_seconds=snapshot["remaining_seconds"],
             budget=snapshot["budget"],
             finalization=snapshot.get("finalization", {}),
@@ -531,6 +533,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 ],
                 records=packet["record_index"],
                 operator_steering=packet["operator_steering"],
+                engineering_notices=packet.get("engineering_notices", []),
                 pending_replan=packet["pending_replan"],
                 context_warning=packet["snapshot"].get("context_warning"),
                 resource_limits=packet.get("resource_limits"),

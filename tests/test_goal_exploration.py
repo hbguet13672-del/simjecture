@@ -520,7 +520,7 @@ def test_failed_execution_spends_budget_but_never_returns_scientific_reward(stud
     assert study.run("failed.py", outputs=["result.json"], plan=selected["plan"])["id"] == run["id"]
 
 
-def test_diagnostic_success_does_not_finish_scientific_breadth_or_earn_value(study):
+def test_diagnostic_covers_initial_scheduling_without_earning_scientific_value(study):
     initialize(study)
     study.explore(
         "propose",
@@ -553,8 +553,25 @@ def test_diagnostic_success_does_not_finish_scientific_breadth_or_earn_value(stu
     tree = study.explore("checkpoint")
     outcome = tree["free_exploration"]["rollouts"][run["id"]]["outcome"]
     assert outcome["reward"] == 0 and outcome["engineering_only"]
-    assert tree["recommended"] is None
-    assert any("Breadth validation" in (r["reason"] or "") for r in tree["ranking"])
+    assert tree["recommended"] == "limits_test"
+    assert not tree["free_exploration"]["cross_branch_inferences"]
+    # A diagnostic must not force repeated plans or a premature scientific claim.
+    second = study.explore("select", {"reason": "Inspect the uncovered branch"})
+    run2 = study.run("solver.py", args=["2"], outputs=["result.json"],
+                     plan=second["plan"], stage="exploration", purpose="diagnostic")
+    until = time.monotonic() + 10
+    while study._read("experiments", run2["id"])["status"] in {"queued", "running"}:
+        assert time.monotonic() < until
+        time.sleep(0.025)
+    study.explore("checkpoint")
+    study.explore("propose", {"directions": [proposal(
+        "feedback", question="Does the matched evolution generate a fluid response?",
+        test="Evolve matched fields and measure local momentum feedback",
+        mechanism="A finite-time perturbation changes the controlled fluid momentum",
+    )]})
+    resumed = study.explore("select", {"reason": "Advance the actual finite-time test"})
+    assert resumed["active"] == "feedback"
+    assert resumed["free_exploration"]["statistics"]["root"]["value_sum"] == 0
 
 
 def test_explicit_split_then_merge_preserves_rollout_path_and_old_versions(study):

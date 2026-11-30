@@ -212,6 +212,8 @@ class TerminalReportSummary(StrictModel):
     status: str
     final_answer: str
     source_path: str | None = None
+    kind: str = "report"
+    review_status: str | None = None
     iterations: int = Field(ge=0)
     elapsed_wall_seconds: float = Field(ge=0)
     started_at: datetime | None = None

@@ -754,10 +754,14 @@ def rank(service, state, ranking):
     due = _reframe_reasons(service, state)
     problems = _problems(state)
     search = state["goal_search"]
+    # Breadth schedules an initial look at each subproblem. A checked diagnostic
+    # is such a look, while earning no scientific reward or hypothesis inference.
+    # Requiring scientific acceptance here deadlocks exploratory commissioning:
+    # its tested branch cannot be selected again and all successors stay blocked.
     visited = {
         search["assignments"][r["direction"]]
         for r in state["evidence"].values()
-        if r["status"] == "checked_observation"
+        if r["status"] in {"checked_observation", "checked_diagnostic"}
     }
     uncovered = _leaves(state) - visited
     available = {search["assignments"][r["direction"]] for r in ranking if r["eligible"]}

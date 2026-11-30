@@ -388,3 +388,27 @@ def test_lost_helper_controller_reaps_its_owned_native_agent(tmp_path):
         wait_until(lambda: not process_identity_matches(child))
     finally:
         s.cancel_helpers("Test cleanup")
+
+
+def test_director_reads_validated_helper_deliverable_by_its_frozen_hash(tmp_path):
+    from conjecture_solver.review_assets import read_asset
+
+    sup = supervisor(tmp_path)
+    service = sup.service
+    item = request(service)
+    task = service.assign_helpers([assignment(item["id"])], [], director="fixture")[0]
+    result(service, task)
+    packet = sup.director_packet()
+    helper = next(t for t in packet["help_requests"]["tasks"] if t["id"] == task)
+    refs = helper["review_sources"]
+    assert not refs["unavailable"]
+    ref = refs["available"]["answer.txt"]
+    assert ref["sha256"] == helper["result"]["artifacts"]["answer.txt"]["sha256"]
+    assert "concrete checked result" in read_asset(service.root, ref["sha256"])["content"]
+    frozen = service.root / "helper_results" / task / "answer.txt"
+    frozen.chmod(0o644)
+    frozen.write_text("Changed after handoff")
+    changed = service.help_status(item["id"])["helpers"][0]["review_sources"]
+    assert "answer.txt" not in changed["available"]
+    assert "changed" in changed["unavailable"]["answer.txt"]["reason"]
+    assert "concrete checked result" in read_asset(service.root, ref["sha256"])["content"]

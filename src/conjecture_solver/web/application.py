@@ -66,7 +66,8 @@ VISIBLE_RECORDS = frozenset(
 )
 IMAGE_SUFFIXES = frozenset({".apng", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"})
 TEXT_SUFFIXES = frozenset(
-    {".csv", ".json", ".jsonl", ".log", ".md", ".py", ".txt", ".yaml", ".yml"}
+    {".c", ".cc", ".cpp", ".h", ".in", ".par", ".toml", ".csv", ".json", ".jsonl",
+     ".log", ".md", ".py", ".txt", ".yaml", ".yml"}
 )
 
 
@@ -984,55 +985,93 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
             path = _resolve_evidence_path(root, evidence["path"])
             if path:
                 claimed_by.setdefault(path, []).append(claim_id)
+    # Discover deliverables before applying a display limit. Walking the entire
+    # run first lets private helper build trees consume every visible slot.
+    candidates: dict[str, dict[str, Any]] = {}
+
+    def include(relative, *, category, helper=None, helper_status=None):
+        path = contained_path(root, relative)
+        if path is None or not path.is_file() or path.is_symlink():
+            return
+        candidates[relative] = dict(
+            path=path, category=category, helper=helper, helper_status=helper_status
+        )
+
+    for name in VISIBLE_RECORDS:
+        include(name, category="record")
+    for directory in (
+        "research", "workspace", "experiments", "commitments", "reviews",
+        "report_reviews", "report_requests", "artifact_indexes",
+    ):
+        base = root / directory
+        if base.is_symlink() or not base.is_dir():
+            continue
+        for artifact in list_contained_artifacts(base, max_entries=600):
+            if artifact.kind != "file":
+                continue
+            relative = directory + "/" + artifact.relative_path
+            category = "workspace" if directory in {"research", "workspace"} else "record"
+            if directory == "experiments" and "/workspace/" in relative:
+                category = "experiment"
+            if directory == "research" and (
+                artifact.relative_path in {"lab.py", "RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md"}
+                or artifact.relative_path.startswith("tool_logs/")
+            ):
+                category = "record"
+            include(relative, category=category)
+    # Only validated handoffs are public deliverables; private builds and inputs
+    # remain outside this list. Completion of a handoff is not scientific approval.
+    for path in sorted((root / "helper_tasks").glob("*.json")):
+        row = load_json_object(path) or {}
+        if row.get("status") not in {"completed", "blocked"}:
+            continue
+        for name in (row.get("result") or {}).get("artifacts", {}):
+            relative = "helper_results/" + path.stem + "/" + name
+            include(relative, category="helper", helper=path.stem, helper_status=row["status"])
+
     results: list[dict[str, Any]] = []
-    for artifact in list_contained_artifacts(root, max_entries=600):
-        relative = artifact.relative_path
-        if artifact.kind != "file":
-            continue
-        if not (
-            relative.startswith(
-                (
-                    "workspace/",
-                    "research/",
-                    "experiments/",
-                    "commitments/",
-                    "reviews/",
-                    "report_reviews/",
-                    "report_requests/",
-                    "artifact_indexes/",
-                )
-            )
-            or relative in VISIBLE_RECORDS
-        ):
-            continue
+    for relative, item in candidates.items():
         if "/__pycache__/" in relative or "/." in relative:
+            continue
+        path = item["path"]
+        try:
+            size = path.stat().st_size
+        except OSError:
             continue
         suffix = Path(relative).suffix.lower()
         if suffix in IMAGE_SUFFIXES:
             preview = "image"
-        elif suffix in TEXT_SUFFIXES and artifact.bytes <= 2 * 1024 * 1024:
+        elif suffix in TEXT_SUFFIXES and size <= 2 * 1024 * 1024:
             preview = "text"
         else:
             preview = "download"
+        excerpt = ""
+        if preview == "text":
+            with suppress(OSError, UnicodeError), path.open("rb") as stream:
+                excerpt = stream.read(1200).decode("utf-8", errors="ignore")[:500]
         results.append(
             {
                 "path": relative,
                 "name": Path(relative).name,
-                "bytes": artifact.bytes,
-                "size_label": format_bytes(artifact.bytes),
+                "bytes": size,
+                "size_label": format_bytes(size),
                 "preview": preview,
-                "category": "workspace" if relative.startswith("workspace/") else "record",
+                "preview_text": excerpt,
+                "category": item["category"],
+                "helper": item["helper"],
+                "helper_status": item["helper_status"],
                 "claimed_by": sorted(set(claimed_by.get(relative, []))),
             }
         )
     results.sort(
         key=lambda item: (
             0 if item["claimed_by"] else 1,
+            {"helper": 0, "workspace": 1, "experiment": 2, "record": 3}[item["category"]],
             0 if item["preview"] == "image" else 1,
             item["path"],
         )
     )
-    return results
+    return results[:600]
 
 
 def _execution_projection(snapshot: Any) -> dict[str, Any]:

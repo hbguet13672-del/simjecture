@@ -812,7 +812,11 @@ def agent_tools(
                 if prepared and prepared.get("newly_prepared"):
                     return json.dumps(dict(
                         selection_pending=True, portfolio=prepared,
-                        next="Compare the returned alternatives and ranking, then select the chosen direction with a scientific reason.",
+                        next=(
+                            "Compare the alternatives and host recommendation, then select with "
+                            "direction and reason. Omit plan so the host binds the next_test note. "
+                            "The portfolio search_id is not a notebook plan ID."
+                        ),
                     ), ensure_ascii=False)
             result = lab.explore(action, inputs)
             if scientific_workflow is not None:

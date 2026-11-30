@@ -632,7 +632,7 @@ class TasteService:
             )
         )
 
-    def _taste_select(self, state, payload):
+    def _taste_select(self, state, payload, *, existing_plan=None):
         from .research_finalization import execution_deadline
 
         selection = Selection.model_validate(payload).model_dump(mode="json")
@@ -707,8 +707,18 @@ class TasteService:
                 and node.get("issue_id") in (None, row["target"])
                 and node["test"].strip() == candidate["operation"].strip()
             ]
-            plan = (self._read("notebook", candidates[0]) if len(candidates) == 1
-                    else self._save_note(body))
+            if existing_plan is not None:
+                plan = self._read("notebook", existing_plan)
+                if (plan["kind"] != "next_test" or plan["claim"] != body["claim"]
+                        or plan["statement"].strip() != candidate["operation"].strip()):
+                    raise ValueError(
+                        "Existing plan must specify this prospective candidate and claim"
+                    )
+                if existing_plan in used:
+                    raise ValueError("Existing plan already has a search or experiment")
+            else:
+                plan = (self._read("notebook", candidates[0]) if len(candidates) == 1
+                        else self._save_note(body))
         row["selection_outcomes"] = {
             r["candidate"]: dict(
                 selected=r["candidate"] == chosen,

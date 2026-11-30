@@ -25,7 +25,7 @@ from .harness_science import Contribution, ScientificInputs, current_conditions,
 from .research_experiment_search import Control, Mechanism, Score
 from .research_issues import Identifier, IssueChange, ScientificIssue, TasteModel, Text
 
-SOURCE_INPUT_PAGE_CHARS = 12000
+SOURCE_INPUT_PAGE_CHARS = 6000
 
 
 class ScientificEntity(TasteModel):
@@ -290,6 +290,10 @@ class ScientificWorkflow:
             name = path.resolve().relative_to(self.service.work.resolve()).as_posix()
         except ValueError:
             return
+        from .harness_science import derived_helper_sources
+
+        if name in derived_helper_sources(self.service):
+            return
         # Generated conclusions, code, guides and summaries are not raw observations.
         if path.name.casefold() in {
             "results.md",
@@ -320,7 +324,7 @@ class ScientificWorkflow:
         self.prepare_inputs()
         self.service.taste_checkpoint()
 
-    def prepare_inputs(self):
+    def prepare_inputs(self, *, max_pages=None):
         if not self.modules.intersection({"context", "isolation", "visibility", "progress"}):
             return
         self.sources.update(self._state().get("observed_sources", {}))
@@ -330,7 +334,13 @@ class ScientificWorkflow:
         # serial extraction of the growing download directory before any help/run.
         if self.service.manifest.get("operator_protocol"):
             self.sources.add("operator_protocol")
+        from .harness_science import derived_helper_sources
+
+        derived = derived_helper_sources(self.service)
+        processed = 0
         for name in sorted(self.sources, key=lambda n: (n.startswith("literature/"), n)):
+            if name in derived:
+                continue
             document = source_text(self.service, name)
             digest = _key(document)
             checkpoint = self._state().get("input_sources", {}).get(name, {})
@@ -386,6 +396,9 @@ class ScientificWorkflow:
                         {n: p}
                     ),
                 )
+                processed += 1
+                if max_pages is not None and processed >= max_pages:
+                    return
 
     def _literature(self, query):
         from .literature import record_search
@@ -631,15 +644,15 @@ class ScientificWorkflow:
         raise TimeoutError("Novelty optimization retained its partial journal at the deadline")
 
     def prepare_selection(self, requested_id):
-        self.prepare_inputs()
-        self.settle()
-        if self._state().get("outcomes"):
-            self.compare_strategy()
         tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
         if requested.get("plan"):
             return None
         if not self.config.search or self.config.mode != "active":
+            self.prepare_inputs(max_pages=1)
+            self.settle()
+            if self._state().get("outcomes"):
+                self.compare_strategy()
             return self._prepare_standalone_idea(requested)
         if self.config.ledger and "scientific_goal" not in self.service._taste_load()["issues"]:
             self.service.taste(
@@ -672,6 +685,15 @@ class ScientificWorkflow:
         if previous:
             self._predictive_design(previous["search_id"], previous["candidates"])
             return previous
+        # A new decision incrementally updates its source index. Selecting an
+        # already frozen portfolio/plan must not wait for another full document
+        # extraction. Full raw-view preparation remains available before help.
+        self.prepare_inputs(max_pages=1)
+        self.settle()
+        if self._state().get("outcomes"):
+            self.compare_strategy()
+        tree = self._research_tree(self.service.explore("tree"))
+        requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
         inspiration = self._inspiration(requested)
         macro = self._macro_contract(tree, requested)
         data = dict(
@@ -681,6 +703,7 @@ class ScientificWorkflow:
             tree=tree,
             ledger=self.service.taste("state"),
             scientific_inputs=self._science("state", {}),
+            source_extraction_progress=self._state().get("input_sources", {}),
             inspirations=inspiration,
             memories=self.recall(requested["question"]),
             macro_contract=macro,
@@ -1080,18 +1103,11 @@ class ScientificWorkflow:
             return
         direction = tree["active"]
         node = next(n for n in tree["nodes"] if n["id"] == direction)
-        portfolio = next(
-            (
-                r
-                for r in self._state().get("portfolios", {}).values()
-                if direction in r["candidates"]
-            ),
-            None,
-        )
         did = "decision_" + _key(node["plan"])[:24]
-        search = (
-            self.service._taste_load()["searches"][portfolio["search_id"]] if portfolio else None
-        )
+        # Portfolio membership is not a selection. Bind the decision to the
+        # search that actually selected this immutable plan, including retries.
+        search = next((r for r in self.service._taste_load()["searches"].values()
+                       if r.get("selected") and r.get("plan") == node["plan"]), None)
         options = (
             {c["candidate_id"]: c["operation"] for c in search["candidates"]}
             if search
@@ -1109,7 +1125,7 @@ class ScientificWorkflow:
                 scenario=node["question"],
                 core_proposition=node["mechanism"],
                 candidates=options,
-                choice=portfolio["candidates"][direction] if portfolio else direction,
+                choice=search["selected"] if search else direction,
                 rationale=reason,
                 boundaries="; ".join(node["controls"]),
                 conditions=current_conditions(self.service),
@@ -1173,6 +1189,19 @@ class ScientificWorkflow:
         node = next(n for n in tree["nodes"] if n["id"] == choice["direction"])
         legacy = self.service._taste_load()
         search = legacy["searches"].get(choice["search"])
+        if search and (not search.get("selected") or search.get("plan") != choice["plan"]):
+            # Old runs can contain tree selections without a ledger selection.
+            # Preserve that missing provenance; never manufacture a retrospective
+            # precommit or block unrelated computation because of it.
+            self._save(
+                "decision.feedback_unavailable",
+                {"decision": did, "search": search["search_id"], "plan": choice["plan"]},
+                lambda s: s.setdefault("feedback_unavailable", {}).update({did: dict(
+                    search=search["search_id"], plan=choice["plan"],
+                    reason="No prospective ledger selection bound to this executed plan",
+                )}),
+            )
+            search = None
         for receipt in rows:
             if search and not any(
                 f["search"] == search["search_id"] and f["experiment"] == receipt["id"]
@@ -1199,7 +1228,12 @@ class ScientificWorkflow:
             "Act as ACE Reflector on this real scientific decision trajectory. Separate local "
             "implementation failures from scientific counterexamples. Identify bounded new "
             "knowledge, uncertainty reductions and useful negative results with exact experiment "
-            "IDs, assumptions and limits. Do not assert the root is resolved. "
+            "IDs, assumptions and limits. Contribution.metrics must map each metric to exactly "
+            "[declared output filename, dotted JSON path]; never put scalar values in this map. "
+            "Use supplied measured_results for exact paths and values. Excerpts are partial: "
+            "absence from an excerpt does not establish absence from the complete artifact. "
+            "Do not require rerunning a test merely to reread a recorded output. "
+            "Do not assert the root is resolved. "
             "completion.review_ref "
             "may use only supplied host reviews; otherwise leave it null. Contributions are "
             "provisional until the existing independent review assesses them. For a local defect "
@@ -1224,6 +1258,11 @@ class ScientificWorkflow:
                 receipts=[
                     dict(
                         r,
+                        measured_results=(
+                            self.service.compare([r["id"]], metrics)["rows"][0]
+                            if (metrics := self.service.experiment_measurements(r, node, {}))
+                            else None
+                        ),
                         result_excerpt=result_excerpt(
                             self.service.root / "experiments" / r["id"] / "workspace", r
                         ),
@@ -1840,6 +1879,9 @@ class ScientificWorkflow:
         from .research_continuation import steering
 
         continuity["operator_steering"] = steering(self.service.root)
+        from .research_maintenance import notices
+
+        continuity["engineering_notices"] = notices(self.service.root)[-6:]
         request["messages"] = [
             *systems,
             {

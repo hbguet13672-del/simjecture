@@ -932,6 +932,14 @@ dialog summary { color: var(--text-soft); font-size: 13px; font-weight: 650; }
 .artifact-preview { display: grid; overflow: hidden; height: 145px; border-bottom: 1px solid var(--line); background: var(--canvas); place-items: center; }
 .artifact-preview img { width: 100%; height: 100%; object-fit: contain; }
 .artifact-preview span { color: var(--line-strong); font-size: 36px; }
+.artifact-section { margin-block: 12px 24px; }
+.artifact-section h3, .artifact-records summary { margin-block: 12px; }
+.artifact-preview-text { display: block; height: 110px; padding: 12px; }
+.artifact-excerpt { margin: 0; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.5 ui-monospace, monospace; color: var(--text-muted); }
+.artifact-preview-file { height: 56px; }
+.artifact-preview-file span { font-size: 14px; }
+.artifact-origin, .artifact-path { display: block; margin-top: 5px; color: var(--text-muted); }
+.artifact-path { overflow-wrap: anywhere; font-size: 10px; }
 .artifact-copy { padding: 12px 13px 13px; }
 .artifact-copy strong { display: block; overflow: hidden; margin-bottom: 3px; color: var(--text-soft); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .artifact-copy small { display: block; margin-bottom: 9px; color: var(--muted); font-size: 11px; }

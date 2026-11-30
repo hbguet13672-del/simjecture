@@ -214,12 +214,14 @@ def finish(s, eid):
     pytest.fail("Native experiment did not finish")
 
 
-def test_complete_decision_flow_and_scoped_review_without_root_approval(tmp_path):
+@pytest.mark.parametrize("explicit_plan", [False, True])
+def test_complete_decision_flow_and_scoped_review_without_root_approval(tmp_path, explicit_plan):
     s = study(
         tmp_path, progress="active", context="active", experience="active", reactivation="active"
     )
     initial = direction("amplitude")
     s.explore("propose", {"directions": [initial]})
+    plan = s.note(initial["test"], kind="next_test")["id"] if explicit_plan else None
     decisions = Decisions(initial)
     flow = ScientificWorkflow(s, decisions, time.time() + 120)
     prepared = flow.before_action("select", {"direction": "amplitude"})
@@ -229,8 +231,11 @@ def test_complete_decision_flow_and_scoped_review_without_root_approval(tmp_path
     assert not flow.before_action("select", {"direction": "amplitude"}).get("newly_prepared")
     assert len(decisions.calls) == calls
     selected = s.explore(
-        "select", {"direction": "amplitude", "reason": "Use the first controlled contrast"}
+        "select", {"direction": "amplitude", "reason": "Use the first controlled contrast",
+                   **({"plan": plan} if plan else {})}
     )
+    if explicit_plan:
+        assert selected["plan"] == plan
     flow.after_action("select", selected, {"reason": "Use the controlled contrast"})
     (s.work / "calc.py").write_text(
         "import json\nfrom pathlib import Path\n"
@@ -375,6 +380,42 @@ def test_source_extraction_resumes_completed_pages_and_ignores_unread_downloads(
     flow.observe_source(unread)
     flow.prepare_inputs()
     assert any(d["source"] == "literature/unread.txt" for d in successful)
+
+
+def test_frozen_portfolio_executes_without_waiting_for_another_source_extraction(tmp_path):
+    from conjecture_solver.workspace_agent import agent_tools
+
+    s = study(tmp_path, context="active")
+    first = direction("amplitude")
+    s.explore("propose", {"directions": [first]})
+    decisions = Decisions(first)
+
+    def decide(task, schema, data):
+        if schema["title"] == "ScientificInputs" and data["source"] == "extra.txt":
+            raise TimeoutError("A later source must not block this already frozen choice")
+        return decisions(task, schema, data)
+
+    flow = ScientificWorkflow(s, decide, time.time() + 60)
+    flow.prepare_selection("amplitude")
+    extra = s.work / "extra.txt"
+    extra.write_text("A complete pending source for a later context update.\n" * 2000)
+    flow.observe_source(extra)
+    tools = {t.name: t for t in agent_tools(s.work, flow.deadline, scientific_workflow=flow)}
+    json.loads(tools["research_direction"].forward(
+        "select", {"direction": "amplitude",
+                   "reason": "Execute the prepared controlled comparison"},
+    ))
+    (s.work / "calc.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    record = json.loads(tools["run_direction_probe"].forward(
+        "amplitude", "calc.py", [], ["result.json"], 5, stage="exploration",
+    ))
+    finish(s, record["id"])
+    assert s._read("experiments", record["id"])["status"] == "succeeded"
+    assert "extra.txt" in flow._state()["observed_sources"]
+    assert "extra.txt" not in flow._state()["input_sources"]
+    assert extra.read_text().startswith("A complete pending source")
 
 
 def test_visibility_rebases_old_interpretation_but_keeps_complete_recent_tool_groups(tmp_path):
@@ -815,3 +856,69 @@ def test_independent_views_rejoin_full_sources_and_receive_strong_worker_review(
     assert len(seen) == 1
     assert flow._state()["reunions"][req["id"]]["proposals"][0]["decision"] == "reject"
     assert s._all("experiments") == []
+
+
+def test_legacy_tree_only_selection_keeps_missing_precommit_without_blocking_reflection(tmp_path):
+    service = study(tmp_path, progress="active", experience="active")
+    initial = direction("amplitude")
+    service.explore("propose", {"directions": [initial]})
+    flow = ScientificWorkflow(service, Decisions(initial), time.time() + 120)
+    flow.before_action("select", {"direction": "amplitude"})
+    selected = service.explore(
+        "select", {"direction": "amplitude", "reason": "Controlled contrast"}
+    )
+    flow.after_action("select", selected, {"reason": "Controlled contrast"})
+    (service.work / "calc.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    run = service.run("calc.py", outputs=["result.json"], stage="exploration",
+                      plan=selected["plan"], timeout=5)
+    finish(service, run["id"])
+    # Historical fixture: the old explicit-note path executed without selecting
+    # its portfolio search. Preserve that absence rather than backdating a choice.
+    legacy = service._taste_load()
+    search = next(iter(legacy["searches"].values()))
+    search.update(selected=None, plan=None)
+    service._taste_save(legacy)
+    flow.settle()
+    assert flow._state()["feedback_unavailable"]
+    assert flow._state()["settled"]
+    assert not service._taste_load()["feedback"]
+    retained = next(iter(service._taste_load()["searches"].values()))
+    assert retained["selected"] is None and retained["plan"] is None
+
+
+def test_helper_analysis_cannot_enter_primary_observations_or_block_source_preparation(tmp_path):
+    from conjecture_solver.harness_science import SourceDatum, register_inputs
+
+    service = study(tmp_path, context="active", isolation="active")
+    derived = service.work / "handoff.md"
+    derived.write_text("The helper calculated a diagnostic value of 17 mT.")
+    (service.root / "helper_imports").mkdir()
+    put(service.root / "helper_imports/import.json", {"destination": "handoff.md"})
+    datum = SourceDatum(
+        id="derived_value", kind="observation", quantity="field", value=17, unit="mT",
+        source="handoff.md", quote=derived.read_text(), locator="line 1",
+    )
+    store = {}
+    register_inputs(service, store, [datum])
+    assert raw_inputs(service, store) == ([], [])
+    calls = []
+    def extract(task, schema, data):
+        calls.append(data["source"])
+        return {"records": []}
+
+    flow = ScientificWorkflow(service, extract, time.time() + 60)
+    flow.observe_source(derived)
+    assert "handoff.md" not in flow.sources
+    # Recovering an old queue must also skip the derived analysis without calling a model.
+    flow.sources = {"handoff.md"}
+    flow.prepare_inputs()
+    assert calls == ["operator_protocol"]
+
+
+def test_contribution_schema_requires_output_path_pairs():
+    from conjecture_solver.harness_science import Contribution
+
+    schema = Contribution.model_json_schema()["properties"]["metrics"]["additionalProperties"]
+    assert schema["minItems"] == schema["maxItems"] == 2

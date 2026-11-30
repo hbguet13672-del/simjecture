@@ -150,7 +150,13 @@ class Select(TasteModel):
     direction: Identifier | None = None
     reason: Text
     claim_id: Identifier = "root"
-    plan: Identifier | None = None
+    plan: Identifier | None = Field(
+        default=None,
+        description=(
+            "Optional existing next_test notebook note ID (note_...), never a candidate "
+            "search ID (choice_...). Omit to let the host create or bind the exact plan."
+        ),
+    )
     director_ref: Identifier | None = None
 
 
@@ -654,7 +660,7 @@ def _select(service, state, spec):
                   or taste["issues"][issue]["claim_id"] != spec.claim_id):
         raise ValueError("The named issue must exist and refer to this scientific claim")
     matching_plan = spec.plan
-    if taste and not matching_plan and not node["plan"]:
+    if taste and not node["plan"]:
         occupied = {r.get("plan") for r in service._all("experiments")}
         occupied.update(n.get("plan") for n in state["directions"].values())
         candidates = [
@@ -662,6 +668,7 @@ def _select(service, state, spec):
             for search in taste["searches"].values()
             if (not issue or search["target"] == issue)
             and (search["plan"] is None or search["plan"] not in occupied)
+            and (not matching_plan or search["plan"] in (None, matching_plan))
             and service._taste_target(taste, search["target"]) == spec.claim_id
             for candidate in search["candidates"]
             if search["selected"] in (None, candidate["candidate_id"])
@@ -677,7 +684,7 @@ def _select(service, state, spec):
             if not search["selected"]:
                 service._taste_select(taste, dict(
                     search=search["search_id"], candidate=candidate["candidate_id"], reason=spec.reason
-                ))
+                ), existing_plan=matching_plan)
                 service._taste_save(taste)
             matching_plan = search["plan"]
     previous = state["active"]
@@ -1521,6 +1528,9 @@ def _tree(service, state, revision):
         )
     else:
         phase, reason = "formulate", "Formulate a discriminating direction for the frozen objective"
+    from .research_maintenance import migrated_steering_ids
+
+    maintenance_ids = migrated_steering_ids(service.root)
     data = dict(
         schema_version=1,
         revision=revision,
@@ -1557,7 +1567,12 @@ def _tree(service, state, revision):
         pending_experiments=pending,
         interventions=interventions,
         pending_interventions=unanswered,
-        events=sorted(state["events"], key=lambda e: e["at"]),
+        events=sorted(
+            [e for e in state["events"] if not (
+                e["kind"] in {"operator_steer", "intervention_response"}
+                and e.get("record_id") in maintenance_ids
+            )], key=lambda e: e["at"],
+        ),
         nodes=[
             dict(
                 id="root",

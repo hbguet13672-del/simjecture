@@ -11,7 +11,7 @@ import math
 import time
 from contextlib import suppress
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
@@ -77,7 +77,10 @@ class Contribution(TasteModel):
     issue_id: Identifier | None = None
     claim_id: Identifier = "root"
     experiments: list[Identifier] = Field(min_length=1, max_length=32)
-    metrics: dict[str, list[str]] = Field(default_factory=dict, max_length=12)
+    metrics: dict[str, Annotated[list[str], Field(min_length=2, max_length=2)]] = Field(
+        default_factory=dict, max_length=12,
+        description="Metric name to [declared output filename, dotted JSON path], never values",
+    )
     uncertainty_change: IntervalChange | None = None
     excludes: list[Identifier] = Field(default_factory=list, max_length=24)
     next_decision: Text
@@ -133,13 +136,21 @@ def register_inputs(service, store, records):
     return result
 
 
+def derived_helper_sources(service):
+    """Helper analyses are attributed handoffs, not primary scientific observations."""
+    return {r["destination"] for r in service._all("helper_imports") if r.get("destination")}
+
+
 def raw_inputs(service, store=None):
     if store is None:
         from .research_harness import Journal
 
         store = Journal(service, getattr(service, "lane", "active")).snapshot("cognition")[1]
     observations, constraints = [], []
+    derived = derived_helper_sources(service)
     for row in store.get("scientific_inputs", {}).values():
+        if row["source"] in derived:
+            continue
         try:
             if _digest(source_text(service, row["source"])) != row["source_sha256"]:
                 continue

@@ -237,13 +237,40 @@ class HelpService:
                 )
         return dict(available=available, unavailable=unavailable)
 
+    def _help_result_review_sources(self, task):
+        """Expose only validated, unchanged handoff files to independent readers."""
+        from .review_assets import freeze_file
+
+        directory = self.root / "helper_results" / task["id"]
+        available, unavailable = {}, {}
+        for name, info in (task.get("result") or {}).get("artifacts", {}).items():
+            try:
+                source = directory / output_path(name)
+                if (directory.is_symlink() or source.is_symlink()
+                        or not directory.resolve().is_relative_to(self.root)
+                        or not source.resolve().is_relative_to(directory.resolve())):
+                    raise ValueError("Helper result source escapes its frozen directory")
+                available[name] = freeze_file(
+                    self.root, source, expected_sha256=info["sha256"]
+                )
+            except (OSError, ValueError) as error:
+                unavailable[name] = dict(
+                    sha256=info["sha256"],
+                    reason=str(error) if isinstance(error, ValueError) else type(error).__name__,
+                )
+        return dict(available=available, unavailable=unavailable)
+
+    def _help_review_task(self, task):
+        return dict(task, review_sources=self._help_result_review_sources(task))
+
     def help_status(self, identifier=None):
         self.reconcile_helpers()
         if identifier:
             request = self._read("help_requests", identifier)
             result = dict(
                 request,
-                helpers=[self._read("helper_tasks", i) for i in request["tasks"]],
+                helpers=[self._help_review_task(self._read("helper_tasks", i))
+                         for i in request["tasks"]],
                 review_sources=self._help_review_sources(request),
             )
             if request.get("independent_ideas") and request["status"] == "resolved":
@@ -264,7 +291,7 @@ class HelpService:
                 dict(request, review_sources=self._help_review_sources(request))
                 for request in self._all("help_requests")
             ],
-            tasks=self._all("helper_tasks"),
+            tasks=[self._help_review_task(t) for t in self._all("helper_tasks")],
         )
 
     def pending_help(self):
