@@ -945,3 +945,50 @@ def test_retry_of_same_selection_does_not_extract_another_source_page(tmp_path):
     # The complete queue remains available when constructing an independent raw view.
     recovered.prepare_inputs()
     assert recovered._state()["input_sources"]["paper.txt"]["complete"]
+
+
+def test_long_stage_context_keeps_recent_call_groups_and_exact_readable_history(tmp_path):
+    import hashlib
+
+    service = study(tmp_path, visibility="active")
+    flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
+    messages = [dict(role="system", content="Original scientific authority"),
+                dict(role="user", content="Long earlier planning context " * 4000)]
+    for i in range(8):
+        messages.extend([
+            dict(role="assistant", content="", tool_calls=[dict(
+                id=f"call_{i}", type="function",
+                function=dict(name="read_file", arguments="{}"),
+            )]),
+            dict(role="tool", tool_call_id=f"call_{i}", content=f"Exact result {i} " * 1500),
+        ])
+    flow.visibility({"messages": copy.deepcopy(messages[:4])})
+    view = flow.visibility({"messages": copy.deepcopy(messages)})
+    actual = {m.get("tool_call_id") for m in view["messages"] if m["role"] == "tool"}
+    assert actual == {"call_6", "call_7"}
+    state_text = next(m["content"] for m in view["messages"]
+                      if m["role"] == "user" and "history_archive" in m["content"])
+    state = json.loads(state_text.split("\n", 1)[1])
+    reference = state["history_archive"]
+    raw = (service.work / reference["path"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == reference["sha256"]
+    assert json.loads(raw) == messages[:-4]
+    assert messages[1]["content"].startswith("Long earlier planning context")
+
+
+def test_runtime_recovery_archives_old_failure_instead_of_presenting_it_as_new(tmp_path):
+    service = study(tmp_path, visibility="active")
+    folder = service.root / "engineering_maintenance/messages"
+    folder.mkdir(parents=True)
+    put(folder / "fix.json", dict(id="maintenance_fix", created_at=time.time(),
+                                 message="The prior interface failure was repaired"))
+    flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
+    messages = [dict(role="system", content="Preserve scientific authority"),
+                dict(role="assistant", content="", tool_calls=[dict(
+                    id="old", type="function", function=dict(name="terminal", arguments="{}")
+                )]), dict(role="tool", tool_call_id="old", content="OLD_INTERFACE_FAILURE")]
+    view = flow.visibility({"messages": copy.deepcopy(messages)})
+    assert "OLD_INTERFACE_FAILURE" not in json.dumps(view)
+    state = json.loads(view["messages"][1]["content"].split("\n", 1)[1])
+    assert "not a new failed call" in state["runtime_recovery"]
+    assert json.loads((service.work / state["history_archive"]["path"]).read_text()) == messages

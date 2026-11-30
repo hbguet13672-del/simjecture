@@ -7,6 +7,7 @@ It neither changes scientific acceptance nor starts evaluation campaigns.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from datetime import UTC
@@ -177,6 +178,7 @@ class ScientificWorkflow:
         self.last_stage = None
         self.rebased = False
         self.history_anchor = None
+        self.maintenance_revision = None
 
     @classmethod
     def native(cls, root, config, model, deadline, emit, *, study_turn=None):
@@ -1883,7 +1885,43 @@ class ScientificWorkflow:
             )
             if start < len(messages):
                 self.history_anchor = marker(messages[start])
+        # ACE's structured state remains the durable context. Keep a bounded
+        # window of complete recent call/result groups, with exact older text
+        # retrievable from its archive, rather than growing one stage forever.
+        groups = [i for i in range(start, len(messages))
+                  if messages[i].get("role") == "assistant" and messages[i].get("tool_calls")]
+        while (len(groups) > 2 and len(json.dumps(
+            messages[start:], ensure_ascii=False
+        ).encode()) > 64000):
+            groups.pop(0)
+            start = groups[0]
+        from .research_maintenance import notices
+
+        maintenance = notices(self.service.root)[-6:]
+        maintenance_revision = _key(maintenance)
+        maintenance_changed = bool(
+            maintenance and self.maintenance_revision != maintenance_revision
+        )
+        self.maintenance_revision = maintenance_revision
+        if maintenance_changed:
+            # Historical tool errors predate a maintenance recovery. Retain their
+            # exact archive, but restart from current host state so they cannot
+            # masquerade as newly reproduced failures after the fix.
+            start = len(messages)
+            self.history_anchor = None
         tail = messages[start:]
+        archive = None
+        if start:
+            from .workspace_protocol import context_page
+
+            raw = json.dumps(messages[:start], ensure_ascii=False).encode()
+            archive = dict(
+                path=context_page(self.service.work, raw, ".json"),
+                sha256=hashlib.sha256(raw).hexdigest(),
+                bytes=len(raw), messages=start,
+                readback="read_file with path/offset/max_bytes; follow next_offset",
+                authority="Exact previous context; unreviewed interpretations stay unreviewed",
+            )
         director = [
             {k: r.get(k) for k in ("id", "decision", "next_action", "stop_experiments")}
             for r in sorted(self.service._all("director"), key=lambda r: r.get("created_at", 0))[
@@ -1902,6 +1940,7 @@ class ScientificWorkflow:
             },
             reactivated=self._state().get("reactivated"),
             strategy=self._state().get("strategy"),
+            history_archive=archive,
         )
         continuity.update(
             remaining_seconds=max(0, self.deadline - time.time()),
@@ -1930,6 +1969,9 @@ class ScientificWorkflow:
             continuity["macro_selection"] = dict(
                 recommended=tree["recommended"], ranking=tree["ranking"], active=tree["active"]
             )
+            continuity["active_direction"] = next(
+                (n for n in tree["nodes"] if n["id"] == tree["active"]), None
+            )
             continuity["goal_workflow"] = worker_guidance(self.service)
         continuity["independent_idea_reviews"] = self._state().get("reunions", {})
         if "novelty" in self.modules:
@@ -1937,9 +1979,13 @@ class ScientificWorkflow:
         from .research_continuation import steering
 
         continuity["operator_steering"] = steering(self.service.root)
-        from .research_maintenance import notices
-
-        continuity["engineering_notices"] = notices(self.service.root)[-6:]
+        continuity["engineering_notices"] = maintenance
+        if maintenance_changed:
+            continuity["runtime_recovery"] = (
+                "Current host state is authoritative. Historical errors in the archive predate "
+                "the supplied runtime notices; they are not a new failed call. Reproduce an "
+                "error through the current public interface before reporting it as unresolved."
+            )
         request["messages"] = [
             *systems,
             {
