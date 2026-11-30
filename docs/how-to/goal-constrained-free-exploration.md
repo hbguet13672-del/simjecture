@@ -27,6 +27,8 @@ Yamada 等，**The AI Scientist-v2: Workshop-Level Automated Scientific Discover
 
 ## 启动
 
+本机 Windows 副本提供 `Start-Free-Exploration.cmd`，双击可启动独立工作区（默认端口 18775）。`Start-Free-Exploration.ps1 -Check` 验证当前加载的是本副本的源码。启动脚本复用这台机器上既有 Ubuntu WSL 的 `/home/lenovo/src/simjecture/.venv/bin/python` 依赖环境，并通过 `PYTHONPATH` 指定本目录 `src`；不是另附一套完整运行时。新工作区数据保存在本副本的 `artifacts`，与其他运行目录分开。
+
 在工作区选择改进版与“给定问题下的自由探索”，填写问题、证据标准、假设范围、排除项、时间、实验数量与分支上限。独立 Director 在此模式下保持启用。新原生 `explore` 研究默认使用本模式；已有旧研究恢复时保留其原启动合同。
 
 CLI 可以提供更完整的冻结配置：
