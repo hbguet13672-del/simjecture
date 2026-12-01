@@ -415,6 +415,21 @@ window.ExplorationTree = (() => {
       }
       panel.append(jump);
     }
+    if (free.parallel_proof) {
+      const proof = free.parallel_proof;
+      const tracks = element("section");
+      tracks.dataset.parallelProof = "true";
+      tracks.append(label("h4", "workspace.free.parallelProof"));
+      field(tracks, "workspace.free.falsificationTrack", tree.phase);
+      field(tracks, "workspace.free.proofTrack", proof.status);
+      field(tracks, "workspace.free.experiments", proof.experiments.length);
+      if (proof.last_error) tracks.append(element("p", proof.last_error));
+      const link = element("a");
+      link.href = proof.monitor_url;
+      link.append(label("span", "workspace.free.proofResults"));
+      tracks.append(link);
+      panel.append(tracks);
+    }
     const budget = free.budget;
     field(panel, "workspace.free.experiments", `${budget.admitted_experiments} / ${budget.max_experiments}`);
     field(panel, "workspace.free.branches", `${budget.directions} / ${budget.max_directions}`);

@@ -26,6 +26,18 @@ class ReportService:
             rows = Journal(self, "active").snapshot("cognition")[1].get("knowledge_contributions", {})
             if rows:
                 records["knowledge_contributions"] = [[i, fingerprint(r)] for i, r in sorted(rows.items())]
+        if proof := self.parallel_proof_status():
+            records["parallel_proof"] = [
+                [r["reference"], r["receipt_sha256"]]
+                for r in proof["experiments"]
+                if r["status"] not in {"queued", "running"}
+            ]
+            # Only material independent decisions, not clocks/progress messages.
+            records["parallel_proof_reviews"] = [
+                [r["id"], fingerprint(r)]
+                for r in proof["reviews"] + proof["methods"]
+                if r.get("status") == "resolved"
+            ]
         return records
 
     def exploration_report_current(self, packet):

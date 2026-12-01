@@ -127,6 +127,12 @@ class CampaignRegistry:
         for recent in discover_recent_runs(self.scan_roots, limit=MAX_CAMPAIGNS):
             try:
                 self.register(recent.run_directory)
+                parent = Path(recent.run_directory).resolve()
+                proof = parent / "proof_track"
+                if not proof.is_symlink() and (proof / "research.json").is_file():
+                    manifest = json.loads((proof / "research.json").read_text())
+                    if manifest.get("proof_parent", {}).get("root") == str(parent):
+                        self.register(proof)
             except OSError:
                 continue
 

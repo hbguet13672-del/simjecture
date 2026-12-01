@@ -85,3 +85,31 @@ def test_goal_completion_and_jump_review_are_visible_in_both_languages(site, ui,
     expect(support).to_contain_text("80 / 100")
     page.set_viewport_size({"width": 390, "height": 780})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_parallel_proof_panel_links_real_child_without_replacing_original_tree(site, ui, tmp_path):
+    from conjecture_solver.research_service import ResearchService, put
+    from tests.test_goal_exploration import initialize, scientific_run, study
+
+    s = study.__wrapped__(tmp_path)
+    initialize(s)
+    scientific_run(s)
+    child = ResearchService.create(s.proof_root(), s.manifest["hypothesis"], wall_seconds=120)
+    manifest = dict(child.manifest)
+    manifest["proof_parent"] = {"root": str(s.root)}
+    put(child.root / "research.json", manifest)
+    base, app, _, _ = site
+    token = app.registry.register(s.root)
+    app.registry.refresh()
+    # Explicit parent registration is enough to discover its linked child.
+    app.registry.register(child.root)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={token}")
+    proof = page.locator('[data-parallel-proof="true"]')
+    expect(proof).to_contain_text("Original falsification track")
+    expect(proof).to_contain_text("Parallel proof track")
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(proof).to_contain_text("原有证伪过程")
+    expect(proof).to_contain_text("并行证明过程")
+    assert proof.locator("a").get_attribute("href").startswith("/monitor?campaign=")
+    expect(page.locator('[data-exploration-node="macro:spatial"]')).to_be_visible()

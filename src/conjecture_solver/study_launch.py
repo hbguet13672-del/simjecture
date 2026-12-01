@@ -136,6 +136,21 @@ def materialize_native(request, *, resume=False):
                     )
                 }
             )
+    if not resume and not existing and request.free_exploration is not None:
+        exploration = request.free_exploration
+        if (
+            "parallel_proof" not in exploration.model_fields_set
+            and exploration.research_drive == "falsification"
+        ):
+            from .scientific_contracts import ParallelProofConfig
+
+            request = request.model_copy(
+                update={
+                    "free_exploration": exploration.model_copy(
+                        update={"parallel_proof": ParallelProofConfig(enabled=True)}
+                    )
+                }
+            )
     if existing.get("workflow_version", "enhanced") != request.workflow_version:
         raise ValueError("Existing study research version differs")
     if (
@@ -433,4 +448,6 @@ def control_native(root, action):
     if action not in ["pause", "cancel"]:
         raise ValueError("Unknown control")
     put(supervisor_directory(root) / "control.json", dict(command=action))
+    if (root / "research.json").is_file():
+        ResearchService(root).control_proof_track(action)
     return f"{action} requested for native study"

@@ -1094,6 +1094,14 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                     try:
                         self.attention_tick()
                         self.process_helpers()
+                        if time.time() >= self.state.get("proof_dispatch_retry_after", 0):
+                            try:
+                                self.service.ensure_proof_track()
+                            except (OSError, ValueError, RuntimeError) as error:
+                                # The original falsification loop remains runnable
+                                # if independent proof dispatch needs recovery.
+                                self.state["proof_dispatch_retry_after"] = time.time() + 30
+                                self.event("parallel_proof_dispatch_error", error=str(error)[:500])
                         if self.finalization_due() and not self.service.campaign_closeout():
                             self.finalize_report()
                             if not self.boundary() and self.publish_completion(

@@ -2031,6 +2031,8 @@ class ScientificWorkflow:
                     "cross_branch_inferences",
                 )
             }
+            if free.get("parallel_proof"):
+                continuity["parallel_proof"] = free["parallel_proof"]
             continuity["macro_selection"] = dict(
                 recommended=tree["recommended"], ranking=tree["ranking"], active=tree["active"]
             )

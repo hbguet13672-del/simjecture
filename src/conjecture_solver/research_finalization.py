@@ -134,6 +134,10 @@ evidence, reasoning, applicable scope and material limits. Also give evidence
 adequacy separately: absent evidence is a neutral 50/50 with adequacy 0, distinct
 from substantial but conflicting evidence. These are evidence ratings, not calibrated
 truth probabilities. Distinguish mathematical proof from scoped empirical support.
+When parallel_proof exists in the scientific snapshot, inspect its actual independently
+recorded results alongside the original falsification track. Cite proof-track observations
+using proof_exp_... references. Keep track origin, method status and scientific reviews
+explicit; supportive intent is not evidence. Do not overwrite either track's verdicts.
 Lead with the strongest and most valuable conclusion actually established in this
 run. A complete proof of the main proposition is not the only valuable outcome.
 If a category has no established result, state that once and give its support

@@ -1027,6 +1027,19 @@ class JumpForecast(TasteModel):
     criterion_refs: AgendaRefs = Field(default_factory=list)
 
 
+class ParallelProofConfig(TasteModel):
+    enabled: bool = False
+    input_files: list[str] = Field(default_factory=list, max_length=64)
+    max_experiment_bytes: int = Field(default=4 * 1024**3, gt=0)
+    max_total_bytes: int = Field(default=12 * 1024**3, gt=0)
+
+    @model_validator(mode="after")
+    def resource_bounds(self):
+        if self.max_experiment_bytes > self.max_total_bytes:
+            raise ValueError("Proof track storage must cover one experiment")
+        return self
+
+
 class FreeExplorationConfig(TasteModel):
     hypothesis_scope: Annotated[dict[Identifier, Text], Field(min_length=1, max_length=32)]
     excluded: list[Text] = Field(default_factory=list, max_length=32)
@@ -1046,6 +1059,8 @@ class FreeExplorationConfig(TasteModel):
     reward_policy: Literal["scientific_value", "bayesian_surprise"] = "scientific_value"
     goal_execution_policy: Literal["legacy", "linked"] = "legacy"
     pilot_max_seconds: float = Field(default=300, gt=0, allow_inf_nan=False)
+    research_drive: Literal["falsification", "proof"] = "falsification"
+    parallel_proof: ParallelProofConfig = Field(default_factory=ParallelProofConfig)
     goal_scoring: bool = False
     jump: JumpConfig = Field(default_factory=JumpConfig)
 

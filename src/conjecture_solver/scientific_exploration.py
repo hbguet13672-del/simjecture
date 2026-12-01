@@ -188,6 +188,13 @@ def decompose(service, state, spec):
     if config.goal_execution_policy == "linked" and not revisions and not spec.target_observables:
         raise ValueError("Declare original-goal target_observables before experimental discovery")
     if not revisions:
+        frozen_main = service.manifest.get("proof_parent", {}).get("main_proposition")
+        if frozen_main:
+            if spec.main_proposition and spec.main_proposition != frozen_main:
+                raise ValueError(
+                    "The parallel proof track must preserve the original main proposition"
+                )
+            spec.main_proposition = frozen_main
         if config.goal_scoring and not spec.main_proposition:
             raise ValueError("Define main_proposition before scoring support and refutation")
         if config.goal_scoring and not spec.goal_criteria:
@@ -622,12 +629,14 @@ def assess(service, state, spec):
     _notice(state, "scientific_value_assessment", spec.rationale, spec.direction)
 
 
-def _goal_score_basis(state, refs):
+def _goal_score_basis(service, state, refs):
     known = {
         k: v
         for k, v in state["evidence"].items()
         if v["status"] in {"checked_observation", "checked_diagnostic"}
     }
+    if any(r.startswith("proof_exp_") for r in refs):
+        known.update(service.proof_observations())
     if set(refs) - known.keys():
         raise ValueError("Goal completion requires current receipt-backed observations")
     return digest(
@@ -657,15 +666,17 @@ def score_goal(service, state, spec):
             for r in item["evidence_refs"]
         ]
         state["goal_search"]["research_support"] = dict(
-            assessment=support, basis_sha256=_goal_score_basis(state, refs), evidence_refs=refs
+            assessment=support,
+            basis_sha256=_goal_score_basis(service, state, refs),
+            evidence_refs=refs,
         )
     records = state["goal_search"].setdefault("criterion_assessments", {})
     for key, item in spec.criterion_scores.items():
-        basis = _goal_score_basis(state, item.evidence_refs)
+        basis = _goal_score_basis(service, state, item.evidence_refs)
         records[key] = dict(item.model_dump(mode="json"), basis_sha256=basis, at=time.time())
 
 
-def research_support(state, report=None):
+def research_support(service, state, report=None):
     revisions = state["goal_search"]["decompositions"]
     original = revisions[0] if revisions else {}
     provisional = state["goal_search"].get("research_support")
@@ -673,7 +684,7 @@ def research_support(state, report=None):
     if provisional:
         with suppress(ValueError):
             if (
-                _goal_score_basis(state, provisional["evidence_refs"])
+                _goal_score_basis(service, state, provisional["evidence_refs"])
                 == provisional["basis_sha256"]
             ):
                 current = provisional["assessment"]
@@ -693,7 +704,7 @@ def research_support(state, report=None):
             for r in item["evidence_refs"]
         ]
         with suppress(ValueError):
-            _goal_score_basis(state, refs)
+            _goal_score_basis(service, state, refs)
             independent = support
     return dict(
         main_proposition=original.get("main_proposition"),
@@ -719,7 +730,7 @@ def goal_completion(service, state, report=None):
         for key, item in report.get("criterion_scores", {}).items():
             if key in criteria:
                 with suppress(ValueError):
-                    _goal_score_basis(state, item["evidence_refs"])
+                    _goal_score_basis(service, state, item["evidence_refs"])
                     verified[key] = item
     rows = []
     for key, criterion in criteria.items():
@@ -727,7 +738,9 @@ def goal_completion(service, state, report=None):
         valid = False
         if item:
             with suppress(ValueError):
-                valid = _goal_score_basis(state, item["evidence_refs"]) == item["basis_sha256"]
+                valid = (
+                    _goal_score_basis(service, state, item["evidence_refs"]) == item["basis_sha256"]
+                )
         checked = verified.get(key, {})
         rows.append(
             dict(
@@ -745,7 +758,7 @@ def goal_completion(service, state, report=None):
         provisional_score=round(100 * sum(r["weight"] * r["provisional"] for r in rows), 1),
         reviewed_score=round(100 * sum(r["weight"] * r["reviewed"] for r in rows), 1),
         criteria=rows,
-        research_support=research_support(state, report),
+        research_support=research_support(service, state, report),
         authority="Weighted coverage of fixed original-goal criteria; "
         "investigator estimates and independent review are separate; not a truth probability "
         "or an automatic stopping rule",
@@ -1296,6 +1309,20 @@ include simultaneously existing copies. Failed receipts may retain hashed partia
 which must never be described as complete or scientifically validated.
 """
     config = configuration(service)
+    if config.research_drive == "proof":
+        linked += """
+Runtime research drive: PROOF. This is the independent supportive track of the same
+original scientific question; the parent continues its original falsification workflow.
+Construct the strongest valid positive argument for the unchanged main proposition:
+work through a formal derivation where possible, derive discriminating predictions,
+and execute controlled experiments that could supply affirmative evidence. Success
+means explaining observations and predicting a new/held-out contrast better than rivals,
+not collecting confirmations or assuming the proposition. Preserve counterexamples,
+necessary numerical controls and independent review. If the proposition fails, retain
+that result and derive an attainable equally valuable theoretical/empirical constraint.
+Use your own native recorded experiments and sources. Do not edit or stop the parent,
+write its notebook, change its verdicts, wait for its permission, or create another track.
+"""
     if config.goal_scoring:
         linked += """
 Define main_proposition as the explicit testable proposition about the original question,
@@ -3254,6 +3281,8 @@ def _tree(service, state, revision):
     )
     if free := view(service, state):
         data["free_exploration"] = free
+        if proof := service.parallel_proof_status():
+            free["parallel_proof"] = proof
         for problem in (free["decomposition"] or {}).get("subproblems", []):
             parent = "root" if problem["parent"] == "root" else "macro:" + problem["parent"]
             key = "macro:" + problem["id"]

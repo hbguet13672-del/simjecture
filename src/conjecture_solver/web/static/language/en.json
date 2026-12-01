@@ -2150,5 +2150,9 @@
   "workspace.free.support.main": "Support for main proposition",
   "workspace.free.support.refutation": "Support for refuting main proposition",
   "workspace.free.support.comparable": "Established goal of comparable value",
-  "workspace.free.support.adequacy": "Evidence adequacy"
+  "workspace.free.support.adequacy": "Evidence adequacy",
+  "workspace.free.parallelProof": "Independent proof track alongside falsification",
+  "workspace.free.falsificationTrack": "Original falsification track",
+  "workspace.free.proofTrack": "Parallel proof track",
+  "workspace.free.proofResults": "Open actual proof-track experiments and results"
 }

@@ -38,6 +38,7 @@ from .research_progress import ProgressService
 from .research_reports import ReportService
 from .research_resources import ResourceService
 from .research_taste import TasteConfig, TasteService
+from .research_tracks import TrackService
 from .research_waiting import WaitingService
 from .scientific_contracts import (
     GoalCriterionScore,
@@ -124,6 +125,7 @@ class ResearchService(
     ReportService,
     WaitingService,
     HelpService,
+    TrackService,
 ):
     def __init__(self, root):
         self.root = Path(root).resolve(strict=True)
@@ -1280,6 +1282,8 @@ class ResearchService(
             capability_additions=self._all("capability_additions"),
             progress=self.progress_summary(max(0, self.manifest["deadline"] - time.time())),
         )
+        if proof := self.parallel_proof_status():
+            snapshot["parallel_proof"] = proof
         if exploring:
             snapshot["exploration"] = self.explore()
             delivery = snapshot["exploration"].get("delivery")
