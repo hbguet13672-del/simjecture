@@ -335,9 +335,10 @@ def before_propose(service, state, spec):
             h["id"] for h in problem["hypotheses"]
         }:
             raise ValueError("Bind the experiment to actual candidate hypotheses of its subproblem")
-        if any(p.mechanism not in row.hypothesis_ids for p in row.predictions):
+        if any(p.mechanism not in {h["id"] for h in problem["hypotheses"]}
+               for p in row.predictions):
             raise ValueError(
-                "Each quantitative prediction must identify a declared candidate hypothesis"
+                "Each quantitative prediction must identify a frozen hypothesis of this subproblem"
             )
         if config.reward_policy == "bayesian_surprise" and len(row.belief_prior_samples) < 2:
             raise ValueError(
@@ -1098,7 +1099,11 @@ class Direction(TasteModel):
     resolution: Resolution | None = None
     evidence_refs: Refs = Field(default_factory=list)
     subproblem: Identifier | None = None
-    hypothesis_ids: Refs = Field(default_factory=list)
+    hypothesis_ids: Refs = Field(
+        default_factory=list,
+        description="Directly targeted hypotheses; predictions may also name frozen rivals "
+                    "in the same subproblem",
+    )
     scope_refs: Refs = Field(default_factory=list)
     evidence_context: Text | None = None
     belief_prior_samples: list[bool] = Field(default_factory=list, max_length=256)

@@ -556,7 +556,7 @@ def register_inputs(service, store, records):
 
 
 def derived_helper_sources(service, names=()):
-    """Handoffs and copied host decisions are derived context, never primary observations."""
+    """Handoffs and copied host records are derived context, never primary observations."""
     derived = {r["destination"] for r in service._all("helper_imports") if r.get("destination")}
     for name in names:
         if Path(name).parts[:1] == ("tool_logs",):
@@ -573,7 +573,33 @@ def derived_helper_sources(service, names=()):
             document = json.loads(source_text(service, name))
         except (OSError, ValueError, UnicodeError):
             continue
+        if isinstance(document, dict):
+            manifest = service.manifest
+            host_status = (
+                document.get("hypothesis") == manifest["hypothesis"]
+                and document.get("deadline") == manifest["deadline"]
+                and {"workflow", "experiments", "finalization", "resource_limits"} <= document.keys()
+            )
+            host_tree = (
+                document.get("goal") == manifest["hypothesis"]
+                and document.get("root") == "root"
+                and {"nodes", "selections", "score_authority"} <= document.keys()
+            )
+            if host_status or host_tree:
+                derived.add(name)
+                continue
         rows = document if isinstance(document, list) else [document]
+        if isinstance(document, dict) and {"total", "offset", "notes"} <= document.keys():
+            rows = document["notes"]
+        if rows and all(
+            isinstance(row, dict)
+            and str(row.get("id", "")).startswith("note_")
+            and row.get("authority") == "worker_note"
+            and row.get("kind") in {"question", "observation", "next_test", "interpretation"}
+            for row in rows
+        ):
+            derived.add(name)
+            continue
         if rows and all(
             isinstance(row, dict)
             and str(row.get("id", "")).startswith("director_")

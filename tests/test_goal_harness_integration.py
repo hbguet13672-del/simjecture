@@ -408,3 +408,32 @@ def test_completed_candidate_generation_survives_host_retry_without_another_mode
     assert prepared["newly_prepared"]
     assert len(generated) == 1
     assert len(prepared["candidates"]) == 2
+
+
+def test_single_target_experiment_can_compare_frozen_rivals_without_changing_target(tmp_path):
+    from conjecture_solver.scientific_workflow import MacroPortfolio
+
+    service = combined_study(tmp_path)
+    initialize(service)
+    first = proposal("amplitude", hypothesis_ids=["diffusion"])
+    service.explore("propose", {"directions": [first]})
+    flow = ScientificWorkflow(service, lambda *a: None, time.time()+60)
+    tree = flow._research_tree(service.explore("tree"))
+    requested = next(n for n in tree["nodes"] if n["id"] == "amplitude")
+    macro = flow._macro_contract(tree, requested)
+    bundle = portfolio(first)
+    bundle["designs"][1]["direction"].update(
+        subproblem="spatial", hypothesis_ids=["diffusion"], scope_refs=["transport"],
+    )
+    parsed = MacroPortfolio.model_validate(bundle)
+    flow._bind_macro_portfolio(parsed, macro, tree)
+    assert parsed.designs[0].direction.hypothesis_ids == ["diffusion"]
+    assert len(parsed.designs[0].direction.predictions) == 2
+    bad = proposal("unknown_prediction", hypothesis_ids=["diffusion"])
+    bad["predictions"][1]["mechanism"] = "unregistered_cause"
+    with pytest.raises(ValueError, match="frozen hypothesis"):
+        service.explore("propose", {"directions": [bad]})
+    parsed = MacroPortfolio.model_validate(bundle)
+    parsed.designs[0].direction.predictions[1].mechanism = "unregistered_cause"
+    with pytest.raises(ValueError, match="frozen macro"):
+        flow._bind_macro_portfolio(parsed, macro, tree)

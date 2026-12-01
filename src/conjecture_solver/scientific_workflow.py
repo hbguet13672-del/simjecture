@@ -1028,7 +1028,7 @@ class ScientificWorkflow:
                 or set(direction.scope_refs) - set(problem["scope_refs"])
                 or not direction.hypothesis_ids
                 or set(direction.hypothesis_ids) - allowed.keys()
-                or any(p.mechanism not in direction.hypothesis_ids for p in direction.predictions)
+                or any(p.mechanism not in allowed for p in direction.predictions)
             ):
                 raise ValueError(
                     "Candidate experiments must retain the frozen macro hypotheses and scope"

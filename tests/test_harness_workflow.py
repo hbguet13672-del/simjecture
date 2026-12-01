@@ -1140,3 +1140,19 @@ def test_strategy_uses_real_issue_identities_and_does_not_cache_invalid_forecast
     assert flow._state()["strategy"]["routes"]
     flow.compare_strategy()
     assert len(replies) == 2
+
+
+def test_copied_host_status_is_not_source_evidence_but_named_scientific_data_is(tmp_path):
+    from conjecture_solver.scientific_contracts import derived_helper_sources
+
+    service = study(tmp_path, visibility="active")
+    host = service.work / "arbitrary.json"
+    put(host, service.status())
+    data = service.work / "status_measurement.json"
+    put(data, dict(temperature_eV=12, source="independent diagnostic"))
+    flow = ScientificWorkflow(service, lambda *a: None, time.time()+60)
+    flow.observe_source(host)
+    flow.observe_source(data)
+    assert "arbitrary.json" in derived_helper_sources(service, [host.name, data.name])
+    assert host.name not in flow.sources
+    assert data.name in flow.sources
