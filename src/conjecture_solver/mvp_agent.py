@@ -713,6 +713,11 @@ class SandboxCommandResult(StrictModel):
     timed_out: bool
     cancelled: bool = False
     workspace_exceeded: bool = False
+    peak_workspace_bytes: int = Field(default=0, ge=0)
+    retained_workspace_bytes: int | None = Field(default=None, ge=0)
+    partial_outputs: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    omitted_output_count: int = Field(default=0, ge=0)
+    output_collection_errors: list[str] = Field(default_factory=list)
     stdout_truncated: bool = False
     stderr_truncated: bool = False
     heartbeat_count: int = Field(default=0, ge=0)
@@ -1308,6 +1313,100 @@ class BubblewrapSandbox:
                 with suppress(FileNotFoundError):
                     temporary.unlink()
 
+    def _retain_bounded_outputs(self, view: Path, protected_paths: frozenset[str]):
+        """Harvest whole files after a failed action; never promote them to evidence.
+
+        A failed producer may leave incomplete file formats. Hashes establish file
+        identity only; the receipt stays failed and downstream review must inspect it.
+        """
+        candidates, errors, retained = [], [], {}
+        omitted = 0
+        declared = set(getattr(self, "declared_outputs", ()))
+        for source in view.rglob("*"):
+            relative = source.relative_to(view)
+            name = relative.as_posix()
+            if any(name == p or relative.is_relative_to(Path(p)) for p in protected_paths):
+                continue
+            try:
+                if source.is_symlink():
+                    raise ValueError("symlink")
+                if source.is_dir():
+                    continue
+                if not source.is_file():
+                    raise ValueError("not a regular file")
+                size = source.stat().st_size
+                # Declared results first, then small structured results/checkpoints
+                # and fields/figures. Build caches and logs have lowest priority.
+                suffix = source.suffix.lower()
+                priority = (
+                    0
+                    if name in declared
+                    else 1
+                    if suffix
+                    in {
+                        ".json",
+                        ".csv",
+                        ".npz",
+                        ".h5",
+                        ".hdf5",
+                        ".vtk",
+                        ".vtu",
+                        ".png",
+                        ".pdf",
+                        ".chk",
+                    }
+                    else 3
+                    if suffix in {".log", ".o", ".a", ".so"}
+                    else 2
+                )
+                candidates.append((priority, size, name, source, relative))
+            except (OSError, ValueError) as error:
+                omitted += 1
+                if len(errors) < 16:
+                    errors.append(f"{name[:200]}: {error}")
+        # Keep recovery itself bounded, including temporary copy/replace space.
+        budget = min(
+            64 * 1024**2,
+            self.config.max_workspace_bytes // 4,
+            max(0, self.config.max_workspace_bytes - self.workspace_bytes()),
+        )
+        for _priority, size, name, source, relative in sorted(candidates):
+            if size > min(budget, self.config.max_file_bytes) or len(retained) >= 128:
+                omitted += 1
+                continue
+            try:
+                destination = self._output_destination(relative)
+                # An existing result belongs to an earlier action. Recovery does
+                # not overwrite it with a potentially incomplete failed result.
+                if destination.exists():
+                    omitted += 1
+                    continue
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                descriptor, temporary_name = tempfile.mkstemp(
+                    prefix=".partial-result-", dir=destination.parent
+                )
+                os.close(descriptor)
+                temporary = Path(temporary_name)
+                try:
+                    shutil.copyfile(source, temporary)
+                    checksum = hashlib.sha256()
+                    with temporary.open("rb") as stream:
+                        for chunk in iter(lambda: stream.read(1024**2), b""):
+                            checksum.update(chunk)
+                    os.replace(temporary, destination)
+                    retained[name] = dict(bytes=size, sha256=checksum.hexdigest())
+                    budget -= size
+                finally:
+                    with suppress(FileNotFoundError):
+                        temporary.unlink()
+            except (OSError, ValueError) as error:
+                omitted += 1
+                if len(errors) < 16:
+                    errors.append(f"{name[:200]}: {error}")
+        return dict(
+            partial_outputs=retained, omitted_output_count=omitted, output_collection_errors=errors
+        )
+
     def _run_with_declared_input_view(
         self,
         build_command: Callable[[Path, list[str]], list[str]],
@@ -1340,12 +1439,33 @@ class BubblewrapSandbox:
                 workspace_measure=measured_workspace_bytes,
             )
             self._verify_sealed_mounts(mounts)
-            if not result.workspace_exceeded:
-                self._collect_declared_view_outputs(
-                    view,
-                    protected_paths=frozenset(mounts),
-                )
-            return result.model_copy(update={"workspace_bytes": self.workspace_bytes()})
+            failure = (
+                result.workspace_exceeded
+                or result.timed_out
+                or result.cancelled
+                or result.returncode != 0
+            )
+            recovered = {}
+            if not failure:
+                try:
+                    self._collect_declared_view_outputs(view, protected_paths=frozenset(mounts))
+                except ValueError as error:
+                    # Includes a fast producer that exits between quota samples,
+                    # per-file overflow, or an invalid generated output path.
+                    failure = True
+                    result = result.model_copy(
+                        update={"returncode": None, "stderr": result.stderr + "\n" + str(error)}
+                    )
+            if failure:
+                recovered = self._retain_bounded_outputs(view, frozenset(mounts))
+            retained = self.workspace_bytes()
+            return result.model_copy(
+                update={
+                    "workspace_bytes": retained,
+                    "retained_workspace_bytes": retained,
+                    **recovered,
+                }
+            )
 
     @staticmethod
     def _terminate(process: subprocess.Popen[bytes]) -> None:
@@ -1399,6 +1519,7 @@ class BubblewrapSandbox:
         workspace_exceeded = False
         memory_exceeded = False
         heartbeat_count = 0
+        peak_workspace_bytes = 0
         measure_workspace = workspace_measure or self.workspace_bytes
         with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
             process = subprocess.Popen(
@@ -1429,7 +1550,9 @@ class BubblewrapSandbox:
                                 memory_exceeded = True
                                 self._terminate(process)
                                 break
-                        if measure_workspace() > self.config.max_workspace_bytes:
+                        observed_bytes = measure_workspace()
+                        peak_workspace_bytes = max(peak_workspace_bytes, observed_bytes)
+                        if observed_bytes > self.config.max_workspace_bytes:
                             workspace_exceeded = True
                             self._terminate(process)
                             break
@@ -1454,6 +1577,7 @@ class BubblewrapSandbox:
             if (check := getattr(self, "cancel_check", None)) and check():
                 cancelled = True
             workspace_bytes = measure_workspace()
+            peak_workspace_bytes = max(peak_workspace_bytes, workspace_bytes)
             workspace_exceeded = (
                 workspace_exceeded or workspace_bytes > self.config.max_workspace_bytes
             )
@@ -1484,6 +1608,7 @@ class BubblewrapSandbox:
                 heartbeat_count=heartbeat_count,
                 wall_seconds=elapsed,
                 workspace_bytes=workspace_bytes,
+                peak_workspace_bytes=peak_workspace_bytes,
             )
 
     @staticmethod

@@ -848,9 +848,17 @@ def agent_tools(
 
         @tool
         def run_direction_probe(
-            direction: str, source: str, args: list[str], outputs: list[str], timeout: float,
-            inputs: list[str] | None = None, measurements: dict | None = None,
-            capability: str | None = None, stage: str = "evidence", method: str | None = None,
+            direction: str,
+            source: str,
+            args: list[str],
+            outputs: list[str],
+            timeout: float,
+            inputs: list[str] | None = None,
+            measurements: dict | None = None,
+            capability: str | None = None,
+            stage: str = "evidence",
+            method: str | None = None,
+            storage_forecast: dict | None = None,
         ) -> str:
             """Run an existing study program under the active direction. Returns a native receipt.
 
@@ -865,6 +873,8 @@ def agent_tools(
                 capability: Registered instrument name for this program, when needed.
                 stage: Use exploration for method development or evidence for a qualified test.
                 method: Approved method ID for evidence when the instrument requires qualification.
+                storage_forecast: Planned incremental peak raw_bytes, temporary_bytes
+                    and archive_bytes.
                 measurements: Additional named measurements, mapped to [output, JSON field].
                     Metrics registered on the direction are included automatically.
             """
@@ -882,7 +892,10 @@ def agent_tools(
                 plan=tree["plan"],
                 commitment=claim if claim != "root" else None,
                 measurements=measurements,
-                capability=capability, stage=stage, method=method,
+                capability=capability,
+                stage=stage,
+                method=method,
+                storage_forecast=storage_forecast,
             )
             return json.dumps(result, ensure_ascii=False)
 

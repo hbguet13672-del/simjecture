@@ -456,3 +456,52 @@ def test_native_macro_ready_selection_ignores_display_groups_and_other_leaves(tm
     assert result["active"] == "ready"
     assert any(d["direction"] == "ready" for d in flow._state()["decisions"].values())
     assert not Journal(service, "active").snapshot("memory")[1].get("decisions")
+
+
+def test_portfolio_and_native_plan_share_the_validated_tree_cost(tmp_path, monkeypatch):
+    service = combined_study(tmp_path)
+    initialize(service)
+    first = proposal("amplitude", estimated_seconds=6000.0)
+    other = proposal(
+        "limits_test",
+        "limits",
+        question="Which boundary condition matters?",
+        mechanism="Domain topology changes boundary effects",
+        observable="Boundary sensitivity",
+        test="Compare domain topology under a fixed physical regime",
+    )
+    service.explore("propose", {"directions": [first, other]})
+    from conjecture_solver.scientific_state import transact
+
+    # Receipt validation is exercised by the real pilot regression. Here isolate
+    # whether both planning consumers use that already-validated forecast.
+    monkeypatch.setattr(
+        service, "estimate_execution_cost", lambda *args: {"estimated_total_seconds": 2.0}
+    )
+    basis = dict(progress="progress_fixture", execution={}, context={"geometry": "fixed"})
+
+    def attach(state):
+        state["directions"]["amplitude"]["cost_calibrations"] = [{"basis": basis}]
+
+    transact(service, "active", "autonomous_exploration", "fixture_calibration", {}, attach)
+
+    def decisions(task, schema, data):
+        if schema["title"] != "MacroPortfolio":
+            return Decisions(first)(task, schema, data)
+        bundle = portfolio(first)
+        bundle["designs"][1]["direction"].update(
+            subproblem="spatial", hypothesis_ids=["diffusion", "damping"], scope_refs=["transport"]
+        )
+        return bundle
+
+    flow = ScientificWorkflow(service, decisions, time.time() + 60)
+    prepared = flow.prepare_selection("amplitude", novelty=False)
+    search = service._taste_load()["searches"][prepared["search_id"]]
+    candidate = next(
+        c for c in search["candidates"] if c["candidate_id"] == prepared["candidates"]["amplitude"]
+    )
+    assert candidate["estimated_seconds"] == candidate["estimated_cost"] == 2.0
+    chosen = service.explore(
+        "select", {"direction": "amplitude", "reason": "Use the measured cost"}
+    )
+    assert service._read("notebook", chosen["plan"])["estimated_seconds"] == 2.0

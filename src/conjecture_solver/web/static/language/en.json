@@ -2130,5 +2130,7 @@
   "monitor.artifactExperiment": "Experiment materials",
   "monitor.artifactRecord": "Operational record",
   "monitor.artifactWorkFile": "Research working file",
-  "monitor.exploreMode": "Autonomous exploration"
+  "monitor.exploreMode": "Autonomous exploration",
+  "workspace.free.goalLinked": "Link proxy experiments to the original goal and prioritize feasibility prototypes",
+  "workspace.free.pilotSeconds": "Maximum seconds per feasibility pilot"
 }

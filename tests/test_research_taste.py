@@ -535,7 +535,7 @@ def test_cli_lab_and_generated_client_share_the_same_api(service, tmp_path):
     assert "scientific_taste" in sup.context_brief()
 
 
-def test_director_sees_version_deltas_without_cadence_or_authority_changes(service, tmp_path):
+def test_director_sees_metadata_without_churn_and_reacts_to_native_work(service, tmp_path):
     args = argparse.Namespace(
         campaign=service.root,
         state_dir=service.root / "supervisor",
@@ -553,12 +553,27 @@ def test_director_sees_version_deltas_without_cadence_or_authority_changes(servi
     sup.state["director_seen_records"] = initial["record_index"]
     service.taste("issue", dict(issue=demo.issue(), reason="Core issue"))
     changed = sup.director_packet()
-    assert sup.director_strategy_signature(changed) != old
+    # Bookkeeping stays visible without causing another costly strategy call.
+    # This is the event-driven policy: only new work/evidence/steering wakes it.
+    assert sup.director_strategy_signature(changed) == old
     assert changed["evidence_changes"]["scientific_taste/versions"]
     assert "not Bayesian" in sup.director_prompt(changed)
     assert service.manifest["director_policy"]["interval_seconds"] == 300
     sup.state["director_seen_records"] = changed["record_index"]
     assert sup.director_packet()["evidence_changes"]["scientific_taste/versions"] == []
+    run = service.analyze("diffusion.py", args=["2"], outputs=["result.json"], timeout=10)
+    until = time.monotonic() + 10
+    while time.monotonic() < until:
+        actual = service.compare([run["id"]], {"amplitude": ["result.json", "amplitude"]})["rows"][
+            0
+        ]
+        if actual["execution"] not in {"queued", "running"}:
+            assert actual["execution"] == "succeeded"
+            break
+        time.sleep(0.025)
+    else:
+        pytest.fail("Native calculation did not finish")
+    assert sup.director_strategy_signature(sup.director_packet()) != old
 
 
 def test_bounded_context_prioritizes_unresolved_core_and_sync_is_idempotent(service):

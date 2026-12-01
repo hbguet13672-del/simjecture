@@ -2130,5 +2130,7 @@
   "monitor.artifactExperiment": "实验材料",
   "monitor.artifactRecord": "运行记录",
   "monitor.artifactWorkFile": "研究工作文件",
-  "monitor.exploreMode": "自主探索"
+  "monitor.exploreMode": "自主探索",
+  "workspace.free.goalLinked": "代理实验关联原问题，优先推进可行性原型",
+  "workspace.free.pilotSeconds": "单次可行性试跑上限（秒）"
 }

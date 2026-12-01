@@ -19,9 +19,11 @@ from .research_notebook import ResearchNote
 from .scientific_cognition import _reviewed
 from .scientific_contracts import (
     DEFAULT_TIE_TOLERANCE,
+    EmpiricalCost,
     GoalObservable,
     Identifier,
     Prediction,
+    ReductionSupport,
     TasteModel,
     Text,
     order_by_scientific_value,
@@ -74,7 +76,12 @@ def initialize(service, state):
         return
     frozen = config.model_dump(mode="json")
     if "goal_search" in state:
-        if state["goal_search"]["config"] != frozen:
+        if (
+            FreeExplorationConfig.model_validate(state["goal_search"]["config"]).model_dump(
+                mode="json"
+            )
+            != frozen
+        ):
             raise ValueError("The goal exploration scope and search budgets are immutable")
         return
     state["goal_search"] = dict(
@@ -172,6 +179,8 @@ def decompose(service, state, spec):
         raise ValueError("Await in-flight experiments before changing the macro decomposition")
     if len(revisions) >= config.max_decompositions:
         raise ValueError("Macro decomposition budget exhausted")
+    if config.goal_execution_policy == "linked" and not revisions and not spec.target_observables:
+        raise ValueError("Declare original-goal target_observables before experimental discovery")
     nodes = _validate_problem_tree(spec, config)
     if nodes.keys() & state["directions"].keys():
         raise ValueError("Subproblem and experimental direction IDs must be distinct")
@@ -192,7 +201,10 @@ def decompose(service, state, spec):
         if spec.operation == "initial" or not config.dynamic_redecomposition:
             raise ValueError("Dynamic macro redecomposition is disabled or already initialized")
         _basis(state, spec.evidence_refs)
-        prior_targets = revisions[-1].get("target_observables", {})
+        prior_targets = {
+            k: GoalObservable.model_validate(v).model_dump(mode="json")
+            for k, v in revisions[-1].get("target_observables", {}).items()
+        }
         if not spec.target_observables:
             # Reorganizing a research agenda cannot silently drop its target quantity.
             spec.target_observables = {
@@ -278,6 +290,59 @@ def _direction_path(state, direction):
     return ["root", *reversed(macro), *reversed(branch)]
 
 
+def _goal_probe(state, row):
+    return row.get("contribution_kind") == "direct" or bool(row.get("pilot_for"))
+
+
+def _validate_goal_link(service, state, row, proposals):
+    targets = _current(state).get("target_observables", {})
+    matched = set(row.metrics) & targets.keys()
+    if row.pilot_for and row.bridge_to not in {None, row.pilot_for}:
+        raise ValueError("A pilot's bridge_to must name the same direct test as pilot_for")
+    bridge = row.pilot_for or row.bridge_to
+    if row.contribution_kind != "direct":
+        target = proposals.get(bridge) or state["directions"].get(bridge)
+        if target is None:
+            raise ValueError(
+                "Link every proxy/control/pilot via bridge_to to a concrete direct goal test"
+            )
+        target = target.model_dump(mode="json") if hasattr(target, "model_dump") else target
+        if target["contribution_kind"] != "direct" or target.get("pilot_for"):
+            raise ValueError("A bridge must terminate at a direct goal test, not another proxy")
+        if not row.bridge_test:
+            raise ValueError("Explain how the proxy or pilot changes the linked goal test")
+        if row.pilot_for:
+            matched = set(target["metrics"]) & targets.keys()
+    elif row.pilot_for or row.bridge_to:
+        raise ValueError("A direct goal test cannot also be a proxy or feasibility pilot")
+    if row.contribution_kind == "direct" or row.pilot_for:
+        required = {f for name in matched for f in targets[name].get("required_features", {})}
+        missing = required - set(row.model_features)
+        if missing:
+            reduction = row.reduction
+            if not reduction or missing - set(reduction.features):
+                raise ValueError(
+                    "Original-goal model features are missing: " + ", ".join(sorted(missing))
+                )
+            approved, _, _ = _reviewed(
+                service,
+                {r["id"]: r for r in service._all("reviews")},
+                {r["id"]: r for r in service._all("experiments")},
+            )
+            review = approved.get(reduction.review, {})
+            if (
+                review.get("claim") != reduction.claim
+                or review.get("verdict", {}).get("disposition") != "supported"
+            ):
+                raise ValueError(
+                    "A reduction needs a current independent supported review of its named claim"
+                )
+    if row.pilot_for and row.estimated_seconds > configuration(service).pilot_max_seconds:
+        raise ValueError(
+            "A feasibility pilot must fit pilot_max_seconds; do not submit the full run as a pilot"
+        )
+
+
 def before_propose(service, state, spec):
     config = configuration(service)
     if config is None:
@@ -308,6 +373,8 @@ def before_propose(service, state, spec):
         if row.subproblem not in problems or row.subproblem not in _leaves(state):
             raise ValueError("Bind each experimental branch to an active leaf subproblem")
         problem = problems[row.subproblem]
+        if config.goal_execution_policy == "linked":
+            _validate_goal_link(service, state, row, {r.id: r for r in spec.directions})
         targets = _current(state).get("target_observables", {})
         if targets:
             if row.contribution_kind == "direct":
@@ -819,7 +886,19 @@ def rank(service, state, ranking):
     )
 
 
-def admission_guard(service, *, state=None, plan=None, stage="evidence", purpose=None):
+def admission_guard(
+    service,
+    *,
+    state=None,
+    plan=None,
+    stage="evidence",
+    purpose=None,
+    timeout=None,
+    binding=None,
+    outputs=None,
+    machine=None,
+    resources=None,
+):
     config = configuration(service)
     if config is None:
         return
@@ -843,6 +922,41 @@ def admission_guard(service, *, state=None, plan=None, stage="evidence", purpose
         or node.get("status") not in {"active", "observed", "blocked"}
     ):
         raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
+    if config.goal_execution_policy == "linked":
+        declared = Direction.model_validate(
+            {k: node[k] for k in Direction.model_fields if k in node}
+        )
+        _validate_goal_link(service, state, declared, {})
+    if node.get("cost_calibrations"):
+        from .scientific_contracts import ExecutionPlan
+
+        basis = node["cost_calibrations"][-1]["basis"]
+        service.estimate_execution_cost(basis["progress"], basis["execution"], basis["context"])
+        predicted = ExecutionPlan.model_validate(basis["execution"])
+        expected = service._binding(
+            predicted.source,
+            predicted.args,
+            predicted.inputs,
+            predicted.capability,
+            predicted.remote_inputs,
+        )
+        expected_resources = predicted.resources.model_dump() if predicted.resources else None
+        if (
+            binding != expected
+            or list(outputs or []) != predicted.outputs
+            or (machine or "local") != (predicted.machine or "local")
+            or resources != expected_resources
+        ):
+            raise ValueError(
+                "Execution differs from the receipt-calibrated plan; "
+                "select with a compatible forecast before running"
+            )
+    if config.goal_execution_policy == "linked" and node.get("pilot_for"):
+        if stage != "exploration":
+            raise ValueError("Feasibility pilots are exploratory; they cannot be claim evidence")
+        allowance = min(node["estimated_seconds"], config.pilot_max_seconds)
+        if timeout is None or timeout > allowance:
+            raise ValueError(f"Feasibility pilot timeout must be at most {allowance} seconds")
 
 
 def validate_goal_assessment(service, state, assessment):
@@ -953,7 +1067,31 @@ def agenda_command(service, state, action, spec):
 def worker_guidance(service):
     if configuration(service) is None:
         return ""
-    return """
+    linked = ""
+    if configuration(service).goal_execution_policy == "linked":
+        linked = """
+Goal execution contract: define target_observables.required_features from the question
+(necessary geometry/physics/inference), without prescribing a solver or literature list.
+Direct tests declare model_features; a validated reduction cites its independently supported
+claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+(propose the direct test and its controls in one batch if useful). A pilot uses pilot_for
+and bridge_test, retains necessary model_features, runs at stage=exploration within its
+estimated_seconds and pilot_max_seconds, and records actual finite outputs/throughput.
+A forecast-only expensive full route is not evidence of infeasibility: propose a bounded
+pilot before dismissing it. Default scheduling prefers an untested original-goal prototype;
+choose a different eligible test only for a concrete scientific reason. A pilot is not a
+qualified full experiment or an answer. Refine proxies when their result changes the linked
+original-goal test. Use progress(..., estimate_rate=True, cost_context=..., scaling_argument=...)
+with actual receipt values; select(direction=ID, empirical_cost=...) attaches the forecast
+to the existing full test without reproposing it. Forecasts require matching source/runtime,
+inputs, hardware, numerical context and only the declared physical-extent argument may vary.
+Declare storage_forecast raw_bytes/temporary_bytes/archive_bytes for material output volume;
+include simultaneously existing copies. Failed receipts may retain hashed partial files,
+which must never be described as complete or scientifically validated.
+"""
+    return (
+        linked
+        + """
 This study uses Goal-Constrained Free Exploration, the enhanced exploration workflow.
 Run the complete loop autonomously: macro decomposition -> breadth validation ->
 scientific-value selection -> deeper experiments -> evidence-driven macro redecomposition.
@@ -1005,6 +1143,7 @@ continue autonomously. At a resource ceiling, report the strongest supported con
 counterexamples, coverage and unresolved gaps. A bounded accepted report can remain
 scientifically unanswered. Never ask the researcher to choose a branch mid-investigation.
 """
+    )
 
 
 # Immutable experiment tree and native operations
@@ -1087,6 +1226,20 @@ class Direction(TasteModel):
         "constraint"
     )
     bridge_test: Text | None = None
+    bridge_to: Identifier | None = Field(
+        default=None, description="Concrete direct goal-test direction served by this proxy/control"
+    )
+    pilot_for: Identifier | None = Field(
+        default=None,
+        description="Bounded exploratory prototype of a direct goal test; "
+        "measures feasibility, not adequacy",
+    )
+    model_features: Refs = Field(
+        default_factory=list,
+        description="Original-goal required_features implemented by this test; "
+        "declared, not host-certified",
+    )
+    reduction: ReductionSupport | None = None
     decision_target: Text
     scope_relation: Literal["within_goal", "contested_pivot"] = "within_goal"
     guidance_refs: Refs = Field(default_factory=list)
@@ -1148,6 +1301,11 @@ class Propose(TasteModel):
 
 class Select(TasteModel):
     direction: Identifier | None = None
+    empirical_cost: EmpiricalCost | None = Field(
+        default=None,
+        description="Attach a verified pilot forecast while selecting its existing full test; "
+        "does not change the scientific plan or require another planning call",
+    )
     reason: Text
     claim_id: Identifier = "root"
     plan: Identifier | None = Field(
@@ -1395,6 +1553,7 @@ def _design_text(row):
 
 
 def _rank(service, state):
+    config = configuration(service)
     remaining = max(0.0, execution_deadline(service.manifest) - time.time())
     spent = Counter()
     for item in state["evidence"].values():
@@ -1408,6 +1567,16 @@ def _rank(service, state):
             if x["direction"] == row["id"] and x["wall_seconds"] is not None
         ]
         cost = max(row["estimated_seconds"], (sum(costs) / len(costs)) if costs else 0)
+        empirical, cost_error = None, None
+        if row.get("cost_calibrations"):
+            basis = row["cost_calibrations"][-1]["basis"]
+            try:
+                empirical = service.estimate_execution_cost(
+                    basis["progress"], basis["execution"], basis["context"]
+                )
+                cost = empirical["estimated_total_seconds"]
+            except (ValueError, OSError, KeyError) as error:
+                cost_error = str(error)
         gain = math.fsum(o["probability"] * o["knowledge_value"] for o in row["outcomes"].values())
         overlap = max(
             (
@@ -1427,8 +1596,19 @@ def _rank(service, state):
         # A lexical overlap is useful to the investigator but cannot quantify information loss.
         potential = gain * row["decision_relevance"]
         adjusted = potential * min(1.0, ratio) if ratio is not None else None
+        contract_error = None
+        if config and config.goal_execution_policy == "linked" and row.get("reduction"):
+            try:
+                declared = Direction.model_validate(
+                    {k: row[k] for k in Direction.model_fields if k in row}
+                )
+                _validate_goal_link(service, state, declared, {})
+            except ValueError as error:
+                contract_error = str(error)
         reason = None
-        if row["status"] in {"closed", "blocked"} or (
+        if contract_error:
+            reason = "goal execution contract: " + contract_error
+        elif row["status"] in {"closed", "blocked"} or (
             row["status"] == "paused" and not row.get("suspended_by_selection")
         ):
             reason = "requires a new rationale or an evidence-linked successor"
@@ -1456,6 +1636,17 @@ def _rank(service, state):
                 decision_relevance=row["decision_relevance"],
                 detectability_ratio=ratio,
                 estimated_seconds=cost,
+                cost_basis="receipt_extrapolation"
+                if empirical
+                else "direction_receipts"
+                if costs
+                else "unmeasured_forecast",
+                empirical_cost=empirical,
+                cost_basis_error=cost_error,
+                pilot_needed=not costs
+                and not empirical
+                and cost > remaining
+                and row.get("contribution_kind") == "direct",
                 fits=cost <= remaining,
                 value_per_second=adjusted / cost if adjusted is not None else None,
                 eligible=reason is None,
@@ -1484,7 +1675,43 @@ def _rank(service, state):
                     cost=lambda r: (r["estimated_seconds"], r["direction"]),
                 )
             )
-    return rank(service, state, order), remaining
+    ranked = rank(service, state, order)
+    config = configuration(service)
+    if config and config.goal_execution_policy == "linked":
+        completed = {
+            r["direction"]
+            for r in state["evidence"].values()
+            if r["status"] in {"checked_observation", "checked_diagnostic"}
+        }
+        for entry in ranked:
+            row = state["directions"][entry["direction"]]
+            target = row.get("pilot_for") or row["id"]
+            probed = any(
+                d in completed and (n.get("pilot_for") or n["id"]) == target
+                for d, n in state["directions"].items()
+                if _goal_probe(state, n)
+            )
+            # A successful pilot ends feasibility, not the original-goal experiment.
+            # Keep the full direct test ahead of proxy refinements when it fits.
+            entry["goal_probe_preferred"] = (
+                row.get("contribution_kind") == "direct"
+                and row["id"] not in completed
+                or bool(row.get("pilot_for"))
+                and not probed
+            )
+            entry["goal_execution_stage"] = (
+                (
+                    "goal_test_executed"
+                    if target in completed
+                    else "prototype_measured"
+                    if probed
+                    else "needs_prototype"
+                )
+                if _goal_probe(state, row)
+                else "proxy"
+            )
+        ranked.sort(key=lambda r: (not r["eligible"], not r["goal_probe_preferred"]))
+    return ranked, remaining
 
 
 def _propose(service, state, spec):
@@ -1596,6 +1823,9 @@ def _propose(service, state, spec):
                 "without an existing replicate"
             )
         for previous in state["directions"].values():
+            pilot_pair = (
+                proposal.pilot_for == previous["id"] or previous.get("pilot_for") == proposal.id
+            )
             comparisons = [
                 _similarity(row[k], previous[k])
                 for k in ("question", "mechanism", "observable", "test")
@@ -1605,7 +1835,10 @@ def _propose(service, state, spec):
                 for k in ("mechanism", "observable", "test")
             )
             if same_design and not (
-                proposal.replication_of or proposal.discrimination_test or execution_repair
+                proposal.replication_of
+                or proposal.discrimination_test
+                or execution_repair
+                or pilot_pair
             ):
                 raise ValueError(
                     "Parameter variants need a preregistered threshold and opposite decisions"
@@ -1620,6 +1853,7 @@ def _propose(service, state, spec):
                 == _parameter_template(previous["discrimination_test"]["threshold"])
                 and not new_basis
                 and not execution_repair
+                and not pilot_pair
             ):
                 raise ValueError("Repeated thresholds require new evidence changing the decision")
             identical_action = all(
@@ -1629,6 +1863,7 @@ def _propose(service, state, spec):
             if (
                 not proposal.replication_of
                 and not execution_repair
+                and not pilot_pair
                 and (
                     identical_action
                     or (all(s >= 0.9 for s in comparisons) and not predeclared_contrast)
@@ -1652,6 +1887,25 @@ def _propose(service, state, spec):
 
 
 def _select(service, state, spec):
+    if spec.empirical_cost:
+        if not spec.direction:
+            raise ValueError("An empirical cost forecast must identify its existing direction")
+        node = _direction(state, spec.direction)
+        basis = spec.empirical_cost.model_dump(mode="json")
+        forecast = service.estimate_execution_cost(
+            basis["progress"], basis["execution"], basis["context"]
+        )
+        calibrations = node.setdefault("cost_calibrations", [])
+        if not calibrations or calibrations[-1]["basis"] != basis:
+            calibrations.append(
+                dict(basis=basis, forecast=forecast, rationale=spec.reason, at=time.time())
+            )
+            _event(
+                state,
+                "cost_calibration",
+                node["id"],
+                "Receipt-based linear forecast attached to the existing goal test",
+            )
     ranking, _ = _rank(service, state)
     chosen = spec.direction or next((r["direction"] for r in ranking if r["eligible"]), None)
     entry = next((r for r in ranking if r["direction"] == chosen), None)
@@ -1764,7 +2018,7 @@ def _select(service, state, spec):
             claim=spec.claim_id,
             alternatives={k: v["prediction"][:1200] for k, v in node["outcomes"].items()},
             sources=[f"Exploration direction {chosen}", f"Frozen scope {digest(state['scope'])}"],
-            estimated_seconds=node["estimated_seconds"],
+            estimated_seconds=entry["estimated_seconds"],
         )
         note = service._save_note(dict(note.model_dump(mode="json"), evidence_bindings={}))
     if taste:

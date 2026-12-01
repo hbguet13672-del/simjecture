@@ -153,6 +153,14 @@ class ResourceEstimate(TasteModel):
     gpus: Annotated[int, Field(ge=0, le=256)]
 
 
+class StorageForecast(TasteModel):
+    """Incremental peak allocation, including simultaneously retained copies."""
+
+    raw_bytes: Annotated[int, Field(ge=0)]
+    temporary_bytes: Annotated[int, Field(ge=0)]
+    archive_bytes: Annotated[int, Field(ge=0)]
+
+
 class ExecutionPlan(TasteModel):
     source: Annotated[str, Field(min_length=1, max_length=500)]
     args: Annotated[list[str], Field(max_length=128)] = Field(default_factory=list)
@@ -164,7 +172,21 @@ class ExecutionPlan(TasteModel):
     timeout: Positive = 60.0
     machine: Identifier | None = None
     resources: ResourceEstimate | None = None
+    storage_forecast: StorageForecast | None = None
     remote_inputs: dict[str, dict[str, str]] = Field(default_factory=dict, max_length=64)
+
+
+class EmpiricalCost(TasteModel):
+    progress: Identifier
+    execution: ExecutionPlan
+    context: Annotated[dict[Identifier, float | str | bool], Field(min_length=1, max_length=32)]
+
+
+class ReductionSupport(TasteModel):
+    claim: Identifier
+    review: Identifier
+    features: Annotated[list[Identifier], Field(min_length=1, max_length=24)]
+    rationale: Text
 
 
 class Score(TasteModel):
@@ -926,6 +948,8 @@ class FreeExplorationConfig(TasteModel):
     dynamic_redecomposition: bool = True
     cross_branch_evidence: bool = True
     reward_policy: Literal["scientific_value", "bayesian_surprise"] = "scientific_value"
+    goal_execution_policy: Literal["legacy", "linked"] = "legacy"
+    pilot_max_seconds: float = Field(default=300, gt=0, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def breadth_fits(self):
@@ -955,6 +979,12 @@ class Subproblem(TasteModel):
 class GoalObservable(TasteModel):
     unit: Text
     definition: Text
+    required_features: dict[Identifier, Text] = Field(
+        default_factory=dict,
+        max_length=24,
+        description="Necessary geometry, physics, data or inference features chosen for this goal; "
+        "a reviewed reduction may replace them. Not a solver/tool whitelist.",
+    )
 
 
 class Decompose(TasteModel):

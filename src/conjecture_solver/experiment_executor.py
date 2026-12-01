@@ -73,6 +73,7 @@ def _execute_frozen(
         ),
         registry,
     )
+    sandbox.declared_outputs = tuple(outputs)
     sandbox.assigned_gpu_ids = gpu_ids
     sandbox.assigned_cpus = cpus
     sandbox.cancel_check = cancel_check

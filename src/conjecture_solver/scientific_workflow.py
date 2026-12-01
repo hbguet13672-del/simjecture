@@ -885,6 +885,11 @@ class ScientificWorkflow:
                 ]
             )[:24]
         )
+        # The experiment tree and the portfolio must use the same current,
+        # validated cost. Do not reintroduce an obsolete prose forecast here.
+        current_costs = {
+            r["direction"]: r["estimated_seconds"] for r in self.service.explore("tree")["ranking"]
+        }
         candidates = [
             dict(
                 candidate_id="candidate_" + _key([search_id, d.direction.id])[:24],
@@ -910,12 +915,13 @@ class ScientificWorkflow:
                 controls=[c.model_dump(mode="json") for c in d.controls],
                 expected_evidence=d.direction.observable,
                 outcome_decisions={k: v.decision for k, v in d.direction.outcomes.items()},
-                estimated_seconds=d.direction.estimated_seconds,
+                estimated_seconds=current_costs[d.direction.id],
                 estimated_storage_bytes=None,
-                estimated_cost=d.direction.estimated_seconds,
+                estimated_cost=current_costs[d.direction.id],
                 cost_unit="wall_seconds",
                 unknown_cost_reason=(
-                    "Prospective wall-time forecast; storage and implementation "
+                    "Current tree wall-time forecast (see its receipt/calibration basis); "
+                    "storage and implementation "
                     "will bind at native admission"
                 ),
                 cheaper_alternative=d.cheaper_alternative,

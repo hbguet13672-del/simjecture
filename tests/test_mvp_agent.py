@@ -5859,8 +5859,10 @@ def test_builtin_flash_skill_executes_neutral_smoke_inside_sandbox(tmp_path: Pat
     not (
         (Path(__file__).resolve().parents[1] / ".runtime/warpx-cuda-openpmd/bin/python").is_file()
         and Path("/dev/dxg").exists()
+        and (Path(__file__).resolve().parents[1] / ".runtime/cuda-toolkit-12.4").is_dir()
+        and (Path(__file__).resolve().parents[1] / ".runtime/warpx-cuda-openpmd-deps").is_dir()
     ),
-    reason="the optional WSL CUDA/openPMD runtime is unavailable",
+    reason="the optional WSL CUDA/openPMD runtime or its CUDA/I-O dependencies are unavailable",
 )
 def test_builtin_warpx_cuda_openpmd_executes_inside_sandbox(
     tmp_path: Path,

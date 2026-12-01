@@ -900,6 +900,9 @@
                         <div><label for="free-max-directions" data-i18n="workspace.free.maxDirections">Maximum research branches</label>
                           <input id="free-max-directions" type="number" min="2" max="10000" step="1" value="128"></div>
                       </div>
+                      <label class="research-director-option"><input id="free-goal-linked" type="checkbox" checked /><span data-i18n="workspace.free.goalLinked">Link proxy experiments to the original goal and prioritize feasibility prototypes</span></label>
+                      <label for="free-pilot-seconds" data-i18n="workspace.free.pilotSeconds">Maximum seconds per feasibility pilot</label>
+                      <input id="free-pilot-seconds" type="number" min="1" step="1" value="300" />
                       <p class="field-help" data-i18n="workspace.free.setupHelp">The AI decomposes the question, tests alternatives, revises its research tree and requests independent scientific synthesis within these limits.</p>
                     </fieldset>
                     <label class="research-director-option"><input id="solver-development" type="checkbox" checked /><span data-i18n="ui.allow-experimental-solver-development">Allow experimental solver development</span></label>

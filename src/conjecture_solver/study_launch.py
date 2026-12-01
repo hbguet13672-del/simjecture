@@ -108,6 +108,16 @@ def materialize_native(request, *, resume=False):
                 "goal": request.hypothesis[:2400]
             })
         })
+    if not resume and not existing and request.free_exploration is not None:
+        exploration = request.free_exploration
+        if "goal_execution_policy" not in exploration.model_fields_set:
+            request = request.model_copy(
+                update={
+                    "free_exploration": exploration.model_copy(
+                        update={"goal_execution_policy": "linked"}
+                    )
+                }
+            )
     if existing.get("workflow_version", "enhanced") != request.workflow_version:
         raise ValueError("Existing study research version differs")
     if (

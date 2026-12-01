@@ -197,7 +197,14 @@ class ResearchService(
         if (root / "research.json").exists():
             existing = cls(root)
             if exploration_config is not None and (
-                exploration_config != existing.manifest.get("free_exploration")
+                exploration_config
+                != (
+                    FreeExplorationConfig.model_validate(
+                        existing.manifest["free_exploration"]
+                    ).model_dump(mode="json")
+                    if existing.manifest.get("free_exploration")
+                    else None
+                )
             ):
                 raise ValueError("Free exploration scope and search budgets are immutable")
             if (
@@ -566,6 +573,7 @@ class ResearchService(
         monitor=None,
         remote_inputs=None,
         measurements=None,
+        storage_forecast=None,
     ):
         """Snapshot inputs, launch a bounded experiment, return an immediate receipt."""
         if self.campaign_closeout():
@@ -619,6 +627,11 @@ class ResearchService(
         if measurements is not None:
             validate_measurements(measurements, outputs)
             identity["measurements"] = measurements
+        if storage_forecast is not None:
+            from .scientific_contracts import StorageForecast
+
+            storage_forecast = StorageForecast.model_validate(storage_forecast).model_dump()
+            identity["storage_forecast"] = storage_forecast
         if monitor is not None:
             identity["monitor"] = ExperimentMonitor.model_validate(monitor).model_dump(mode="json")
         if resources is not None:
@@ -642,7 +655,17 @@ class ResearchService(
                     pending_exploration_interventions,
                 )
 
-                admission_guard(self, plan=plan, stage=stage, purpose=purpose)
+                admission_guard(
+                    self,
+                    plan=plan,
+                    stage=stage,
+                    purpose=purpose,
+                    timeout=timeout,
+                    binding=binding,
+                    outputs=outputs,
+                    machine=machine,
+                    resources=resources,
+                )
 
                 if pending_exploration_interventions(self):
                     raise ValueError(
@@ -680,6 +703,15 @@ class ResearchService(
             )
             if workspace_limit < sum(sizes) + 1024**2:
                 raise ValueError("Insufficient study storage reservation; await active experiments")
+            if storage_forecast is not None:
+                # Frozen input snapshots and the mounted view can coexist with all
+                # declared raw/temp/archive products. No compression-ratio guess.
+                peak = 2 * sum(sizes) + sum(storage_forecast.values())
+                if peak > workspace_limit:
+                    raise ValueError(
+                        f"Planned peak storage ({peak} bytes including raw, temporary and "
+                        f"archive copies) exceeds admission allowance ({workspace_limit} bytes)"
+                    )
             direction = self.direction_plans().get(plan) if plan else None
             direction_fields = {}
             if direction:
@@ -1238,7 +1270,20 @@ class ResearchService(
                     execution={
                         k: (e.get("execution") or {}).get(k)
                         for k in ("wall_seconds", "returncode", "timed_out")
-                    },
+                    }
+                    | (
+                        {
+                            "workspace_exceeded": e["execution"].get("workspace_exceeded", False),
+                            "peak_workspace_bytes": e["execution"].get("peak_workspace_bytes"),
+                            "retained_workspace_bytes": e["execution"].get(
+                                "retained_workspace_bytes"
+                            ),
+                            "partial_outputs": sorted(e["execution"]["partial_outputs"]),
+                            "omitted_output_count": e["execution"].get("omitted_output_count", 0),
+                        }
+                        if e.get("execution", {}).get("partial_outputs")
+                        else {}
+                    ),
                     error=e.get("error"),
                     created_at=e["created_at"],
                     status=e["status"],

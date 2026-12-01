@@ -19,6 +19,7 @@ def test_new_enhanced_exploration_is_the_goal_constrained_improvement_by_default
     plan = materialize_native(request(tmp_path, completion_policy="explore"))
     service = ResearchService(plan.output_directory)
     assert service.manifest["free_exploration"]["hypothesis_scope"]
+    assert service.manifest["free_exploration"]["goal_execution_policy"] == "linked"
     assert service.explore()["phase"] == "macro_decomposition"
     assert "--free-exploration-config" in plan.argv
     path = plan.argv[plan.argv.index("--free-exploration-config") + 1]
@@ -63,3 +64,23 @@ def test_goal_exploration_cannot_disable_independent_scientific_director(tmp_pat
     )
     with pytest.raises(ValueError, match="independent Director"):
         materialize_native(request(tmp_path, completion_policy="explore", director_enabled=False))
+
+
+def test_explicit_legacy_goal_policy_is_preserved_for_new_launch_and_resume(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "conjecture_solver.execution.require_execution_backend", lambda _: {"available": True}
+    )
+    plan = materialize_native(
+        request(
+            tmp_path,
+            completion_policy="explore",
+            free_exploration=dict(
+                hypothesis_scope={"goal": "The original question"}, goal_execution_policy="legacy"
+            ),
+        )
+    )
+    assert plan.request.free_exploration.goal_execution_policy == "legacy"
+    assert (
+        resume_native(plan.output_directory).request.free_exploration.goal_execution_policy
+        == "legacy"
+    )

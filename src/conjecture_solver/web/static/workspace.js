@@ -900,6 +900,8 @@ function renderProject(force = false) {
     $("free-excluded").value = (free.excluded || []).join("\n");
     $("free-max-experiments").value = free.max_experiments ?? 64;
     $("free-max-directions").value = free.max_directions ?? 128;
+    $("free-goal-linked").checked = (free.goal_execution_policy ?? "linked") === "linked";
+    $("free-pilot-seconds").value = free.pilot_max_seconds ?? 300;
     state.briefPolicy = b.completion_policy || null;
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
@@ -1918,6 +1920,8 @@ function briefPayload() {
     excluded: lines("free-excluded"),
     max_experiments: Number($("free-max-experiments").value),
     max_directions: Number($("free-max-directions").value),
+    goal_execution_policy: $("free-goal-linked").checked ? "linked" : "legacy",
+    pilot_max_seconds: Number($("free-pilot-seconds").value),
   } : null;
   return {
     project: state.project.id,

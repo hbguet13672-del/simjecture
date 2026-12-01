@@ -857,3 +857,241 @@ def test_original_quantity_distinguishes_direct_comparison_from_prerequisite(stu
     proxy["bridge_test"] = "Use the measured field in the matched amplitude evolution next"
     study.explore("propose", {"directions": [proxy]})
     assert "proxy" in study.explore()["free_exploration"]["assignments"]
+
+
+def linked_goal(s):
+    change_config(s, goal_execution_policy="linked", widening_constant=4.0)
+    return s.explore(
+        "decompose",
+        dict(
+            operation="initial",
+            rationale="Test the original observable in its necessary geometry",
+            subproblems=[problem("spatial"), problem("limits")],
+            target_observables={
+                "amplitude": dict(
+                    unit="1",
+                    definition="Mode amplitude",
+                    required_features={
+                        "transverse": "Resolve transverse transport on the original domain"
+                    },
+                )
+            },
+        ),
+    )
+
+
+def test_goal_features_cannot_be_replaced_by_a_proxy_or_unreviewed_reduction(study):
+    linked_goal(study)
+    reduced = proposal("reduced", contribution_kind="direct")
+    with pytest.raises(ValueError, match="features are missing"):
+        study.explore("propose", {"directions": [reduced]})
+    reduced["reduction"] = dict(
+        claim="reduction_claim",
+        review="review_invented",
+        features=["transverse"],
+        rationale="Assume transverse transport is negligible",
+    )
+    with pytest.raises(ValueError, match="current independent supported review"):
+        study.explore("propose", {"directions": [reduced]})
+    with pytest.raises(ValueError, match="concrete direct goal test"):
+        study.explore(
+            "propose",
+            {
+                "directions": [
+                    proposal(
+                        "unlinked",
+                        contribution_kind="prerequisite",
+                        bridge_test="Do an unspecified full test later",
+                    )
+                ]
+            },
+        )
+    # The same reduced calculation remains useful as a declared proxy, linked to
+    # a concrete original-goal experiment. It is not silently promoted to one.
+    direct = proposal("full", contribution_kind="direct", model_features=["transverse"])
+    proxy = proposal(
+        "proxy",
+        contribution_kind="prerequisite",
+        bridge_to="full",
+        mechanism="Analytic stability bound constrains time integration",
+        observable="Maximum stable timestep",
+        test="Calculate the stability limit from the discretized transport operator",
+        bridge_test="Use its calibrated amplitude to set the original-domain experiment",
+    )
+    tree = study.explore("propose", {"directions": [direct, proxy]})
+    assert {n["id"] for n in tree["nodes"]} >= {"full", "proxy"}
+
+
+def test_unmeasured_full_cost_does_not_exclude_a_bounded_relevant_pilot(study):
+    linked_goal(study)
+    (study.work / "solver.py").write_text(
+        "import sys,json\nfrom pathlib import Path\n"
+        "Path('result.json').write_text(json.dumps({'amplitude':0.72589264,"
+        "'actual_end_ns':float(sys.argv[1])}))\n"
+    )
+    full = proposal(
+        "full", contribution_kind="direct", model_features=["transverse"], estimated_seconds=6000.0
+    )
+    pilot = proposal(
+        "pilot",
+        contribution_kind="numerical_control",
+        pilot_for="full",
+        model_features=["transverse"],
+        bridge_test="Execute the same geometry for a short physical interval",
+        estimated_seconds=10.0,
+    )
+    cheap = proposal(
+        "cheap_proxy",
+        contribution_kind="prerequisite",
+        bridge_to="full",
+        mechanism="A planar scaling approximation limits the input range",
+        observable="Planar bound",
+        test="Calculate an algebraic upper bound for transport amplitude",
+        bridge_test="Refine a surrogate estimate for the full contrast",
+        estimated_seconds=1.0,
+    )
+    # Make the cheap proxy superficially more attractive than the pilot.
+    for outcome in cheap["outcomes"].values():
+        outcome["knowledge_value"] = 1.0
+    for outcome in pilot["outcomes"].values():
+        outcome["knowledge_value"] = 0.1
+    tree = study.explore("propose", {"directions": [full, pilot, cheap]})
+    rank = {r["direction"]: r for r in tree["ranking"]}
+    assert not rank["full"]["eligible"] and rank["full"]["pilot_needed"]
+    assert rank["full"]["cost_basis"] == "unmeasured_forecast"
+    assert tree["recommended"] == "pilot"
+    chosen = study.explore("select", {"reason": "Measure original-domain feasibility first"})
+    assert chosen["active"] == "pilot"
+    from conjecture_solver.scientific_exploration import admission_guard
+
+    with pytest.raises(ValueError, match="cannot be claim evidence"):
+        admission_guard(study, plan=chosen["plan"], stage="evidence", timeout=5.0)
+    # Test the actual admission entry point; no process is spawned on overflow.
+    with pytest.raises(ValueError, match="pilot timeout"):
+        Lab(study.root).analyze(
+            "solver.py", args=["2"], outputs=["result.json"], plan=chosen["plan"], timeout=11.0
+        )
+    assert not study._all("experiments")
+    admitted = Lab(study.root).analyze(
+        "solver.py", args=["2"], outputs=["result.json"], plan=chosen["plan"], timeout=10.0
+    )
+    assert admitted["stage"] == "exploration"
+    until = time.monotonic() + 10
+    while time.monotonic() < until:
+        cell = study.compare([admitted["id"]], {"time": ["result.json", "actual_end_ns"]})["rows"][
+            0
+        ]
+        if cell["execution"] not in {"queued", "running"}:
+            assert cell["execution"] == "succeeded"
+            break
+        time.sleep(0.025)
+    else:
+        pytest.fail("Pilot did not return a terminal receipt")
+    context = {"geometry": "original_domain", "resolution": 128.0}
+    progress = study.progress(
+        experiment=admitted["id"],
+        output="result.json",
+        path="actual_end_ns",
+        quantity="Physical extent",
+        unit="ns",
+        target=20.5,
+        estimate_rate=True,
+        cost_context=context,
+        scaling_argument=0,
+    )
+    basis = dict(
+        progress=progress["id"],
+        context=context,
+        execution=dict(source="solver.py", args=["20.5"], outputs=["result.json"]),
+    )
+    with pytest.raises(ValueError, match="cost_context"):
+        study.explore(
+            "select",
+            dict(
+                direction="full",
+                reason="Wrong-geometry cost must not apply",
+                empirical_cost={**basis, "context": {"geometry": "different_domain"}},
+            ),
+        )
+    selected = study.explore(
+        "select",
+        dict(
+            direction="full",
+            empirical_cost=basis,
+            reason="The successful prototype now supplies compatible measured throughput",
+        ),
+    )
+    assert selected["active"] == selected["recommended"] == "full"
+    node = next(n for n in selected["nodes"] if n["id"] == "full")
+    assert node["estimated_seconds"] == 6000.0  # Preserve the original forecast/history.
+    assert len(node["cost_calibrations"]) == 1
+    row = next(r for r in selected["ranking"] if r["direction"] == "full")
+    assert row["eligible"] and row["cost_basis"] == "receipt_extrapolation"
+    assert row["goal_execution_stage"] == "prototype_measured"
+    assert row["goal_probe_preferred"]
+    assert row["estimated_seconds"] < 6000.0
+    assert (
+        study._read("notebook", selected["plan"])["estimated_seconds"] == row["estimated_seconds"]
+    )
+    assert len(study._all("experiments")) == 1
+    with pytest.raises(ValueError, match="Execution differs from the receipt-calibrated plan"):
+        Lab(study.root).analyze(
+            "solver.py", args=["99"], outputs=["result.json"], plan=selected["plan"], timeout=10.0
+        )
+    assert len(study._all("experiments")) == 1
+    full_run = Lab(study.root).analyze(
+        "solver.py", args=["20.5"], outputs=["result.json"], plan=selected["plan"], timeout=10.0
+    )
+    assert full_run["binding"]["args"] == ["20.5"]
+
+
+def test_fresh_linked_goal_requires_original_observables_and_preserves_legacy_snapshot(study):
+    change_config(study, goal_execution_policy="linked")
+    with pytest.raises(ValueError, match="target_observables"):
+        initialize(study)
+    change_config(study, goal_execution_policy="legacy")
+    initialize(study)
+    # Emulate a journal written before these optional fields existed.
+    from conjecture_solver.scientific_exploration import initialize as initialize_state
+    from conjecture_solver.scientific_state import Journal
+
+    _, state = Journal(study, "active").snapshot("autonomous_exploration")
+    state["goal_search"]["config"].pop("goal_execution_policy", None)
+    state["goal_search"]["config"].pop("pilot_max_seconds", None)
+    initialize_state(study, state)
+
+
+def test_reduction_loses_scheduling_and_admission_when_its_review_is_withdrawn(study, monkeypatch):
+    linked_goal(study)
+    from conjecture_solver import scientific_exploration as exploration
+
+    approved = [
+        {
+            "review_reduction": dict(
+                claim="reduced_claim", experiments=[], verdict={"disposition": "supported"}
+            )
+        }
+    ]
+    # Test the host's reaction to independent review status; this is not an
+    # actual reviewer or evidence that the proposed reduction is scientifically valid.
+    monkeypatch.setattr(exploration, "_reviewed", lambda *args: (approved[0], {}, {}))
+    reduced = proposal(
+        "reduced",
+        contribution_kind="direct",
+        reduction=dict(
+            claim="reduced_claim",
+            review="review_reduction",
+            features=["transverse"],
+            rationale="The independently reviewed limit removes transverse transport",
+        ),
+    )
+    study.explore("propose", {"directions": [reduced]})
+    selected = study.explore(
+        "select", {"direction": "reduced", "reason": "Use the reviewed reduction"}
+    )
+    approved[0] = {}
+    tree = study.explore()
+    row = next(r for r in tree["ranking"] if r["direction"] == "reduced")
+    assert not row["eligible"] and "current independent supported review" in row["reason"]
+    with pytest.raises(ValueError, match="current independent supported review"):
+        exploration.admission_guard(study, plan=selected["plan"], stage="exploration", timeout=5.0)

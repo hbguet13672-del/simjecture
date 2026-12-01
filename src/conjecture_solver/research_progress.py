@@ -24,6 +24,8 @@ class ProgressRequest(BaseModel):
     baseline: float = Field(default=0, allow_inf_nan=False)
     estimate_rate: bool = False
     series: str = Field(default="", max_length=160)
+    cost_context: dict[str, float | str | bool] = Field(default_factory=dict, max_length=32)
+    scaling_argument: int | None = Field(default=None, ge=0, le=127)
     limitations: list[str] = Field(default_factory=list, max_length=16)
 
 
@@ -50,8 +52,29 @@ class ProgressService:
             capability=record["binding"].get("capability"),
             authority="Verified receipt value; scientific meaning and target are unreviewed",
         )
+        if any(type(v) is float and not math.isfinite(v) for v in body["cost_context"].values()):
+            raise ValueError("Cost context values must be finite")
         if body["estimate_rate"] and body["target"] <= body["baseline"]:
             raise ValueError("A throughput target must be greater than its declared baseline")
+        if body["scaling_argument"] is not None:
+            try:
+                extent = float(record["binding"]["args"][body["scaling_argument"]])
+            except (IndexError, KeyError, ValueError) as error:
+                raise ValueError(
+                    "The scaling argument must be an actual finite numeric program argument"
+                ) from error
+            if not math.isfinite(extent) or not math.isclose(
+                extent, value, rel_tol=1e-7, abs_tol=1e-12
+            ):
+                raise ValueError(
+                    "The scaling argument must equal the measured physical extent, "
+                    "in the registered unit"
+                )
+        body["cost_identity"] = dict(
+            binding=record["binding"],
+            machine=record.get("machine", "local"),
+            resources=record.get("resources"),
+        )
         identifier = "progress_" + fingerprint(body)[:24]
         with self.lock():
             directory = self.root / "progress"
@@ -60,6 +83,95 @@ class ProgressService:
             if not p.exists():
                 put(p, dict(id=identifier, created_at=time.time(), **body))
         return self._read("progress", identifier)
+
+    def estimate_execution_cost(self, reference, execution, context):
+        """Linear work estimate, usable only for an identity-compatible execution.
+
+        Context is an explicit investigator declaration, not certified model fidelity.
+        Receipt/source/runtime and extent checks prevent silently pooling timings
+        from another geometry, program, runtime, input deck or hardware allocation.
+        """
+        from .scientific_contracts import ExecutionPlan
+
+        proposed = ExecutionPlan.model_validate(execution)
+        r = self._read("progress", reference)
+        if not r.get("estimate_rate") or not context or context != r.get("cost_context"):
+            raise ValueError(
+                "Empirical cost requires the same explicit numerical/physical cost_context"
+            )
+        actual = self._read("experiments", r["experiment"])
+        identity = dict(
+            binding=actual["binding"],
+            machine=actual.get("machine", "local"),
+            resources=actual.get("resources"),
+        )
+        if (
+            r.get("cost_identity") != identity
+            or actual.get("status") != "succeeded"
+            or r.get("measured_wall_seconds") != actual.get("execution", {}).get("wall_seconds")
+        ):
+            raise ValueError("Empirical cost receipt identity changed or is not successful")
+        cell = self.compare([r["experiment"]], {"value": [r["output"], r["path"]]})["rows"][0][
+            "metrics"
+        ]["value"]
+        if (
+            cell.get("status") != "available"
+            or cell.get("sha256") != r["artifact_sha256"]
+            or cell.get("value") != r["value"]
+        ):
+            raise ValueError("Empirical cost output identity or measured progress changed")
+        binding = self._binding(
+            proposed.source,
+            proposed.args,
+            proposed.inputs,
+            proposed.capability,
+            proposed.remote_inputs,
+        )
+        old = dict(actual["binding"])
+        old_args, new_args = list(old.pop("args")), list(binding.pop("args"))
+        index = r.get("scaling_argument")
+        if index is not None:
+            try:
+                extent = float(new_args[index])
+                if not math.isfinite(extent) or not math.isclose(
+                    extent, r["target"], rel_tol=1e-7, abs_tol=1e-12
+                ):
+                    raise ValueError(
+                        "Prospective scaling argument must equal the registered target"
+                    )
+                old_args[index] = new_args[index] = "<registered-physical-extent>"
+            except (IndexError, ValueError) as error:
+                raise ValueError("Invalid prospective scaling argument") from error
+        if binding != old or old_args != new_args:
+            raise ValueError(
+                "Empirical cost requires identical program, inputs, runtime "
+                "and non-scaling arguments"
+            )
+        resources = proposed.resources.model_dump() if proposed.resources else None
+        if (proposed.machine or "local") != identity["machine"] or resources != identity[
+            "resources"
+        ]:
+            raise ValueError("Empirical cost requires the same machine and resource allocation")
+        span = r["value"] - r["baseline"]
+        wall = actual.get("execution", {}).get("wall_seconds")
+        if span <= 0 or type(wall) not in {int, float} or wall <= 0:
+            raise ValueError("Empirical cost requires positive measured work and wall time")
+        estimate = wall * (r["target"] - r["baseline"]) / span
+        if not math.isfinite(estimate) or estimate <= 0:
+            raise ValueError("Empirical cost estimate must be finite and positive")
+        return dict(
+            progress=reference,
+            experiment=r["experiment"],
+            estimated_total_seconds=estimate,
+            measured_wall_seconds=wall,
+            measured_extent=r["value"],
+            target_extent=r["target"],
+            unit=r["unit"],
+            limitations=r["limitations"],
+            authority="Linear receipt-based forecast, not a confidence bound "
+            "or scientific approval; "
+            "assumes unchanged throughput and excludes analysis/review",
+        )
 
     def progress_summary(self, remaining_seconds):
         """Latest observation per explicitly named series; no cross-series pooling."""

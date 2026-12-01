@@ -342,13 +342,23 @@ class ResearchFinalization:
             "knowledge_assessments. Accept a scoped diagnostic or theoretical result only within "
             "that scope; reject causal attribution beyond its controls. This uses the same report "
             "review, not an additional review pass. "
-            + ("For goal-constrained free exploration, include goal_assessment: independently "
-               "judge the ORIGINAL question against every current leaf subproblem's success "
-               "criteria and current independent claim reviews. Use coverage mapping leaf IDs "
-               "to their own claim-review IDs for answered=true. If unanswered and resources "
-               "remain, request revision and macro redecomposition. At a resource ceiling an "
-               "honest unanswered report is acceptable; state gaps and next_decomposition. "
-               if self.service.manifest.get("free_exploration") else "")
+            + (
+                "For goal-constrained free exploration, include goal_assessment: independently "
+                "judge the ORIGINAL question against every current leaf subproblem's success "
+                "criteria and current independent claim reviews. Check actual method geometry and "
+                "physics against target_observables.required_features where declared; "
+                "model_features "
+                "are investigator declarations, not host verification. A validated reduction must "
+                "have a current supported review of the named reduction claim "
+                "and a matching domain. "
+                "A feasibility pilot does not establish full-run adequacy or root-goal coverage. "
+                "Use coverage mapping leaf IDs "
+                "to their own claim-review IDs for answered=true. If unanswered and resources "
+                "remain, request revision and macro redecomposition. At a resource ceiling an "
+                "honest unanswered report is acceptable; state gaps and next_decomposition. "
+                if self.service.manifest.get("free_exploration")
+                else ""
+            )
             + "Return only JSON matching this schema:\n"
             + json.dumps(ReportAssessment.model_json_schema())
             + "\nRead the frozen packet at: "

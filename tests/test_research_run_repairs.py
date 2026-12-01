@@ -181,3 +181,82 @@ def test_system_compiler_alternatives_work_in_real_launcher(tmp_path):
     assert r["status"] == "succeeded", r
     result = s.root / "experiments" / r["id"] / "workspace/result.json"
     assert json.loads(result.read_text())["compiled_value"] == 42
+
+
+def test_empirical_cost_uses_only_compatible_receipt_program_inputs_and_context(tmp_path):
+    s = service(tmp_path)
+    r = receipt(s, value=2.0, wall=100.0)
+    # A physical-duration argument is the only planned execution difference.
+    r["binding"]["args"] = ["2"]
+    put(s.root / "experiments" / (r["id"] + ".json"), r)
+    p = progress(s, r, cost_context={"geometry": "2d_obstacle", "nx": 128.0}, scaling_argument=0)
+    execution = dict(source="calc.py", args=["20.5"], outputs=["result.json"])
+    context = {"geometry": "2d_obstacle", "nx": 128.0}
+    estimate = s.estimate_execution_cost(p["id"], execution, context)
+    assert estimate["estimated_total_seconds"] == pytest.approx(1025)
+    assert "not a confidence bound" in estimate["authority"]
+    with pytest.raises(ValueError, match="cost_context"):
+        s.estimate_execution_cost(p["id"], execution, {**context, "geometry": "1d_planar"})
+    with pytest.raises(ValueError, match="scaling argument"):
+        s.estimate_execution_cost(p["id"], {**execution, "args": ["200"]}, context)
+    with pytest.raises(ValueError, match="same machine"):
+        s.estimate_execution_cost(p["id"], {**execution, "machine": "other"}, context)
+    (s.work / "calc.py").write_text("print('changed numerical method')\n")
+    with pytest.raises(ValueError, match="identical program"):
+        s.estimate_execution_cost(p["id"], execution, context)
+
+
+def test_peak_storage_admission_includes_raw_temporary_and_archive_copies(tmp_path, monkeypatch):
+    s = service(tmp_path)
+    monkeypatch.setattr(s, "_spawn_experiment", lambda _: None)
+    limit = s.manifest["max_experiment_bytes"]
+    with pytest.raises(ValueError, match="including raw, temporary and archive"):
+        s.analyze(
+            "calc.py",
+            outputs=["result.json"],
+            storage_forecast=dict(
+                raw_bytes=limit // 2, temporary_bytes=limit // 3, archive_bytes=limit // 3
+            ),
+        )
+    assert not s._all("experiments")
+    r = s.analyze(
+        "calc.py",
+        outputs=["result.json"],
+        storage_forecast=dict(raw_bytes=100, temporary_bytes=200, archive_bytes=300),
+    )
+    assert r["storage_forecast"]["archive_bytes"] == 300
+
+
+def test_quota_failure_keeps_small_whole_outputs_and_original_peak(tmp_path):
+    from conjecture_solver.experiment_executor import execute_frozen
+
+    s = service(tmp_path)
+    program = s.work / "calc.py"
+    program.write_text(
+        "from pathlib import Path\nimport time\n"
+        "Path('result.json').write_text('{\"partial_end_ns\":2}')\n"
+        "Path('snapshot.vtk').write_bytes(b'field' * 100)\n"
+        "Path('large.log').write_bytes(b'x' * 300000)\n"
+        "time.sleep(2)\n"
+    )
+    work = tmp_path / "receipt-workspace"
+    work.mkdir()
+    shutil.copyfile(program, work / "calc.py")
+    result = execute_frozen(
+        work,
+        s._binding("calc.py", (), (), None),
+        ["result.json", "snapshot.vtk", "large.log"],
+        timeout=10.0,
+        execution_backend="process-cooperative",
+        max_workspace_bytes=200000,
+    )
+    execution = result["execution"]
+    assert result["status"] == "failed" and result["scientific_status"] == "unreviewed"
+    assert execution["workspace_exceeded"]
+    assert execution["peak_workspace_bytes"] > 200000
+    assert execution["retained_workspace_bytes"] == execution["workspace_bytes"] < 200000
+    assert set(execution["partial_outputs"]) == {"result.json", "snapshot.vtk"}
+    for name, meta in execution["partial_outputs"].items():
+        assert sha(work / name) == meta["sha256"] == result["artifacts"][name]["sha256"]
+    assert execution["omitted_output_count"] == 1
+    assert result["missing_outputs"] == ["large.log"]
