@@ -537,6 +537,7 @@ class MVPAgentConfig(StrictModel):
     max_wall_seconds: float = Field(default=21_600.0, gt=0)
     max_command_seconds: float = Field(default=600.0, gt=0)
     max_workspace_bytes: int = Field(default=536_870_912, gt=0)
+    temporary_root: str | None = None
     max_file_bytes: int = Field(default=67_108_864, gt=0)
     max_memory_bytes: int = Field(default=4_294_967_296, gt=0)
     max_tool_output_chars: int = Field(default=30_000, ge=1)
@@ -713,6 +714,7 @@ class SandboxCommandResult(StrictModel):
     timed_out: bool
     cancelled: bool = False
     workspace_exceeded: bool = False
+    temporary_root: str | None = None
     peak_workspace_bytes: int = Field(default=0, ge=0)
     retained_workspace_bytes: int | None = Field(default=None, ge=0)
     partial_outputs: dict[str, dict[str, Any]] = Field(default_factory=dict)
@@ -758,6 +760,13 @@ class BubblewrapSandbox:
         config: MVPAgentConfig,
         capabilities: MVPCapabilityRegistry | None = None,
     ) -> None:
+        self.temporary_root = None
+        if config.temporary_root is not None:
+            scratch = Path(config.temporary_root).expanduser()
+            if not scratch.is_absolute() or scratch.is_symlink():
+                raise ValueError("Experiment temporary_root must be an absolute directory")
+            scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self.temporary_root = str(scratch.resolve())
         self.isolation_backend = config.execution_backend
         if self.isolation_backend in {"proot-cooperative", "process-cooperative"}:
             if os.geteuid() == 0:
@@ -1418,7 +1427,9 @@ class BubblewrapSandbox:
         progress_callback: Callable[[dict[str, Any]], None] | None,
     ) -> SandboxCommandResult:
         starting_workspace_bytes = self.workspace_bytes()
-        with tempfile.TemporaryDirectory(prefix="simjecture-declared-work-") as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix="simjecture-declared-work-", dir=self.temporary_root
+        ) as temporary:
             view = Path(temporary) / "work"
             view.mkdir()
             self.live_workspace = view
@@ -1521,7 +1532,10 @@ class BubblewrapSandbox:
         heartbeat_count = 0
         peak_workspace_bytes = 0
         measure_workspace = workspace_measure or self.workspace_bytes
-        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        with (
+            tempfile.TemporaryFile(dir=self.temporary_root) as stdout,
+            tempfile.TemporaryFile(dir=self.temporary_root) as stderr,
+        ):
             process = subprocess.Popen(
                 command,
                 stdout=stdout,
@@ -1609,6 +1623,7 @@ class BubblewrapSandbox:
                 wall_seconds=elapsed,
                 workspace_bytes=workspace_bytes,
                 peak_workspace_bytes=peak_workspace_bytes,
+                temporary_root=self.temporary_root,
             )
 
     @staticmethod

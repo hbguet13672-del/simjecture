@@ -106,22 +106,27 @@ class ArtifactService:
         return max(inventory, recorded)
 
     def artifact_storage(self):
-        from .mvp_agent import BubblewrapSandbox
+        from pathlib import Path
 
-        used = BubblewrapSandbox._tree_bytes(self.root / "experiments")
-        reserved = 0
-        for record in self._all("experiments"):
-            local = BubblewrapSandbox._tree_bytes(
-                self.root / "experiments" / record["id"] / "workspace"
-            )
-            footprint = local
-            if self.artifact_policy() == "remote" and record.get("machine"):
-                footprint = max(local, self.remote_footprint(record))
-                used += footprint - local
-            if record["status"] in {"queued", "running"}:
-                reserved += max(
-                    0,
-                    record.get("workspace_limit_bytes", self.manifest["max_experiment_bytes"])
-                    - footprint,
+        from .mvp_agent import BubblewrapSandbox
+        from .research_service import ResearchService
+
+        used, reserved = 0, 0
+        for root in self.execution_storage()["members"]:
+            member = self if Path(root) == self.root else ResearchService(root)
+            used += BubblewrapSandbox._tree_bytes(member.root / "experiments")
+            for record in member._all("experiments"):
+                local = BubblewrapSandbox._tree_bytes(
+                    member.root / "experiments" / record["id"] / "workspace"
                 )
+                footprint = local
+                if member.artifact_policy() == "remote" and record.get("machine"):
+                    footprint = max(local, member.remote_footprint(record))
+                    used += footprint - local
+                if record["status"] in {"queued", "running"}:
+                    reserved += max(
+                        0,
+                        record.get("workspace_limit_bytes", member.manifest["max_experiment_bytes"])
+                        - footprint,
+                    )
         return dict(used_bytes=used, reserved_bytes=reserved)

@@ -664,7 +664,7 @@ class ResearchService(
         else:
             self.check_method(binding, method, stage)
         identifier = "exp_" + fingerprint(identity)[:24]
-        with self.lock():
+        with self.storage_admission_lock(), self.lock():
             path = self.root / "experiments" / (identifier + ".json")
             if path.exists():
                 return self._read("experiments", identifier)
@@ -774,6 +774,7 @@ class ResearchService(
                 timeout=min(timeout, cutoff - time.time()),
                 execution_deadline=cutoff,
                 workspace_limit_bytes=workspace_limit,
+                temporary_root=self.execution_storage()["temporary_root"],
                 **identity,
                 **({"machine": selected_machine} if selected_machine else {}),
             )
@@ -882,6 +883,9 @@ class ResearchService(
                     ),
                     progress_callback=lambda event: self._execution_progress(identifier, event),
                     monitor=record.get("monitor"),
+                    temporary_root=record.get(
+                        "temporary_root", self.execution_storage()["temporary_root"]
+                    ),
                 )
             )
         except Exception as error:
@@ -1265,6 +1269,7 @@ class ResearchService(
             resource_policy=self.resource_policy(),
             registration=self.registration_status(),
             storage_adjustments=self._all("storage_adjustments"),
+            execution_storage=self.execution_storage(),
             solver_development=self.solver_development_status(compact=compact),
             completion_policy=self.manifest.get("completion_policy", "repair"),
             original_disposition="supported"

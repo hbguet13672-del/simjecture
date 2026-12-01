@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import fcntl
+import json
 import sys
 import time
+from contextlib import contextmanager
+from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -55,6 +59,81 @@ class ResourceService:
                 raise ValueError("Storage allowance history is inconsistent")
             limits = record["after"]
         return dict(limits)
+
+    def execution_storage(self):
+        path = self.root / "execution_storage.json"
+        if path.is_file():
+            return json.loads(path.read_text())
+        return dict(
+            temporary_root=str(Path.home() / ".local/state/simjecture/experiment-workspaces"),
+            members=[str(self.root)],
+            pool_lock=str(self.root / "storage-admission.lock"),
+        )
+
+    @contextmanager
+    def storage_admission_lock(self):
+        with Path(self.execution_storage()["pool_lock"]).open("a") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(stream, fcntl.LOCK_UN)
+
+    def set_execution_storage(self, request, *, temporary_root, members=None):
+        """Apply an explicit user's storage change, separate from scientific intervention.
+
+        Host operation, absent from Lab/RPC. Existing experiments retain the exact
+        limits in their receipts. All pool members must be updated by the host
+        before resuming controllers when establishing a shared pool.
+        """
+        from .research_service import fingerprint, put
+
+        request = StorageIncrease.model_validate(request).model_dump()
+        scratch = Path(temporary_root).expanduser()
+        if not scratch.is_absolute() or scratch.is_symlink():
+            raise ValueError("Use an absolute disk-backed temporary directory")
+        scratch.mkdir(parents=True, mode=0o700, exist_ok=True)
+        roots = sorted({str(Path(p).resolve(strict=True)) for p in (members or [self.root])})
+        if str(self.root) not in roots or any(
+            not (Path(p) / "research.json").is_file() for p in roots
+        ):
+            raise ValueError("Storage pool must include this study and existing native studies")
+        # Every process uses the same lock regardless of which member admits work.
+        pool_lock = str(Path(roots[0]) / "storage-admission.lock")
+        with self.lock():
+            before = self.storage_limits()
+            after = {k: request[k] for k in before}
+            if (
+                any(after[k] < before[k] for k in before)
+                or after["max_total_bytes"] < after["max_experiment_bytes"]
+            ):
+                raise ValueError(
+                    "Storage changes cannot reduce allowances; total must cover an experiment"
+                )
+            if after != before:
+                record = dict(
+                    id="storage_" + fingerprint([self.root.as_posix(), request])[:24],
+                    sequence=len(self._all("storage_adjustments")) + 1,
+                    authority="operator",
+                    created_at=time.time(),
+                    request=request,
+                    before=before,
+                    after=after,
+                    scope="Future admissions only; existing experiment receipts "
+                    "and deadlines preserved",
+                )
+                directory = self.root / "storage_adjustments"
+                directory.mkdir(exist_ok=True)
+                put(directory / (record["id"] + ".json"), record)
+            policy = dict(
+                temporary_root=str(scratch.resolve()),
+                members=roots,
+                pool_lock=pool_lock,
+                authority="Explicit user storage configuration",
+                updated_at=time.time(),
+            )
+            put(self.root / "execution_storage.json", policy)
+        return dict(limits=self.storage_limits(), execution_storage=policy)
 
     def increase_storage(self, request, *, director_decision):
         """Host action following a director decision, never a worker self-grant."""

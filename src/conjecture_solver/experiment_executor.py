@@ -49,6 +49,7 @@ def _execute_frozen(
     cancel_check=None,
     progress_callback=None,
     monitor=None,
+    temporary_root=None,
 ):
     from .research_audit import output_findings
     from .research_service import sha
@@ -67,6 +68,9 @@ def _execute_frozen(
             execution_backend=execution_backend,
             max_command_seconds=timeout,
             max_workspace_bytes=max_workspace_bytes,
+            temporary_root=str(
+                temporary_root or Path.home() / ".local/state/simjecture/experiment-workspaces"
+            ),
             max_file_bytes=max_workspace_bytes,
             max_memory_bytes=max_memory_bytes,
             command_heartbeat_seconds=5 if monitor else 30,

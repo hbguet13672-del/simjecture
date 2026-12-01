@@ -144,3 +144,95 @@ def test_director_storage_grant_wakes_worker_and_reports_it(tmp_path, monkeypatc
     assert sup.state["director_wake_worker"]
     assert sup.service.status()["resource_limits"]["max_experiment_bytes"] == 32 * 1024**3
     assert len(sup.service.status()["storage_adjustments"]) == 1
+
+
+def test_operator_scratch_and_allowance_apply_to_actual_execution_not_old_receipts(
+    tmp_path, monkeypatch
+):
+    import time
+
+    from conjecture_solver.research_service import Lab
+
+    service = ResearchService.create(
+        tmp_path / "relocated",
+        "Original hypothesis",
+        execution_backend="process-cooperative",
+        wall_seconds=120,
+    )
+    program = service.work / "probe.py"
+    program.write_text(
+        "import json,os,resource\nfrom pathlib import Path\n"
+        "f=Path('large-transient.bin')\n"
+        "with f.open('wb') as stream: stream.truncate(5*1024**3)\n"
+        "size=f.stat().st_size\nf.unlink()\n"
+        "Path('result.json').write_text(json.dumps(dict(cwd=str(Path.cwd()),"
+        "device=os.stat('.').st_dev,file_limit=resource.getrlimit(resource.RLIMIT_FSIZE)[0],"
+        "transient_size=size)))\n"
+    )
+    # Keep a genuinely frozen earlier admission to verify it is not rewritten.
+    original_spawn = service._spawn_experiment
+    monkeypatch.setattr(service, "_spawn_experiment", lambda _: None)
+    old = service.analyze("probe.py", outputs=["result.json"], key="before")
+    original = service._read("experiments", old["id"])
+    scratch = tmp_path / "disk-scratch"
+    service.set_execution_storage(increase(32, 100), temporary_root=str(scratch))
+    assert not hasattr(Lab, "set_execution_storage")
+    assert service._read("experiments", old["id"]) == original
+    # Finish the synthetic queued reservation so the new real action gets its full allowance.
+    from conjecture_solver.research_service import put
+
+    original.update(status="cancelled")
+    put(service.root / "experiments" / (old["id"] + ".json"), original)
+    monkeypatch.setattr(service, "_spawn_experiment", original_spawn)
+    monkeypatch.setenv("TMPDIR", "/tmp")  # explicit executor path must win
+    run = service.analyze("probe.py", outputs=["result.json"], key="after", timeout=10)
+    until = time.monotonic() + 10
+    while time.monotonic() < until:
+        actual = service._read("experiments", run["id"])
+        if actual["status"] not in {"queued", "running"}:
+            break
+        time.sleep(0.025)
+    assert actual["status"] == "succeeded", actual
+    assert actual["workspace_limit_bytes"] == 32 * 1024**3
+    assert actual["execution"]["temporary_root"] == str(scratch.resolve())
+    value = json.loads(
+        (service.root / "experiments" / run["id"] / "workspace/result.json").read_text()
+    )
+    assert value["file_limit"] == 32 * 1024**3
+    assert value["transient_size"] == 5 * 1024**3  # exceeds the old 4GiB per-file cap
+    assert value["device"] == scratch.stat().st_dev
+    assert not list(scratch.glob("simjecture-declared-work-*"))
+
+
+def test_parallel_studies_share_one_total_reservation_pool(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    main = ResearchService.create(tmp_path / "main", "The root question", wall_seconds=120)
+    proof = ResearchService.create(tmp_path / "proof", "The root question", wall_seconds=120)
+    roots = [main.root, proof.root]
+    scratch = tmp_path / "disk-scratch"
+    for s in [main, proof]:
+        (s.work / "calc.py").write_text("print(1)\n")
+        monkeypatch.setattr(s, "_spawn_experiment", lambda _: None)
+        s.set_execution_storage(increase(32, 100), temporary_root=str(scratch), members=roots)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        runs = list(
+            executor.map(
+                lambda item: item[0].analyze("calc.py", outputs=["result.json"], key=item[1]),
+                [(main, "first"), (proof, "second")],
+            )
+        )
+    assert all(r["workspace_limit_bytes"] == 32 * 1024**3 for r in runs)
+    assert main.artifact_storage() == proof.artifact_storage()
+    assert main.artifact_storage()["reserved_bytes"] > 63 * 1024**3
+    main.analyze("calc.py", outputs=["result.json"], key="third")
+    fourth = proof.analyze("calc.py", outputs=["result.json"], key="fourth")
+    assert 3 * 1024**3 < fourth["workspace_limit_bytes"] < 5 * 1024**3
+    with pytest.raises(ValueError, match="Insufficient study storage"):
+        main.analyze("calc.py", outputs=["result.json"], key="fifth")
+    assert (
+        main.storage_limits()
+        == proof.storage_limits()
+        == dict(max_experiment_bytes=32 * 1024**3, max_total_bytes=100 * 1024**3)
+    )
+    assert len(main._all("experiments")) + len(proof._all("experiments")) == 4
