@@ -38,7 +38,9 @@ established coverage of those ORIGINAL criteria (completion 0..1, submitted expe
 evidence_refs, finding and remaining gaps). Do not credit execution or paperwork alone.
 No score grants claim approval. In research_support, independently distinguish support for
 the ORIGINAL main proposition, its refutation, and other ESTABLISHED goals of comparable
-scientific value. Rate each evidence line separately with actual submitted evidence, scope
+scientific value. Main support S and refutation 1-S must be complementary; give evidence
+adequacy separately, using 50/50 and adequacy 0 for absent evidence. Rate other goals
+independently with actual submitted evidence, scope
 and a comparable-value argument for other results. Do not substitute speculative options
 or repeatedly inconclusive boilerplate for the strongest established conclusion.
 Retrospective jump methods are already executed; inspect

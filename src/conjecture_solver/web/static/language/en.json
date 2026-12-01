@@ -2149,5 +2149,6 @@
   "workspace.free.support.reviewed": "Independently reviewed evidence support",
   "workspace.free.support.main": "Support for main proposition",
   "workspace.free.support.refutation": "Support for refuting main proposition",
-  "workspace.free.support.comparable": "Established goal of comparable value"
+  "workspace.free.support.comparable": "Established goal of comparable value",
+  "workspace.free.support.adequacy": "Evidence adequacy"
 }

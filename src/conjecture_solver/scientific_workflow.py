@@ -1341,7 +1341,10 @@ class ScientificWorkflow:
             "In goal_progress.research_support, separately argue support for the original main "
             "proposition, evidence refuting it, and other established goals "
             "of comparable scientific "
-            "value. Rate each support 0..1 with actual evidence and scope. The third category "
+            "value. Main support S and refutation 1-S must be complementary. Give "
+            "evidence_adequacy separately; no evidence means 0.5/0.5 with adequacy 0. "
+            "Rate comparable goals independently using actual evidence and scope. "
+            "The third category "
             "requires an actual valuable result and comparable_value_reason, not a possible "
             "explanation or proposed experiment. State strongest_conclusion first.",
             ReflectedOutcome,

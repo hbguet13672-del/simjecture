@@ -956,7 +956,7 @@ class GoalCriterionScore(TasteModel):
         return self
 
 
-class EvidenceSupport(TasteModel):
+class EvidenceArgument(TasteModel):
     statement: Text
     support: AgendaUnit = Field(
         description="Evidence-strength rating, not a calibrated truth probability"
@@ -966,6 +966,7 @@ class EvidenceSupport(TasteModel):
     scope: Text
     limitations: list[Text] = Field(default_factory=list, max_length=12)
 
+class EvidenceSupport(EvidenceArgument):
     @model_validator(mode="after")
     def observed(self):
         if self.support > 0 and not self.evidence_refs:
@@ -982,10 +983,24 @@ class ComparableGoalSupport(EvidenceSupport):
 
 
 class ResearchSupport(TasteModel):
-    main_support: EvidenceSupport
-    main_refutation: EvidenceSupport
+    main_support: EvidenceArgument
+    main_refutation: EvidenceArgument
+    evidence_adequacy: AgendaUnit
     comparable_goals: list[ComparableGoalSupport] = Field(default_factory=list, max_length=8)
     strongest_conclusion: Text
+
+    @model_validator(mode="after")
+    def complementary(self):
+        evidence = self.main_support.evidence_refs + self.main_refutation.evidence_refs
+        total = self.main_support.support + self.main_refutation.support
+        if not evidence:
+            self.main_support.support = self.main_refutation.support = 0.5
+            self.evidence_adequacy = 0.0
+        else:
+            share = self.main_support.support / total if total else 0.5
+            self.main_support.support = share
+            self.main_refutation.support = 1.0 - share
+        return self
 
 
 class GoalProgressAssessment(TasteModel):

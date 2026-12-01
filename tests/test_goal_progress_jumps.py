@@ -312,6 +312,7 @@ def support_profile(experiment):
             )
         ],
         strongest_conclusion="A concrete constrained mechanism is the strongest result",
+        evidence_adequacy=0.75,
     )
 
 
@@ -322,8 +323,8 @@ def test_three_evidence_lines_use_real_results_and_distinguish_comparable_goals(
     result = s.explore("score_goal", {"research_support": profile})
     support = result["free_exploration"]["completion"]["research_support"]
     assert support["main_proposition"].startswith("Diffusion governs")
-    assert support["provisional"]["main_support"]["support"] == 0.2
-    assert support["provisional"]["main_refutation"]["support"] == 0.7
+    assert support["provisional"]["main_support"]["support"] == pytest.approx(0.2 / 0.9)
+    assert support["provisional"]["main_refutation"]["support"] == pytest.approx(0.7 / 0.9)
     assert support["provisional"]["comparable_goals"][0]["support"] == 0.8
     assert support["reviewed"] is None
     assert not result["free_exploration"]["goal_answered"]
@@ -344,3 +345,20 @@ def test_main_proposition_cannot_change_during_redecomposition(jump_study):
     proposal.update(operation="reorganize", main_proposition="A different easier claim")
     with pytest.raises(ValueError, match="cannot change the original main proposition"):
         s.explore("decompose", proposal)
+
+
+def test_support_and_refutation_are_complementary_and_missing_evidence_is_neutral():
+    from conjecture_solver.scientific_contracts import ResearchSupport
+
+    body = support_profile("exp_actual")
+    one = ResearchSupport.model_validate(body)
+    assert one.main_support.support + one.main_refutation.support == pytest.approx(1.0)
+    body["main_support"]["support"] = 0.9
+    stronger = ResearchSupport.model_validate(body)
+    assert stronger.main_support.support > one.main_support.support
+    assert stronger.main_refutation.support < one.main_refutation.support
+    body["main_support"]["evidence_refs"] = []
+    body["main_refutation"]["evidence_refs"] = []
+    empty = ResearchSupport.model_validate(body)
+    assert empty.main_support.support == empty.main_refutation.support == 0.5
+    assert empty.evidence_adequacy == 0

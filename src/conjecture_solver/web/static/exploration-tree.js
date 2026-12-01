@@ -392,6 +392,7 @@ window.ExplorationTree = (() => {
         block.append(label("h4", "workspace.free.support." + kind));
         field(block, "workspace.free.support.main", `${Math.round(profile.main_support.support * 100)} / 100`);
         field(block, "workspace.free.support.refutation", `${Math.round(profile.main_refutation.support * 100)} / 100`);
+        field(block, "workspace.free.support.adequacy", `${Math.round(profile.evidence_adequacy * 100)} / 100`);
         block.append(element("p", profile.strongest_conclusion));
         for (const goal of profile.comparable_goals) {
           field(block, "workspace.free.support.comparable", `${Math.round(goal.support * 100)} / 100 · ${goal.statement}`);

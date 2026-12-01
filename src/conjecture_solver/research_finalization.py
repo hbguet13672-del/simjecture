@@ -127,11 +127,13 @@ Organize the concluding scientific argument into THREE separate sections:
    (证明或支持其他同等价值目标), with an argument for their comparable value.
 The third section must contain substantive established findings, not a list of
 possible explanations, future experiments, routine engineering or trivial checks.
-Give each main argument and each comparable result its own support rating 0-100,
-actual evidence, reasoning, applicable scope and material limits. Support ratings
-measure evidence strength, not calibrated truth probabilities. Support for and
-refutation of the main proposition are separate evidence lines, not 100 minus
-each other. Distinguish a mathematical proof from scoped empirical support.
+Give the main proposition a support rating S from 0-100 and a COMPLEMENTARY
+refutation rating 100-S: stronger support lowers refutation, and vice versa.
+Give each comparable established result its own support rating. Supply actual
+evidence, reasoning, applicable scope and material limits. Also give evidence
+adequacy separately: absent evidence is a neutral 50/50 with adequacy 0, distinct
+from substantial but conflicting evidence. These are evidence ratings, not calibrated
+truth probabilities. Distinguish mathematical proof from scoped empirical support.
 Lead with the strongest and most valuable conclusion actually established in this
 run. A complete proof of the main proposition is not the only valuable outcome.
 If a category has no established result, state that once and give its support

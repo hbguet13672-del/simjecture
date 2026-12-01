@@ -2149,5 +2149,6 @@
   "workspace.free.support.reviewed": "独立复查后的证据支持度",
   "workspace.free.support.main": "主命题成立的支持度",
   "workspace.free.support.refutation": "主命题不成立的支持度",
-  "workspace.free.support.comparable": "已建立的同等价值目标支持度"
+  "workspace.free.support.comparable": "已建立的同等价值目标支持度",
+  "workspace.free.support.adequacy": "证据充分度"
 }

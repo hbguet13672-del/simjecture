@@ -1307,6 +1307,9 @@ The host displays provisional and independently reviewed scores separately; a sc
 substitutes for a conclusion or automatically ends research.
 Keep three evidence lines in research_support: main_support, main_refutation, and
 comparable_goals (established results with comparable scientific value, not possible ideas).
+Main support and refutation are COMPLEMENTARY: S and 1-S. The host couples their
+ratings; strengthening one lowers the other. Separately give evidence_adequacy 0..1;
+without actual evidence use neutral 0.5/0.5 and adequacy 0, not false certainty.
 Each supplies statement, support 0..1, argument, actual evidence_refs, scope and limitations;
 comparable goals also explain comparable_value_reason. Lead with strongest_conclusion.
 A low root support/refutation rating is not a reason to repeat inconclusive boilerplate:
