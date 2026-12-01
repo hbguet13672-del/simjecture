@@ -844,3 +844,32 @@ def test_frozen_report_assets_are_readable_by_native_reviewer(tmp_path):
     assert "changed" in changed["review_assets"]["unavailable"][artifact]["reason"]
     old = read_asset(s.root, refs[artifact]["sha256"], json_path="value")
     assert old["content"] == "0.5"
+
+
+def test_exploration_report_draft_receives_real_numeric_context_and_keeps_stage(tmp_path, monkeypatch):
+    from tests.test_research_notebook import receipt
+
+    sup = fixture(tmp_path, completion_policy="explore")
+    measured = receipt(sup.service, "exp_observed", payload={"distance_mm": 7.125})
+    sup.service.measure(measured["id"], {"distance_mm": ["result.json", "distance_mm"]})
+    prompts = []
+
+    def draft(prompt, seconds):
+        prompts.append(prompt)
+        (sup.service.work / "RESULTS.md").write_text(
+            "Exploratory distance 7.125 mm; original question remains unresolved."
+        )
+
+    def launch(directory, prompt, judge=False):
+        assert judge
+        answer(directory)
+        return 0
+
+    monkeypatch.setattr(sup, "_draft_report", draft)
+    monkeypatch.setattr(sup, "launch", launch)
+    sup.finalize_report()
+    assert prompts
+    final_task = prompts[0].split("PROTECTED FINALIZATION PHASE", 1)[1]
+    assert '"distance_mm": 7.125' in final_task
+    assert '"stage": "exploration"' in final_task
+    assert not sup.service.status()["scientific_completed"]

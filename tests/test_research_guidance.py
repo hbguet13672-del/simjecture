@@ -228,3 +228,40 @@ def test_reproduce_anchor_uses_packaged_arguments_and_rejects_edits(tmp_path, mo
     (s.work / calls[0][0]).write_text("# changed")
     with pytest.raises(ValueError, match="workspace changed"):
         s.reproduce_anchor()
+
+
+def test_method_review_can_read_bound_build_wrapper_and_patch_without_new_inputs(tmp_path):
+    from conjecture_solver.review_assets import instrument_source_views, read_asset
+
+    runtime = tmp_path / "runtime"
+    runtime.mkdir()
+    (runtime / "run").write_text("#!/bin/sh\nexit 0\n")
+    (runtime / "run").chmod(0o755)
+    (runtime / "build.sh").write_text("patch -p1 < allow-zero.patch\n")
+    (runtime / "allow-zero.patch").write_text("- reject_zero\n+ allow_zero\n")
+    (runtime / "solver.bin").write_bytes(b"\x00binary")
+    capabilities = tmp_path / "capabilities"
+    capabilities.mkdir()
+    put(capabilities / "solver.json", dict(
+        manifest=dict(name="solver-runtime", version="1", description="Pinned builder",
+                      skill="simulation-tool", executable_kind="python-simulator"),
+        runtime_root=str(runtime), executable="run",
+        identity_files=["build.sh", "allow-zero.patch", "solver.bin"],
+    ))
+    service = ResearchService.create(tmp_path / "source_review", "A bounded physical question",
+                                     capabilities=capabilities)
+    (service.work / "driver.py").write_text("print(1)\n")
+    method = service.method(source="driver.py", capability="solver-runtime", model="MHD",
+        geometry="planar", observable="density position", validation="matched controls",
+        rationale="Inspect exact build dependencies before approval")
+    sources = method["instrument_sources"]
+    assert set(method["binding"]["inputs"]) == {"driver.py"}
+    assert sources["sources"]["build.sh"].startswith("patch")
+    ref = sources["source_references"]["allow-zero.patch"]
+    assert read_asset(service.root, ref["sha256"])["content"] == "- reject_zero\n+ allow_zero\n"
+    assert "solver.bin" in sources["omitted"]
+    assert method["status"] == "queued" and not method.get("verdict")
+    (runtime / "allow-zero.patch").write_text("unreviewed change\n")
+    assert read_asset(service.root, ref["sha256"])["content"].startswith("- reject_zero")
+    with pytest.raises(ValueError, match="identity changed"):
+        instrument_source_views(service, method["binding"])

@@ -368,6 +368,11 @@ class MethodService(RegistrationService):
             blockers=list(blockers),
             **({"limitations": list(limitations)} if limitations else {}),
         )
+        from .review_assets import instrument_source_views
+
+        instrument_sources = instrument_source_views(self, binding)
+        if instrument_sources is not None:
+            body["instrument_sources"] = instrument_sources
         identifier = "method_" + fingerprint(body)[:24]
         with self.lock():
             directory = self.root / "methods"

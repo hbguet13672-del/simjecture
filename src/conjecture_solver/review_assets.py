@@ -95,6 +95,50 @@ def source_views(root, workspace, bindings):
     return sources, references
 
 
+
+def instrument_source_views(service, binding):
+    """Freeze bounded text dependencies already covered by a local instrument identity."""
+    capability = binding.get("capability")
+    if not capability:
+        return None
+    if capability in (service.execution_pool() or {}).get("capabilities", {}):
+        return dict(capability=capability, available=False,
+                    reason="Remote runtime dependencies require explicit worker retrieval")
+    from .mvp_skills import MVPCapabilityRegistry
+
+    installation = MVPCapabilityRegistry.discover(
+        service.manifest["capabilities"], names=(capability,)
+    ).get(capability)
+    if installation.contract_hash != binding["runtime_sha256"]:
+        raise ValueError("Instrument dependency identity changed before review")
+    sources, references, omitted = {}, {}, {}
+    retained_bytes = 0
+    for path in dict.fromkeys([installation.executable, *installation.identity_files]):
+        name = path.relative_to(installation.runtime_root).as_posix()
+        size = path.stat().st_size
+        if size > 512 * 1024 or retained_bytes + size > 2 * 1024 * 1024:
+            omitted[name] = "Large identity file; not included in the compact text review bundle"
+            continue
+        raw = path.read_bytes()
+        try:
+            if b"\x00" in raw:
+                raise UnicodeError("Binary identity file")
+            text = raw.decode("utf-8")
+        except UnicodeError:
+            omitted[name] = "Binary identity file; not part of the text review bundle"
+            continue
+        reference = freeze_file(service.root, path, expected_sha256=hashlib.sha256(raw).hexdigest())
+        reference["included_inline"] = len(raw) <= INLINE_SOURCE_BYTES
+        references[name] = reference
+        if reference["included_inline"]:
+            sources[name] = text
+        retained_bytes += len(raw)
+    installation.assert_runtime_identity()
+    return dict(capability=capability, runtime_sha256=binding["runtime_sha256"],
+                sources=sources, source_references=references, omitted=omitted,
+                authority="Hash-bound runtime text dependencies; not method qualification")
+
+
 def report_references(service, body, records, source_report):
     """Index receipt-bound material and local, explicitly cited report sources."""
     refs = {}

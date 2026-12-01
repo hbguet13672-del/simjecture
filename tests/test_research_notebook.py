@@ -388,3 +388,15 @@ def test_same_program_plan_reuses_selectors_and_reads_fresh_hashed_values(tmp_pa
     with pytest.raises(ValueError, match="artifact changed"):
         s.measurement_cells(second["id"], fields)
     assert not s.status()["completed"]
+
+
+def test_numeric_context_is_not_evicted_by_recent_boolean_or_unavailable_rows(tmp_path):
+    s = service(tmp_path)
+    numeric = receipt(s, "exp_numeric", payload={"distance_mm": 7.125})
+    s.measure(numeric["id"], {"distance_mm": ["result.json", "distance_mm"]})
+    for index in range(5):
+        flag = receipt(s, "exp_flag_"+str(index), payload={"passed": True})
+        s.measure(flag["id"], {"passed": ["result.json", "passed"]})
+    context = s.measurement_context()
+    assert context == [dict(experiment=numeric["id"], stage="exploration",
+                            values={"distance_mm": 7.125})]

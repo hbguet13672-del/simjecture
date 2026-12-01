@@ -313,7 +313,7 @@ class NotebookService:
             cells.update(self.compare([experiment], block)["rows"][0]["metrics"])
         return cells
 
-    def recorded_measurements(self, *, limit=None):
+    def recorded_measurements(self, *, limit=None, numeric_only=False):
         """Re-read hashed output fields with their operational definitions and provenance."""
         plans = self.direction_plans()
         annotations, origins = self.measurement_annotations(with_provenance=True)
@@ -353,6 +353,11 @@ class NotebookService:
                         cell["definition"] = definition
             except (ValueError, OSError) as exc:
                 row = dict(id=receipt["id"], status="unavailable", reason=str(exc))
+            if numeric_only and not any(
+                cell.get("status") == "available" and type(cell.get("value")) in {int, float}
+                for cell in row.get("metrics", {}).values()
+            ):
+                continue
             rows.append(row)
             if limit is not None and len(rows) >= limit:
                 break
@@ -361,7 +366,7 @@ class NotebookService:
     def measurement_context(self):
         """Compact numeric context; the report packet retains each field and artifact hash."""
         rows = []
-        for row in self.recorded_measurements(limit=4):
+        for row in self.recorded_measurements(limit=4, numeric_only=True):
             values = {
                 name: cell["value"] for name, cell in row.get("metrics", {}).items()
                 if cell["status"] == "available" and type(cell["value"]) in {int, float}

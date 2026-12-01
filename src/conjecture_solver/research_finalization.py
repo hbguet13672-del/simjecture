@@ -643,11 +643,13 @@ class ResearchFinalization:
                 "Bounded lab.analyze postprocessing is available during drafting. "
                 "A separate reviewer will assess the report within this same wall budget."
             )
-            measured = [] if exploration else self.service.measurement_context()
+            measured = self.service.measurement_context()
             if measured:
                 prompt += (
                     "\nUse the following recorded values for the corresponding quantities. "
-                    "Verify any additional numerical summary with code and cite its receipt.\n"
+                    "Preserve the recorded stage: exploration is not independently qualified "
+                    "claim evidence. Verify additional numerical summaries with code and cite "
+                    "their receipts.\n"
                     + json.dumps(measured, ensure_ascii=False)
                 )
             if exploration:
