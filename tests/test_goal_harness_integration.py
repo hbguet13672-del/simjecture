@@ -437,3 +437,22 @@ def test_single_target_experiment_can_compare_frozen_rivals_without_changing_tar
     parsed.designs[0].direction.predictions[1].mechanism = "unregistered_cause"
     with pytest.raises(ValueError, match="frozen macro"):
         flow._bind_macro_portfolio(parsed, macro, tree)
+
+
+def test_native_macro_ready_selection_ignores_display_groups_and_other_leaves(tmp_path):
+    service = combined_study(tmp_path)
+    initialize(service)
+    service.explore("propose", {"directions": [proposal("ready"), proposal(
+        "other_leaf", "limits", question="Does finite size affect transport?",
+        mechanism="Boundary sensitivity changes the profile", test="Compare two domains",
+    )]})
+    flow = ScientificWorkflow(service, lambda *a: pytest.fail("Ready selection made a model call"),
+                              time.time()+60)
+    tools = {t.name: t for t in agent_tools(service.work, flow.deadline,
+                                         scientific_workflow=flow)}
+    result = json.loads(tools["research_direction"].forward(
+        "select", {"direction": "ready", "reason": "Run an already executable discriminator"}
+    ))
+    assert result["active"] == "ready"
+    assert any(d["direction"] == "ready" for d in flow._state()["decisions"].values())
+    assert not Journal(service, "active").snapshot("memory")[1].get("decisions")

@@ -1174,7 +1174,9 @@ class ScientificWorkflow:
             else {
                 n["id"]: n["test"]
                 for n in tree["nodes"]
-                if n.get("parent") == node.get("parent") and n["id"] != "root"
+                if n.get("kind") == "direction"
+                and n.get("parent") == node.get("parent")
+                and n.get("subproblem") == node.get("subproblem")
             }
         )
         if "experience" in self.modules and len(options) >= 2:
