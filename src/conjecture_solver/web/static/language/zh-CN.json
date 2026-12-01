@@ -2143,5 +2143,11 @@
   "workspace.free.jumpRecommended": "建议跳跃执行的候选",
   "workspace.free.jumpAudit.pending": "等待事后复查",
   "workspace.free.jumpAudit.approved": "事后方法复查通过",
-  "workspace.free.jumpAudit.rejected": "事后复查不通过，已撤销证据资格"
+  "workspace.free.jumpAudit.rejected": "事后复查不通过，已撤销证据资格",
+  "workspace.free.mainProposition": "原始主命题",
+  "workspace.free.support.provisional": "暂定证据支持度",
+  "workspace.free.support.reviewed": "独立复查后的证据支持度",
+  "workspace.free.support.main": "主命题成立的支持度",
+  "workspace.free.support.refutation": "主命题不成立的支持度",
+  "workspace.free.support.comparable": "已建立的同等价值目标支持度"
 }

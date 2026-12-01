@@ -383,6 +383,21 @@ window.ExplorationTree = (() => {
       for (const item of completion.criteria) {
         score.append(element("p", `${item.description}: ${Math.round(100 * item.provisional)}% / ${Math.round(100 * item.reviewed)}%`));
       }
+      const support = completion.research_support;
+      if (support?.main_proposition) field(score, "workspace.free.mainProposition", support.main_proposition);
+      for (const [kind, profile] of [["provisional", support?.provisional], ["reviewed", support?.reviewed]]) {
+        if (!profile) continue;
+        const block = element("section");
+        block.dataset.researchSupport = kind;
+        block.append(label("h4", "workspace.free.support." + kind));
+        field(block, "workspace.free.support.main", `${Math.round(profile.main_support.support * 100)} / 100`);
+        field(block, "workspace.free.support.refutation", `${Math.round(profile.main_refutation.support * 100)} / 100`);
+        block.append(element("p", profile.strongest_conclusion));
+        for (const goal of profile.comparable_goals) {
+          field(block, "workspace.free.support.comparable", `${Math.round(goal.support * 100)} / 100 · ${goal.statement}`);
+        }
+        score.append(block);
+      }
       panel.append(score);
     }
     if (free.jump?.config.enabled) {

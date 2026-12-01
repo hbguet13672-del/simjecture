@@ -188,6 +188,8 @@ def decompose(service, state, spec):
     if config.goal_execution_policy == "linked" and not revisions and not spec.target_observables:
         raise ValueError("Declare original-goal target_observables before experimental discovery")
     if not revisions:
+        if config.goal_scoring and not spec.main_proposition:
+            raise ValueError("Define main_proposition before scoring support and refutation")
         if config.goal_scoring and not spec.goal_criteria:
             raise ValueError(
                 "Define fixed goal_criteria for completion scoring of the original question"
@@ -197,6 +199,11 @@ def decompose(service, state, spec):
         ):
             raise ValueError("Original-goal criterion weights must sum to one")
     else:
+        original_proposition = revisions[0].get("main_proposition")
+        if spec.main_proposition is None:
+            spec.main_proposition = original_proposition
+        elif original_proposition and spec.main_proposition != original_proposition:
+            raise ValueError("Redecomposition cannot change the original main proposition")
         original = revisions[0].get("goal_criteria", {})
         if not spec.goal_criteria:
             from .scientific_contracts import GoalCriterion
@@ -638,10 +645,63 @@ def score_goal(service, state, spec):
     criteria = state["goal_search"]["decompositions"][0].get("goal_criteria", {})
     if set(spec.criterion_scores) - criteria.keys():
         raise ValueError("Score only fixed original-goal criteria")
+    if spec.research_support:
+        support = spec.research_support.model_dump(mode="json")
+        refs = [
+            r
+            for item in [
+                support["main_support"],
+                support["main_refutation"],
+                *support["comparable_goals"],
+            ]
+            for r in item["evidence_refs"]
+        ]
+        state["goal_search"]["research_support"] = dict(
+            assessment=support, basis_sha256=_goal_score_basis(state, refs), evidence_refs=refs
+        )
     records = state["goal_search"].setdefault("criterion_assessments", {})
     for key, item in spec.criterion_scores.items():
         basis = _goal_score_basis(state, item.evidence_refs)
         records[key] = dict(item.model_dump(mode="json"), basis_sha256=basis, at=time.time())
+
+
+def research_support(state, report=None):
+    revisions = state["goal_search"]["decompositions"]
+    original = revisions[0] if revisions else {}
+    provisional = state["goal_search"].get("research_support")
+    current = None
+    if provisional:
+        with suppress(ValueError):
+            if (
+                _goal_score_basis(state, provisional["evidence_refs"])
+                == provisional["basis_sha256"]
+            ):
+                current = provisional["assessment"]
+    independent = None
+    for review in state["reviews"].values():
+        if review.get("research_support"):
+            independent = review["research_support"]
+    if report and report.get("research_support"):
+        support = report["research_support"]
+        refs = [
+            r
+            for item in [
+                support["main_support"],
+                support["main_refutation"],
+                *support["comparable_goals"],
+            ]
+            for r in item["evidence_refs"]
+        ]
+        with suppress(ValueError):
+            _goal_score_basis(state, refs)
+            independent = support
+    return dict(
+        main_proposition=original.get("main_proposition"),
+        provisional=current,
+        reviewed=independent,
+        authority="Separate evidence-strength ratings for support of the main proposition, "
+        "its refutation and established goals of comparable scientific value",
+    )
 
 
 def goal_completion(service, state, report=None):
@@ -685,6 +745,7 @@ def goal_completion(service, state, report=None):
         provisional_score=round(100 * sum(r["weight"] * r["provisional"] for r in rows), 1),
         reviewed_score=round(100 * sum(r["weight"] * r["reviewed"] for r in rows), 1),
         criteria=rows,
+        research_support=research_support(state, report),
         authority="Weighted coverage of fixed original-goal criteria; "
         "investigator estimates and independent review are separate; not a truth probability "
         "or an automatic stopping rule",
@@ -1237,12 +1298,19 @@ which must never be described as complete or scientifically validated.
     config = configuration(service)
     if config.goal_scoring:
         linked += """
-Define 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
+Define main_proposition as the explicit testable proposition about the original question,
+then 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
 and complete_when. Keep them tied to the ORIGINAL proposition across pivots. After real
 outcomes use score_goal criterion_scores (completion 0..1, evidence_refs, finding, remaining)
 or include goal_progress in the existing settle reflection. Engineering work earns zero.
 The host displays provisional and independently reviewed scores separately; a score never
 substitutes for a conclusion or automatically ends research.
+Keep three evidence lines in research_support: main_support, main_refutation, and
+comparable_goals (established results with comparable scientific value, not possible ideas).
+Each supplies statement, support 0..1, argument, actual evidence_refs, scope and limitations;
+comparable goals also explain comparable_value_reason. Lead with strongest_conclusion.
+A low root support/refutation rating is not a reason to repeat inconclusive boilerplate:
+pursue an attainable equally valuable scientific result within the research scope.
 """
     if config.jump.enabled:
         linked += """
@@ -2475,6 +2543,7 @@ def _refresh(service, state):
             conclusion=review["conclusion"],
             packet_sha256=review["packet_sha256"],
             criterion_scores=verdict.get("criterion_scores", {}),
+            research_support=verdict.get("research_support"),
             status="independently_" + verdict["disposition"],
         )
         reviews[rid] = row

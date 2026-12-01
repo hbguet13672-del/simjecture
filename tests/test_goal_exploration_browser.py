@@ -49,6 +49,9 @@ def test_goal_completion_and_jump_review_are_visible_in_both_languages(site, ui,
 
     s = jump_study.__wrapped__(tmp_path)
     record, _ = launch(s)
+    from tests.test_goal_progress_jumps import support_profile
+
+    s.explore("score_goal", {"research_support": support_profile(record["id"])})
     s.explore(
         "score_goal",
         {
@@ -75,5 +78,10 @@ def test_goal_completion_and_jump_review_are_visible_in_both_languages(site, ui,
     expect(score).to_contain_text("暂定目标完成度")
     expect(score).to_contain_text("独立复查后的目标完成度")
     expect(jump).to_contain_text("等待事后复查")
+    support = page.locator('[data-research-support="provisional"]')
+    expect(support).to_contain_text("主命题成立的支持度")
+    expect(support).to_contain_text("主命题不成立的支持度")
+    expect(support).to_contain_text("已建立的同等价值目标支持度")
+    expect(support).to_contain_text("80 / 100")
     page.set_viewport_size({"width": 390, "height": 780})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

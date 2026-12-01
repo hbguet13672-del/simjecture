@@ -36,6 +36,7 @@ def jump_study(tmp_path):
         "decompose",
         dict(
             operation="initial",
+            main_proposition="Diffusion governs the periodic mode decay in the tested domain",
             rationale="Separate observations from causes",
             subproblems=[problem("spatial"), problem("limits")],
             target_observables={"amplitude": dict(unit="1", definition="Mode amplitude")},
@@ -288,3 +289,58 @@ def test_failed_jump_still_gets_post_execution_review_and_no_completion_credit(j
     s.queue_jump_reviews()
     assert s._all("methods")[0]["retrospective_experiment"] == r["id"]
     assert s.explore("checkpoint")["free_exploration"]["completion"]["provisional_score"] == 0
+
+
+def support_profile(experiment):
+    def item(statement, rating):
+        return dict(
+            statement=statement,
+            support=rating,
+            argument="A result from the controlled execution",
+            evidence_refs=[experiment],
+            scope="The recorded periodic-domain calculation",
+            limitations=["This fixture validates software, not scientific value"],
+        )
+
+    return dict(
+        main_support=item("Limited support for the main mechanism", 0.2),
+        main_refutation=item("A competing signature challenges the main mechanism", 0.7),
+        comparable_goals=[
+            dict(
+                **item("A separately established scientific constraint", 0.8),
+                comparable_value_reason="It answers an equally substantive transport question",
+            )
+        ],
+        strongest_conclusion="A concrete constrained mechanism is the strongest result",
+    )
+
+
+def test_three_evidence_lines_use_real_results_and_distinguish_comparable_goals(jump_study):
+    s = jump_study
+    r, _ = launch(s)
+    profile = support_profile(r["id"])
+    result = s.explore("score_goal", {"research_support": profile})
+    support = result["free_exploration"]["completion"]["research_support"]
+    assert support["main_proposition"].startswith("Diffusion governs")
+    assert support["provisional"]["main_support"]["support"] == 0.2
+    assert support["provisional"]["main_refutation"]["support"] == 0.7
+    assert support["provisional"]["comparable_goals"][0]["support"] == 0.8
+    assert support["reviewed"] is None
+    assert not result["free_exploration"]["goal_answered"]
+    forged = support_profile("exp_invented")
+    with pytest.raises(ValueError, match="receipt-backed"):
+        s.explore("score_goal", {"research_support": forged})
+    method_verdict(s, r, False)
+    support = s.explore("checkpoint")["free_exploration"]["completion"]["research_support"]
+    assert support["provisional"] is None
+
+
+def test_main_proposition_cannot_change_during_redecomposition(jump_study):
+    s = jump_study
+    original = s.explore()["free_exploration"]["decomposition"]
+    from conjecture_solver.scientific_contracts import Decompose
+
+    proposal = {k: original[k] for k in Decompose.model_fields if k in original}
+    proposal.update(operation="reorganize", main_proposition="A different easier claim")
+    with pytest.raises(ValueError, match="cannot change the original main proposition"):
+        s.explore("decompose", proposal)

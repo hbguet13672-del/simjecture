@@ -39,7 +39,13 @@ from .research_reports import ReportService
 from .research_resources import ResourceService
 from .research_taste import TasteConfig, TasteService
 from .research_waiting import WaitingService
-from .scientific_contracts import GoalCriterionScore, Identifier, KnowledgeAssessment, Text
+from .scientific_contracts import (
+    GoalCriterionScore,
+    Identifier,
+    KnowledgeAssessment,
+    ResearchSupport,
+    Text,
+)
 
 
 class ResearchVerdict(BaseModel):
@@ -50,6 +56,7 @@ class ResearchVerdict(BaseModel):
     rationale: str = Field(min_length=16)
     evidence_gaps: list[str]
     next_test: str | None
+    research_support: ResearchSupport | None = None
     criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
         default_factory=dict, max_length=12
     )
@@ -1047,6 +1054,7 @@ class ResearchService(
             state = Journal(self, "active").snapshot("autonomous_exploration")[1]
             revisions = state.get("goal_search", {}).get("decompositions", [])
             packet["goal_criteria"] = revisions[0].get("goal_criteria", {}) if revisions else {}
+            packet["main_proposition"] = revisions[0].get("main_proposition") if revisions else None
         if commitment and commitment.get("kind") != "direction" and include_history:
             packet["ancestry"] = self.lineage(commitment["parent"])
             ancestor_ids = {a["id"] for a in packet["ancestry"]}
@@ -1162,6 +1170,14 @@ class ResearchService(
                 raise ValueError("Approval cannot retain evidence gaps or uncertainty")
             if not isinstance(verdict["rationale"], str) or len(verdict["rationale"]) < 16:
                 raise ValueError("Review requires a substantive rationale")
+            if support := verdict.get("research_support"):
+                items = [
+                    support["main_support"],
+                    support["main_refutation"],
+                    *support["comparable_goals"],
+                ]
+                if any(set(item["evidence_refs"]) - set(request["experiments"]) for item in items):
+                    raise ValueError("Support ratings must cite submitted experiments")
             for item in verdict.get("criterion_scores", {}).values():
                 if set(item["evidence_refs"]) - set(request["experiments"]):
                     raise ValueError("Reviewed goal scores must cite the submitted experiments")

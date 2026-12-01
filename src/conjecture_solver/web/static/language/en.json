@@ -2143,5 +2143,11 @@
   "workspace.free.jumpRecommended": "Jump candidate",
   "workspace.free.jumpAudit.pending": "Retrospective review pending",
   "workspace.free.jumpAudit.approved": "Retrospective method review approved",
-  "workspace.free.jumpAudit.rejected": "Retrospective review rejected; evidence eligibility withdrawn"
+  "workspace.free.jumpAudit.rejected": "Retrospective review rejected; evidence eligibility withdrawn",
+  "workspace.free.mainProposition": "Original main proposition",
+  "workspace.free.support.provisional": "Provisional evidence support",
+  "workspace.free.support.reviewed": "Independently reviewed evidence support",
+  "workspace.free.support.main": "Support for main proposition",
+  "workspace.free.support.refutation": "Support for refuting main proposition",
+  "workspace.free.support.comparable": "Established goal of comparable value"
 }

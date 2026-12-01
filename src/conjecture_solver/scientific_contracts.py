@@ -956,8 +956,51 @@ class GoalCriterionScore(TasteModel):
         return self
 
 
+class EvidenceSupport(TasteModel):
+    statement: Text
+    support: AgendaUnit = Field(
+        description="Evidence-strength rating, not a calibrated truth probability"
+    )
+    argument: Text
+    evidence_refs: AgendaRefs = Field(default_factory=list)
+    scope: Text
+    limitations: list[Text] = Field(default_factory=list, max_length=12)
+
+    @model_validator(mode="after")
+    def observed(self):
+        if self.support > 0 and not self.evidence_refs:
+            raise ValueError("A positive support rating needs actual experimental evidence")
+        return self
+
+
+class ComparableGoalSupport(EvidenceSupport):
+    comparable_value_reason: Text = Field(
+        description="Why this established scientific result has "
+        "value comparable to the original goal; routine engineering "
+        "or a speculative option is insufficient"
+    )
+
+
+class ResearchSupport(TasteModel):
+    main_support: EvidenceSupport
+    main_refutation: EvidenceSupport
+    comparable_goals: list[ComparableGoalSupport] = Field(default_factory=list, max_length=8)
+    strongest_conclusion: Text
+
+
 class GoalProgressAssessment(TasteModel):
-    criterion_scores: dict[Identifier, GoalCriterionScore] = Field(min_length=1, max_length=12)
+    criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
+        default_factory=dict, max_length=12
+    )
+    research_support: ResearchSupport | None = None
+
+    @model_validator(mode="after")
+    def substantive(self):
+        if not self.criterion_scores and self.research_support is None:
+            raise ValueError(
+                "Supply goal-criterion scores or a substantive research-support assessment"
+            )
+        return self
 
 
 class JumpForecast(TasteModel):
@@ -1028,6 +1071,7 @@ class GoalObservable(TasteModel):
 
 
 class Decompose(TasteModel):
+    main_proposition: Text | None = None
     operation: Literal["initial", "split", "merge", "reorganize", "supplement", "reprioritize"]
     rationale: Text
     subproblems: Annotated[list[Subproblem], Field(min_length=2, max_length=128)]
@@ -1061,6 +1105,7 @@ class EvidenceTransfer(TasteModel):
 
 class GoalSynthesis(TasteModel):
     answered: bool
+    research_support: ResearchSupport | None = None
     criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
         default_factory=dict, max_length=12
     )

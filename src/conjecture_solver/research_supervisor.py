@@ -36,7 +36,12 @@ for reader-facing explanations. Preserve schema keys, identifiers and verdict va
 If goal_criteria are supplied, optionally return criterion_scores for independently
 established coverage of those ORIGINAL criteria (completion 0..1, submitted experiment
 evidence_refs, finding and remaining gaps). Do not credit execution or paperwork alone.
-No score grants claim approval. Retrospective jump methods are already executed; inspect
+No score grants claim approval. In research_support, independently distinguish support for
+the ORIGINAL main proposition, its refutation, and other ESTABLISHED goals of comparable
+scientific value. Rate each evidence line separately with actual submitted evidence, scope
+and a comparable-value argument for other results. Do not substitute speculative options
+or repeatedly inconclusive boilerplate for the strongest established conclusion.
+Retrospective jump methods are already executed; inspect
 actual source/results and do not demand reruns solely for prior-review ordering.
 Judge ONLY target_claim.statement. Your claim_id must equal target_claim.id, and
 both decision and disposition refer to THAT target, not a different claim.

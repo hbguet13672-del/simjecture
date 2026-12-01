@@ -120,15 +120,24 @@ class ReportAssessment(BaseModel):
 
 
 REPORT_STRUCTURE = """
-In the concluding report, discuss these categories in separate explicit sections:
-(1) propositions proved or supported, (2) propositions falsified or excluded,
-(3) other explanations that remain possible. For a Chinese report use headings
-证明或支持的内容 / 证伪或排除的内容 / 其他仍成立的可能解释.
-For each item cite the actual evidence and applicable conditions; identify what is
-newly established and what remains provisional. Use 'proved' for a valid proof,
-not merely a successful numerical run. A failed verification or lack of support
-alone is not falsification. If a category is empty, say so explicitly. Finish with
-a direct answer to the original question and the important unresolved boundaries.
+Organize the concluding scientific argument into THREE separate sections:
+1. Evidence supporting the ORIGINAL MAIN PROPOSITION (证明或支持主目标).
+2. Evidence refuting that SAME MAIN PROPOSITION (证伪主目标).
+3. OTHER ESTABLISHED GOALS OF COMPARABLE SCIENTIFIC VALUE
+   (证明或支持其他同等价值目标), with an argument for their comparable value.
+The third section must contain substantive established findings, not a list of
+possible explanations, future experiments, routine engineering or trivial checks.
+Give each main argument and each comparable result its own support rating 0-100,
+actual evidence, reasoning, applicable scope and material limits. Support ratings
+measure evidence strength, not calibrated truth probabilities. Support for and
+refutation of the main proposition are separate evidence lines, not 100 minus
+each other. Distinguish a mathematical proof from scoped empirical support.
+Lead with the strongest and most valuable conclusion actually established in this
+run. A complete proof of the main proposition is not the only valuable outcome.
+If a category has no established result, state that once and give its support
+rating with a concrete reason; never invent a result to fill it. Avoid repeatedly
+ending paragraphs with 'cannot prove or disprove'. State the main unresolved
+boundary once, precisely, after presenting what the investigation did establish.
 """
 
 
@@ -152,6 +161,17 @@ class ResearchFinalization:
         if frozen.get("revision") != self.service.explore_revision():
             raise ReportSnapshotChanged("The research tree changed during goal synthesis")
         if verdict.decision == "accepted":
+            revisions = state.get("goal_search", {}).get("decompositions", [])
+            if (
+                revisions
+                and revisions[0].get("main_proposition")
+                and self.service.manifest.get("free_exploration", {}).get("goal_scoring")
+                and verdict.goal_assessment.research_support is None
+            ):
+                raise ValueError(
+                    "Assess support for the main proposition, its refutation "
+                    "and established comparable-value goals separately"
+                )
             validate_goal_assessment(self.service, state, dict(
                 decision="accept", goal_assessment=verdict.goal_assessment.model_dump(mode="json")
             ))

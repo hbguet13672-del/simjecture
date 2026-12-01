@@ -1337,7 +1337,13 @@ class ScientificWorkflow:
             "coverage demonstrated by actual observations for those fixed criteria; "
             "code, reading, execution or tree growth alone earns zero. Cite experiment IDs, "
             "state the remaining gap, and allow regression after counterevidence. "
-            "These are provisional scores; independent reviews establish reviewed scores.",
+            "These are provisional scores; independent reviews establish reviewed scores. "
+            "In goal_progress.research_support, separately argue support for the original main "
+            "proposition, evidence refuting it, and other established goals "
+            "of comparable scientific "
+            "value. Rate each support 0..1 with actual evidence and scope. The third category "
+            "requires an actual valuable result and comparable_value_reason, not a possible "
+            "explanation or proposed experiment. State strongest_conclusion first.",
             ReflectedOutcome,
             dict(
                 goal=self.service.manifest["hypothesis"],
