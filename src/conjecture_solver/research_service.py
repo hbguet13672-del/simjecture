@@ -1137,15 +1137,22 @@ class ResearchService(
 
     def record_verdict(self, identifier, verdict, *, packet_sha256):
         """Host-only entry point, deliberately absent from the worker client."""
-        verdict = ResearchVerdict.model_validate(verdict).model_dump(mode="json", exclude_defaults=True)
+        verdict = ResearchVerdict.model_validate(verdict).model_dump(
+            mode="json", exclude_defaults=True
+        )
         with self.lock():
             request = self._read("reviews", identifier)
             packet = self.packet(self.review_body(request))
             if fingerprint(packet) != packet_sha256:
                 raise ValueError("Review packet changed")
             known_contributions = {r["id"] for r in packet.get("knowledge_contributions", [])}
-            if any(v["contribution"] not in known_contributions for v in verdict.get("knowledge_assessments", [])):
-                raise ValueError("A scoped assessment must identify a supplied knowledge contribution")
+            if any(
+                v["contribution"] not in known_contributions
+                for v in verdict.get("knowledge_assessments", [])
+            ):
+                raise ValueError(
+                    "A scoped assessment must identify a supplied knowledge contribution"
+                )
             if request["status"] != "queued":
                 raise ValueError("Review is already resolved")
             if verdict["claim_id"] != request["claim"]:
@@ -1180,12 +1187,15 @@ class ResearchService(
                 items = [
                     support["main_support"],
                     support["main_refutation"],
-                    *support["comparable_goals"],
+                    *support.get("comparable_goals", []),
                 ]
-                if any(set(item["evidence_refs"]) - set(request["experiments"]) for item in items):
+                if any(
+                    set(item.get("evidence_refs", [])) - set(request["experiments"])
+                    for item in items
+                ):
                     raise ValueError("Support ratings must cite submitted experiments")
             for item in verdict.get("criterion_scores", {}).values():
-                if set(item["evidence_refs"]) - set(request["experiments"]):
+                if set(item.get("evidence_refs", [])) - set(request["experiments"]):
                     raise ValueError("Reviewed goal scores must cite the submitted experiments")
             request.update(
                 status="resolved",

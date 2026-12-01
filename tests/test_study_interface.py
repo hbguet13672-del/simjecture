@@ -404,3 +404,39 @@ def test_director_route_status_and_ui_projection_support_legacy_state(tmp_path):
     put(path, dict(reviewer_route=reviewer))
     assert study_status(service.root)["director_route"] == reviewer
     assert _engine_projection(service.root)["director_route"] == reviewer
+
+
+@pytest.mark.parametrize("replacement_status", ["running", "succeeded", "failed"])
+def test_native_monitor_collapses_recovered_timeout_without_rewriting_receipts(
+    tmp_path, replacement_status
+):
+    from conjecture_solver.research_service import sha
+    from conjecture_solver.study_status import study_status
+
+    service = ResearchService.create(tmp_path / "study", "A finite recovery fixture.")
+    directory = service.root / "experiments"
+    directory.mkdir(exist_ok=True)
+    original = dict(id="exp_original", status="failed", created_at=1, outputs=[])
+    replacement = dict(
+        id="exp_replacement", status=replacement_status, created_at=2, outputs=[],
+        recovery_of=original["id"], parent_experiment=original["id"],
+    )
+    original_path = directory / "exp_original.json"
+    put(original_path, original)
+    put(directory / "exp_replacement.json", replacement)
+    assert study_status(service.root)["experiment_counts"]["failed"] >= 1
+    recovery_directory = service.root / "experiment_recoveries"
+    recovery_directory.mkdir()
+    recovery_path = recovery_directory / "exp_original.json"
+    recovery = dict(
+        original=original["id"], replacement=replacement["id"], authority="operator",
+        original_receipt_sha256=sha(original_path),
+    )
+    put(recovery_path, recovery)
+    current = study_status(service.root)
+    assert current["experiment_counts"] == {replacement_status: 1}
+    assert [e["id"] for e in current["experiments"]] == [replacement["id"]]
+    assert json.loads(original_path.read_text()) == original
+    recovery["original_receipt_sha256"] = "0" * 64
+    put(recovery_path, recovery)
+    assert len(study_status(service.root)["experiments"]) == 2

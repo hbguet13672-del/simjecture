@@ -362,3 +362,31 @@ def test_support_and_refutation_are_complementary_and_missing_evidence_is_neutra
     empty = ResearchSupport.model_validate(body)
     assert empty.main_support.support == empty.main_refutation.support == 0.5
     assert empty.evidence_adequacy == 0
+
+
+def test_incomplete_review_keeps_empty_optional_evidence_and_comparable_goals(jump_study):
+    s = jump_study
+    r, _ = launch(s)
+    method_verdict(s, r, True)
+    request = s.review(
+        [r["id"]], "A limited measured result requiring more evidence", disposition="falsified"
+    )
+    packet = s.packet(s.review_body(request))
+    profile = support_profile(r["id"])
+    profile["comparable_goals"] = []
+    s.record_verdict(
+        request["id"],
+        dict(
+            claim_id="root", decision="needs_revision", disposition="unresolved",
+            rationale="The measured result does not yet resolve the original mechanism",
+            evidence_gaps=["A decisive controlled contrast remains unmeasured"],
+            next_test="Complete the controlled contrast",
+            research_support=profile,
+            criterion_scores={"cause": dict(completion=0.0, finding="No causal measurement yet")},
+        ),
+        packet_sha256=fingerprint(packet),
+    )
+    recorded = s._read("reviews", request["id"])
+    assert recorded["status"] == "resolved"
+    assert recorded["verdict"]["decision"] == "needs_revision"
+    assert recorded["verdict"]["criterion_scores"]["cause"]["completion"] == 0

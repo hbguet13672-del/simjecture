@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -23,6 +24,34 @@ def read(path):
 def supervisor_directory(root):
     launch = read(Path(root) / "study-launch.json")
     return Path(launch.get("state_dir") or Path(root) / "supervisor")
+
+
+
+def visible_execution_attempts(root, experiments):
+    """Collapse explicitly recovered operational attempts without changing receipts."""
+    records = {e.get("id"): e for e in experiments}
+    hidden = set()
+    for path in (Path(root) / "experiment_recoveries").glob("*.json"):
+        recovery = read(path)
+        original = records.get(recovery.get("original"), {})
+        replacement = records.get(recovery.get("replacement"), {})
+        if (
+            recovery.get("authority") != "operator"
+            or original.get("status") not in {"failed", "timed_out", "interrupted"}
+            or not replacement.get("id")
+            or replacement.get("recovery_of") != original.get("id")
+            or replacement.get("parent_experiment") != original.get("id")
+            or replacement.get("created_at", 0) <= original.get("created_at", 0)
+        ):
+            continue
+        receipt = Path(root) / "experiments" / (original["id"] + ".json")
+        try:
+            unchanged = hashlib.sha256(receipt.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        if unchanged == recovery.get("original_receipt_sha256"):
+            hidden.add(original["id"])
+    return [e for e in experiments if e.get("id") not in hidden]
 
 
 def study_status(root):
@@ -70,7 +99,8 @@ def study_status(root):
         if status in {"running", "budget_exhausted"}
         else state.get("updated_at", now)
     )
-    counts = Counter(e.get("status", "unknown") for e in experiments)
+    visible_experiments = visible_execution_attempts(root, experiments)
+    counts = Counter(e.get("status", "unknown") for e in visible_experiments)
     activity = state.get("activity", "Starting backend")
     if state.get("waiting_for"):
         activity = "Running numerical experiments"
@@ -304,7 +334,7 @@ def study_status(root):
         budget=max(0, deadline - started),
         heartbeat=state.get("heartbeat_at"),
         last_activity=state.get("last_activity_at"),
-        experiments=experiments,
+        experiments=visible_experiments,
         experiment_counts=dict(counts),
         reviews=reviews,
         state=state,
