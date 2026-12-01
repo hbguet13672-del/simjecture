@@ -130,11 +130,22 @@ window.ExplorationTree = (() => {
       if (row.conclusion || row.reason) {
         const reasonKeys = {
           "Host verified exploratory output fields": "workspace.explore.checkedDiagnosticFields",
+          "Some exploratory fields were checked; others are unavailable": "workspace.explore.partialDiagnosticFields",
           "Host verified the recorded artifacts": "workspace.explore.checkedArtifactFields",
+          "Execution succeeded; measurement fields are not registered": "workspace.explore.awaitingMeasurementFields",
           failed: "status.failed",
         };
-        const reason = !row.conclusion && reasonKeys[row.reason];
+        const reason = !row.conclusion && (
+          row.reason_code === "measurement_not_registered"
+            ? "workspace.explore.awaitingMeasurementFields" : reasonKeys[row.reason]
+        );
         item.append(reason ? label("p", reason) : element("p", display(row.conclusion || row.reason)));
+        if (Object.keys(row.measurement_errors || {}).length) {
+          item.append(label("p", "workspace.explore.unavailableMeasurements"));
+          for (const [name, detail] of Object.entries(row.measurement_errors)) {
+            item.append(element("p", name + ": " + detail));
+          }
+        }
       }
       list.append(item);
     }
@@ -600,7 +611,24 @@ window.ExplorationTree = (() => {
         if (titles.length) item.append(element("strong", titles.join(" → ")));
         else if (nodes.has(event.node_id)) item.append(element("strong", original(nodes.get(event.node_id).title)));
         if (event.record_id) item.append(element("code", event.record_id));
-        if (event.summary) item.append(element("p", original(event.summary)));
+        if (event.summary) {
+          const messages = {
+            "Host verified exploratory output fields": "workspace.explore.checkedDiagnosticFields",
+          "Some exploratory fields were checked; others are unavailable": "workspace.explore.partialDiagnosticFields",
+            "Host verified the recorded artifacts": "workspace.explore.checkedArtifactFields",
+            "Execution succeeded; measurement fields are not registered": "workspace.explore.awaitingMeasurementFields",
+          };
+          const message = messages[event.summary];
+          if (message) item.append(label("p", message));
+          else if (event.kind === "experiment" && event.summary.startsWith("Evidence check failed (")) {
+            const line = label("p", "workspace.explore.historicalCheckFailure");
+            line.title = event.summary;
+            item.append(line);
+            const current = tree.nodes.flatMap(node => node.observations || [])
+              .find(row => row.experiment === event.record_id);
+            if (current) item.append(label("span", "workspace.explore.currentRecordStatus"), status(current.status));
+          } else item.append(element("p", original(event.summary)));
+        }
         list.append(item);
       }
       log.append(list);

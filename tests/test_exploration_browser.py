@@ -646,3 +646,25 @@ def test_explore_continuation_carries_scope_and_inherits_policy(site, ui, study)
         ),
     )
     assert revised["completion_policy"] == "explore"
+
+
+def test_measurement_pending_and_historical_failure_are_clear_in_chinese(site, ui, study):
+    from tests.test_research_notebook import receipt as saved_receipt
+
+    base, app, _, _ = site
+    plan = select_actionable_test(study)["plan"]
+    row = saved_receipt(study, "exp_pending_fields", plan=plan)
+    exploration_checkpoint(study)
+    token = app.registry.register(study.root)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
+    panel = page.locator("#monitor-exploration")
+    panel.locator('[data-exploration-node="mode"] > button').click()
+    record = panel.locator('[data-receipt="exp_pending_fields"]')
+    expect(record).to_contain_text("待登记测量")
+    expect(record).to_contain_text("计算已完成；测量字段尚未登记")
+    study.measure(row["id"], {"error": ["result.json", "error"]})
+    exploration_checkpoint(study)
+    page.reload()
+    panel.locator('[data-exploration-node="mode"] > button').click()
+    expect(panel.locator('[data-receipt="exp_pending_fields"]')).to_contain_text("已核验探索性计算")

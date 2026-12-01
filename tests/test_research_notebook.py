@@ -365,3 +365,26 @@ def test_brief_handles_pending_review_without_a_verdict(tmp_path):
     assert brief["recent_reviews"][0]["status"] == "queued"
     assert brief["recent_reviews"][0]["next_test"] is None
     assert not brief["completed"]
+
+
+def test_same_program_plan_reuses_selectors_and_reads_fresh_hashed_values(tmp_path):
+    s = service(tmp_path)
+    plan = s.note("Compare matched resolutions", kind="next_test")["id"]
+    first = receipt(s, "exp_first", payload={"position": 1.25}, plan=plan)
+    second = receipt(s, "exp_second", payload={"position": 2.5}, plan=plan)
+    s.measure(first["id"], {"x_mm": ["result.json", "position"]})
+    fields = s.measurement_annotations()[second["id"]]
+    assert s.measurement_cells(second["id"], fields)["x_mm"]["value"] == 2.5
+    row = next(r for r in s.recorded_measurements() if r["id"] == second["id"])
+    assert row["metrics"]["x_mm"]["registration"] == "shared_post_execution"
+    assert row["metrics"]["x_mm"]["selector_source_experiment"] == first["id"]
+    different = receipt(s, "exp_other_plan", payload={"position": 3.5}, plan="note_other")
+    assert different["id"] not in s.measurement_annotations()
+    changed = receipt(s, "exp_changed_source", payload={"position": 4.5}, plan=plan)
+    changed["binding"]["inputs"]["calc.py"] = "different_source_identity"
+    put(s.root / "experiments" / (changed["id"] + ".json"), changed)
+    assert changed["id"] not in s.measurement_annotations()
+    (s.root / "experiments" / second["id"] / "workspace/result.json").write_text('{"position":99}')
+    with pytest.raises(ValueError, match="artifact changed"):
+        s.measurement_cells(second["id"], fields)
+    assert not s.status()["completed"]

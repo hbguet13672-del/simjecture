@@ -219,12 +219,45 @@ class NotebookService:
         _, state = Journal(self, "active").snapshot(FAMILY)
         return {n["plan"]: n for n in state.get("directions", {}).values() if n.get("plan")}
 
-    def measurement_annotations(self):
-        result = {}
+    def measurement_annotations(self, *, with_provenance=False):
+        """Reuse inspected selectors for identical program/input/plan identities, never values."""
+        result, origins = {}, {}
+        receipts = {r["id"]: r for r in self._all("experiments")}
         for note in self._all("notebook"):
             if note.get("measured_fields"):
-                result.setdefault(note["experiments"][0], {}).update(note["measured_fields"])
-        return result
+                eid = note["experiments"][0]
+                result.setdefault(eid, {}).update(note["measured_fields"])
+                origins.setdefault(eid, {}).update({k: eid for k in note["measured_fields"]})
+
+        def identity(receipt):
+            binding = receipt.get("binding", {})
+            if not receipt.get("plan") or not binding.get("inputs"):
+                return None
+            return json.dumps([
+                receipt["plan"], receipt.get("stage"), receipt.get("method"),
+                receipt.get("commitment"), binding.get("source"), binding["inputs"],
+                binding.get("capability"), binding.get("runtime_sha256"),
+            ], sort_keys=True)
+
+        contracts = {}
+        for eid, fields in result.items():
+            receipt = receipts.get(eid, {})
+            key = identity(receipt)
+            if key is None or receipt.get("status") != "succeeded":
+                continue
+            for name, selector in fields.items():
+                contracts.setdefault(key, {}).setdefault(name, {}).setdefault(tuple(selector), eid)
+        for eid, receipt in receipts.items():
+            if receipt["status"] != "succeeded":
+                continue
+            for name, choices in contracts.get(identity(receipt), {}).items():
+                if name in result.get(eid, {}) or len(choices) != 1:
+                    continue  # Ambiguous selectors need an explicit measurement for this run.
+                selector, source = next(iter(choices.items()))
+                if selector[0] in receipt.get("outputs", []):
+                    result.setdefault(eid, {})[name] = list(selector)
+                    origins.setdefault(eid, {})[name] = source
+        return (result, origins) if with_provenance else result
 
     @staticmethod
     def experiment_measurements(receipt, direction, annotations):
@@ -283,7 +316,7 @@ class NotebookService:
     def recorded_measurements(self, *, limit=None):
         """Re-read hashed output fields with their operational definitions and provenance."""
         plans = self.direction_plans()
-        annotations = self.measurement_annotations()
+        annotations, origins = self.measurement_annotations(with_provenance=True)
         receipts = sorted(self._all("experiments"), key=lambda r: (r["created_at"], r["id"]),
                           reverse=True)
         rows = []
@@ -308,7 +341,13 @@ class NotebookService:
                 )
                 row.update(plan=receipt.get("plan"), direction=(node or {}).get("id"))
                 for name, cell in row["metrics"].items():
-                    cell["registration"] = "post_execution" if name in late else "prospective"
+                    origin = origins.get(receipt["id"], {}).get(name)
+                    cell["registration"] = (
+                        "shared_post_execution" if origin and origin != receipt["id"]
+                        else "post_execution" if name in late else "prospective"
+                    )
+                    if origin:
+                        cell["selector_source_experiment"] = origin
                     definition = (node or {}).get("measurement_definitions", {}).get(name)
                     if definition:
                         cell["definition"] = definition

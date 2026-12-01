@@ -1913,7 +1913,8 @@ def _refresh(service, state):
             pending_directions.add(node["id"])
             continue
         status, reason = "inconclusive", receipt["status"]
-        metrics = {}
+        reason_code = "execution_" + receipt["status"]
+        metrics, measurement_errors = {}, {}
         if receipt["status"] == "succeeded":
             try:
                 # Validate the actual artifact manifest and source/method bindings. For a child
@@ -1934,21 +1935,37 @@ def _refresh(service, state):
                         for name, cell in cells.items()
                         if cell["status"] == "available"
                     }
+                    measurement_errors = {
+                        name: cell.get("reason", cell["status"])
+                        for name, cell in cells.items() if cell["status"] != "available"
+                    }
                     if not metrics:
                         raise ValueError("Specified observations are unavailable")
-                if diagnostic:
-                    if not metrics:
-                        raise ValueError("Diagnostic has no verified metric")
+                if diagnostic and not metrics:
+                    status, reason = "awaiting_measurement", (
+                        "Execution succeeded; measurement fields are not registered"
+                    )
+                    reason_code = "measurement_not_registered"
+                elif diagnostic:
                     status, reason = "checked_diagnostic", "Host verified exploratory output fields"
+                    reason_code = "exploratory_fields_checked"
+                    if measurement_errors:
+                        reason = "Some exploratory fields were checked; others are unavailable"
+                        reason_code = "exploratory_fields_partial"
                 else:
                     status, reason = "checked_observation", "Host verified the recorded artifacts"
+                    reason_code = "artifacts_checked"
             except (ValueError, OSError, KeyError) as error:
-                reason = f"Evidence check failed ({type(error).__name__})"
+                reason_code = "evidence_check_error"
+                reason = f"Evidence check failed ({type(error).__name__}): {str(error)[:600]}"
         row = dict(
             direction=node["id"],
             experiment=experiment,
             status=status,
             reason=reason,
+            reason_code=reason_code,
+            execution_status=receipt["status"],
+            measurement_errors=measurement_errors,
             sha256=fingerprint(receipt),
             claim_id=node["claim_id"],
             outputs=sorted(

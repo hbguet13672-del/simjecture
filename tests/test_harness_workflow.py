@@ -1156,3 +1156,43 @@ def test_copied_host_status_is_not_source_evidence_but_named_scientific_data_is(
     assert "arbitrary.json" in derived_helper_sources(service, [host.name, data.name])
     assert host.name not in flow.sources
     assert data.name in flow.sources
+
+
+def test_exploratory_output_waits_for_measurement_then_checks_each_grid(tmp_path):
+    from conjecture_solver.scientific_exploration import exploration_checkpoint
+
+    s = study(tmp_path)
+    first = direction("probe", metrics={})
+    s.explore("propose", {"directions": [first]})
+    selected = s.explore("select", {"direction": "probe", "reason": "Run matched controls"})
+    (s.work / "probe.py").write_text(
+        "import json,sys\nfrom pathlib import Path\n"
+        "data={'x':float(sys.argv[1])}\n"
+        "if sys.argv[1]=='1.25': data['only_first']=1\n"
+        "Path('result.json').write_text(json.dumps(data))\n"
+    )
+    ids = []
+    for value in ("1.25", "2.5"):
+        row = s.run("probe.py", args=[value], inputs=[], outputs=["result.json"],
+                    timeout=5, stage="exploration", plan=selected["plan"])
+        finish(s, row["id"])
+        ids.append(row["id"])
+    tree = exploration_checkpoint(s)
+    node = next(n for n in tree["nodes"] if n["id"] == "probe")
+    assert all(r["status"] == "awaiting_measurement" for r in node["observations"])
+    assert all(r["reason_code"] == "measurement_not_registered" for r in node["observations"])
+    s.measure(ids[0], {"x": ["result.json", "x"]})
+    tree = exploration_checkpoint(s)
+    node = next(n for n in tree["nodes"] if n["id"] == "probe")
+    assert {r["experiment"]: r["observed_metrics"]["x"] for r in node["observations"]} == {
+        ids[0]: 1.25, ids[1]: 2.5,
+    }
+    assert all(r["status"] == "checked_diagnostic" for r in node["observations"])
+    s.measure(ids[0], {"optional": ["result.json", "only_first"]})
+    tree = exploration_checkpoint(s)
+    node = next(n for n in tree["nodes"] if n["id"] == "probe")
+    partial = next(r for r in node["observations"] if r["experiment"] == ids[1])
+    assert partial["reason_code"] == "exploratory_fields_partial"
+    assert "optional" in partial["measurement_errors"]
+    assert partial["observed_metrics"] == {"x": 2.5}
+    assert not s.status()["completed"]
