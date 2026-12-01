@@ -100,6 +100,10 @@ function bindElements() {
 }
 
 function bindEvents() {
+  document.getElementById("result-figures-link")?.addEventListener("click", () => {
+    state.recordTabChosen = true;
+    setTab("artifacts");
+  });
   ui["campaign-select"].addEventListener("change", (event) => {
     selectCampaign(event.target.value);
   });
@@ -2081,7 +2085,10 @@ function renderArtifacts() {
   const panel = ui["artifacts-panel"];
   clear(panel);
   if (!state.snapshot) return;
-  const artifacts = state.snapshot.artifacts || [];
+  const imagePriority = artifact => artifact.preview === "image"
+    ? artifact.category === "experiment" ? 0 : 1 : 2;
+  const artifacts = [...(state.snapshot.artifacts || [])]
+    .sort((a, b) => imagePriority(a) - imagePriority(b));
   if (!artifacts.length) {
     panel.append(window.SimjectureI18n.text(paragraph("panel-placeholder", ""), "monitor.noArtifacts"));
     return;

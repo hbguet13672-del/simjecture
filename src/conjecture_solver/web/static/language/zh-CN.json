@@ -2122,6 +2122,7 @@
   "monitor.approvedFindings": "已审查的阶段结论",
   "monitor.readFindings": "查看科学结论",
   "monitor.artifactHelpers": "助手交付物",
+  "monitor.viewResultFigures": "结果图",
   "monitor.artifactResearch": "研究与实验文件",
   "monitor.artifactRecords": "运行记录",
   "monitor.artifactPartialHelper": "助手未完成 · 保留材料",

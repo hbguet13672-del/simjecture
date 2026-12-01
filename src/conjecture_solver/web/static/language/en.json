@@ -2122,6 +2122,7 @@
   "monitor.approvedFindings": "Reviewed findings",
   "monitor.readFindings": "Read the findings",
   "monitor.artifactHelpers": "Helper deliverables",
+  "monitor.viewResultFigures": "Result figures",
   "monitor.artifactResearch": "Research and experiment files",
   "monitor.artifactRecords": "Run records",
   "monitor.artifactPartialHelper": "Unfinished helper task · retained materials",
