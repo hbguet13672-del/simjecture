@@ -888,10 +888,65 @@ Do not edit service records or other studies. Resume from lab.status() and your 
         (self.service.work / "RESEARCH_GUIDE.md").write_text(header)
         return header
 
+    def observe_worker_event(self, event, directory):
+        """Track execution and repeated reads from actual events, without another model call."""
+        now = event.get("time", time.time())
+        live = self.state.get("worker_execution", {})
+        if live.get("directory") != str(directory):
+            live = dict(directory=str(directory), started_at=now, last_execution_at=now,
+                        reads={}, actions=0, material_actions=0)
+            self.state["worker_execution"] = live
+        kind, name = event.get("type"), event.get("name")
+        if kind == "file_edit" or (kind == "tool" and name in {
+            "run_direction_probe", "analyze_research_data", "run_simulation"
+        }):
+            live.update(last_execution_at=now, reads={})
+            live["material_actions"] += 1
+        if kind == "tool":
+            live["actions"] += 1
+            if name in {"read_file", "read_skill"}:
+                args = event.get("arguments") or {}
+                key = json.dumps([name, args.get("name"), args.get("path"), args.get("offset", 0)])
+                reads = live["reads"]
+                if key in reads or len(reads) < 128:
+                    reads[key] = reads.get(key, 0) + 1
+
+    def execution_loop_checkpoint(self):
+        """Recover an operational read loop; this is not a scientific stagnation score."""
+        live = self.state.get("worker_execution", {})
+        if not live or not self.service.manifest.get("director_policy", {}).get("enabled"):
+            return False
+        now = time.time()
+        interval = max(
+            120, self.service.manifest.get("director_policy", {}).get("interval_seconds", 300)
+        )
+        reads = live.get("reads", {})
+        repeated = sum(max(0, value - 1) for value in reads.values())
+        if now - live["last_execution_at"] < interval or repeated < 8:
+            return False
+        if any(r["status"] in {"queued", "running"} for r in self.service._all("experiments")):
+            return False
+        loop = self.state.get("execution_loop", {})
+        if loop.get("directory") != live["directory"]:
+            self.state["execution_loop"] = dict(
+                directory=live["directory"], requested_at=now,
+                seconds_without_execution=round(now-live["last_execution_at"]),
+                repeated_reads=repeated,
+                repeated_resources=sorted(reads.items(), key=lambda r: -r[1])[:8],
+                authority=(
+                    "Engineering execution recovery; no scientific verdict or operator steering"
+                ),
+            )
+            self.event("execution_loop_checkpoint", **self.state["execution_loop"])
+            self.save()
+        return not self.state["execution_loop"].get("reviewed_at")
+
     def worker_checkpoint_requested(self):
         if getattr(self, "_finalizing", False):
             return False
         if self.finalization_due():
+            return True
+        if self.execution_loop_checkpoint():
             return True
         pending = self.service.pending_director_replan()
         # A durable review request is sufficient; don't rely on the CLI ending its turn.
@@ -1062,6 +1117,12 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                         if self.finalization_due():
                             continue
                         self.run_director()
+                        recovery = self.state.get("execution_loop", {})
+                        if recovery and not recovery.get("reviewed_at"):
+                            self.state["activity"] = "Awaiting Director execution recovery"
+                            self.save()
+                            time.sleep(1)
+                            continue
                         if self.service.campaign_closeout() or self.finalization_due():
                             continue  # Publish completion before another worker launch.
                         if any(

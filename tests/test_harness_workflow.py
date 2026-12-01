@@ -954,7 +954,7 @@ def test_long_stage_context_keeps_recent_call_groups_and_exact_readable_history(
     flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
     messages = [dict(role="system", content="Original scientific authority"),
                 dict(role="user", content="Long earlier planning context " * 4000)]
-    for i in range(8):
+    for i in range(12):
         messages.extend([
             dict(role="assistant", content="", tool_calls=[dict(
                 id=f"call_{i}", type="function",
@@ -965,7 +965,7 @@ def test_long_stage_context_keeps_recent_call_groups_and_exact_readable_history(
     flow.visibility({"messages": copy.deepcopy(messages[:4])})
     view = flow.visibility({"messages": copy.deepcopy(messages)})
     actual = {m.get("tool_call_id") for m in view["messages"] if m["role"] == "tool"}
-    assert actual == {"call_6", "call_7"}
+    assert actual == {f"call_{i}" for i in range(4, 12)}
     state_text = next(m["content"] for m in view["messages"]
                       if m["role"] == "user" and "history_archive" in m["content"])
     state = json.loads(state_text.split("\n", 1)[1])
@@ -975,7 +975,7 @@ def test_long_stage_context_keeps_recent_call_groups_and_exact_readable_history(
     index = json.loads(raw)
     assert index["format"] == "message_index_v1"
     assert [json.loads((service.work / item["path"]).read_text())
-            for item in index["messages"]] == messages[:-4]
+            for item in index["messages"]] == messages[:-16]
     assert messages[1]["content"].startswith("Long earlier planning context")
 
 
@@ -997,6 +997,15 @@ def test_runtime_recovery_archives_old_failure_instead_of_presenting_it_as_new(t
     index = json.loads((service.work / state["history_archive"]["path"]).read_text())
     assert [json.loads((service.work / item["path"]).read_text())
             for item in index["messages"]] == messages
+
+    messages.extend([
+        dict(role="assistant", content="", tool_calls=[dict(
+            id="after_repair", type="function", function=dict(name="write_file", arguments="{}")
+        )]), dict(role="tool", tool_call_id="after_repair", content="Saved the implementation")
+    ])
+    continued = flow.visibility({"messages": copy.deepcopy(messages)})
+    assert "OLD_INTERFACE_FAILURE" not in json.dumps(continued)
+    assert continued["messages"][-1]["content"] == "Saved the implementation"
 
 
 def test_copied_director_snapshot_is_context_and_never_a_primary_observation(tmp_path):
@@ -1066,3 +1075,39 @@ def test_reading_archived_history_never_reenters_primary_scientific_inputs(tmp_p
         "scientific_inputs": {"old": {"source": names[-1]}}
     })
     assert observations == constraints == []
+
+
+def test_projection_keeps_actual_assignment_and_unexecuted_plan_after_closed_branch(tmp_path):
+    service = study(tmp_path, visibility="active")
+    note = service.note("Implement the pending matched evolution and write evolution.json",
+                        kind="next_test")
+    (service.work / "solver.c").write_text("/* unfinished actual implementation */")
+    flow = ScientificWorkflow(service, lambda *a: pytest.fail("No extra planning call"),
+                              time.time() + 60)
+    flow.task = "Continue the acknowledged implementation with the original question."
+    messages = [dict(role="system", content="Authority"),
+                dict(role="user", content="An old speculative preference")]
+    for i in range(12):
+        messages.extend([dict(role="assistant", content="", tool_calls=[dict(
+            id=f"read_{i}", type="function", function=dict(name="read_file", arguments="{}")
+        )]), dict(role="tool", tool_call_id=f"read_{i}", content="A large tool result " * 2000)])
+    projected = flow.visibility({"messages": messages})
+    data = json.loads(projected["messages"][1]["content"].split("\n", 1)[1])
+    assert data["current_assignment"] == flow.task
+    assert data["execution_state"]["unexecuted_plans"][-1]["id"] == note["id"]
+    assert data["execution_state"]["unexecuted_plans"][-1]["statement"].endswith("evolution.json")
+    assert data["execution_state"]["working_files"] == [dict(path="solver.c", bytes=len("/* unfinished actual implementation */"))]
+    assert "old speculative preference" not in json.dumps(projected)
+    tools = [m for m in projected["messages"] if m["role"] == "tool"]
+    assert len(tools) == 8
+
+
+def test_native_measure_schema_matches_the_working_measure_entrypoint(tmp_path):
+    from conjecture_solver.workspace_agent import agent_tools
+
+    service = study(tmp_path)
+    tool = next(t for t in agent_tools(service.work, time.time() + 60)
+                if t.name == "research_direction")
+    schema = json.loads(tool.forward("schema", {"action": "measure"}))
+    assert set(schema["required"]) == {"experiment", "metrics"}
+    assert schema["properties"]["metrics"]["additionalProperties"]["minItems"] == 2

@@ -469,6 +469,9 @@ class AgentSupervisor:
                                 native_batch_active = True
                             elif event.get("type") == "tool_batch_finished":
                                 native_batch_active = False
+                            if not judge:
+                                observer = getattr(self, "observe_worker_event", lambda *_: None)
+                                observer(event, directory)
                             item = event.get("item", {})
                             kind = item.get("type")
                             if not judge and kind in {

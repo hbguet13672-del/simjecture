@@ -891,3 +891,48 @@ def test_director_and_reviewer_use_separate_read_only_models(tmp_path):
     inherited = json.loads(capture.read_text().splitlines()[-1])
     assert inherited[inherited.index("--model") + 1] == "reviewer"
     assert 'model_reasoning_effort="medium"' in inherited
+
+
+def test_read_loop_checkpoints_once_and_waits_for_actual_director_review(tmp_path):
+    sup = supervisor(tmp_path)
+    directory = sup.directory / "turn-00001"
+    before = time.time() - 400
+    for i in range(12):
+        sup.observe_worker_event(dict(type="tool", time=before + i,
+            name="read_skill", arguments={"name": "python-experiment"}), directory)
+    assert sup.worker_checkpoint_requested()
+    notice = sup.state["execution_loop"].copy()
+    assert notice["repeated_reads"] == 11
+    assert sup.worker_checkpoint_requested()
+    assert sup.state["execution_loop"] == notice
+    packet = sup.director_packet()
+    assert packet["execution_loop"]["directory"] == str(directory)
+    assert "do not wait for a future natural handoff" in sup.director_prompt(packet)
+    sup.state["execution_loop"]["reviewed_at"] = time.time()
+    assert not sup.execution_loop_checkpoint()
+    sup.observe_worker_event(dict(type="file_edit", time=time.time(), path="solver.py"), directory)
+    assert not sup.execution_loop_checkpoint()
+
+
+def test_execution_guard_does_not_interrupt_an_active_numerical_job(tmp_path):
+    sup = supervisor(tmp_path)
+    directory = sup.directory / "turn-00001"
+    for i in range(12):
+        sup.observe_worker_event(dict(type="tool", time=time.time()-400,
+            name="read_file", arguments={"path": "source.txt"}), directory)
+    put(sup.root / "experiments/exp_busy.json", dict(id="exp_busy", status="running"))
+    assert not sup.execution_loop_checkpoint()
+    assert "execution_loop" not in sup.state
+
+
+def test_director_signature_ignores_context_bookkeeping_but_keeps_real_plans(tmp_path):
+    from copy import deepcopy
+
+    sup = supervisor(tmp_path)
+    packet = sup.director_packet()
+    changed = deepcopy(packet)
+    changed["record_index"]["scientific_harness"] = {"cognition": "clock-ticked"}
+    changed["record_index"]["scientific_taste/versions"] = {"latest": "refreshed"}
+    assert sup.director_strategy_signature(changed) == sup.director_strategy_signature(packet)
+    changed["record_index"].setdefault("notebook", {})["note_next"] = "actual new plan"
+    assert sup.director_strategy_signature(changed) != sup.director_strategy_signature(packet)

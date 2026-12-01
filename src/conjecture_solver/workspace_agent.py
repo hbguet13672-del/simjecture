@@ -810,6 +810,18 @@ def agent_tools(
                 if set(inputs) != {"experiment", "metrics"}:
                     raise ValueError("Provide experiment and metrics for this measurement")
                 return json.dumps(lab.measure(inputs["experiment"], inputs["metrics"]))
+            if action == "schema" and inputs == {"action": "measure"}:
+                return json.dumps({
+                    "type": "object", "additionalProperties": False,
+                    "required": ["experiment", "metrics"],
+                    "properties": {
+                        "experiment": {"type": "string", "pattern": "^exp_[a-z0-9_-]+$"},
+                        "metrics": {"type": "object", "additionalProperties": {
+                            "type": "array", "items": {"type": "string"},
+                            "minItems": 2, "maxItems": 2,
+                        }},
+                    },
+                })
             if action == "schema" and inputs == {"action": "prepare"}:
                 from .scientific_contracts import PrepareDecision
 
@@ -1583,6 +1595,8 @@ def run_agent(
 
         workflow = ScientificWorkflow.native(root, config, model, deadline, emit, study_turn=study_turn)
         llm.scientific_workflow = workflow
+        if workflow is not None:
+            workflow.task = prompt
 
     action_limit = action_limit if action_limit is not None else config.get("action_limit")
     if action_limit is not None and (type(action_limit) is not int or action_limit < 1):
@@ -1646,7 +1660,14 @@ def run_agent(
                 workflow.compare_strategy()
                 return json.dumps(workflow._state().get("strategy", {}), ensure_ascii=False)
             if action == "sources":
-                workflow.prepare_inputs()
+                if set(inputs) - {"max_pages"}:
+                    raise ValueError("sources accepts only max_pages; omit it for one source page")
+                max_pages = inputs.get("max_pages", 1)
+                if max_pages is not None and (type(max_pages) is not int or max_pages < 1):
+                    raise ValueError(
+                        "max_pages must be a positive integer or null for the full queue"
+                    )
+                workflow.prepare_inputs(max_pages=max_pages)
                 return json.dumps(workflow._state().get("input_sources", {}), ensure_ascii=False)
             return json.dumps(workflow._science(action, inputs), ensure_ascii=False)
 

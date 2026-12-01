@@ -181,6 +181,8 @@ class ScientificWorkflow:
         self.last_stage = None
         self.rebased = False
         self.history_anchor = None
+        self.task = None
+        self.recovery_anchor = None
         self.maintenance_revision = None
 
     @classmethod
@@ -1847,6 +1849,35 @@ class ScientificWorkflow:
             else result
         )
 
+    def execution_state(self):
+        """Operational continuity, never new evidence or scientific authority."""
+        notes = sorted(self.service._all("notebook"), key=lambda r: r.get("created_at", 0))
+        receipts = self.service._all("experiments")
+        used = {row.get("plan") for row in receipts}
+        plans = [{k: row.get(k) for k in ("id", "statement", "estimated_seconds", "claim")}
+                 for row in notes if row.get("kind") == "next_test"
+                 and row["id"] not in used and not row.get("superseded_by")][-3:]
+        pending = self.service.pending_director_replan()
+        files = []
+        for path in sorted(self.service.work.iterdir()):
+            if (path.is_symlink() or not path.is_file()
+                    or path.suffix not in {".py", ".c", ".in", ".md"}
+                    or path.name in {"RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md", "lab.py"}):
+                continue
+            files.append(dict(path=path.name, bytes=path.stat().st_size))
+        return dict(
+            unexecuted_plans=plans,
+            pending_director_replan=pending,
+            working_files=files[-32:],
+            recorded_runs=[dict(id=r["id"], status=r["status"], plan=r.get("plan"),
+                                source=r.get("binding", {}).get("source")) for r in receipts[-8:]],
+            instruction=("Continue the unfinished implementation. Files absent from this inventory "
+                         "have not been delivered; create required outputs instead of rereading "
+                         "a missing result. A notebook plan is not an executed experiment. "
+                         "Reuse inspected unchanged tool documentation."),
+            authority="Host operational state; plans and interpretations are unreviewed",
+        )
+
     def visibility(self, request):
         """Rebase model-visible history on a scientific stage change; retain archives on disk."""
         if "visibility" not in self.modules:
@@ -1868,42 +1899,19 @@ class ScientificWorkflow:
         messages = request.get("messages", [])
         systems = [m for m in messages if m["role"] in {"system", "developer"}]
 
-        # Keep one complete tool-call/result group for execution continuity. Never orphan results.
-        def marker(message):
-            calls = message.get("tool_calls") or []
-            return calls[0].get("id") if calls else None
-
-        start = next(
-            (
-                i
-                for i, m in enumerate(messages)
-                if self.history_anchor and marker(m) == self.history_anchor
-            ),
-            None,
-        )
-        if start is None:
-            start = next(
-                (
-                    i
-                    for i in range(len(messages) - 1, -1, -1)
-                    if messages[i].get("role") == "assistant" and messages[i].get("tool_calls")
-                ),
-                len(messages),
-            )
-            if start < len(messages):
-                self.history_anchor = marker(messages[start])
-        # ACE's structured state remains the durable context. Keep a bounded
-        # window of complete recent call/result groups, with exact older text
-        # retrievable from its archive, rather than growing one stage forever.
-        groups = [
-            i
-            for i in range(start, len(messages))
-            if messages[i].get("role") == "assistant" and messages[i].get("tool_calls")
-        ]
-        while (
-            len(groups) > 2
-            and len(json.dumps(messages[start:], ensure_ascii=False).encode()) > 64000
-        ):
+        # Retain enough complete operations to finish implementation across stage changes.
+        # Two large read batches previously evicted the plan, edits and earlier errors.
+        groups = [i for i, message in enumerate(messages)
+                  if message.get("role") == "assistant" and message.get("tool_calls")]
+        if self.recovery_anchor:
+            boundary = next((i for i in groups if any(
+                call.get("id") == self.recovery_anchor for call in messages[i]["tool_calls"]
+            )), None)
+            if boundary is not None:
+                groups = [i for i in groups if i > boundary]
+        start = groups[0] if groups else len(messages)
+        while (len(groups) > 8
+               and len(json.dumps(messages[start:], ensure_ascii=False).encode()) > 128000):
             groups.pop(0)
             start = groups[0]
         from .scientific_state import notices
@@ -1920,7 +1928,9 @@ class ScientificWorkflow:
             # exact archive, but restart from current host state so they cannot
             # masquerade as newly reproduced failures after the fix.
             start = len(messages)
-            self.history_anchor = None
+            old = [m for m in messages if m.get("role") == "assistant" and m.get("tool_calls")]
+            if old:
+                self.recovery_anchor = old[-1]["tool_calls"][0].get("id")
         tail = messages[start:]
         archive = None
         if start:
@@ -1946,6 +1956,8 @@ class ScientificWorkflow:
             reactivated=self._state().get("reactivated"),
             strategy=self._state().get("strategy"),
             history_archive=archive,
+            current_assignment=self.task,
+            execution_state=self.execution_state(),
         )
         continuity.update(
             remaining_seconds=max(0, self.deadline - time.time()),
