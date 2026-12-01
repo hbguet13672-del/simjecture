@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from .scientific_cognition import Comparison, Curation, Reflection, Trace
+from .scientific_cognition import Curation, Reflection, Trace
 from .scientific_contracts import (
     Contribution,
     Control,
@@ -1791,6 +1791,7 @@ class ScientificWorkflow:
     def compare_strategy(self):
         if "strategy" not in self.modules:
             return
+        from .scientific_cognition import comparison_model
         from .scientific_state import Journal
 
         self.service.taste_checkpoint()
@@ -1813,8 +1814,10 @@ class ScientificWorkflow:
             "posteriors. Include execution and switching time; identify which registered issues "
             "each outcome can resolve. Respect the original goal and leave contested direction "
             "changes to the existing Director. "
-            "Avoid relabeling the same cheap calculation as four routes.",
-            Comparison,
+            "Avoid relabeling the same cheap calculation as four routes. Use only exact "
+            "issue identities permitted by the schema in resolves; P0/P1/P2 are priorities, "
+            "not issue IDs. Use [] when an outcome cannot resolve a registered issue.",
+            comparison_model(cognitive),
             dict(
                 goal=self.service.manifest["hypothesis"],
                 cognition=cognitive,

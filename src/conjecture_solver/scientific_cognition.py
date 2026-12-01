@@ -11,7 +11,7 @@ import time
 from collections import Counter, defaultdict
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, create_model, model_validator
 
 from .scientific_contracts import Identifier, TasteModel, Text
 
@@ -593,10 +593,7 @@ def _knowledge_state(service, store):
     return state
 
 
-def _compare(service, state, spec):
-    from .research_finalization import execution_deadline
-
-    remaining = max(0, execution_deadline(service.manifest) - time.time())
+def strategy_issue_ids(state):
     known = set(state["open_issues"]) | {
         k.removeprefix("resolved_issue/")
         for k in state["verified"]
@@ -604,6 +601,32 @@ def _compare(service, state, spec):
     }
     if any(k.startswith("claim/root/") for k in state["verified"]):
         known.add("root")
+    return known
+
+
+def comparison_model(state):
+    """Expose exact issue identities to the model and reject bad references before caching."""
+    issues = sorted(strategy_issue_ids(state))
+    issue = Literal[tuple(issues)] if issues else Identifier
+    scenario = create_model(
+        "RegisteredScenario", __base__=Scenario,
+        resolves=(list[issue], Field(max_length=32 if issues else 0)),
+    )
+    route = create_model(
+        "RegisteredRoute", __base__=Route,
+        scenarios=(list[scenario], Field(min_length=1, max_length=16)),
+    )
+    return create_model(
+        "RegisteredComparison", __base__=Comparison,
+        routes=(list[route], Field(min_length=4, max_length=4)),
+    )
+
+
+def _compare(service, state, spec):
+    from .research_finalization import execution_deadline
+
+    remaining = max(0, execution_deadline(service.manifest) - time.time())
+    known = strategy_issue_ids(state)
     pairs = defaultdict(set)
     for split in state["splits"].values():
         pairs[split["target"]].add(tuple(sorted(split["rivals"])))

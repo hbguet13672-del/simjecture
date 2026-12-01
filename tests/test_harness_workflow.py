@@ -1111,3 +1111,32 @@ def test_native_measure_schema_matches_the_working_measure_entrypoint(tmp_path):
     schema = json.loads(tool.forward("schema", {"action": "measure"}))
     assert set(schema["required"]) == {"experiment", "metrics"}
     assert schema["properties"]["metrics"]["additionalProperties"]["minItems"] == 2
+
+
+def test_strategy_uses_real_issue_identities_and_does_not_cache_invalid_forecasts(tmp_path):
+    from pydantic import ValidationError
+
+    s = study(tmp_path, strategy="active")
+    replies = []
+
+    def ask(task, schema, data):
+        resolves = schema["$defs"]["RegisteredScenario"]["properties"]["resolves"]
+        assert resolves["items"]["const"] == "root"
+        assert data["cognition"]["open_issues"] == {"root": "P0"}
+        refs = ["P0"] if not replies else ["root"]
+        replies.append(refs)
+        return dict(routes=[dict(
+            strategy=route, operation="Distinct operation " + route,
+            rationale="Compare one bounded scientific route", seconds=1, switch_seconds=0,
+            scenarios=[dict(outcome="Test discriminates the original issue", probability=1,
+                            resolves=refs)],
+        ) for route in ("deepen", "change_method", "reframe", "explore")])
+
+    flow = ScientificWorkflow(s, ask, time.time() + 120)
+    with pytest.raises(ValidationError, match="root"):
+        flow.compare_strategy()
+    assert not flow._state().get("model_results")
+    flow.compare_strategy()
+    assert flow._state()["strategy"]["routes"]
+    flow.compare_strategy()
+    assert len(replies) == 2

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import fcntl
 import json
+import re
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -904,10 +906,33 @@ Do not edit service records or other studies. Resume from lab.status() and your 
             live["material_actions"] += 1
         if kind == "tool":
             live["actions"] += 1
+            args = event.get("arguments") or {}
+            keys = []
             if name in {"read_file", "read_skill"}:
-                args = event.get("arguments") or {}
-                key = json.dumps([name, args.get("name"), args.get("path"), args.get("offset", 0)])
-                reads = live["reads"]
+                keys.append([name, args.get("name"), args.get("path"), args.get("offset", 0)])
+            elif name == "terminal":
+                # Count source reads even when line ranges or surrounding shell commands change.
+                # Build/run commands and redirections are not classified as read-only work.
+                for statement in re.split(r"[;\n|&]+", args.get("command", "")[:16384]):
+                    try:
+                        words = shlex.split(statement)
+                    except ValueError:
+                        continue
+                    if (not words or Path(words[0]).name not in {
+                        "cat", "sed", "head", "tail", "rg", "ls", "pwd", "find", "stat"
+                    } or ">" in statement or any(
+                        w == "-i" or w.startswith("--in-place") or w in {"-exec", "-delete"}
+                        for w in words[1:]
+                    )):
+                        continue
+                    paths = [w for w in words[1:] if not w.startswith("-")
+                             and re.search(r"[/\\]|\.[A-Za-z][A-Za-z0-9]*$", w)]
+                    keys.extend(["terminal_read", path] for path in dict.fromkeys(paths))
+                    if not paths and words[0] in {"ls", "pwd", "find", "rg"}:
+                        keys.append(["terminal_inventory", words[0]])
+            reads = live["reads"]
+            for parts in keys:
+                key = json.dumps(parts)
                 if key in reads or len(reads) < 128:
                     reads[key] = reads.get(key, 0) + 1
 

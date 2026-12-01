@@ -936,3 +936,19 @@ def test_director_signature_ignores_context_bookkeeping_but_keeps_real_plans(tmp
     assert sup.director_strategy_signature(changed) == sup.director_strategy_signature(packet)
     changed["record_index"].setdefault("notebook", {})["note_next"] = "actual new plan"
     assert sup.director_strategy_signature(changed) != sup.director_strategy_signature(packet)
+
+
+def test_execution_guard_tracks_terminal_reads_across_line_ranges_not_builds(tmp_path):
+    sup = supervisor(tmp_path)
+    directory = sup.directory / "turn-00001"
+    for i in range(12):
+        sup.observe_worker_event(dict(type="tool", time=time.time()-400,
+            name="terminal", arguments={"command":
+                f"sed -n '{i},{i+10}p' reference_solver.c"}), directory)
+    assert sup.execution_loop_checkpoint()
+    assert sup.state["execution_loop"]["repeated_reads"] == 11
+    next_directory = sup.directory / "turn-00002"
+    for command in ("make -j4", "python simulate.py", "cat > solver.c <<'EOF'", "sed -i x file.c"):
+        sup.observe_worker_event(dict(type="tool", time=time.time()-400,
+            name="terminal", arguments={"command": command}), next_directory)
+    assert not sup.execution_loop_checkpoint()
