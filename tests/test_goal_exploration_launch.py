@@ -20,6 +20,8 @@ def test_new_enhanced_exploration_is_the_goal_constrained_improvement_by_default
     service = ResearchService(plan.output_directory)
     assert service.manifest["free_exploration"]["hypothesis_scope"]
     assert service.manifest["free_exploration"]["goal_execution_policy"] == "linked"
+    assert service.manifest["free_exploration"]["goal_scoring"]
+    assert service.manifest["free_exploration"]["jump"]["enabled"]
     assert service.explore()["phase"] == "macro_decomposition"
     assert "--free-exploration-config" in plan.argv
     path = plan.argv[plan.argv.index("--free-exploration-config") + 1]

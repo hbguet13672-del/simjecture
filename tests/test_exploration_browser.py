@@ -98,6 +98,10 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     expect(page.locator("#free-goal-linked")).to_be_checked()
     expect(page.locator('label[for="free-pilot-seconds"]')).to_have_text("单次可行性试跑上限（秒）")
     page.locator("#free-pilot-seconds").fill("45")
+    expect(page.locator("#free-goal-scoring")).to_be_checked()
+    expect(page.locator("#free-jump-enabled")).to_be_checked()
+    page.locator("#free-jump-contribution").fill("0.78")
+    page.locator("#free-jump-success").fill("0.85")
     with page.expect_response(lambda r: "/api/workspace/brief" in r.url) as saved:
         page.locator("#save-brief").click()
     assert saved.value.ok
@@ -112,6 +116,10 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     assert captured[0].free_exploration.max_experiments == 9
     assert captured[0].free_exploration.goal_execution_policy == "linked"
     assert captured[0].free_exploration.pilot_max_seconds == 45
+    assert captured[0].free_exploration.goal_scoring
+    assert captured[0].free_exploration.jump.enabled
+    assert captured[0].free_exploration.jump.contribution_threshold == 0.78
+    assert captured[0].free_exploration.jump.success_probability_threshold == 0.85
     assert captured[0].free_exploration.hypothesis_scope == {
         "scope_1": "Periodic diffusion", "scope_2": "Uniform damping",
     }

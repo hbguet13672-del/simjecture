@@ -194,6 +194,90 @@ class MethodService(RegistrationService):
             {"remote_inputs": binding["remote_inputs"]} if binding.get("remote_inputs") else {}
         )
 
+    def jump_review_status(self, record):
+        from .research_service import fingerprint
+
+        identifier = "method_" + fingerprint(["retrospective_jump", record["id"]])[:24]
+        try:
+            review = self._read("methods", identifier)
+        except FileNotFoundError:
+            return dict(status="pending", method=identifier)
+        valid = review["binding"] == self.method_binding(record["binding"])
+        verdict = review.get("verdict", {})
+        if review["status"] != "resolved":
+            return dict(status="pending", method=identifier)
+        accepted = (
+            valid
+            and verdict.get("decision") == "continue"
+            and not (verdict.get("prerequisites") or verdict.get("evidence_requests"))
+        )
+        return dict(status="approved" if accepted else "rejected", method=identifier)
+
+    def queue_jump_reviews(self):
+        """Freeze the actual terminal execution for the existing independent reviewer.
+
+        No pre-execution model call, invented qualification, or changed evidence stage.
+        Failed jobs are also inspected; unchanged sources in the mutable study are
+        never substituted for what actually ran.
+        """
+        from .research_audit import review_documents
+        from .research_receipts import receipt_projection
+        from .research_service import fingerprint, put
+        from .review_assets import instrument_source_views, source_views
+
+        for record in self._all("experiments"):
+            jump = record.get("jump_execution")
+            if not jump or record["status"] in {"queued", "running"}:
+                continue
+            identifier = "method_" + fingerprint(["retrospective_jump", record["id"]])[:24]
+            path = self.root / "methods" / (identifier + ".json")
+            if path.exists():
+                continue
+            workspace = self.root / "experiments" / record["id"] / "workspace"
+            sources, references = source_views(self.root, workspace, record["binding"]["inputs"])
+            docs, raw, findings = review_documents(
+                workspace, record, require_document=False, review_root=self.root
+            )
+            contract = jump["direction_contract"]
+            body = dict(
+                id=identifier,
+                status="queued",
+                created_at=time.time(),
+                scope="production",
+                binding=self.method_binding(record["binding"]),
+                sources=sources,
+                source_references=references,
+                remote_inputs=self.remote_input_review(record["binding"]),
+                retrospective_experiment=record["id"],
+                jump_execution=jump,
+                model=contract["mechanism"],
+                geometry="Original-goal features: " + ", ".join(contract.get("model_features", [])),
+                observable=contract["observable"],
+                validation="Retrospective review of the actual experiment and registered controls; "
+                "execution success does not establish numerical/physical adequacy",
+                rationale=contract["goal_link"],
+                validation_experiments=[record["id"]],
+                blockers=[],
+                evidence=[
+                    dict(
+                        record=receipt_projection(self, record),
+                        documents=docs,
+                        sources=sources,
+                        source_references=references,
+                        remote_inputs=self.remote_input_review(record["binding"]),
+                        raw_artifacts=raw,
+                        output_findings=findings,
+                    )
+                ],
+            )
+            instrument = instrument_source_views(self, record["binding"])
+            if instrument is not None:
+                body["instrument_sources"] = instrument
+            with self.lock():
+                path.parent.mkdir(exist_ok=True)
+                if not path.exists():
+                    put(path, body)
+
     def check_method(self, binding, method, stage):
         requirements = self.manifest.get("requirements", {})
         if stage == "evidence":

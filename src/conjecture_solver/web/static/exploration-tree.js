@@ -373,6 +373,32 @@ window.ExplorationTree = (() => {
     panel.dataset.goalSearch = "true";
     panel.append(label("h4", "workspace.free.contract"));
     panel.append(label("p", free.goal_answered ? "workspace.free.answered" : "workspace.free.unanswered"));
+    const completion = free.completion;
+    if (completion?.available) {
+      const score = element("section", undefined, "goal-completion-score");
+      score.dataset.goalCompletion = "true";
+      field(score, "workspace.free.completionProvisional", `${completion.provisional_score} / 100`);
+      field(score, "workspace.free.completionReviewed", `${completion.reviewed_score} / 100`);
+      score.append(label("p", "workspace.free.completionMeaning"));
+      for (const item of completion.criteria) {
+        score.append(element("p", `${item.description}: ${Math.round(100 * item.provisional)}% / ${Math.round(100 * item.reviewed)}%`));
+      }
+      panel.append(score);
+    }
+    if (free.jump?.config.enabled) {
+      const jump = element("section");
+      jump.dataset.jumpExecution = "true";
+      jump.append(label("h4", "workspace.free.jumpEnabled"));
+      field(jump, "workspace.free.jumpContribution", free.jump.config.contribution_threshold);
+      field(jump, "workspace.free.jumpSuccess", free.jump.config.success_probability_threshold);
+      if (free.jump.recommended) field(jump, "workspace.free.jumpRecommended", free.jump.recommended);
+      for (const trial of free.jump.experiments) {
+        const row = element("p", `${trial.direction} · ${trial.experiment} · `);
+        row.append(label("span", "workspace.free.jumpAudit." + trial.audit.status));
+        jump.append(row);
+      }
+      panel.append(jump);
+    }
     const budget = free.budget;
     field(panel, "workspace.free.experiments", `${budget.admitted_experiments} / ${budget.max_experiments}`);
     field(panel, "workspace.free.branches", `${budget.directions} / ${budget.max_directions}`);

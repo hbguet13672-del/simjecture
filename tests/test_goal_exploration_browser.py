@@ -42,3 +42,38 @@ def test_macro_structure_budget_and_unanswered_status_are_visible_in_both_langua
         page.screenshot(
             path=str(Path(screenshot_dir) / "goal-exploration-mobile.png"), full_page=True
         )
+
+
+def test_goal_completion_and_jump_review_are_visible_in_both_languages(site, ui, tmp_path):
+    from tests.test_goal_progress_jumps import jump_study, launch
+
+    s = jump_study.__wrapped__(tmp_path)
+    record, _ = launch(s)
+    s.explore(
+        "score_goal",
+        {
+            "criterion_scores": {
+                "observable": dict(
+                    completion=0.5,
+                    evidence_refs=[record["id"]],
+                    finding="One measured scalar",
+                    remaining=["Mechanism gap"],
+                )
+            }
+        },
+    )
+    base, app, _, _ = site
+    token = app.registry.register(s.root)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={token}")
+    score = page.locator('[data-goal-completion="true"]')
+    expect(score).to_contain_text("Provisional goal completion")
+    expect(score).to_contain_text("25 / 100")
+    jump = page.locator('[data-jump-execution="true"]')
+    expect(jump).to_contain_text("Retrospective review pending")
+    page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
+    expect(score).to_contain_text("暂定目标完成度")
+    expect(score).to_contain_text("独立复查后的目标完成度")
+    expect(jump).to_contain_text("等待事后复查")
+    page.set_viewport_size({"width": 390, "height": 780})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

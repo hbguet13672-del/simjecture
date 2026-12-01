@@ -931,6 +931,44 @@ AgendaUnit = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 AgendaRefs = Annotated[list[Identifier], Field(max_length=64)]
 
 
+class JumpConfig(TasteModel):
+    enabled: bool = False
+    contribution_threshold: AgendaUnit = 0.75
+    success_probability_threshold: AgendaUnit = 0.8
+
+
+class GoalCriterion(TasteModel):
+    description: Text
+    weight: Annotated[float, Field(gt=0, le=1, allow_inf_nan=False)]
+    complete_when: Text
+
+
+class GoalCriterionScore(TasteModel):
+    completion: AgendaUnit
+    evidence_refs: AgendaRefs = Field(default_factory=list)
+    finding: Text
+    remaining: list[Text] = Field(default_factory=list, max_length=12)
+
+    @model_validator(mode="after")
+    def grounded(self):
+        if self.completion > 0 and not self.evidence_refs:
+            raise ValueError("Positive goal completion requires actual experiment evidence")
+        return self
+
+
+class GoalProgressAssessment(TasteModel):
+    criterion_scores: dict[Identifier, GoalCriterionScore] = Field(min_length=1, max_length=12)
+
+
+class JumpForecast(TasteModel):
+    goal_contribution: AgendaUnit
+    success_probability: AgendaUnit = Field(
+        description="Investigator estimate of obtaining an "
+        "interpretable result within resources, not probability that a hypothesis is true"
+    )
+    criterion_refs: AgendaRefs = Field(default_factory=list)
+
+
 class FreeExplorationConfig(TasteModel):
     hypothesis_scope: Annotated[dict[Identifier, Text], Field(min_length=1, max_length=32)]
     excluded: list[Text] = Field(default_factory=list, max_length=32)
@@ -950,6 +988,8 @@ class FreeExplorationConfig(TasteModel):
     reward_policy: Literal["scientific_value", "bayesian_surprise"] = "scientific_value"
     goal_execution_policy: Literal["legacy", "linked"] = "legacy"
     pilot_max_seconds: float = Field(default=300, gt=0, allow_inf_nan=False)
+    goal_scoring: bool = False
+    jump: JumpConfig = Field(default_factory=JumpConfig)
 
     @model_validator(mode="after")
     def breadth_fits(self):
@@ -994,6 +1034,7 @@ class Decompose(TasteModel):
     target_observables: dict[Identifier, GoalObservable] = Field(
         default_factory=dict, max_length=12
     )
+    goal_criteria: dict[Identifier, GoalCriterion] = Field(default_factory=dict, max_length=12)
     lineage: dict[Identifier, AgendaRefs] = Field(default_factory=dict, max_length=128)
     reassignments: dict[Identifier, Identifier] = Field(default_factory=dict, max_length=10000)
     evidence_refs: AgendaRefs = Field(default_factory=list)
@@ -1020,6 +1061,9 @@ class EvidenceTransfer(TasteModel):
 
 class GoalSynthesis(TasteModel):
     answered: bool
+    criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
+        default_factory=dict, max_length=12
+    )
     answer: Text
     coverage: dict[Identifier, AgendaRefs] = Field(default_factory=dict, max_length=128)
     unresolved_questions: Annotated[list[Text], Field(max_length=32)]

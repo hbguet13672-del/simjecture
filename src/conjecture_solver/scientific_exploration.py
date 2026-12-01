@@ -8,6 +8,7 @@ import re
 import time
 import unicodedata
 from collections import Counter, defaultdict
+from contextlib import suppress
 from itertools import combinations
 from typing import Annotated, Literal
 
@@ -21,7 +22,9 @@ from .scientific_contracts import (
     DEFAULT_TIE_TOLERANCE,
     EmpiricalCost,
     GoalObservable,
+    GoalProgressAssessment,
     Identifier,
+    JumpForecast,
     Prediction,
     ReductionSupport,
     TasteModel,
@@ -61,7 +64,10 @@ from .scientific_state import Journal, digest
 
 
 AGENDA_MODELS = dict(
-    decompose=Decompose, assess=ScientificAssessment, link_evidence=EvidenceTransfer
+    decompose=Decompose,
+    assess=ScientificAssessment,
+    link_evidence=EvidenceTransfer,
+    score_goal=GoalProgressAssessment,
 )
 
 
@@ -181,6 +187,25 @@ def decompose(service, state, spec):
         raise ValueError("Macro decomposition budget exhausted")
     if config.goal_execution_policy == "linked" and not revisions and not spec.target_observables:
         raise ValueError("Declare original-goal target_observables before experimental discovery")
+    if not revisions:
+        if config.goal_scoring and not spec.goal_criteria:
+            raise ValueError(
+                "Define fixed goal_criteria for completion scoring of the original question"
+            )
+        if spec.goal_criteria and not math.isclose(
+            sum(c.weight for c in spec.goal_criteria.values()), 1.0
+        ):
+            raise ValueError("Original-goal criterion weights must sum to one")
+    else:
+        original = revisions[0].get("goal_criteria", {})
+        if not spec.goal_criteria:
+            from .scientific_contracts import GoalCriterion
+
+            spec.goal_criteria = {k: GoalCriterion.model_validate(v) for k, v in original.items()}
+        elif spec.model_dump(mode="json")["goal_criteria"] != original:
+            raise ValueError(
+                "Redecomposition cannot change the original completion criteria or weights"
+            )
     nodes = _validate_problem_tree(spec, config)
     if nodes.keys() & state["directions"].keys():
         raise ValueError("Subproblem and experimental direction IDs must be distinct")
@@ -373,6 +398,13 @@ def before_propose(service, state, spec):
         if row.subproblem not in problems or row.subproblem not in _leaves(state):
             raise ValueError("Bind each experimental branch to an active leaf subproblem")
         problem = problems[row.subproblem]
+        if row.jump_forecast:
+            criteria = state["goal_search"]["decompositions"][0].get("goal_criteria", {})
+            if criteria and (
+                not row.jump_forecast.criterion_refs
+                or set(row.jump_forecast.criterion_refs) - criteria.keys()
+            ):
+                raise ValueError("A jump forecast must identify original-goal criterion_refs")
         if config.goal_execution_policy == "linked":
             _validate_goal_link(service, state, row, {r.id: r for r in spec.directions})
         targets = _current(state).get("target_observables", {})
@@ -581,6 +613,82 @@ def assess(service, state, spec):
         spec.model_dump(), basis_sha256=basis, at=time.time(), authority="investigator_estimate"
     )
     _notice(state, "scientific_value_assessment", spec.rationale, spec.direction)
+
+
+def _goal_score_basis(state, refs):
+    known = {
+        k: v
+        for k, v in state["evidence"].items()
+        if v["status"] in {"checked_observation", "checked_diagnostic"}
+    }
+    if set(refs) - known.keys():
+        raise ValueError("Goal completion requires current receipt-backed observations")
+    return digest(
+        {
+            r: dict(
+                receipt_sha256=known[r]["sha256"],
+                observed_metrics=known[r].get("observed_metrics", {}),
+            )
+            for r in sorted(set(refs))
+        }
+    )
+
+
+def score_goal(service, state, spec):
+    criteria = state["goal_search"]["decompositions"][0].get("goal_criteria", {})
+    if set(spec.criterion_scores) - criteria.keys():
+        raise ValueError("Score only fixed original-goal criteria")
+    records = state["goal_search"].setdefault("criterion_assessments", {})
+    for key, item in spec.criterion_scores.items():
+        basis = _goal_score_basis(state, item.evidence_refs)
+        records[key] = dict(item.model_dump(mode="json"), basis_sha256=basis, at=time.time())
+
+
+def goal_completion(service, state, report=None):
+    revisions = state["goal_search"]["decompositions"]
+    criteria = revisions[0].get("goal_criteria", {}) if revisions else {}
+    provisional = state["goal_search"].get("criterion_assessments", {})
+    verified = {}
+    for review in state["reviews"].values():
+        for key, item in review.get("criterion_scores", {}).items():
+            if key in criteria:
+                verified[key] = item
+    # A bounded report may independently credit useful partial knowledge even
+    # when the root question is unresolved; it is the same existing review call.
+    if report:
+        for key, item in report.get("criterion_scores", {}).items():
+            if key in criteria:
+                with suppress(ValueError):
+                    _goal_score_basis(state, item["evidence_refs"])
+                    verified[key] = item
+    rows = []
+    for key, criterion in criteria.items():
+        item = provisional.get(key)
+        valid = False
+        if item:
+            with suppress(ValueError):
+                valid = _goal_score_basis(state, item["evidence_refs"]) == item["basis_sha256"]
+        checked = verified.get(key, {})
+        rows.append(
+            dict(
+                id=key,
+                **criterion,
+                provisional=item["completion"] if valid else 0.0,
+                reviewed=checked.get("completion", 0.0),
+                evidence_refs=item["evidence_refs"] if valid else [],
+                finding=item["finding"] if valid else "No current assessed evidence",
+                remaining=item.get("remaining", []) if valid else [criterion["complete_when"]],
+            )
+        )
+    return dict(
+        available=bool(criteria),
+        provisional_score=round(100 * sum(r["weight"] * r["provisional"] for r in rows), 1),
+        reviewed_score=round(100 * sum(r["weight"] * r["reviewed"] for r in rows), 1),
+        criteria=rows,
+        authority="Weighted coverage of fixed original-goal criteria; "
+        "investigator estimates and independent review are separate; not a truth probability "
+        "or an automatic stopping rule",
+    )
 
 
 def _assessment(state, direction):
@@ -865,7 +973,7 @@ def rank(service, state, ranking):
         ]
         if budget["exhausted"]:
             reason = "Goal exploration resource budget exhausted: " + ", ".join(budget["reasons"])
-        elif due:
+        elif due and not _jump_candidate(config, state["directions"][direction]):
             reason = "Scientific feedback requires macro redecomposition before more experiments"
         elif shared:
             reason = (
@@ -886,6 +994,36 @@ def rank(service, state, ranking):
     )
 
 
+def jump_authorization(service, plan, *, stage, identity):
+    config = configuration(service)
+    if not config or not config.jump.enabled or stage != "evidence" or not plan:
+        return None
+    for record in service._all("experiments"):
+        if record.get("jump_execution", {}).get("admission_identity") == identity:
+            return record["jump_execution"]
+    _, state = Journal(service, "active").snapshot(FAMILY)
+    _initialize(service, state)
+    _refresh(service, state)
+    node = state["directions"].get(state.get("active"), {})
+    if node.get("plan") != plan or not _jump_candidate(config, node):
+        return None
+    ranking, _ = _rank(service, state)
+    eligible = [r for r in ranking if r.get("jump_eligible") and r["eligible"]]
+    if not eligible or eligible[0]["direction"] != node["id"]:
+        return None
+    return dict(
+        direction=node["id"],
+        plan=plan,
+        admission_identity=json.loads(json.dumps(identity)),
+        original_goal_sha256=digest(service.manifest["hypothesis"]),
+        direction_contract={k: node[k] for k in Direction.model_fields if k in node},
+        thresholds=config.jump.model_dump(mode="json"),
+        forecast=node["jump_forecast"],
+        deferred=["candidate_argumentation", "novelty_review", "prospective_method_review"],
+        authority="Strong Worker forecast; execution authorized before independent review",
+    )
+
+
 def admission_guard(
     service,
     *,
@@ -898,6 +1036,7 @@ def admission_guard(
     outputs=None,
     machine=None,
     resources=None,
+    jump=False,
 ):
     config = configuration(service)
     if config is None:
@@ -912,7 +1051,9 @@ def admission_guard(
         raise ValueError("Decompose the scientific goal before starting experiments")
     if stage == "exploration" and purpose == "diagnostic" and state.get("handoff"):
         return
-    if budget_status(service, state)["exhausted"] or _reframe_reasons(service, state):
+    if budget_status(service, state)["exhausted"] or (
+        _reframe_reasons(service, state) and not jump
+    ):
         raise ValueError("Goal search requires budget closeout or macro redecomposition")
     active = state.get("active")
     node = state["directions"].get(active, {})
@@ -1046,6 +1187,7 @@ def view(service, state):
             key: dict(row, outcome=_reward(service, state, state["evidence"].get(key), inferences))
             for key, row in search["rollouts"].items()
         },
+        completion=goal_completion(service, state),
         goal_review=review,
         goal_review_history=search["goal_reviews"],
         goal_answered=bool(review and review["assessment"]["answered"]),
@@ -1059,9 +1201,12 @@ def view(service, state):
 def agenda_command(service, state, action, spec):
     if configuration(service) is None:
         raise ValueError("This study has no frozen goal-constrained free exploration contract")
-    {"decompose": decompose, "assess": assess, "link_evidence": link_evidence}[action](
-        service, state, spec
-    )
+    {
+        "decompose": decompose,
+        "assess": assess,
+        "link_evidence": link_evidence,
+        "score_goal": score_goal,
+    }[action](service, state, spec)
 
 
 def worker_guidance(service):
@@ -1088,6 +1233,32 @@ inputs, hardware, numerical context and only the declared physical-extent argume
 Declare storage_forecast raw_bytes/temporary_bytes/archive_bytes for material output volume;
 include simultaneously existing copies. Failed receipts may retain hashed partial files,
 which must never be described as complete or scientifically validated.
+"""
+    config = configuration(service)
+    if config.goal_scoring:
+        linked += """
+Define 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
+and complete_when. Keep them tied to the ORIGINAL proposition across pivots. After real
+outcomes use score_goal criterion_scores (completion 0..1, evidence_refs, finding, remaining)
+or include goal_progress in the existing settle reflection. Engineering work earns zero.
+The host displays provisional and independently reviewed scores separately; a score never
+substitutes for a conclusion or automatically ends research.
+"""
+    if config.jump.enabled:
+        linked += """
+Jump execution is enabled. Supply jump_forecast on promising concrete experiments:
+goal_contribution, success_probability (chance of an interpretable result within resources,
+not chance that a hypothesis is true), and criterion_refs from the original goal. These
+are strong-Worker estimates, not calibrated probabilities. When thresholds are met, the
+host recommends the highest contribution*success candidate among feasible experiments.
+Select that direction, implement its best test and call run_direction_probe at stage=evidence
+or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+those are deferred, not prerequisites. The host automatically marks jump_execution,
+freezes actual sources/results, and queues retrospective method review AFTER completion.
+While awaiting that review, measurements are provisional; rejection withdraws eligibility,
+approval permits ordinary independent scientific claim review. Do not run a repeat solely
+for retrospective paperwork. Preserve original scope, actual numerical controls, execution
+identity, user tool permissions and resource limits. Continue research after the test.
 """
     return (
         linked
@@ -1240,6 +1411,7 @@ class Direction(TasteModel):
         "declared, not host-certified",
     )
     reduction: ReductionSupport | None = None
+    jump_forecast: JumpForecast | None = None
     decision_target: Text
     scope_relation: Literal["within_goal", "contested_pivot"] = "within_goal"
     guidance_refs: Refs = Field(default_factory=list)
@@ -1552,6 +1724,17 @@ def _design_text(row):
     return " ".join(parts)
 
 
+def _jump_candidate(config, row):
+    forecast = row.get("jump_forecast") or {}
+    return bool(
+        config
+        and config.jump.enabled
+        and not row.get("pilot_for")
+        and forecast.get("goal_contribution", 0) >= config.jump.contribution_threshold
+        and forecast.get("success_probability", 0) >= config.jump.success_probability_threshold
+    )
+
+
 def _rank(service, state):
     config = configuration(service)
     remaining = max(0.0, execution_deadline(service.manifest) - time.time())
@@ -1636,6 +1819,9 @@ def _rank(service, state):
                 decision_relevance=row["decision_relevance"],
                 detectability_ratio=ratio,
                 estimated_seconds=cost,
+                jump_eligible=reason is None and _jump_candidate(config, row),
+                jump_value=(row.get("jump_forecast") or {}).get("goal_contribution", 0)
+                * (row.get("jump_forecast") or {}).get("success_probability", 0),
                 cost_basis="receipt_extrapolation"
                 if empirical
                 else "direction_receipts"
@@ -1711,6 +1897,14 @@ def _rank(service, state):
                 else "proxy"
             )
         ranked.sort(key=lambda r: (not r["eligible"], not r["goal_probe_preferred"]))
+    if config and config.jump.enabled:
+        ranked.sort(
+            key=lambda r: (
+                not r["eligible"],
+                not r["jump_eligible"],
+                -r["jump_value"] if r["jump_eligible"] else 0,
+            )
+        )
     return ranked, remaining
 
 
@@ -1924,6 +2118,7 @@ def _select(service, state, spec):
     ):
         raise ValueError("No eligible direction for this selection")
     node = _direction(state, chosen)
+    node["jump_selected"] = entry.get("jump_eligible", False)
     if node.get("plan"):
         if spec.claim_id != node["claim_id"] or spec.plan not in {None, node["plan"]}:
             raise ValueError(
@@ -1952,14 +2147,18 @@ def _select(service, state, spec):
         node["director_ref"] = spec.director_ref
     taste = service._taste_load() if service.taste_config().mode == "active" else None
     issue = node.get("issue_id")
-    if issue and (
-        not taste
-        or issue not in taste["issues"]
-        or taste["issues"][issue]["claim_id"] != spec.claim_id
+    if (
+        issue
+        and not entry.get("jump_eligible")
+        and (
+            not taste
+            or issue not in taste["issues"]
+            or taste["issues"][issue]["claim_id"] != spec.claim_id
+        )
     ):
         raise ValueError("The named issue must exist and refer to this scientific claim")
     matching_plan = spec.plan
-    if taste and not node["plan"]:
+    if taste and not node["plan"] and not entry.get("jump_eligible"):
         occupied = {r.get("plan") for r in service._all("experiments")}
         occupied.update(n.get("plan") for n in state["directions"].values())
         candidates = [
@@ -2155,6 +2354,9 @@ def _refresh(service, state):
     for experiment, receipt in receipts.items():
         node = plans.get(receipt.get("plan"))
         diagnostic = receipt.get("stage") == "exploration"
+        jump_audit = service.jump_review_status(receipt) if receipt.get("jump_execution") else None
+        if jump_audit and jump_audit["status"] == "pending":
+            diagnostic = True
         if (
             node is None
             or receipt["created_at"] < node["selected_at"]
@@ -2171,6 +2373,8 @@ def _refresh(service, state):
         metrics, measurement_errors = {}, {}
         if receipt["status"] == "succeeded":
             try:
+                if jump_audit and jump_audit["status"] == "rejected":
+                    raise ValueError("Retrospective jump review rejected this experiment")
                 # Validate the actual artifact manifest and source/method bindings. For a child
                 # commitment, complete coverage of its cases is assessed in the independent review.
                 if not diagnostic:
@@ -2270,6 +2474,7 @@ def _refresh(service, state):
             experiments=refs,
             conclusion=review["conclusion"],
             packet_sha256=review["packet_sha256"],
+            criterion_scores=verdict.get("criterion_scores", {}),
             status="independently_" + verdict["disposition"],
         )
         reviews[rid] = row
@@ -2999,6 +3204,26 @@ def _tree(service, state, revision):
         if free["phase"] in {"macro_decomposition", "macro_redecomposition", "budget_closeout"}:
             data["phase"] = free["phase"]
             data["decision_reason"] = "; ".join(free["redecomposition_reasons"]) or free["phase"]
+        ready_jump = next((r for r in ranking if r["eligible"] and r.get("jump_eligible")), None)
+        free["jump"] = dict(
+            config=configuration(service).jump.model_dump(mode="json"),
+            recommended=ready_jump["direction"] if ready_jump else None,
+            experiments=[
+                dict(
+                    experiment=r["id"],
+                    direction=r["jump_execution"]["direction"],
+                    execution_status=r["status"],
+                    audit=service.jump_review_status(r),
+                )
+                for r in service._all("experiments")
+                if r.get("jump_execution")
+            ],
+        )
+        if ready_jump and not pending and not handoff:
+            data["phase"] = "jump_ready"
+            data["decision_reason"] = (
+                "High-impact feasible experiment meets jump thresholds; execute before review"
+            )
         data["stop_recommended"] = not pending and (
             free["budget"]["exhausted"] or free["goal_answered"] or bool(handoff)
         )
@@ -3087,6 +3312,11 @@ def _tree(service, state, revision):
                 else {}
             ),
         )
+    if free:
+        assessment = (
+            report.get("assessment", {}) if handoff and report.get("status") == "accepted" else {}
+        )
+        free["completion"] = goal_completion(service, state, assessment.get("goal_assessment"))
     return data
 
 

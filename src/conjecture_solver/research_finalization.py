@@ -119,6 +119,19 @@ class ReportAssessment(BaseModel):
         return self
 
 
+REPORT_STRUCTURE = """
+In the concluding report, discuss these categories in separate explicit sections:
+(1) propositions proved or supported, (2) propositions falsified or excluded,
+(3) other explanations that remain possible. For a Chinese report use headings
+证明或支持的内容 / 证伪或排除的内容 / 其他仍成立的可能解释.
+For each item cite the actual evidence and applicable conditions; identify what is
+newly established and what remains provisional. Use 'proved' for a valid proof,
+not merely a successful numerical run. A failed verification or lack of support
+alone is not falsification. If a category is empty, say so explicitly. Finish with
+a direct answer to the original question and the important unresolved boundaries.
+"""
+
+
 class ReportSnapshotChanged(ValueError):
     """An integrity failure must not be retried as a transient reviewer failure."""
 
@@ -262,7 +275,9 @@ class ResearchFinalization:
             before = {r["id"] for r in previous}
             pending = {r["id"] for r in previous if r["status"] in {"queued", "running"}}
             self._finish_call(
-                "draft" if not attempt else "analysis-followup", prompt, until - time.time()
+                "draft" if not attempt else "analysis-followup",
+                prompt + REPORT_STRUCTURE,
+                until - time.time(),
             )
             analyses = [
                 r
@@ -317,7 +332,8 @@ class ResearchFinalization:
             "judgement, clearly separating observations, provisional interpretation and formal "
             "claim status. Do not demand a proved hypothesis before allowing a bounded scientific "
             "interpretation. An unresolved label alone is not a substantive conclusion. "
-            "Check the stated outcome: falsified, supported within the tested scope, "
+            + REPORT_STRUCTURE
+            + "Check the stated outcome: falsified, supported within the tested scope, "
             "or unresolved. "
             "Absence of a counterexample alone is not support. An unresolved report must state "
             "the strongest conclusion supported about the original question. When rival causes "
@@ -352,6 +368,9 @@ class ResearchFinalization:
                 "have a current supported review of the named reduction claim "
                 "and a matching domain. "
                 "A feasibility pilot does not establish full-run adequacy or root-goal coverage. "
+                "If fixed goal_criteria are present, give criterion_scores with experiment "
+                "evidence_refs for their demonstrated coverage, including useful partial results. "
+                "Do not count code, review completion or experiment quantity as goal progress. "
                 "Use coverage mapping leaf IDs "
                 "to their own claim-review IDs for answered=true. If unanswered and resources "
                 "remain, request revision and macro redecomposition. At a resource ceiling an "

@@ -902,6 +902,10 @@ function renderProject(force = false) {
     $("free-max-directions").value = free.max_directions ?? 128;
     $("free-goal-linked").checked = (free.goal_execution_policy ?? "linked") === "linked";
     $("free-pilot-seconds").value = free.pilot_max_seconds ?? 300;
+    $("free-goal-scoring").checked = free.goal_scoring ?? true;
+    $("free-jump-enabled").checked = free.jump?.enabled ?? true;
+    $("free-jump-contribution").value = free.jump?.contribution_threshold ?? 0.75;
+    $("free-jump-success").value = free.jump?.success_probability_threshold ?? 0.8;
     state.briefPolicy = b.completion_policy || null;
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
@@ -1922,6 +1926,10 @@ function briefPayload() {
     max_directions: Number($("free-max-directions").value),
     goal_execution_policy: $("free-goal-linked").checked ? "linked" : "legacy",
     pilot_max_seconds: Number($("free-pilot-seconds").value),
+    goal_scoring: $("free-goal-scoring").checked,
+    jump: {enabled: $("free-jump-enabled").checked,
+      contribution_threshold: Number($("free-jump-contribution").value),
+      success_probability_threshold: Number($("free-jump-success").value)},
   } : null;
   return {
     project: state.project.id,

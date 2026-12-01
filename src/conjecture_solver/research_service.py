@@ -39,7 +39,7 @@ from .research_reports import ReportService
 from .research_resources import ResourceService
 from .research_taste import TasteConfig, TasteService
 from .research_waiting import WaitingService
-from .scientific_contracts import Identifier, KnowledgeAssessment, Text
+from .scientific_contracts import GoalCriterionScore, Identifier, KnowledgeAssessment, Text
 
 
 class ResearchVerdict(BaseModel):
@@ -50,6 +50,9 @@ class ResearchVerdict(BaseModel):
     rationale: str = Field(min_length=16)
     evidence_gaps: list[str]
     next_test: str | None
+    criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
+        default_factory=dict, max_length=12
+    )
     knowledge_assessments: list[KnowledgeAssessment] = Field(default_factory=list, max_length=64)
     next_test_metrics: dict[Identifier, Text] = Field(
         default_factory=dict, max_length=12,
@@ -617,7 +620,6 @@ class ResearchService(
         from .worker_protocol import distinct_files
 
         distinct_files([*binding["inputs"], *resident, *outputs])
-        self.check_method(binding, method, stage)
         self.validate_experiment_context(parent_experiment, purpose, plan)
         if commitment:
             frozen = self._read("commitments", commitment)
@@ -642,6 +644,16 @@ class ResearchService(
             identity.update(stage=stage, method=method, review_documents=review_documents)
         if parent_experiment is not None or purpose is not None or plan is not None:
             identity.update(parent_experiment=parent_experiment, purpose=purpose, plan=plan)
+        from .scientific_exploration import jump_authorization
+
+        jump = jump_authorization(self, plan, stage=stage, identity=identity)
+        if jump:
+            prefixes = self.manifest.get("requirements", {}).get("required_capability_prefixes", [])
+            if prefixes and not any((binding["capability"] or "").startswith(p) for p in prefixes):
+                raise ValueError("Jump execution cannot change required instrument permissions")
+            identity["jump_execution"] = jump
+        else:
+            self.check_method(binding, method, stage)
         identifier = "exp_" + fingerprint(identity)[:24]
         with self.lock():
             path = self.root / "experiments" / (identifier + ".json")
@@ -665,6 +677,7 @@ class ResearchService(
                     outputs=outputs,
                     machine=machine,
                     resources=resources,
+                    jump=bool(jump),
                 )
 
                 if pending_exploration_interventions(self):
@@ -691,7 +704,8 @@ class ResearchService(
                 raise ValueError(
                     "Protected report time: experiment admission is closed; finish RESULTS.md"
                 )
-            self.check_director(stage, purpose, timeout)
+            if not jump:
+                self.check_director(stage, purpose, timeout)
             if time.time() >= self.manifest["deadline"]:
                 raise ValueError("Study deadline exhausted")
             storage = self.artifact_storage()
@@ -878,6 +892,8 @@ class ResearchService(
                 if k in current:
                     record[k] = current[k]
             put(path, record)
+        if record.get("jump_execution"):
+            self.queue_jump_reviews()
 
     def _execution_progress(self, identifier, event):
         with self.lock():
@@ -1025,6 +1041,12 @@ class ResearchService(
             commitment=commitment,
             experiments=[],
         )
+        if self.manifest.get("free_exploration"):
+            from .scientific_state import Journal
+
+            state = Journal(self, "active").snapshot("autonomous_exploration")[1]
+            revisions = state.get("goal_search", {}).get("decompositions", [])
+            packet["goal_criteria"] = revisions[0].get("goal_criteria", {}) if revisions else {}
         if commitment and commitment.get("kind") != "direction" and include_history:
             packet["ancestry"] = self.lineage(commitment["parent"])
             ancestor_ids = {a["id"] for a in packet["ancestry"]}
@@ -1049,7 +1071,15 @@ class ResearchService(
                 raise ValueError(f"{identifier} is not a successful recorded experiment")
             if record.get("stage", "evidence") != "evidence":
                 raise ValueError("Exploration is not claim evidence; run fresh evidence")
-            self.check_method(record["binding"], record.get("method"), "evidence")
+            effective_method = record.get("method")
+            if record.get("jump_execution"):
+                audit = self.jump_review_status(record)
+                if audit["status"] != "approved":
+                    raise ValueError(
+                        "Jump experiment awaits a successful retrospective method review"
+                    )
+                effective_method = audit["method"]
+            self.check_method(record["binding"], effective_method, "evidence")
             if commitment and (
                 record["commitment"] != claim or record["created_at"] < commitment["created_at"]
             ):
@@ -1132,6 +1162,9 @@ class ResearchService(
                 raise ValueError("Approval cannot retain evidence gaps or uncertainty")
             if not isinstance(verdict["rationale"], str) or len(verdict["rationale"]) < 16:
                 raise ValueError("Review requires a substantive rationale")
+            for item in verdict.get("criterion_scores", {}).values():
+                if set(item["evidence_refs"]) - set(request["experiments"]):
+                    raise ValueError("Reviewed goal scores must cite the submitted experiments")
             request.update(
                 status="resolved",
                 verdict=verdict,

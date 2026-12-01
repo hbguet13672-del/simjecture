@@ -2132,5 +2132,16 @@
   "monitor.artifactWorkFile": "Research working file",
   "monitor.exploreMode": "Autonomous exploration",
   "workspace.free.goalLinked": "Link proxy experiments to the original goal and prioritize feasibility prototypes",
-  "workspace.free.pilotSeconds": "Maximum seconds per feasibility pilot"
+  "workspace.free.pilotSeconds": "Maximum seconds per feasibility pilot",
+  "workspace.free.goalScoring": "Score completion of the original goal",
+  "workspace.free.jumpEnabled": "Jump execution: run promising experiments first, review afterward",
+  "workspace.free.jumpContribution": "Minimum contribution to original goal",
+  "workspace.free.jumpSuccess": "Minimum estimated success probability",
+  "workspace.free.completionProvisional": "Provisional goal completion",
+  "workspace.free.completionReviewed": "Independently reviewed goal completion",
+  "workspace.free.completionMeaning": "Evidence coverage of fixed original-goal criteria; not truth probability or an automatic stopping rule.",
+  "workspace.free.jumpRecommended": "Jump candidate",
+  "workspace.free.jumpAudit.pending": "Retrospective review pending",
+  "workspace.free.jumpAudit.approved": "Retrospective method review approved",
+  "workspace.free.jumpAudit.rejected": "Retrospective review rejected; evidence eligibility withdrawn"
 }

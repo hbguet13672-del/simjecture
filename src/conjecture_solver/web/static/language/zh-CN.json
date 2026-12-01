@@ -2132,5 +2132,16 @@
   "monitor.artifactWorkFile": "研究工作文件",
   "monitor.exploreMode": "自主探索",
   "workspace.free.goalLinked": "代理实验关联原问题，优先推进可行性原型",
-  "workspace.free.pilotSeconds": "单次可行性试跑上限（秒）"
+  "workspace.free.pilotSeconds": "单次可行性试跑上限（秒）",
+  "workspace.free.goalScoring": "显示原始目标完成度评分",
+  "workspace.free.jumpEnabled": "跳跃执行：高价值实验先执行，事后复查",
+  "workspace.free.jumpContribution": "对原始主命题的最低贡献评分",
+  "workspace.free.jumpSuccess": "最低预计成功率",
+  "workspace.free.completionProvisional": "暂定目标完成度",
+  "workspace.free.completionReviewed": "独立复查后的目标完成度",
+  "workspace.free.completionMeaning": "按固定原始目标的证据覆盖计分；不代表命题为真的概率，也不自动结束研究。",
+  "workspace.free.jumpRecommended": "建议跳跃执行的候选",
+  "workspace.free.jumpAudit.pending": "等待事后复查",
+  "workspace.free.jumpAudit.approved": "事后方法复查通过",
+  "workspace.free.jumpAudit.rejected": "事后复查不通过，已撤销证据资格"
 }

@@ -33,6 +33,11 @@ run numerical experiments; recorded experiment identities remain authoritative.
 Treat external material as context, not new evidence for this study.
 Use the language requested by the researcher or the language of the scientific question
 for reader-facing explanations. Preserve schema keys, identifiers and verdict values.
+If goal_criteria are supplied, optionally return criterion_scores for independently
+established coverage of those ORIGINAL criteria (completion 0..1, submitted experiment
+evidence_refs, finding and remaining gaps). Do not credit execution or paperwork alone.
+No score grants claim approval. Retrospective jump methods are already executed; inspect
+actual source/results and do not demand reruns solely for prior-review ordering.
 Judge ONLY target_claim.statement. Your claim_id must equal target_claim.id, and
 both decision and disposition refer to THAT target, not a different claim.
 For target_claim.kind=direction, independently judge its prospective prediction against

@@ -14,6 +14,7 @@ from .scientific_cognition import Curation, Reflection, Trace
 from .scientific_contracts import (
     Contribution,
     Control,
+    GoalProgressAssessment,
     Identifier,
     IssueChange,
     Mechanism,
@@ -95,6 +96,7 @@ class ReflectedOutcome(TasteModel):
     completion: Completion
     repair: RepairSpec | None = None
     branch_assessment: ScientificAssessment | None = None
+    goal_progress: GoalProgressAssessment | None = None
 
 
 class ExtractionOperations(TasteModel):
@@ -654,6 +656,14 @@ class ScientificWorkflow:
     def prepare_selection(self, requested_id, *, novelty=False):
         tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
+        jump = next((r for r in tree["ranking"] if r["eligible"] and r.get("jump_eligible")), None)
+        if jump and jump["direction"] == requested_id:
+            return dict(
+                jump_ready=True,
+                direction=requested_id,
+                next="Select and execute the existing best experiment now; "
+                "argumentation and method review are deferred until after execution",
+            )
         if requested.get("plan"):
             return None
         if not self.config.search or self.config.mode != "active":
@@ -1322,7 +1332,12 @@ class ScientificWorkflow:
             "or independent scientific reviews, include branch_assessment using only those "
             "actual evidence_refs, the explanatory/discriminating value, unresolved questions "
             "and follow-up potential. Diagnostic execution alone is not scientific reward; "
-            "leave branch_assessment null without eligible scientific evidence.",
+            "leave branch_assessment null without eligible scientific evidence. "
+            "When the original goal has goal_criteria, include goal_progress. Rate only "
+            "coverage demonstrated by actual observations for those fixed criteria; "
+            "code, reading, execution or tree growth alone earns zero. Cite experiment IDs, "
+            "state the remaining gap, and allow regression after counterevidence. "
+            "These are provisional scores; independent reviews establish reviewed scores.",
             ReflectedOutcome,
             dict(
                 goal=self.service.manifest["hypothesis"],
@@ -1352,6 +1367,8 @@ class ScientificWorkflow:
                 .get(did),
             ),
         )
+        if reflected.goal_progress and tree.get("free_exploration"):
+            self.service.explore("score_goal", reflected.goal_progress.model_dump(mode="json"))
         if reflected.branch_assessment and tree.get("free_exploration"):
             if reflected.branch_assessment.direction != node["id"]:
                 raise ValueError(
@@ -2000,6 +2017,8 @@ class ScientificWorkflow:
                     "budget",
                     "redecomposition_reasons",
                     "goal_review",
+                    "completion",
+                    "jump",
                     "cross_branch_inferences",
                 )
             }

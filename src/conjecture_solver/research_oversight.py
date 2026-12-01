@@ -258,6 +258,11 @@ window, state that gap and suggest a feasible discriminating alternative. Foreca
 same-case linear estimates, not guarantees as resolution or physics changes.
 Recommend one concrete next action while preserving the worker's control over strategy;
 do not impose phase ordering or hourly allocations.
+For method.retrospective_experiment, the experiment already executed under authorized
+jump policy. Judge actual frozen source, numerical controls, outputs and model scope.
+Return revise for missing controls or a defect; continue only if existing evidence suffices.
+Do not require a repeat solely because review follows execution. Approval permits later
+claim review of this actual execution; it does not accept the claim.
 A 'continue' methods decision only permits evidence
 collection; it never accepts a scientific claim. Return only JSON matching SCHEMA.
 SCHEMA:
@@ -369,6 +374,7 @@ SCHEMA:
         self.save()
 
     def process_methods(self):
+        self.service.queue_jump_reviews()
         for method in self.service._all("methods"):
             if method["status"] == "queued" and method.get("retry_after", 0) <= time.time():
                 self.run_oversight(method)

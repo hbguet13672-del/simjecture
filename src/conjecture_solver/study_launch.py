@@ -118,6 +118,24 @@ def materialize_native(request, *, resume=False):
                     )
                 }
             )
+    if not resume and not existing and request.free_exploration is not None:
+        exploration = request.free_exploration
+        if "goal_scoring" not in exploration.model_fields_set:
+            request = request.model_copy(
+                update={"free_exploration": exploration.model_copy(update={"goal_scoring": True})}
+            )
+    if not resume and not existing and request.free_exploration is not None:
+        exploration = request.free_exploration
+        if "jump" not in exploration.model_fields_set:
+            from .scientific_contracts import JumpConfig
+
+            request = request.model_copy(
+                update={
+                    "free_exploration": exploration.model_copy(
+                        update={"jump": JumpConfig(enabled=True)}
+                    )
+                }
+            )
     if existing.get("workflow_version", "enhanced") != request.workflow_version:
         raise ValueError("Existing study research version differs")
     if (
