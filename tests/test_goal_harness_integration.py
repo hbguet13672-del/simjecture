@@ -5,11 +5,11 @@ import time
 
 import pytest
 
-from conjecture_solver.autonomous_exploration import Direction
-from conjecture_solver.harness_workflow import ScientificWorkflow
 from conjecture_solver.research_finalization import ReportAssessment
-from conjecture_solver.research_harness import Journal
 from conjecture_solver.research_service import ResearchService, put
+from conjecture_solver.scientific_exploration import Direction
+from conjecture_solver.scientific_state import Journal
+from conjecture_solver.scientific_workflow import ScientificWorkflow
 from conjecture_solver.workspace_agent import agent_tools
 from tests.test_goal_exploration import initialize, proposal
 from tests.test_harness_workflow import Decisions, finish, portfolio
@@ -187,7 +187,7 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
     tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
     operation = tools["research_direction"].forward
     prepared = json.loads(
-        operation("select", {"direction": "amplitude", "reason": "Compare mechanisms"})
+        operation("prepare", {"direction": "amplitude"})
     )
     assert prepared["selection_pending"]
     assert prepared["portfolio"]["host_recommended"] == service.explore()["recommended"]
@@ -221,7 +221,7 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
     assert Journal(service, "active").snapshot("cognition")[1]["cognitive_state"]["verified"] == {}
 
     # The next macro leaf reuses hypothesis labels but gets separate ledger identities.
-    second = json.loads(operation("select", {"direction": "limits_test", "reason": "Cover limits"}))
+    second = json.loads(operation("prepare", {"direction": "limits_test"}))
     assert second["selection_pending"]
     ledger = service._taste_load()
     assert len(ledger["searches"]) == 2
@@ -260,11 +260,7 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
     assert next_direction == "spatial_alternative"
     followup = json.loads(
         operation(
-            "select",
-            {
-                "direction": next_direction,
-                "reason": "Test the remaining scientific alternative",
-            },
+            "prepare", {"direction": next_direction},
         )
     )
     assert followup["selection_pending"]

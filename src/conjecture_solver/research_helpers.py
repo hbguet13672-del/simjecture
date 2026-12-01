@@ -95,7 +95,7 @@ class HelpService:
         if type(independent_ideas) is not bool:
             raise ValueError("independent_ideas must be boolean")
         if independent_ideas:
-            from .harness_protocol import enabled
+            from .scientific_contracts import enabled
 
             active = set(enabled(self, "active"))
             if not active.intersection({"isolation", "visibility"}):
@@ -152,8 +152,8 @@ class HelpService:
             directory = self.root / "help_context" / identifier
             directory.mkdir(parents=True, exist_ok=True)
             if independent_ideas:
-                from .harness_progress import context_projection, helper_context
-                from .research_harness import Journal, SourceView
+                from .scientific_cognition import context_projection, helper_context
+                from .scientific_state import Journal, SourceView
 
                 _, store = Journal(self, "active").snapshot("cognition")
                 source = SourceView(self, "active")
@@ -723,7 +723,7 @@ def execute_helper(root, identifier):
     options = json.loads((directory / "launch.json").read_text())
     parent_control = options.pop("parent_control", None)
     if record.get("ideation_view"):
-        from .harness_ideation import run_no_tools
+        from .scientific_ideas import run_no_tools
 
         return run_no_tools(service, record, options, parent_control)
     args = argparse.Namespace(

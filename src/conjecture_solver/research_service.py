@@ -24,7 +24,6 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .harness_science import KnowledgeAssessment
 from .mvp_agent import BubblewrapSandbox
 from .mvp_skills import MVPCapabilityRegistry
 from .research_artifacts import ArtifactService
@@ -33,7 +32,6 @@ from .research_control import ControlService, ExperimentMonitor
 from .research_development import DevelopmentService
 from .research_guidance import GuidedResearch
 from .research_helpers import HelpService
-from .research_issues import Identifier, Text
 from .research_methods import MethodService
 from .research_notebook import NotebookService, validate_measurements
 from .research_progress import ProgressService
@@ -41,6 +39,7 @@ from .research_reports import ReportService
 from .research_resources import ResourceService
 from .research_taste import TasteConfig, TasteService
 from .research_waiting import WaitingService
+from .scientific_contracts import Identifier, KnowledgeAssessment, Text
 
 
 class ResearchVerdict(BaseModel):
@@ -167,7 +166,7 @@ class ResearchService(
         scientific_taste=None,
         free_exploration=None,
     ):
-        from .goal_exploration import FreeExplorationConfig
+        from .scientific_exploration import FreeExplorationConfig
 
         exploration_config = (
             FreeExplorationConfig.model_validate(free_exploration).model_dump(mode="json")
@@ -449,15 +448,15 @@ class ResearchService(
         ]
 
     def explore(self, operation="tree", payload=None, **kwargs):
-        from .autonomous_exploration import exploration_command
+        from .scientific_exploration import exploration_command
 
         return exploration_command(self, operation, payload, **kwargs)
 
     def exploration_handoff_digest(self):
         if self.manifest.get("completion_policy") != "explore":
             return None
-        from .autonomous_exploration import FAMILY
-        from .research_harness import Journal, digest
+        from .scientific_exploration import FAMILY
+        from .scientific_state import Journal, digest
 
         _, state = Journal(self, "active").snapshot(FAMILY)
         handoff = state.get("handoff")
@@ -638,8 +637,10 @@ class ResearchService(
             if self.campaign_closeout():
                 raise ValueError("Investigation finished; use a continuation for new experiments")
             if self.manifest.get("completion_policy") == "explore":
-                from .autonomous_exploration import pending_exploration_interventions
-                from .goal_exploration import admission_guard
+                from .scientific_exploration import (
+                    admission_guard,
+                    pending_exploration_interventions,
+                )
 
                 admission_guard(self, plan=plan, stage=stage, purpose=purpose)
 
@@ -880,7 +881,7 @@ class ResearchService(
             # reconstructible after new guidance or delivery acknowledgments.
             body["steering_at_request"] = steering(self.root)
         if self.taste_config().extensions.get("progress") == "active":
-            from .research_harness import Journal
+            from .scientific_state import Journal
 
             cognition = Journal(self, "active").snapshot("cognition")[1]
             scoped = [r for r in cognition.get("knowledge_contributions", {}).values()

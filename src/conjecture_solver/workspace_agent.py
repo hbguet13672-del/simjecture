@@ -372,7 +372,12 @@ def contained(root, name):
 
 def readable_study_path(root, name, project=None):
     try:
-        return contained(root, name)
+        path = contained(root, name)
+        if not path.exists():
+            from .workspace_protocol import restore_context_page
+
+            restore_context_page(root, path.relative_to(root.resolve()).as_posix())
+        return path
     except ValueError:
         if project is not None or not (root.resolve().parent / "research.json").is_file():
             raise
@@ -647,7 +652,7 @@ def agent_tools(
             root, query, purpose, hypothesis=hypothesis, max_results=max_results
         )
         if scientific_workflow is not None:
-            from .harness_workflow import bind_search_receipt
+            from .scientific_workflow import bind_search_receipt
 
             bind_search_receipt(scientific_workflow.service, result)
         return json.dumps(result)
@@ -728,8 +733,8 @@ def agent_tools(
     if _exploring_worker(research_dir, project, workspace):
         from pydantic import ValidationError
 
-        from .autonomous_exploration import Direction, UnknownEvidenceReferences
         from .research_service import Lab
+        from .scientific_exploration import Direction, UnknownEvidenceReferences
 
         lab = Lab(research_dir.parent)
 
@@ -791,33 +796,39 @@ def agent_tools(
             """Work directly on the scientific exploration tree. Use schema to inspect an action.
 
             Args:
-                action: schema, tree, decompose, propose, select, measure, observe, assess,
+                action: schema, tree, decompose, propose, prepare, select, measure, observe, assess,
                     link_evidence, reflect,
                     respond_intervention, or deliver.
                 inputs: Actual action fields. For schema use {"action":"propose"} to inspect
-                    only that operation. For measure use experiment and metrics mapping names
+                    only that operation. For a substantive mechanism/method choice use prepare with
+                    {"direction": ID, "novelty": false}; use novelty for a new scientific idea.
+                    A ready discriminating test can select and run directly. Numerical controls
+                    keep the existing plan. For measure use experiment and metrics mapping names
                     to [output, JSON path]. For tree use {}. Selection returns the frozen plan.
             """
             if action == "measure":
                 if set(inputs) != {"experiment", "metrics"}:
                     raise ValueError("Provide experiment and metrics for this measurement")
                 return json.dumps(lab.measure(inputs["experiment"], inputs["metrics"]))
+            if action == "schema" and inputs == {"action": "prepare"}:
+                from .scientific_contracts import PrepareDecision
+
+                return json.dumps(PrepareDecision.model_json_schema())
+            if action == "prepare":
+                if scientific_workflow is None:
+                    raise ValueError("Structured scientific planning requires an active Harness")
+                prepared = scientific_workflow.before_action(action, inputs)
+                return json.dumps(dict(
+                    selection_pending=True, portfolio=prepared,
+                    next=(
+                        "Choose an existing eligible direction and call select; then run its plan."
+                    ),
+                ), ensure_ascii=False)
             if action == "schema" and set(inputs) == {"action"}:
                 schema = lab.explore("schema")["actions"]
                 if inputs["action"] not in schema:
                     raise ValueError("Available actions: " + ", ".join(sorted(schema)))
                 return json.dumps(schema[inputs["action"]], ensure_ascii=False)
-            if scientific_workflow is not None:
-                prepared = scientific_workflow.before_action(action, inputs)
-                if prepared and prepared.get("newly_prepared"):
-                    return json.dumps(dict(
-                        selection_pending=True, portfolio=prepared,
-                        next=(
-                            "Compare the alternatives and host recommendation, then select with "
-                            "direction and reason. Omit plan so the host binds the next_test note. "
-                            "The portfolio search_id is not a notebook plan ID."
-                        ),
-                    ), ensure_ascii=False)
             result = lab.explore(action, inputs)
             if scientific_workflow is not None:
                 result = scientific_workflow.after_action(action, result, inputs)
@@ -1568,7 +1579,7 @@ def run_agent(
         llm.local_advisor = WorkerAdvisor.for_study(root, deadline, emit, study_turn=study_turn)
     workflow = None
     if study_worker or exploring:
-        from .harness_workflow import ScientificWorkflow
+        from .scientific_workflow import ScientificWorkflow
 
         workflow = ScientificWorkflow.native(root, config, model, deadline, emit, study_turn=study_turn)
         llm.scientific_workflow = workflow
@@ -1620,16 +1631,23 @@ def run_agent(
             """Register raw inputs, scoped knowledge or changed scientific conditions.
 
             Args:
-                action: schema, inputs, contribution, conditions, state, or settle.
+                action: schema, inputs, contribution, conditions, state, settle,
+                    strategy, or sources.
                 inputs: Fields from schema. Knowledge cites actual completed experiments.
             """
             if action == "schema":
-                from .harness_science import schema
+                from .scientific_contracts import schema
 
                 return json.dumps(schema())
             if action == "settle":
                 workflow.settle()
                 return json.dumps(workflow._state())
+            if action == "strategy":
+                workflow.compare_strategy()
+                return json.dumps(workflow._state().get("strategy", {}), ensure_ascii=False)
+            if action == "sources":
+                workflow.prepare_inputs()
+                return json.dumps(workflow._state().get("input_sources", {}), ensure_ascii=False)
             return json.dumps(workflow._science(action, inputs), ensure_ascii=False)
 
         available_tools.append(scientific_record)

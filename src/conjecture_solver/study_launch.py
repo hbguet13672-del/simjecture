@@ -12,7 +12,6 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .agent_routes import review_route
-from .goal_exploration import FreeExplorationConfig
 from .mvp_launch import (
     MVPLaunchPlan,
     MVPLaunchRequest,
@@ -22,6 +21,7 @@ from .mvp_launch import (
 )
 from .research_service import ResearchService, put
 from .research_taste import TasteConfig
+from .scientific_exploration import FreeExplorationConfig
 from .study_status import read, supervisor_directory
 
 

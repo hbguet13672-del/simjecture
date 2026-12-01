@@ -344,7 +344,7 @@ lab = Client()
                 "\nNew operator guidance (advisory, not evidence or changed contracts): "
                 + json.dumps(steering, ensure_ascii=False)
             )
-        from .research_maintenance import notices
+        from .scientific_state import notices
 
         maintenance = notices(self.root)
         if maintenance:
@@ -413,7 +413,7 @@ lab = Client()
 
     def exploration_prompt(self, feedback):
         """Start and resume at the next research decision, with the full contract on demand."""
-        from .goal_exploration import worker_guidance
+        from .scientific_exploration import worker_guidance
 
         tree = self.service.explore()
         manifest = self.service.manifest
@@ -626,7 +626,7 @@ if the causes remain indistinguishable. Cite the measurements and receipts befor
 further work. Submit it to independent report assessment. Preserve unresolved and failed
 outcomes, deadlines and operator guidance. Report acceptance is separate from claim review."""
         if self.service.manifest.get("free_exploration"):
-            from .goal_exploration import worker_guidance
+            from .scientific_exploration import worker_guidance
 
             completion_rule += worker_guidance(self.service)
         header = f"""You own this investigation. Choose your plan and use your native tools freely.
@@ -1167,6 +1167,19 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                     self._attention.close()
                 self.stop_background_director()
                 self.stop_helpers()
+                if self.state["status"] in {"completed", "budget_exhausted", "cancelled"}:
+                    import sqlite3
+                    import zlib
+
+                    from .workspace_protocol import compact_context_pages
+
+                    try:
+                        packed = compact_context_pages(self.service.work)
+                        if packed["files"]:
+                            self.event("context_cache_compacted", **packed)
+                    except (OSError, ValueError, sqlite3.Error, zlib.error) as error:
+                        # Cache housekeeping must not turn a finished study into a failure.
+                        self.event("context_cache_compaction_error", error=str(error))
                 self.save()
 
 

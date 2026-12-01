@@ -178,6 +178,10 @@ class AdvisorArchive:
             size, digest, relative, path_digest = page.groups()
             path = self.root / relative
             try:
+                if not path.exists():
+                    from .workspace_protocol import restore_context_page
+
+                    restore_context_page(self.root, relative)
                 if path.is_symlink() or not path.resolve().is_relative_to(
                     self.root / "tool_logs/context-pages"
                 ):

@@ -5,8 +5,8 @@ from itertools import product
 
 import pytest
 
-from conjecture_solver.harness_ideas import Design, _design_value, _encoder, ideas_schema
 from conjecture_solver.research_service import ResearchService
+from conjecture_solver.scientific_ideas import Design, _design_value, _encoder, ideas_schema
 from tests.test_research_taste import demo, feedback, finish, register, search
 
 
@@ -355,11 +355,11 @@ def test_operator_search_receipts_bind_index_and_never_grant_worker_network(stud
     import httpx
 
     from conjecture_solver import literature
-    from conjecture_solver.harness_ideas import (
+    from conjecture_solver.scientific_ideas import (
         operator_literature_search,
         register_literature_receipt,
     )
-    from conjecture_solver.research_harness import transact
+    from conjecture_solver.scientific_state import transact
 
     calls = []
 

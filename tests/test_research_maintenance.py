@@ -1,7 +1,6 @@
 from conjecture_solver.research_continuation import steering, submit
-from conjecture_solver.research_harness import Journal
-from conjecture_solver.research_maintenance import migrate_steering, notices
 from conjecture_solver.research_service import ResearchService
+from conjecture_solver.scientific_state import Journal, migrate_steering, notices
 
 
 def test_engineering_migration_preserves_real_intervention_and_scientific_history(tmp_path):

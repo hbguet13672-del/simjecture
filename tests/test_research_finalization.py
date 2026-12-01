@@ -660,11 +660,17 @@ def test_cutoff_exposes_unanswered_directive_and_requires_new_frozen_packet(tmp_
 def test_exhausted_resume_preserves_unreviewed_handoff_without_agent(tmp_path, monkeypatch):
     supervisor = fixture(tmp_path, completion_policy="explore")
     s = supervisor.service
+    from conjecture_solver.workspace_protocol import context_page, restore_context_page
+
+    original = b"Full original tool result" * 400
+    page = context_page(s.work, original, ".txt")
     s.manifest["deadline"] = time.time() - 1
     put(s.root / "research.json", s.manifest)
     supervisor.state["deadline"] = s.manifest["deadline"]
     monkeypatch.setattr(supervisor, "launch", lambda *a, **kw: pytest.fail("Budget is exhausted"))
     assert supervisor.run() == 124
+    assert not (s.work / page).exists()
+    assert restore_context_page(s.work, page).read_bytes() == original
     status = s.status()
     assert status["exploration"]["delivery"]["status"] == "no_verified_evidence"
     assert not status["completed"] and not status["scientific_completed"]

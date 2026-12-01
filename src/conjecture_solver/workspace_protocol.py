@@ -310,3 +310,90 @@ def agent_type(*, native_tools=False, checkpoint=False, steering_dir=None):
             )
 
     return ProtocolAgent
+
+
+def history_archive(root, messages):
+    """Store each exact message once; manifests reference shared immutable messages."""
+    records = []
+    for message in messages:
+        raw = json.dumps(message, ensure_ascii=False).encode()
+        records.append(dict(path=context_page(root, raw, ".json"), bytes=len(raw),
+                            sha256=hashlib.sha256(raw).hexdigest()))
+    raw = json.dumps(dict(format="message_index_v1", messages=records),
+                     ensure_ascii=False).encode()
+    return dict(format="message_index_v1", path=context_page(root, raw, ".json"),
+                sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw),
+                messages=len(messages),
+                readback="read_file the index, then its message paths; follow next_offset",
+                authority="Exact original messages; historical interpretations remain unreviewed")
+
+
+def restore_context_page(root, relative):
+    """Restore a losslessly packed cache object at its original hash-bound path on demand."""
+    import re
+    import sqlite3
+    import zlib
+
+    root = Path(root).resolve()
+    relative = Path(relative).as_posix()
+    match = re.fullmatch(r"tool_logs/context-pages/([a-f0-9]{64})\.(?:json|txt)", relative)
+    if not match:
+        return None
+    dest = root / relative
+    if dest.exists():
+        return dest
+    archive = root / "tool_logs/context-cache.sqlite3"
+    if not archive.is_file():
+        return None
+    if archive.is_symlink() or dest.parent.is_symlink() or dest.parent.parent.is_symlink():
+        raise ValueError("Context cache must stay within the workspace")
+    with sqlite3.connect(archive.as_uri() + "?mode=ro", uri=True) as db:
+        row = db.execute("SELECT content FROM pages WHERE path=?", (relative,)).fetchone()
+    if row is None:
+        return None
+    raw = zlib.decompress(row[0])
+    if hashlib.sha256(raw).hexdigest() != match[1]:
+        raise ValueError("Packed context page identity mismatch")
+    actual = context_page(root, raw, dest.suffix)
+    if actual != relative:
+        raise ValueError("Packed context page path mismatch")
+    return dest
+
+
+def compact_context_pages(root):
+    """Pack cache bytes before removing redundant loose files; experiments are never touched."""
+    import re
+    import sqlite3
+    import zlib
+
+    root = Path(root).resolve()
+    directory = root / "tool_logs/context-pages"
+    archive = root / "tool_logs/context-cache.sqlite3"
+    if not directory.is_dir():
+        return dict(files=0, original_bytes=0, stored_bytes=0)
+    if directory.is_symlink() or directory.parent.is_symlink() or archive.is_symlink():
+        raise ValueError("Context cache must stay within the workspace")
+    count = before = 0
+    with sqlite3.connect(archive) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS pages (path TEXT PRIMARY KEY, content BLOB)")
+        for path in sorted(directory.iterdir()):
+            match = re.fullmatch(r"([a-f0-9]{64})\.(?:json|txt)", path.name)
+            if not match or path.is_symlink() or not path.is_file():
+                continue
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != match[1]:
+                raise ValueError("Context page changed; original retained")
+            relative = path.relative_to(root).as_posix()
+            packed = zlib.compress(raw, 6)
+            db.execute("INSERT OR REPLACE INTO pages VALUES (?,?)", (relative, packed))
+            db.commit()
+            saved = db.execute("SELECT content FROM pages WHERE path=?", (relative,)).fetchone()[0]
+            if zlib.decompress(saved) != raw:
+                raise ValueError("Cache archive verification failed; original retained")
+            # Commit and verify before unlinking, so interruption cannot lose a page.
+            if path.read_bytes() != raw:
+                raise ValueError("Context page changed during compaction; original retained")
+            path.unlink()
+            count += 1
+            before += len(raw)
+    return dict(files=count, original_bytes=before, stored_bytes=archive.stat().st_size)

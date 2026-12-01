@@ -2122,5 +2122,6 @@
   "monitor.artifactUnreviewedHelper": "Helper deliverable · not scientific approval",
   "monitor.artifactExperiment": "Experiment materials",
   "monitor.artifactRecord": "Operational record",
-  "monitor.artifactWorkFile": "Research working file"
+  "monitor.artifactWorkFile": "Research working file",
+  "monitor.exploreMode": "Autonomous exploration"
 }

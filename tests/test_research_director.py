@@ -110,7 +110,7 @@ def test_early_handoff_triggers_native_director_and_routes_verdict(tmp_path, mon
         monkeypatch.setattr(sup, "director_packet", lambda: current)
         config = service.taste_config().model_copy(update={"extensions": {"stagnation": "active"}})
         monkeypatch.setattr(service, "taste_config", lambda: config)
-        monkeypatch.setattr("conjecture_solver.research_harness.review_key", lambda _: "plateau")
+        monkeypatch.setattr("conjecture_solver.scientific_state.review_key", lambda _: "plateau")
         before = sup.state["director_count"]
         assert not sup.run_director() and sup.state["director_count"] == before
         assert sup.state["reviewed_frontier"] == "plateau"

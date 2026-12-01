@@ -213,8 +213,8 @@ class NotebookService:
         """Read immutable selected directions without triggering a checkpoint or a new plan."""
         if self.manifest.get("completion_policy") != "explore":
             return {}
-        from .autonomous_exploration import FAMILY
-        from .research_harness import Journal
+        from .scientific_exploration import FAMILY
+        from .scientific_state import Journal
 
         _, state = Journal(self, "active").snapshot(FAMILY)
         return {n["plan"]: n for n in state.get("directions", {}).values() if n.get("plan")}
@@ -547,7 +547,7 @@ class NotebookService:
         taste = self.taste_context(max_bytes=min(2400, max_bytes // 3))
         if taste is not None:
             brief["scientific_taste"] = taste
-        from .research_harness import safe_brief
+        from .scientific_state import safe_brief
 
         harness = safe_brief(self, max_bytes=min(3000, max_bytes // 3))
         if harness:

@@ -29,13 +29,13 @@ Zhao 等人的 ExpeL 在同一任务内比较成功与失败轨迹，在不同�
 
 ## ⑱ 实验运行、验证与回放
 
-`harness_evaluation.evaluate(plan,execute,review)` 接受冻结计划、独立执行适配器和盲审适配器。执行适配器在每臂每区组恢复初始状态，用受限执行器实际计量，返回原始观测、各资源用量、模型、revision、工具、预算、初态摘要、seed 和唯一运行收据。系统检查等预算、观测计量与重复，独立打乱评审次序，拒绝缺失配对、缺失量规项、超额、错误模型、重复审查及无原始依据的接受项。研究者可在仓库外按实验等级接入真人 Reviewer 或有真实权限的服务，验证每次运行的适配器身份。程序计算不能替代现场的执行权限隔离。
+`scientific_memory.evaluate(plan,execute,review)` 接受冻结计划、独立执行适配器和盲审适配器。执行适配器在每臂每区组恢复初始状态，用受限执行器实际计量，返回原始观测、各资源用量、模型、revision、工具、预算、初态摘要、seed 和唯一运行收据。系统检查等预算、观测计量与重复，独立打乱评审次序，拒绝缺失配对、缺失量规项、超额、错误模型、重复审查及无原始依据的接受项。研究者可在仓库外按实验等级接入真人 Reviewer 或有真实权限的服务，验证每次运行的适配器身份。程序计算不能替代现场的执行权限隔离。
 
 纯数值演示使用四个策略臂、六种不同长度、三次重复，共 72 次执行、288 次测量。被测对象使用 velocity Verlet 模拟，审查用椭圆积分的算术几何平均解析解。每个分区三种长度，展示用完整策略与基线的任务均值差为 +1，双侧符号翻转 p=0.25。可回放完整存档 `memory-evaluation-demo.json`。演示数据在代码中被禁止给真实科研记忆赋权。
 
 ```bash
-python -m conjecture_solver.harness_evaluation demo --out pendulum-demo.json
-python -m conjecture_solver.harness_evaluation verify pendulum-demo.json
+python -m conjecture_solver.scientific_memory demo --out pendulum-demo.json
+python -m conjecture_solver.scientific_memory verify pendulum-demo.json
 python development/harness/memory_pendulum_runner.py verify
 ```
 

@@ -136,7 +136,7 @@ class AutomaticJournal:
     def maintain_journal(self):
         sync_journal(self.service)
         if self.service.taste_config().extensions.get("context") == "active":
-            from .research_harness import Journal
+            from .scientific_state import Journal
 
             if Journal(self.service, "active").snapshot("workflow")[1].get("decisions"):
                 # ACE now consumes the same native outcomes. Keep deterministic receipts,

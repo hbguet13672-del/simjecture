@@ -8,7 +8,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from conjecture_solver.harness_progress import (
+from conjecture_solver.research_service import ResearchService
+from conjecture_solver.scientific_cognition import (
     cognition_checkpoint,
     cognition_command,
     cognition_schema,
@@ -16,8 +17,7 @@ from conjecture_solver.harness_progress import (
     director_frontier,
     helper_context,
 )
-from conjecture_solver.research_harness import SourceView
-from conjecture_solver.research_service import ResearchService
+from conjecture_solver.scientific_state import SourceView
 
 SPEC = importlib.util.spec_from_file_location(
     "cognitive_demo", Path(__file__).resolve().parents[1] / "demos/scientific_taste/demo.py"
@@ -440,8 +440,8 @@ def test_ideation_has_no_agent_fallback_and_honors_hard_stop(
     import json
 
     from conjecture_solver import workspace_agent as agent
-    from conjecture_solver.harness_ideation import run_no_tools
     from conjecture_solver.research_service import put
+    from conjecture_solver.scientific_ideas import run_no_tools
 
     s, jobs = _ideation_jobs(tmp_path)
     row = s._read("helper_tasks", jobs[1])

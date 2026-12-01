@@ -11,15 +11,15 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .agent_supervisor import AgentSupervisor, parse_judge_stream
-from .goal_exploration import GoalSynthesis
-from .goal_exploration import configuration as exploration_configuration
-from .harness_progress import Comparison
 from .research_development import development_guidance
 from .research_helpers import HelperAssignment, HelpReply
 from .research_limits import OperatingLimits, configure_limits, operating_limits
 from .research_registration import RegistrationTuning
 from .research_resources import StorageIncrease
 from .research_service import fingerprint, put
+from .scientific_cognition import Comparison
+from .scientific_exploration import GoalSynthesis
+from .scientific_exploration import configuration as exploration_configuration
 
 
 class TimeRequest(BaseModel):
@@ -165,8 +165,7 @@ class ResearchDirector:
 
     def director_packet(self):
         from .research_continuation import steering
-        from .research_maintenance import notices
-        from .research_harness import safe_brief, state_index
+        from .scientific_state import notices, safe_brief, state_index
 
         snapshot = self.service.status(compact=True)
         active = []
@@ -748,7 +747,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
             force = force or bool(handoff) or bool(needed and needed != previous)
         plateau_only = False
         if self.service.taste_config().extensions.get("stagnation") == "active":
-            from .research_harness import review_key
+            from .scientific_state import review_key
 
             alert = review_key(self.service)
             plateau_only = bool(not force and alert and alert != self.state.get("reviewed_frontier"))
@@ -870,9 +869,8 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                         "Handoff assessment must cite the current request, basis and evidence"
                     )
                 if exploration_configuration(self.service):
-                    from .autonomous_exploration import FAMILY
-                    from .goal_exploration import validate_goal_assessment
-                    from .research_harness import Journal
+                    from .scientific_exploration import FAMILY, validate_goal_assessment
+                    from .scientific_state import Journal
 
                     _, current_tree = Journal(self.service, "active").snapshot(FAMILY)
                     validate_goal_assessment(self.service, current_tree, assessment.model_dump())
@@ -889,7 +887,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 )
             # Compare before applying this decision's own report/cancellation actions.
             # Those host actions must not be mistaken for concurrent worker progress.
-            from .research_harness import state_index
+            from .scientific_state import state_index
 
             records_changed = (verdict["park_worker"] or verdict["decision"] == "finish") and any(
                 (
@@ -941,7 +939,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                     record["strategic_comparison_error"] = str(error)[:1000]
                 put(folder / (identifier + ".json"), record)
             if assessment:
-                from .autonomous_exploration import apply_handoff_assessment
+                from .scientific_exploration import apply_handoff_assessment
 
                 tree = apply_handoff_assessment(self.service, identifier, packet)
                 applied = (tree.get("handoff_request") or {}).get("assessment") or {}

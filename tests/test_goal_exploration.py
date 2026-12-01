@@ -9,9 +9,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from conjecture_solver.autonomous_exploration import apply_handoff_assessment
-from conjecture_solver.goal_exploration import FreeExplorationConfig, widening_limit
 from conjecture_solver.research_service import Lab, ResearchService, put
+from conjecture_solver.scientific_exploration import (
+    FreeExplorationConfig,
+    apply_handoff_assessment,
+    widening_limit,
+)
 from tests.test_autonomous_exploration import direction, handoff, host_decision, receipt
 from tests.test_research_taste import demo
 
@@ -160,8 +163,9 @@ def test_requires_macro_decomposition_scope_and_progressive_breadth(study):
         study.explore("propose", {"directions": [proposal("bad", hypothesis_ids=["invented"])]})
     study.explore("propose", {"directions": [proposal("decay")]})
     blocked = study.explore()
-    assert blocked["recommended"] is None
-    assert "Breadth validation" in blocked["ranking"][0]["reason"]
+    assert blocked["recommended"] == "decay"
+    assert blocked["ranking"][0]["eligible"]
+    assert blocked["ranking"][0]["breadth_preferred"]
     with pytest.raises(ValueError, match="active MCTS"):
         Lab(study.root).run("solver.py", args=["2"], outputs=["result.json"])
 
@@ -758,7 +762,7 @@ def test_final_report_review_requires_goal_synthesis_even_after_compute_cutoff(s
 
 
 def test_auto_discovery_surprise_matches_beta_belief_shift_rule():
-    from conjecture_solver.goal_exploration import surprisal
+    from conjecture_solver.scientific_exploration import surprisal
 
     unchanged_side = surprisal(
         [False, False, True, False, False], [False, False, True, True, False]
@@ -781,8 +785,10 @@ def test_current_director_can_choose_another_eligible_branch_without_changing_re
     tree = study.explore("tree")
     alternative = next(r["direction"] for r in tree["ranking"]
                        if r["eligible"] and r["direction"] != tree["recommended"])
-    with pytest.raises(ValueError, match="MCTS recommended"):
-        study.explore("select", {"direction": alternative, "reason": "A preference only"})
+    selected_by_worker = study.explore(
+        "select", {"direction": alternative, "reason": "Prefer the ready in-scope test"}
+    )
+    assert selected_by_worker["active"] == alternative
     (study.root / "director").mkdir(exist_ok=True)
     put(study.root / "director/director_fixture.json", dict(
         id="director_fixture", decision="replan", created_at=time.time(),
@@ -824,3 +830,30 @@ def test_selected_direction_allows_its_preregistered_numerical_controls_after_ch
     assert study._read("experiments", control["id"])["status"] == "succeeded"
     with pytest.raises(ValueError, match="immutable plan"):
         study.run("solver.py", args=["8"], outputs=["result.json"], stage="exploration")
+
+
+def test_original_quantity_distinguishes_direct_comparison_from_prerequisite(study):
+    study.explore("decompose", dict(
+        operation="initial", rationale="Keep the goal quantity explicit",
+        subproblems=[problem("spatial"), problem("limits")],
+        target_observables={"amplitude": {"unit": "1", "definition": "Normalized mode amplitude"}},
+    ))
+    direct = proposal("direct", contribution_kind="direct")
+    study.explore("propose", {"directions": [direct]})
+    proxy = proposal("proxy", contribution_kind="direct",
+                     mechanism="A calibrated field is needed as input to the evolution solver",
+                     observable="Field calibration residual",
+                     test="Calibrate the field from the stored reference field map",
+                     metrics={"proxy": ["field.json", "x"]},
+                     measurement_definitions={
+                         "proxy": {"unit": "Pa", "definition": "Magnetic pressure"}
+                     },
+                     predictions=[], resolution=None)
+    with pytest.raises(ValueError, match="declared target observable"):
+        study.explore("propose", {"directions": [proxy]})
+    proxy.update(contribution_kind="prerequisite")
+    with pytest.raises(ValueError, match="subsequent test"):
+        study.explore("propose", {"directions": [proxy]})
+    proxy["bridge_test"] = "Use the measured field in the matched amplitude evolution next"
+    study.explore("propose", {"directions": [proxy]})
+    assert "proxy" in study.explore()["free_exploration"]["assignments"]

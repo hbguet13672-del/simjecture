@@ -182,9 +182,15 @@ class SimjectureWebApplication:
         allow_mutations: bool = True,
         default_engine: ReasoningEngine = "native",
     ) -> None:
-        roots = scan_roots or (Path.cwd() / "artifacts", Path.cwd() / "demos")
-        self.registry = CampaignRegistry(initial_run=initial_run, scan_roots=roots)
         self.runs_root = Path(runs_root).expanduser().resolve()
+        roots = scan_roots
+        if not roots:
+            # A custom workspace owns its run discovery; unrelated launch directories
+            # must not make its settings/bootstrap scan the caller's research archive.
+            roots = (self.runs_root,)
+            if self.runs_root == (Path.cwd() / "artifacts").resolve():
+                roots += (Path.cwd() / "demos",)
+        self.registry = CampaignRegistry(initial_run=initial_run, scan_roots=roots)
         self.allow_mutations = allow_mutations
         if default_engine != "native":
             raise ValueError("DSH has been removed; use the minimal research workflow")
@@ -381,7 +387,7 @@ class SimjectureWebApplication:
 
                 service = ResearchService(root)
                 if service.manifest.get("completion_policy") == "explore":
-                    from ..autonomous_exploration import exploration_tree
+                    from ..scientific_exploration import exploration_tree
 
                     exploration = exploration_tree(service)
                     # The countdown alone does not change the study's scientific state.

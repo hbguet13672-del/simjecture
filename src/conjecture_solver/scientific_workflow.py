@@ -1,13 +1,7 @@
-"""Event-driven use of the existing scientific algorithms by the native Worker.
-
-There is one research decision stream. This adapter performs source extraction,
-portfolio generation and memory curation with the configured strong Worker model.
-It neither changes scientific acceptance nor starts evaluation campaigns.
-"""
+"""Native research orchestration with one current experiment and event-driven supporting work."""
 
 from __future__ import annotations
 
-import hashlib
 import json
 import time
 from datetime import UTC
@@ -16,15 +10,24 @@ from typing import Literal
 
 from pydantic import Field
 
-from .autonomous_exploration import Direction
-from .goal_exploration import ScientificAssessment
-from .harness_context import Curation, Reflection, Trace
-from .harness_ideas import Paper, Rank, RepairSpec
-from .harness_memory import Completion, Operation
-from .harness_progress import Comparison
-from .harness_science import Contribution, ScientificInputs, current_conditions, source_text
-from .research_experiment_search import Control, Mechanism, Score
-from .research_issues import Identifier, IssueChange, ScientificIssue, TasteModel, Text
+from .scientific_cognition import Comparison, Curation, Reflection, Trace
+from .scientific_contracts import (
+    Contribution,
+    Control,
+    Identifier,
+    IssueChange,
+    Mechanism,
+    ScientificInputs,
+    ScientificIssue,
+    Score,
+    TasteModel,
+    Text,
+    current_conditions,
+    source_text,
+)
+from .scientific_exploration import Direction, ScientificAssessment
+from .scientific_ideas import Paper, Rank, RepairSpec
+from .scientific_memory import Completion, Operation
 
 SOURCE_INPUT_PAGE_CHARS = 6000
 
@@ -141,16 +144,16 @@ class GoalEvidenceReunion(FullEvidenceReunion):
 
 
 def _key(obj):
-    from .research_harness import digest
+    from .scientific_state import digest
 
     return digest(obj)
 
 
 def bind_search_receipt(service, record):
     """Only host-produced native search records enter SciMON, never a Worker receipt dict."""
-    from .harness_ideas import register_literature_receipt
     from .literature import LiteratureSearchRecord
-    from .research_harness import transact
+    from .scientific_ideas import register_literature_receipt
+    from .scientific_state import transact
 
     if service.taste_config().extensions.get("novelty") != "active":
         return
@@ -234,7 +237,7 @@ class ScientificWorkflow:
         return cls(service, ask, deadline, emit)
 
     def _state(self):
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         return Journal(self.service, "active").snapshot("workflow")[1]
 
@@ -255,7 +258,7 @@ class ScientificWorkflow:
         return dict(tree, nodes=nodes)
 
     def _save(self, operation, inputs, update):
-        from .research_harness import transact
+        from .scientific_state import transact
 
         return transact(self.service, "active", "workflow", operation, inputs, update)["data"]
 
@@ -292,7 +295,7 @@ class ScientificWorkflow:
             name = path.resolve().relative_to(self.service.work.resolve()).as_posix()
         except ValueError:
             return
-        from .harness_science import derived_helper_sources
+        from .scientific_contracts import derived_helper_sources
 
         if name in derived_helper_sources(self.service, [name]):
             return
@@ -313,7 +316,8 @@ class ScientificWorkflow:
         if name not in self.sources:
             self.sources.add(name)
             self._save(
-                "source.observed", {"source": name},
+                "source.observed",
+                {"source": name},
                 lambda store: store.setdefault("observed_sources", {}).update({name: True}),
             )
 
@@ -336,7 +340,7 @@ class ScientificWorkflow:
         # serial extraction of the growing download directory before any help/run.
         if self.service.manifest.get("operator_protocol"):
             self.sources.add("operator_protocol")
-        from .harness_science import derived_helper_sources
+        from .scientific_contracts import derived_helper_sources
 
         derived = derived_helper_sources(self.service, self.sources)
         processed = 0
@@ -404,7 +408,7 @@ class ScientificWorkflow:
 
     def _literature(self, query):
         from .literature import record_search
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         if "novelty" not in self.modules:
             return []
@@ -506,7 +510,7 @@ class ScientificWorkflow:
         from datetime import datetime
 
         session = "novelty_" + _key([requested, sorted(p["id"] for p in papers)])[:24]
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         saved = Journal(self.service, "active").snapshot("ideas")[1].get("scimon_sessions", {})
         if session not in saved:
@@ -547,7 +551,7 @@ class ScientificWorkflow:
         if not inspiration or design.direction.repair_case:
             return design
         session = inspiration["session"]
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         state = Journal(self.service, "active").snapshot("ideas")[1]["scimon_sessions"][session]
         # Each alternative has its own immutable retrieve/compare/update history.
@@ -645,28 +649,13 @@ class ScientificWorkflow:
             result = None
         raise TimeoutError("Novelty optimization retained its partial journal at the deadline")
 
-    def _prepare_selection_inputs(self, requested_id):
-        # A retry of the same prospective decision is not a new occasion to
-        # serially extract another source page before retrying the failed step.
-        if requested_id in self._state().get("selection_inputs_prepared", {}):
-            return
-        self.prepare_inputs(max_pages=1)
-        self._save(
-            "selection.inputs_prepared", {"direction": requested_id},
-            lambda s: s.setdefault("selection_inputs_prepared", {}).update({requested_id: True}),
-        )
-
-    def prepare_selection(self, requested_id):
+    def prepare_selection(self, requested_id, *, novelty=False):
         tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
         if requested.get("plan"):
             return None
         if not self.config.search or self.config.mode != "active":
-            self._prepare_selection_inputs(requested_id)
-            self.settle()
-            if self._state().get("outcomes"):
-                self.compare_strategy()
-            return self._prepare_standalone_idea(requested)
+            return self._prepare_standalone_idea(requested) if novelty else None
         if self.config.ledger and "scientific_goal" not in self.service._taste_load()["issues"]:
             self.service.taste(
                 "issue",
@@ -698,16 +687,11 @@ class ScientificWorkflow:
         if previous:
             self._predictive_design(previous["search_id"], previous["candidates"])
             return previous
-        # A new decision incrementally updates its source index. Selecting an
-        # already frozen portfolio/plan must not wait for another full document
-        # extraction. Full raw-view preparation remains available before help.
-        self._prepare_selection_inputs(requested_id)
-        self.settle()
-        if self._state().get("outcomes"):
-            self.compare_strategy()
+        # Source extraction and outcome reflection have separate event triggers;
+        # they are not prerequisites to preparing an otherwise ready experiment.
         tree = self._research_tree(self.service.explore("tree"))
         requested = next(n for n in tree["nodes"] if n["id"] == requested_id)
-        inspiration = self._inspiration(requested)
+        inspiration = self._inspiration(requested) if novelty else None
         macro = self._macro_contract(tree, requested)
         data = dict(
             goal=self.service.manifest["hypothesis"],
@@ -721,7 +705,7 @@ class ScientificWorkflow:
             memories=self.recall(requested["question"]),
             macro_contract=macro,
         )
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         if "reactivation" in self.modules:
             data["reactivated_ideas"] = list(
@@ -732,21 +716,25 @@ class ScientificWorkflow:
             )
         bundle_type = MacroPortfolio if macro else Portfolio
         source_names = set(self._state().get("observed_sources", {}))
-        from .harness_science import derived_helper_sources
+        from .scientific_contracts import derived_helper_sources
 
         # A copied status/Director snapshot can change on every retry without
         # changing scientific source evidence. It cannot invalidate a proposal.
         source_names -= derived_helper_sources(self.service, source_names)
         if self.service.manifest.get("operator_protocol"):
             source_names.add("operator_protocol")
-        basis = _key([
-            {k: requested[k] for k in (
-                "id", "question", "mechanism", "test", "observable", "parent"
-            )},
-            {k: macro[k] for k in ("problem", "revision")} if macro else None,
-            self.service._all("experiments"), self.service._all("reviews"),
-            {name: _key(source_text(self.service, name)) for name in sorted(source_names)},
-        ])
+        basis = _key(
+            [
+                {
+                    k: requested[k]
+                    for k in ("id", "question", "mechanism", "test", "observable", "parent")
+                },
+                {k: macro[k] for k in ("problem", "revision")} if macro else None,
+                self.service._all("experiments"),
+                self.service._all("reviews"),
+                {name: _key(source_text(self.service, name)) for name in sorted(source_names)},
+            ]
+        )
         draft = self._state().get("portfolio_drafts", {}).get(requested_id)
         if draft and draft["basis"] == basis:
             bundle = bundle_type.model_validate(draft["result"])
@@ -783,10 +771,16 @@ class ScientificWorkflow:
                 data,
             )
             self._save(
-                "decision.portfolio_draft", {"direction": requested_id, "basis": basis},
-                lambda store: store.setdefault("portfolio_drafts", {}).update({requested_id: dict(
-                    basis=basis, result=bundle.model_dump(mode="json"),
-                )}),
+                "decision.portfolio_draft",
+                {"direction": requested_id, "basis": basis},
+                lambda store: store.setdefault("portfolio_drafts", {}).update(
+                    {
+                        requested_id: dict(
+                            basis=basis,
+                            result=bundle.model_dump(mode="json"),
+                        )
+                    }
+                ),
             )
         target_design = next(d for d in bundle.designs if d.direction.id == requested_id)
         for field in ("question", "mechanism", "test", "observable", "parent"):
@@ -832,7 +826,7 @@ class ScientificWorkflow:
                 )
             revised_ids[original_id] = revised.direction.id
             designs.append(revised)
-        from .research_harness import transact
+        from .scientific_state import transact
 
         def enrich(state):
             node = state["directions"][requested_id]
@@ -952,7 +946,9 @@ class ScientificWorkflow:
         if macro:
             result["macro_revision"] = macro["revision"]
             result["host_recommended"] = self.service.explore("tree")["recommended"]
-            result["selection_authority"] = "Use the current goal-search MCTS recommendation"
+            result["selection_authority"] = (
+                "Worker chooses an eligible in-scope test; MCTS supplies scheduling advice"
+            )
         self._predictive_design(search_id, result["candidates"])
         self._save(
             "decision.portfolio",
@@ -972,7 +968,7 @@ class ScientificWorkflow:
         free = tree.get("free_exploration")
         if not free:
             return None
-        from .goal_exploration import FreeExplorationConfig, widening_limit
+        from .scientific_exploration import FreeExplorationConfig, widening_limit
 
         decomposition = free["decomposition"]
         problem_id = free["assignments"].get(requested["id"], requested.get("subproblem"))
@@ -1162,8 +1158,14 @@ class ScientificWorkflow:
         did = "decision_" + _key(node["plan"])[:24]
         # Portfolio membership is not a selection. Bind the decision to the
         # search that actually selected this immutable plan, including retries.
-        search = next((r for r in self.service._taste_load()["searches"].values()
-                       if r.get("selected") and r.get("plan") == node["plan"]), None)
+        search = next(
+            (
+                r
+                for r in self.service._taste_load()["searches"].values()
+                if r.get("selected") and r.get("plan") == node["plan"]
+            ),
+            None,
+        )
         options = (
             {c["candidate_id"]: c["operation"] for c in search["candidates"]}
             if search
@@ -1238,8 +1240,8 @@ class ScientificWorkflow:
             self.busy = False
 
     def _settle_decision(self, did, choice, rows):
-        from .research_harness import Journal
         from .research_journal import result_excerpt
+        from .scientific_state import Journal
 
         tree = self._research_tree(self.service.explore("tree"))
         node = next(n for n in tree["nodes"] if n["id"] == choice["direction"])
@@ -1252,10 +1254,15 @@ class ScientificWorkflow:
             self._save(
                 "decision.feedback_unavailable",
                 {"decision": did, "search": search["search_id"], "plan": choice["plan"]},
-                lambda s: s.setdefault("feedback_unavailable", {}).update({did: dict(
-                    search=search["search_id"], plan=choice["plan"],
-                    reason="No prospective ledger selection bound to this executed plan",
-                )}),
+                lambda s: s.setdefault("feedback_unavailable", {}).update(
+                    {
+                        did: dict(
+                            search=search["search_id"],
+                            plan=choice["plan"],
+                            reason="No prospective ledger selection bound to this executed plan",
+                        )
+                    }
+                ),
             )
             search = None
         for receipt in rows:
@@ -1489,8 +1496,8 @@ class ScientificWorkflow:
             self._automatic_memory()
 
     def _curate(self, curation):
-        from .harness_context import Embedding
-        from .harness_ideas import _encoder
+        from .scientific_cognition import Embedding
+        from .scientific_ideas import _encoder
 
         entries = [e for e in curation.edits if e.operation in {"add", "revise"}]
         if entries:
@@ -1548,7 +1555,8 @@ class ScientificWorkflow:
                 )
             macro_tree = (
                 self._research_tree(self.service.explore("tree"))
-                if self.service.manifest.get("free_exploration") else None
+                if self.service.manifest.get("free_exploration")
+                else None
             )
             verdict = self._request(
                 "Reunite independent ideation using the restored full scientific evidence. "
@@ -1603,8 +1611,13 @@ class ScientificWorkflow:
                 # A suggestion that cannot enter the tree must not poison every
                 # later select/run action or spend another paid review on each retry.
                 admission = dict(
-                    status="deferred", directions=[], reason=str(error),
-                    next_action="Bind a fresh in-scope proposal or ask the Director to reframe; continue valid existing branches.",
+                    status="deferred",
+                    directions=[],
+                    reason=str(error),
+                    next_action=(
+                        "Bind a fresh in-scope proposal or ask the Director to reframe; "
+                        "continue valid existing branches."
+                    ),
                 )
                 self.emit("scientific_workflow_deferred", phase="ideation_admission", **admission)
         frozen_verdict = dict(verdict.model_dump(mode="json"), admission=admission)
@@ -1618,7 +1631,7 @@ class ScientificWorkflow:
         )
 
     def _automatic_memory(self):
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         if not self.modules.intersection({"experience", "reactivation", "value_feedback", "oed"}):
             return
@@ -1636,7 +1649,7 @@ class ScientificWorkflow:
             self._save("conditions.changed", current, lambda s: s.update(conditions=current))
         memory = Journal(self.service, "active").snapshot("memory")[1]
         if "experience" in self.modules:
-            from .harness_memory import Completion, Experience, _verdict, refresh_verdicts
+            from .scientific_memory import Completion, Experience, _verdict, refresh_verdicts
 
             for eid, row in memory.get("experiences", {}).items():
                 if row["outcome"] != "pending":
@@ -1671,7 +1684,7 @@ class ScientificWorkflow:
                                 }
                             },
                         )
-            from .research_harness import transact
+            from .scientific_state import transact
 
             transact(
                 self.service,
@@ -1748,7 +1761,7 @@ class ScientificWorkflow:
         )
 
     def _extract_available_experiences(self):
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         memory = Journal(self.service, "active").snapshot("memory")[1]
         batches = self._extension("experience", "batches", {})["batches"]
@@ -1776,7 +1789,7 @@ class ScientificWorkflow:
     def compare_strategy(self):
         if "strategy" not in self.modules:
             return
-        from .research_harness import Journal
+        from .scientific_state import Journal
 
         self.service.taste_checkpoint()
         cognitive = (
@@ -1817,24 +1830,13 @@ class ScientificWorkflow:
         )
 
     def before_action(self, action, inputs):
-        if action == "select":
-            tree = self.service.explore("tree")
-            chosen = inputs.get("direction") or tree.get("recommended")
-            if chosen:
-                if self.service.manifest.get("free_exploration"):
-                    from . import goal_exploration
-                    from .autonomous_exploration import Select
-                    from .research_harness import Journal
+        """Only an explicit major-decision request invokes scientific planning models."""
+        if action != "prepare":
+            return None
+        from .scientific_contracts import PrepareDecision
 
-                    state = Journal(self.service, "active").snapshot("autonomous_exploration")[1]
-                    goal_exploration.before_select(
-                        self.service, state, Select.model_validate(inputs), tree["ranking"]
-                    )
-                return self.prepare_selection(chosen)
-        if action in {"reflect", "deliver"}:
-            self.settle()
-            self.compare_strategy()
-        return None
+        request = PrepareDecision.model_validate(inputs)
+        return self.prepare_selection(request.direction, novelty=request.novelty)
 
     def after_action(self, action, result, inputs):
         if action == "select":
@@ -1849,8 +1851,8 @@ class ScientificWorkflow:
         """Rebase model-visible history on a scientific stage change; retain archives on disk."""
         if "visibility" not in self.modules:
             return request
-        from .harness_progress import context_projection
-        from .research_harness import Journal, SourceView
+        from .scientific_cognition import context_projection
+        from .scientific_state import Journal, SourceView
 
         store = Journal(self.service, "active").snapshot("cognition")[1]
         stage = store.get("cognitive_state", {}).get("stage", "mechanism_exploration")
@@ -1893,14 +1895,18 @@ class ScientificWorkflow:
         # ACE's structured state remains the durable context. Keep a bounded
         # window of complete recent call/result groups, with exact older text
         # retrievable from its archive, rather than growing one stage forever.
-        groups = [i for i in range(start, len(messages))
-                  if messages[i].get("role") == "assistant" and messages[i].get("tool_calls")]
-        while (len(groups) > 2 and len(json.dumps(
-            messages[start:], ensure_ascii=False
-        ).encode()) > 64000):
+        groups = [
+            i
+            for i in range(start, len(messages))
+            if messages[i].get("role") == "assistant" and messages[i].get("tool_calls")
+        ]
+        while (
+            len(groups) > 2
+            and len(json.dumps(messages[start:], ensure_ascii=False).encode()) > 64000
+        ):
             groups.pop(0)
             start = groups[0]
-        from .research_maintenance import notices
+        from .scientific_state import notices
 
         maintenance = notices(self.service.root)[-6:]
         maintenance_revision = _key(maintenance)
@@ -1918,16 +1924,9 @@ class ScientificWorkflow:
         tail = messages[start:]
         archive = None
         if start:
-            from .workspace_protocol import context_page
+            from .workspace_protocol import history_archive
 
-            raw = json.dumps(messages[:start], ensure_ascii=False).encode()
-            archive = dict(
-                path=context_page(self.service.work, raw, ".json"),
-                sha256=hashlib.sha256(raw).hexdigest(),
-                bytes=len(raw), messages=start,
-                readback="read_file with path/offset/max_bytes; follow next_offset",
-                authority="Exact previous context; unreviewed interpretations stay unreviewed",
-            )
+            archive = history_archive(self.service.work, messages[:start])
         director = [
             {k: r.get(k) for k in ("id", "decision", "next_action", "stop_experiments")}
             for r in sorted(self.service._all("director"), key=lambda r: r.get("created_at", 0))[
@@ -1955,7 +1954,7 @@ class ScientificWorkflow:
             finalization_policy=self.service.manifest.get("finalization_policy"),
         )
         if self.service.manifest.get("free_exploration"):
-            from .goal_exploration import worker_guidance
+            from .scientific_exploration import worker_guidance
 
             tree = self.service.explore("tree")
             continuity["recent_actual_measurements"] = self.service.measurement_context()

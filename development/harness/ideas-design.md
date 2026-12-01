@@ -15,7 +15,7 @@ Hainy 等的 2022 年论文 *Optimal Bayesian design for model discrimination vi
 在研究的对应模式启用 novelty。操作员给出可公开发送的文献查询，宿主复用项目已有的 PublicLiteratureSearchClient，从 OpenAlex、Crossref 和 DuckDuckGo 取得带时间、查询、来源和各提供方状态的原生回执。Worker 的 search_sources 只按查询读同模式已冻结回执。没有相应回执时得到 awaiting_operator_search，亦可直接导入本地策展文献。操作员调用示例：
 
 ```bash
-python -m conjecture_solver.research_harness --root "$STUDY" --mode active \
+python -m conjecture_solver.scientific_state --root "$STUDY" --mode active \
   --search-literature "SciMON Scientific Inspiration Machines Optimized for Novelty" --max-results 5
 ```
 

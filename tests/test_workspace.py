@@ -1107,6 +1107,11 @@ def test_simulation_tool_can_select_inputs_in_large_projects(tmp_path):
 def test_registered_tool_can_be_checked_from_catalogue(tmp_path, monkeypatch):
     import conjecture_solver.web.workspace as module
 
+    # The fixture exercises its own capability, independent of host-installed variants.
+    monkeypatch.setattr(
+        "conjecture_solver.deployment.resolve_project_root", lambda explicit=None: tmp_path
+    )
+
     workspace = Workspace(tmp_path / ".workspace")
     descriptors = tmp_path / "capabilities"
     descriptors.mkdir()

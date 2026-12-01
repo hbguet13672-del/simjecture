@@ -33,7 +33,7 @@ REVIEW_TOOL = "examine_scientific_advice"
 
 def check_resolution(advice):
     """Check an explicit proposal's own numbers; leave free-form prose unparsed."""
-    from .autonomous_exploration import Resolution
+    from .scientific_exploration import Resolution
 
     start = advice.find("{")
     if start < 0:

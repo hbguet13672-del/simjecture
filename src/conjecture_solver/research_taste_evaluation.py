@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import Field
 
-from .research_issues import Identifier, TasteModel, Text
+from .scientific_contracts import Identifier, TasteModel, Text
 
 
 class ExperimentEvaluation(TasteModel):

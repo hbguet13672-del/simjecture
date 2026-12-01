@@ -6,17 +6,24 @@ import time
 
 import pytest
 
-from conjecture_solver.autonomous_exploration import (
+from conjecture_solver.research_continuation import deliver, steering
+from conjecture_solver.research_service import put
+from conjecture_solver.scientific_exploration import (
     apply_handoff_assessment,
     exploration_checkpoint,
 )
-from conjecture_solver.research_continuation import deliver, steering
-from conjecture_solver.research_service import put
 from conjecture_solver.web.application import SimjectureWebApplication
 from conjecture_solver.web.server import create_server
 from conjecture_solver.web.workspace import load
-from tests.test_autonomous_exploration import direction, handoff, host_decision, invoke, receipt
-from tests.test_autonomous_exploration import select_actionable_test, study as exploration_study
+from tests.test_autonomous_exploration import (
+    direction,
+    handoff,
+    host_decision,
+    invoke,
+    receipt,
+    select_actionable_test,
+)
+from tests.test_autonomous_exploration import study as exploration_study
 
 
 @pytest.fixture
@@ -507,7 +514,8 @@ def test_handoff_display_preserves_cutoff_worker_and_legacy_provenance(
     site, ui, study, monkeypatch, route
 ):
     from types import SimpleNamespace
-    import conjecture_solver.autonomous_exploration as engine
+
+    import conjecture_solver.scientific_exploration as engine
 
     base, app, _, _ = site
     page, expect = ui

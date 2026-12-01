@@ -770,3 +770,15 @@ def test_native_declared_outputs_survive_earlier_solver_build_file_volume(tmp_pa
     assert artifacts["experiments/exp_first/workspace/measurement.json"]["preview"] == "text"
     assert artifacts["experiments/exp_later/workspace/measurement.json"]["preview_text"]
     assert not any("private_build" in name for name in artifacts)
+
+
+def test_custom_runs_root_does_not_scan_unrelated_research_archives(tmp_path, monkeypatch):
+    from conjecture_solver.web.application import SimjectureWebApplication
+
+    monkeypatch.chdir(tmp_path)
+    custom = tmp_path / "isolated-workspace"
+    app = SimjectureWebApplication(runs_root=custom)
+    assert app.registry.scan_roots == (custom.resolve(),)
+    assert app.bootstrap()["campaigns"] == []
+    default = SimjectureWebApplication()
+    assert default.registry.scan_roots == (tmp_path / "artifacts", tmp_path / "demos")

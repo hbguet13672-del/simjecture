@@ -88,7 +88,7 @@ def trace_summary(path):
 
 
 def durable_signature(service):
-    from .research_harness import state_index
+    from .scientific_state import state_index
 
     snapshot = service.status(compact=True)
     # Output-size/time changes and noisy model narration are not scientific progress.

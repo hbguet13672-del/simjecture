@@ -129,7 +129,7 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
     assert restarted.measurement_context() == [
         {"experiment": receipt["id"], "stage": "exploration", "values": {"mean_mm": 1}}
     ]
-    from conjecture_solver.harness_progress import _knowledge_state
+    from conjecture_solver.scientific_cognition import _knowledge_state
     state = _knowledge_state(restarted, {})
     observed, = state["observations"].values()
     assert observed["value"] == 1 and observed["qualification"] == "diagnostic"
@@ -184,7 +184,8 @@ def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
 
 @pytest.mark.parametrize("search_first", [True, False])
 def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_path, search_first):
-    from conjecture_solver.harness_progress import _knowledge_state
+    from conjecture_solver.scientific_cognition import _knowledge_state
+
     from .test_autonomous_exploration import direction
     from .test_research_taste import demo, feedback, finish, register, search
 
@@ -224,7 +225,7 @@ def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_p
     restarted = ResearchService(tmp_path)
     store = {}
     state = _knowledge_state(restarted, store)
-    from conjecture_solver.harness_progress import director_frontier
+    from conjecture_solver.scientific_cognition import director_frontier
     director = director_frontier(restarted, store, {"progress"})
     assert director["observation_count"] == director["prediction_splits"] == 1
     assert director["observations"][0]["value"] == pytest.approx(0.725892638682465)

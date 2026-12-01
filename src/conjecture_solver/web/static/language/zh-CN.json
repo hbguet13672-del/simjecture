@@ -2122,5 +2122,6 @@
   "monitor.artifactUnreviewedHelper": "助手交付 · 不等于科学接受",
   "monitor.artifactExperiment": "实验材料",
   "monitor.artifactRecord": "运行记录",
-  "monitor.artifactWorkFile": "研究工作文件"
+  "monitor.artifactWorkFile": "研究工作文件",
+  "monitor.exploreMode": "自主探索"
 }

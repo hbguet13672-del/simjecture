@@ -1,4 +1,4 @@
-"""Local decision support. Each mode has its own transactional, restartable journal."""
+"""Transactional scientific state and attributed engineering maintenance."""
 
 from __future__ import annotations
 
@@ -6,10 +6,12 @@ import argparse
 import hashlib
 import json
 import sqlite3
+import time
 from contextlib import closing
 from pathlib import Path
 
-from .harness_protocol import (
+from .research_taste import MODELS, TasteService
+from .scientific_contracts import (
     COGNITION,
     ExtensionCommand,
     RecordRequest,
@@ -17,7 +19,8 @@ from .harness_protocol import (
     enabled,
     implementation,
 )
-from .research_taste import MODELS, TasteService
+
+# Harness
 
 
 def encode(value):
@@ -187,7 +190,9 @@ def transact(service, lane, family, operation, inputs, callback, key=None, expec
             frozen = data["checkpoint"]
             for kind in ("experiments", "reviews"):
                 if frozen["prior_" + kind] != sorted(row["id"] for row in service._all(kind)):
-                    raise ValueError("Study receipts changed before the prospective choice was frozen")
+                    raise ValueError(
+                        "Study receipts changed before the prospective choice was frozen"
+                    )
         if operation == "oed.rank":
             source = SourceView(service, lane)
             legacy = source._taste_load()
@@ -269,7 +274,11 @@ def exchange_record(service, lane, payload):
         elif kind in {"observation", "knowledge", "decision"}:
             family = "workflow" if kind == "decision" else "cognition"
             revision, store = Journal(service, lane).snapshot(family)
-            field = {"observation": "scientific_inputs", "knowledge": "knowledge_contributions", "decision": "decisions"}[kind]
+            field = {
+                "observation": "scientific_inputs",
+                "knowledge": "knowledge_contributions",
+                "decision": "decisions",
+            }[kind]
             row = store.get(field, {}).get(identity)
         else:
             raise ValueError(f"Record kind unavailable in {lane}: {kind}")
@@ -289,12 +298,12 @@ def exchange_record(service, lane, payload):
 
 
 def checkpoint(service, lane="active"):
-    from .harness_harvest import memory_checkpoint
+    from .scientific_memory import memory_checkpoint
 
     modules = COGNITION.intersection(enabled(service, lane))
     if not modules:
         return memory_checkpoint(service, lane)
-    from .harness_progress import cognition_checkpoint
+    from .scientific_cognition import cognition_checkpoint
 
     source = SourceView(service, lane)
 
@@ -314,7 +323,7 @@ def brief(service, *, director=False, max_bytes=2500):
         return {}
     body = dict(modules=modules, protocol_version=1)
     if COGNITION.intersection(modules):
-        from .harness_progress import context_projection, director_frontier
+        from .scientific_cognition import context_projection, director_frontier
 
         _, store = Journal(service, "active").snapshot("cognition")
         view = context_projection(
@@ -332,7 +341,11 @@ def brief(service, *, director=False, max_bytes=2500):
             body["director_review_key"] = store["host_review_key"]
     if {"experience", "reactivation"}.intersection(modules):
         memory = Journal(service, "active").snapshot("memory")[1]
-        pending = [r for r in memory.get("reactivations", {}).values() if r.get("status") == "eligible_for_retest"]
+        pending = [
+            r
+            for r in memory.get("reactivations", {}).values()
+            if r.get("status") == "eligible_for_retest"
+        ]
         if pending:
             body["reactivated_ideas"] = pending[-4:]
     return body
@@ -347,7 +360,7 @@ def safe_brief(service, *, director=False, max_bytes=2500):
             body["retrieve"] = "lab.taste('extension_schema')"
         return body
     except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as error:
-        service.taste_error("harness_context", error)
+        service.taste_error("scientific_cognition", error)
         return {}
 
 
@@ -425,8 +438,7 @@ def guidance(config, *, director):
             "bounded experiences from their outcomes."
         ),
         "reactivation": (
-            "Recheck conditions and observable capabilities when an earlier idea becomes "
-            "testable."
+            "Recheck conditions and observable capabilities when an earlier idea becomes testable."
         ),
         "value_feedback": (
             "Update retrieval utility only from an independently reviewed, matched registered "
@@ -526,7 +538,7 @@ def main():
     elif args.checkpoint:
         result = checkpoint(service, args.mode)
     elif args.register_evaluation:
-        from .harness_memory import register_evaluation
+        from .scientific_memory import register_evaluation
 
         if not {"value_feedback", "evaluation"}.intersection(enabled(service, args.mode)):
             raise ValueError("Enable evaluation or value_feedback before registering a report")
@@ -542,7 +554,7 @@ def main():
             expected_revision=args.expected_revision,
         )
     elif args.search_literature is not None:
-        from .harness_ideas import operator_literature_search, register_literature_receipt
+        from .scientific_ideas import operator_literature_search, register_literature_receipt
 
         if "novelty" not in enabled(service, args.mode):
             raise ValueError("Enable novelty in this mode before acquiring a corpus")
@@ -559,6 +571,67 @@ def main():
     else:
         result = catalog(service, args.mode, None if args.schema == "*" else args.schema)
     print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+# Maintenance
+
+
+def notices(root):
+    rows = []
+    for path in (Path(root) / "engineering_maintenance/messages").glob("*.json"):
+        try:
+            row = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        if isinstance(row, dict):
+            rows.append(row)
+    return sorted(rows, key=lambda row: (row.get("created_at", 0), row.get("id", "")))
+
+
+def migrated_steering_ids(root):
+    return {row["original_steering_id"] for row in notices(root) if row.get("original_steering_id")}
+
+
+def migrate_steering(root, identifiers):
+    """Reclassify specified engineering messages; preserve original bytes and provenance."""
+    from .research_service import ResearchService, put
+
+    service = ResearchService(root)
+    migrated = []
+    with service.lock():
+        directory = service.root / "engineering_maintenance"
+        (directory / "messages").mkdir(parents=True, exist_ok=True)
+        (directory / "original_steering").mkdir(exist_ok=True)
+        for identifier in identifiers:
+            if not identifier.startswith("steer_") or Path(identifier).name != identifier:
+                raise ValueError("Choose an existing steering identifier")
+            source = service.root / "operator_steering/messages" / (identifier + ".json")
+            destination = directory / "original_steering" / source.name
+            if not source.exists():
+                if destination.exists():
+                    continue
+                raise ValueError("Unknown steering message")
+            original = json.loads(source.read_text())
+            put(
+                directory / "messages" / source.name,
+                dict(
+                    id="maintenance_" + identifier.removeprefix("steer_"),
+                    original_steering_id=identifier,
+                    created_at=original["created_at"],
+                    reclassified_at=time.time(),
+                    author="codex_engineering",
+                    kind="engineering_maintenance",
+                    message=original["message"],
+                    scope=(
+                        "Engineering/configuration information only; not a human scientific "
+                        "intervention, evidence, or authority to change scientific criteria."
+                    ),
+                    original_record="engineering_maintenance/original_steering/" + source.name,
+                ),
+            )
+            source.replace(destination)
+            migrated.append(identifier)
+    return migrated
 
 
 if __name__ == "__main__":

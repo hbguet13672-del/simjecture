@@ -19,8 +19,8 @@ import re
 import secrets
 from pathlib import Path
 
-from conjecture_solver import harness_evaluation as ev
-from conjecture_solver import harness_memory as mem
+from conjecture_solver import scientific_memory as ev
+from conjecture_solver import scientific_memory as mem
 from conjecture_solver.web.workspace import Workspace
 
 OPTIONS = {

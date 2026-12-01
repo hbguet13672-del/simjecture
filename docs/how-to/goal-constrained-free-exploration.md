@@ -11,7 +11,7 @@
 | 要求 | 实现 |
 | --- | --- |
 | ① 复用 Simjecture | `ResearchService`、`Lab`、原生不可变实验计划、commit/review、数值控制和报告审查继续执行每个分支。 |
-| ② 宏观问题优先分解 | 启动阶段必须先登记宏观子问题、目标贡献、候选假设、反证条件和结论建立标准，再为叶子子问题设计实验；初始广度未覆盖前不能向已测子问题集中资源。 |
+| ② 宏观问题优先分解 | 启动阶段必须先登记宏观子问题、目标贡献、候选假设、反证条件和结论建立标准，再为叶子子问题设计实验；初始广度作为调度偏好，已就绪的关键实验可继续执行。 |
 | ③ MCTS 与渐进扩展 | 从原始问题经宏观子问题到实验方向选择；实验回执作为 rollout，沿冻结路径回传访问次数与价值；每层扩展受渐进扩展和总分支数约束。 |
 | ④ 动态重分解 | `decompose` 支持 split、merge、reorganize、supplement、reprioritize；提交完整新宏观树、前后版本关系、分支重新归属和科学依据。旧计划、回执与原搜索路径保留。 |
 | ⑤ 反例及跨分支科学价值 | `assess` 记录解释贡献、机制辨识、反例意义、未决问题与后续潜力；可靠性由宿主证据状态确定。`link_evidence` 让一次实测同时更新相关分支的暂定预测状态并暂停重复检验。 |
@@ -31,7 +31,7 @@ Yamada 等，**The AI Scientist-v2: Workshop-Level Automated Scientific Discover
 
 合并到主工作目录后，启动脚本也支持直接从 `\\wsl.localhost\Ubuntu\home\lenovo\src\simjecture` 运行；`-Check` 会打印并核对实际加载的源码路径。在主工作目录运行时使用该目录原有的 `artifacts`，不会复制或覆盖独立探索目录的研究数据。主服务已有的8765端口入口也能启动此模式，无需另开一个工作区。
 
-本模式与[科研Harness方法接入](../research/harness-workflow-integration.md)共享同一实验计划和回执。自动候选方案绑定当前宏观子问题、冻结假设和范围，并受渐进扩展约束；MCTS继续决定可执行的分支。不同子问题可以使用同名假设，账本用独立身份保存它们。宏观树的显示父节点与实验的科学父节点分别保留，避免将界面上的`macro:`节点误当成可执行实验ID。报告的原问题综合判断与局部知识判断在同一次现有评审中完成。
+本模式与[科研Harness方法接入](../research/harness-workflow-integration.md)共享同一实验计划和回执。自动候选方案绑定当前宏观子问题、冻结假设和范围，并受渐进扩展约束；MCTS提供排序建议；Worker说明理由后可选择其他满足范围、预算和计划约束的分支。不同子问题可以使用同名假设，账本用独立身份保存它们。宏观树的显示父节点与实验的科学父节点分别保留，避免将界面上的`macro:`节点误当成可执行实验ID。报告的原问题综合判断与局部知识判断在同一次现有评审中完成。
 
 在工作区选择改进版与“给定问题下的自由探索”，填写问题、证据标准、假设范围、排除项、时间、实验数量与分支上限。独立 Director 在此模式下保持启用。新原生 `explore` 研究默认使用本模式；已有旧研究恢复时保留其原启动合同。
 
@@ -74,9 +74,9 @@ python -m conjecture_solver.study \
 
 `lab.explore('schema')` 返回所有操作的严格模式。新增操作使用原有 `Lab`/原生 `research_direction` 工具，不需要另建一套仿真执行服务。
 
-1. `decompose`：先登记至少两个叶子子问题，每项包含 `question`、`goal_contribution`、`scope_refs`、`hypotheses`、`success_criteria` 和优先级。假设包含命题、适用假定和反证条件。
-2. `propose`：为每个叶子方向提交初步实验，绑定 `subproblem`、`hypothesis_ids`、`scope_refs`，并沿用原有预测、控制、可观测量、成本和决策后果字段。
-3. `select`：使用宿主给出的 `recommended`。选择记录冻结当时的宏观版本、候选及 UCT；从预算可行的分支中分配下一实验资源。
+1. `decompose`：先登记至少两个叶子子问题，每项包含 `question`、`goal_contribution`、`scope_refs`、`hypotheses`、`success_criteria` 和优先级，同时以`target_observables`登记原问题的目标物理量、单位及操作性定义。假设包含命题、适用假定和反证条件。
+2. `propose`：为每个叶子方向提交初步实验，绑定 `subproblem`、`hypothesis_ids`、`scope_refs`，并沿用原有预测、控制、可观测量、成本和决策后果字段。`contribution_kind`区分直接检验、条件约束、先决条件与数值控制；先决条件需以`bridge_test`说明通往原目标检验的下一步。
+3. 重要机制/方法选择先用原生`research_direction("prepare", {"direction":ID,"novelty":false})`比较2—4方案；新科学构想设置`novelty=true`执行SciMON。`select`参考`recommended`，Worker也可说明理由选择其他合规方向。选择记录冻结宏观版本、候选及UCT。就绪实验直接select/run，同一计划的数值控制不重复规划。
 4. 实验、观察与独立 `review`：继续使用原来的反例搜索、数值验证和命题审查。可单独预登记每个分支的子命题，避免把多个分支都当成同一个 root 命题审查。
 5. `assess`：用真实科学回执或独立审查更新价值估计。模型估计属于调度依据；不会自授“科学支持”。
 6. `decompose`：新科学证据、独立反例、周期性检查或综合审查缺口可触发宏观重分解。新版本保存完整子问题树与 lineage；删除/合并旧子问题时必须给旧分支指定新归属。新实验回传路径采用新版本，历史实验保留原路径。

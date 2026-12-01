@@ -4,15 +4,15 @@ import time
 
 import pytest
 
-from conjecture_solver.autonomous_exploration import (
+from conjecture_solver.research_continuation import deliver, submit
+from conjecture_solver.research_service import Lab, ResearchService, fingerprint, put
+from conjecture_solver.scientific_exploration import (
     apply_handoff_assessment,
     exploration_checkpoint,
     exploration_command,
     exploration_tree,
     pending_exploration_interventions,
 )
-from conjecture_solver.research_continuation import deliver, submit
-from conjecture_solver.research_service import Lab, ResearchService, fingerprint, put
 from tests.test_research_taste import demo
 
 
@@ -137,7 +137,7 @@ def test_predictive_choice_bound_to_research_decision_and_budget(study):
 
 
 def test_rank_prefers_decisive_science_and_keeps_unknown_resolution_explicit(study):
-    from conjecture_solver.research_experiment_search import rank_candidates
+    from conjecture_solver.scientific_contracts import rank_candidates
 
     candidates = [
         direction("critical", decision_relevance=.95, estimated_seconds=100),
@@ -426,7 +426,7 @@ def test_prespecified_resolution_contrast_is_not_an_unbounded_parameter_sweep(st
 def test_legacy_report_approval_survives_checkpoint_and_can_become_stale(study):
     import sqlite3
 
-    from conjecture_solver.research_harness import Journal, digest, encode
+    from conjecture_solver.scientific_state import Journal, digest, encode
 
     tree = invoke(study, "deliver", **handoff())
     assert tree["delivery"]["report_review"]["status"] == "pending"
@@ -1005,7 +1005,7 @@ def test_director_proposal_binding_invalidated_by_new_conditions(directed, chang
 def test_pending_draft_at_compute_boundary_keeps_authorship_without_director_approval(
     directed, monkeypatch, arrives_by
 ):
-    import conjecture_solver.autonomous_exploration as engine
+    import conjecture_solver.scientific_exploration as engine
 
     study = directed
     select_actionable_test(study)
@@ -1046,7 +1046,7 @@ def test_rejected_handoff_unverified_notes_and_stale_proposals_cannot_reset_deci
 ):
     import sqlite3
 
-    from conjecture_solver.research_harness import Journal, digest, encode
+    from conjecture_solver.scientific_state import Journal, digest, encode
 
     study = directed
     (study.work / "scratch.md").write_text("Initial investigator notes.")

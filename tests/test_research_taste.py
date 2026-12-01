@@ -13,12 +13,12 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from conjecture_solver.research_experiment_search import Candidate, Prediction, Score
 from conjecture_solver.research_oversight import durable_signature
 from conjecture_solver.research_service import Lab, ResearchService, fingerprint, put
 from conjecture_solver.research_supervisor import ResearchSupervisor
 from conjecture_solver.research_taste import TasteConfig, taste_guidance
 from conjecture_solver.research_taste_evaluation import evaluate
+from conjecture_solver.scientific_contracts import Candidate, Prediction, Score
 
 spec = importlib.util.spec_from_file_location(
     "taste_demo", Path(__file__).resolve().parents[1] / "demos/scientific_taste/demo.py"

@@ -15,17 +15,22 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
-from .harness_protocol import Mode, Module
-from .research_experiment_search import (
+from .scientific_contracts import (
     DEFAULT_TIE_TOLERANCE,
     SCORE_RUBRIC,
     Feedback,
+    IssueChange,
     Mechanism,
+    Mode,
+    Module,
     SearchRequest,
     Selection,
+    TasteModel,
+    Text,
     rank_candidates,
+    ready_issues,
+    validate_dependencies,
 )
-from .research_issues import IssueChange, TasteModel, Text, ready_issues, validate_dependencies
 
 
 class TasteConfig(TasteModel):
@@ -82,7 +87,7 @@ def taste_guidance(service, *, director=False):
     except (ValueError, OSError, TypeError) as error:
         service.taste_error("configuration", error)
         return ""
-    from .research_harness import guidance
+    from .scientific_state import guidance
 
     extra = guidance(config, director=director)
     if config.mode != "active":
@@ -218,7 +223,7 @@ class TasteService:
             and p.name not in {"lab.py", "RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md"}
         }
         if planned:
-            from .research_harness import Journal
+            from .scientific_state import Journal
 
             inputs = Journal(self, "active").snapshot("cognition")[1].get("scientific_inputs", {})
             names = {r["source"] for r in inputs.values() if r["source"] != "operator_protocol"}
@@ -645,7 +650,7 @@ class TasteService:
             self.taste_config().mode == "active"
             and self.taste_config().extensions.get("oed") == "active"
         ):
-            from .research_harness import Journal
+            from .scientific_state import Journal
 
             _, ideas = Journal(self, "active").snapshot("ideas")
             design = ideas.get("bayesian_designs", {}).get(row["search_id"])
@@ -910,7 +915,7 @@ class TasteService:
 
         changes = []
         if self.taste_config().extensions.get("progress") == "active":
-            from .harness_harvest import sync_scoped_issues
+            from .scientific_memory import sync_scoped_issues
 
             changes.extend(sync_scoped_issues(self, state))
         plans = self.direction_plans()
@@ -1004,14 +1009,13 @@ class TasteService:
         if not isinstance(payload, dict):
             raise ValueError("Taste payload must be an object")
         if operation in {"science", "science_schema"}:
-            from .harness_protocol import enabled
-            from .harness_science import command, schema
+            from .scientific_contracts import command, enabled, schema
 
             if config.mode != "active" and not enabled(self, "active"):
                 raise ValueError("Scientific records require an active Harness module")
             return schema() if operation == "science_schema" else command(self, "active", payload)
         if operation in {"extension", "extension_schema", "extension_record"}:
-            from .research_harness import catalog, command, exchange_record
+            from .scientific_state import catalog, command, exchange_record
 
             if operation == "extension_schema":
                 if set(payload) - {"module"}:
@@ -1257,7 +1261,7 @@ class TasteService:
             config = self.taste_config()
             legacy = self.taste("sync") if config.mode == "active" else None
             if "active" in config.extensions.values():
-                from .research_harness import checkpoint
+                from .scientific_state import checkpoint
 
                 checkpoint(self)
             return legacy

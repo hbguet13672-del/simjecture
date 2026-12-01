@@ -320,8 +320,8 @@ class Workspace(MachineWorkspace, ProjectCollections):
         )
 
     def scientific_taste_default(self):
-        from ..harness_protocol import MODULES
         from ..research_taste import TasteConfig
+        from ..scientific_contracts import MODULES
 
         config = load(self.scientific_taste_path)
         if not self.scientific_taste_path.is_file() and self.research_version_path.is_file():
@@ -1957,7 +1957,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
                 raise ValueError("Choose answer, repair or explore completion")
             brief["completion_policy"] = policy
             if policy == "explore" and self.research_version() == "enhanced":
-                from ..goal_exploration import FreeExplorationConfig
+                from ..scientific_exploration import FreeExplorationConfig
 
                 raw_exploration = payload.get("free_exploration", prior.get("free_exploration"))
                 if raw_exploration is not None:

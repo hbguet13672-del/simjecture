@@ -141,8 +141,8 @@ def attach(child, parent, files=()):
             )
         memory_modules = {"experience", "reactivation", "value_feedback"}
         if any(child.taste_config().extensions.get(name) == "active" for name in memory_modules):
-            from .harness_memory import inherit_memory
-            from .research_harness import Journal
+            from .scientific_memory import inherit_memory
+            from .scientific_state import Journal
 
             revision, bank = Journal(previous, "active").snapshot("memory")
             if bank:

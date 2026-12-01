@@ -9,11 +9,11 @@ import time
 
 import pytest
 
-from conjecture_solver.harness_progress import cognition_command
-from conjecture_solver.harness_science import raw_inputs
-from conjecture_solver.harness_workflow import ScientificWorkflow
-from conjecture_solver.research_harness import Journal
 from conjecture_solver.research_service import ResearchService, put, sha
+from conjecture_solver.scientific_cognition import cognition_command
+from conjecture_solver.scientific_contracts import raw_inputs
+from conjecture_solver.scientific_state import Journal
+from conjecture_solver.scientific_workflow import ScientificWorkflow
 from tests.test_autonomous_exploration import direction
 
 
@@ -224,11 +224,11 @@ def test_complete_decision_flow_and_scoped_review_without_root_approval(tmp_path
     plan = s.note(initial["test"], kind="next_test")["id"] if explicit_plan else None
     decisions = Decisions(initial)
     flow = ScientificWorkflow(s, decisions, time.time() + 120)
-    prepared = flow.before_action("select", {"direction": "amplitude"})
+    prepared = flow.before_action("prepare", {"direction": "amplitude"})
     assert prepared["newly_prepared"] and len(prepared["candidates"]) == 2
     assert len(s._taste_load()["searches"]) == 1
     calls = len(decisions.calls)
-    assert not flow.before_action("select", {"direction": "amplitude"}).get("newly_prepared")
+    assert not flow.before_action("prepare", {"direction": "amplitude"}).get("newly_prepared")
     assert len(decisions.calls) == calls
     selected = s.explore(
         "select", {"direction": "amplitude", "reason": "Use the first controlled contrast",
@@ -323,7 +323,7 @@ def test_primary_observations_reach_raw_view_and_exclude_historical_explanations
     flow = ScientificWorkflow(s, Decisions(direction("trial")), time.time() + 60)
     flow.observe_source(primary)
     flow.prepare_inputs()
-    from conjecture_solver.harness_context import isolated_context
+    from conjecture_solver.scientific_cognition import isolated_context
 
     view = isolated_context(s, Journal(s, "active").snapshot("cognition")[1])
     assert view["observations"][0]["value"] == 20
@@ -414,7 +414,7 @@ def test_frozen_portfolio_executes_without_waiting_for_another_source_extraction
     finish(s, record["id"])
     assert s._read("experiments", record["id"])["status"] == "succeeded"
     assert "extra.txt" in flow._state()["observed_sources"]
-    assert "extra.txt" not in flow._state()["input_sources"]
+    assert "extra.txt" not in flow._state().get("input_sources", {})
     assert extra.read_text().startswith("A complete pending source")
 
 
@@ -511,7 +511,7 @@ def test_native_tree_tools_compare_before_execution_and_capture_the_actual_choic
     assert json.loads(tools["propose_research_direction"].forward(first))["ok"]
     result = json.loads(
         tools["research_direction"].forward(
-            "select", {"direction": "amplitude", "reason": "First proposed test"}
+            "prepare", {"direction": "amplitude"}
         )
     )
     assert result["selection_pending"]
@@ -586,8 +586,8 @@ def test_condition_change_reactivates_in_host_loop_without_a_model_call(tmp_path
         status="resource_blocked",
     )
     # Record-only fixture: no review or fabricated scientific success is attached.
-    from conjecture_solver.harness_memory import record_experience
-    from conjecture_solver.research_harness import transact
+    from conjecture_solver.scientific_memory import record_experience
+    from conjecture_solver.scientific_state import transact
 
     transact(
         s,
@@ -626,7 +626,7 @@ def test_probability_design_added_after_portfolio_guides_real_selection_and_post
     first = direction("amplitude")
     s.explore("propose", {"directions": [first]})
     flow = ScientificWorkflow(s, Decisions(first), time.time() + 90)
-    prepared = flow.before_action("select", {"direction": "amplitude"})
+    prepared = flow.before_action("prepare", {"direction": "amplitude"})
     laws = {}
     for name, path, probability in [
         ("amplitude", "result.json", 0.95),
@@ -667,7 +667,7 @@ def test_probability_design_added_after_portfolio_guides_real_selection_and_post
         designs=laws,
     )
     (s.work / "predictive_designs.json").write_text(json.dumps(predictive))
-    flow.before_action("select", {"direction": "amplitude"})
+    flow.before_action("prepare", {"direction": "amplitude"})
     ideas = Journal(s, "active").snapshot("ideas")[1]
     assert (
         ideas["bayesian_designs"][prepared["search_id"]]["recommended"]
@@ -793,7 +793,7 @@ def test_actual_local_failure_searches_repairs_without_rewriting_scientific_core
         return normal(task, schema, data)
 
     flow = ScientificWorkflow(s, decisions, time.time() + 90)
-    flow.before_action("select", {"direction": "amplitude"})
+    flow.before_action("prepare", {"direction": "amplitude"})
     selected = s.explore(
         "select", {"direction": "amplitude", "reason": "Test the controlled signature"}
     )
@@ -863,7 +863,7 @@ def test_legacy_tree_only_selection_keeps_missing_precommit_without_blocking_ref
     initial = direction("amplitude")
     service.explore("propose", {"directions": [initial]})
     flow = ScientificWorkflow(service, Decisions(initial), time.time() + 120)
-    flow.before_action("select", {"direction": "amplitude"})
+    flow.before_action("prepare", {"direction": "amplitude"})
     selected = service.explore(
         "select", {"direction": "amplitude", "reason": "Controlled contrast"}
     )
@@ -889,7 +889,7 @@ def test_legacy_tree_only_selection_keeps_missing_precommit_without_blocking_ref
 
 
 def test_helper_analysis_cannot_enter_primary_observations_or_block_source_preparation(tmp_path):
-    from conjecture_solver.harness_science import SourceDatum, register_inputs
+    from conjecture_solver.scientific_contracts import SourceDatum, register_inputs
 
     service = study(tmp_path, context="active", isolation="active")
     derived = service.work / "handoff.md"
@@ -918,7 +918,7 @@ def test_helper_analysis_cannot_enter_primary_observations_or_block_source_prepa
 
 
 def test_contribution_schema_requires_output_path_pairs():
-    from conjecture_solver.harness_science import Contribution
+    from conjecture_solver.scientific_contracts import Contribution
 
     schema = Contribution.model_json_schema()["properties"]["metrics"]["additionalProperties"]
     assert schema["minItems"] == schema["maxItems"] == 2
@@ -936,10 +936,10 @@ def test_retry_of_same_selection_does_not_extract_another_source_page(tmp_path):
     source.write_text("Unprocessed primary source.\n" * 2000)
     flow = ScientificWorkflow(service, extract, time.time() + 60)
     flow.observe_source(source)
-    flow._prepare_selection_inputs("same_decision")
+    flow.prepare_inputs(max_pages=1)
     after = list(calls)
     recovered = ScientificWorkflow(service, extract, time.time() + 60)
-    recovered._prepare_selection_inputs("same_decision")
+    assert recovered.before_action("select", {"direction": "same_decision"}) is None
     assert calls == after
     assert not flow._state()["input_sources"].get("paper.txt", {}).get("complete", False)
     # The complete queue remains available when constructing an independent raw view.
@@ -972,7 +972,10 @@ def test_long_stage_context_keeps_recent_call_groups_and_exact_readable_history(
     reference = state["history_archive"]
     raw = (service.work / reference["path"]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == reference["sha256"]
-    assert json.loads(raw) == messages[:-4]
+    index = json.loads(raw)
+    assert index["format"] == "message_index_v1"
+    assert [json.loads((service.work / item["path"]).read_text())
+            for item in index["messages"]] == messages[:-4]
     assert messages[1]["content"].startswith("Long earlier planning context")
 
 
@@ -991,11 +994,13 @@ def test_runtime_recovery_archives_old_failure_instead_of_presenting_it_as_new(t
     assert "OLD_INTERFACE_FAILURE" not in json.dumps(view)
     state = json.loads(view["messages"][1]["content"].split("\n", 1)[1])
     assert "not a new failed call" in state["runtime_recovery"]
-    assert json.loads((service.work / state["history_archive"]["path"]).read_text()) == messages
+    index = json.loads((service.work / state["history_archive"]["path"]).read_text())
+    assert [json.loads((service.work / item["path"]).read_text())
+            for item in index["messages"]] == messages
 
 
 def test_copied_director_snapshot_is_context_and_never_a_primary_observation(tmp_path):
-    from conjecture_solver.harness_science import derived_helper_sources
+    from conjecture_solver.scientific_contracts import derived_helper_sources
 
     service = study(tmp_path, visibility="active")
     source = service.work / "current.json"
@@ -1007,3 +1012,57 @@ def test_copied_director_snapshot_is_context_and_never_a_primary_observation(tmp
     flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
     flow.observe_source(source)
     assert "current.json" not in flow.sources
+
+
+def test_ready_native_test_selects_and_runs_with_zero_hidden_model_calls(tmp_path):
+    from conjecture_solver.workspace_agent import agent_tools
+
+    service = study(tmp_path, progress="active", experience="active", novelty="active")
+    first = direction("direct")
+    service.explore("propose", {"directions": [first]})
+    calls = []
+
+    def forbidden(*args):
+        calls.append(args)
+        raise AssertionError("A ready test must not wait for another planning model")
+
+    flow = ScientificWorkflow(service, forbidden, time.time() + 60)
+    tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
+    selected = json.loads(tools["research_direction"].forward(
+        "select", {"direction": "direct", "reason": "Execute the prepared discriminator"},
+    ))
+    (service.work / "direct.py").write_text(
+        "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
+    )
+    run = json.loads(tools["run_direction_probe"].forward(
+        "direct", "direct.py", [], ["result.json"], 5, stage="exploration",
+        measurements={"amplitude": ["result.json", "amplitude"]},
+    ))
+    finish(service, run["id"])
+    assert selected["plan"] == service._read("experiments", run["id"])["plan"]
+    assert not calls
+    assert service.compare([run["id"]], {"amplitude": ["result.json", "amplitude"]})[
+        "rows"][0]["metrics"]["amplitude"]["value"] == 0.5
+
+
+def test_reading_archived_history_never_reenters_primary_scientific_inputs(tmp_path):
+    from conjecture_solver.scientific_contracts import derived_helper_sources, raw_inputs
+    from conjecture_solver.workspace_protocol import history_archive
+
+    service = study(tmp_path, isolation="active", context="active")
+    ref = history_archive(service.work, [dict(
+        role="assistant", content="A historical explanation with a quoted number: 12.5 mm"
+    )])
+    index = json.loads((service.work / ref["path"]).read_text())
+    names = [ref["path"], index["messages"][0]["path"]]
+    flow = ScientificWorkflow(service, lambda *a: pytest.fail("No extraction for archives"),
+                              time.time() + 60)
+    for name in names:
+        flow.observe_source(service.work / name)
+    assert not flow.sources
+    assert derived_helper_sources(service, names) == set(names)
+    # Old saved input records for a tool transcript must also stay out of blind views.
+    observations, constraints = raw_inputs(service, {
+        "scientific_inputs": {"old": {"source": names[-1]}}
+    })
+    assert observations == constraints == []

@@ -81,6 +81,19 @@ review. The saved `answer` or `repair` completion policy determines which review
 outcomes complete the study. Neither elapsed time nor successful process exit
 establishes a scientific answer.
 
+## Local enhanced research engine
+
+The local enhanced engine keeps the same experiment executor and independent scientific
+review. Seven `scientific_*` modules organize its contracts, exploration tree, decision
+workflow, ideas, cognition, memory and transactional state. The Worker selects eligible
+experiments with MCTS advice; substantive planning, novelty search and strategic reflection
+have explicit event triggers, so a ready experiment does not repeat those model calls.
+
+See the [source map and method integration](../research/harness-workflow-integration.md)
+for file ownership and the [goal-constrained exploration guide](../how-to/goal-constrained-free-exploration.md)
+for launching and operating the enhanced loop. The original engine remains separately
+selectable in settings.
+
 ## Other workflows and historical records
 
 Minimal is the only supported study workflow. Classical/MVP, DSH, structured

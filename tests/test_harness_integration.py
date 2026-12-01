@@ -6,10 +6,10 @@ from threading import Barrier
 
 import pytest
 
-from conjecture_solver.harness_protocol import MODULES
-from conjecture_solver.research_harness import Journal, command, transact
 from conjecture_solver.research_service import ResearchService, put
 from conjecture_solver.research_taste import taste_guidance
+from conjecture_solver.scientific_contracts import MODULES
+from conjecture_solver.scientific_state import Journal, command, transact
 from tests.test_research_helpers import assignment, request, result
 
 
@@ -90,7 +90,7 @@ def test_journal_cas_crash_recovery_and_rollback(tmp_path):
 
 
 def test_legacy_modes_have_separate_histories(tmp_path):
-    from conjecture_solver.research_harness import SourceView, legacy_lane
+    from conjecture_solver.scientific_state import SourceView, legacy_lane
     from tests.test_research_taste import demo
 
     s = ResearchService.create(
@@ -129,9 +129,9 @@ def test_prospective_record_checks_host_receipts_at_commit(tmp_path):
 
 
 def test_parent_memory_is_a_frozen_prior_and_worker_can_export_records(tmp_path):
-    from conjecture_solver.harness_memory import memory_schema
     from conjecture_solver.research_continuation import attach
-    from conjecture_solver.research_harness import digest
+    from conjecture_solver.scientific_memory import memory_schema
+    from conjecture_solver.scientific_state import digest
 
     parent = ResearchService.create(
         tmp_path / "parent",

@@ -39,7 +39,10 @@ def fixture(tmp_path):
 def test_installer_prepares_locked_environment_and_preserves_existing_work(tmp_path):
     env, log, target = fixture(tmp_path)
     result = subprocess.run(
-        ["bash", str(SCRIPT), "--no-start"], env=env, capture_output=True, text=True
+        ["bash", str(SCRIPT), "--no-start", "--no-system-packages"],
+        env=env,
+        capture_output=True,
+        text=True,
     )
     assert result.returncode == 0, result.stderr
     assert "python install 3.12" in log.read_text()
@@ -50,7 +53,10 @@ def test_installer_prepares_locked_environment_and_preserves_existing_work(tmp_p
     (target / "artifacts").mkdir(exist_ok=True)
     (target / "artifacts/keep.txt").write_text("user research")
     result = subprocess.run(
-        ["bash", str(SCRIPT), "--no-start"], env=env, capture_output=True, text=True
+        ["bash", str(SCRIPT), "--no-start", "--no-system-packages"],
+        env=env,
+        capture_output=True,
+        text=True,
     )
     assert result.returncode == 0, result.stderr
     assert (target / "artifacts/keep.txt").read_text() == "user research"
@@ -61,7 +67,10 @@ def test_installer_refuses_unmanaged_destination(tmp_path):
     target.mkdir()
     (target / "keep").write_text("existing")
     result = subprocess.run(
-        ["bash", str(SCRIPT), "--no-start"], env=env, capture_output=True, text=True
+        ["bash", str(SCRIPT), "--no-start", "--no-system-packages"],
+        env=env,
+        capture_output=True,
+        text=True,
     )
     assert result.returncode != 0 and "already exists" in result.stderr
     assert not log.exists()
@@ -78,7 +87,7 @@ def test_download_checksum_failure_does_not_install(tmp_path):
     env.pop("SIMJECTURE_SOURCE_DIR")
     env["SIMJECTURE_RELEASE_BASE"] = release.as_uri()
     result = subprocess.run(
-        ["bash", "-s", "--", "--no-start"],
+        ["bash", "-s", "--", "--no-start", "--no-system-packages"],
         input=SCRIPT.read_text(),
         env=env,
         capture_output=True,
@@ -98,7 +107,10 @@ def test_failed_upgrade_keeps_previous_version_and_research(tmp_path):
     (target / "artifacts/result.txt").write_text("research")
     (tmp_path / "bin/uv").write_text("#!/bin/sh\nexit 42\n")
     result = subprocess.run(
-        ["bash", str(SCRIPT), "--no-start"], env=env, capture_output=True, text=True
+        ["bash", str(SCRIPT), "--no-start", "--no-system-packages"],
+        env=env,
+        capture_output=True,
+        text=True,
     )
     assert result.returncode != 0
     assert (target / ".current-version").read_text() == "0.5.1\n"

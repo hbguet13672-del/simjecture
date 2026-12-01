@@ -1,4 +1,4 @@
-"""Evidence-linked direction selection for an operator's frozen scientific objective."""
+"""One evidence-linked agenda, experiment tree and selection authority for a study."""
 
 from __future__ import annotations
 
@@ -13,14 +13,1000 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
-from . import goal_exploration as goal_search
-from .harness_progress import _reviewed
 from .research_continuation import steering
-from .research_experiment_search import DEFAULT_TIE_TOLERANCE, Prediction, order_by_scientific_value
 from .research_finalization import execution_deadline, report_status
-from .research_harness import Journal, digest
-from .research_issues import Identifier, TasteModel, Text
 from .research_notebook import ResearchNote
+from .scientific_cognition import _reviewed
+from .scientific_contracts import (
+    DEFAULT_TIE_TOLERANCE,
+    GoalObservable,
+    Identifier,
+    Prediction,
+    TasteModel,
+    Text,
+    order_by_scientific_value,
+)
+from .scientific_contracts import (
+    AgendaRefs as AgendaRefs,
+)
+from .scientific_contracts import (
+    AgendaUnit as AgendaUnit,
+)
+from .scientific_contracts import (
+    Decompose as Decompose,
+)
+from .scientific_contracts import (
+    EvidenceTransfer as EvidenceTransfer,
+)
+from .scientific_contracts import (
+    FreeExplorationConfig as FreeExplorationConfig,
+)
+from .scientific_contracts import (
+    GoalSynthesis as GoalSynthesis,
+)
+from .scientific_contracts import (
+    Hypothesis as Hypothesis,
+)
+from .scientific_contracts import (
+    ScientificAssessment as ScientificAssessment,
+)
+from .scientific_contracts import (
+    Subproblem as Subproblem,
+)
+from .scientific_state import Journal, digest
+
+# Research agenda and scientific-value scheduling
+
+
+AGENDA_MODELS = dict(
+    decompose=Decompose, assess=ScientificAssessment, link_evidence=EvidenceTransfer
+)
+
+
+def configuration(service):
+    raw = service.manifest.get("free_exploration")
+    return FreeExplorationConfig.model_validate(raw) if raw is not None else None
+
+
+def initialize(service, state):
+    config = configuration(service)
+    if config is None:
+        return
+    frozen = config.model_dump(mode="json")
+    if "goal_search" in state:
+        if state["goal_search"]["config"] != frozen:
+            raise ValueError("The goal exploration scope and search budgets are immutable")
+        return
+    state["goal_search"] = dict(
+        config=frozen,
+        decompositions=[],
+        assignments={},
+        transfers=[],
+        assessments={},
+        rollouts={},
+        goal_reviews=[],
+        selection_paths={},
+    )
+
+
+def _current(state):
+    revisions = state["goal_search"]["decompositions"]
+    return revisions[-1] if revisions else None
+
+
+def _problems(state):
+    current = _current(state)
+    return {p["id"]: p for p in current["subproblems"]} if current else {}
+
+
+def _leaves(state):
+    problems = _problems(state)
+    parents = {p["parent"] for p in problems.values()}
+    return {key for key in problems if key not in parents}
+
+
+def _refs(state):
+    return {
+        **{k: v for k, v in state["evidence"].items() if v["status"] == "checked_observation"},
+        **state["reviews"],
+        **state.get("review_feedback", {}),
+    }
+
+
+def _basis(state, refs):
+    known = _refs(state)
+    if not refs or len(set(refs)) != len(refs) or set(refs) - known.keys():
+        raise ValueError("Cite distinct current scientific receipts or independent reviews")
+    return digest({ref: known[ref] for ref in sorted(refs)})
+
+
+def _notice(state, kind, summary, record):
+    state["events"].append(
+        dict(
+            kind=kind,
+            node_id="root",
+            summary=summary,
+            record_id=record,
+            source=None,
+            target=None,
+            at=time.time(),
+        )
+    )
+
+
+def widening_limit(config, visits):
+    return max(
+        config.initial_breadth,
+        math.ceil(config.widening_constant * max(1, visits) ** config.widening_alpha),
+    )
+
+
+def _validate_problem_tree(spec, config):
+    nodes = {p.id: p for p in spec.subproblems}
+    if len(nodes) != len(spec.subproblems) or "root" in nodes:
+        raise ValueError("Subproblem IDs must be unique and distinct from root")
+    leaves = set(nodes) - {p.parent for p in nodes.values()}
+    if len(leaves) < config.initial_breadth:
+        raise ValueError("Decompose the goal into the configured breadth of subproblems")
+    for node in nodes.values():
+        if set(node.scope_refs) - config.hypothesis_scope.keys():
+            raise ValueError("Subproblem scope must reference the frozen hypothesis range")
+        if len({h.id for h in node.hypotheses}) != len(node.hypotheses):
+            raise ValueError("Hypothesis IDs must be distinct within each subproblem")
+        seen, parent = {node.id}, node.parent
+        while parent != "root":
+            if parent not in nodes or parent in seen:
+                raise ValueError("Subproblem decomposition must be a rooted acyclic tree")
+            seen.add(parent)
+            parent = nodes[parent].parent
+        if len(seen) > config.max_depth:
+            raise ValueError("Subproblem tree exceeds the depth budget")
+    return nodes
+
+
+def decompose(service, state, spec):
+    config = configuration(service)
+    search = state["goal_search"]
+    revisions = search["decompositions"]
+    if state.get("pending"):
+        raise ValueError("Await in-flight experiments before changing the macro decomposition")
+    if len(revisions) >= config.max_decompositions:
+        raise ValueError("Macro decomposition budget exhausted")
+    nodes = _validate_problem_tree(spec, config)
+    if nodes.keys() & state["directions"].keys():
+        raise ValueError("Subproblem and experimental direction IDs must be distinct")
+    if len(nodes) > config.max_directions:
+        raise ValueError("Macro tree exceeds the branch budget")
+    stats = statistics(service, state)
+    children = defaultdict(int)
+    for problem in nodes.values():
+        children[problem.parent] += 1
+    for parent, count in children.items():
+        key = "root" if parent == "root" else "problem:" + parent
+        if count > widening_limit(config, stats.get(key, {}).get("visits", 0)):
+            raise ValueError("Macro expansion exceeds progressive widening")
+    if not revisions:
+        if spec.operation != "initial" or spec.evidence_refs or spec.lineage or spec.reassignments:
+            raise ValueError("Start with an initial decomposition before experimental discovery")
+    else:
+        if spec.operation == "initial" or not config.dynamic_redecomposition:
+            raise ValueError("Dynamic macro redecomposition is disabled or already initialized")
+        _basis(state, spec.evidence_refs)
+        prior_targets = revisions[-1].get("target_observables", {})
+        if not spec.target_observables:
+            # Reorganizing a research agenda cannot silently drop its target quantity.
+            spec.target_observables = {
+                key: GoalObservable.model_validate(value) for key, value in prior_targets.items()
+            }
+        elif prior_targets and spec.model_dump(mode="json")["target_observables"] != prior_targets:
+            raise ValueError(
+                "Macro redecomposition cannot redefine the original target observables"
+            )
+        old = _problems(state)
+        if set(spec.lineage) - nodes.keys() or any(
+            set(refs) - old.keys() for refs in spec.lineage.values()
+        ):
+            raise ValueError("Lineage must map current subproblems to their actual predecessors")
+        predecessors = defaultdict(set)
+        for key, refs in spec.lineage.items():
+            for ref in refs:
+                predecessors[ref].add(key)
+        if spec.operation == "split" and not any(len(v) > 1 for v in predecessors.values()):
+            raise ValueError("A split must identify multiple successors of an old subproblem")
+        if spec.operation == "merge" and not any(len(set(v)) > 1 for v in spec.lineage.values()):
+            raise ValueError("A merge must identify the multiple source subproblems")
+        if spec.operation == "supplement" and not nodes.keys() - old.keys():
+            raise ValueError("A supplement must add a new question decomposition direction")
+        if spec.operation == "reprioritize":
+            before = {k: {n: v for n, v in p.items() if n != "priority"} for k, p in old.items()}
+            after = {k: p.model_dump(exclude={"priority"}) for k, p in nodes.items()}
+            if before != after or all(old[k]["priority"] == p.priority for k, p in nodes.items()):
+                raise ValueError("Reprioritization must change only subproblem priorities")
+        if [p.model_dump() for p in spec.subproblems] == revisions[-1]["subproblems"]:
+            raise ValueError("A macro revision must change the research structure or priorities")
+        used = set(revisions[-1]["evidence_refs"])
+        review = latest_goal_review(state)
+        if not set(spec.evidence_refs) - used and not (
+            review
+            and not review["assessment"]["answered"]
+            and review["decomposition_revision"] == revisions[-1]["revision"]
+        ):
+            raise ValueError("A macro revision needs new scientific evidence or synthesis feedback")
+    assignments = dict(search["assignments"])
+    if set(spec.reassignments) - state["directions"].keys():
+        raise ValueError("Reassign only existing research directions")
+    assignments.update(spec.reassignments)
+    if any(problem not in nodes for problem in assignments.values()):
+        raise ValueError("Explicitly reassign branches whose old subproblem is removed")
+    for direction, target in assignments.items():
+        row = state["directions"][direction]
+        if set(row["scope_refs"]) - set(nodes[target].scope_refs):
+            raise ValueError("Reassignment cannot silently broaden a branch's frozen scope")
+        if direction not in spec.reassignments and not set(row["hypothesis_ids"]).issubset(
+            h.id for h in nodes[target].hypotheses
+        ):
+            raise ValueError("Explicitly reassign branches when their candidate hypotheses change")
+    row = dict(
+        spec.model_dump(mode="json"),
+        revision=len(revisions) + 1,
+        evidence_sha256=_basis(state, spec.evidence_refs) if revisions else None,
+        experiments_at_revision=sum(
+            r["status"] == "checked_observation" for r in state["evidence"].values()
+        ),
+        at=time.time(),
+    )
+    revisions.append(row)
+    search["assignments"] = assignments
+    _notice(state, "macro_decomposition", spec.rationale, "decomposition_" + str(row["revision"]))
+
+
+def _direction_path(state, direction):
+    row = state["directions"][direction]
+    branch, seen = [], set()
+    while row:
+        if row["id"] in seen:
+            raise ValueError("Cyclic direction ancestry")
+        seen.add(row["id"])
+        branch.append("direction:" + row["id"])
+        row = state["directions"].get(row["parent"])
+    problems = _problems(state)
+    problem = state["goal_search"]["assignments"][direction]
+    macro = []
+    while problem != "root":
+        macro.append("problem:" + problem)
+        problem = problems[problem]["parent"]
+    return ["root", *reversed(macro), *reversed(branch)]
+
+
+def before_propose(service, state, spec):
+    config = configuration(service)
+    if config is None:
+        return
+    problems = _problems(state)
+    if not problems:
+        raise ValueError("First decompose the original scientific question at the macro level")
+    if len(state["directions"]) + len(spec.directions) > config.max_directions:
+        raise ValueError("Research direction budget exhausted")
+    counts = defaultdict(int)
+    for key, row in state["directions"].items():
+        if (
+            row.get("superseded_by")
+            and row["status"] == "closed"
+            and not row.get("plan")
+            and row["superseded_by"]
+            in ({r.id for r in spec.directions} | state["directions"].keys())
+        ):
+            # A literature revision replaces an unexecuted proposal in the widening slots.
+            # Keep both IDs in the immutable history and the total direction budget.
+            continue
+        group = (state["goal_search"]["assignments"][key], row["parent"])
+        counts[group] += 1
+    stats = statistics(service, state)
+    for row in spec.directions:
+        if row.id in problems:
+            raise ValueError("Subproblem and experimental direction IDs must be distinct")
+        if row.subproblem not in problems or row.subproblem not in _leaves(state):
+            raise ValueError("Bind each experimental branch to an active leaf subproblem")
+        problem = problems[row.subproblem]
+        targets = _current(state).get("target_observables", {})
+        if targets:
+            if row.contribution_kind == "direct":
+                matched = set(row.metrics) & targets.keys()
+                if not matched or any(
+                    name not in row.measurement_definitions
+                    or row.measurement_definitions[name].unit != targets[name]["unit"]
+                    for name in matched
+                ):
+                    raise ValueError(
+                        "A direct test must measure a declared target observable and unit"
+                    )
+            elif row.contribution_kind in {"prerequisite", "numerical_control"}:
+                if not row.bridge_test:
+                    raise ValueError(
+                        "A prerequisite must name the subsequent test of the original goal"
+                    )
+            elif not row.discrimination_test:
+                raise ValueError(
+                    "A conditional constraint must state which competing decisions differ"
+                )
+        if not row.scope_refs or set(row.scope_refs) - set(problem["scope_refs"]):
+            raise ValueError("Every branch must declare its frozen hypothesis scope")
+        if not row.hypothesis_ids or set(row.hypothesis_ids) - {
+            h["id"] for h in problem["hypotheses"]
+        }:
+            raise ValueError("Bind the experiment to actual candidate hypotheses of its subproblem")
+        if any(p.mechanism not in row.hypothesis_ids for p in row.predictions):
+            raise ValueError(
+                "Each quantitative prediction must identify a declared candidate hypothesis"
+            )
+        if config.reward_policy == "bayesian_surprise" and len(row.belief_prior_samples) < 2:
+            raise ValueError(
+                "The surprise baseline requires prospective LLM boolean belief samples"
+            )
+        if row.scope_relation != "within_goal":
+            raise ValueError("Goal-constrained exploration cannot authorize an out-of-scope pivot")
+        parent_key = "problem:" + row.subproblem
+        depth, parent = 1, row.parent
+        while parent != "root":
+            ancestor = state["directions"].get(parent)
+            if ancestor is None:
+                raise ValueError("A new experimental branch must have an existing parent")
+            if state["goal_search"]["assignments"][parent] != row.subproblem:
+                raise ValueError("A child direction must stay in its parent's current subproblem")
+            parent_key = "direction:" + row.parent
+            depth += 1
+            parent = ancestor["parent"]
+        macro_depth = 1
+        parent = problem["parent"]
+        while parent != "root":
+            macro_depth += 1
+            parent = problems[parent]["parent"]
+        if depth + macro_depth > config.max_depth:
+            raise ValueError("Research tree exceeds the depth budget")
+        group = row.subproblem, row.parent
+        counts[group] += 1
+        if counts[group] > widening_limit(config, stats.get(parent_key, {}).get("visits", 0)):
+            raise ValueError("Direction expansion exceeds progressive widening")
+
+
+def after_propose(state, spec):
+    if "goal_search" in state:
+        state["goal_search"]["assignments"].update(
+            {row.id: row.subproblem for row in spec.directions}
+        )
+
+
+def link_evidence(service, state, spec):
+    if not configuration(service).cross_branch_evidence:
+        raise ValueError("Cross-branch evidence is disabled for this ablation")
+    source = state["directions"].get(spec.source)
+    target = state["directions"].get(spec.target)
+    if source is None or target is None or spec.source == spec.target:
+        raise ValueError("An evidence link must connect two distinct existing branches")
+    if not source["evidence_context"] or source["evidence_context"] != target["evidence_context"]:
+        raise ValueError("Cross-branch transfer requires an identical declared physical context")
+    if set(source["scope_refs"]) != set(target["scope_refs"]):
+        raise ValueError("Cross-branch transfer cannot silently change the hypothesis scope")
+    for left, right in spec.metric_map.items():
+        definitions = source["measurement_definitions"], target["measurement_definitions"]
+        if (
+            left not in definitions[0]
+            or right not in definitions[1]
+            or definitions[0][left] != definitions[1][right]
+        ):
+            raise ValueError("Transferred observables must have identical definitions and units")
+        predictions = [p for p in target["predictions"] if p["metric"] == right]
+        if not predictions or any(
+            not any(
+                p["metric"] == left
+                and p["conditions"] == q["conditions"]
+                and p["numerical_controls"] == q["numerical_controls"]
+                for p in source["predictions"]
+            )
+            for q in predictions
+        ):
+            raise ValueError("Cross-branch predictions must use matching conditions and controls")
+    identity = digest(spec.model_dump())
+    if any(row["sha256"] == identity for row in state["goal_search"]["transfers"]):
+        return
+    prospective = not any(
+        row.get("research_direction") in {spec.source, spec.target}
+        for row in service._all("experiments")
+    )
+    state["goal_search"]["transfers"].append(
+        dict(spec.model_dump(), sha256=identity, prospective=prospective, at=time.time())
+    )
+    _notice(state, "cross_branch_link", spec.rationale, "transfer_" + identity[:24])
+
+
+def _prediction_result(prediction, value):
+    if (
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or not math.isfinite(value)
+        or prediction["lower"] is None
+        and prediction["upper"] is None
+    ):
+        return None
+    return (
+        "contradicted"
+        if (
+            prediction["lower"] is not None
+            and value < prediction["lower"]
+            or prediction["upper"] is not None
+            and value > prediction["upper"]
+        )
+        else "compatible"
+    )
+
+
+def _inferences(state):
+    rows = []
+    search = state["goal_search"]
+    for receipt in state["evidence"].values():
+        if receipt["status"] != "checked_observation":
+            continue
+        direction = receipt["direction"]
+        paths = [(direction, None, True)]
+        paths += [
+            (r["target"], r, r["prospective"])
+            for r in search["transfers"]
+            if r["source"] == direction
+        ]
+        for target, transfer, prospective in paths:
+            row = state["directions"][target]
+            for prediction in row["predictions"]:
+                metric = prediction["metric"]
+                source_metric = (
+                    metric
+                    if transfer is None
+                    else next((k for k, v in transfer["metric_map"].items() if v == metric), None)
+                )
+                value = receipt["observed_metrics"].get(source_metric)
+                result = _prediction_result(prediction, value)
+                if result is not None:
+                    rows.append(
+                        dict(
+                            direction=target,
+                            source_direction=direction,
+                            experiment=receipt["experiment"],
+                            receipt_sha256=receipt["sha256"],
+                            hypothesis=prediction["mechanism"],
+                            metric=metric,
+                            value=value,
+                            result=result,
+                            prospective=prospective,
+                            authority="provisional_prediction_check",
+                            shared=transfer is not None,
+                        )
+                    )
+    return rows
+
+
+def related_evidence(state, direction):
+    if "goal_search" not in state:
+        return set()
+    return {r["experiment"] for r in _inferences(state) if r["direction"] == direction}
+
+
+def assess(service, state, spec):
+    if spec.direction not in state["directions"]:
+        raise ValueError("Assess an existing research direction")
+    basis = _basis(state, spec.evidence_refs)
+    accessible = {
+        ref
+        for ref, r in _refs(state).items()
+        if (r.get("direction") == spec.direction or spec.direction in r.get("directions", []))
+    }
+    accessible.update(
+        r["experiment"] for r in _inferences(state) if r["direction"] == spec.direction
+    )
+    if set(spec.evidence_refs) - accessible:
+        raise ValueError(
+            "A value assessment must cite this branch's actual or transferable evidence"
+        )
+    if spec.posterior_samples and len(spec.posterior_samples) != len(
+        state["directions"][spec.direction]["belief_prior_samples"]
+    ):
+        raise ValueError("Prior and posterior belief elicitation must use the same sample count")
+    state["goal_search"]["assessments"][spec.direction] = dict(
+        spec.model_dump(), basis_sha256=basis, at=time.time(), authority="investigator_estimate"
+    )
+    _notice(state, "scientific_value_assessment", spec.rationale, spec.direction)
+
+
+def _assessment(state, direction):
+    appraisal = state["goal_search"]["assessments"].get(direction)
+    if appraisal:
+        try:
+            if _basis(state, appraisal["evidence_refs"]) == appraisal["basis_sha256"]:
+                return appraisal
+        except ValueError:
+            pass
+    return None
+
+
+def _reward(service, state, receipt, inferences):
+    if receipt is None or receipt["status"] != "checked_observation":
+        return dict(
+            reward=0.0,
+            reliability=0.0,
+            engineering_only=True,
+            reason="No current checked scientific observation",
+        )
+    direction = receipt["direction"]
+    reviews = [r for r in state["reviews"].values() if receipt["experiment"] in r["experiments"]]
+    checks = [r for r in inferences if r["experiment"] == receipt["experiment"]]
+    # A numerical value outside all predictions is a useful candidate counterexample;
+    # one inside all predictions supplies no mechanism discrimination.
+    discrimination = float(any(r["result"] == "contradicted" for r in checks))
+    counterexample = float(any(r["status"] == "independently_falsified" for r in reviews))
+    reliability = 1.0 if reviews else 0.5
+    appraisal = _assessment(state, direction)
+    if configuration(service).reward_policy == "bayesian_surprise":
+        belief = surprisal(
+            state["directions"][direction]["belief_prior_samples"],
+            appraisal["posterior_samples"] if appraisal else [],
+        )
+        return dict(
+            **belief,
+            reliability=reliability,
+            engineering_only=False,
+            reason="AutoDiscovery equations (1)-(5), supplied prior/posterior LLM samples",
+        )
+    if not reviews and not discrimination:
+        return dict(
+            reward=0.0,
+            reliability=reliability,
+            engineering_only=False,
+            reason="Observation does not discriminate the preregistered explanations",
+        )
+    explanation = appraisal["explanation_contribution"] if appraisal else 0.5
+    mechanism = appraisal["mechanism_identification"] if appraisal else discrimination
+    significance = appraisal["counterexample_significance"] if appraisal else 0.5
+    future = appraisal["followup_potential"] if appraisal else 0.5
+    unknowns = min(1.0, len(appraisal["unresolved_questions"]) / 4) if appraisal else 0.5
+    # Reliability is host-derived. Appraisals cannot buy reward without an actual
+    # distinguishing observation or an independently adjudicated scientific claim.
+    reward = reliability * (
+        0.30 * explanation
+        + 0.30 * mechanism
+        + 0.20 * counterexample * significance
+        + 0.10 * future
+        + 0.10 * unknowns
+    )
+    return dict(
+        reward=reward,
+        reliability=reliability,
+        engineering_only=False,
+        explanation_contribution=explanation,
+        mechanism_identification=mechanism,
+        counterexample_significance=counterexample * significance,
+        unresolved_questions=appraisal["unresolved_questions"] if appraisal else [],
+        followup_potential=future,
+        reason="Evidence-gated scientific value heuristic",
+    )
+
+
+def surprisal(prior, posterior):
+    """AutoDiscovery (NeurIPS 2025), equations (1)-(5), including the belief-shift gate.
+
+    This reproduces its scoring rule on supplied samples, not its complete LLM
+    sampling, data-driven discovery agent or published evaluation protocol.
+    """
+    if not prior or not posterior:
+        return dict(reward=0.0, bayesian_surprise=None, belief_shift=False)
+    if len(prior) != len(posterior):
+        raise ValueError("Prior and posterior sample counts must match")
+    from scipy.special import betaln, digamma
+
+    n, k0, k1 = len(prior), sum(prior), sum(posterior)
+    a0, b0 = 1 + k0, 1 + n - k0
+    a1, b1 = a0 + k1, b0 + n - k1
+    kl = float(
+        betaln(a0, b0)
+        - betaln(a1, b1)
+        + (a1 - a0) * digamma(a1)
+        + (b1 - b0) * digamma(b1)
+        + (a0 + b0 - a1 - b1) * digamma(a1 + b1)
+    )
+    before, after = a0 / (a0 + b0), a1 / (a1 + b1)
+    shift = (before - 0.5) * (after - 0.5) <= 0 and before != after
+    return dict(
+        reward=float(shift and kl > 1e-12),
+        bayesian_surprise=max(0.0, kl),
+        belief_shift=shift,
+        prior_beta=[a0, b0],
+        posterior_beta=[a1, b1],
+        prior_mean=before,
+        posterior_mean=after,
+    )
+
+
+def synchronize(service, state):
+    if "goal_search" not in state:
+        return
+    search = state["goal_search"]
+    for experiment, receipt in state["evidence"].items():
+        if experiment not in search["rollouts"]:
+            selection = search["selection_paths"][state["directions"][receipt["direction"]]["plan"]]
+            search["rollouts"][experiment] = dict(
+                direction=receipt["direction"],
+                path=selection["path"],
+                decomposition_revision=selection["decomposition_revision"],
+                at=time.time(),
+            )
+
+
+def record_selection(state):
+    if "goal_search" not in state:
+        return
+    row = state["directions"][state["active"]]
+    state["goal_search"]["selection_paths"].setdefault(
+        row["plan"],
+        dict(
+            path=_direction_path(state, row["id"]),
+            decomposition_revision=_current(state)["revision"],
+        ),
+    )
+
+
+def statistics(service, state):
+    stats = defaultdict(lambda: dict(visits=0, value_sum=0.0, mean_value=0.0))
+    inferences = _inferences(state)
+    for experiment, rollout in state["goal_search"]["rollouts"].items():
+        outcome = _reward(service, state, state["evidence"].get(experiment), inferences)
+        for key in rollout["path"]:
+            stats[key]["visits"] += 1
+            stats[key]["value_sum"] += outcome["reward"]
+    for row in stats.values():
+        row["mean_value"] = row["value_sum"] / row["visits"]
+    return dict(stats)
+
+
+def latest_goal_review(state):
+    search = state.get("goal_search")
+    if not search:
+        return None
+    for review in reversed(search["goal_reviews"]):
+        if review["evidence_sha256"] == digest([state["evidence"], state["reviews"]]):
+            return review
+    return None
+
+
+def _reframe_reasons(service, state):
+    config = configuration(service)
+    if not config.dynamic_redecomposition or not _current(state):
+        return []
+    current = _current(state)
+    reasons = []
+    last = latest_goal_review(state)
+    if (
+        last
+        and not last["assessment"]["answered"]
+        and (last["decomposition_revision"] == current["revision"])
+    ):
+        reasons.append("Independent synthesis found gaps in the original question")
+    scientific_count = sum(r["status"] == "checked_observation" for r in state["evidence"].values())
+    if scientific_count - current["experiments_at_revision"] >= (config.reframe_interval):
+        reasons.append("Scheduled macro reconsideration after new experiment outcomes")
+    if any(
+        r["status"] == "independently_falsified" and rid not in current["evidence_refs"]
+        for rid, r in state["reviews"].items()
+    ):
+        reasons.append("A new independently verified counterexample changes the research agenda")
+    return reasons
+
+
+def budget_status(service, state):
+    from .research_finalization import execution_deadline
+
+    config = configuration(service)
+    experiments = service._all("experiments")
+    reasons = []
+    if len(experiments) >= config.max_experiments:
+        reasons.append("experiment_count")
+    if len(state["directions"]) >= config.max_directions and all(
+        row["status"] in {"observed", "closed", "blocked"}
+        or row["status"] == "paused"
+        and not row.get("suspended_by_selection")
+        for row in state["directions"].values()
+    ):
+        reasons.append("direction_count")
+    if time.time() >= execution_deadline(service.manifest):
+        reasons.append("experiment_time")
+    if _reframe_reasons(service, state) and (
+        len(state["goal_search"]["decompositions"]) >= config.max_decompositions
+    ):
+        reasons.append("macro_revision_count")
+    return dict(
+        exhausted=bool(reasons),
+        reasons=reasons,
+        admitted_experiments=len(experiments),
+        max_experiments=config.max_experiments,
+        remaining_experiments=max(0, config.max_experiments - len(experiments)),
+        directions=len(state["directions"]),
+        max_directions=config.max_directions,
+        decomposition_revisions=len(state["goal_search"]["decompositions"]),
+        max_decompositions=config.max_decompositions,
+    )
+
+
+def rank(service, state, ranking):
+    config = configuration(service)
+    if config is None:
+        return ranking
+    stats = statistics(service, state)
+    budget = budget_status(service, state)
+    due = _reframe_reasons(service, state)
+    problems = _problems(state)
+    search = state["goal_search"]
+    # Breadth schedules an initial look at each subproblem. A checked diagnostic
+    # is such a look, while earning no scientific reward or hypothesis inference.
+    # Requiring scientific acceptance here deadlocks exploratory commissioning:
+    # its tested branch cannot be selected again and all successors stay blocked.
+    visited = {
+        search["assignments"][r["direction"]]
+        for r in state["evidence"].values()
+        if r["status"] in {"checked_observation", "checked_diagnostic"}
+    }
+    uncovered = _leaves(state) - visited
+    inferences = _inferences(state)
+    scores = {}
+    for entry in ranking:
+        direction = entry["direction"]
+        path = _direction_path(state, direction)
+        values = []
+        for parent, key in zip(path, path[1:], strict=False):
+            local = stats.get(key, {})
+            visits = local.get("visits", 0)
+            parent_visits = stats.get(parent, {}).get("visits", 0)
+            prior = (
+                problems[key[8:]]["priority"]
+                if key.startswith("problem:")
+                else (
+                    entry["marginal_value"]
+                    if entry["marginal_value"] is not None
+                    else entry["potential_value"] * 0.5
+                )
+            )
+            value = (
+                (
+                    local["mean_value"]
+                    + config.exploration_constant
+                    * math.sqrt(2 * math.log(max(1, parent_visits)) / visits)
+                )
+                if visits
+                else 1_000_000.0 + prior
+            )
+            values.append(value)
+        scores[direction] = tuple(values)
+        entry.update(
+            mcts_path=path,
+            mcts_visits=stats.get(path[-1], {}).get("visits", 0),
+            mcts_mean_value=stats.get(path[-1], {}).get("mean_value", 0.0),
+            mcts_uct=values,
+            reward_policy=config.reward_policy,
+        )
+        reason = None
+        problem = search["assignments"][direction]
+        shared = [
+            r
+            for r in inferences
+            if r["direction"] == direction and r["shared"] and r["prospective"]
+        ]
+        if budget["exhausted"]:
+            reason = "Goal exploration resource budget exhausted: " + ", ".join(budget["reasons"])
+        elif due:
+            reason = "Scientific feedback requires macro redecomposition before more experiments"
+        elif shared:
+            reason = (
+                "Shared evidence already tests this contrast; design a successor or replication"
+            )
+        entry["breadth_preferred"] = problem in uncovered
+        if reason and entry["eligible"]:
+            entry.update(eligible=False, reason=reason)
+    return sorted(
+        ranking,
+        key=lambda r: (
+            not r["eligible"],
+            not r["breadth_preferred"],
+            tuple(-v for v in scores[r["direction"]]),
+            r["estimated_seconds"],
+            r["direction"],
+        ),
+    )
+
+
+def admission_guard(service, *, state=None, plan=None, stage="evidence", purpose=None):
+    config = configuration(service)
+    if config is None:
+        return
+    if len(service._all("experiments")) >= config.max_experiments:
+        raise ValueError("Goal exploration experiment budget exhausted")
+    if state is None:
+        from .scientific_state import Journal
+
+        _, state = Journal(service, "active").snapshot(FAMILY)
+    if not state.get("goal_search") or not _current(state):
+        raise ValueError("Decompose the scientific goal before starting experiments")
+    if stage == "exploration" and purpose == "diagnostic" and state.get("handoff"):
+        return
+    if budget_status(service, state)["exhausted"] or _reframe_reasons(service, state):
+        raise ValueError("Goal search requires budget closeout or macro redecomposition")
+    active = state.get("active")
+    node = state["directions"].get(active, {})
+    if (
+        not plan
+        or plan != node.get("plan")
+        or node.get("status") not in {"active", "observed", "blocked"}
+    ):
+        raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
+
+
+def validate_goal_assessment(service, state, assessment):
+    goal = assessment.get("goal_assessment")
+    if goal is None:
+        raise ValueError("Independently assess whether the original scientific goal is answered")
+    synthesis = GoalSynthesis.model_validate(goal)
+    if synthesis.answered:
+        if set(synthesis.coverage) != _leaves(state):
+            raise ValueError("A goal answer must cover every current leaf subproblem")
+        for problem, refs in synthesis.coverage.items():
+            if not refs or set(refs) - state["reviews"].keys():
+                raise ValueError(
+                    "Goal coverage requires current independent scientific claim reviews"
+                )
+            if any(
+                state["goal_search"]["assignments"][state["reviews"][ref]["direction"]] != problem
+                for ref in refs
+            ):
+                raise ValueError("Each synthesis citation must adjudicate the stated subproblem")
+        if assessment["decision"] != "accept":
+            raise ValueError("An answered goal must have an accepted synthesis")
+    elif not budget_status(service, state)["exhausted"]:
+        if assessment["decision"] != "continue" or not synthesis.next_decomposition:
+            raise ValueError(
+                "An unanswered goal with resources left must return to macro decomposition"
+            )
+    return synthesis
+
+
+def apply_goal_assessment(service, state, assessment, director_id):
+    if configuration(service) is None:
+        return
+    synthesis = validate_goal_assessment(service, state, assessment)
+    state["goal_search"]["goal_reviews"].append(
+        dict(
+            assessment=synthesis.model_dump(mode="json"),
+            director_ref=director_id,
+            evidence_sha256=digest([state["evidence"], state["reviews"]]),
+            decomposition_revision=_current(state)["revision"] if _current(state) else 0,
+            at=time.time(),
+        )
+    )
+
+
+def view(service, state):
+    config = configuration(service)
+    if config is None:
+        return None
+    search = state["goal_search"]
+    stats = statistics(service, state)
+    inferences = _inferences(state)
+    budget = budget_status(service, state)
+    due = _reframe_reasons(service, state)
+    review = latest_goal_review(state)
+    if not _current(state):
+        phase = "macro_decomposition"
+    elif budget["exhausted"]:
+        phase = "budget_closeout"
+    elif review and review["assessment"]["answered"]:
+        phase = "goal_answered"
+    elif due:
+        phase = "macro_redecomposition"
+    elif state.get("pending"):
+        phase = (
+            "breadth_validation" if not stats.get("root", {}).get("visits") else "deep_exploration"
+        )
+    else:
+        phase = "value_selection"
+    return dict(
+        mode="goal_constrained_free_exploration",
+        config=search["config"],
+        phase=phase,
+        decomposition=_current(state),
+        decomposition_history=search["decompositions"],
+        assignments=search["assignments"],
+        statistics=stats,
+        budget=budget,
+        redecomposition_reasons=due,
+        evidence_transfers=search["transfers"],
+        cross_branch_inferences=inferences,
+        assessments={
+            k: dict(v, current=_assessment(state, k) is not None)
+            for k, v in search["assessments"].items()
+        },
+        rollouts={
+            key: dict(row, outcome=_reward(service, state, state["evidence"].get(key), inferences))
+            for key, row in search["rollouts"].items()
+        },
+        goal_review=review,
+        goal_review_history=search["goal_reviews"],
+        goal_answered=bool(review and review["assessment"]["answered"]),
+        authority=(
+            "Search scores and transferred evidence are provisional; "
+            "native claim reviews decide science"
+        ),
+    )
+
+
+def agenda_command(service, state, action, spec):
+    if configuration(service) is None:
+        raise ValueError("This study has no frozen goal-constrained free exploration contract")
+    {"decompose": decompose, "assess": assess, "link_evidence": link_evidence}[action](
+        service, state, spec
+    )
+
+
+def worker_guidance(service):
+    if configuration(service) is None:
+        return ""
+    return """
+This study uses Goal-Constrained Free Exploration, the enhanced exploration workflow.
+Run the complete loop autonomously: macro decomposition -> breadth validation ->
+scientific-value selection -> deeper experiments -> evidence-driven macro redecomposition.
+Before proposing experiments call explore('decompose', ...): partition the ORIGINAL
+question into subproblems with goal_contribution, frozen scope_refs, success_criteria,
+candidate hypotheses (statement, assumptions, falsifier) and priorities. Declare
+`target_observables` with physical units and operational definitions of the original goal
+(e.g. standoff distance relative to the obstacle, not magnetic pressure as a substitute).
+For each experiment declare contribution_kind: direct, constraint, prerequisite or
+numerical_control. A direct test measures the target; a constraint must distinguish
+opposite scientific decisions; prerequisites name bridge_test explaining the next actual
+test of the original quantity. A useful conditional result need not settle the root.
+Inspect the action schema first. Design distinct initial low-cost tests across the leaf
+subproblems, rather than immediately optimizing one hypothesis. Bind each Direction to subproblem,
+hypothesis_ids and scope_refs. Supply evidence_context and exact measurement_definitions
+when observations could transfer. Prediction.mechanism identifies a declared hypothesis.
+Use MCTS as scheduling advice. The strong Worker may choose another eligible in-scope
+experiment with a stated reason. For a major mechanism/method decision compare 2-4
+alternatives with research_direction('prepare', {'direction': ID, 'novelty': false});
+use novelty=true for a new scientific idea requiring SciMON iteration. A ready first
+discriminating test can select and run immediately. Continue numerical controls under
+the same immutable plan. Use actual experimental
+tools, counterexample search, minimal hypothesis repair, numerical controls and independent
+claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+to reflect once and update ACE/ExpeL. Do not repeat this for every grid point. When new
+evidence changes strategy or progress stalls, use scientific_record('strategy', {}) before
+replanning. These are event-driven decisions, not prerequisites to every select/run.
+After checked measurements, assess each branch with actual evidence_refs, explanation
+contribution, mechanism identification, counterexample significance, unresolved questions,
+followup_potential and rationale. Reliability is computed by the host. Assessments are
+judgments for scheduling, not scientific certification. If reward_policy=bayesian_surprise,
+elicit independent boolean belief_prior_samples before experimentation and posterior_samples
+after reading results. Keep the sample count equal; do not invent or summarize sampling runs.
+Use link_evidence(source, target, metric_map, rationale) for matching physical contexts,
+units, conditions and controls; preregister links when possible. Shared evidence changes
+other branches' provisional prediction status without fabricating a new experiment or
+granting independent claim approval. Inspect current inferences before duplicating a test.
+With new evidence, revise the MACRO structure using decompose operation split, merge,
+reorganize, supplement or reprioritize. Send the COMPLETE new subproblem tree, predecessor
+lineage, explicit reassignments of existing branches, evidence_refs and scientific rationale.
+Keep every old branch and receipt traceable. Periodic or counterexample-triggered reframe
+requests must be handled before more experiments. A split/merge is more than a new
+experiment below an unchanged hypothesis. Scope exclusions and resource ceilings stay fixed.
+At synthesis use the existing deliver action and independent Director, then independent
+report review. The Director must supply goal_assessment on the original question. When
+unanswered and resources remain, use its next_decomposition suggestions to reframe and
+continue autonomously. At a resource ceiling, report the strongest supported conclusion,
+counterexamples, coverage and unresolved gaps. A bounded accepted report can remain
+scientifically unanswered. Never ask the researcher to choose a branch mid-investigation.
+"""
+
+
+# Immutable experiment tree and native operations
 
 FAMILY = "autonomous_exploration"
 Unit = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
@@ -84,7 +1070,8 @@ class Direction(TasteModel):
         default_factory=dict, max_length=12
     )
     predictions: list[Prediction] = Field(
-        default_factory=list, max_length=16,
+        default_factory=list,
+        max_length=16,
         description=(
             "Quantitative rival predictions in the named metric's declared unit. Link a "
             "prediction to its downstream decision by using the mechanism as the outcome ID "
@@ -95,6 +1082,10 @@ class Direction(TasteModel):
     outcomes: Annotated[dict[Identifier, Outcome], Field(min_length=2, max_length=8)]
     distinctness: Text
     goal_link: Text
+    contribution_kind: Literal["direct", "constraint", "prerequisite", "numerical_control"] = (
+        "constraint"
+    )
+    bridge_test: Text | None = None
     decision_target: Text
     scope_relation: Literal["within_goal", "contested_pivot"] = "within_goal"
     guidance_refs: Refs = Field(default_factory=list)
@@ -116,7 +1107,11 @@ class Direction(TasteModel):
     def meaningful_branches(self):
         if bool(self.repair_case) != bool(self.repair_candidate):
             raise ValueError("An execution repair names both its case and searched candidate")
-        if self.resolution and self.resolution.metric and self.resolution.metric not in self.metrics:
+        if (
+            self.resolution
+            and self.resolution.metric
+            and self.resolution.metric not in self.metrics
+        ):
             raise ValueError("Resolve a named prospective metric")
         if set(self.measurement_definitions) - self.metrics.keys():
             raise ValueError("Define units and uncertainty for a declared metric")
@@ -240,7 +1235,7 @@ MODELS = dict(
     observe=Observe,
     deliver=Deliver,
     respond_intervention=InterventionResponse,
-    **goal_search.MODELS,
+    **AGENDA_MODELS,
 )
 
 
@@ -281,7 +1276,7 @@ def _scope(service):
 
 def _initialize(service, state):
     contract = _scope(service)
-    goal_search.initialize(service, state)
+    initialize(service, state)
     if "scope" in state:
         if state["scope"] != contract:
             raise ValueError("Frozen operator objective or protocol changed")
@@ -449,7 +1444,9 @@ def _rank(service, state):
                 marginal_value=adjusted,
                 potential_value=potential,
                 detectability_status="forecast" if ratio is not None else "unknown",
-                marginal_value_bounds=[0.0, potential] if adjusted is None else [adjusted, adjusted],
+                marginal_value_bounds=[0.0, potential]
+                if adjusted is None
+                else [adjusted, adjusted],
                 overlap_with_tested=overlap,
                 decision_relevance=row["decision_relevance"],
                 detectability_ratio=ratio,
@@ -469,19 +1466,24 @@ def _rank(service, state):
     for eligible in (True, False):
         for known in (True, False):
             group = [
-                r for r in ranking
+                r
+                for r in ranking
                 if r["eligible"] == eligible and (r["marginal_value"] is not None) == known
             ]
             field = "marginal_value" if known else "potential_value"
-            order.extend(order_by_scientific_value(
-                group, tolerance, score=lambda r: r[field],
-                cost=lambda r: (r["estimated_seconds"], r["direction"]),
-            ))
-    return goal_search.rank(service, state, order), remaining
+            order.extend(
+                order_by_scientific_value(
+                    group,
+                    tolerance,
+                    score=lambda r, field=field: r[field],
+                    cost=lambda r: (r["estimated_seconds"], r["direction"]),
+                )
+            )
+    return rank(service, state, order), remaining
 
 
 def _propose(service, state, spec):
-    goal_search.before_propose(service, state, spec)
+    before_propose(service, state, spec)
     history = list(state["directions"].values())
     steer = {r["id"]: r for r in steering(service.root)}
     director = {r["id"]: r for r in service._all("director") if r.get("decision") == "replan"}
@@ -491,15 +1493,38 @@ def _propose(service, state, spec):
         if proposal.repair_case:
             if service.taste_config().extensions.get("repair") != "active":
                 raise ValueError("Execution repair requires the active repair module")
-            case = Journal(service, "active").snapshot("ideas")[1].get("repair_cases", {}).get(proposal.repair_case)
+            case = (
+                Journal(service, "active")
+                .snapshot("ideas")[1]
+                .get("repair_cases", {})
+                .get(proposal.repair_case)
+            )
             if not case or case["status"] != "open":
                 raise ValueError("Unknown or suspended execution repair case")
-            repair = next((p for p in case["rounds"][-1]["proposals"] if p["candidate"] == proposal.repair_candidate), None)
+            repair = next(
+                (
+                    p
+                    for p in case["rounds"][-1]["proposals"]
+                    if p["candidate"] == proposal.repair_candidate
+                ),
+                None,
+            )
             core = case["spec"]["core"]
-            if not repair or any(row[field] != core[name] for field, name in (
-                ("question", "proposition"), ("mechanism", "mechanism"), ("observable", "observable")
-            )) or not set(core["invariant_controls"]) <= set(proposal.controls):
-                raise ValueError("Execution repair must retain the searched scientific core and controls")
+            if (
+                not repair
+                or any(
+                    row[field] != core[name]
+                    for field, name in (
+                        ("question", "proposition"),
+                        ("mechanism", "mechanism"),
+                        ("observable", "observable"),
+                    )
+                )
+                or not set(core["invariant_controls"]) <= set(proposal.controls)
+            ):
+                raise ValueError(
+                    "Execution repair must retain the searched scientific core and controls"
+                )
             execution_repair = True
         if row["id"] in state["directions"]:
             raise ValueError("Direction IDs are immutable; use a new ID for a changed test")
@@ -514,8 +1539,12 @@ def _propose(service, state, spec):
             for ref in [*n["evidence_refs"], *n["guidance_refs"]]
         }
         new_basis = (set(proposal.evidence_refs) | set(proposal.guidance_refs)) - prior_bases
-        if (state["selections"] and proposal.parent == "root" and not new_basis
-                and "goal_search" not in state):
+        if (
+            state["selections"]
+            and proposal.parent == "root"
+            and not new_basis
+            and "goal_search" not in state
+        ):
             raise ValueError(
                 "Additional root directions need new evidence or operator/Director guidance"
             )
@@ -532,7 +1561,7 @@ def _propose(service, state, spec):
                 for ref, row in state.get("review_feedback", {}).items()
                 if parent["id"] in row["directions"]
             )
-            inherited.update(goal_search.related_evidence(state, parent["id"]))
+            inherited.update(related_evidence(state, parent["id"]))
             if not (inherited.intersection(proposal.evidence_refs) or proposal.guidance_refs):
                 raise ValueError(
                     "A child direction must address its parent's recorded evidence or reflection"
@@ -570,7 +1599,9 @@ def _propose(service, state, spec):
                 _similarity(_parameter_template(row[k]), _parameter_template(previous[k])) >= 0.76
                 for k in ("mechanism", "observable", "test")
             )
-            if same_design and not (proposal.replication_of or proposal.discrimination_test or execution_repair):
+            if same_design and not (
+                proposal.replication_of or proposal.discrimination_test or execution_repair
+            ):
                 raise ValueError(
                     "Parameter variants need a preregistered threshold and opposite decisions"
                 )
@@ -590,9 +1621,13 @@ def _propose(service, state, spec):
                 _norm(row[k]) == _norm(previous[k]) for k in ("mechanism", "observable", "test")
             )
             predeclared_contrast = proposal.discrimination_test and not identical_action
-            if not proposal.replication_of and not execution_repair and (
-                identical_action
-                or (all(s >= 0.9 for s in comparisons) and not predeclared_contrast)
+            if (
+                not proposal.replication_of
+                and not execution_repair
+                and (
+                    identical_action
+                    or (all(s >= 0.9 for s in comparisons) and not predeclared_contrast)
+                )
             ):
                 raise ValueError(
                     "Existing direction already uses this test for this mechanism and observable"
@@ -608,12 +1643,11 @@ def _propose(service, state, spec):
             source=proposal.parent,
             target=proposal.id,
         )
-    goal_search.after_propose(state, spec)
+    after_propose(state, spec)
 
 
 def _select(service, state, spec):
     ranking, _ = _rank(service, state)
-    goal_search.before_select(service, state, spec, ranking)
     chosen = spec.direction or next((r["direction"] for r in ranking if r["eligible"]), None)
     entry = next((r for r in ranking if r["direction"] == chosen), None)
     authorizing = bool(
@@ -623,7 +1657,10 @@ def _select(service, state, spec):
         and entry["reason"].startswith("requires a Director")
     )
     if entry is None or not (
-        entry["eligible"] or authorizing and entry["fits"] and entry["potential_value"] > 1e-12
+        entry["eligible"]
+        or authorizing
+        and entry["fits"]
+        and entry["potential_value"] > 1e-12
         and entry["marginal_value"] != 0
     ):
         raise ValueError("No eligible direction for this selection")
@@ -656,8 +1693,11 @@ def _select(service, state, spec):
         node["director_ref"] = spec.director_ref
     taste = service._taste_load() if service.taste_config().mode == "active" else None
     issue = node.get("issue_id")
-    if issue and (not taste or issue not in taste["issues"]
-                  or taste["issues"][issue]["claim_id"] != spec.claim_id):
+    if issue and (
+        not taste
+        or issue not in taste["issues"]
+        or taste["issues"][issue]["claim_id"] != spec.claim_id
+    ):
         raise ValueError("The named issue must exist and refer to this scientific claim")
     matching_plan = spec.plan
     if taste and not node["plan"]:
@@ -673,18 +1713,30 @@ def _select(service, state, spec):
             for candidate in search["candidates"]
             if search["selected"] in (None, candidate["candidate_id"])
             and candidate["operation"].strip() == node["test"].strip()
-            and (search["selected"] or service._taste_search_current(
-                taste, search, candidate_id=candidate["candidate_id"]
-            ) and any(r["candidate"] == candidate["candidate_id"] and r["eligible"]
-                      for r in search["ranking"]))
+            and (
+                search["selected"]
+                or service._taste_search_current(
+                    taste, search, candidate_id=candidate["candidate_id"]
+                )
+                and any(
+                    r["candidate"] == candidate["candidate_id"] and r["eligible"]
+                    for r in search["ranking"]
+                )
+            )
         ]
         # Only a unique exact prospective operation can authorize automatic plan reuse.
         if len(candidates) == 1:
             search, candidate = candidates[0]
             if not search["selected"]:
-                service._taste_select(taste, dict(
-                    search=search["search_id"], candidate=candidate["candidate_id"], reason=spec.reason
-                ), existing_plan=matching_plan)
+                service._taste_select(
+                    taste,
+                    dict(
+                        search=search["search_id"],
+                        candidate=candidate["candidate_id"],
+                        reason=spec.reason,
+                    ),
+                    existing_plan=matching_plan,
+                )
                 service._taste_save(taste)
             matching_plan = search["plan"]
     previous = state["active"]
@@ -726,7 +1778,7 @@ def _select(service, state, spec):
     node.pop("suspended_by_selection", None)
     node.update(plan=note["id"], claim_id=spec.claim_id, status="active")
     state["active"] = chosen
-    goal_search.record_selection(state)
+    record_selection(state)
     state["selections"].append(
         dict(
             direction=chosen,
@@ -751,14 +1803,32 @@ def _select(service, state, spec):
                 }
                 for candidate in ranking
             ],
-            **({"mcts_selection": {
-                "decomposition_revision": state["goal_search"]["decompositions"][-1]["revision"],
-                "candidates": [
-                    {k: r[k] for k in ("direction", "eligible", "reason", "mcts_path",
-                                      "mcts_visits", "mcts_mean_value", "mcts_uct")}
-                    for r in ranking
-                ],
-            }} if "goal_search" in state else {}),
+            **(
+                {
+                    "mcts_selection": {
+                        "decomposition_revision": state["goal_search"]["decompositions"][-1][
+                            "revision"
+                        ],
+                        "candidates": [
+                            {
+                                k: r[k]
+                                for k in (
+                                    "direction",
+                                    "eligible",
+                                    "reason",
+                                    "mcts_path",
+                                    "mcts_visits",
+                                    "mcts_mean_value",
+                                    "mcts_uct",
+                                )
+                            }
+                            for r in ranking
+                        ],
+                    }
+                }
+                if "goal_search" in state
+                else {}
+            ),
         )
     )
     _event(
@@ -854,8 +1924,11 @@ def _refresh(service, state):
                     raise ValueError("This execution produced none of the proposed observables")
                 if declared:
                     cells = service.measurement_cells(experiment, declared)
-                    metrics = {name: cell["value"] for name, cell in cells.items()
-                               if cell["status"] == "available"}
+                    metrics = {
+                        name: cell["value"]
+                        for name, cell in cells.items()
+                        if cell["status"] == "available"
+                    }
                     if not metrics:
                         raise ValueError("Specified observations are unavailable")
                 if diagnostic:
@@ -873,8 +1946,9 @@ def _refresh(service, state):
             reason=reason,
             sha256=fingerprint(receipt),
             claim_id=node["claim_id"],
-            outputs=sorted(name for name in receipt.get("outputs", [])
-                           if name in receipt.get("artifacts", {})),
+            outputs=sorted(
+                name for name in receipt.get("outputs", []) if name in receipt.get("artifacts", {})
+            ),
             artifact_count=len(receipt.get("artifacts", {})),
             artifact_manifest="experiments/" + experiment + ".json",
             observed_metrics=metrics,
@@ -951,7 +2025,7 @@ def _refresh(service, state):
         reviews=reviews,
         pending=sorted(pending),
     )
-    goal_search.synchronize(service, state)
+    synchronize(service, state)
     known = {e["record_id"] for e in state["events"] if e["kind"] == "operator_steer"}
     for message in steering(service.root):
         if message["id"] not in known:
@@ -1014,7 +2088,11 @@ def _refresh_review_feedback(service, state, evidence, review_rows, latest):
             disposition=verdict["disposition"],
             evidence_gaps=verdict["evidence_gaps"],
             next_test=verdict["next_test"],
-            **({"next_test_metrics": verdict["next_test_metrics"]} if verdict.get("next_test_metrics") else {}),
+            **(
+                {"next_test_metrics": verdict["next_test_metrics"]}
+                if verdict.get("next_test_metrics")
+                else {}
+            ),
             packet_sha256=review["packet_sha256"],
         )
         if not any(
@@ -1088,8 +2166,11 @@ def _report_state(service, handoff_hash):
                 report_sha256=row["report_sha256"],
                 report=row["report"],
                 report_id=row.get("id"),
-                **({"goal_assessment": row["assessment"]["goal_assessment"]}
-                   if (row.get("assessment") or {}).get("goal_assessment") else {}),
+                **(
+                    {"goal_assessment": row["assessment"]["goal_assessment"]}
+                    if (row.get("assessment") or {}).get("goal_assessment")
+                    else {}
+                ),
             )
         except (ValueError, KeyError, OSError):
             continue
@@ -1241,7 +2322,7 @@ def _request_handoff(service, state, proposal):
         ),
         None,
     )
-    exhausted = "goal_search" in state and goal_search.budget_status(service, state)["exhausted"]
+    exhausted = "goal_search" in state and budget_status(service, state)["exhausted"]
     if rejection and not exhausted and not _reconsideration_allowed(service, state, rejection):
         raise ValueError(
             "The Director requested further investigation. Address its next test with "
@@ -1320,7 +2401,7 @@ def apply_handoff_assessment(service, director_id, packet):
         if current.get("status") == "pending" and current["id"] == requested["id"]:
             if current != requested:
                 raise ValueError("Current handoff request differs from the Director packet")
-            goal_search.apply_goal_assessment(service, state, assessment, director_id)
+            apply_goal_assessment(service, state, assessment, director_id)
             current.update(
                 status="accepted" if decision == "accept" else "continue",
                 assessment={**assessment, "director_ref": director_id},
@@ -1364,7 +2445,9 @@ def _resolvable_rivals(node):
     if metric is None:
         # Old forecasts can bind unambiguously via their unit only when all metrics
         # are defined and exactly one has that unit. Units are case-sensitive.
-        matching = [name for name, field in definitions.items() if field["unit"] == resolution["unit"]]
+        matching = [
+            name for name, field in definitions.items() if field["unit"] == resolution["unit"]
+        ]
         if len(matching) != 1 or node.get("metrics", {}).keys() != definitions.keys():
             return False
         metric = matching[0]
@@ -1376,9 +2459,12 @@ def _resolvable_rivals(node):
         if prediction.get("metric") != metric or not conditions or not prediction.get("observable"):
             continue
         decisions = {
-            outcome["decision"] for key, outcome in node["outcomes"].items()
-            if outcome["probability"] > 0 and (
-                key == prediction["mechanism"] or prediction.get("expected") == outcome["prediction"]
+            outcome["decision"]
+            for key, outcome in node["outcomes"].items()
+            if outcome["probability"] > 0
+            and (
+                key == prediction["mechanism"]
+                or prediction.get("expected") == outcome["prediction"]
             )
         }
         if len(decisions) == 1:
@@ -1390,9 +2476,12 @@ def _resolvable_rivals(node):
                 continue
             for low, high in ((first, second), (second, first)):
                 upper, lower = low.get("upper"), high.get("lower")
-                if upper is not None and lower is not None:
-                    if lower - upper > resolution["measurement_resolution"]:
-                        return True
+                if (
+                    upper is not None
+                    and lower is not None
+                    and lower - upper > resolution["measurement_resolution"]
+                ):
+                    return True
     return False
 
 
@@ -1418,8 +2507,13 @@ def _tested_review_requests(state):
                 value = receipt.get("observed_metrics", {}).get(metric)
                 definition = node.get("measurement_definitions", {}).get(metric, {})
                 field = node.get("metrics", {}).get(metric)
-                if (type(value) in (int, float) and math.isfinite(value) and definition.get("unit") == unit
-                        and field and field[0] in receipt["outputs"]):
+                if (
+                    type(value) in (int, float)
+                    and math.isfinite(value)
+                    and definition.get("unit") == unit
+                    and field
+                    and field[0] in receipt["outputs"]
+                ):
                     measured.add(metric)
             if required.keys() <= measured:
                 tested.add(ref)
@@ -1437,8 +2531,10 @@ def _handoff_requirements(state, ranking, remaining, *, director_enabled=False):
         if ratio is not None and ratio < 1:
             continue
         node = state["directions"][candidate["direction"]]
-        resolved_contrast = ratio is not None and ratio >= 1 and (
-            node.get("discrimination_test") or _resolvable_rivals(node)
+        resolved_contrast = (
+            ratio is not None
+            and ratio >= 1
+            and (node.get("discrimination_test") or _resolvable_rivals(node))
         )
         if node["plan"] or node["evidence_refs"] or node["guidance_refs"] or resolved_contrast:
             directions.append(node["id"])
@@ -1446,7 +2542,8 @@ def _handoff_requirements(state, ranking, remaining, *, director_enabled=False):
     # Stop resurfacing it when a direction citing the request has produced a checked receipt.
     addressed = _tested_review_requests(state)
     untested_reviews = [
-        rid for rid, feedback in state.get("review_feedback", {}).items()
+        rid
+        for rid, feedback in state.get("review_feedback", {}).items()
         if rid not in addressed and feedback.get("next_test") and feedback.get("evidence_gaps")
     ]
     prior = state.get("handoff_request") or {}
@@ -1454,9 +2551,14 @@ def _handoff_requirements(state, ranking, remaining, *, director_enabled=False):
         # A Worker can empty its candidate queue by pausing directions. The existing
         # Director judges whether a new attainable test is worthwhile before early delivery.
         required=bool(
-            not state["handoff"] and remaining > 0
-            and (director_enabled or directions or untested_reviews
-                 or prior.get("status") in {"pending", "continue"})
+            not state["handoff"]
+            and remaining > 0
+            and (
+                director_enabled
+                or directions
+                or untested_reviews
+                or prior.get("status") in {"pending", "continue"}
+            )
         ),
         directions=directions,
         untested_review_refs=untested_reviews,
@@ -1512,7 +2614,9 @@ def _tree(service, state, revision):
             "investigate",
             "Compare resolving power and scientific value. Cost breaks near ties."
             if by_id[recommended]["marginal_value"] is not None
-            else "Resolving power is unknown. Estimate it for the most valuable feasible candidate.",
+            else (
+                "Resolving power is unknown. Estimate it for the most valuable feasible candidate."
+            ),
         )
     elif requirements["pending_review_refs"]:
         phase, reason = (
@@ -1531,7 +2635,7 @@ def _tree(service, state, revision):
         )
     else:
         phase, reason = "formulate", "Formulate a discriminating direction for the frozen objective"
-    from .research_maintenance import migrated_steering_ids
+    from .scientific_state import migrated_steering_ids
 
     maintenance_ids = migrated_steering_ids(service.root)
     data = dict(
@@ -1571,10 +2675,15 @@ def _tree(service, state, revision):
         interventions=interventions,
         pending_interventions=unanswered,
         events=sorted(
-            [e for e in state["events"] if not (
-                e["kind"] in {"operator_steer", "intervention_response"}
-                and e.get("record_id") in maintenance_ids
-            )], key=lambda e: e["at"],
+            [
+                e
+                for e in state["events"]
+                if not (
+                    e["kind"] in {"operator_steer", "intervention_response"}
+                    and e.get("record_id") in maintenance_ids
+                )
+            ],
+            key=lambda e: e["at"],
         ),
         nodes=[
             dict(
@@ -1590,17 +2699,26 @@ def _tree(service, state, revision):
         edges=[],
         delivery=None,
     )
-    if free := goal_search.view(service, state):
+    if free := view(service, state):
         data["free_exploration"] = free
         for problem in (free["decomposition"] or {}).get("subproblems", []):
             parent = "root" if problem["parent"] == "root" else "macro:" + problem["parent"]
             key = "macro:" + problem["id"]
-            data["nodes"].append(dict(
-                id=key, parent=parent, kind="subproblem", title=problem["question"],
-                question=problem["question"], goal_link=problem["goal_contribution"],
-                status="subproblem", hypotheses=problem["hypotheses"],
-                success_criteria=problem["success_criteria"], evidence_refs=[], review_refs=[],
-            ))
+            data["nodes"].append(
+                dict(
+                    id=key,
+                    parent=parent,
+                    kind="subproblem",
+                    title=problem["question"],
+                    question=problem["question"],
+                    goal_link=problem["goal_contribution"],
+                    status="subproblem",
+                    hypotheses=problem["hypotheses"],
+                    success_criteria=problem["success_criteria"],
+                    evidence_refs=[],
+                    review_refs=[],
+                )
+            )
             data["edges"].append(dict(source=parent, target=key, kind="decomposition"))
         if free["phase"] in {"macro_decomposition", "macro_redecomposition", "budget_closeout"}:
             data["phase"] = free["phase"]
@@ -1631,8 +2749,7 @@ def _tree(service, state, revision):
         )
         parent = node["parent"]
         if free and (
-            parent == "root"
-            or free["assignments"][parent] != free["assignments"][node["id"]]
+            parent == "root" or free["assignments"][parent] != free["assignments"][node["id"]]
         ):
             parent = "macro:" + free["assignments"][node["id"]]
         if free:
@@ -1653,8 +2770,10 @@ def _tree(service, state, revision):
             synthesis = report["goal_assessment"]
             free["goal_answered"] = bool(synthesis["answered"] and report["status"] == "accepted")
             free["goal_review"] = dict(
-                assessment=synthesis, report_ref=report.get("report_id"),
-                packet_sha256=report["packet_sha256"], source="independent_report_review",
+                assessment=synthesis,
+                report_ref=report.get("report_id"),
+                packet_sha256=report["packet_sha256"],
+                source="independent_report_review",
             )
         theory = handoff.get("theory_candidate")
         if theory:
@@ -1686,8 +2805,11 @@ def _tree(service, state, revision):
             unresolved_interventions=unanswered,
             unresolved_at_handoff=state.get("unanswered_at_handoff", []),
             pending_independent_report_review=report["status"] != "accepted",
-            **({"goal_answered": free["goal_answered"], "goal_review": free["goal_review"]}
-               if free else {}),
+            **(
+                {"goal_answered": free["goal_answered"], "goal_review": free["goal_review"]}
+                if free
+                else {}
+            ),
         )
     return data
 
@@ -1762,8 +2884,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
             )
         if action == "propose":
             _propose(service, state, spec)
-        elif action in goal_search.MODELS:
-            goal_search.command(service, state, action, spec)
+        elif action in AGENDA_MODELS:
+            agenda_command(service, state, action, spec)
         elif action == "select":
             if any(row["response"] is None for row in _interventions(service, state)):
                 raise ValueError(
@@ -1818,7 +2940,9 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 )
                 _check_handoff_references(state, spec)
                 if remaining > 0 and requirements["pending_review_refs"]:
-                    raise ValueError("Await the pending independent claim review before early handoff")
+                    raise ValueError(
+                        "Await the pending independent claim review before early handoff"
+                    )
             # Preserve pre-existing handoff hashes and their immutable reviewed packets.
             proposal = spec.model_dump(mode="json")
             if spec.continuation_assessment is None:

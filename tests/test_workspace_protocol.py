@@ -706,3 +706,47 @@ def test_review_only_then_actual_experiment_in_resumed_worker(tmp_path, monkeypa
     assert actions[0]["experiment"].startswith("exp_")
     assert actions[0]["receipt_status"] in {"running", "succeeded", "queued"}
     assert not pending.exists()
+
+
+def test_context_cache_compaction_keeps_exact_bytes_and_restores_original_path(tmp_path):
+    from conjecture_solver.workspace_protocol import (
+        compact_context_pages,
+        context_page,
+        restore_context_page,
+    )
+
+    raw = ("Repeated original scientific tool output.\n" * 10000).encode()
+    name = context_page(tmp_path, raw, ".txt")
+    report = compact_context_pages(tmp_path)
+    assert report["files"] == 1 and report["stored_bytes"] < report["original_bytes"] / 10
+    assert not (tmp_path / name).exists()
+    restored = restore_context_page(tmp_path, name)
+    assert restored == tmp_path / name and restored.read_bytes() == raw
+    assert restore_context_page(tmp_path, "../outside.txt") is None
+
+
+def test_context_cache_tampering_is_rejected_without_losing_original(tmp_path):
+    from conjecture_solver.workspace_protocol import compact_context_pages, context_page
+
+    name = context_page(tmp_path, b"Original complete observation", ".txt")
+    original = tmp_path / name
+    original.write_text("Changed observation")
+    with pytest.raises(ValueError, match="changed"):
+        compact_context_pages(tmp_path)
+    assert original.read_text() == "Changed observation"
+
+
+def test_history_indexes_share_exact_messages_instead_of_repeating_prefixes(tmp_path):
+    from conjecture_solver.workspace_protocol import history_archive
+
+    messages = [dict(role="tool", content=(str(i) + " measured value\n") * 2000)
+                for i in range(10)]
+    for i in range(1, len(messages) + 1):
+        ref = history_archive(tmp_path, messages[:i])
+    index = json.loads((tmp_path / ref["path"]).read_text())
+    recovered = [json.loads((tmp_path / item["path"]).read_text())
+                 for item in index["messages"]]
+    assert recovered == messages
+    files = list((tmp_path / "tool_logs/context-pages").iterdir())
+    assert len(files) == 20  # Ten message bodies plus ten small indexes.
+    assert sum(p.stat().st_size for p in files) < 2 * len(json.dumps(messages).encode())

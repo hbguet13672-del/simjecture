@@ -1749,7 +1749,7 @@ function renderStudyRoute(data) {
   });
   const mode = document.getElementById("study-mode");
   mode.hidden = !data.exploration && !knownRoute(engine.mode);
-  SimjectureI18n.bindText(mode, () => data.exploration ? SimjectureI18n.t("workspace.explore.option")
+  SimjectureI18n.bindText(mode, () => data.exploration ? SimjectureI18n.t("monitor.exploreMode")
     : engine.mode === "minimal" ? SimjectureI18n.t("monitor.minimalMode") : engine.mode || "");
 }
 
@@ -2164,8 +2164,10 @@ function renderConclusion() {
       /```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`|(!?)\[([^\]]*)\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g,
       (full, image, caption, path) => {
         if (!path || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(path)) return full;
+        // i18n-technical-start: Rebase raw report markdown links; preserve captions and paths.
         const local = new URL(path, "http://study.local/" + base).pathname.slice(1);
         return `${image}[${caption}](study:${state.selectedCampaign}/${local})`;
+        // i18n-technical-end
       });
     window.WorkspaceRich.render(body, source, {id: state.selectedCampaign,
       studies: [{campaign: state.selectedCampaign}]});

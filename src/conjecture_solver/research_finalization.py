@@ -10,9 +10,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from .goal_exploration import GoalSynthesis
-from .harness_science import KnowledgeAssessment
 from .provider_retry import ProviderFailure
+from .scientific_contracts import GoalSynthesis, KnowledgeAssessment
 
 
 def default_report_reserve(wall_seconds):
@@ -128,9 +127,8 @@ class ResearchFinalization:
     def _validate_goal_report_assessment(self, verdict, packet):
         if not self.service.manifest.get("free_exploration"):
             return
-        from .autonomous_exploration import FAMILY
-        from .goal_exploration import validate_goal_assessment
-        from .research_harness import Journal
+        from .scientific_exploration import FAMILY, validate_goal_assessment
+        from .scientific_state import Journal
 
         if verdict.goal_assessment is None:
             raise ValueError(
