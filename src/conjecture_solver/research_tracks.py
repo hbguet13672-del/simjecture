@@ -40,6 +40,13 @@ class TrackService:
         ):
             return None
         root = self.proof_root()
+        from .global_goal_review import active_plan, reopen_completed_track
+
+        if (root / "research.json").is_file():
+            child = ResearchService(root)
+            if active_plan(child).get("status") == "retired":
+                return dict(status="retired", authority="Global goal review")
+            reopen_completed_track(child)
         launch_path = self.root / "study-launch.json"
         if not launch_path.is_file():
             return dict(
@@ -77,6 +84,7 @@ class TrackService:
                 proof_config = config.model_dump(mode="json")
                 proof_config.update(research_drive="proof", parallel_proof={"enabled": False})
                 request.update(
+                    global_goal_review={"enabled": False, "interval_seconds": 3600},
                     campaign_id=request["campaign_id"] + "-proof",
                     output_directory=str(root),
                     max_wall_seconds=cutoff - time.time(),
@@ -171,6 +179,9 @@ class TrackService:
         manifest = json.loads((root / "research.json").read_text())
         state_path = root / "supervisor/state.json"
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        from .global_goal_review import read
+
+        global_plan = read(root / "global-goal-review" / "active-plan.json", {})
         experiments = []
         for path in sorted((root / "experiments").glob("*.json")):
             record = json.loads(path.read_text())
@@ -193,7 +204,9 @@ class TrackService:
         return dict(
             root=str(root),
             drive="proof",
-            status=state.get("status", "starting"),
+            status="retired" if global_plan.get("status") == "retired" else state.get(
+                "status", "starting"),
+            global_plan={k: global_plan[k] for k in ("id", "action", "status") if k in global_plan},
             activity=state.get("activity"),
             last_error=state.get("last_error"),
             deadline=manifest["deadline"],
@@ -219,8 +232,9 @@ class TrackService:
             return {}
         child = ResearchService(root)
         rows = {}
+        held = child.global_evidence_holds()
         for record in child._all("experiments"):
-            if record["status"] != "succeeded":
+            if record["status"] != "succeeded" or record["id"] in held:
                 continue
             try:
                 workspace = root / "experiments" / record["id"] / "workspace"

@@ -112,6 +112,7 @@ def _reviewed(service, reviews, receipts):
     approved = {}
     latest = {}
     errors = {}
+    held = set(service.global_evidence_holds())
     for review in sorted(reviews.values(), key=lambda r: (r.get("resolved_at", 0), r["id"])):
         if review.get("status") != "resolved":
             continue
@@ -121,6 +122,8 @@ def _reviewed(service, reviews, receipts):
         refs = review.get("experiments", [])
         if (
             verdict.get("decision") != "approved"
+            or review.get("superseded_by")
+            or held.intersection(refs)
             or verdict.get("disposition") not in {"supported", "falsified"}
             or verdict.get("claim_id") != claim
             or not refs

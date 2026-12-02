@@ -406,6 +406,113 @@ def test_monitor_shows_real_sibling_branches_first_and_switches_graphs(site, ui,
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+@pytest.mark.parametrize("view", ["monitor", "workspace"])
+def test_exploration_refresh_preserves_reader_controls(site, ui, study, view):
+    base, app, project, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    mechanisms = [
+        "Density transport", "Velocity shear", "Thermal diffusion", "Magnetic induction",
+        "Vorticity cascade", "Pressure balance", "Energy dissipation", "Particle escape",
+    ]
+    invoke(study, "propose", directions=[
+        direction(f"branch_{i}", mechanism=mechanism, observable=mechanism,
+                  test=f"Measure {mechanism}")
+        for i, mechanism in enumerate(mechanisms)
+    ])
+    if view == "workspace":
+        path = app.workspace.directory(project) / "project.json"
+        record = load(path)
+        record["studies"] = [dict(
+            campaign=token, campaign_id="diffusion",
+            question=study.manifest["hypothesis"], path=str(study.root),
+        )]
+        put(path, record)
+        url = f"{base}/workspace#project={project}&view=autonomous&study={token}"
+        selector = "#study-runs .exploration-tree"
+    else:
+        url = f"{base}/monitor?campaign={token}"
+        selector = "#monitor-exploration"
+    page.goto(url)
+    tree = page.locator(selector)
+    expect(tree.locator(".exploration-heading")).to_contain_text("Registered directions 8")
+    tree.locator('[data-exploration-node="branch_0"] > button').click()
+    tree.locator('[data-inspector-node="branch_0"] > summary').click()
+    tree.locator(".exploration-events > summary").click()
+    page.set_viewport_size({"width": 1440, "height": 160})
+    canvas = tree.locator(".exploration-canvas")
+    canvas.evaluate("e => e.scrollTo(220, 70)")
+    position = canvas.evaluate("e => [e.scrollLeft, e.scrollTop]")
+    assert all(value > 0 for value in position)
+
+    # Real new data arrives through polling, including replacement of study cards.
+    invoke(study, "propose", directions=[
+        direction("late_branch", mechanism="Wave dispersion", observable="Frequency spectrum",
+                  test="Fit the dispersion relation"),
+    ])
+    expect(tree.locator(".exploration-heading")).to_contain_text(
+        "Registered directions 9", timeout=15000,
+    )
+    assert tree.evaluate("""e => ({
+        selected: e.dataset.selectedNode,
+        directionOpen: e.querySelector('[data-inspector-node="branch_0"]').open,
+        eventsOpen: e.querySelector('.exploration-events').open,
+        position: [e.querySelector('.exploration-canvas').scrollLeft,
+                   e.querySelector('.exploration-canvas').scrollTop],
+        newDirectionOpen: e.querySelector('[data-inspector-node="late_branch"]').open,
+    })""") == dict(
+        selected="branch_0", directionOpen=False, eventsOpen=True,
+        position=position, newDirectionOpen=True,
+    )
+
+
+def test_monitor_refresh_preserves_lists_logs_and_review_expansion(site, ui, study):
+    base, app, _, _ = site
+    page, expect = ui
+    token = app.registry.register(study.root)
+    page.goto(f"{base}/monitor?campaign={token}")
+    expect(page.locator("#monitor-exploration")).to_be_visible()
+    result = page.evaluate("""() => {
+        const data = state.snapshot;
+        data.snapshot.recent_events = Array.from({length: 24}, (_, i) => ({
+            id: `review_${i}`, kind: 'assistant', iteration: i,
+            summary: `Result ${i}`, research_note: 'Review explanation.',
+            outcome: 'needs_revision',
+        }));
+        data.executions = {total: 24, status_counts: {succeeded: 24}, active_id: 'run_0',
+            items: Array.from({length: 24}, (_, i) => ({
+                id: `run_${i}`, label: `Calculation ${i}`, iteration: i,
+                status: 'succeeded', action_name: 'run_python', description: 'Calculation',
+                console_excerpt: Array.from({length: 100}, (_, n) => `Line ${n}`).join('\\n'),
+            }))};
+        data.artifacts = Array.from({length: 24}, (_, i) => ({
+            name: `result_${i}.json`, path: `result_${i}.json`, size_label: '1 KB',
+            category: 'record', preview: 'download',
+        }));
+        renderSnapshot(true);
+        document.querySelector('.review-detail > summary').click();
+        document.querySelector('.artifact-records > summary').click();
+        const selectors = ['#execution-list', '#research-trace',
+                           '#artifacts-panel', '.console-output'];
+        for (const selector of selectors) document.querySelector(selector).scrollTop = 160;
+        const read = () => ({
+            reviewOpen: document.querySelector('.review-detail').open,
+            recordsOpen: document.querySelector('.artifact-records').open,
+            scroll: selectors.map(s => document.querySelector(s).scrollTop),
+        });
+        const before = read();
+        data.snapshot.recent_events[0].summary = 'Updated result';
+        data.executions.items[0].elapsed_wall_seconds = 1;
+        data.artifacts[0].size_label = '2 KB';
+        renderSnapshot(false);
+        return {before, after: read()};
+    }""")
+    assert result["before"]["reviewOpen"] is False
+    assert result["before"]["recordsOpen"] is True
+    assert all(value > 0 for value in result["before"]["scroll"])
+    assert result["after"] == result["before"]
+
+
 def test_localized_pendulum_demo_preserves_original_records_and_fits_on_mobile(site, ui, tmp_path):
     from demos.scientific_taste.directed_exploration import GOAL, run
 

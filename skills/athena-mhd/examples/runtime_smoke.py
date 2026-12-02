@@ -3,9 +3,14 @@ import cmath
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
+import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
+
+import numpy as np
+import scipy
+from scipy.linalg import expm
 
 runtime = Path(os.environ.get("ATHENA_RUNTIME", "/opt/acs-capabilities/athena-mhd-bb328f4"))
 binary = runtime / "bin/athena-cpaw"
@@ -41,6 +46,9 @@ def measure(coefficient, cells=64, directory=None):
 
 
 if __name__ == "__main__":
+    rotation = np.array([[0.0, -math.pi / 2], [math.pi / 2, 0.0]])
+    if not np.allclose(expm(rotation), [[0.0, -1.0], [1.0, 0.0]], rtol=0, atol=1e-12):
+        raise RuntimeError("SciPy matrix exponential failed its analytic rotation check")
     results = []
     for coefficient in (0.0, 0.1):
         with TemporaryDirectory(dir=".") as tmp:
@@ -50,5 +58,14 @@ if __name__ == "__main__":
         for item in results
     )
     Path("athena-health.json").write_text(json.dumps(
-        {"ideal_and_hall_modes": passed, "measurements": results}, indent=2) + "\n"
+        {
+            "ideal_and_hall_modes": passed,
+            "measurements": results,
+            "python_dependencies": {
+                "executable": sys.executable,
+                "numpy": np.__version__,
+                "scipy": scipy.__version__,
+                "scipy_linalg_expm": True,
+            },
+        }, indent=2) + "\n"
     )

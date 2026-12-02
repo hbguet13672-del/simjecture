@@ -64,6 +64,7 @@ STATIC_ASSETS = frozenset(
         "exploration-tree.js",
         "exploration-tree.css",
         "study-budget.js",
+        "global-goal-review.js",
         "scientific-harness.js",
         "brand/simjecture-lockup-light.svg",
         "brand/simjecture-lockup-dark.svg",
@@ -652,6 +653,10 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 result = self.server.application.extend_study(payload.get("campaign"), payload)
             elif endpoint == "study-limits":
                 result = self.server.application.study_limits(payload.get("campaign"), payload)
+            elif endpoint == "study-global-review":
+                result = self.server.application.study_global_review(
+                    payload.get("campaign"), payload,
+                )
             elif endpoint == "new-study":
                 result = workspace.new_study(payload.get("project"))
             elif endpoint == "prepare":

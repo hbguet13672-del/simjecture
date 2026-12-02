@@ -403,6 +403,7 @@ class AgentSupervisor:
             child = subprocess.Popen(
                 command,
                 cwd=work_directory,
+                env=getattr(self, "worker_environment", lambda: None)() if not judge else None,
                 stdout=out,
                 stderr=err,
                 start_new_session=True,

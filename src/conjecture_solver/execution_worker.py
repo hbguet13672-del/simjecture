@@ -123,7 +123,8 @@ class Worker:
                 )
         return {
             "protocol": PROTOCOL,
-            "features": {"experiment_monitor": True, "artifact_inputs": True},
+            "features": {"experiment_monitor": True, "artifact_inputs": True,
+                         "simulation_policy": True},
             "worker_id": load(self.root / "identity.json")["worker_id"],
             "host": socket.gethostname(),
             "uid": os.geteuid(),
@@ -547,6 +548,8 @@ class Worker:
                         gpu_ids=record["assigned_gpu_ids"],
                         cpus=spec.resources.cpus,
                         monitor=spec.monitor.model_dump(mode="json") if spec.monitor else None,
+                        simulation_policy=spec.simulation_policy.model_dump()
+                        if spec.simulation_policy else None,
                         progress_callback=lambda event: self._execution_progress(identifier, event),
                     )
                 )

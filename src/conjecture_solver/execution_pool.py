@@ -761,6 +761,7 @@ def select_worker(
     receipt=None,
     deadline=None,
     require_monitor=False,
+    require_simulation_policy=False,
 ):
     resources = Resources.model_validate(resources or {})
     if capability in pool["capabilities"]:
@@ -777,6 +778,7 @@ def select_worker(
     book = load(registry.root / "allocations.json")
     alternate_active = False
     monitor_unavailable = False
+    policy_unavailable = False
     for identifier in candidates:
         if identifier not in pool["workers"]:
             raise ValueError("Machine is outside this study's frozen pool")
@@ -784,6 +786,11 @@ def select_worker(
             "experiment_monitor"
         ):
             monitor_unavailable = True
+            continue
+        if require_simulation_policy and not pool["workers"][identifier]["probe"].get(
+            "features", {}
+        ).get("simulation_policy"):
+            policy_unavailable = True
             continue
         config = pool["workers"][identifier]["profile"]["config"]
         endpoint = ssh_endpoint(pool["workers"][identifier]["profile"])
@@ -832,6 +839,11 @@ def select_worker(
             pressure = 1_000_000
         eligible.append((pressure, identifier))
     if not eligible:
+        if policy_unavailable:
+            raise ValueError(
+                "Selected frozen workers do not support the simulation health-review policy; "
+                "prepare an upgraded worker for a new study"
+            )
         if monitor_unavailable:
             raise ValueError(
                 "Selected frozen workers do not support live monitoring. Use monitor=None, "
@@ -856,7 +868,9 @@ def select_worker(
 
 
 def reserve_worker(
-    pool, capability, requested, resources, *, reservation, receipt, deadline, require_monitor=False
+    pool, capability, requested, resources, *, reservation, receipt, deadline,
+    require_monitor=False,
+    require_simulation_policy=False,
 ):
     with lock(pool["registry"]):
         return select_worker(
@@ -868,6 +882,7 @@ def reserve_worker(
             receipt=receipt,
             deadline=deadline,
             require_monitor=require_monitor,
+            require_simulation_policy=require_simulation_policy,
         )
 
 
@@ -909,6 +924,7 @@ def _specification(service, record):
         worker_code_sha256=probe["worker_code_sha256"],
         worker_id=probe["worker_id"],
         monitor=record.get("monitor"),
+        simulation_policy=record.get("simulation_policy"),
     ).model_dump(mode="json")
 
 

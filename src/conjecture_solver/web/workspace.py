@@ -306,6 +306,8 @@ class Workspace(MachineWorkspace, ProjectCollections):
     def research_launch_options(self, payload, completion_policy):
         version = self.research_version()
         return dict(
+            **({"global_goal_review": payload.get("global_goal_review", {})}
+               if version == "enhanced" else {}),
             workflow_version=version,
             completion_policy=(
                 "answer" if version == "original" and completion_policy == "explore"
@@ -1949,6 +1951,12 @@ class Workspace(MachineWorkspace, ProjectCollections):
             ):
                 brief["machine_ids"] = project["continuation_draft"]["machine_ids"]
             prior = project.get("brief") or project.get("continuation_draft") or {}
+            if self.research_version() == "enhanced":
+                from ..global_goal_review import ReviewConfig
+
+                brief["global_goal_review"] = ReviewConfig.model_validate(
+                    payload.get("global_goal_review", prior.get("global_goal_review", {}))
+                ).model_dump()
             policy = payload.get(
                 "completion_policy",
                 prior.get("completion_policy", self.default_completion_policy()),

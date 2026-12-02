@@ -90,7 +90,7 @@ def read_monitor(view, specification, elapsed):
 
 
 class ControlService:
-    def cancel(self, experiment, *, reason):
+    def cancel(self, experiment, *, reason, assessment=None, operator=False, global_review=None):
         """Request a stop for this study's receipt; keep partial data and claim state."""
         from .execution_pool import cancel_remote
         from .mvp_launch import ProcessIdentity, process_identity_matches
@@ -102,9 +102,23 @@ class ControlService:
             record = self._read("experiments", experiment)
             if record["status"] not in {"queued", "running"}:
                 return record
+            from .simulation_policy import validate_stop
+
+            global_authorized = False
+            if global_review is not None:
+                from .global_goal_review import authorized_stop
+
+                global_authorized = authorized_stop(self, experiment, global_review)
+            validate_stop(record, self.manifest, assessment, operator=operator,
+                          global_authorized=global_authorized)
             record.update(
                 cancel_requested=True, stop_reason=reason.strip(), stop_requested_at=time.time()
             )
+            if record["status"] == "queued" and not record.get("machine"):
+                # The admission lock still says no executor has claimed this job.
+                # Seal cancellation before signalling its not-yet-started worker.
+                record.update(status="cancelled", finished_at=time.time(),
+                              cancellation_confirmed=True)
             put(self.root / "experiments" / (experiment + ".json"), record)
         if record.get("machine"):
             return cancel_remote(self, record)
@@ -116,7 +130,9 @@ class ControlService:
 
     def pending_director_replan(self):
         """A continue review cannot silently discharge a required worker response."""
-        replans = [r for r in self._all("director") if r["decision"] == "replan"]
+        installed = self.global_plan().get("created_at", 0)
+        replans = [r for r in self._all("director") if r["decision"] == "replan"
+                   and r["created_at"] > installed]
         if not replans:
             return None
         latest = max(replans, key=lambda r: r["created_at"])

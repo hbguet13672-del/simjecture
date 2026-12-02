@@ -105,6 +105,14 @@ def configure_parser(parser):
     parser.add_argument("--judge-model")
     parser.add_argument("--director-model")
     parser.add_argument(
+        "--global-goal-review", action=argparse.BooleanOptionalAction, default=None,
+        help="Independent campaign-wide goal review (enhanced default: on, every hour)",
+    )
+    parser.add_argument(
+        "--global-review-interval", type=int,
+        help="Fixed global-review interval in seconds (default 3600); operator setting",
+    )
+    parser.add_argument(
         "--director-reasoning-effort", choices=["low", "medium", "high", "xhigh", "max", "ultra"]
     )
     parser.add_argument(
@@ -482,6 +490,20 @@ def _run(args):
         if existing_research
         else "used_instruments",
     )
+    from .simulation_policy import enable_health_review
+
+    enable_health_review(service)
+    from .global_goal_review import configure
+
+    global_policy = dict(service.manifest.get("global_goal_review", {}))
+    if getattr(args, "global_goal_review", None) is not None:
+        global_policy["enabled"] = args.global_goal_review
+    if getattr(args, "global_review_interval", None) is not None:
+        global_policy["interval_seconds"] = args.global_review_interval
+    configure(service, global_policy, initialize=(
+        getattr(args, "global_goal_review", None) is None
+        and getattr(args, "global_review_interval", None) is None
+    ))
     service.freeze_protocol(args.instructions_file.read_text())
     if getattr(args, "requirements_file", None):
         service.freeze_requirements(json.loads(args.requirements_file.read_text()))
@@ -531,6 +553,7 @@ def _run(args):
             director_model=args.director_model,
             director_reasoning_effort=args.director_reasoning_effort,
             director_enabled=args.director_enabled,
+            global_goal_review=service.manifest.get("global_goal_review", {}),
             attention_config=args.attention_config,
             scientific_taste=service.manifest.get("scientific_taste"),
             free_exploration=service.manifest.get("free_exploration"),

@@ -15,6 +15,9 @@ class ReportService:
             kind: [[p.stem, sha(p)] for p in sorted((self.root / kind).glob("*.json"))]
             for kind in ("experiments", "methods", "reviews", "commitments")
         }
+        if self.global_plan() or self.global_evidence_holds():
+            records["global_goal_plan"] = [[self.global_plan().get("id"),
+                                            fingerprint(self.global_evidence_holds())]]
 
         annotations = [(n["id"], n["measured_fields"]) for n in self._all("notebook")
                        if n.get("measured_fields")]
@@ -38,6 +41,11 @@ class ReportService:
                 for r in proof["reviews"] + proof["methods"]
                 if r.get("status") == "resolved"
             ]
+            from .research_service import ResearchService
+
+            child = ResearchService(self.proof_root())
+            if child.global_evidence_holds():
+                records["proof_scientific_holds"] = [[fingerprint(child.global_evidence_holds())]]
         return records
 
     def exploration_report_current(self, packet):

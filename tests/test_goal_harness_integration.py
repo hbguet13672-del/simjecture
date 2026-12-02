@@ -301,6 +301,44 @@ def test_stage_context_retains_macro_contract_and_current_selection_rules(tmp_pa
     assert '"id": "limits"' in projected["messages"][-1]["content"]
 
 
+def test_stage_context_pages_large_proof_methods_without_losing_assignment(tmp_path, monkeypatch):
+    import hashlib
+
+    service = combined_study(tmp_path)
+    initialize(service)
+    tree = service.explore("tree")
+    proof = {
+        "status": "running", "activity": "Agent working", "remaining_seconds": 1234,
+        "methods": [{"id": "approved_method", "status": "continue",
+                     "source": "original solver source\n" * 120000}],
+        "experiments": [{"id": f"exp_{i}", "diagnostics": "measured data" * 1000}
+                        for i in range(20)],
+        "authority": "Independent reviews retain their declared scope",
+    }
+    tree["free_exploration"]["parallel_proof"] = proof
+    monkeypatch.setattr(service, "explore", lambda action="tree": tree)
+    flow = ScientificWorkflow(service, lambda *args: pytest.fail("No new model call"),
+                              time.time() + 60)
+    flow.task = "Continue the original paired experiment; preserve the operator controls."
+    request = {"messages": [{"role": "system", "content": "Authority"},
+                            {"role": "user", "content": flow.task}]}
+    projected = flow.visibility(request)
+    text = projected["messages"][1]["content"]
+    data = json.loads(text.split("\n", 1)[1])
+    assert len(text.encode()) < 128500
+    assert data["current_assignment"] == flow.task
+    assert data["operator_protocol"] == service.manifest["operator_protocol"]
+    visible = data["parallel_proof"]
+    assert visible["status"] == "running" and visible["remaining_seconds"] == 1234
+    for name in ["methods", "experiments"]:
+        ref = visible[name]
+        raw = (service.work / ref["path"]).read_bytes()
+        assert json.loads(raw) == proof[name]
+        assert hashlib.sha256(raw).hexdigest() == ref["sha256"]
+        assert len(raw) == ref["bytes"]
+    assert '"id": "spatial"' in text
+
+
 def test_report_can_assess_goal_and_scoped_knowledge_in_the_same_original_review():
     verdict = ReportAssessment.model_validate(
         dict(

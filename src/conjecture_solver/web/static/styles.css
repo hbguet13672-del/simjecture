@@ -1145,3 +1145,9 @@ dialog footer { justify-content: flex-end; gap: 8px; padding-top: 3px; }
 .campaign-heading h1.is-expanded { display: block; }
 #guidance-details { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .topbar-actions a.button { text-decoration: none; }
+[data-global-goal-review] .global-review-toggle {
+  display: flex; align-items: center; gap: 0.6rem; cursor: pointer;
+}
+[data-global-goal-review] .global-review-toggle input[type="checkbox"] {
+  width: 1rem; height: 1rem; min-height: 0; margin: 0; flex: 0 0 auto;
+}

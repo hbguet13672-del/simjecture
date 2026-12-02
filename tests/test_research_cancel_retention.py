@@ -1,7 +1,6 @@
 """Exercise real cancellation across the executor and declared-output staging."""
 
 import json
-import tempfile
 import time
 import uuid
 from pathlib import Path
@@ -28,7 +27,8 @@ def test_cancel_retains_native_partial_artifacts(tmp_path):
     deadline = time.time() + 10
     ready = False
     while time.time() < deadline:
-        for p in Path(tempfile.gettempdir()).glob("simjecture-declared-work-*/work/partial.json"):
+        scratch = Path(service.execution_storage()["temporary_root"])
+        for p in scratch.glob("simjecture-declared-work-*/work/partial.json"):
             try:
                 ready = json.loads(p.read_text()).get("token") == token
             except (OSError, ValueError):

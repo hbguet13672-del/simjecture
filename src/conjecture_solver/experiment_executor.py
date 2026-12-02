@@ -49,6 +49,7 @@ def _execute_frozen(
     cancel_check=None,
     progress_callback=None,
     monitor=None,
+    simulation_policy=None,
     temporary_root=None,
 ):
     from .research_audit import output_findings
@@ -77,6 +78,11 @@ def _execute_frozen(
         ),
         registry,
     )
+    if simulation_policy is not None:
+        from .simulation_policy import SimulationPolicy
+
+        simulation_policy = SimulationPolicy.model_validate(simulation_policy).model_dump()
+    sandbox.simulation_policy = simulation_policy
     sandbox.declared_outputs = tuple(outputs)
     sandbox.assigned_gpu_ids = gpu_ids
     sandbox.assigned_cpus = cpus
@@ -134,6 +140,10 @@ def _execute_frozen(
     return {
         "execution": result.model_dump(mode="json")
         | {"executor_sha256": sha(Path(__file__)),
+           **({"simulation_policy": simulation_policy,
+               "driver_timeout_policy_sha256": sha(
+                   Path(__file__).with_name("simulation_runtime") / "sitecustomize.py"
+               )} if simulation_policy else {}),
            "resource_limits": {"max_file_bytes": max_workspace_bytes,
                               "max_workspace_bytes": max_workspace_bytes,
                               "max_memory_bytes": max_memory_bytes}},

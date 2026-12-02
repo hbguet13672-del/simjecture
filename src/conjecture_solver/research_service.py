@@ -24,6 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .global_goal_review import GlobalReviewService
 from .mvp_agent import BubblewrapSandbox
 from .mvp_skills import MVPCapabilityRegistry
 from .research_artifacts import ArtifactService
@@ -112,6 +113,7 @@ def _positive_finite_seconds(value):
 
 
 class ResearchService(
+    GlobalReviewService,
     TasteService,
     ArtifactService,
     BudgetRequests,
@@ -668,6 +670,9 @@ class ResearchService(
             path = self.root / "experiments" / (identifier + ".json")
             if path.exists():
                 return self._read("experiments", identifier)
+            from .global_goal_review import check_admission
+
+            check_admission(self, plan=plan, binding=binding, method=method)
             if self.campaign_closeout():
                 raise ValueError("Investigation finished; use a continuation for new experiments")
             if self.manifest.get("completion_policy") == "explore":
@@ -755,6 +760,7 @@ class ResearchService(
                     receipt=path,
                     deadline=cutoff,
                     require_monitor=monitor is not None,
+                    require_simulation_policy=bool(self.manifest.get("simulation_policy")),
                 )
             workspace = self.root / "experiments" / identifier / "workspace"
             workspace.mkdir(parents=True)
@@ -765,15 +771,22 @@ class ResearchService(
                 if sha(target) != expected:
                     raise ValueError("Input changed while snapshotting")
             from .research_continuation import steering
+            from .simulation_policy import policy_for
 
+            simulation_policy = policy_for(self.manifest)
             record = dict(
                 id=identifier,
                 status="queued",
                 operator_guidance_ids=[r["id"] for r in steering(self.root)],
                 created_at=time.time(),
-                timeout=min(timeout, cutoff - time.time()),
+                timeout=(cutoff - time.time()) if simulation_policy else min(
+                    timeout, cutoff - time.time()
+                ),
+                **({"requested_timeout": timeout, "simulation_policy": simulation_policy}
+                   if simulation_policy else {}),
                 execution_deadline=cutoff,
                 workspace_limit_bytes=workspace_limit,
+                **({"global_plan_id": self.global_plan()["id"]} if self.global_plan() else {}),
                 temporary_root=self.execution_storage()["temporary_root"],
                 **identity,
                 **({"machine": selected_machine} if selected_machine else {}),
@@ -859,11 +872,24 @@ class ResearchService(
             previous_handler = signal.signal(signal.SIGTERM, retain_partial_outputs)
         try:
             from .experiment_executor import execute_frozen
+            from .simulation_policy import policy_for
 
-            timeout = min(
-                record["timeout"],
-                record.get("execution_deadline", self.manifest["deadline"]) - time.time(),
-            )
+            simulation_policy = policy_for(record) or policy_for(self.manifest)
+            remaining = record.get("execution_deadline", self.manifest["deadline"]) - time.time()
+            timeout = remaining if simulation_policy else min(record["timeout"], remaining)
+            if simulation_policy:
+                record.update(
+                    simulation_policy=simulation_policy,
+                    requested_timeout=record.get("requested_timeout", record["timeout"]),
+                    timeout=timeout,
+                )
+                # Older, still-running model processes can enqueue legacy-shaped
+                # records. The freshly launched executor adopts the live policy.
+                with self.lock():
+                    current = self._read("experiments", identifier)
+                    current.update({k: record[k] for k in
+                                    ("simulation_policy", "requested_timeout", "timeout")})
+                    put(path, current)
             if timeout <= 0:
                 raise ValueError("Study deadline exhausted before launch")
             record.update(
@@ -883,6 +909,7 @@ class ResearchService(
                     ),
                     progress_callback=lambda event: self._execution_progress(identifier, event),
                     monitor=record.get("monitor"),
+                    simulation_policy=simulation_policy,
                     temporary_root=record.get(
                         "temporary_root", self.execution_storage()["temporary_root"]
                     ),
@@ -901,7 +928,8 @@ class ResearchService(
             if current["status"] == "cancelled" or current.get("cancel_requested"):
                 record["status"] = "cancelled"
                 record["cancellation_confirmed"] = True
-            for k in ["stop_reason", "stop_requested_at", "cancel_requested", "telemetry"]:
+            for k in ["stop_reason", "stop_requested_at", "cancel_requested", "telemetry",
+                      "simulation_assessment", "recovery_of", "parent_experiment"]:
                 if k in current:
                     record[k] = current[k]
             put(path, record)
@@ -933,6 +961,12 @@ class ResearchService(
             claim=claim,
             disposition=disposition,
         )
+        if self.global_plan():
+            body["global_plan_id"] = self.global_plan()["id"]
+        held = self.global_evidence_holds()
+        holds = {e: held[e] for e in experiments if e in held}
+        if holds:
+            body["global_review_challenges"] = holds
         if challenge is not None:
             body["challenge"] = challenge
         if self.manifest.get("completion_policy") == "explore":
@@ -996,6 +1030,8 @@ class ResearchService(
             for k in (
                 "experiments", "conclusion", "claim", "disposition",
                 "challenge", "steering_at_request", "knowledge_contributions",
+                "global_review_challenges",
+                "global_plan_id",
             )
             if k in request
         }
@@ -1170,6 +1206,10 @@ class ResearchService(
                     for r in self._all("reviews")
                     if r["claim"] == request["claim"]
                     and r.get("verdict", {}).get("decision") == "approved"
+                    and not r.get("superseded_by")
+                    and not (request.get("global_review_challenges")
+                             and set(r.get("experiments", []))
+                             & request["global_review_challenges"].keys())
                 ]
                 if any(r["verdict"]["disposition"] != verdict["disposition"] for r in prior):
                     raise ValueError("Contradictory claim closure needs explicit recovery")
@@ -1204,6 +1244,22 @@ class ResearchService(
                 resolved_at=time.time(),
             )
             put(self.root / "reviews" / (identifier + ".json"), request)
+            if verdict["decision"] == "approved":
+                resolved = set()
+                holds = self.global_evidence_holds()
+                for experiment, challenge in request.get("global_review_challenges", {}).items():
+                    if holds.get(experiment) == challenge:
+                        holds.pop(experiment)
+                        resolved.add(experiment)
+                if resolved:
+                    from .global_goal_review import folder
+
+                    put(folder(self) / "evidence-holds.json", holds)
+                for old in self._all("reviews") if resolved else []:
+                    if (old["id"] != identifier and old["claim"] == request["claim"]
+                            and resolved.intersection(old.get("experiments", []))):
+                        old["superseded_by"] = identifier
+                        put(self.root / "reviews" / (old["id"] + ".json"), old)
         return self.status()
 
     def reconcile_workers(self):
@@ -1243,7 +1299,10 @@ class ResearchService(
         for request in reviews:
             if request["status"] == "queued":
                 request["blocked_by_claims"] = self.review_blockers(request)
-        accepted = [r for r in reviews if r.get("verdict", {}).get("decision") == "approved"]
+        held = set(self.global_evidence_holds())
+        accepted = [r for r in reviews if r.get("verdict", {}).get("decision") == "approved"
+                    and not r.get("superseded_by")
+                    and not held.intersection(r.get("experiments", []))]
         original_supported = any(
             r["claim"] == "root" and r["verdict"]["disposition"] == "supported" for r in accepted
         )
@@ -1258,12 +1317,17 @@ class ResearchService(
             and (repair_supported or self.manifest.get("completion_policy") == "answer")
         )
         exploring = self.manifest.get("completion_policy") == "explore"
+        global_plan = self.global_plan()
+        global_reviewed = not global_plan or any(
+            r.get("global_plan_id") == global_plan["id"] for r in accepted
+        )
         if exploring:
             scientific_completed = original_supported or original_falsified
         closeout = self.campaign_closeout()
         from .research_finalization import report_status
 
         snapshot = dict(
+            global_goal_review=self.global_review_status(),
             finalization=report_status(self.root, self.manifest),
             report_assessments=self._all("report_requests"),
             worker_wait=self.waiting_status(),
@@ -1287,7 +1351,8 @@ class ResearchService(
             else "falsified"
             if original_falsified
             else "unresolved",
-            completed=(scientific_completed and not exploring) or bool(closeout),
+            completed=(scientific_completed and not exploring and global_reviewed)
+            or bool(closeout),
             scientific_completed=scientific_completed,
             campaign_closeout=closeout,
             experiments=self._all("experiments"),
@@ -1358,6 +1423,10 @@ class ResearchService(
                     parent_experiment=e.get("parent_experiment"),
                     started_at=e.get("started_at"),
                     timeout=e.get("timeout"),
+                    requested_timeout=e.get("requested_timeout"),
+                    simulation_policy=e.get("simulation_policy"),
+                    simulation_assessment=e.get("simulation_assessment"),
+                    execution_heartbeat=e.get("execution_heartbeat"),
                     monitor=e.get("monitor"),
                     telemetry=e.get("telemetry"),
                     cancel_requested=e.get("cancel_requested", False),
@@ -1555,8 +1624,8 @@ class Lab:
     def status(self, *, compact=True):
         return self._service.status(compact=compact)
 
-    def cancel(self, experiment, *, reason):
-        return self._service.cancel(experiment, reason=reason)
+    def cancel(self, experiment, *, reason, assessment=None):
+        return self._service.cancel(experiment, reason=reason, assessment=assessment)
 
     def director_status(self):
         return self._service.director_status()
@@ -1621,6 +1690,12 @@ class Lab:
     def explore(self, operation="tree", payload=None, **kwargs):
         return self._service.explore(operation, payload, **kwargs)
 
+    def global_review_status(self):
+        return self._service.global_review_status()
+
+    def global_review_ack(self, decision, *, plan):
+        return self._service.global_review_ack(decision, plan=plan)
+
     def taste(self, operation="state", payload=None, **kwargs):
         return self._service.taste(operation, payload, **kwargs)
 
@@ -1638,6 +1713,8 @@ def main():
             "cancel",
             "director_status",
             "director_ack",
+            "global_review_status",
+            "global_review_ack",
             "request_time",
             "request_help",
             "help_status",

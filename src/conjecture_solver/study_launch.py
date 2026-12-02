@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .agent_routes import review_route
+from .global_goal_review import ReviewConfig
 from .mvp_launch import (
     MVPLaunchPlan,
     MVPLaunchRequest,
@@ -49,6 +50,7 @@ class NativeStudyRequest(MVPLaunchRequest):
         None
     )
     director_enabled: bool = Field(default=True, strict=True)
+    global_goal_review: ReviewConfig = Field(default_factory=ReviewConfig)
     attention_config: str | None = None
     scientific_taste: TasteConfig | None = None
     free_exploration: FreeExplorationConfig | None = None
@@ -219,6 +221,11 @@ def materialize_native(request, *, resume=False):
     if saved_request:
         # Omitted optional fields inherit the saved launch contract on resume.
         if resume:
+            if "global_goal_review" not in request.model_fields_set:
+                request = request.model_copy(update={
+                    "global_goal_review": ReviewConfig.model_validate(
+                        saved_request.get("global_goal_review", {})),
+                })
             if "free_exploration" not in request.model_fields_set:
                 raw_exploration = saved_request.get("free_exploration")
                 request = request.model_copy(update={
@@ -301,6 +308,12 @@ def materialize_native(request, *, resume=False):
             if request.free_exploration is not None else None,
         )
         service.freeze_protocol(protocol)
+    from .simulation_policy import enable_health_review
+
+    enable_health_review(ResearchService(root))
+    from .global_goal_review import configure
+
+    configure(ResearchService(root), request.global_goal_review, initialize=True)
     directory = Path(existing.get("state_dir") or root / "supervisor")
     if resume:
         state = read(directory / "state.json")

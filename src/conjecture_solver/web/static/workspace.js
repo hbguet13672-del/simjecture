@@ -895,6 +895,10 @@ function renderProject(force = false) {
     $("brief-criteria").value = b.success_criteria || "";
     $("brief-constraints").value = b.constraints || "";
     $("brief-hours").value = b.hours ?? 1;
+    $("global-goal-review").checked = b.global_goal_review?.enabled ?? true;
+    $("global-goal-review").disabled = state.readonly;
+    $("global-goal-review-option").hidden = state.settings.research_version === "original";
+    $("global-goal-review-help").hidden = state.settings.research_version === "original";
     const free = b.free_exploration || {};
     $("free-hypothesis-scope").value = Object.values(free.hypothesis_scope || {}).join("\n");
     $("free-excluded").value = (free.excluded || []).join("\n");
@@ -1941,6 +1945,8 @@ function briefPayload() {
     constraints: $("brief-constraints").value,
     hours: Number($("brief-hours").value),
     completion_policy: policy,
+    global_goal_review: {...(state.project.brief?.global_goal_review || {}),
+      enabled: $("global-goal-review").checked, interval_seconds: 3600},
     ...(free ? {free_exploration: free} : {}),
     allow_solver_development: $("solver-development").checked,
     capability_directory: $("study-tools").value,
@@ -1973,6 +1979,7 @@ async function renderStudies() {
   renderStudyNavigation();
   const rev = JSON.stringify(responses);
   if (rev === state.studyRevision) return;
+  const view = window.SimjectureViewState.capture($("study-runs"));
   const selectedDirections = new Map(Array.from(
     $("study-runs").querySelectorAll(".exploration-tree[data-tree-key]"),
     tree => [tree.dataset.treeKey, tree.dataset.selectedNode],
@@ -2095,6 +2102,13 @@ async function renderStudies() {
     const budgetHistory = budget.querySelector("details[data-budget-history]");
     if (budgetHistory && openDetails.has(budgetHistory.dataset.key)) budgetHistory.open = true;
     card.append(budget);
+    const globalReview = el("div");
+    window.GlobalGoalReview.render(globalReview, {
+      campaign:study.campaign, status:data.live?.global_goal_review, readonly:state.readonly,
+      submit:hosted ? undefined : payload => api("study-global-review", payload),
+      onSaved:async () => { state.studyRevision = ""; await renderStudies(); },
+    });
+    card.append(globalReview);
     card.append(el("p", data.live?.activity || "", "field-help"));
     if (data.live?.background_review) card.append(el("p", SimjectureI18n.message("ui.director-reviewing-alongside-the-worker"), "field-help"));
     if (data.live?.usage_details) {
@@ -2234,6 +2248,7 @@ async function renderStudies() {
       }
     }
     const all = el("details");
+    all.dataset.key = `all-files-${study.campaign}`;
     all.append(el("summary", SimjectureI18n.message("ui.all-recorded-files")));
     for (const artifact of snap.artifacts || [])
       all.append(linkFile(artifact.path, artifact.path));
@@ -2243,6 +2258,7 @@ async function renderStudies() {
     $("study-runs").append(card);
   }
   state.studyRevision = rev;
+  window.SimjectureViewState.restore($("study-runs"), view);
 }
 async function boot() {
   await SimjectureI18n.ready;
@@ -2747,6 +2763,7 @@ async function launchStudy() {
     capability_directory: $("study-tools").value,
     execution_backend: $("execution-backend").value,
     director_enabled: $("research-director").checked,
+    global_goal_review: {enabled: $("global-goal-review").checked, interval_seconds: 3600},
     allow_solver_development: $("solver-development").checked,
     judge_model: $("review-model").value.trim(),
     judge_backend: $("review-backend").value || null,

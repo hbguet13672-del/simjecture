@@ -2,6 +2,20 @@
 
 This project follows semantic versioning. Dates use ISO 8601.
 
+## Unreleased
+
+- Add independent hourly global goal reviews across the main and proof tracks,
+  with operator controls, durable restructuring, evidence holds and resource
+  reassignment. A report-only mode records assessments without changing research.
+- Page large review and continuity packets through complete, hash-bound sources
+  instead of exceeding model context limits; identify upstream context errors.
+- Protect healthy simulations for two hours before ordinary necessity review,
+  retain job health observations, and preserve explicit stop authorities.
+- Allow an operator to reopen an ended investigation in place with additional
+  time while retaining its identity, research tree and scientific receipts.
+- Improve experiment location, scientific-label visibility and budget status in
+  the research interface.
+
 ## 0.8.0 — 2026-11-22
 
 - **Integrated right-sidebar file viewer and edited-files tracking:** refactor

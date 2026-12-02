@@ -10,20 +10,27 @@ import copy
 import hashlib
 import json
 import os
+import re
 import tempfile
 from pathlib import Path
 
 
+def context_limit_message(text):
+    """Recognize an explicit provider limit, including a gateway's upstream envelope."""
+    return bool(re.search(
+        r"exceed_context_size_error|context_length_exceeded|"
+        r"(?:input|prompt|request) exceeds (?:the |available )?context (?:window|size)|"
+        r"maximum context length|context window (?:is |has been )?exceeded",
+        text, re.IGNORECASE,
+    ))
+
+
 def context_size_error(error):
-    if getattr(error, "status_code", None) not in (400, 413):
+    if getattr(error, "status_code", None) not in (400, 413, 422, 500, 502, 503, 504):
         return False
     body = getattr(error, "body", None)
-    if not isinstance(body, dict):
-        return False
-    details = body.get("error", body)
-    return isinstance(details, dict) and any(
-        details.get(key) in ("exceed_context_size_error", "context_length_exceeded")
-        for key in ("code", "type")
+    return isinstance(body, (dict, str)) and context_limit_message(
+        json.dumps(body, ensure_ascii=False) if isinstance(body, dict) else body
     )
 
 
@@ -43,6 +50,39 @@ def context_page(root, raw, suffix):
             handle.write(raw)
         os.replace(handle.name, dest)
     return dest.relative_to(root).as_posix()
+
+
+def context_reference(root, value):
+    """Replace a large derived view with a hash-bound, losslessly readable JSON page."""
+    raw = json.dumps(value, ensure_ascii=False).encode()
+    relative = context_page(root, raw, ".json")
+    result = dict(
+        format="context_reference_v1", path=relative, bytes=len(raw),
+        sha256=hashlib.sha256(raw).hexdigest(),
+        readback="Use read_file on this path; follow next_offset to read the full JSON.",
+        authority="Full original context retained; this reference adds no scientific evidence.",
+    )
+    if isinstance(value, (dict, list)):
+        result["items"] = len(value)
+    return result
+
+
+def bounded_context_fields(root, context, *, max_bytes=128000, preserve=()):
+    """Page the largest optional fields; retain assignments and operator authority verbatim."""
+    result = dict(context)
+    largest_first = sorted(
+        context,
+        key=lambda k: len(json.dumps(context[k], ensure_ascii=False).encode()), reverse=True,
+    )
+    for key in largest_first:
+        if len(json.dumps(result, ensure_ascii=False).encode()) <= max_bytes:
+            break
+        if key in preserve:
+            continue
+        raw_size = len(json.dumps(context[key], ensure_ascii=False).encode())
+        if raw_size > 2048:
+            result[key] = context_reference(root, context[key])
+    return result
 
 
 def page_tool_observations(root, messages, pages, preserve_call_ids=()):

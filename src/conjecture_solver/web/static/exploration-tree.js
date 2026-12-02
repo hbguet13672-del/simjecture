@@ -1,6 +1,52 @@
 "use strict";
 
+// Polling replaces some panels. Keep the reader's state by stable record keys,
+// including explicitly closed details (which an open-only set cannot represent).
+window.SimjectureViewState = (() => {
+  const selector = "[id], [data-key], [data-detail-key], [data-scroll-key]";
+  const key = node => node.id ? `id:${node.id}`
+    : node.dataset.key ? `key:${node.dataset.key}`
+    : node.dataset.detailKey ? `detail:${node.dataset.detailKey}`
+    : node.dataset.scrollKey ? `scroll:${node.dataset.scrollKey}` : null;
+  const nodes = root => [["root", root], ...Array.from(
+    root.querySelectorAll(selector), node => [key(node), node],
+  )];
+
+  function capture(root) {
+    const active = document.activeElement;
+    return new Map(nodes(root).map(([id, node]) => [id, {
+      open: node.localName === "details" ? node.open : undefined,
+      left: node.scrollLeft, top: node.scrollTop,
+      focused: node === active,
+      summaryFocused: node.localName === "details" && node.querySelector("summary") === active,
+    }]));
+  }
+
+  function restore(root, saved) {
+    if (!saved) return;
+    const retained = nodes(root).filter(([id]) => saved.has(id));
+    // Restore expansion before scroll so the content has its final dimensions.
+    for (const [id, node] of retained) {
+      const value = saved.get(id);
+      if (value.open !== undefined) node.open = value.open;
+    }
+    for (const [id, node] of retained) {
+      const value = saved.get(id);
+      node.scrollLeft = value.left;
+      node.scrollTop = value.top;
+      if (document.activeElement === document.body) {
+        const target = value.summaryFocused ? node.querySelector("summary") : value.focused ? node : null;
+        target?.focus({preventScroll: true});
+      }
+    }
+  }
+  return {capture, restore};
+})();
+
 window.ExplorationTree = (() => {
+  // i18n-technical-start: Historical receipt prefix matched before rendering localized copy.
+  const checkFailurePrefix = "Evidence check failed (";
+  // i18n-technical-end
   const kinds = {
     proposed: "workspace.explore.eventProposed", selected: "workspace.explore.eventSelected", pivot: "workspace.explore.eventPivot",
     reflection: "workspace.explore.eventReflection", experiment: "workspace.explore.eventExperiment", review: "workspace.explore.eventReview",
@@ -488,6 +534,7 @@ window.ExplorationTree = (() => {
       options.engine?.status, options.engine?.original_disposition, options.engine?.report_assessments,
       options.engine?.director_decisions, options.engine?.finalization]);
     if (host.explorationSignature === sig && host.childElementCount) return;
+    const view = host.dataset.treeKey === key ? window.SimjectureViewState.capture(host) : null;
     host.explorationSignature = sig;
     host.refreshExplorationLanguage = () => render(host, tree, {
       ...options, selectedNode: host.dataset.selectedNode, openDetails: null,
@@ -525,6 +572,7 @@ window.ExplorationTree = (() => {
       children.get(edge.source).push(edge.target);
     }
     const canvas = element("div", undefined, "exploration-canvas");
+    canvas.dataset.scrollKey = key + "-canvas";
     const top = element("ul", undefined, "exploration-branches");
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "region");
@@ -554,6 +602,7 @@ window.ExplorationTree = (() => {
       details.dataset.key = key + "-direction-" + id;
       details.open = true;
       const button = element("button", undefined, "exploration-node-card");
+      button.dataset.key = key + "-node-" + id;
       button.type = "button";
       const title = original(node.title);
       const [fullKey, shortKey] = demo && Object.hasOwn(demoNodes, id) ? demoNodes[id] : [];
@@ -677,7 +726,7 @@ window.ExplorationTree = (() => {
           };
           const message = messages[event.summary];
           if (message) item.append(label("p", message));
-          else if (event.kind === "experiment" && event.summary.startsWith("Evidence check failed (")) {
+          else if (event.kind === "experiment" && event.summary.startsWith(checkFailurePrefix)) {
             const line = label("p", "workspace.explore.historicalCheckFailure");
             line.title = event.summary;
             item.append(line);
@@ -704,6 +753,7 @@ window.ExplorationTree = (() => {
       ui.append(source);
     }
     host.replaceChildren(ui);
+    window.SimjectureViewState.restore(host, view);
   }
 
   window.addEventListener("simjecture-language", () => {

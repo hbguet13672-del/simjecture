@@ -123,6 +123,8 @@ research/status
 :caption: Work with Simjecture
 
 how-to/headless-studies
+how-to/global-goal-review
+research/simulation-health-review
 how-to/projects-and-workspaces
 how-to/research-service
 how-to/goal-constrained-free-exploration

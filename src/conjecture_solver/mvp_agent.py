@@ -1574,8 +1574,14 @@ class BubblewrapSandbox:
                     if now >= next_heartbeat:
                         heartbeat_count += 1
                         if progress_callback is not None:
+                            health = {}
+                            if getattr(self, "simulation_policy", None):
+                                from .simulation_policy import process_health
+
+                                health = {"health": process_health(process.pid)}
                             progress_callback(
                                 {
+                                    **health,
                                     "elapsed_wall_seconds": now - started,
                                     "stdout_bytes": os.fstat(stdout.fileno()).st_size,
                                     "stderr_bytes": os.fstat(stderr.fileno()).st_size,
@@ -1631,6 +1637,19 @@ class BubblewrapSandbox:
         if any("\x00" in item for item in argv):
             raise ValueError("command arguments cannot contain NUL bytes")
 
+    def _simulation_environment(self, command, pythonpath):
+        if getattr(self, "simulation_policy", None):
+            from .simulation_policy import runtime_directory
+
+            destination = "/opt/acs-tools/simulation-runtime"
+            command.extend((
+                "--ro-bind", str(runtime_directory()), destination,
+                "--setenv", "SIMJECTURE_SIMULATION_POLICY", "health_review",
+            ))
+            pythonpath = [destination, *pythonpath]
+        if pythonpath:
+            command.extend(("--setenv", "PYTHONPATH", ":".join(pythonpath)))
+
     def run_python(
         self,
         argv: tuple[str, ...],
@@ -1671,20 +1690,14 @@ class BubblewrapSandbox:
                     "/opt/acs-python-runtime/lib:/opt/acs-python-runtime/lib64",
                 ]
             )
+            mounted_packages: list[str] = []
             if self.python_packages:
                 command.extend(("--dir", "/opt/acs-python-packages"))
-                mounted_packages: list[str] = []
                 for index, source in enumerate(self.python_packages):
                     destination = f"/opt/acs-python-packages/{index}"
                     command.extend(("--ro-bind", str(source), destination))
                     mounted_packages.append(destination)
-                command.extend(
-                    [
-                        "--setenv",
-                        "PYTHONPATH",
-                        ":".join(mounted_packages),
-                    ]
-                )
+            self._simulation_environment(command, mounted_packages)
             command.extend((self.python_executable, *argv))
             return command
 
@@ -1740,6 +1753,10 @@ class BubblewrapSandbox:
                 command.extend(
                     ("--setenv", "CUDA_VISIBLE_DEVICES", ",".join(self.assigned_gpu_ids))
                 )
+            self._simulation_environment(
+                command, installed.environment.get("PYTHONPATH", "").split(":")
+                if installed.environment.get("PYTHONPATH") else []
+            )
             command.extend(
                 (
                     "--setenv",

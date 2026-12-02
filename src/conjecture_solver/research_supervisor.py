@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from .agent_supervisor import AgentSupervisor, parse_judge_stream
+from .global_review_supervision import GlobalReviewSupervision
 from .provider_retry import ProviderFailure, provider_failure, provider_recovered, wait_for_provider
 from .research_audit import write_report
 from .research_development import development_guidance
@@ -47,6 +48,9 @@ Retrospective jump methods are already executed; inspect
 actual source/results and do not demand reruns solely for prior-review ordering.
 Judge ONLY target_claim.statement. Your claim_id must equal target_claim.id, and
 both decision and disposition refer to THAT target, not a different claim.
+If request.global_review_challenges is present, independently inspect and resolve each
+specific scientific error/uncertainty before approval; a global planning opinion is not
+a scientific verdict. Approval resolves only the challenges actually bound in this request.
 For target_claim.kind=direction, independently judge its prospective prediction against
 its frozen direction_contract, exact experimental cases, controls and operator scope. A
 direction may be supported, falsified or unresolved independently of the root's verdict.
@@ -127,6 +131,7 @@ TARGET:
 
 
 class ResearchSupervisor(
+    GlobalReviewSupervision,
     HelperSupervision,
     ResearchFinalization,
     AutomaticJournal,
@@ -153,6 +158,12 @@ class ResearchSupervisor(
         args.workflow = "frontier"  # Reuse native session resumption and inactivity watchdog.
         super().__init__(args)
         self.service = ResearchService(self.root)
+        from .global_goal_review import configure
+
+        if not self.service.manifest.get("proof_parent"):
+            configure(
+                self.service, self.service.manifest.get("global_goal_review"), initialize=True,
+            )
         self.service.freeze_protocol(args.instructions_file.read_text())
         if getattr(args, "director_registration_tuning", None) is not None:
             self.service.configure_registration_policy(
@@ -219,6 +230,9 @@ class Client:
     def progress(self, **kw): return self._call('progress', **kw)
     def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
     def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
     def director_ack(self, decision, **kw):
         return self._call('director_ack', decision=decision, **kw)
     def request_time(self, **kw): return self._call('request_time', **kw)
@@ -319,12 +333,24 @@ lab = Client()
         from .research_continuation import deliver
 
         steering = deliver(self.service)
+        global_feedback = self.service.global_review_status()
         self.housekeeping("journal", lambda: sync_journal(self.service))
         feedback = (
             "\nHost oversight: " + json.dumps(self.state["oversight_feedback"])
             if self.state.get("oversight_feedback")
             else ""
         )
+        if global_feedback and global_feedback.get("interventions_enabled", True):
+            feedback += (
+                "\nGLOBAL GOAL REVIEW: " + json.dumps(global_feedback)
+                + "\nThe host's active global plan takes precedence over older local plans. "
+                "When a new active plan is ready, implement its experiments, record a fresh "
+                "lab.note(kind='next_test', ...) and call lab.global_review_ack(decision, "
+                "plan=note_ID) before new execution. Do not revive archived plans or abandoned "
+                "resources. If applying, await actual stop receipts. Report scientific blockers "
+                "with evidence; do not silently substitute another goal. A global completion "
+                "assessment still needs the existing independent scientific/report review.\n"
+            )
         if self.service.manifest.get("director_policy", {}).get("enabled"):
             decisions = self.service.director_status()[:2]
             # The comparison input is repeated in its result and in the stored
@@ -896,7 +922,9 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                 "This does not change the hypothesis or scientific acceptance rules.\n"
             )
         from .research_taste import taste_guidance
+        from .simulation_policy import guidance as simulation_guidance
 
+        header += simulation_guidance(self.service.manifest)
         header += taste_guidance(self.service)
         header += "\nOperator task and resources:\n" + self.service.manifest["operator_protocol"]
         (self.service.work / "RESEARCH_GUIDE.md").write_text(header)
@@ -981,6 +1009,8 @@ Do not edit service records or other studies. Resume from lab.status() and your 
     def worker_checkpoint_requested(self):
         if getattr(self, "_finalizing", False):
             return False
+        if self.global_plan_checkpoint():
+            return True
         if self.finalization_due():
             return True
         if self.execution_loop_checkpoint():
@@ -1086,6 +1116,7 @@ Do not edit service records or other studies. Resume from lab.status() and your 
         with (self.directory / "supervisor.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             self.recover_background_director()
+            self.recover_global_review()
             failures = 0
             self.state["status"] = "running"
             self.save()
@@ -1272,6 +1303,7 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                 if getattr(self, "_attention", None) is not None:
                     self._attention.close()
                 self.stop_background_director()
+                self.stop_global_review()
                 self.stop_helpers()
                 if self.state["status"] in {"completed", "budget_exhausted", "cancelled"}:
                     import sqlite3

@@ -917,7 +917,7 @@ def test_read_loop_checkpoints_once_and_waits_for_actual_director_review(tmp_pat
 def test_execution_guard_does_not_interrupt_an_active_numerical_job(tmp_path):
     sup = supervisor(tmp_path)
     directory = sup.directory / "turn-00001"
-    for i in range(12):
+    for _ in range(12):
         sup.observe_worker_event(dict(type="tool", time=time.time()-400,
             name="read_file", arguments={"path": "source.txt"}), directory)
     put(sup.root / "experiments/exp_busy.json", dict(id="exp_busy", status="running"))

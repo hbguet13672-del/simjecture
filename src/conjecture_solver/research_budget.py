@@ -166,6 +166,120 @@ def extend_budget(
     return event
 
 
+def reopen_budget(root, *, hours, key, reason, actor=None, expected_deadline=None):
+    """Explicit operator reopening in the same study, retaining its scientific ledger.
+
+    Unlike a live extension, its additional clock starts now. The previous delivery
+    remains archived; reopening grants time and never changes a scientific verdict.
+    This operation is deliberately absent from the worker's Lab API.
+    """
+    import shutil
+
+    from .mvp_launch import load_supervisor_record, process_identity_matches
+    from .research_service import ResearchService, put, sha
+    from .scientific_exploration import FAMILY
+    from .scientific_state import Journal
+    from .study_status import supervisor_directory
+
+    seconds = _hours(hours)
+    key = _text(key, "a request key", 120, required=True)
+    reason = _text(reason, "a reason", 2400, required=True)
+    actor = _text(
+        "operator:" + getuser() if actor is None else actor,
+        "the operator identity", 160, required=True,
+    )
+    service = ResearchService(root)
+    with service.lock():
+        manifest = service.manifest
+        events = manifest.get("budget_extensions", [])
+        for event in events:
+            if event.get("request_key") == key:
+                if (
+                    event.get("operation") != "reopen_in_place"
+                    or event["additional_seconds"] != seconds
+                    or event["reason"] != reason
+                ):
+                    raise ValueError("Request key already used for a different reopening")
+                return event
+        identity = load_supervisor_record(service.root)
+        if identity and process_identity_matches(identity):
+            raise ValueError("Study is running; extend its live budget instead")
+        state_path = supervisor_directory(service.root) / "state.json"
+        state = _read(state_path)
+        if state.get("status") not in TERMINAL:
+            raise ValueError("In-place reopening requires an ended study")
+        if expected_deadline is not None and manifest["deadline"] != expected_deadline:
+            raise ValueError("The budget changed before in-place reopening")
+        if any(r["status"] in {"queued", "running"} for r in service._all("experiments")):
+            raise ValueError("Reconcile existing active experiments before reopening")
+        now = time.time()
+        deadline = now + seconds
+        try:
+            datetime.fromtimestamp(deadline, UTC)
+        except (ValueError, OverflowError, OSError) as error:
+            raise ValueError("The resulting deadline is outside the supported calendar") from error
+        previous = manifest["deadline"]
+        reserve = manifest.get("finalization_policy", {}).get("reserve_seconds", 0)
+        if seconds <= reserve:
+            raise ValueError("Additional time must exceed the existing report reserve")
+        identifier = "extension_" + uuid.uuid4().hex
+        archive = service.root / "operator_resumptions" / identifier
+        archive.mkdir(parents=True)
+        archived = {}
+        for path in (service.root / "research.json", state_path,
+                     service.root / "campaign_closeout.json", service.root / "finalization.json"):
+            if path.is_file():
+                target = archive / path.name
+                shutil.copy2(path, target)
+                archived[path.relative_to(service.root).as_posix()] = dict(
+                    path=target.relative_to(service.root).as_posix(), sha256=sha(target),
+                )
+        event = dict(
+            id=identifier, operation="reopen_in_place", request_key=key,
+            created_at=now, actor=actor, reason=reason, additional_seconds=seconds,
+            previous_deadline=previous, new_deadline=deadline, request_id=None,
+            previous_status=state["status"], archive=archived,
+            scope="Operator time authorization; same study, tree, receipts and verdicts.",
+        )
+        journal = Journal(service, "active")
+        revision, tree = journal.snapshot(FAMILY)
+        if tree:
+            put(archive / "exploration.json", dict(revision=revision, state=tree))
+            if tree.get("handoff"):
+                tree.setdefault("previous_handoffs", []).append(dict(
+                    handoff=tree["handoff"], source=tree.get("handoff_source"),
+                    unanswered=tree.get("unanswered_at_handoff", []), reopening=identifier,
+                ))
+                tree["handoff"] = None
+            if tree.get("handoff_request"):
+                tree.setdefault("handoff_request_history", []).append(tree.pop("handoff_request"))
+            journal.save(
+                FAMILY, revision + 1, tree,
+                dict(operation="operator_reopen_in_place", authorization=identifier), event,
+            )
+        manifest.setdefault("original_deadline", previous)
+        manifest["deadline"] = deadline
+        if "finalization_policy" in manifest:
+            manifest["finalization_policy"].update(
+                deadline=deadline, compute_deadline=deadline - reserve,
+            )
+        manifest["budget_extensions"] = [*events, event]
+        for name in ("campaign_closeout.json", "finalization.json"):
+            (service.root / name).unlink(missing_ok=True)
+        state.update(status="paused", deadline=deadline,
+                     activity="Operator reopened the same investigation with additional time",
+                     last_director_at=0)
+        for name in (
+            "last_error", "waiting_for", "director_next_check_at", "director_next_review_at",
+        ):
+            state.pop(name, None)
+        put(state_path, state)
+        put(service.root / "research.json", manifest)
+        put(archive / "authorization.json", event)
+        service.wake_worker("Operator reopened the investigation in place")
+    return event
+
+
 class BudgetRequests:
     def request_time(self, *, hours, reason, key=None, requested_by="worker"):
         """Ask the operator for time; never changes or renews the deadline."""

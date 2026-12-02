@@ -46,6 +46,7 @@
     <script src="/assets/exploration-tree.js" defer></script>
     <script src="/assets/study-navigation.js" defer></script>
     <script src="/assets/study-budget.js" defer></script>
+    <script src="/assets/global-goal-review.js" defer></script>
     <script src="/assets/scientific-harness.js" defer></script>
     <script src="/assets/workspace-composer.js" defer></script>
     <script src="/assets/workspace-tour.js" defer></script>
@@ -912,6 +913,8 @@
                       <input id="free-pilot-seconds" type="number" min="1" step="1" value="300" />
                       <p class="field-help" data-i18n="workspace.free.setupHelp">The AI decomposes the question, tests alternatives, revises its research tree and requests independent scientific synthesis within these limits.</p>
                     </fieldset>
+                    <label class="research-director-option" id="global-goal-review-option"><input id="global-goal-review" type="checkbox" checked /><span data-i18n="globalReview.launch">Independent global goal review every hour</span></label>
+                    <p class="field-help" id="global-goal-review-help" data-i18n="globalReview.help">Checks scientific correctness and support for the original goal; may rebuild experiments and abandon existing resources.</p>
                     <label class="research-director-option"><input id="solver-development" type="checkbox" checked /><span data-i18n="ui.allow-experimental-solver-development">Allow experimental solver development</span></label>
                     <p id="solver-development-help" class="field-help" data-i18n="workspace.solverHelp">The agent may change its own copy of a solver. Your installed solvers are never modified, and results from a changed solver are checked before they count as evidence.</p>
                     <p class="field-help" data-i18n="workspace.installedToolsGuide">The agent can use all available installed tools and choose which ones each experiment needs.</p>

@@ -197,7 +197,16 @@ def test_worker_transport_failure_leaves_agent_loop_for_supervisor(tmp_path, mon
     assert all(saved[key] == value for key, value in previous.items())
 
 
-def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monkeypatch):
+@pytest.mark.parametrize("status,error", [
+    (400, {"type": "exceed_context_size_error",
+           "message": "request exceeds available context size"}),
+    (502, {"type": "upstream_error", "message":
+           "Your input exceeds the context window of this model. "
+           "Please adjust your input and try again."}),
+])
+def test_context_overflow_pages_complete_tool_output_then_retries(
+    tmp_path, monkeypatch, status, error,
+):
     import httpx
     import smolagents.models
     from openai import OpenAI
@@ -209,9 +218,8 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
     def provider(request):
         body = json.loads(request.content)
         requests.append(body)
-        if len(requests) == 1:
-            return httpx.Response(400, json={"error": {"type": "exceed_context_size_error",
-                                  "message": "request exceeds available context size"}})
+        if any(row.get("content") == source for row in body["messages"]):
+            return httpx.Response(status, json={"error": error})
         return httpx.Response(200, json={"id": "resolved", "created": 0,
                               "object": "chat.completion", "model": "local",
                               "choices": [{"index": 0, "message": {"role": "assistant",
@@ -231,8 +239,8 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
         {"role": "tool", "tool_call_id": "reading", "content": source},
     ]
     assert model.generate(messages).content == "Continue"
-    assert len(requests) == 2 and messages[-1]["content"] == source
-    first, second = [body["messages"] for body in requests]
+    assert len(requests) == (3 if status == 502 else 2) and messages[-1]["content"] == source
+    first, second = requests[0]["messages"], requests[-1]["messages"]
     assert first[:-1] == second[:-1] and second[-1]["tool_call_id"] == "reading"
     preview = second[-1]["content"]
     assert "Exit code: 0" in preview and measured in preview
@@ -256,6 +264,24 @@ def test_context_overflow_pages_complete_tool_output_then_retries(tmp_path, monk
     text, consumed = decode_page(raw[start : start + 2051], 2048)
     assert head + text == raw[:start + consumed].decode()
 
+
+
+def test_context_budget_pages_optional_state_and_preserves_operator_text(tmp_path):
+    from conjecture_solver.workspace_protocol import bounded_context_fields
+
+    context = {"goal": "Original question", "assignment": "Keep the operator controls",
+               "measurements": {"values": list(range(20000))}, "status": "running"}
+    projected = bounded_context_fields(tmp_path, context, max_bytes=5000,
+                                       preserve=("goal", "assignment"))
+    assert len(json.dumps(projected).encode()) < 5000
+    assert projected["goal"] == context["goal"]
+    assert projected["assignment"] == context["assignment"]
+    assert projected["status"] == "running"
+    ref = projected["measurements"]
+    raw = (tmp_path / ref["path"]).read_bytes()
+    assert json.loads(raw) == context["measurements"]
+    assert hashlib.sha256(raw).hexdigest() == ref["sha256"]
+    assert context["measurements"]["values"][-1] == 19999
 
 
 @pytest.mark.parametrize("role", ["researcher", "reviewer"])

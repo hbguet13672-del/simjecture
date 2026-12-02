@@ -20,6 +20,7 @@ from .research_service import fingerprint, put
 from .scientific_cognition import Comparison
 from .scientific_exploration import GoalSynthesis
 from .scientific_exploration import configuration as exploration_configuration
+from .simulation_policy import SimulationAssessment
 
 
 class TimeRequest(BaseModel):
@@ -57,6 +58,7 @@ class DirectorVerdict(BaseModel):
     scientific_feasibility: Literal["adequate", "limited", "unknown"]
     budget_feasibility: Literal["feasible", "at_risk", "infeasible", "unknown"]
     stop_experiments: list[str] = Field(default_factory=list, max_length=8)
+    simulation_assessments: list[SimulationAssessment] = Field(default_factory=list, max_length=32)
     wake_worker: bool = Field(
         default=False,
         description=(
@@ -168,6 +170,7 @@ class ResearchDirector:
         from .scientific_state import notices, safe_brief, state_index
 
         snapshot = self.service.status(compact=True)
+        snapshot["global_plan_id"] = self.service.global_plan().get("id")
         active = []
         records = {
             kind: {r["id"]: r.get("status") for r in self.service._all(kind)}
@@ -222,6 +225,7 @@ class ResearchDirector:
                         purpose=r.get("purpose"),
                         timeout=r.get("timeout"),
                         monitor=r.get("monitor"),
+                        simulation_review=self.simulation_review_state(r),
                         telemetry=t,
                         elapsed_seconds=max(0, now - (r.get("started_at") or r["created_at"])),
                         telemetry_age_seconds=now - t["observed_at"] if t else None,
@@ -233,6 +237,15 @@ class ResearchDirector:
                         or ("connected" if r.get("machine", "local") == "local" else "unknown"),
                     )
                 )
+        if pending_handoff(exploration) and any(
+            (row.get("simulation_review") or {}).get("review_due") for row in active
+        ):
+            # Review execution necessity first. The narrow handoff schema cannot
+            # express an independent simulation stop, and the request stays queued.
+            exploration = dict(
+                exploration, deferred_handoff_request=exploration["handoff_request"],
+                handoff_request=None,
+            )
         harness = safe_brief(self.service, director=True, max_bytes=5000)
         return dict(
             **({"exploration": exploration} if exploration else {}),
@@ -290,10 +303,63 @@ class ResearchDirector:
             attention_request=self.state.get("attention_notice"),
         )
 
+    def simulation_review_state(self, record):
+        from .simulation_policy import review_state
+
+        return review_state(record, self.service.manifest)
+
+    def validate_simulation_assessments(self, packet, verdict):
+        from .simulation_policy import validate_stop
+
+        assessments = {a["experiment"]: a for a in verdict["simulation_assessments"]}
+        if len(assessments) != len(verdict["simulation_assessments"]):
+            raise ValueError("Assess each simulation at most once per director decision")
+        active = {r["id"]: r for r in packet["active_experiments"]}
+        if assessments.keys() - active.keys():
+            raise ValueError("Assess only this packet's active simulations")
+        for identifier, experiment in active.items():
+            current = self.service._read("experiments", identifier)
+            if current["status"] not in {"queued", "running"}:
+                continue
+            state = experiment.get("simulation_review") or {}
+            assessment = assessments.get(identifier)
+            if state.get("review_due") and assessment is None:
+                raise ValueError(
+                    "Assess necessity for every simulation whose protected window has ended"
+                )
+            if (assessment and assessment["decision"] == "stop"
+                    and identifier not in verdict["stop_experiments"]):
+                raise ValueError("A stop assessment must also request the named stop")
+            if identifier in verdict["stop_experiments"]:
+                validate_stop(current, self.service.manifest, assessment)
+        return assessments
+
+    def director_advisory_packet(self, packet):
+        import os
+
+        if not any(os.environ.get("TASTELEAP_" + role + "_ENDPOINT")
+                   for role in ("JUDGMENT", "DECISION")):
+            return packet
+        try:
+            from tasteleap.bridge import consult_packet
+
+            return consult_packet(packet, self.service.root)
+        except (ImportError, OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
+            self.event("tasteleap_advisory_error", error=type(error).__name__)
+            return packet
+
     def director_prompt(self, packet):
         from .research_taste import taste_guidance
         from .review_assets import packet_view
 
+        advisory_guidance = ""
+        if "tasteleap_inference" in packet:
+            advisory_guidance = (
+                "\nTasteLeap supplies optional second opinions. Check the suggested action and its "
+                "falsifiable test against the original scope, independent review, evidence "
+                "and budget. You may reject either opinion. No adviser can approve a claim "
+                "or change a budget.\n"
+            )
         exploration_prompt = ""
         if packet.get("exploration"):
             exploration_prompt = """
@@ -496,12 +562,19 @@ reviews or genuinely needed operator input remain park_worker, not finish.
 """
             + exploration_prompt
             + taste_guidance(self.service, director=True)
+            + advisory_guidance
+            + self.simulation_guidance()
             + development_guidance(development_policy)
             + "\nSCHEMA:\n"
             + json.dumps(DirectorVerdict.model_json_schema())
             + "\nPACKET:\n"
             + json.dumps({k: v for k, v in packet.items() if k != "record_index"})
         )
+
+    def simulation_guidance(self):
+        from .simulation_policy import guidance
+
+        return guidance(self.service.manifest, director=True)
 
     def handoff_followup_basis(self, packet):
         """Ignore checkpoint bookkeeping while the worker is awaiting its next test."""
@@ -534,7 +607,8 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                             "monitor",
                             "cancel_requested",
                         )
-                    }
+                    } | {"simulation_review_due":
+                         (r.get("simulation_review") or {}).get("review_due", False)}
                     for r in packet["active_experiments"]
                 ],
                 records={k: v for k, v in packet["record_index"].items()
@@ -576,6 +650,16 @@ reviews or genuinely needed operator input remain park_worker, not finish.
         ):
             return False
         for r in packet["active_experiments"]:
+            simulation = r.get("simulation_review")
+            if simulation:
+                health = simulation.get("health") or {}
+                if (simulation["review_due"] or r.get("cancel_requested")
+                        or r.get("transport_status") != "connected"
+                        or health.get("process_alive") is False):
+                    return False
+                # Missing output or an expensive ETA is not a reason to interrupt
+                # an active simulation during its protected observation window.
+                continue
             t = r.get("telemetry") or {}
             estimate = r.get("estimated_additional_seconds")
             elapsed = r.get("elapsed_seconds", 0)
@@ -802,6 +886,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
         self.state.pop("director_next_review_at", None)
         self.state.pop("director_next_check_at", None)
         self.state["director_count"] = self.state.get("director_count", 0) + 1
+        packet = self.director_advisory_packet(packet)
         d = self.directory / f"director-{self.state['director_count']:05d}"
         d.mkdir(exist_ok=True)
         put(d / "packet.json", packet)
@@ -853,6 +938,9 @@ reviews or genuinely needed operator input remain park_worker, not finish.
     def finish_director(self, d, packet, signature, rc):
         try:
             if self.boundary():
+                return False
+            if packet["snapshot"].get("global_plan_id") != self.service.global_plan().get("id"):
+                self.event("director_superseded_by_global_review")
                 return False
             if packet.get("budget", {}).get("revision", 0) != len(
                 self.service.manifest.get("budget_extensions", [])
@@ -923,6 +1011,7 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 raise ValueError(
                     "Director stop list must contain this packet's active experiment IDs"
                 )
+            simulation_assessments = self.validate_simulation_assessments(packet, verdict)
             identifier = (
                 "director_" + fingerprint(dict(packet=fingerprint(packet), verdict=verdict))[:24]
             )
@@ -1026,10 +1115,19 @@ reviews or genuinely needed operator input remain park_worker, not finish.
                 except (OSError, ValueError) as error:
                     record["registration_action"] = dict(status="rejected", error=str(error)[:500])
                 put(folder / (identifier + ".json"), record)
+            if simulation_assessments:
+                from .simulation_policy import save_assessment
+
+                record["simulation_assessment_actions"] = [
+                    save_assessment(self.service, value, director_decision=identifier)
+                    for value in simulation_assessments.values()
+                ]
+                put(folder / (identifier + ".json"), record)
             for action in record["control_actions"]:
                 try:
                     stopped = self.service.cancel(
-                        action["experiment"], reason=f"{identifier}: {verdict['rationale']}"[:2400]
+                        action["experiment"], reason=f"{identifier}: {verdict['rationale']}"[:2400],
+                        assessment=simulation_assessments.get(action["experiment"]),
                     )
                     action.update(
                         status=stopped["status"],

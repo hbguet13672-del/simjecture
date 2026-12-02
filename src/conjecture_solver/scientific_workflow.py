@@ -2032,7 +2032,15 @@ class ScientificWorkflow:
                 )
             }
             if free.get("parallel_proof"):
-                continuity["parallel_proof"] = free["parallel_proof"]
+                from .workspace_protocol import context_reference
+
+                # Proof methods embed source and diagnostics. Keep their status inline,
+                # with full collections available on demand instead of replaying megabytes.
+                continuity["parallel_proof"] = {
+                    key: context_reference(self.service.work, value)
+                    if len(json.dumps(value, ensure_ascii=False).encode()) > 12000 else value
+                    for key, value in free["parallel_proof"].items()
+                }
             continuity["macro_selection"] = dict(
                 recommended=tree["recommended"], ranking=tree["ranking"], active=tree["active"]
             )
@@ -2053,6 +2061,13 @@ class ScientificWorkflow:
                 "the supplied runtime notices; they are not a new failed call. Reproduce an "
                 "error through the current public interface before reporting it as unresolved."
             )
+        from .workspace_protocol import bounded_context_fields
+
+        continuity = bounded_context_fields(
+            self.service.work, continuity,
+            preserve=("goal", "operator_protocol", "current_assignment", "director",
+                      "operator_steering", "engineering_notices", "execution_continuity"),
+        )
         request["messages"] = [
             *systems,
             {

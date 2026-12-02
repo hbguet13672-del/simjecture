@@ -149,6 +149,17 @@ class CampaignRegistry:
 class SimjectureWebApplication:
     """Project campaigns and execute the small set of reviewed operator controls."""
 
+    def study_global_review(self, token, payload):
+        from ..global_goal_review import configure
+        from ..research_service import ResearchService
+
+        self._require_mutations()
+        service = ResearchService(self.resolve_campaign(token))
+        current = service.global_review_status() or {}
+        config = {k: current[k] for k in ("enabled", "interval_seconds") if k in current}
+        config.update(payload.get("config", {}))
+        return configure(service, config)
+
     def study_limits(self, token, payload):
         from ..research_budget import budget_status
         from ..research_limits import configure_limits
@@ -823,6 +834,7 @@ def _engine_projection(
             report_assessments=status.get("report_assessments", []),
             worker_wait=status.get("worker_wait", {}),
             director_policy=status.get("director_policy", {}),
+            global_goal_review=status.get("global_goal_review"),
             director_route=status.get("director_route", {}),
             background_review=status.get("background_review"),
             director_decisions=status.get("director_decisions", []),

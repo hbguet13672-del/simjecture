@@ -9,6 +9,7 @@ const state = {
   selectedStage: null,
   selectedExecution: null,
   snapshot: null,
+  renderedCampaign: null,
   controlToken: null,
   allowMutations: false,
   activeTab: "artifacts",
@@ -319,6 +320,14 @@ function renderCampaignPicker() {
 }
 
 function renderSnapshot(force) {
+  const view = state.renderedCampaign === state.selectedCampaign
+    ? window.SimjectureViewState.capture(ui.dashboard) : null;
+  renderSnapshotContents(force);
+  window.SimjectureViewState.restore(ui.dashboard, view);
+  state.renderedCampaign = state.selectedCampaign;
+}
+
+function renderSnapshotContents(force) {
   const data = state.snapshot;
   const snapshot = data.snapshot;
   ui["empty-state"].hidden = true;
@@ -1572,6 +1581,14 @@ function persistentDetails(key, label, copy) {
 }
 
 function renderExecutions() {
+  const list = window.SimjectureViewState.capture(ui["execution-list"]);
+  const console = window.SimjectureViewState.capture(ui["execution-console"]);
+  renderExecutionContents();
+  window.SimjectureViewState.restore(ui["execution-list"], list);
+  window.SimjectureViewState.restore(ui["execution-console"], console);
+}
+
+function renderExecutionContents() {
   const list = ui["execution-list"];
   const consolePanel = ui["execution-console"];
   clear(list);
@@ -1727,7 +1744,9 @@ function renderExecutionConsole(container, item) {
     ].filter(Boolean).join("\n");
     return (item.argv?.length ? `$ ${item.argv.join(" ")}\n\n` : "") + SimjectureI18n.t("ui.no-console-excerpt-was-retained-for-this-execution");
   });
-  container.append(element("pre", "console-output", output));
+  const log = element("pre", "console-output", output);
+  log.dataset.scrollKey = `execution-${state.selectedCampaign}-${item.id}`;
+  container.append(log);
 }
 
 function renderStudyRoute(data) {
@@ -1861,6 +1880,24 @@ function renderResearchTrace() {
       section.append(link);
     }
     panel.append(section);
+  }
+  if (engine.global_goal_review) {
+    const globalReview = element("div");
+    window.GlobalGoalReview.render(globalReview, {
+      campaign:state.selectedCampaign, status:engine.global_goal_review,
+      readonly:!state.allowMutations,
+      submit:async payload => {
+        const response = await fetch("/api/workspace/study-global-review", {
+          method:"POST", headers:{"Content-Type":"application/json", "X-Simjecture-Token":state.controlToken},
+          body:JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok) throw Error(result.error || result.message);
+        return result;
+      },
+      onSaved:() => refreshSnapshot(true),
+    });
+    panel.append(globalReview);
   }
   if (engine.director_policy?.enabled || engine.director_decisions?.length) {
     const director = element("section", "research-director");
@@ -2032,6 +2069,9 @@ function renderResearchTrace() {
     copy.append(element("small", null, SimjectureI18n.live(metadata)));
     if (event.research_note) {
       const details = element("details", "review-detail");
+      details.dataset.key = `review-${event.id || signature([
+        event.kind, event.iteration, event.action_name, event.timestamp, event.summary,
+      ])}`;
       details.append(element("summary", null, SimjectureI18n.message("ui.review-rationale")),
         markdownBlock(event.research_note, "research-note"));
       details.open = event.outcome === "needs_revision" || event.outcome === "failed";
@@ -2095,6 +2135,7 @@ function renderArtifacts() {
   }
   const groups = new Map();
   const records = element("details", "artifact-records");
+  records.dataset.key = "artifact-records";
   records.append(element("summary", null, SimjectureI18n.message("monitor.artifactRecords")));
   for (const [key, title] of [["helper", "monitor.artifactHelpers"],
       ["research", "monitor.artifactResearch"], ["record", "monitor.artifactRecords"]]) {

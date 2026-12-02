@@ -24,6 +24,9 @@ from conjecture_solver.research_supervisor import ResearchSupervisor
         ("quota exhausted", "quota"),
         ("401 invalid API key", "authentication"),
         ("403 access denied", "permission"),
+        ("502 upstream_error: Your input exceeds the context window of this model.", "context"),
+        ("400 context_length_exceeded", "context"),
+        ("502 upstream temporarily unavailable", "transient"),
     ],
 )
 def test_provider_error_classification(tmp_path, message, category):
@@ -120,6 +123,22 @@ def test_backoff_caps_and_obeys_deadline():
     assert time.monotonic() - before < 0.5
     assert state["provider_wait_seconds"] > 0
     assert "provider_next_retry_at" not in state
+
+
+def test_exhausted_context_recovery_does_not_reconnect_unchanged_request(tmp_path):
+    (tmp_path / "response.json").write_text(json.dumps({
+        "type": "result", "is_error": True,
+        "result": "Error code: 502 - Your input exceeds the context window of this model.",
+    }))
+    deadline = time.time() + 600
+    state = {"deadline": deadline}
+    fake = SimpleNamespace(state=state, save=lambda: None, event=lambda *a, **kw: None)
+    error = provider_failure(tmp_path, 1)
+    assert error.category == "context" and not error.retryable
+    assert not wait_for_provider(fake, error)
+    assert state["status"] == "paused_external_error"
+    assert "page the request" in state["provider_attention"]
+    assert state["deadline"] == deadline and not state.get("provider_retry_count")
 
 
 def test_reconnect_survives_more_than_three_failures_without_new_study(tmp_path, monkeypatch):

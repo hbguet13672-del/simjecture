@@ -967,6 +967,7 @@ def budget_status(service, state):
         reasons.append("experiment_time")
     if _reframe_reasons(service, state) and (
         len(state["goal_search"]["decompositions"]) >= config.max_decompositions
+        and not _current(state).get("global_review")
     ):
         reasons.append("macro_revision_count")
     return dict(
@@ -3472,6 +3473,10 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
         cached = journal.cached(key, signature)
         if cached is not None:
             return cached
+        if action != "checkpoint":
+            from .global_goal_review import check_epoch
+
+            check_epoch(service)
         revision, state = journal.snapshot(FAMILY)
         if expected_revision is not None and revision != expected_revision:
             raise ValueError("Exploration revision changed; reread before retrying")

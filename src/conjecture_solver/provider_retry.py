@@ -50,6 +50,11 @@ def provider_failure(directory, returncode):
     if returncode in (0, 124) and not stream_error:
         return None
     text = "\n".join(messages).lower()
+    from .workspace_protocol import context_limit_message
+
+    if context_limit_message(text):
+        # A fixed oversized request cannot recover by waiting for the network.
+        return ProviderFailure("context", returncode=returncode)
     fatal = {
         "authentication": r"\b401\b|invalid.api.key|authentication.error|unauthorized",
         "quota": (
@@ -77,6 +82,7 @@ def wait_for_provider(supervisor, error):
     if not error.retryable:
         state["status"] = "paused_external_error"
         state["provider_attention"] = {
+            "context": "Model context limit exceeded. Reduce or page the request before resuming.",
             "quota": "Provider credit or quota exhausted. Restore credit, then resume this study.",
             "authentication": "Authentication failed. Fix the provider connection, then resume.",
             "permission": "Provider access denied. Check model access, then resume.",

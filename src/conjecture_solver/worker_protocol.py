@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from .research_control import ExperimentMonitor
+from .simulation_policy import SimulationPolicy
 
 PROTOCOL = "simjecture-worker/1"
 ACTIVE = {"staging", "queued", "running", "cancelling"}
@@ -122,6 +123,7 @@ class Experiment(BaseModel):
     workspace_bytes: int = Field(default=4 * 1024**3, ge=1024**2, le=1024**4)
     resources: Resources = Field(default_factory=Resources)
     monitor: ExperimentMonitor | None = None
+    simulation_policy: SimulationPolicy | None = None
     remote_inputs: dict[str, RemoteArtifactInput] = Field(default_factory=dict)
     config_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     worker_code_sha256: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
@@ -132,6 +134,8 @@ class Experiment(BaseModel):
         value = handler(self)
         if self.monitor is None:
             value.pop("monitor", None)
+        if self.simulation_policy is None:
+            value.pop("simulation_policy", None)
         if not self.remote_inputs:
             value.pop("remote_inputs", None)
         return value
