@@ -34,6 +34,7 @@ def test_workspace_default_and_saved_off_reaches_launch_contract(site, ui):
         "enabled": False,
         "interval_seconds": 3600,
         "interventions_enabled": True,
+        "require_full_read": False,
     }
     page.reload()
     expect(page.locator("#global-goal-review")).not_to_be_checked()

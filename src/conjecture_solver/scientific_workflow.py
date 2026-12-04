@@ -10,6 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from .scientific_allocation import CycleUpdate, DiscriminationCycle, validate_cycle
 from .scientific_cognition import Curation, Reflection, Trace
 from .scientific_contracts import (
     Contribution,
@@ -87,6 +88,22 @@ class MacroPortfolio(Portfolio):
     mechanisms: list[Mechanism] = Field(min_length=1, max_length=16)
 
 
+class CycleDirection(Direction):
+    discrimination_cycle: DiscriminationCycle
+
+
+class CycleDesign(ProposedDesign):
+    direction: CycleDirection
+
+
+class CyclePortfolio(Portfolio):
+    designs: list[CycleDesign] = Field(min_length=2, max_length=4)
+
+
+class CycleMacroPortfolio(MacroPortfolio):
+    designs: list[CycleDesign] = Field(min_length=2, max_length=4)
+
+
 class ReflectedOutcome(TasteModel):
     finding: Text
     diagnosis: Text
@@ -97,6 +114,7 @@ class ReflectedOutcome(TasteModel):
     repair: RepairSpec | None = None
     branch_assessment: ScientificAssessment | None = None
     goal_progress: GoalProgressAssessment | None = None
+    cycle_update: CycleUpdate | None = None
 
 
 class ExtractionOperations(TasteModel):
@@ -727,6 +745,10 @@ class ScientificWorkflow:
                 .values()
             )
         bundle_type = MacroPortfolio if macro else Portfolio
+        if (self.service.manifest.get("free_exploration") or {}).get("allocation_policy") == (
+            "discrimination_cycle"
+        ):
+            bundle_type = CycleMacroPortfolio if macro else CyclePortfolio
         source_names = set(self._state().get("observed_sources", {}))
         from .scientific_contracts import derived_helper_sources
 
@@ -769,6 +791,13 @@ class ScientificWorkflow:
                 "probabilities. Every design targets the same issue_id. Respect operator "
                 "intervention "
                 "and Director authority for contested pivots. "
+                "For each new substantive design, include discrimination_cycle: define the "
+                "actual local question, physical/diagnostic scope, all preparation/execution/"
+                "control/analysis/review costs, dependencies, and receipt-testable exit rules. "
+                "Explain omitted phases instead of adding unnecessary controls. Budget a "
+                "complete minimal mechanism decision, not only a solver run. A small qualified "
+                "response may deprioritize that scoped contrast without falsifying the root. "
+                "Missing locators or failed recovery are inconclusive, not zero effects. "
                 "When macro_contract is present, every candidate must stay within its active leaf, "
                 "hypothesis_ids and scope_refs. Reuse available existing sibling direction IDs and "
                 "their exact scientific meanings before proposing new branches; never exceed the "
@@ -865,8 +894,11 @@ class ScientificWorkflow:
                         "measurement_definitions",
                         "predictions",
                         "resolution",
+                        "discrimination_cycle",
+                        "allocation_reactivation",
                     ):
                         old[field] = design.direction.model_dump(mode="json")[field]
+                    validate_cycle(old, state)
             return {"direction": requested_id, "issue_id": target}
 
         transact(
@@ -1317,6 +1349,11 @@ class ScientificWorkflow:
             "absence from an excerpt does not establish absence from the complete artifact. "
             "Do not require rerunning a test merely to reread a recorded output. "
             "Do not assert the root is resolved. "
+            "If discrimination_cycle is present, include cycle_update for genuinely completed "
+            "steps with exact same-direction receipt/review IDs. An independent control cannot "
+            "reuse its dependency's receipt. Missing observations, failed qualification and "
+            "unrecovered local state cannot satisfy a decisive exit; keep them inconclusive "
+            "and identify the cheapest remaining discriminator. Do not add another review role. "
             "completion.review_ref "
             "may use only supplied host reviews; otherwise leave it null. Contributions are "
             "provisional until the existing independent review assesses them. For a local defect "
@@ -1376,6 +1413,10 @@ class ScientificWorkflow:
                 .get(did),
             ),
         )
+        if reflected.cycle_update:
+            if reflected.cycle_update.direction != node["id"]:
+                raise ValueError("Cycle feedback must address the actual executed direction")
+            self.service.explore("update_cycle", reflected.cycle_update.model_dump(mode="json"))
         if reflected.goal_progress and tree.get("free_exploration"):
             self.service.explore("score_goal", reflected.goal_progress.model_dump(mode="json"))
         if reflected.branch_assessment and tree.get("free_exploration"):
@@ -1846,11 +1887,18 @@ class ScientificWorkflow:
             "Ground outcome scenarios in the real evidence, open issues and resource/measurement "
             "constraints. Explain probabilities as uncertain forecasts, not measured Bayesian "
             "posteriors. Include execution and switching time; identify which registered issues "
-            "each outcome can resolve. Respect the original goal and leave contested direction "
+            "each outcome can resolve or partially advance. Use planning_issue_catalog to "
+            "address concrete subquestions when the original root is broad; the original goal "
+            "must remain fixed. Respect the original goal and leave contested direction "
             "changes to the existing Director. "
             "Avoid relabeling the same cheap calculation as four routes. Use only exact "
             "issue identities permitted by the schema in resolves; P0/P1/P2 are priorities, "
-            "not issue IDs. Use [] when an outcome cannot resolve a registered issue.",
+            "not issue IDs. Use [] when an outcome cannot resolve a registered issue. Include "
+            "progress reductions for scoped decision-loss reduction, eliminating a rival or "
+            "removing a required confounder; these are uncalibrated conditional utilities, not "
+            "posterior probabilities. If no benefit is known, state no_gain_reason instead of "
+            "silently presenting unknown utility as zero. Include cycle_budget with preparation, "
+            "execution, required controls, analysis, review, reserve and source/cost basis.",
             comparison_model(cognitive),
             dict(
                 goal=self.service.manifest["hypothesis"],
@@ -1862,6 +1910,23 @@ class ScientificWorkflow:
             ),
         )
         result = self._extension("strategy", "compare", comparison.model_dump(mode="json"))
+        if result.get("status") == "needs_local_value_forecasts":
+            # One bounded repair using the same planner, not an added reviewer loop.
+            comparison = self._request(
+                "Repair this unusable strategic comparison once. Use exact planning_issue_catalog "
+                "IDs and conditional progress reductions for concrete mechanism questions. "
+                "Keep root acceptance separate. Give complete cycle_budget costs. If a route "
+                "has no known benefit, explicitly supply no_gain_reason. Do not manufacture "
+                "positive information or posterior probabilities to obtain a preferred route.",
+                comparison_model(cognitive),
+                dict(
+                    goal=self.service.manifest["hypothesis"],
+                    cognition=cognitive,
+                    previous=comparison.model_dump(mode="json"),
+                    comparison=result,
+                ),
+            )
+            result = self._extension("strategy", "compare", comparison.model_dump(mode="json"))
         self._save(
             "strategy.compared",
             {"basis": basis},
@@ -1891,27 +1956,43 @@ class ScientificWorkflow:
         notes = sorted(self.service._all("notebook"), key=lambda r: r.get("created_at", 0))
         receipts = self.service._all("experiments")
         used = {row.get("plan") for row in receipts}
-        plans = [{k: row.get(k) for k in ("id", "statement", "estimated_seconds", "claim")}
-                 for row in notes if row.get("kind") == "next_test"
-                 and row["id"] not in used and not row.get("superseded_by")][-3:]
+        plans = [
+            {k: row.get(k) for k in ("id", "statement", "estimated_seconds", "claim")}
+            for row in notes
+            if row.get("kind") == "next_test"
+            and row["id"] not in used
+            and not row.get("superseded_by")
+        ][-3:]
         pending = self.service.pending_director_replan()
         files = []
         for path in sorted(self.service.work.iterdir()):
-            if (path.is_symlink() or not path.is_file()
-                    or path.suffix not in {".py", ".c", ".in", ".md"}
-                    or path.name in {"RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md", "lab.py"}):
+            if (
+                path.is_symlink()
+                or not path.is_file()
+                or path.suffix not in {".py", ".c", ".in", ".md"}
+                or path.name in {"RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md", "lab.py"}
+            ):
                 continue
             files.append(dict(path=path.name, bytes=path.stat().st_size))
         return dict(
             unexecuted_plans=plans,
             pending_director_replan=pending,
             working_files=files[-32:],
-            recorded_runs=[dict(id=r["id"], status=r["status"], plan=r.get("plan"),
-                                source=r.get("binding", {}).get("source")) for r in receipts[-8:]],
-            instruction=("Continue the unfinished implementation. Files absent from this inventory "
-                         "have not been delivered; create required outputs instead of rereading "
-                         "a missing result. A notebook plan is not an executed experiment. "
-                         "Reuse inspected unchanged tool documentation."),
+            recorded_runs=[
+                dict(
+                    id=r["id"],
+                    status=r["status"],
+                    plan=r.get("plan"),
+                    source=r.get("binding", {}).get("source"),
+                )
+                for r in receipts[-8:]
+            ],
+            instruction=(
+                "Continue the unfinished implementation. Files absent from this inventory "
+                "have not been delivered; create required outputs instead of rereading "
+                "a missing result. A notebook plan is not an executed experiment. "
+                "Reuse inspected unchanged tool documentation."
+            ),
             authority="Host operational state; plans and interpretations are unreviewed",
         )
 
@@ -1938,17 +2019,29 @@ class ScientificWorkflow:
 
         # Retain enough complete operations to finish implementation across stage changes.
         # Two large read batches previously evicted the plan, edits and earlier errors.
-        groups = [i for i, message in enumerate(messages)
-                  if message.get("role") == "assistant" and message.get("tool_calls")]
+        groups = [
+            i
+            for i, message in enumerate(messages)
+            if message.get("role") == "assistant" and message.get("tool_calls")
+        ]
         if self.recovery_anchor:
-            boundary = next((i for i in groups if any(
-                call.get("id") == self.recovery_anchor for call in messages[i]["tool_calls"]
-            )), None)
+            boundary = next(
+                (
+                    i
+                    for i in groups
+                    if any(
+                        call.get("id") == self.recovery_anchor for call in messages[i]["tool_calls"]
+                    )
+                ),
+                None,
+            )
             if boundary is not None:
                 groups = [i for i in groups if i > boundary]
         start = groups[0] if groups else len(messages)
-        while (len(groups) > 8
-               and len(json.dumps(messages[start:], ensure_ascii=False).encode()) > 128000):
+        while (
+            len(groups) > 8
+            and len(json.dumps(messages[start:], ensure_ascii=False).encode()) > 128000
+        ):
             groups.pop(0)
             start = groups[0]
         from .scientific_state import notices
@@ -2038,7 +2131,8 @@ class ScientificWorkflow:
                 # with full collections available on demand instead of replaying megabytes.
                 continuity["parallel_proof"] = {
                     key: context_reference(self.service.work, value)
-                    if len(json.dumps(value, ensure_ascii=False).encode()) > 12000 else value
+                    if len(json.dumps(value, ensure_ascii=False).encode()) > 12000
+                    else value
                     for key, value in free["parallel_proof"].items()
                 }
             continuity["macro_selection"] = dict(
@@ -2064,9 +2158,17 @@ class ScientificWorkflow:
         from .workspace_protocol import bounded_context_fields
 
         continuity = bounded_context_fields(
-            self.service.work, continuity,
-            preserve=("goal", "operator_protocol", "current_assignment", "director",
-                      "operator_steering", "engineering_notices", "execution_continuity"),
+            self.service.work,
+            continuity,
+            preserve=(
+                "goal",
+                "operator_protocol",
+                "current_assignment",
+                "director",
+                "operator_steering",
+                "engineering_notices",
+                "execution_continuity",
+            ),
         )
         request["messages"] = [
             *systems,

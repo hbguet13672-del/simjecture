@@ -25,10 +25,64 @@ Additional controls are requested when they can change the concrete goal judgmen
 “No error identified” is an assessment, not a guarantee of error freedom.
 
 The input contains both tracks' complete record indexes, frozen source references,
-selectively readable experiment evidence packets, current structure, resource inventories,
-prior global review and remaining budgets. Large raw arrays remain explicitly uninspected
-unless their contents have been examined or analyzed. Proxy behavior and execution success
-cannot substitute for support of the original target.
+experiment evidence packets, current structure, resource inventories, prior global review
+and remaining budgets. By default, the reviewer uses this evidence packet and retrieves
+the exact sources needed for its assessment. It does not inventory or read every raw file
+before deciding. Proxy behavior and execution success cannot substitute for support of
+the target.
+
+## Optional complete reading
+
+`require_full_read=false` is the default. Set it to `true` explicitly to require the
+following full-inventory reading gate. This can be costly for large numerical archives.
+Numeric tables are then read through their complete values. Recognized
+Athena cell-state files are decoded to complete value pages with the original field order,
+float64 round-trip representation and lossless repetition counts for identical consecutive
+cells. Numeric statistics and spatial bins assist navigation; they do not satisfy reading
+coverage. Proxy behavior and execution success cannot substitute for support of the target.
+
+With `require_full_read=true`, before any correction, reconstruction
+or completion decision, the reviewer must read every inventoried source and record a
+concrete finding and relevance note for each content identity. The host checks complete
+byte coverage of original text or every decoded numerical value, binds the original source
+and complete view by hash, and requires an independent finding for each content identity.
+A filename, hash,
+index, partial JSON selection or unverified summary does not satisfy this gate. Duplicate
+bytes are read once with all aliases retained.
+
+The inventory includes both research workspaces without a text-size cutoff, receipt-bound
+inputs/outputs, scientific records, previous reports, operator guidance and journals.
+Archives expand without filesystem extraction. PDF pages retain complete text plus visual
+page images; animated images retain all frames. Images are delivered to the configured model.
+PDF rendering uses Poppler when available or the bundled `pypdfium2` dependency. Credentials, installed
+executables and caches are listed separately from scientific material. Unsupported or
+unavailable material is an explicit blocker, never silently counted as read.
+
+Use `read_required_material`, `read_review_asset`, `review_material_note` and
+`review_reading_status`. Source pages count only after successful delivery to the model.
+Reading progress and context persist in the invocation directory. A budget expiry with
+unread sources remains incomplete and cannot install a plan. The currently supported
+audited reader uses the built-in API backend. Delivery and interpretation records do not
+prove comprehension or guarantee freedom from scientific error. Missing receipt-bound
+inputs, changed artifact identities and scientific symlinks without a frozen local copy
+also block completion.
+
+Large inventories are read in byte-bounded fresh requests with up to 128 small source
+segments per batch, then compact the reader's interpretations through bounded 256 KiB
+summaries to a final memory no larger than 64 KiB, so prior pages are not replayed as an
+ever-growing conversation.
+Context-limit errors halve the next batch without recording undelivered content.
+Completed source interpretations are resumable
+and may be reused only for the same original goal, reviewer route and unchanged source
+hash. The original request, response, coverage and per-source note remain auditable; a
+reading cache never reuses a global verdict. A numerical scan or statistical summary alone
+cannot complete the gate. Every complete decoded page still has to reach the reviewer;
+unsupported formats and unread values remain explicit blockers.
+
+With interventions enabled, this role has the highest experimental-design authority
+over the main Worker, proof Worker and local Directors. It may discard every old approach
+and install a complete replacement after assessing the evidence. The frozen research goal, authorized
+total budget, scientific provenance and independent claim acceptance still apply.
 
 Large campaign packets use a bounded index and immutable pages through `read_review_asset`.
 The complete packet remains available with its original hash; it is not placed wholesale
@@ -94,7 +148,8 @@ Native launch JSON accepts:
 {
   "global_goal_review": {
     "enabled": true,
-    "interval_seconds": 3600
+    "interval_seconds": 3600,
+    "require_full_read": false
   }
 }
 ```

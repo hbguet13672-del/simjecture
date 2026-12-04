@@ -102,7 +102,10 @@ class DirectorVerdict(BaseModel):
     help_replies: list[HelpReply] = Field(default_factory=list, max_length=8)
     strategic_comparison: Comparison | None = Field(
         default=None,
-        description="When Harness strategy is active, supply deepen/change_method/reframe/explore forecasts with scientific gains, switching costs and probability uncertainty intervals.",
+        description="When Harness strategy is active, compare four routes using exact local "
+        "planning_issue_catalog IDs. Use progress fractions for bounded decision-loss reduction, "
+        "not only root resolution. Include complete cycle_budget for preparation, execution, "
+        "controls, analysis, review and reserve. Unknown gains need refinement, not zero credit.",
     )
 
     @model_validator(mode="after")
@@ -365,6 +368,14 @@ class ResearchDirector:
             exploration_prompt = """
 For the exploration tree compare forecast and realized observations, resolution, decision
 value, controls and budget. Reconsider low-value work even if execution advances. Review each
+receipt-bound allocation exit. Deprioritize a tested contrast in its recorded scope without
+requiring a root falsification. A failed locator/recovery is inconclusive, not a zero response.
+Use planning_issue_catalog to refine broad roots autonomously while retaining the original goal.
+Reserve the minimal complete discrimination cycle, including interpretation and required controls.
+Do not spend that reserve on repeated qualification of a contrast already at its planning exit.
+If a full cycle cannot fit, compare a genuinely bounded discriminator or an explicit inconclusive
+handoff. Never stop an active healthy solver merely because a planning allocation changed.
+Review each
 director_review_needed pivot against its goal_link, decision_target, alternatives and operator
 scope. For a justified pivot issue replan naming its exact direction ID in rationale. Explain
 evidence and limits. For a rejected pivot explain the objections or suggest an in-scope test.

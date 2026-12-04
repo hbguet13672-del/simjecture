@@ -1,5 +1,10 @@
 {
   "globalReview.title": "Global goal review",
+  "globalReview.authorityFull": "Authority: highest experimental-design authority; may replace the entire plan and structure and abandon existing resources.",
+  "globalReview.authorityObserve": "Authority: observation and recommendations only; current experiments are not changed.",
+  "globalReview.readingRequired": "All existing scientific material must be fully read before choosing corrections or reconstruction.",
+  "globalReview.readingProgress": "Fully read and interpreted: {read}/{total}; remaining {remaining}; blocked {blocked}.",
+  "globalReview.oldObservation": "The last result was an observation; its recommendations have not been applied.",
   "globalReview.launch": "Independent global goal review every hour",
   "globalReview.enabled": "Enable global goal review",
   "globalReview.help": "Checks scientific correctness and support for the original goal; may rebuild experiments and abandon existing resources. Novelty and additional formal rigor are not scoring criteria.",

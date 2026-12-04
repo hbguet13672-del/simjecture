@@ -153,6 +153,10 @@ class ReportSnapshotChanged(ValueError):
 
 class ResearchFinalization:
     def _validate_goal_report_assessment(self, verdict, packet):
+        if packet.get("review_target"):
+            if verdict.goal_assessment is not None and verdict.goal_assessment.answered:
+                raise ValueError("A scoped assessment cannot mark the original goal answered")
+            return
         if not self.service.manifest.get("free_exploration"):
             return
         from .scientific_exploration import FAMILY, validate_goal_assessment
@@ -242,7 +246,7 @@ class ResearchFinalization:
         self.report()
         return state
 
-    def _finish_call(self, label, prompt, seconds, *, judge=False):
+    def _finish_call(self, label, prompt, seconds, *, judge=False, review_packet=None):
         from .research_service import put
 
         count = self.state.get("finalization_calls", 0) + 1
@@ -250,7 +254,12 @@ class ResearchFinalization:
         self.save()
         directory = self.directory / f"{'judge' if judge else 'turn'}-report-{count:03d}-{label}"
         directory.mkdir()
-        put(directory / "purpose.json", {"role": "report_reviewer" if judge else "report_writer"})
+        purpose = {"role": "report_reviewer" if judge else "report_writer"}
+        if review_packet is not None:
+            from .review_sessions import review_binding
+
+            purpose.update(review_binding(self.root, review_packet))
+        put(directory / "purpose.json", purpose)
         previous = getattr(self, "launch_deadline", None)
         self.launch_deadline = min(self.state["deadline"] - 3, time.time() + max(0, seconds))
         try:
@@ -275,7 +284,11 @@ class ResearchFinalization:
         if source is None:
             return None
         for row in reversed(self.service._all("report_requests")):
-            if row.get("assessment", {}).get("decision") != "accepted" or row["status"] != "resolved":
+            if (
+                row.get("assessment", {}).get("decision") != "accepted"
+                or row["status"] != "resolved"
+                or row.get("target")
+            ):
                 continue
             try:
                 record = self.service.report_assessment_status(row["id"])
@@ -344,6 +357,20 @@ class ResearchFinalization:
         from .review_assets import packet_view
 
         packet = json.loads((frozen / "packet.json").read_text())
+        if packet.get("review_target"):
+            return (
+                "Independently assess the bounded findings for this decomposition node. "
+                "Its report may cite completed exploratory results or conditional derivations. "
+                "Assess their actual scope and limitations without promoting their stage, "
+                "creating a retrospective commitment, or approving a scientific claim. "
+                "Acceptance concerns this bounded report only; it cannot answer the original "
+                "root goal. Keep goal_assessment null or answered=false. Use read_review_asset "
+                "to verify supplied SHA256 references. Return decision='accepted' or "
+                "'needs_revision', summary and issues, matching this report-assessment schema: "
+                + json.dumps(ReportAssessment.model_json_schema())
+                + "\nRemaining allowance: " + str(round(seconds)) + " seconds.\n"
+                + json.dumps(packet_view(self.root, packet), ensure_ascii=False)
+            )
         return (
             "Independently assess this scientific REPORT, not a claim-approval request. "
             "Use available SHA256 references in review_assets.available with read_review_asset. "
@@ -472,7 +499,9 @@ class ResearchFinalization:
             self.event("report_assessment_reused", report_request=previous["id"])
         else:
             prompt = self._report_review_prompt(frozen, seconds)
-            directory, rc = self._finish_call("review", prompt, seconds, judge=True)
+            directory, rc = self._finish_call(
+                "review", prompt, seconds, judge=True, review_packet=frozen
+            )
             if rc:
                 raise ValueError(f"Report reviewer exited with {rc}; report remains unreviewed")
             verdict = ReportAssessment.model_validate(
@@ -526,7 +555,13 @@ class ResearchFinalization:
             cutoff = self.service.manifest.get("finalization_policy", {}).get(
                 "compute_deadline", self.state["deadline"]
             )
-            seconds = min(180, cutoff - time.time() - 3)
+            # Use the study's actual report allowance rather than repeatedly
+            # restarting a large evidence review under a fixed three-minute cap.
+            reserve = self.service.manifest.get("finalization_policy", {}).get(
+                "reserve_seconds", 180
+            )
+            allowance = max(180, reserve) * (2 ** min(request.get("attempts", 0), 2))
+            seconds = min(allowance, cutoff - time.time() - 3)
             if seconds < 5:
                 return
             record_path = self.root / "report_requests" / (request["id"] + ".json")
@@ -539,6 +574,11 @@ class ResearchFinalization:
                 )
                 directory.mkdir()
                 frozen = (self.root / request["packet"]).parent
+                from .review_sessions import review_binding
+
+                put(directory / "purpose.json", {
+                    "role": "report_reviewer", **review_binding(self.root, frozen)
+                })
                 previous = getattr(self, "launch_deadline", None)
                 self.launch_deadline = min(cutoff, time.time() + seconds)
                 try:

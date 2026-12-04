@@ -1465,6 +1465,8 @@ def run_agent(
     study_turn=None,
     action_limit=None,
     review_root=None,
+    required_reading_manifest=None,
+    required_reading_sha256=None,
     turn_dir=None,
     swarm_dir=None,
     swarm_member=None,
@@ -1490,6 +1492,16 @@ def run_agent(
     )
     if judge:
         review_tools = []
+        reading_gate = None
+        pending_images = []
+        if required_reading_manifest is not None:
+            from .review_reading import ReadingGate
+
+            if review_root is None or required_reading_sha256 is None:
+                raise ValueError("Full reading requires a recorded manifest and review root")
+            reading_gate = ReadingGate(
+                review_root, Path(required_reading_manifest).parent, required_reading_sha256,
+            )
         if review_root is not None:
             from smolagents import tool
 
@@ -1518,13 +1530,117 @@ def run_agent(
                 )
 
             review_tools = [read_review_asset]
+            if reading_gate is not None:
+                @tool
+                def read_required_material(max_bytes: int = 32768) -> str:
+                    """Read the next mandatory source page or original image, in inventory order.
+
+                    Args:
+                        max_bytes: Full source page size from 1 to 65536 bytes.
+                    """
+                    return json.dumps(reading_gate.next_page(max_bytes))
+
+                @tool
+                def read_required_material_batch(
+                    max_bytes: int = 262144, max_sources: int = 32
+                ) -> str:
+                    """Read multiple complete mandatory sources or consecutive pages together.
+
+                    Args:
+                        max_bytes: Total source bytes from 1 to 1048576; UTF-8 edges may add 3.
+                        max_sources: Maximum distinct sources from 1 to 64.
+                    """
+                    return json.dumps(reading_gate.next_batch(max_bytes, max_sources))
+
+                @tool
+                def review_reading_status() -> str:
+                    """List complete source count, unread count and format/unavailable blockers."""
+                    return json.dumps(reading_gate.status())
+
+                @tool
+                def review_material_note(sha256: str, finding: str, relevance: str) -> str:
+                    """Record interpretation only after every source page has been delivered.
+
+                    Args:
+                        sha256: Source identity from the required-reading inventory.
+                        finding: Concrete finding and uncertainty from the complete source.
+                        relevance: How it bears on the original research goal or experiment design.
+                    """
+                    return json.dumps(reading_gate.note(sha256, finding, relevance))
+
+                @tool
+                def review_material_notes(records: list[dict]) -> str:
+                    """Record separate interpretations for up to 64 fully delivered sources.
+
+                    Args:
+                        records: Entries with exactly sha256, finding and relevance. Each source
+                            needs its own concrete finding, uncertainty and original-goal relevance.
+                    """
+                    return json.dumps(reading_gate.notes(records))
+
+                review_tools += [
+                    read_required_material, review_reading_status, review_material_note,
+                    read_required_material_batch, review_material_notes,
+                ]
+        review_tool_functions = {item.name: item for item in review_tools}
+        from .review_sessions import ReviewSession
+
+        review_session = ReviewSession(
+            review_root, turn_dir, config | {"model": model or config["model"]},
+        )
+        reading_config = config | {"model": model or config["model"]}
+
+        def save_review_context(messages):
+            review_session.save(messages)
+            if reading_gate is not None:
+                reading_gate.save_context(messages, reading_config)
+
         messages = [
             {
                 "role": "user",
                 "content": prompt
+                + ("\nFor a large mandatory inventory, use read_required_material_batch "
+                   "with max_bytes=524288 and max_sources=64 to receive multiple sources or "
+                   "consecutive pages per request; its combined budget spans multiple verified "
+                   "65536-byte pages. Reduce the combined budget if provider context recovery "
+                   "requires it, rather than limiting every request to one legacy page. "
+                   "After complete "
+                   "delivery use review_material_notes with a separate finding and relevance for "
+                   "each source. Batch reads and notes preserve all full-reading gates; partial "
+                   "sources still need their remaining bytes. Images must be delivered visually."
+                   if reading_gate is not None else "")
                 + "\nReturn the requested verdict JSON concisely; omit any preamble.",
             }
         ]
+        streaming = False
+        if reading_gate is not None:
+            from .review_streaming import FullReader, use_streaming
+
+            streaming = use_streaming(reading_gate)
+            if streaming:
+                memory = FullReader(reading_gate,llm,reading_config,deadline,emit).run()
+                messages.append(dict(role="user",content=(
+                    "MANDATORY FULL READING IS COMPLETE. The independent reader has delivered "
+                    "and interpreted every frozen source with hash and byte-coverage checks. "
+                    "Use its bounded memory below, inspect exact sources as needed, and now return "
+                    "the requested global assessment. Do not repeat the completed full reading.\n"
+                    +json.dumps(memory,ensure_ascii=False)
+                )))
+        if review_session.messages and not streaming:
+            # The frozen packet and provider route match. Refresh only the current
+            # instructions/time allowance and retain the independent reader's work.
+            messages += review_session.messages[1:]
+            emit("review_session", resumed=True, messages=len(messages))
+        elif reading_gate is not None and not streaming:
+            saved = reading_gate.load_context(reading_config)
+            if saved:
+                messages += saved[1:]
+                emit("review_reading_session", resumed=True, messages=len(messages))
+        if reading_gate is not None:
+            compacted = reading_gate.compact_interpreted(messages)
+            if compacted:
+                emit("review_interpreted_context_compacted", source_pages=compacted)
+        save_review_context(messages)
         attempt = 0
         while attempt < 2:
             if time.time() >= deadline:
@@ -1545,7 +1661,18 @@ def run_agent(
                 if not count:
                     raise
                 emit("review_context_recovery", shortened_verified_pages=count)
+                save_review_context(messages)
                 continue
+            if reading_gate is not None:
+                for message in messages:
+                    if message["role"] == "tool":
+                        try:
+                            reading_gate.delivered(json.loads(message["content"]))
+                        except (json.JSONDecodeError, TypeError):
+                            continue
+                for digest in pending_images:
+                    reading_gate.image_delivered(digest)
+                pending_images.clear()
             if response.token_usage:
                 emit(
                     "usage",
@@ -1573,20 +1700,64 @@ def run_agent(
                     raise ValueError("Independent reviewer attempted a tool call")
                 calls = json.loads(response.model_dump_json())["tool_calls"]
                 messages.append(dict(role="assistant", content=response.content, tool_calls=calls))
+                image_messages = []
                 for call in response.tool_calls:
                     try:
-                        if call.function.name != "read_review_asset":
+                        if call.function.name not in review_tool_functions:
                             raise ValueError("Reviewer can only read recorded review assets")
                         arguments = call.function.arguments
                         if isinstance(arguments, str):
                             arguments = json.loads(arguments)
-                        result = read_review_asset(**arguments)
-                        emit("review_read", tool="read_review_asset", arguments=arguments)
+                        result = review_tool_functions[call.function.name](**arguments)
+                        emit("review_read", tool=call.function.name, arguments=arguments)
+                        page = json.loads(result)
+                        if reading_gate is not None and page.get("view") == "image":
+                            import base64
+                            import io
+
+                            from PIL import Image
+
+                            entry = reading_gate.entries[page["sha256"]]
+                            source = Path(review_root) / entry["reference"]["path"]
+                            if hashlib.sha256(source.read_bytes()).hexdigest() != page["sha256"]:
+                                raise ValueError("Frozen review image identity changed")
+                            with Image.open(source) as picture:
+                                buffer = io.BytesIO()
+                                picture.convert("RGB").save(buffer, format="PNG")
+                            url = "data:image/png;base64," + base64.b64encode(
+                                buffer.getvalue()
+                            ).decode()
+                            image_messages.append(dict(role="user", content=[
+                                dict(type="text", text="Required original image " + page["sha256"]),
+                                dict(type="image_url", image_url=dict(url=url)),
+                            ]))
+                            pending_images.append(page["sha256"])
                     except (ValueError, TypeError, KeyError, OSError) as error:
                         result = json.dumps(dict(error=str(error)))
                     messages.append(dict(role="tool", tool_call_id=call.id, content=result))
+                messages.extend(image_messages)
+                if reading_gate is not None:
+                    compacted = reading_gate.compact_interpreted(messages)
+                    if compacted:
+                        emit("review_interpreted_context_compacted", source_pages=compacted)
+                save_review_context(messages)
                 continue
             if response.content and response.content.strip() and finish != "length":
+                if reading_gate is not None and not reading_gate.status()["complete"]:
+                    emit("review_reading_incomplete", **reading_gate.status())
+                    messages.extend([
+                        dict(role="assistant", content=response.content),
+                        dict(role="user", content=(
+                            "No decision is accepted before ALL materials have been read and "
+                            "interpreted. Continue with read_required_material and "
+                            "review_material_note. Current coverage: "
+                            + json.dumps(reading_gate.status())
+                        )),
+                    ])
+                    save_review_context(messages)
+                    if reading_gate.status()["blocked_count"]:
+                        reading_gate.require_complete()
+                    continue
                 return response.content
             attempt += 1
         raise ValueError(
@@ -1622,6 +1793,9 @@ def run_agent(
     )
 
     def step_event(step, **kwargs):
+        # Persist completed calls before any deadline, handoff or housekeeping can
+        # interrupt this worker. Research receipts alone cannot restore its session.
+        checkpoint_session(step)
         if exploring and getattr(step, "error", None):
             # A rejected call can fail before smolagents assigns ActionStep.tool_calls.
             emit("tool_error", error=public_error(step.error, config))
@@ -1749,6 +1923,51 @@ def run_agent(
     if session_root is not None:
         emit("session", resumed=bool(history), backend="builtin")
     transport_failed = False
+
+    def checkpoint_session(pending_step=None):
+        if session_root is None:
+            return
+        steps = list(agent.memory.steps)
+        # smolagents invokes callbacks before appending the completed ActionStep.
+        if (
+            pending_step is not None and hasattr(pending_step, "tool_calls")
+            and not any(step is pending_step for step in steps)
+        ):
+            steps.append(pending_step)
+        preserve_previous = transport_failed and not any(
+            getattr(step, "tool_calls", None) and getattr(step, "observations", None)
+            for step in steps
+        )
+        messages = list(history) if preserve_previous or session_dir is None else []
+        from smolagents.memory import FinalAnswerStep
+
+        for step in [] if preserve_previous else steps:
+            if isinstance(step, FinalAnswerStep):
+                messages.append({"role": "assistant", "content": str(step.output)})
+            else:
+                messages.extend(step_messages(step))
+        save_session(
+            session_root,
+            session_config,
+            history=messages,
+            reasoning_records=(
+                llm.reasoning_records[previous_reasoning:]
+                if session_dir is not None and not preserve_previous
+                else llm.reasoning_records
+            ),
+            reasoning_messages=(
+                previous_reasoning_messages if preserve_previous
+                else {} if session_dir is not None else llm.reasoning_messages
+            ),
+            checkpoint={
+                "saved_at": time.time(),
+                "completed_tool_calls": sum(
+                    len(getattr(step, "tool_calls", None) or [])
+                    for step in steps if getattr(step, "observations", None)
+                ),
+            },
+        )
+
     with contextlib.redirect_stdout(sys.stderr):
         # Tool/step events use the original stream while library chatter stays out of JSONL.
         try:
@@ -1757,47 +1976,13 @@ def run_agent(
             transport_failed = True
             raise error.cause from None
         finally:
+            checkpoint_session()
             if workflow is not None and not transport_failed and time.time() < deadline:
                 try:
                     workflow.settle()
                 except (ValueError, OSError, TimeoutError) as error:
                     workflow.service.taste_error("automatic_scientific_memory", error)
-            if session_root is not None:
-                # Research turns already receive a fresh durable evidence brief.
-                # Retain the preceding turn's exact calls/results for continuity,
-                # without repeatedly appending full briefs for a day-long study.
-                # Earlier evidence remains in files, receipts and the research journal.
-                # A reconnect that fails before doing any work must not erase
-                # the preceding turn's executed receipts or private reasoning.
-                preserve_previous = transport_failed and not any(
-                    getattr(step, "tool_calls", None) and getattr(step, "observations", None)
-                    for step in agent.memory.steps
-                )
-                messages = list(history) if preserve_previous or session_dir is None else []
-                from smolagents.memory import FinalAnswerStep
-
-                for step in [] if preserve_previous else agent.memory.steps:
-                    if isinstance(step, FinalAnswerStep):
-                        messages.append({"role": "assistant", "content": str(step.output)})
-                        continue
-                    messages.extend(step_messages(step))
-                save_session(
-                    session_root,
-                    session_config,
-                    history=messages,
-                    reasoning_records=(
-                        llm.reasoning_records[previous_reasoning:]
-                        if session_dir is not None and not preserve_previous
-                        else llm.reasoning_records
-                    ),
-                    reasoning_messages=(
-                        previous_reasoning_messages
-                        if preserve_previous
-                        else {}
-                        if session_dir is not None
-                        else llm.reasoning_messages
-                    ),
-                )
+            checkpoint_session()
         if result.state != "success":
             return (
                 "This turn reached its action limit. Work so far is saved; "
@@ -2043,6 +2228,8 @@ def main(argv=None):
     parser.add_argument("--session-dir", type=Path)
     parser.add_argument("--action-limit", type=int)
     parser.add_argument("--review-root", type=Path)
+    parser.add_argument("--required-reading-manifest", type=Path)
+    parser.add_argument("--required-reading-sha256")
     parser.add_argument("--turn-dir", type=Path)
     parser.add_argument("--swarm-dir", type=Path)
     parser.add_argument("--swarm-member")
@@ -2115,6 +2302,8 @@ def main(argv=None):
                 study_turn=args.prompt_file.parent if args.session_dir else None,
                 action_limit=args.action_limit,
                 review_root=args.review_root,
+                required_reading_manifest=args.required_reading_manifest,
+                required_reading_sha256=args.required_reading_sha256,
                 turn_dir=turn_dir,
                 swarm_dir=args.swarm_dir,
                 swarm_member=args.swarm_member,

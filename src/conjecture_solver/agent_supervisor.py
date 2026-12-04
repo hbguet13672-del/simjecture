@@ -305,6 +305,11 @@ class AgentSupervisor:
             ]
             if judge:
                 command += ["--judge", "--review-root", str(self.root)]
+                if getattr(self, "required_reading", None):
+                    command += [
+                        "--required-reading-manifest", self.required_reading["path"],
+                        "--required-reading-sha256", self.required_reading["sha256"],
+                    ]
             elif self.workflow == "frontier":
                 command += ["--session-dir", str(self.directory / "worker-session")]
                 from .research_limits import operating_limits

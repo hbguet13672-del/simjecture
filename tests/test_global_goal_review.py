@@ -42,6 +42,7 @@ def sup(tmp_path):
         turn_seconds=60,
     )
     result = ResearchSupervisor(args)
+    review.configure(result.service, dict(require_full_read=False))
     enable_health_review(result.service)
     yield result
     result.stop_global_review()
@@ -145,6 +146,28 @@ def test_large_campaign_prompt_pages_the_complete_packet(sup):
     assert page["next_offset"] is not None
     frozen = json.loads((sup.root / reference["path"]).read_bytes())
     assert frozen == body
+
+
+def test_default_review_skips_mandatory_inventory_but_keeps_hourly_review(sup, monkeypatch):
+    def unexpected_inventory(*args, **kwargs):
+        raise AssertionError("Default global reviews must not inventory every source")
+
+    monkeypatch.setattr("conjecture_solver.review_reading.build_inventory", unexpected_inventory)
+    service = sup.service
+    state_path = review.folder(service) / "state.json"
+    state = review.read(state_path)
+    state["config"].pop("require_full_read")
+    put(state_path, state)
+    assert review.ReviewConfig().enabled
+    assert review.ReviewConfig().interval_seconds == 3600
+    assert not review.ReviewConfig().require_full_read
+    fake_reviewer(sup, monkeypatch, verdict())
+    assert sup.global_review_tick(now=origin(sup) + 3600, background=False)
+    invocation = next(sup.directory.glob("global-review-00001-*"))
+    body = json.loads((invocation / "packet.json").read_text())
+    assert "required_reading" not in body
+    assert not (invocation / "required-reading.json").exists()
+    assert review.read(review.folder(service) / "latest.json")["status"] == "applied"
 
 
 def test_report_only_records_rebuild_without_changing_research(sup, monkeypatch):
@@ -366,7 +389,7 @@ def test_whole_agenda_replacement_has_no_lineage_requirement(tmp_path):
     from conjecture_solver.research_service import sha
 
     receipt_hash = sha(s.root / "experiments" / (experiment + ".json"))
-    review.configure(s, now=time.time())
+    review.configure(s, dict(require_full_read=False), now=time.time())
     d = s.root / "global-review-test"
     d.mkdir()
     path = review.folder(s) / "state.json"
@@ -467,6 +490,7 @@ def test_no_false_completion_and_launch_disable():
         GlobalVerdict.model_validate(verdict("goal_evidence_sufficient"))
     launch = dict(hypothesis="Goal", model="test", campaign_id="test", output_directory="/tmp/test")
     assert NativeStudyRequest(**launch).global_goal_review.enabled
+    assert not NativeStudyRequest(**launch).global_goal_review.require_full_read
     request = NativeStudyRequest(**launch, global_goal_review=dict(enabled=False))
     assert not request.global_goal_review.enabled
     original = verdict()
@@ -601,7 +625,7 @@ def test_existing_scientific_support_is_held_then_independently_recovered(tmp_pa
     experiment = completed(s)
     request = s.review([experiment["id"]], "The recorded arithmetic result is four.")
     assert approve(s, request)["scientific_completed"]
-    review.configure(s)
+    review.configure(s, dict(require_full_read=False))
     invocation = s.root / "test-global-invocation"
     invocation.mkdir()
     path = review.folder(s) / "state.json"
@@ -731,7 +755,7 @@ def test_preexisting_approval_does_not_skip_new_global_work(tmp_path):
     experiment = completed(s)
     request = s.review([experiment["id"]], "The arithmetic result is four.")
     assert approve(s, request)["completed"]
-    review.configure(s)
+    review.configure(s, dict(require_full_read=False))
     invocation = s.root / "new-global-work"
     invocation.mkdir()
     path = review.folder(s) / "state.json"

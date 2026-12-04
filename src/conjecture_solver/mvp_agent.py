@@ -1730,6 +1730,9 @@ class BubblewrapSandbox:
         self._validate_argv(argv)
         installed = self.capabilities.get(name)
         installed.assert_runtime_identity()
+        from .python_preflight import checked_python_argv
+
+        argv = checked_python_argv(installed.executable, argv)
 
         def build_command(workspace_root: Path, workspace_mounts: list[str]) -> list[str]:
             command = self._base_command(workspace_root)

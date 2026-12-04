@@ -45,6 +45,9 @@ class Study:
     def _all(self, kind):
         return self.records.get(kind, [])
 
+    def global_evidence_holds(self):
+        return {}
+
     def _taste_load(self):
         return self.taste
 
@@ -157,6 +160,8 @@ def test_forecast_conditional_on_real_issues_remaining_budget_and_outcome_uncert
         director_frontier(service, store, {"strategy"})["strategy"]["preferred"] == "change_method"
     )
     service.manifest["deadline"] = time.time() + 14.0
+    assert command(service, store, "strategy", "status")["preferred"] == "deepen"
+    service.manifest["deadline"] = time.time() + 10.0
     assert command(service, store, "strategy", "status")["preferred"] is None
     bad = copy.deepcopy(routes)
     bad[0]["scenarios"][0]["resolves"] = ["invented"]

@@ -17,6 +17,16 @@ from pydantic import Field, model_validator
 from .research_continuation import steering
 from .research_finalization import execution_deadline, report_status
 from .research_notebook import ResearchNote
+from .scientific_allocation import (
+    AllocationReactivation,
+    CycleUpdate,
+    DiscriminationCycle,
+    allocation_projection,
+    allocation_rank,
+    cycle_admission,
+    update_cycle,
+    validate_cycle,
+)
 from .scientific_cognition import _reviewed
 from .scientific_contracts import (
     DEFAULT_TIE_TOLERANCE,
@@ -127,7 +137,12 @@ def _refs(state):
 
 
 def _basis(state, refs):
-    known = _refs(state)
+    # Verified diagnostics can justify changing a plan without becoming accepted
+    # scientific observations or claim evidence.
+    known = _refs(state) | {
+        key: value for key, value in state["evidence"].items()
+        if value["status"] == "checked_diagnostic"
+    }
     if not refs or len(set(refs)) != len(refs) or set(refs) - known.keys():
         raise ValueError("Cite distinct current scientific receipts or independent reviews")
     return digest({ref: known[ref] for ref in sorted(refs)})
@@ -303,6 +318,10 @@ def decompose(service, state, spec):
         evidence_sha256=_basis(state, spec.evidence_refs) if revisions else None,
         experiments_at_revision=sum(
             r["status"] == "checked_observation" for r in state["evidence"].values()
+        ),
+        diagnostics_at_revision=sum(
+            r["status"] in {"checked_diagnostic", "inconclusive"}
+            for r in state["evidence"].values()
         ),
         at=time.time(),
     )
@@ -940,6 +959,22 @@ def _reframe_reasons(service, state):
     scientific_count = sum(r["status"] == "checked_observation" for r in state["evidence"].values())
     if scientific_count - current["experiments_at_revision"] >= (config.reframe_interval):
         reasons.append("Scheduled macro reconsideration after new experiment outcomes")
+    diagnostics = sum(
+        row["status"] in {"checked_diagnostic", "inconclusive"}
+        for row in state["evidence"].values()
+    )
+    review_interval = service.manifest.get("director_policy", {}).get(
+        "unchanged_review_seconds", 900
+    ) or 900
+    if (
+        diagnostics - current.get("diagnostics_at_revision", 0) >= config.reframe_interval
+        and time.time() - current.get("at", time.time()) >= max(300, review_interval)
+    ):
+        reasons.append(
+            "Repeated diagnostic or inconclusive outcomes require reassessing the goal bridge; "
+            "reuse recorded results and compare the next discriminating test "
+            "before extending controls"
+        )
     if any(
         r["status"] == "independently_falsified" and rid not in current["evidence_refs"]
         for rid, r in state["reviews"].items()
@@ -1138,6 +1173,7 @@ def admission_guard(
         or node.get("status") not in {"active", "observed", "blocked"}
     ):
         raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
+    cycle_admission(service, state, active)
     if config.goal_execution_policy == "linked":
         declared = Direction.model_validate(
             {k: node[k] for k in Direction.model_fields if k in node}
@@ -1310,6 +1346,21 @@ include simultaneously existing copies. Failed receipts may retain hashed partia
 which must never be described as complete or scientifically validated.
 """
     config = configuration(service)
+    if config.allocation_policy == "discrimination_cycle":
+        linked += """
+Resource allocation contract: each substantive direction declares discrimination_cycle.
+Budget the minimal complete comparison, including necessary controls, analysis and review;
+explain unnecessary phases rather than requiring every possible verification. Define scoped
+numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+complete steps. Independent controls need distinct receipts. For an unidentifiable result,
+update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+Missing peaks and unrecovered local state do not establish small effects or absence of memory.
+A planning exit changes future allocation, never a scientific verdict or an active job's limit.
+If the original question is too broad, refine its subproblems/rivals autonomously with decompose
+inside the original scope and budget. Root wording and original acceptance criteria remain fixed.
+Use planning_issue_catalog IDs and progress fractions for bounded decision-loss reduction in
+strategy forecasts; an explicit no_gain_reason distinguishes zero value from unknown value.
+"""
     if config.research_drive == "proof":
         linked += """
 Runtime research drive: PROOF. This is the independent supportive track of the same
@@ -1531,6 +1582,12 @@ class Direction(TasteModel):
     scope_refs: Refs = Field(default_factory=list)
     evidence_context: Text | None = None
     belief_prior_samples: list[bool] = Field(default_factory=list, max_length=256)
+    discrimination_cycle: DiscriminationCycle | None = Field(
+        default=None,
+        description="Budget the minimal complete mechanism comparison, its required controls, "
+        "analysis and review, and receipt-tested allocation exits within an explicit scope.",
+    )
+    allocation_reactivation: AllocationReactivation | None = None
 
     @model_validator(mode="after")
     def meaningful_branches(self):
@@ -1669,6 +1726,7 @@ MODELS = dict(
     observe=Observe,
     deliver=Deliver,
     respond_intervention=InterventionResponse,
+    update_cycle=CycleUpdate,
     **AGENDA_MODELS,
 )
 
@@ -2004,6 +2062,7 @@ def _rank(service, state):
                 -r["jump_value"] if r["jump_eligible"] else 0,
             )
         )
+    ranked = allocation_rank(service, state, ranked, remaining)
     return ranked, remaining
 
 
@@ -2100,6 +2159,12 @@ def _propose(service, state, spec):
         ]
         if missing:
             raise UnknownEvidenceReferences(missing)
+        validate_cycle(row, state)
+        if proposal.allocation_reactivation and (
+            not proposal.discrimination_test
+            or set(proposal.allocation_reactivation.evidence_refs) - set(proposal.evidence_refs)
+        ):
+            raise ValueError("Reactivation needs an evidence-linked, discriminating new control")
         if bool(proposal.replication_of) != bool(proposal.replication_rationale):
             raise ValueError("Replication requires a specific receipt and a scientific rationale")
         if proposal.replication_of and (
@@ -2732,6 +2797,8 @@ def _report_state(service, handoff_hash):
             if not path.is_relative_to(service.root) or sha(path) != row["packet_sha256"]:
                 continue
             packet = json.loads(path.read_bytes())
+            if packet.get("review_target"):
+                continue
             identity = packet.get("record_identity", {})
             if identity.get("exploration_handoff_sha256") != handoff_hash:
                 continue
@@ -3160,6 +3227,7 @@ def _check_handoff_references(state, spec):
 
 def _tree(service, state, revision):
     ranking, remaining = _rank(service, state)
+    allocation = allocation_projection(service, state)
     by_id = {r["direction"]: r for r in ranking}
     active = state["active"]
     recommended = next((r["direction"] for r in ranking if r["eligible"]), None)
@@ -3252,6 +3320,7 @@ def _tree(service, state, revision):
         score_authority="Forecasts; alignment and value require independent judgment",
         remaining_experiment_seconds=remaining,
         ranking=ranking,
+        allocation=allocation,
         pending_experiments=pending,
         interventions=interventions,
         pending_interventions=unanswered,
@@ -3508,6 +3577,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
             _respond_intervention(service, state, spec)
         elif action == "reflect":
             _reflect(state, spec)
+        elif action == "update_cycle":
+            update_cycle(service, state, spec)
         elif action == "observe":
             _direction(state, spec.direction)
             receipt = state["evidence"].get(spec.experiment)

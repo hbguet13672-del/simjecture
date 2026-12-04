@@ -246,17 +246,19 @@ def shorten_review_pages(messages):
     for message in messages:
         if message["role"] != "tool":
             continue
-        page = json.loads(message["content"])
-        if "content" not in page or "sha256" not in page:
-            continue
-        raw = page["content"].encode()
-        if len(raw) <= 2048:
-            continue
-        text = raw[:2048].decode("utf-8", errors="ignore")
-        retained = len(text.encode())
-        page.update(content=text, bytes=retained, next_offset=page["offset"] + retained)
-        message["content"] = json.dumps(page, ensure_ascii=False)
-        shortened += 1
+        result = json.loads(message["content"])
+        pages = result["pages"] if result.get("view") == "required_material_batch" else [result]
+        for page in pages:
+            if "content" not in page or "sha256" not in page:
+                continue
+            raw = page["content"].encode()
+            if len(raw) <= 2048:
+                continue
+            text = raw[:2048].decode("utf-8", errors="ignore")
+            retained = len(text.encode())
+            page.update(content=text, bytes=retained, next_offset=page["offset"] + retained)
+            shortened += 1
+        message["content"] = json.dumps(result, ensure_ascii=False)
     return shortened
 
 

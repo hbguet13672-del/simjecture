@@ -7,6 +7,7 @@ The native service assumes cooperative same-account agents, as its other control
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import json
 import math
 import os
@@ -26,6 +27,7 @@ class ReviewConfig(BaseModel):
     enabled: bool = True
     interval_seconds: int = Field(default=3600, ge=60, le=86400)
     interventions_enabled: bool = True
+    require_full_read: bool = False
 
 
 class Correctness(BaseModel):
@@ -259,10 +261,25 @@ def status(service):
     latest = read(folder(principal) / "latest.json")
     applying = state.get("applying_decision")
     controls = read(folder(principal) / "decisions" / (applying + ".json"), {}) if applying else {}
+    reading = None
+    pending = state.get("pending") or {}
+    if pending.get("required_reading"):
+        from .review_reading import ReadingGate
+
+        try:
+            reading = ReadingGate(
+                principal.root, pending["directory"], pending["required_reading"]["sha256"],
+            ).status()
+        except (OSError, ValueError, KeyError) as error:
+            reading = dict(complete=False, error=str(error))
     return dict(
         **config,
         role="global_goal_reviewer",
         scope="entire_campaign",
+        authority_rank="highest_experiment_design" if config.get(
+            "interventions_enabled", True
+        ) else "observation_only",
+        reading=reading,
         policy_revision=state["policy_revision"],
         next_review_at=next_at if config["enabled"] else None,
         last_slot=state["last_slot"],
@@ -400,7 +417,7 @@ def packet(service, invocation, slot, policy_revision):
             active_plan=active_plan(track),
             evidence_holds=evidence_holds(track),
         )
-    return dict(
+    body = dict(
         role="global_goal_reviewer",
         schedule_slot=slot,
         policy_revision=policy_revision,
@@ -418,6 +435,17 @@ def packet(service, invocation, slot, policy_revision):
         ),
         previous_global_review=read(folder(service) / "latest.json"),
     )
+    if read(folder(service) / "state.json", {}).get("config", {}).get("require_full_read", False):
+        from .review_reading import MANIFEST, build_inventory
+
+        inventory = build_inventory(service.root, Path(invocation), tracks(service), body)
+        manifest_path = Path(invocation) / MANIFEST
+        body["required_reading"] = dict(
+            path=str(manifest_path), sha256=hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
+            total=len(inventory["entries"]),
+            blocked=sum(e["mode"] == "blocked" for e in inventory["entries"]),
+        )
+    return body
 
 
 def prompt(body):
@@ -447,6 +475,25 @@ def prompt(body):
             "instruct the current Worker or Director to change course. No agenda replacement, "
             "experiment stop, evidence hold, resource change, completion request or worker "
             "wake-up is authorized in this mode. Proposed actions are recommendations only.\n"
+        )
+    reading = ""
+    if body.get("required_reading"):
+        reading = (
+            "\nMANDATORY FIRST STAGE: read ALL existing scientific material in required_reading "
+            "before assessing corrections or returning a decision. Duplicate content is read once; "
+            "all source aliases remain listed. The host may deliver fixed source batches and "
+            "retain verified per-page interpretations in a bounded reading memory. That memory "
+            "is not an external abstract: its original model deliveries and notes are auditable. "
+            "Where the host has not completed this stage, use read_required_material for a page "
+            "or image, and read_review_asset for exact sources. Complete every byte page and every "
+            "image, then record a concrete review_material_note for that source, explaining its "
+            "finding and relevance to the original goal. Indexes, filenames, hashes, excerpts and "
+            "binary metadata do not count as complete reads. Use review_reading_status to track "
+            "remaining sources and blockers. A missing reader or unavailable source prevents a "
+            "decision; never claim it was read. Only after the complete reading stage choose the "
+            "needed correction or full reconstruction. Your research-design authority takes "
+            "precedence over all prior Worker/Director arrangements and sunk costs, within the "
+            "original scientific goal and authorized total resource budget.\n"
         )
     return (
         """You are the fixed independent GLOBAL GOAL REVIEWER of this campaign.
@@ -494,6 +541,7 @@ global transaction needs a different course, use rebuild for every track; contin
 its recorded control retries in progress. Never assume a failed stop freed any resources.
 """
         + observation
+        + reading
         + "\nSCHEMA:\n"
         + json.dumps(GlobalVerdict.model_json_schema())
         + "\nPACKET:\n"
@@ -733,6 +781,13 @@ def submit(service, body, result):
             raise ValueError("Campaign tracks changed during global review")
         if body["budget_revision"] != len(service.manifest.get("budget_extensions", [])):
             raise ValueError("Operator budget changed during global review")
+        if state["config"].get("require_full_read", False):
+            from .review_reading import ReadingGate
+
+            required = body.get("required_reading")
+            if not required:
+                raise ValueError("A full material inventory is required before a global decision")
+            ReadingGate(service.root, body["invocation"], required["sha256"]).require_complete()
         if not state["config"].get("interventions_enabled", True):
             references = set(body["available_evidence"])
             cited = set(verdict.scientific_correctness.affected_evidence)

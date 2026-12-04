@@ -74,11 +74,47 @@ class GlobalReviewSupervision:
             if pending["future"].done():
                 try:
                     rc = pending["future"].result()
+                    if self.continue_global_reading(pending, rc):
+                        return False
                     self.finish_global_review(pending, rc)
                 except Exception as error:
+                    from .provider_retry import ProviderFailure
+
+                    deadline = pending["runner"].state.get("deadline")
+                    protocol_timeout = False
+                    stream = pending["directory"] / "response.json"
+                    if stream.is_file():
+                        import json
+
+                        for line in stream.read_text(errors="replace").splitlines()[-8:]:
+                            with suppress(ValueError):
+                                event = json.loads(line)
+                                protocol_timeout = protocol_timeout or (
+                                    isinstance(event, dict) and event.get("type") == "result"
+                                    and event.get("is_error") is True
+                                    and event.get("result") == "Agent time budget reached"
+                                )
+                    expired = deadline is not None and (
+                        time.time() >= deadline
+                        or (protocol_timeout and time.time() >= deadline - 2)
+                    )
+                    if (isinstance(error, ProviderFailure) and error.category == "transient"
+                            and expired
+                            and self.continue_global_reading(pending, 124)):
+                        return False
                     self.global_review_error(error, pending)
                 self.collect_global_usage(pending)
                 self._global_review_pending = None
+            return False
+        recovery = state.get("pending") or {}
+        if recovery.get("status") == "resume_ready":
+            directory = Path(recovery.get("active_directory") or recovery["directory"])
+            resumed = self.continue_global_reading(dict(
+                directory=directory, body=review.read(directory / "packet.json"), runner=None,
+                started_at=recovery["started_at"],
+            ), 124)
+            if not resumed:
+                self.global_review_error(ValueError("Global reading recovery is no longer valid"))
             return False
         if state.get("applying_decision"):
             result = review.apply_actions(self.service)
@@ -119,10 +155,17 @@ class GlobalReviewSupervision:
         try:
             body = review.packet(self.service, directory, slot, current["policy_revision"])
             put(directory / "packet.json", body)
+            if body.get("required_reading"):
+                with review.locked(self.service):
+                    state = review.read(review.folder(self.service) / "state.json")
+                    if (state.get("pending") or {}).get("directory") == str(directory):
+                        state["pending"]["required_reading"] = body["required_reading"]
+                        put(review.folder(self.service) / "state.json", state)
             args = copy.copy(self.args)
             args.state_dir = directory
             args.turn_seconds = self.review_allowance()
             runner = AgentSupervisor(args)
+            runner.required_reading = body.get("required_reading")
             runner.record_review_identity = True
             runner.state["deadline"] = min(
                 self.service.manifest["deadline"], time.time() + args.turn_seconds
@@ -154,7 +197,67 @@ class GlobalReviewSupervision:
 
     def launch_global_reviewer(self, runner, directory, prompt):
         # Fresh reviewer context and reviewer permissions. No worker cursor is reused.
+        if runner.required_reading and self.review_backend() != "builtin":
+            raise ValueError("Complete reading needs the built-in auditable review reader")
         return runner.launch(directory, prompt, judge=True)
+
+    def continue_global_reading(self, pending, rc):
+        """Resume the same independent reading snapshot after a bounded time slice."""
+        from .research_finalization import execution_deadline
+        from .research_service import put
+        from .review_reading import ReadingGate
+
+        required = pending["body"].get("required_reading")
+        if (rc != 124 or not required or getattr(self, "cancelled", False)
+                or getattr(pending.get("runner"), "cancelled", False)
+                or time.time() >= execution_deadline(self.service.manifest)):
+            return False
+        gate = ReadingGate(self.root, Path(required["path"]).parent, required["sha256"])
+        coverage = gate.status()
+        if coverage["complete"] or coverage["blocked_count"]:
+            return False
+        with review.locked(self.service):
+            state = review.read(review.folder(self.service) / "state.json")
+            current = state.get("pending") or {}
+            active_directory = current.get("active_directory") or current.get("directory")
+            if (active_directory != str(pending["directory"])
+                    or not state["config"]["enabled"] or current.get("revoked")
+                    or state["policy_revision"] != pending["body"]["policy_revision"]):
+                return False
+            attempt = current.get("reading_attempt", 1) + 1
+            directory = self.directory / (
+                f"global-review-{current['slot']:05d}-resume-{uuid.uuid4().hex[:8]}"
+            )
+            directory.mkdir()
+            put(directory / "packet.json", pending["body"])
+            args = copy.copy(self.args)
+            args.state_dir = directory
+            args.turn_seconds = self.review_allowance()
+            runner = AgentSupervisor(args)
+            runner.required_reading = required
+            runner.record_review_identity = True
+            runner.state["deadline"] = min(
+                execution_deadline(self.service.manifest), time.time() + args.turn_seconds
+            )
+            runner.launch_deadline = runner.state["deadline"]
+            state["pending"] = current | dict(
+                active_directory=str(directory), status="running", reading_attempt=attempt,
+                previous_directory=str(pending["directory"]), required_reading=required,
+            )
+            put(review.folder(self.service) / "state.json", state)
+        if pending.get("runner") is not None:
+            self.collect_global_usage(pending)
+        next_pending = dict(runner=runner, directory=directory, body=pending["body"],
+                            started_at=pending["started_at"])
+        if getattr(self, "_global_review_executor", None) is None:
+            self._global_review_executor = ThreadPoolExecutor(max_workers=1)
+        next_pending["future"] = self._global_review_executor.submit(
+            self.launch_global_reviewer, runner, directory, review.prompt(pending["body"])
+        )
+        self._global_review_pending = next_pending
+        self.event("global_review_reading_continued", slot=current["slot"],
+                   reading_attempt=attempt, directory=str(directory), coverage=coverage)
+        return True
 
     def finish_global_review(self, pending, rc):
         from .research_service import put
@@ -237,7 +340,7 @@ class GlobalReviewSupervision:
             pending = state.get("pending")
             if not pending:
                 return
-            directory = Path(pending["directory"]).resolve()
+            directory = Path(pending.get("active_directory") or pending["directory"]).resolve()
             if directory.parent != self.directory or not directory.name.startswith(
                 "global-review-"
             ):
@@ -268,6 +371,23 @@ class GlobalReviewSupervision:
                     )
                 self.state.setdefault("global_review_usage_collected", []).append(directory.name)
             latest = review.read(review.folder(self.service) / "latest.json", {})
+            required = pending.get("required_reading")
+            if (required and state["config"]["enabled"] and not pending.get("revoked")
+                    and state["policy_revision"] == pending["policy_revision"]
+                    and not state.get("applying_decision")
+                    and latest.get("schedule_slot") != pending["slot"]):
+                from .research_finalization import execution_deadline
+                from .review_reading import ReadingGate
+
+                coverage = ReadingGate(
+                    self.root, Path(required["path"]).parent, required["sha256"]
+                ).status()
+                if (not coverage["complete"] and not coverage["blocked_count"]
+                        and time.time() < execution_deadline(self.service.manifest)):
+                    state["pending"]["status"] = "resume_ready"
+                    put(review.folder(self.service) / "state.json", state)
+                    self.save()
+                    return
             if (
                 not state.get("applying_decision")
                 and not pending.get("revoked")

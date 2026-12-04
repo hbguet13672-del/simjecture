@@ -124,6 +124,8 @@ research/status
 
 how-to/headless-studies
 how-to/global-goal-review
+research/adaptive-allocation
+research/harness-workflow-integration
 research/simulation-health-review
 how-to/projects-and-workspaces
 how-to/research-service

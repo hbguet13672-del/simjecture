@@ -35,6 +35,7 @@ def test_cpu_allocation_preserves_explicit_capability_thread_settings(tmp_path, 
     installed = SimpleNamespace(
         assert_runtime_identity=lambda: None,
         runtime_root=tmp_path / "runtime",
+        executable=tmp_path / "runtime/bin/python",
         container_root="/opt/capability",
         container_executable="/opt/capability/bin/python",
         read_only_mounts=[],

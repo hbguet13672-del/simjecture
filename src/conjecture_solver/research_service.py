@@ -1058,7 +1058,19 @@ class ResearchService(
                     "Support requires challenge={strategy, experiments, outcome}; "
                     "cite submitted experiments that tried to disprove the claim"
                 )
-        commitment = self._read("commitments", claim) if claim != "root" else None
+        commitment = None
+        if claim != "root":
+            try:
+                commitment = self._read("commitments", claim)
+            except FileNotFoundError as error:
+                target = self.report_target(claim)
+                if target is not None:
+                    raise ValueError(
+                        f"{claim} is a goal node, not a registered claim. For bounded assessment "
+                        f"of existing findings use lab.assess_report(target={claim!r}); "
+                        "for a new confirmatory claim register lab.commit before fresh evidence."
+                    ) from error
+                raise
         development_capabilities = {
             self._read("experiments", identifier)["binding"]["capability"]
             for identifier in request["experiments"]
@@ -1120,7 +1132,13 @@ class ResearchService(
             if record["status"] != "succeeded":
                 raise ValueError(f"{identifier} is not a successful recorded experiment")
             if record.get("stage", "evidence") != "evidence":
-                raise ValueError("Exploration is not claim evidence; run fresh evidence")
+                raise ValueError(
+                    "Exploration is not claim evidence; run fresh evidence "
+                    "for a confirmatory claim. "
+                    "For a bounded assessment of existing observations or derivations use "
+                    "lab.assess_report(report='RESULTS.md', target='GOAL_NODE_ID') "
+                    "or omit target for the whole report; this preserves their exploratory stage."
+                )
             effective_method = record.get("method")
             if record.get("jump_execution"):
                 audit = self.jump_review_status(record)

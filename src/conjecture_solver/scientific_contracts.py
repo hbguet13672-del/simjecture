@@ -1058,6 +1058,7 @@ class FreeExplorationConfig(TasteModel):
     cross_branch_evidence: bool = True
     reward_policy: Literal["scientific_value", "bayesian_surprise"] = "scientific_value"
     goal_execution_policy: Literal["legacy", "linked"] = "legacy"
+    allocation_policy: Literal["legacy", "discrimination_cycle"] = "legacy"
     pilot_max_seconds: float = Field(default=300, gt=0, allow_inf_nan=False)
     research_drive: Literal["falsification", "proof"] = "falsification"
     parallel_proof: ParallelProofConfig = Field(default_factory=ParallelProofConfig)

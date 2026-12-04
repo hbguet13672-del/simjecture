@@ -30,12 +30,31 @@ window.GlobalGoalReview = {
         : i18n.t("globalReview.off"),
     }));
     section.append(schedule);
+    section.append(translated("p", review.interventions_enabled === false
+      ? "globalReview.authorityObserve" : "globalReview.authorityFull", "field-help"));
+    if (review.require_full_read) {
+      section.append(translated("p", "globalReview.readingRequired", "field-help"));
+    }
+    if (review.reading) {
+      const progress = node("p", "", "field-help");
+      i18n.bindText(progress, () => i18n.t("globalReview.readingProgress", {
+        read: review.reading.read_and_interpreted ?? 0,
+        total: review.reading.total ?? "?",
+        remaining: review.reading.remaining ?? "?",
+        blocked: review.reading.blocked_count ?? "?",
+      }));
+      section.append(progress);
+      if (review.reading.error) section.append(node("p", review.reading.error, "warning-list"));
+    }
     if (review.pending) section.append(translated("p", "globalReview.running", "field-help"));
     if (review.active_plan?.status === "applying") {
       section.append(translated("p", "globalReview.applying", "field-help"));
     }
     if (review.latest) {
       const latest = review.latest;
+      if (latest.status === "observed") {
+        section.append(translated("p", "globalReview.oldObservation", "field-help"));
+      }
       section.append(node("p", latest.rationale));
       const details = node("details");
       details.append(translated("summary", "globalReview.details"));

@@ -844,6 +844,11 @@ Write source normally here. All recorded numerical experiments use the existing 
     reason='Assess the bounded findings and the specific obstacle to judgment').
   This uses a separate independent report reviewer and never approves a claim or promotes
   exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
   Lead the report with the scientific findings, quantitative comparisons and your reasoned
   scientific judgement, distinguishing measured results, provisional interpretation and the
   exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.

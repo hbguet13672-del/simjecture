@@ -55,6 +55,8 @@ class ReportService:
         from .research_service import fingerprint
         from .scientific_exploration import pending_exploration_interventions
 
+        if packet.get("review_target"):
+            return False  # A scoped assessment cannot close the original investigation.
         identity = packet.get("record_identity", {})
         handoff = self.exploration_handoff_digest()
         messages = steering(self.root)
@@ -147,6 +149,8 @@ class ReportService:
             ):
                 raise ValueError("Finishing requires an accepted, unchanged report")
             packet = json.loads((self.root / assessment["packet"]).read_text())
+            if packet.get("review_target"):
+                raise ValueError("A scoped goal assessment cannot close the whole investigation")
             if packet.get("record_identity", {}).get("records") != self.report_record_identity():
                 raise ValueError("Scientific records changed since report assessment")
             if self.manifest.get(
@@ -206,7 +210,21 @@ class ReportService:
                 )
                 put(self.root / "report_requests" / (record["id"] + ".json"), record)
 
-    def freeze_report(self, report="RESULTS.md"):
+    def report_target(self, target):
+        if target in (None, "root"):
+            return None
+        from .scientific_exploration import FAMILY
+        from .scientific_state import Journal
+
+        _, state = Journal(self, "active").snapshot(FAMILY)
+        revisions = state.get("goal_search", {}).get("decompositions", [])
+        goals = revisions[-1]["subproblems"] if revisions else []
+        node = next((goal for goal in goals if goal["id"] == target), None)
+        if node is None:
+            raise ValueError("Unknown report target; select a current decomposition node ID")
+        return {"node": node, "decomposition_revision": revisions[-1]["revision"]}
+
+    def freeze_report(self, report="RESULTS.md", *, target=None):
         from .research_service import fingerprint, put, sha
 
         if (
@@ -216,6 +234,7 @@ class ReportService:
             and (self.work / report.removeprefix("research/")).is_file()
         ):
             report = report.removeprefix("research/")
+        review_target = self.report_target(target)
         path = self._source(report)
         if path.stat().st_size > 512 * 1024 or not path.read_text().strip():
             raise ValueError("Supply a nonempty UTF-8 report of at most 512 KiB")
@@ -231,6 +250,8 @@ class ReportService:
             protocol_sha256=self.manifest.get("protocol_sha256"),
             records=self.report_record_identity(),
         )
+        if review_target is not None:
+            identity["review_target"] = review_target
         if "exploration" in snapshot:
             from .research_continuation import steering
             from .research_finalization import execution_deadline
@@ -275,6 +296,8 @@ class ReportService:
             record_identity=identity,
             scope="Report assessment only; does not approve claims or change evidence stages.",
         )
+        if review_target is not None:
+            packet["review_target"] = review_target
         if measurements:
             packet["recorded_measurements"] = measurements
         if contributions:
@@ -295,16 +318,18 @@ class ReportService:
         return directory, packet
 
     def assess_report(
-        self, report="RESULTS.md", *, reason="Assess the retained scientific findings and limits"
+        self, report="RESULTS.md", *, reason="Assess the retained scientific findings and limits",
+        target=None,
     ):
         from .research_finalization import execution_deadline, report_status
         from .research_service import put, sha
 
         if not isinstance(reason, str) or not 8 <= len(reason.strip()) <= 2400:
             raise ValueError("Report assessment requires a concrete reason")
+        target = None if target == "root" else target
         if time.time() >= self.manifest["deadline"]:
             raise ValueError("Campaign deadline reached")
-        frozen, packet = self.freeze_report(report)
+        frozen, packet = self.freeze_report(report, target=target)
         identifier = "report_" + frozen.name[:24]
         with self.lock():
             directory = self.root / "report_requests"
@@ -318,6 +343,7 @@ class ReportService:
                         status="queued",
                         created_at=time.time(),
                         reason=reason.strip(),
+                        target=target,
                         report=str((frozen / "RESULTS.md").relative_to(self.root)),
                         source_report=packet["source_report"],
                         packet=str((frozen / "packet.json").relative_to(self.root)),

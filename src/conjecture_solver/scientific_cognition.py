@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, create_model, model_validator
 
+from .scientific_allocation import CycleBudget, allocation_projection, planning_targets
 from .scientific_contracts import Identifier, TasteModel, Text
 
 # Progress
@@ -42,6 +43,12 @@ class Scenario(TasteModel):
     resolves: list[Identifier] = Field(max_length=32)
     probability_lower: Unit | None = None
     probability_upper: Unit | None = None
+    progress: dict[Identifier, Unit] = Field(
+        default_factory=dict,
+        max_length=32,
+        description="Conditional fraction of remaining decision loss removed for exact local "
+        "planning issue IDs. A forecast utility, never a posterior or scientific acceptance.",
+    )
 
     @model_validator(mode="after")
     def unique_issues(self):
@@ -61,6 +68,9 @@ class Route(TasteModel):
     seconds: Annotated[float, Field(gt=0, allow_inf_nan=False)]
     switch_seconds: Duration
     scenarios: list[Scenario] = Field(min_length=1, max_length=16)
+    direction: Identifier | None = None
+    cycle_budget: CycleBudget | None = None
+    no_gain_reason: Text | None = None
 
     @model_validator(mode="after")
     def distribution(self):
@@ -519,6 +529,40 @@ def _epoch(service, taste, frontier, splits, reviews, receipts, previous, signat
     )
 
 
+def _planning_context(service):
+    if not getattr(service, "root", None) or not service.manifest.get("free_exploration"):
+        return {}, {}
+    from .scientific_state import Journal
+
+    lane = getattr(service, "lane", "active")
+    agenda = Journal(service, lane).snapshot("autonomous_exploration")[1]
+    if not agenda:
+        return {}, {}
+    if lane == "active":
+        from .scientific_exploration import _refresh
+
+        # Revalidate receipts before using a past planning exit; do not persist or
+        # rewrite historical studies merely by reading their planning projection.
+        _refresh(service, agenda)
+    allocation = allocation_projection(service, agenda)
+    latest = {}
+    for result in allocation.values():
+        direction = agenda["directions"][result["direction"]]
+        if not result["action"] and not direction.get("allocation_reactivation"):
+            continue
+        family = result["family"]
+        if family not in latest or result["at"] > latest[family]["at"]:
+            latest[family] = result
+    catalog = planning_targets(agenda)
+    for issue in catalog.values():
+        result = latest.get(issue.get("allocation_family"), {})
+        issue["remaining_loss_fraction"] = (
+            0.0 if result.get("action") in {"complete", "deprioritize"} else 1.0
+        )
+        issue["allocation_exit"] = result.get("action")
+    return catalog, allocation
+
+
 def _knowledge_state(service, store):
     taste = _taste(service)
     reviews, receipts = _index(service, "reviews"), _index(service, "experiments")
@@ -537,6 +581,9 @@ def _knowledge_state(service, store):
         if identities
         else key([sorted(verified), sorted(splits)])
     )
+    planning, allocation = _planning_context(service)
+    if planning or allocation:
+        signature = key([signature, planning, allocation])
     previous = store.get("cognitive_state")
     first_seen = (
         store.setdefault("scoped_first_seen", {}) if scoped else store.get("scoped_first_seen", {})
@@ -590,6 +637,8 @@ def _knowledge_state(service, store):
         review_errors=errors,
         signature=signature,
         stage=phase,
+        planning_issue_catalog=planning,
+        allocation=allocation,
         **epoch,
     )
     store["cognitive_state"] = state
@@ -597,11 +646,15 @@ def _knowledge_state(service, store):
 
 
 def strategy_issue_ids(state):
-    known = set(state["open_issues"]) | {
-        k.removeprefix("resolved_issue/")
-        for k in state["verified"]
-        if k.startswith("resolved_issue/")
-    }
+    known = (
+        set(state["open_issues"])
+        | set(state.get("planning_issue_catalog", {}))
+        | {
+            k.removeprefix("resolved_issue/")
+            for k in state["verified"]
+            if k.startswith("resolved_issue/")
+        }
+    )
     if any(k.startswith("claim/root/") for k in state["verified"]):
         known.add("root")
     return known
@@ -612,17 +665,52 @@ def comparison_model(state):
     issues = sorted(strategy_issue_ids(state))
     issue = Literal[tuple(issues)] if issues else Identifier
     scenario = create_model(
-        "RegisteredScenario", __base__=Scenario,
+        "RegisteredScenario",
+        __base__=Scenario,
         resolves=(list[issue], Field(max_length=32 if issues else 0)),
+        progress=(dict[issue, Unit], Field(default_factory=dict, max_length=32)),
     )
     route = create_model(
-        "RegisteredRoute", __base__=Route,
+        "RegisteredRoute",
+        __base__=Route,
         scenarios=(list[scenario], Field(min_length=1, max_length=16)),
+        **({"cycle_budget": (CycleBudget, ...)} if state.get("planning_issue_catalog") else {}),
     )
     return create_model(
-        "RegisteredComparison", __base__=Comparison,
+        "RegisteredComparison",
+        __base__=Comparison,
         routes=(list[route], Field(min_length=4, max_length=4)),
     )
+
+
+def _scenario_gain(state, unresolved, scenario):
+    """Expected decision-loss reduction with no duplicate credit for parent/child goals."""
+    fractions = dict(scenario.progress)
+    for issue in scenario.resolves:
+        fractions[issue] = 1.0
+    catalog = state.get("planning_issue_catalog", {})
+    root_fraction = max((fractions.get(k, 0) for k in ("root", "scientific_goal")), default=0)
+    root_value = max((unresolved.get(k, 0) for k in ("root", "scientific_goal")), default=0)
+    local_value = root_value or sum(unresolved.values()) or (4.0 if catalog else 0.0)
+    local = 0.0
+    by_source = {row["source_id"]: row for row in catalog.values()}
+    for leaf in catalog.values():
+        if not leaf["leaf"]:
+            continue
+        fraction = fractions.get(leaf["id"], 0)
+        parent = leaf["parent"]
+        while parent in by_source:
+            row = by_source[parent]
+            fraction = max(fraction, fractions.get(row["id"], 0))
+            parent = row["parent"]
+        local += leaf["weight"] * leaf.get("remaining_loss_fraction", 1.0) * fraction * local_value
+    whole = root_value * root_fraction
+    other = sum(
+        value * fractions.get(issue, 0)
+        for issue, value in unresolved.items()
+        if issue not in {"root", "scientific_goal"}
+    )
+    return max(whole, min(root_value, local + other)) if root_value else local + other
 
 
 def _compare(service, state, spec):
@@ -641,15 +729,21 @@ def _compare(service, state, spec):
         # A provisional split can at most halve an issue's remaining priority before adjudication.
         fraction = min(1, len(pairs[issue]) / possible_pairs) if possible_pairs else 0
         unresolved[issue] = {"P0": 4.0, "P1": 2.0, "P2": 1.0}[priority] * (1 - 0.5 * fraction)
-    price = sum(unresolved.values()) / max(1, remaining)
+    # Root value / wall time assumes the entire goal is attainable before the
+    # deadline. Price time against actual feasible alternatives in the same units.
+    root_budget_price = sum(unresolved.values()) / max(1, remaining)
+    price = 0.0
     rows = []
     for route in spec.routes:
-        t = route.seconds + route.switch_seconds
+        t = max(route.seconds, route.cycle_budget.total if route.cycle_budget else 0)
+        t += route.switch_seconds
+        mapped = any(s.resolves or s.progress for s in route.scenarios)
+        gain_known = mapped or route.no_gain_reason is not None
         distribution = []
         for scenario in route.scenarios:
-            if set(scenario.resolves) - known:
+            if (set(scenario.resolves) | scenario.progress.keys()) - known:
                 raise ValueError("Strategy outcome references an unknown issue")
-            u = sum(unresolved.get(i, 0) for i in scenario.resolves)
+            u = _scenario_gain(state, unresolved, scenario)
             distribution.append((scenario.probability, u))
         mean = sum(p * u for p, u in distribution)
         bounds = [
@@ -675,38 +769,96 @@ def _compare(service, state, spec):
         lower_mean, upper_mean = extreme(), extreme(True)
         downside = sum(p * max(mean - u, 0) for p, u in distribution)
         net = mean - price * t
+        adjusted = net - spec.risk_aversion * downside
+        if all(lo == hi for lo, hi in bounds):
+            utility_bounds = [adjusted, adjusted]
+        else:
+            low, high = min(u for _, u in distribution), max(u for _, u in distribution)
+            # The chord bound for E[(E[U]-U)+] is (mu-low)*(high-mu)/(high-low).
+            # Maximize this over the feasible mean interval; a point forecast's
+            # downside is not a bound for all other allowed probabilities.
+            middle = min(upper_mean, max(lower_mean, (low + high) / 2))
+            downside_bound = (middle - low) * (high - middle) / (high - low) if high > low else 0
+            utility_bounds = [
+                lower_mean - price * t - spec.risk_aversion * downside_bound,
+                upper_mean - price * t,
+            ]
+        allocation = state.get("allocation", {}).get(route.direction, {})
+        stopped = allocation.get("action") in {"complete", "deprioritize", "pursue", "inconclusive"}
         rows.append(
             dict(
                 strategy=route.strategy,
                 operation=route.operation,
-                eligible=t <= remaining,
+                direction=route.direction,
+                eligible=t <= remaining and not stopped,
                 seconds=t,
-                expected_gain=mean,
-                expected_gain_range=[lower_mean, upper_mean],
+                expected_gain=mean if gain_known else None,
+                expected_gain_range=[lower_mean, upper_mean]
+                if gain_known
+                else [0.0, sum(unresolved.values())],
+                gain_status="conditional_decision_utility" if gain_known else "unknown",
+                reason="scoped_cycle_exit"
+                if stopped
+                else "complete_cycle_exceeds_budget"
+                if t > remaining
+                else "needs_local_forecasts_or_explicit_no_gain_reason"
+                if not gain_known
+                else None,
+                cost_status="complete_cycle" if route.cycle_budget else "legacy_total_forecast",
+                cycle_budget=route.cycle_budget.model_dump() if route.cycle_budget else None,
                 downside=downside,
-                net=net,
-                risk_adjusted=net - spec.risk_aversion * downside,
-                utility_range=[lower_mean - price * t - downside, upper_mean - price * t],
+                risk_adjusted_gain=adjusted if gain_known else None,
+                gain_rate=adjusted / t if gain_known else None,
+                gain_rate_range=[v / t for v in utility_bounds]
+                if gain_known else [0.0, sum(unresolved.values()) / t],
+                net=net if gain_known else None,
+                risk_adjusted=adjusted if gain_known else None,
+                utility_range=utility_bounds
+                if gain_known
+                else [-price * t, sum(unresolved.values()) - price * t],
                 probability_authority=(
                     "Elicited forecast intervals; not calibrated posterior probabilities"
                 ),
                 basis=route.rationale,
             )
         )
-    ranked = sorted((r for r in rows if r["eligible"]), key=lambda r: -r["risk_adjusted"])
+    ranked = sorted(
+        (r for r in rows if r["eligible"] and r["expected_gain"] is not None),
+        key=lambda r: (-r["gain_rate"], -r["risk_adjusted_gain"], r["seconds"]),
+    )
+    price = max(0.0, ranked[1]["gain_rate"]) if len(ranked) > 1 else 0.0
+    for row in rows:
+        cost = price * row["seconds"]
+        row["opportunity_cost"] = cost
+        if row["expected_gain"] is not None:
+            row["net"] -= cost
+            row["risk_adjusted"] -= cost
+        row["utility_range"] = [value - cost for value in row["utility_range"]]
     preferred = ranked[0] if ranked else None
     robust = bool(
         preferred
-        and preferred["utility_range"][0] > 0
-        and all(preferred["utility_range"][0] > r["utility_range"][1] for r in ranked[1:])
+        and preferred["gain_rate_range"][0] > 0
+        and all(
+            preferred["gain_rate_range"][0] > r["gain_rate_range"][1]
+            for r in rows
+            if r["eligible"] and r is not preferred
+        )
     )
+    needs_refinement = any(r["expected_gain"] is None for r in rows)
     return dict(
+        status="needs_local_value_forecasts" if needs_refinement else "compared",
         routes=rows,
-        preferred=preferred["strategy"] if preferred and preferred["risk_adjusted"] > 0 else None,
+        preferred=preferred["strategy"]
+        if preferred and preferred["risk_adjusted_gain"] > 0 else None,
         robust_preference=robust,
         remaining_seconds=remaining,
         opportunity_price=price,
+        opportunity_price_basis="runner_up_feasible_forecast_gain_per_second",
+        root_budget_price=root_budget_price,
+        preference_basis="positive_risk_adjusted_gain_per_complete_cycle_second",
         residual_issue_values=unresolved,
+        planning_issue_catalog=state.get("planning_issue_catalog", {}),
+        allocation=state.get("allocation", {}),
         frontier_signature=state["signature"],
         authority="conditional advisory forecast for Director; never execution or acceptance",
     )
@@ -729,7 +881,12 @@ def _recent_observations(state):
 
 def cognition_checkpoint(service, store, modules):
     state = _knowledge_state(service, store)
-    packet = {"stage": state["stage"], "director_review_key": None}
+    packet = {
+        "stage": state["stage"],
+        "director_review_key": None,
+        "planning_issue_catalog": state.get("planning_issue_catalog", {}),
+        "allocation": state.get("allocation", {}),
+    }
     if "progress" in modules:
         packet["progress"] = dict(
             verified=state["verified"],
@@ -784,7 +941,12 @@ def director_frontier(service, store, modules):
     state = store.get("cognitive_state")
     if not state or not {"progress", "strategy", "stagnation"}.intersection(modules):
         return {}
-    summary = {"stage": state["stage"], "frontier_signature": state["signature"]}
+    summary = {
+        "stage": state["stage"],
+        "frontier_signature": state["signature"],
+        "planning_issue_catalog": state.get("planning_issue_catalog", {}),
+        "allocation": state.get("allocation", {}),
+    }
     if "progress" in modules:
         summary.update(
             verified_count=len(state["verified"]),
@@ -814,12 +976,17 @@ def director_frontier(service, store, modules):
     if "strategy" in modules and "strategy_forecast" in store:
         compared = _compare(service, state, Comparison.model_validate(store["strategy_forecast"]))
         summary["strategy"] = {
+            "status": compared["status"],
             "preferred": compared["preferred"],
             "robust_preference": compared["robust_preference"],
+            "opportunity_price": compared["opportunity_price"],
+            "opportunity_price_basis": compared["opportunity_price_basis"],
+            "preference_basis": compared["preference_basis"],
             "routes": [
                 {
                     k: row[k]
-                    for k in ("strategy", "eligible", "expected_gain", "utility_range", "seconds")
+                    for k in ("strategy", "eligible", "expected_gain", "utility_range", "seconds",
+                              "risk_adjusted_gain", "gain_rate", "opportunity_cost")
                 }
                 for row in compared["routes"]
             ],

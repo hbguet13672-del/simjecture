@@ -6,7 +6,7 @@
 
 ## 源码边界
 
-原先16个扩展模块整合为7个有明确职责的文件；没有保留旧模块的空壳或转发文件。
+原先16个扩展模块整合后，当前由8个有明确职责的文件承接；没有保留旧模块的空壳或转发文件。
 
 | 文件（均在 `src/conjecture_solver/`） | 职责 | 原模块 |
 |---|---|---|
@@ -15,6 +15,7 @@
 | `scientific_workflow.py` | 强Worker的结构决策与原生工具适配；按事件调用其他方法 | harness_workflow |
 | `scientific_ideas.py` | SciMON文献灵感/新颖性迭代、保留构想的实现修复、OED、独立构想 | harness_ideas、harness_ideation |
 | `scientific_cognition.py` | 科学/工程进展、停滞、战略比较、ACE与上下文可见性 | harness_progress、harness_context |
+| `scientific_allocation.py` | 受证据约束的资源重分配、局部问题目录、完整机制辨别预算和退出条件 | 新增的执行策略闭环，复用原审查角色 |
 | `scientific_memory.py` | ExpeL经验、条件化激活、价值反馈、既有评测协议及回流 | harness_evaluation、harness_memory、harness_harvest |
 | `scientific_state.py` | 事务日志、active/shadow状态、模块分派与独立的工程维护记录 | research_harness、research_maintenance |
 
@@ -22,6 +23,9 @@
 `local_advisor.py`及`advisor_context.py`单独负责9B咨询、上下文与强模型审议。
 `ResearchService`、`Lab`、实验准入、隔离执行、数值控制、反例、命题/报告独立审查继续复用
 Simjecture原有执行层。这里的文件整合和事件调度是工程重构，不作为科研方法创新。
+
+新建改进版自由探索默认启用完整机制辨别预算；已冻结研究保留原配置。
+文献依据、计算公式、证据范围和原生接口见[资源重分配机制](adaptive-allocation.md)。
 
 ## 一条执行路径
 

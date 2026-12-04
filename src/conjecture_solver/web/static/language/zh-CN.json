@@ -1,5 +1,10 @@
 {
   "globalReview.title": "全局目标审查",
+  "globalReview.authorityFull": "权限：最高实验设计权，可完整重构方案和结构、弃用已有资源。",
+  "globalReview.authorityObserve": "权限：仅观察并提出建议，不干预当前实验。",
+  "globalReview.readingRequired": "强制先完整阅读全部已有科学资料，再决定修正或重构。",
+  "globalReview.readingProgress": "已完整阅读并记录理解：{read}/{total}；剩余 {remaining}；阻塞 {blocked}。",
+  "globalReview.oldObservation": "上次结果属于只读观察，其中的建议尚未执行。",
   "globalReview.launch": "每小时进行一次独立全局目标审查",
   "globalReview.enabled": "启用全局目标审查",
   "globalReview.help": "检查科学正确性和对原始目标的证明力，可重构实验并弃用已有资源；不评价创新性和额外的形式严谨性。",

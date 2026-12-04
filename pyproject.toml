@@ -68,6 +68,7 @@ flash-demo = [
 workspace = [
     "mcp>=2,<3",
     "pypdf>=6,<7",
+    "pypdfium2>=4.30,<6",
     "psutil>=6,<8",
     "smolagents[openai]>=1.24,<2",
     "h5py>=3.10,<4",
@@ -76,6 +77,8 @@ public = [
     "fastapi>=0.115,<1",
     "uvicorn>=0.30,<1",
     "smolagents[openai]>=1.24,<2",
+    "pypdf>=6,<7",
+    "pypdfium2>=4.30,<6",
     "psutil>=6,<8",
     "h5py>=3.10,<4",
 ]

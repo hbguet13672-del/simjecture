@@ -20,6 +20,7 @@ def test_new_enhanced_exploration_is_the_goal_constrained_improvement_by_default
     service = ResearchService(plan.output_directory)
     assert service.manifest["free_exploration"]["hypothesis_scope"]
     assert service.manifest["free_exploration"]["goal_execution_policy"] == "linked"
+    assert service.manifest["free_exploration"]["allocation_policy"] == "discrimination_cycle"
     assert service.manifest["free_exploration"]["goal_scoring"]
     assert service.manifest["free_exploration"]["jump"]["enabled"]
     assert service.manifest["free_exploration"]["parallel_proof"]["enabled"]

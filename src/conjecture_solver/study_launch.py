@@ -122,6 +122,12 @@ def materialize_native(request, *, resume=False):
             )
     if not resume and not existing and request.free_exploration is not None:
         exploration = request.free_exploration
+        if "allocation_policy" not in exploration.model_fields_set:
+            request = request.model_copy(update={"free_exploration": exploration.model_copy(
+                update={"allocation_policy": "discrimination_cycle"}
+            )})
+    if not resume and not existing and request.free_exploration is not None:
+        exploration = request.free_exploration
         if "goal_scoring" not in exploration.model_fields_set:
             request = request.model_copy(
                 update={"free_exploration": exploration.model_copy(update={"goal_scoring": True})}
