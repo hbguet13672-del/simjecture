@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
@@ -31,6 +32,8 @@ def build(output, label, distributions, advisor_root=None):
         )
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT).strip():
         raise ValueError("Commit the reviewed source before packaging")
+    subprocess.run([sys.executable, str(ROOT / "scripts/check_example_scope.py")],
+                   cwd=ROOT, check=True)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
     epoch = int(subprocess.check_output(["git", "show", "-s", "--format=%ct", "HEAD"], cwd=ROOT))
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]

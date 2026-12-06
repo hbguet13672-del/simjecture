@@ -1,5 +1,10 @@
 # Recorded investigations and reference cases
 
+This directory contains the nine official upstream example directories and the
+group's single `xpinch_radial_protons` example. Internal regression fixtures live
+under `development/harness/fixtures/`. `scripts/check_example_scope.py` verifies
+the directory list and the byte identity of every official example before packaging.
+
 Read the [illustrated documentation gallery](../docs/demos/index.md) for the
 question, numerical results and review decisions behind each example. Exact
 software/model identities belong to the individual records; a new package release

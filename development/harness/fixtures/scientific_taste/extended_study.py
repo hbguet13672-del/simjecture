@@ -75,7 +75,8 @@ def repair_timestep(lab):
                 assignments={"timestep": "fixed"},
                 defect=f"D * dt / dx^2 is {unsafe_r:.4f} on the fine grid; FTCS requires <=0.5.",
                 source=(
-                    "FTCS amplification factor 1-4r*sin(theta/2)^2; demos/scientific_taste/demo.py"
+                    "FTCS amplification factor 1-4r*sin(theta/2)^2; "
+                    "development/harness/fixtures/scientific_taste/demo.py"
                 ),
             )
         ],

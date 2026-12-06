@@ -42,7 +42,7 @@ python3 -m conjecture_solver.study \
   --backend codex --model "替换为实际已配置的GPT型号" \
   --judge-model "替换为相同对照使用的GPT型号" \
   --capabilities none --wall-seconds 600 \
-  --scientific-taste-config demos/scientific_taste/configs/D-both.json
+  --scientific-taste-config development/harness/fixtures/scientific_taste/configs/D-both.json
 ```
 
 这个启动命令会调用所配置的模型；本次开发没有执行该命令。正式研究应采用原有经过配置的执行后端和工具权限。仅下面的无模型演示显式使用 `process-cooperative`。
@@ -121,7 +121,7 @@ D 是机制判别，I 是核心重要性，U 是预期知识增量，F 是可行
 
 已完成的同命令/输入实验默认作为重复过滤；有科学价值的重复测量可以填写 `replication_reason`。排序保留全部候选、评分理由、硬检查结果、推荐、实际选择与未选择原因。外部状态、输入、审查、问题版本或预算变化会使推荐过期；自然流逝的剩余时间不足时也不会显示为当前有效建议。
 
-完整可执行对象见 [无模型示例](../../demos/scientific_taste/demo.py)，其 `issue()`、`mechanisms()`、`candidate()` 函数可以作为输入结构参考。
+完整可执行对象见 [无模型示例](../../development/harness/fixtures/scientific_taste/demo.py)，其 `issue()`、`mechanisms()`、`candidate()` 函数可以作为输入结构参考。
 
 ```python
 choice = lab.taste("select", payload={
@@ -168,7 +168,7 @@ Worker/Director 只看少量高优先级未解决问题与最近候选，完整�
 在源码目录、已安装项目及 dev 依赖的环境执行：
 
 ```bash
-PYTHONPATH=src python3 demos/scientific_taste/demo.py --output /tmp/scientific-taste-demo-new
+PYTHONPATH=src python3 development/harness/fixtures/scientific_taste/demo.py --output /tmp/scientific-taste-demo-new
 PYTHONPATH=src python3 -m conjecture_solver.research_taste_evaluation \
   --root /tmp/scientific-taste-demo-new --output /tmp/scientific-taste-metrics-new.json
 ```
@@ -179,7 +179,7 @@ PYTHONPATH=src python3 -m conjecture_solver.research_taste_evaluation \
 
 ## 评价与 A—D 对照
 
-预置配置在源码的 `demos/scientific_taste/configs/`：A-baseline、B-ledger、C-search、D-both，另有 shadow。真实对照必须固定 GPT 版本/后端、原始任务、指令、工具环境、执行资源、预算及独立 Reviewer 标准。模式配置不自动启动任何真实对照任务。
+预置配置在源码的 `development/harness/fixtures/scientific_taste/configs/`：A-baseline、B-ledger、C-search、D-both，另有 shadow。真实对照必须固定 GPT 版本/后端、原始任务、指令、工具环境、执行资源、预算及独立 Reviewer 标准。模式配置不自动启动任何真实对照任务。
 
 评价入口 `python3 -m conjecture_solver.research_taste_evaluation` 从回执及独立标注生成 JSON。原始标注可以是实验标注列表，或：
 

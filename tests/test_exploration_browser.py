@@ -565,7 +565,7 @@ def test_monitor_refresh_preserves_lists_logs_and_review_expansion(site, ui, stu
 
 
 def test_localized_pendulum_demo_preserves_original_records_and_fits_on_mobile(site, ui, tmp_path):
-    from demos.scientific_taste.directed_exploration import GOAL, run
+    from development.harness.fixtures.scientific_taste.directed_exploration import GOAL, run
 
     base, app, _, _ = site
     page, expect = ui

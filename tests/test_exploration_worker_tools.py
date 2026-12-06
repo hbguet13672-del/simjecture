@@ -9,7 +9,11 @@ from conjecture_solver.workspace_agent import agent_tools
 
 def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     pytest.importorskip("smolagents")
-    from demos.scientific_taste.directed_exploration import GOAL, PROTOCOL, direction
+    from development.harness.fixtures.scientific_taste.directed_exploration import (
+        GOAL,
+        PROTOCOL,
+        direction,
+    )
 
     service = ResearchService.create(
         tmp_path,
@@ -168,7 +172,11 @@ def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
     pytest.importorskip("smolagents")
     from smolagents.models import get_tool_json_schema
 
-    from demos.scientific_taste.directed_exploration import GOAL, PROTOCOL, direction
+    from development.harness.fixtures.scientific_taste.directed_exploration import (
+        GOAL,
+        PROTOCOL,
+        direction,
+    )
 
     s = ResearchService.create(
         tmp_path, GOAL, completion_policy="explore", execution_backend="process-cooperative"

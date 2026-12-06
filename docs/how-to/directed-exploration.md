@@ -43,7 +43,7 @@
 在便携包目录执行 `bash run-local.sh explore-demo`。在源码环境执行：
 
 ```bash
-.venv/bin/python -m demos.scientific_taste.directed_exploration
+.venv/bin/python -m development.harness.fixtures.scientific_taste.directed_exploration
 ```
 
 离线演示先数值积分 5° 释放的理想单摆。观测到的周期延长约 0.048%，小于给定的 1% 计时分辨率。该回执同时支持两个同父候选。一个用 32° 释放放大物理信号，另一个用可溯源参考脉冲分别计时 1 个和 32 个周期，各重复四次，用于区分随机触发误差与系统性钟差。
@@ -55,7 +55,7 @@
 若已有支持结构化输出的本机推理服务，可用下面的命令让模型自行选择释放角度、读取真实实验回执并决定是否继续。替换端口与模型名，输出目录使用新目录。
 
 ```bash
-bash run-local.sh python -m demos.scientific_taste.local_exploration \
+bash run-local.sh python -m development.harness.fixtures.scientific_taste.local_exploration \
   --base-url http://127.0.0.1:8080/v1 --model LOCAL_MODEL \
   --output /tmp/simjecture-model-pendulum --wall-seconds 180
 ```

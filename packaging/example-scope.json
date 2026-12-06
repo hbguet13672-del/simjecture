@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "official_repository": "tomzhu0225/simjecture",
+  "official_revision": "891d5875303ed22fd7496cf41c922bf60e9cc3ba",
+  "official": {
+    "flash_warpx_kinetic_patch": "d8b61fc678b00e43057fef534cda7f5d4455b928",
+    "fuze_mesh_solver_diagnostics": "82f891b04e3feaaab8f00a7e299d99a2f3953724",
+    "kepler_energy": "b293d8292a1eaa4ee1f47f29071ff5cc5936ca14",
+    "lean_euler": "28d534dba34f8f712bb3115deaa6e3f06ba96612",
+    "lean_poisson": "306dae5ab6934086eab5c56584984ce43a0cd879",
+    "qe_dft_reference": "c44358b2db24ea94da13521cad08c0038b4783e7",
+    "qe_fe_reference": "72bfca6860576814863d564d2d887fe57f0a98bf",
+    "qin1_multiphysics": "a00e3b7c1c29747a1cd3f17b8b54dc2652ec32ee",
+    "resistive_mhd_island_coalescence": "8085fe0359548f8bc2c49d58ca77deb1d5db0733"
+  },
+  "group": ["xpinch_radial_protons"]
+}

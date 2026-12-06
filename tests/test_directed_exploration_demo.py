@@ -2,7 +2,7 @@
 
 import json
 
-from demos.scientific_taste.directed_exploration import run
+from development.harness.fixtures.scientific_taste.directed_exploration import run
 
 
 def test_example_ranks_two_distinct_children_and_records_only_the_chosen_one(tmp_path):

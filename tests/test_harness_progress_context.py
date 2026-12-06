@@ -20,7 +20,8 @@ from conjecture_solver.scientific_cognition import (
 from conjecture_solver.scientific_state import SourceView
 
 SPEC = importlib.util.spec_from_file_location(
-    "cognitive_demo", Path(__file__).resolve().parents[1] / "demos/scientific_taste/demo.py"
+    "cognitive_demo",
+    Path(__file__).resolve().parents[1] / "development/harness/fixtures/scientific_taste/demo.py",
 )
 DEMO = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DEMO)

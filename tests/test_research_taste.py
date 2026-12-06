@@ -21,7 +21,8 @@ from conjecture_solver.research_taste_evaluation import evaluate
 from conjecture_solver.scientific_contracts import Candidate, Prediction, Score
 
 spec = importlib.util.spec_from_file_location(
-    "taste_demo", Path(__file__).resolve().parents[1] / "demos/scientific_taste/demo.py"
+    "taste_demo",
+    Path(__file__).resolve().parents[1] / "development/harness/fixtures/scientific_taste/demo.py",
 )
 demo = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(demo)

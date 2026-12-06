@@ -1,9 +1,12 @@
-# 无模型科研决策闭环演示
+# 科研决策回归测试夹具
+
+此目录用于内部开发与测试，不属于发布给用户的科研示例。发布示例目录只保留
+官方示例和课题组的一个 X-pinch 案例。
 
 从仓库根目录执行，使用已安装项目依赖的 Python 3.11+：
 
 ```bash
-PYTHONPATH=src python3 demos/scientific_taste/demo.py --output /tmp/scientific-taste-new
+PYTHONPATH=src python3 development/harness/fixtures/scientific_taste/demo.py --output /tmp/scientific-taste-new
 PYTHONPATH=src python3 -m conjecture_solver.research_taste_evaluation --root /tmp/scientific-taste-new
 python3 -m pytest tests/test_research_taste.py tests/test_research_taste_launch.py -q
 ```
@@ -14,4 +17,4 @@ python3 -m pytest tests/test_research_taste.py tests/test_research_taste_launch.
 
 `configs/` 保存 A 原始流程、B 仅账本、C 仅搜索、D 两模块，以及隔离 shadow 配置。此演示并不是 A—D 能力对照；正式比较需要固定任务、模型、资源、预算与独立审查，并统计附加推理开销。
 
-完整 API、启动方式、统计分母和回退说明见 [使用说明](../../docs/how-to/scientific-taste.md)。实际已运行结果见 [demo_summary.json](../../development/harness/demo/demo_summary.json)。
+完整 API、启动方式、统计分母和回退说明见 [使用说明](../../../../docs/how-to/scientific-taste.md)。实际已运行结果见 [demo_summary.json](../../demo/demo_summary.json)。
