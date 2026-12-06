@@ -1,0 +1,85 @@
+{
+  "id": "exp_f402cacde1e9e0b97439e4c2",
+  "created_at": 1796450809.5828176,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_diagnostic.py",
+  "inputs": {
+    "xpinch_diagnostic.py": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629",
+    "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--dt-fs",
+    "2",
+    "--steps",
+    "2000"
+  ],
+  "implementation": "48fd9839beb22ec8446e72abfe46d14eae342b2af89a0bc45ecd60c227b7cc23",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_bab7452d557c05274046701e",
+  "measured_wall_seconds": 84.90278622496407,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "114ee6886ee14e489b61cc7878fb0403",
+        "plan_ref": "note_45023e1add00ea9f485e7880",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.22111381101422012,
+        "stepping_seconds": 80.37445502495393,
+        "evolve_seconds": 80.59556883596815,
+        "actual_steps": 2000
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "diagnostic_repair_summary.json": {
+      "sha256": "9dbe2c6492daa11bb768b69c84fdfa00886ed9abc280fea3f5af8b7d5f28ed28",
+      "reported_values": {
+        "initial_total_j": 21.274263177344253,
+        "initial_particle_j": 0.04693373987968696,
+        "final_total_j": 8.590543274779419,
+        "absorbed_energy_j": 0.5955976759949365,
+        "absorbed_count": 57283,
+        "poynting_out_j": 11.745834933625632,
+        "energy_closure_error_j": -0.3422872929442633,
+        "energy_relative_residual": -0.016089266645379175,
+        "tracked_particles": 256,
+        "work_max_abs_error_mev": 0.0015069657213894138,
+        "work_relative_l1_error": 0.002466958931305915,
+        "diagnostic_seconds": 46.90793508494971
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "particle_work.json": {
+      "sha256": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+      "reported_values": {},
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "1dd66aba827342d89376a2409cae5db0dfacd9151ca930e03702b50765289492"
+}

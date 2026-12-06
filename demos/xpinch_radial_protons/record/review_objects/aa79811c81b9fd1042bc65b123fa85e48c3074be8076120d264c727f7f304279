@@ -1,0 +1,1 @@
+{"role": "tool", "content": "{\"ok\": false, \"fields\": [{\"field\": \"direction\", \"reason\": \"A child direction must address its parent's recorded evidence or reflection\"}]}", "tool_call_id": "call_9e1c046e91474e738717dc8fd6153ead"}

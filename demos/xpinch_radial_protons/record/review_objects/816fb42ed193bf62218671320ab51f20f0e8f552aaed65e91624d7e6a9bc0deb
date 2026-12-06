@@ -1,0 +1,22 @@
+{
+  "id": "note_94c6ae5edd9adb2e5096f384",
+  "created_at": 1796480017.583043,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5\u5df2revise\u7684b44fcac307a6432888b44d6370d0ae8a\u53cadirector_fef2bd3a6c2fe2a92124bb66\uff1a\u539frecovered_data_audit\u7d2f\u8ba12400\u79d2\u5185\u8865\u505a\u72ec\u7acb\u5355\u5143\u683c\u4e0e\u6807\u5b9a\u63a7\u5236\uff0c\u8303\u56f4\u6309FULL\u6e05\u5355211\u6587\u4ef6\uff0c\u5386\u53f2134\u6587\u4ef6\u53ca403\u3001\u4e24\u5931\u8d25\u56de\u6267\u4e0d\u53d8\u3002\u6210\u529fexp_14db772b885bb52da18d2316\u6838\u9a8c994579605\u5b57\u8282\u4e0d\u7b49\u4e8e\u89e3\u91ca\u6240\u6709\u5185\u5bb9\u3002\u91cd\u65b0\u5ba1\u67e5discriminating_constraint=true\uff1b\u91c7\u6837\u95f4\u9694\u672c\u8eab\u4e0d\u6784\u6210\u7269\u7406\u5224\u522b\u3002\u6bd4\u8f83\u540c\u70ae\u65f6\u5e8f\u5fc5\u8981\u6761\u4ef6\u4e0e\u771f\u5b9e\u63a5\u53d7\u5ea6\u4e24\u8def\uff1b\u82e5\u7f3a\u5c40\u57df\u573a/\u5171\u540c\u65f6\u95f4\u57fa\u51c6\u53ca\u63a2\u6d4b\u5668\u59ff\u6001/\u5916\u90e8\u573a\u6620\u5c04\u5219\u4e24\u8def\u5747blocked\uff0c\u4e0d\u65b0\u8dd1PIC\u3001\u8f68\u8ff9\u6216\u9759\u6001\u626b\u63cf\u3002\u4fdd\u7559case229\u9996\u6b21\u4e8b\u4ef6\u4f18\u5148\u3001Wr=0\u4e3a\u7ed9\u5b9a\u6a21\u578b\u6761\u4ef6\u3001PIC\u5b8c\u6574\u5f52\u56e0\u9608\u503c\u3002\u62df\u8f93\u51fa\u6765\u6e90\u5355\u5143\u683c\u3001\u516c\u5f0f/\u7f13\u5b58\u72ec\u7acb\u6838\u5bf9\u53ca\u8def\u7ebf\u95e8\u63a7JSON/PNG\uff0c\u66f4\u65b0RESULTS\u5e76\u65b0\u9001\u72ec\u7acb\u8bc4\u4f30\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_14db772b885bb52da18d2316",
+    "exp_4890ee4e3de87d759af9fff7",
+    "exp_b642334205466f5f6662fa8e"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1200.0,
+  "evidence_bindings": {
+    "exp_14db772b885bb52da18d2316": "29d0c4b3a646540e026e0f04e7054f0bd4e8d71e532880f6ae256c7c881b3303",
+    "exp_4890ee4e3de87d759af9fff7": "1f7f12a7acc2e9fc1ad6d7c996f786513824efa7f76c11a386a12465b21db309",
+    "exp_b642334205466f5f6662fa8e": "5eb364a187c2aaa68fe9a52f1f2c3ab30b69c17c80cab48710e9ab1d20655eb9"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "at": 1796486233.8892145,
+  "study": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+  "status": "completed",
+  "round": 27,
+  "original_active_budget_seconds": 28800,
+  "excluded_quota_seconds": 9437.463278770447,
+  "original_question_and_instructions_unchanged": true,
+  "proof_disabled": true,
+  "recorded_controller": 670080,
+  "live_matching_controllers": [],
+  "runtime_hash_mismatches": [],
+  "protected_historical_records_unchanged": 57,
+  "mutable_worker_checkpoint_updates": [
+    {
+      "path": "supervisor/worker-session/agent-session.json",
+      "previous_sha256": "cdabff5e0a3975dee1aadd869bb77c5bf21416e90481d517e06ed3453f70e98e",
+      "current_sha256": "e47374b568db058a7e03c9391e2f23ecc3a609a4fe6567c028e0874d0595b0ad",
+      "mtime": 1796485941.603245
+    }
+  ],
+  "provider_requests_since_reopen": {
+    "started": 764,
+    "succeeded": 741
+  },
+  "full_source_manifest_read_events": [
+    {
+      "time": 1796479220.1425335,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479237.4204392,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479259.0786269,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479280.3882945,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479291.7421796,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479358.1033976,
+      "turn": "turn-00021",
+      "tool": "write_file"
+    },
+    {
+      "time": 1796479378.9571946,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479440.3392904,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479453.030314,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479475.462454,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479533.6099267,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479561.2749166,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479768.7502224,
+      "turn": "turn-00022",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479781.338494,
+      "turn": "turn-00022",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479931.9707685,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479941.6413991,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479949.9479249,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480034.9510903,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480090.3548982,
+      "turn": "turn-00023",
+      "tool": "write_file"
+    },
+    {
+      "time": 1796480100.110844,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480127.8565938,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480138.4639919,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480149.5178695,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480191.941598,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480204.9609797,
+      "turn": "turn-00023",
+      "tool": "analyze_research_data"
+    },
+    {
+      "time": 1796480405.7060382,
+      "turn": "turn-00023",
+      "tool": "write_file"
+    },
+    {
+      "time": 1796480425.2547045,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480433.646224,
+      "turn": "turn-00023",
+      "tool": "analyze_research_data"
+    },
+    {
+      "time": 1796480615.1605942,
+      "turn": "turn-00023",
+      "tool": "write_file"
+    },
+    {
+      "time": 1796480782.039419,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796480986.2697036,
+      "turn": "turn-00023",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796485671.0605855,
+      "turn": "turn-report-003-draft",
+      "tool": "write_file"
+    }
+  ],
+  "remaining_compute_seconds": 0,
+  "remaining_total_seconds": 127.17133092880249
+}

@@ -1,0 +1,20 @@
+{
+  "id": "note_c73fe11d89def640be64338e",
+  "created_at": 1796463345.4553003,
+  "authority": "worker_note",
+  "statement": "\u5206\u652fassess\u8c03\u7528\u62d2\u7edd\uff0c\u9519\u8bef\u4e3aA value assessment must cite this branch actual or transferable evidence\uff1b\u5b9e\u9645lab.status\u663e\u793a\u4e24\u6210\u529f\u63a2\u7d22\u56de\u6267\u5747\u5728retained_orbit_timing\u7684evidence_refs\u548cobservations\uff0c\u539fplan\u4e00\u81f4\u3002\u4fdd\u7559\u9519\u8bef\uff0c\u4e0d\u4f2a\u9020\u8bc1\u636e\u6216\u91cd\u590d\u8fd0\u884c\uff1b\u901a\u8fc7\u73b0\u6709\u4ea4\u63a5\u4e0e\u72ec\u7acb\u62a5\u544a\u8bc4\u4f30\u5ba1\u67e5\u8be5\u5c40\u90e8\u8bca\u65ad\uff0c\u4e0d\u628a\u8c03\u5ea6\u8bc4\u4f30\u5f53\u79d1\u5b66\u8ba4\u8bc1\u3002",
+  "kind": "implementation",
+  "experiments": [
+    "exp_0deb5e55e360859f26dae706",
+    "exp_d0834a2e69c4b768a907cf53"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_0deb5e55e360859f26dae706": "9c90e2d137c1d295c1f8806c226a6e599791e85a29e30c65a2b53cb1c54634af",
+    "exp_d0834a2e69c4b768a907cf53": "7bde209904635343e520f02124736111d65bb370fae2eb3e22aa23ff91e6cd17"
+  }
+}

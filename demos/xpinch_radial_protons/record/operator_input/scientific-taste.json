@@ -1,0 +1,34 @@
+{
+  "local_advisor": "active",
+  "mode": "active",
+  "extensions": {
+    "novelty": "active",
+    "repair": "active",
+    "oed": "active",
+    "progress": "active",
+    "stagnation": "active",
+    "strategy": "active",
+    "context": "active",
+    "isolation": "active",
+    "visibility": "active",
+    "experience": "active",
+    "value_feedback": "active",
+    "reactivation": "active",
+    "evaluation": "off"
+  },
+  "legacy_modes": {
+    "ledger": "active",
+    "search": "active"
+  },
+  "ledger": true,
+  "search": true,
+  "weights": {
+    "D": 0.35,
+    "I": 0.3,
+    "U": 0.2,
+    "F": 0.15
+  },
+  "tie_tolerance": 0.03,
+  "max_cost": null,
+  "cost_unit": "USD"
+}

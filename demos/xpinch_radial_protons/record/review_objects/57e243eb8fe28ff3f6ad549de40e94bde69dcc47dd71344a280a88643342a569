@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_34716f6120364e019c3b6cf3fd836420", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom lab import lab\nprint(lab.progress(experiment='exp_f402cacde1e9e0b97439e4c2'))\nPY", "timeout_seconds": 30}

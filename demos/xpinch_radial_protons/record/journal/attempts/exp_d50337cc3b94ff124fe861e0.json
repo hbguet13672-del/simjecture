@@ -1,0 +1,52 @@
+{
+  "id": "exp_d50337cc3b94ff124fe861e0",
+  "created_at": 1796450298.1319377,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "audit_axial_events.py",
+  "inputs": {
+    "audit_axial_events.py": "18e743de16dd08ad2311c7e0ff9e64500b046ce9c30a099730e0e32d1757008e",
+    "axial_boris_checked.json": "23f1e7350bb32405fb5248e73adc39bd48540a17e47110ea392d8f4953649f68",
+    "cold_axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "dc6509733f05f3d4d6173cec1a8c4fd5da3cf9ad054bab60d387f95fe744e7ea",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_bab7452d557c05274046701e",
+  "measured_wall_seconds": 0.3041638580034487,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "axial_event_audit.json": {
+      "sha256": "3ffaba21efead00ef47adb722ce699c1a9ee60025bbd3f7c3c4c1973e9315d4e",
+      "reported_values": {
+        "advice_ref": "f46424145a3d44c69643839492d253e4",
+        "witnesses": 28,
+        "all_outward": true,
+        "all_reverse": true,
+        "min_radial_velocity_m_s": 23363712.182039496,
+        "max_witness_work_error": 5.258208683282343e-09,
+        "full_scan_work_error": 4.04209998805527e-12,
+        "radial_work_mev": 0.0,
+        "explanation": "sign denotes I relative to positive Ez. Ex=Ey=0 by model definition, Wr=0 exactly. Radial momentum arises from v cross B; does not establish field source or experimental feasibility.",
+        "analytic_controls.zero_b.event": "upper_electrode",
+        "analytic_controls.zero_b.end_ns": 0.14715522620809252,
+        "analytic_controls.zero_b.end_x_mm": 0.0
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "ebda465d5e3809b4b7fb4466a964ef69b697f08016d8f50ed9adb8013d9b92d2"
+}

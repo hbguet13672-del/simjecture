@@ -1,0 +1,55 @@
+{
+  "id": "global_102a7ac0524fa4b78b4481b7",
+  "created_at": 1796461715.4946396,
+  "status": "ready",
+  "track": "root",
+  "instructions": "Retain all existing research structures and original goal definitions. Keep root active and proof disabled. Treat the original main proposition as a hypothesis to test, including the possibility that axial acceleration remains viable. Close interpretation of the initial-energy and finite-electrode calculations using their existing outputs; do not repeat these audits or enlarge static scans. Preserve original residuals, failed receipts, and provenance. Apply the scientific holds without discarding their diagnostic observations. The next solver evolution must address finite-gap field generation with explicit charge and energy supply. The electrostatic sphere and the prescribed 3 MV orbit cannot substitute for that evolution. Use at most 9400 additional seconds for the three designs below, including preparation, analysis, and relevant controls, capped further by the host's actual unspent allocations and remaining time. The first design also remains within the unspent portion of the original cumulative 3000-second bridge allocation; do not reset that allocation. Preserve 1800 seconds for synthesis and independent review, and the existing final reporting margin. Numerical work ends by compute_deadline=1796474937.5416996; campaign deadline remains 1796475837.5416996. A gate failure ends escalation and triggers synthesis of the original goal as insufficient. Successful execution alone never passes a scientific gate.",
+  "action": "execute",
+  "experiments": [
+    {
+      "question": "Can the retained implementation produce a defensible finite-gap field-generation comparison at sufficient accuracy and complete cost within the remaining campaign?",
+      "intervention": "Declare a 2.5 mm reference gap, 60-degree full cone angle, 0.5 mm axial-hole radius, and approximately 260 kA initial conventional current. Specify the electrode reservoir or circuit boundary, return-current path, local CH2 mass fraction, charge states, density, and temperature; identify unmeasured inputs as conditional. Use a continuous-current case and a localized neutral redistribution of current-carrying plasma over a declared 270 micrometer axial segment, preserving total CH2 inventory and recording every change in current, kinetic energy, and externally supplied work. Let charge, current, and fields evolve together; do not impose a target MeV voltage or delete a Maxwell component. First inspect whether the implementation can represent these boundaries and the field-generating scales. If it can, run a bounded staged pilot through the first field-generation episode and one variation of the dominant boundary or scale uncertainty. If it cannot, record the concrete missing capability and complete-cost obstruction without an unchanged periodic-column run.",
+      "observations": [
+        "Actual modeled inventory, current path, reservoir charge transfer, and initial plus external energy in SI units.",
+        "Location and time of field formation relative to imposed redistribution and boundary transit.",
+        "Synchronized energy ledger and charge continuity using actual surface crossings or surface current.",
+        "Early proton gain and component work, with relevant field and work uncertainty.",
+        "Measured complete cost for acceleration, escape, the consequential sensitivity comparison, analysis, and review."
+      ],
+      "decision_rule": "Pass only if the configuration has a defensible experimental interpretation or a justified reduction preserving the target response, and the field uncertainty cannot reverse the proposed mechanism classification. Merely adding electrodes to the unresolved coarse mesh or obtaining a smaller scalar residual does not pass. Advance only if the full next comparison fits the actual remaining budget and review reserve. Otherwise conclude that the experimental bridge remains unresolved and synthesize; a negative pilot or unavailable capability does not refute the physical mechanism.",
+      "resources": "At most 1800 seconds total, also capped by the unspent original cumulative 3000-second bridge allowance. Existing local CPU backend, serial execution, unchanged 4 GiB per experiment and 40 GiB campaign storage, including archives."
+    },
+    {
+      "question": "Does the qualified finite-gap comparison reproduce radial energetic emission, and which electric components supply the energy of protons reaching radial acceptance?",
+      "intervention": "Conditional on the first gate, complete the continuous-current and localized-redistribution cases without endpoint tuning. Cover the acceleration and escape episode selected from the measured pilot. Record first outward crossings and electrode losses with positions, momenta, weights, and cumulative Wr, Wphi, Wz. Retain time-resolved histories for the energetic escaping population and propagate it through the retained external field to the paper's radial diagnostic acceptance. Apply the single uncertainty variation selected by the gate over the interval that determines the emission. Reconstruct the high-energy virtual-source dimensions and duration with the experimental diagnostic definitions.",
+      "observations": [
+        "Weighted detected energy-angle distribution and resolved population near the experimental high-energy endpoint.",
+        "Component electric-work and magnetic-bending histories for detected energetic protons.",
+        "Field-particle-boundary-reservoir energy balance and relevant numerical uncertainty.",
+        "Equivalent virtual-source diameter, height, and emission-duration observables.",
+        "Whether the selected sensitivity variation changes reproduction or work classification."
+      ],
+      "decision_rule": "Credit reproduction only when self-generated emission agrees with the original observables within defensible uncertainty. Axial work followed by bending retains the axial explanation; substantial radial work identifies radial energy transfer but not its unique source. If uncertainty changes either result, retain insufficient support. A qualified negative result constrains only its declared admissible domain. Do not launch a duration that cannot fit the complete remaining allocation.",
+      "resources": "At most 6000 seconds total for paired evolution, the consequential sensitivity comparison, and analysis. Conditional on measured affordability; serial existing CPU execution and unchanged storage ceilings."
+    },
+    {
+      "question": "Can a surviving explanation predict a source-specific intervention response and an unused physical condition without retuning?",
+      "intervention": "Conditional on qualified reproduction, use its actual charge and current histories to select either electron replenishment through the declared reservoir or a change in directed electron injection with explicit momentum, current, and energy accounting. Fix the rival predictions and falsifiers before execution and allow full field feedback. Also fix an energy-angle, polarity, or timing prediction at an unused physical condition; a gap within the reported range may be used only if it has not already entered calibration or outcome selection. If prior gates fail or the complete test is unaffordable, retain these as untested predictions and use this allocation to synthesize the surviving alternatives and the specific missing measurements.",
+      "observations": [
+        "Predicted and observed detected proton response under the chosen physical intervention.",
+        "Net charge, surface charge transfer, directed current, external work, and component proton work.",
+        "Prediction and outcome at the unused physical condition, with no retuning.",
+        "Explicit applicability domain, rejected submodels, and coupled alternatives that remain unresolved."
+      ],
+      "decision_rule": "Reject a candidate only where its fixed prediction or necessary condition fails beyond the established uncertainty. Retain multiple candidates when their predictions overlap or the intervention changes inseparable causes. Keep prediction formulation distinct from successful independent testing and from experimental validation. If prerequisites fail, report the original goal as insufficient without inventing a revised explanation.",
+      "resources": "At most 1600 seconds including analysis, conditional on earlier gates and actual complete cost. Preserve the separate 1800-second synthesis and independent-review reserve; no additional hardware, concurrency, storage, or campaign time."
+    }
+  ],
+  "max_parallel_experiments": 1,
+  "retired_plans": [],
+  "abandoned_files": [],
+  "abandoned_capabilities": [],
+  "abandoned_methods": [],
+  "acknowledged_at": 1796461798.8534005,
+  "implementation_note": "note_e8b11d92af1d770ff41f2381"
+}

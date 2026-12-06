@@ -1,0 +1,58 @@
+{
+  "id": "exp_4fd46429047ad483cf77f37a",
+  "created_at": 1796447559.4706657,
+  "authority": "host_receipt_projection",
+  "execution": "failed",
+  "stage": "exploration",
+  "source": "xpinch_3d_pilot.py",
+  "inputs": {
+    "xpinch_3d_pilot.py": "cf11bb1afc578154c09fcf328749fe6137b631b9eb95545f2a44a2108a897c8a"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [],
+  "implementation": "5f2aa5425d920e573ffd263937bb8c809d2b892c5e2289aac9d33cfaa84cd41f",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_3fe80e32115cf0f43708c27f",
+  "implementation_changed": true,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_2b16b9f62835e3e59abbf73c",
+  "measured_wall_seconds": 0.25412293494446203,
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"xpinch_3d_pilot.py\", line 19, in <module>\n    sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=100,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True,warpx_do_divb_cleaning=False)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/picmistandard/simulation.py\", line 74, in __init__\n    self.handle_init(kw)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/picmistandard/base.py\", line 78, in handle_init\n    raise TypeError(\"Unexpected keyword argument for %s: '%s'\"%(codename, list(codekw)))\nTypeError: Unexpected keyword argument for warpx: '['warpx_do_divb_cleaning']'",
+  "execution_details": {
+    "returncode": 1,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "pilot_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    },
+    {
+      "path": "pilot_result.json",
+      "kind": "failed_checks",
+      "detail": [
+        "completed"
+      ]
+    }
+  ],
+  "results": {
+    "pilot_result.json": {
+      "sha256": "e4f17caa28717bdf9afb7c852fb5ddacdf83cbaaa0b70e53a838f3b62cd872de",
+      "reported_values": {
+        "checks.completed": false,
+        "checks.scientific_evidence_eligible": false,
+        "advice_ref": "8b761606496a490f90c11cd559bdbfa0",
+        "plan_ref": "note_2b16b9f62835e3e59abbf73c",
+        "error": "Unexpected keyword argument for warpx: '['warpx_do_divb_cleaning']'",
+        "traceback": "Traceback (most recent call last):\n  File \"xpinch_3d_pilot.py\", line 19, in <module>\n    sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=100,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_",
+        "wall_seconds": 0.01402671099640429
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "58fb4653b51da706ce13b2f20ec97ab4ca2f9ff20c69d292d16255af47ae72bc"
+}

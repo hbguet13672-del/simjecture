@@ -1,0 +1,33 @@
+Exit code: 0
+window_budget.json:34:  "repair_allocation_seconds": 4200,
+window_budget.json:35:  "repair_allocation_restarted": false,
+window_budget.json:38:  "repair_elapsed_is_lower_bound": true,
+current_tree.json:639:      "reason": "依据f46424145a3d44c69643839492d253e4的已revise保留项和review_d04c77dd7df797146564429d，冷启动分支已pivot且不再重扫。执行下一自洽三维CH2实验：先修复实际粒子吸收能量、边界Poynting通量及Wr/Wz诊断，再覆盖0.3ns探索窗；审计原28条向外见证作为来源绑定检查，不能放宽原能量控制或宣称实验机制。"
+current_tree.json:1250:      "reason": "承接已审阅的9B f532df143f894dc192bff760cee1b94d与39f6d0f877464fa89615ccac36d28c09 revise；当前具体阻断是样本代表性和绝对账本残差，先做可改变长窗选择的最小修复及独立纯场控制，不重复删场轨道代理。"
+current_tree.json:1289:      "next_question": "修复开放边界能量账本，在自洽电磁CH2演化中检验反向局域Ez及Wr/Wz；不扩大静态轨道扫描。"
+current_tree.json:1303:      "next_question": "先修复选样并用无粒子同初始B的Maxwell边界控制隔离能量残差，再决定可负担自洽比较的边界与诊断配置。后继实验显式关联f532df143f894dc192bff760cee1b94d和39f6d0f877464fa89615ccac36d28c09的revise；不删Er或修改Maxwell方程。"
+current_tree.json:1443:        "next_action": "记录未修复问题和重启条件；不物理证伪，转向可区分场源代理。",
+current_tree.json:2035:      "next_action": "记录未修复问题和重启条件；不物理证伪，转向可区分场源代理。",
+current_tree.json:2303:      "summary": "独立审查review_d04c77dd7df797146564429d认可给定场内局部反例：case1在Er=0、3MV外加轴向场中以2.998862MeV、99.453590deg径向首逃逸，Wz=2.998852MeV；扫描反向28/160、同向0/160；60条Boris选例事件一致、角差0.002158deg、位置差0.003830um。整体root仍needs_revision。零E对照同时零I，仅自由飞行；uniform_b为非零B但只小回旋角。阈值承诺和论文映射需补可读引用。 修复开放边界能量账本，在自洽电磁CH2演化中检验反向局域Ez及Wr/Wz；不扩大静态轨道扫描。",
+current_tree.json:2312:      "summary": "依据f46424145a3d44c69643839492d253e4的已revise保留项和review_d04c77dd7df797146564429d，冷启动分支已pivot且不再重扫。执行下一自洽三维CH2实验：先修复实际粒子吸收能量、边界Poynting通量及Wr/Wz诊断，再覆盖0.3ns探索窗；审计原28条向外见证作为来源绑定检查，不能放宽原能量控制或宣称实验机制。",
+current_tree.json:2420:      "summary": "按冻结边界分配门限，boundary_sensitive=true：Wr相对L1差0.728858、Wz差0.303827；周期轴向净Poynting=0，实际终时0.004ns，周期完整能量残差−0.0255833。降低全吸收未经限定归因优先级，保留原已计划spatial控制以改变后继配置选择；周期模型不等同实验电极修复。承接3f679dac0ccb4225be2e0f2139d539b9 revise，不删Er、不改dt或密度。",
+current_tree.json:2483:      "summary": "4ps边界配对触发敏感出口：Wr/Wphi/Wz相对L1差0.728858/0.957672/0.303827。二倍空间及采样联合细化完成；完整残差/质子增能5.533558与3.512707仍阻断归因。exp_0c73c24d856879ea8ff5d853揭示排序ID等距选样混叠：初始加权半径495.61/79.17um，相应全体132.96/132.94um；总体末态平均能量差0.71997%。因此不能把样本电功主分量翻转解释为网格敏感性，也不能把总体均能一致当作尾部或电功收敛。 先修复选样并用无粒子同初始B的Maxwell边界控制隔离能量残差，再决定可负担自洽比较的边界与诊断配置。后继实验显式关联f532df143f894dc192bff760cee1b94d和39f6d0f877464fa89615ccac36d28c09的revise；不删Er或修改Maxwell方程。",
+current_tree.json:2501:      "summary": "承接已审阅的9B f532df143f894dc192bff760cee1b94d与39f6d0f877464fa89615ccac36d28c09 revise；当前具体阻断是样本代表性和绝对账本残差，先做可改变长窗选择的最小修复及独立纯场控制，不重复删场轨道代理。",
+current_tree.json:3423:            "next_action": "只记录实现阻断，修复或明确改变实现。",
+current_tree.json:3635:      "bridge_test": "时间敏感则修复配置，否则仅继续库存、边界及空间门控，不能直接授予物理资格。",
+current_tree.json:3646:      "decision_target": "是否保持2fs长窗配置，或先修复时间离散和诊断。",
+current_tree.json:3928:      "decision_target": "是否继续全吸收长窗作为有条件的探索或先修复边界。",
+current_tree.json:4239:      "bridge_test": "若短窗敏感或损失未闭合，先修复；若一致仅允许安排有空间控制的长窗。",
+current_tree.json:4250:      "decision_target": "是否扩展当前实现的物理窗或先修复诊断。",
+current_tree.json:4434:          "decision": "先修复诊断与精度，不能归因物理。",
+current_tree.json:4861:      "decision_target": "选择边界场能诊断修复或场粒子耦合修复，决定长窗比较是否可行。",
+current_tree.json:4863:        "cost_basis": "粗加载4ps实测约90s，纯场应更低；含分析和独立方法审查，所有时间计入既有4200s修复额度。",
+current_tree.json:4905:        "inconclusive_action": "记录未修复问题和重启条件；不物理证伪，转向可区分场源代理。",
+current_tree.json:4943:            "purpose": "修复选样的加载重叠",
+current_tree.json:5046:      "title": "修复选样并隔离Maxwell边界能量账本误差",
+REPAIR_DECISION.md:1:# 诊断修复决定（执行中）
+REPAIR_DECISION.md:3:承接 director_d68d3ae6336ef8e7def9864f 与 director_3a73d607e85923b2adffc2c9；沿用既有4200秒修复规划额度，不重新起算。后继方向 xpinch_field_ledger、计划 note_591eaffee4504875ba412823，关联修订意见 f532df143f894dc192bff760cee1b94d、39f6d0f877464fa89615ccac36d28c09。
+REPAIR_DECISION.md:7:修复只修改用户诊断，不修改已登记WarpX求解器、Maxwell方程、物种、初始场或加载状态。repaired_hooks.py 使用初始半径五层与轴向四层的空间分层，各层按固定种子SplitMix64优先级选取至多32个粒子。记录层内入样概率、原始权重、Horvitz–Thompson统计权重、有效样本数以及总体/样本半径和轴向均值。固定哈希并不消除所有样本不确定性；样本不能资格化稀疏高能尾部。
+register_directions.py:6:pilot=dict(id='xpinch_3d_pilot',parent='xpinch_em',title='三维有限间隙PIC短时原型：覆盖与吞吐',question='现有CPU能力能否执行有限间隙CH2电磁反馈，实际物理覆盖和诊断成本是多少？',mechanism='260kA高斯载流圆柱及匹配环向初始磁场，电子和真实质量H/C6+共同反馈。仅测启动和短时演化。',observable='实际步数、物理时间、运行耗时、输出粒子和场文件、初态尺度解析度。',test='32×32×80三维网格覆盖1×1×2.5mm，a=0.15mm、峰值ne=1e24/m3，260kA电流；dt=2fs演化100步。保持原始质量比，端部吸收粒子，径向辐射边界，初始E=0；输出原始诊断。',controls=['记录CFL、omega_pe dt、Debye和skin深度/网格比','记录真实运行后端和used_inputs','短原型不推断MeV有无或最终机制'],estimated_seconds=300,contribution_kind='prerequisite',bridge_to='xpinch_em',pilot_for='xpinch_em',bridge_test='依据同源同网格实测吞吐选择完整物理窗；后续独立控制解析度后才用于机制归因。',model_features=features,subproblem='selfconsistent',hypothesis_ids=['h_disruption','h_axial'],scope_refs=['goal'],metrics={'actual_end_ns':['pilot_result.json','actual_end_ns'],'evolve_seconds':['pilot_result.json','evolve_seconds'],'completed':['pilot_result.json','checks.completed']},measurement_definitions={'actual_end_ns':definition('ns','实际完成步数乘真实dt','由实际步数与used_inputs核对'),'evolve_seconds':definition('s','初始化与步进的单调时钟耗时','含启动成本，不外推不同网格'),'completed':definition('1','全部指定步骤和输出完成为true','执行检查，不是物理有效性')},outcomes={'runnable':dict(probability=.7,knowledge_value=.6,prediction='三维运行和诊断完成。',decision='以实际吞吐安排完整比较。'),'blocked':dict(probability=.3,knowledge_value=.5,prediction='维数、接口或成本阻断。',decision='保留真实阻断回执，改变实现或作明确降维对照。')},distinctness='原始目标的有界三维可执行原型。',goal_link='禁止凭估计放弃自洽路线；实测实现能力。',decision_target='选择可负担的全机制实验实现和物理覆盖。',discrimination_cycle=dict(target='selfconsistent',scope={'grid':'32x32x80','steps':100,'dt_s':2e-15,'purpose':'feasibility'},steps=[dict(id='run',phase='execution',seconds=220,purpose='执行有限三维原型'),dict(id='read',phase='analysis',seconds=50,purpose='检查有限输出和实测尺度')],omitted_phases={'preparation':'继承已选原型计划，脚本实现已计入当前准备','control':'短可行性测试不声称数值充分性，独立控制在完整方向','review':'工程原型不构成科学结论，方法审查在完整方向'},reserve_seconds=30,exits=[dict(outcome='runnable',conditions=[dict(metric='completed',equals=True)],action='complete',requires_steps=['run','read'],next_action='记录吞吐和不足，决定完整窗。'),dict(outcome='blocked',conditions=[dict(metric='completed',equals=False)],action='inconclusive',next_action='只记录实现阻断，修复或明确改变实现。')],inconclusive_action='维数或运行失败不能否定物理机制。',cost_basis='最多300秒原型，含执行和读回。'))
+
+Full console and rotated archives: tool_logs/2a09c24699734420bb19778f1ecb086b/

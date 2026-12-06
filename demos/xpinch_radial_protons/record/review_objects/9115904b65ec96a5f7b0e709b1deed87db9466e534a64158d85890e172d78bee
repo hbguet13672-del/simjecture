@@ -1,0 +1,137 @@
+Exit code: 0
+timing keys ['source_experiment', 'review_trace', 'source_sha256', 'saved_trajectory_count', 'selected_saved_count', 'selected_table_count', 'missing_selected_ids', 'selected_min_delay_ps', 'selected_min_delay_lower_ps', 'max_event_bracket_ps', 'max_endpoint_error_mev', 'max_work_error_mev', 'time_and_finite_pass', 'rows', 'limitations']
+{"source_experiment": "exp_35f0f72c478f6347343b4c04", "review_trace": "e24ba712a73a41bca8ab71950752d8c3 revise", "source_sha256": {"axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb", "axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153", "axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61"}, "saved_trajectory_count": 10, "selected_saved_count": 3, "selected_table_count": 28, "missing_selected_ids": [10, 17, 25, 33, 41, 49, 161, 162, 169, 170, 177, 178, 185, 193, 194, 201, 209, 210, 217, 225, 241, 242, 257, 258, 273], "selected_min_delay_ps": 15.55740688096364, "selected_min_delay_lower_ps": 15.41737111156963, "max_event_bracket_ps": 0.25, "max_endpoint_error_mev": 3.979039320256561e-12, "max_work_error_mev": 4.871658632055187e-13, "time_and_finite_pass": true, "rows": [{"case_id": 0, "sign": -1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 378.21517605166883, "end_energy_mev": 2.9988099999999993, "end_angle_deg": 38.08860467203542, "endpoint_error_mev": 4.884981308350689e-15, "work_error_mev": 5.523359547510154e-15, "t90_bracket_ps": [364.4668127273802, 364.7168127273802], "t60_bracket_ps": [33.639707114327656, 33.889707114327656], "delay_bracket_ps": [-331.07710561305254, -330.57710561305254], "delay_midpoint_ps": -330.82710561305254, "max_event_bracket_ps": 0.25, "energy_at_12ps_mev": 0.01053252668452504, "angle_at_12ps_deg": 6.366747872186794, "t90_z_bracket_mm": [2.249316190489274, 2.2537314823228876]}, {"case_id": 1, "sign": -1, "event": "radial_boundary", "selected": true, "time_monotonic": true, "finite": true, "end_time_ps": 231.5448474848027, "end_energy_mev": 2.9988620047409276, "end_angle_deg": 99.45359009236553, "endpoint_error_mev": 7.922551503725117e-13, "work_error_mev": 2.7844393457598926e-13, "t90_bracket_ps": [12.724693787720197, 12.754765326508217], "t60_bracket_ps": [28.172136438077846, 28.422136438077846], "delay_bracket_ps": [15.41737111156963, 15.69744265035765], "delay_midpoint_ps": 15.55740688096364, "max_event_bracket_ps": 0.25, "energy_at_12ps_mev": 1.321518005028794, "angle_at_12ps_deg": 2.0663599726097917, "t90_z_bracket_mm": [0.04378399299612339, 0.04446768452447134]}, {"case_id": 2, "sign": -1, "event": "radial_boundary", "selected": true, "time_monotonic": true, "finite": true, "end_time_ps": 257.8700359495209, "end_energy_mev": 2.9996281450655644, "end_angle_deg": 92.16426786053395, "endpoint_error_mev": 6.985523270941485e-13, "work_error_mev": 2.4202861936828413e-13, "t90_bracket_ps": [43.96752482103052, 44.083188107327324], "t60_bracket_ps": [60.664782992761936, 60.914782992761936], "delay_bracket_ps": [16.581594885434612, 16.947258171731413], "delay_midpoint_ps": 16.764426528583012, "max_event_bracket_ps": 0.25, "energy_at_12ps_mev": 0.001614626827286113, "angle_at_12ps_deg": 6.080063950080753, "t90_z_bracket_mm": [0.14228921726601038, 0.14446089377649862]}, {"case_id": 4, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 208.48151395619269, "end_energy_mev": 2.9988100000000006, "end_angle_deg": 0.1339943545973215, "endpoint_error_mev": 4.440892098500626e-15, "work_error_mev": 3.552713678800501e-15, "t90_bracket_ps": [197.6397071143278, 197.8897071143278], "t60_bracket_ps": null, "delay_bracket_ps": null, "delay_midpoint_ps": null, "max_event_bracket_ps": 0.25, "energy_at_12ps_mev": 0.010538465282181683, "angle_at_12ps_deg": 5.423478214222136, "t90_z_bracket_mm": [2.2474718912233738, 2.253144230031832]}, {"case_id": 5, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 115.48213376436038, "end_energy_mev": 2.998862004740868, "end_angle_deg": 0.63596683785245, "endpoint_error_mev": 5.933031843596837e-13, "work_error_mev": 2.0472512574087887e-13, "t90_bracket_ps": [12.722915202040545, 12.752972651910031], "t60_bracket_ps": null, "delay_bracket_ps": null, "delay_midpoint_ps": null, "max_event_bracket_ps": 0.030057449869486774, "energy_at_12ps_mev": 1.3242924778092426, "angle_at_12ps_deg": 1.386077268343316, "t90_z_bracket_mm": [0.043784285886582744, 0.044468050880290634]}, {"case_id": 9, "sign": -1, "event": "radial_boundary", "selected": true, "time_monotonic": true, "finite": true, "end_time_ps": 231.65267842938007, "end_energy_mev": 2.9959603059052258, "end_angle_deg": 99.48635417804113, "endpoint_error_mev": 1.184385922670117e-12, "work_error_mev": 2.984279490192421e-13, "t90_bracket_ps": [12.71062118553147, 12.739769335779254], "t60_bracket_ps": [28.36307039663399, 28.61307039663399], "delay_bracket_ps": [15.623301060854736, 15.90244921110252], "delay_midpoint_ps": 15.762875135978629, "max_event_bracket_ps": 0.25, "energy_at_12ps_mev": 1.309444935674063, "angle_at_12ps_deg": 2.068225893565995, "t90_z_bracket_mm": [1.2923300267554096, 1.2929894532935255]}, {"case_id": 213, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 126.8676128155373, "end_energy_mev": 2.9988620047406567, "end_angle_deg": 17.857510562860103, "endpoint_error_mev": 2.6223467841646197e-12, "work_error_mev": 4.871658632055187e-13, "t90_bracket_ps": [13.029449983557745, 13.05985722020931], "t60_bracket_ps": null, "delay_bracket_ps": null, "delay_midpoint_ps": null, "max_event_bracket_ps": 0.030407236651564418, "energy_at_12ps_mev": 0.853845907337365, "angle_at_12ps_deg": 11.100798298026506, "t90_z_bracket_mm": [0.04365979692534002, 0.044337162292024536]}, {"case_id": 229, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 130.5781334830019, "end_energy_mev": 2.998862004740676, "end_angle_deg": 33.64475183734908, "endpoint_error_mev": 2.6645352591003757e-12, "work_error_mev": 3.9968028886505635e-13, "t90_bracket_ps": [12.739972293791494, 12.769116780047378], "t60_bracket_ps": [27.17936699792378, 27.306103857714064], "delay_bracket_ps": [14.410250217876401, 14.56613156392257], "delay_midpoint_ps": 14.488190890899485, "max_event_bracket_ps": 0.12673685979028448, "energy_at_12ps_mev": 1.2538488756854451, "angle_at_12ps_deg": 3.998076790123567, "t90_z_bracket_mm": [0.04327265729330626, 0.04393073118756059]}, {"case_id": 230, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 155.85475929035368, "end_energy_mev": 2.999628145065466, "end_angle_deg": 22.715271198345093, "endpoint_error_mev": 3.979039320256561e-12, "work_error_mev": 3.694822225952521e-13, "t90_bracket_ps": [44.410454540409226, 44.5140878887344], "t60_bracket_ps": null, "delay_bracket_ps": null, "delay_midpoint_ps": null, "max_event_bracket_ps": 0.10363334832517523, "energy_at_12ps_mev": 0.0015844705621461334, "angle_at_12ps_deg": 13.61366180852195, "t90_z_bracket_mm": [0.1434108224040602, 0.14566588688701354]}, {"case_id": 238, "sign": 1, "event": "upper_electrode", "selected": false, "time_monotonic": true, "finite": true, "end_time_ps": 97.15082680163256, "end_energy_mev": 2.995960305904947, "end_angle_deg": 9.839066090469002, "endpoint_error_mev": 2.382094521635736e-12, "work_error_mev": 3.135269821541442e-13, "t90_bracket_ps": [44.43198904694188, 44.53546778442383], "t60_bracket_ps": null, "delay_bracket_ps": null, "delay_midpoint_ps": null, "max_event_bracket_ps": 0.10347873748195013, "energy_at_12ps_mev": 0.0015805697603215284, "angle_at_12ps_deg": 13.615651692897151, "t90_z_bracket_mm": [1.3922409058330807, 1.39449017251928]}], "limitations": ["Saved trajectories were selected by the original solver, not a representative ensemble.", "Threshold brackets measure retained sampling resolution, not integration error or experimental uncertainty.", "12 ps values use interpolation of saved data only; no new integration.", "Prescribed static 3 MV Ez and Btheta, Er=0, plane absorbing electrodes; experimental accessibility unresolved.", "Timing separation is conditional; it neither establishes field origin nor repairs PIC energy/geometry gates."]}
+map # 实验约束到计算输入的映射
+
+适用文献：Klir等，Phys. Rev. Lett. 136,145101(2026)，DOI 10.1103/qdgp-tydj。原PDF、文本及Crossref信息的SHA256见INPUT_SOURCES.json。本文行号针对klir2026.txt；PDF页码145101-1至7。下列推断不是新增实验测量。
+
+|输入或观测|原文位置|实验约束及证据类型|旧计算使用值或缺口|下一检验决定|
+|---|---|---|---|---|
+|锥电极和轴孔|145101-2，Experimental setup；文本88–100|装置描述：锥角60°，轴孔直径1 mm；A-K间隙1.5–3.3 mm|PIC 1×1×2.5 mm笛卡尔盒，无实体锥；轴向周期模型无电极损失|几何不能由周期端面替代。有限导体代理采用半角30°并显式说明解释；电极外半径未知，须敏感性控制。|
+|可重复高能状态|145101-2，139–144|CH2直径≤40μm；MAIZE 2.1–2.8 mm、XP 2.0–2.5 mm；最高3.3 MeV对应30μm纤维|参考间隙2.5 mm可与两装置范围相交；不能以调节局域状态拟合3.3 MeV|固定参考2.5 mm；2.1、2.8 mm只可作为未拟合条件或声明几何变化，不冒充独立实验验证。|
+|电流|145101-3至4；图3和质子飞行时间段|图3硬X射线时约250 kA；发射时电流由时序推断，非局部电流剖面测量|260 kA高斯电流，a=150μm；轨道300 kA、a=30μm为论文讨论假设|保留总电流来源；局域载流半径、径向分量及回流路径未测。|
+|相对极性|145101-4 Discussion；402–430|传统正离子向阴极；原文讨论常规电流及径向电流中断|静态轨道sign=+为I与Ez同向，sign=−为反向；28条径向见证只在反向子集|没有瞬态反向局域Ez的测量；该见证不能直接反驳实验条件下传统机制。|
+|返回电流|145101-2图1、文本107–108；145101-5 Radiography|存在return-current posts；个别post替换为待诊断爆炸丝|PIC无回流杆/电极/驱动回路；给定B采用无限柱外1/r|回流几何、阻抗、分配及时序不足以唯一重建；孤立柱释放初始磁能不等于实验中断。|
+|局域密度、温度、电离态|全文setup/results未给加速瞬间ne、Te及CH2局域质量分数|未知，发光成像不足以确定局域电子库存及电荷亏损|ne=1e24 m−3、Te=100 eV、Ti=10 eV，H+、C6+、中性高斯柱为条件初态|不能当测量。Debye≈0.0743μm、skin≈5.31μm与31.25μm网格之差仍阻断场精度判断。|
+|原始线质量|145101-4；388–391|30μm CH2纤维7μg/cm=7e−7 kg/m，原始库存|旧高斯柱≈2.1e−10 kg/m，只约原始线质量3e−4|须说明发射区保留质量、碎裂及电极等离子体贡献，不能当全纤维复现。|
+|局域轴向电势|145101-4；366–384|3 MeV离子能量对应约3 MV加速电压，是推断；V≈−L dI/dt≈3MV为候选解释；远端B-dot有1.5GHz频谱|静态轨道直接指定3MV及剖面；没有实验局域Ez(z,r,t)或反向电势|约3MV不是独立测得的局域边界电压，不能用它作为待解释能谱的独立输入证明机制。|
+|外部供能|同上；2018引用Klir等NJP20,053064第4节，literature/4653...txt 323–460|电感储能释放及间隙二极管假说；2018是不同GIT-12装置、氘等离子体和30MV，不能迁移为2026局部电路测量|旧PIC初始场能约21.22J，外加100keV/电子冲量约0.06481J；完整残差未闭合|仅按实际初态与外部冲量记账；缺L、回路电压及供能时序时保留条件域。|
+|源空间/时间|145101-3，deflectometry与TOF段|高能虚源约210μm直径、270μm高、脉宽<1ns，为诊断推断|R=105μm球、a=150μm高斯半径以及12ps覆盖分别为选择的参考域，不是同等源诊断|比较必须使用探测器接受度、虚源重建和发射持续时间，不能以初始几何或首边界时间代替。|
+
+## 当前比较选择与适用范围
+
+本映射承接review_d04c77dd7df797146564429d及已revise的03e752a12c2440dab83c037521612c98：保留显式电功、完整能量预算和匹配物理窗；不重复旧dt或边界资格，不自动降为1D。preserved_initial_energy_audit的原阈值1e−6J已由exp_39f094ed60ba585efc0646ce的2.77556e−17J达到。exp_8ba5065bcd75e21c1de97901逐物种t=0核对差3.46945e−17J；未找到初始能漏记。原始t=0 reduced首行为脉冲前，2fs行不能替代t=0。完整系统残差保持。API拒绝同方向步骤完结绑定后，以inconclusive关闭分配，不能把规划状态当科学接受。
+
+三个可行路线的比较：
+
+1. 有限间隙加载PIC：与原目标最接近，但在旧网格上更换电极不能解决电子尺度和完整残差；局部电路/库存未知。短启动不足以回答场生成。仍保留为后续直接检验，不能认定物理不可行。
+2. 具体缺陷修复：初始能和末态原生/reduced能已经核对，尚未定位能解释完整加载残差的具体缺陷；当前无依据盲改后端。
+3. 有限电极静电源需求：用已报告几何检验此前孤立球Q需求的适用性，可能改变下一步是优先约束源电荷还是边界/位置。采用轴对称导体边界元及独立接地平面像电荷控制。它是冻结正电荷分布的条件静电快照，不模拟中断、电子补充、粒子电功或实验复现；无可归因的动态增能，不新增机制资格。
+
+选择3作为有界源比较，计入原3000秒桥接累计分配。两电极等势接地是只计算诱导势修正的条件，不代表实验两端电压相等；真实驱动场须单独叠加并被测量。源净电荷38.5533nC由孤立R=105μm、表面3.3MV需求指定，不是实验测量。球形源、电极半角解释、外径和源位置全部显式敏感性控制。若变化超过10%且数值误差≤1%，优先保留有限几何预算；若低于10%，仅支持所测静电域的局部近似；误差超标保留未识别，不重开旧PIC。
+
+bibliography {
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T18:01:28Z",
+    "timestamp": 1790877688603,
+    "version": "4.1.0"
+  },
+  "reference-count": 46,
+  "publisher": "American Physical Society (APS)",
+  "issue": "14",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            7
+          ]
+        ],
+        "date-time": "2026-04-07T00:00:00Z",
+        "timestamp": 1775520000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001824",
+      "name": "Grantová Agentura České Republiky",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "23-04679S"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "23-04679S"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001824",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-SC0020239"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-SC0020239"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004148"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004148"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    
+png [('transport_axial_ledger.png', 148373), ('transport_comparison.png', 146555), ('retained_work_history.png', 120054), ('transport_baseline_ledger.png', 152099), ('transport_radial_fields.png', 110931), ('transport_baseline_work_error.png', 61050), ('transport_radial_ledger.png', 152633), ('orbit_timing.png', 224625), ('transport_baseline_fields.png', 103020), ('transport_radial_work_error.png', 63163), ('transport_axial_fields.png', 100776), ('electrode_comparison.png', 213299), ('transport_axial_work_error.png', 61549)]
+
+Full console and rotated archives: tool_logs/b651cca2d8384db29cb2e1c819057d83/

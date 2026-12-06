@@ -1,0 +1,380 @@
+{"id": "exp_3dbd0cf66e1151152a43014c", "status": "succeeded", "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3dbd0cf66e1151152a43014c/workspace", "outputs": ["diagnostic_result.json", "particle_work.json", "pilot_raw.tar.gz", "requested_inputs", "used_inputs"], "execution": {"wall_seconds": 90.6471766740433, "returncode": 0, "timed_out": false}, "error": null}
+diagnostic_result.json {
+  "checks": {
+    "completed": true,
+    "scientific_evidence_eligible": false,
+    "finite_reduced": true
+  },
+  "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+  "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+  "plan_ref": "xpinch_boundary_gate",
+  "backend": {
+    "omp_num_threads": "4",
+    "geometry": "3D Cartesian",
+    "scheme": "explicit Yee"
+  },
+  "initialization_seconds": 0.1773411319591105,
+  "stepping_seconds": 85.62916959403083,
+  "evolve_seconds": 85.80651072598994,
+  "actual_steps": 2000,
+  "actual_end_ns": 0.0040000000000002004,
+  "realized_dt_s": 2.0000000000001934e-15,
+  "steps_per_second": 23.35652686440882,
+  "assumptions": {
+    "Te_eV": 100.0,
+    "Ti_eV": 10.0,
+    "ne_m3": 1e+24,
+    "a_m": 0.00015,
+    "current_A": 260000.0,
+    "drift_m_s": -22957815.609233007,
+    "boundary_model": "axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted",
+    "initial_state": "neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted"
+  },
+  "scales": {
+    "dx_m": 3.125e-05,
+    "cfl": 0.03323236921484536,
+    "omega_pe_dt": 0.1128292045468191,
+    "debye_m": 7.433941994700463e-08,
+    "debye_over_dx": 0.002378861438304148,
+    "skin_m": 5.314093265198896e-06,
+    "skin_over_dx": 0.1700509844863647,
+    "B_at_a_T": 219.1351271798585,
+    "omega_ce_dt_at_a": 0.07708384924447849,
+    "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+  },
+  "raw_files": {
+    "raw/reduced/field_energy.txt": 177044,
+    "raw/reduced/particle_energy.txt": 387238,
+    "raw/reduced/poynting.txt": 559551,
+    "raw/reduced/number.txt": 387298,
+    "raw/fields/fields/openpmd_002000.h5": 7260438,
+    "raw/fields/fields/paraview.pmd": 16,
+    "raw/fields/fields/openpmd_000000.h5": 7260438,
+    "raw/particles/particles/openpmd_002000.h5": 14753263,
+    "raw/particles/particles/paraview.pmd": 16,
+    "raw/particles/particles/openpmd_000000.h5": 18947567
+  },
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.274263177344253,
+  "initial_particle_j": 0.04693373987968696,
+  "final_total_j": 8.95918499108012,
+  "absorbed_energy_j": 0.12504823013734498,
+  "absorbed_count": 55983,
+  "absorbed_by_species_face_j": [
+    [
+      0.03134360478630163,
+      0.031235808911809538,
+      0.0,
+      0.031257453288001454,
+      0.031211363151232362,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      14025,
+      13955,
+      0,
+      14026,
+      13977,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.64576423578645,
+  "energy_closure_error_j": -0.5442657203403378,
+  "energy_relative_residual": -0.025583293569478187,
+  "tracked_particles": 256,
+  "work_max_abs_error_mev": 6.19534036635329e-05,
+  "work_relative_l1_error": 0.00024554728481408924,
+  "diagnostic_seconds": 48.72713902912801,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)",
+  "requested_steps": 2000,
+  "reduced_headers": {
+    "field_energy.txt": "#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)",
+    "particle_energy.txt": "#[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)",
+    "poynting.txt": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)",
+    "number.txt": "#[0]step() [1]time(s) [2]total_macroparticles() [3]electrons_macroparticles() [4]hydrogen_macroparticles() [5]carbon_macroparticles() [6]total_weight() [7]electrons_weight() [8]hydrogen_weight() [9]carbon_weight()"
+  },
+  "output_archive_bytes": 22407481,
+  "wall_seconds": 90.30751898698509
+}
+
+diagnostic_repair_summary.json {
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.274263177344253,
+  "initial_particle_j": 0.04693373987968696,
+  "final_total_j": 8.95918499108012,
+  "absorbed_energy_j": 0.12504823013734498,
+  "absorbed_count": 55983,
+  "absorbed_by_species_face_j": [
+    [
+      0.03134360478630163,
+      0.031235808911809538,
+      0.0,
+      0.031257453288001454,
+      0.031211363151232362,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      14025,
+      13955,
+      0,
+      14026,
+      13977,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.64576423578645,
+  "energy_closure_error_j": -0.5442657203403378,
+  "energy_relative_residual": -0.025583293569478187,
+  "tracked_particles": 256,
+  "work_max_abs_error_mev": 6.19534036635329e-05,
+  "work_relative_l1_error": 0.00024554728481408924,
+  "diagnostic_seconds": 48.72713902912801,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+}
+{"id": "exp_fa2a97257012090ddaf3cad5", "status": "succeeded", "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_fa2a97257012090ddaf3cad5/workspace", "outputs": ["boundary_comparison.json"], "execution": {"wall_seconds": 1.3105954939965159, "returncode": 0, "timed_out": false}, "error": null}
+boundary_comparison.json {
+  "source_experiments": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_3dbd0cf66e1151152a43014c"
+  ],
+  "common_ids": 256,
+  "cases": {
+    "exp_f402cacde1e9e0b97439e4c2": {
+      "initial_total_j": 21.274263177344253,
+      "actual_end_ns": 0.0040000000000002004,
+      "final_total_j": 8.590543274779419,
+      "absorbed_energy_j": 0.5955976759949365,
+      "poynting_out_j": 11.745834933625632,
+      "energy_residual_j": -0.3422872929442633,
+      "energy_relative_residual": -0.016089266645379175,
+      "work_relative_l1_error": 0.002466958931305915,
+      "poynting_by_face_j": [
+        2.51500059545154,
+        2.44352112239055,
+        0.859538690852797,
+        2.52341373726185,
+        2.41981064642204,
+        0.984550141246855
+      ],
+      "final_species_kinetic_j": [
+        1.25656462780708,
+        0.124057759081461,
+        0.304925609375644
+      ],
+      "initial_reduced_species_number": [
+        176713796952118.0,
+        44178449238029.6,
+        22089224619014.8
+      ],
+      "final_species_number": [
+        170105565289769.0,
+        43797912301108.7,
+        22089224619014.8
+      ],
+      "absorbed_by_species_face_j": [
+        [
+          0.07687464734972364,
+          0.07656674971653513,
+          0.12198456763557423,
+          0.07718783813846343,
+          0.0795071577427989,
+          0.11551342865246922
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04796328675937197
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "tracked_abs_work_j": {
+        "wr_j": 5.015457080994911e-08,
+        "wphi_j": 3.3693023420146233e-10,
+        "wz_j": 8.135000471301408e-08
+      }
+    },
+    "exp_3dbd0cf66e1151152a43014c": {
+      "initial_total_j": 21.274263177344253,
+      "actual_end_ns": 0.0040000000000002004,
+      "final_total_j": 8.95918499108012,
+      "absorbed_energy_j": 0.12504823013734498,
+      "poynting_out_j": 11.64576423578645,
+      "energy_residual_j": -0.5442657203403378,
+      "energy_relative_residual": -0.025583293569478187,
+      "work_relative_l1_error": 0.00024554728481408924,
+      "poynting_by_face_j": [
+        2.96251893867439,
+        2.87786577894577,
+        -0.399774070535769,
+        2.96553039459785,
+        2.83984912356844,
+        0.399774070535769
+      ],
+      "final_species_kinetic_j": [
+        0.759479390804371,
+        0.0984638967004456,
+        0.148289990018859
+      ],
+      "initial_reduced_species_number": [
+        176713796952118.0,
+        44178449238029.6,
+        22089224619014.8
+      ],
+      "final_species_number": [
+        174711270223029.0,
+        44178449238029.6,
+        22089224619014.8
+      ],
+      "absorbed_by_species_face_j": [
+        [
+          0.03134360478630163,
+          0.031235808911809538,
+          0.0,
+          0.031257453288001454,
+          0.031211363151232362,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "tracked_abs_work_j": {
+        "wr_j": 1.93075366880877e-08,
+        "wphi_j": 2.387225617998679e-11,
+        "wz_j": 1.0606630900872652e-07
+      }
+    }
+  },
+  "work_comparison": {
+    "wr_j": {
+      "weighted_l1_difference_j": 3.655556263061866e-08,
+      "relative_l1_difference": 0.7288580490328346
+    },
+    "wphi_j": {
+      "weighted_l1_difference_j": 3.2266878807217526e-10,
+      "relative_l1_difference": 0.957672406089981
+    },
+    "wz_j": {
+      "weighted_l1_difference_j": 2.4716323987380114e-08,
+      "relative_l1_difference": 0.3038269521258686
+    },
+    "final_k_j": {
+      "weighted_l1_difference_j": 2.6814410856338954e-08,
+      "relative_l1_difference": 0.20297079443921684
+    }
+  },
+  "dominant_abs_work_components": [
+    "wz_j",
+    "wz_j"
+  ],
+  "boundary_sensitive": true,
+  "axial_periodic_net_poynting_j": 0.0,
+  "initial_total_relative_difference": 0.0,
+  "limitations": [
+    "周期回路是端面耗尽敏感性代理，不是实验电极或有补充的实验电路。",
+    "同身份跟踪样本并非完整逃逸谱；绝对电功L1主分量不代表净因果供能。",
+    "电子空间尺度欠解析；能量账本误差和初始化映射均未解决。"
+  ]
+}
+{"id": "exp_eb13a686e6136938ba7fd760", "status": "running", "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace", "outputs": ["diagnostic_result.json", "diagnostic_repair_summary.json", "particle_work.json", "boundary_history.json", "pilot_raw.tar.gz", "requested_inputs", "used_inputs"], "execution": {"wall_seconds": null, "returncode": null, "timed_out": null}, "error": null}

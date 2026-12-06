@@ -1,0 +1,64 @@
+Exit code: 0
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+successor or pivot. Replan on a contested change of scientific direction with the Director.
+When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
+result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
+Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+the schema describes an optional theory_candidate with scope, discriminatory predictions,
+falsifiers and evidence references. Never self-certify novelty or scientific truth.
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+(necessary geometry/physics/inference), without prescribing a solver or literature list.
+Direct tests declare model_features; a validated reduction cites its independently supported
+claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+(propose the direct test and its controls in one batch if useful). A pilot uses pilot_for
+and bridge_test, retains necessary model_features, runs at stage=exploration within its
+build_boundary.py:12:s=s.replace("'advice_ref':'114ee6886ee14e489b61cc7878fb0403'","'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f'")
+xpinch_dt_probe.py:13:r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'114ee6886ee14e489b61cc7878fb0403','plan_ref':'note_45023e1add00ea9f485e7880'}
+NEXT_DISCRIMINATOR.md:25:3. **身份明确的新约束来源**：原论文参考文献33，`https://link.aps.org/supplemental/10.1103/qdgp-tydj`，原文承诺含全部低质量纤维shot参数和合成质子照相轨迹。现有literature目录仅2018 NJP论文，未见该补充材料。可改变决定的是有无对局域Ez相对电流极性、电子回流或加速段时序的直接约束：有则约束反向见证可达性，无则保留未知。固定版本、逐页引用、与主文和已保存源身份核对；未提供参数不能用默认零补齐。响应窗口为硬X射线脉冲/发射时240–300kA附近，所需局域轴向电势不确定度应小于候选3MV的符号/幅度区分；本文没有这样的已知误差界，不能预言检索成功。完整成本准备200、检索300、来源核对300、映射400、审查500、保留200=1900秒。可先定位实际材料，不能凭标题假定它含局域测量。
+xpinch_diagnostic.py:13:r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'114ee6886ee14e489b61cc7878fb0403','plan_ref':'note_45023e1add00ea9f485e7880'}
+verify_retained_timing.py:36:Path('timing_verification.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+lab.py:35:    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+
+Full console and rotated archives: tool_logs/319e2f0339a64e388be8d6281a1328af/

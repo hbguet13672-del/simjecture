@@ -1,0 +1,52 @@
+{
+  "source_experiment": "exp_f96f105d9f0eed20b0f5f3ad",
+  "advice_ref": "493fad68d4274451b4cc4fbbd0da94c9",
+  "actual_end_ns": 0.0040000000000002004,
+  "actual_steps": 2000,
+  "finite": true,
+  "closure_residual_j": -0.564737161868397,
+  "hydrogen_gain_j": 0.09835727901303816,
+  "abs_residual_over_hydrogen_gain": 5.741691591463565,
+  "weighted_work_l1_relative_error": 0.010786310360909457,
+  "sample_estimated_work_components_j": [
+    0.09658026565047993,
+    3.27089582622432e-05,
+    0.0013128245505035039
+  ],
+  "sample_estimated_delta_k_j": 0.09829588094196912,
+  "sample_estimated_work_error_j": -0.0003700817827234302,
+  "sample_weight_relative_error": 0.015636855726106846,
+  "sample_radius_relative_error": 0.011772887657900744,
+  "effective_sample_n": 382.8371590127422,
+  "flux_faces_j": {
+    "xlo": 2.96172680716564,
+    "ylo": 2.84829519528314,
+    "zlo": -0.399774070535756,
+    "xhi": 2.96736448964536,
+    "yhi": 2.84790630216417,
+    "zhi": 0.399774070535756
+  },
+  "periodic_z_net_flux_j": 0.0,
+  "export_field_integrals": [
+    {
+      "step": 0,
+      "exported_cell_center_energy_j": 21.18752011790121,
+      "native_yee_energy_j": 21.2273294518482,
+      "export_minus_native_j": -0.03980933394698738
+    },
+    {
+      "step": 2000,
+      "exported_cell_center_energy_j": 7.889208352787756,
+      "native_yee_energy_j": 7.95295171355645,
+      "export_minus_native_j": -0.06374336076869369
+    }
+  ],
+  "field_integral_limitation": "openPMD fields are already cell-centered: no duplicated nodal planes. Squaring exported interpolation is not the native staggered Yee energy. Native initial physical-volume integration from repaired_hooks uses half weights on nodal boundary planes; no final staggered arrays were retained, so final nodal re-integration is unavailable in this receipt. Export-native difference is not electrode work.",
+  "wall_seconds": 88.14406165998662,
+  "stepping_seconds": 83.46331609698245,
+  "long_pair_linear_stepping_seconds": 12519.497414547368,
+  "qualification": "diagnostic exploration; no subtraction of pure-field residual and no mechanism attribution"
+}
+
+progress []
+budget {"supported": true, "operating_limits": {"worker_action_limit": null, "worker_checkpoint_seconds": null, "review_seconds": null, "helper_workers": null}, "can_extend": true, "deadline": 1796475837.5416996, "compute_deadline": 1796474937.5416996, "remaining_seconds": 20647.980335235596, "total_seconds": 28800.0, "original_deadline": 1796475837.5416996, "revision": 0, "extensions": [], "requests": [], "experiment_limits": [], "scope": "Extra campaign time does not change individual experiment limits or evidence rules."}

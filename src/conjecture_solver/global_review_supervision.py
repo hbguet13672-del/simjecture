@@ -131,7 +131,13 @@ class GlobalReviewSupervision:
             return False
         period = state["config"]["interval_seconds"]
         slot = max(0, int((now - state["origin"]) // period))
-        if slot <= state["last_slot"]:
+        retry = state.get("stale_retry") or {}
+        retrying = (
+            retry.get("slot") == slot
+            and retry.get("policy_revision") == state["policy_revision"]
+            and now >= retry.get("after", float("inf"))
+        )
+        if slot <= state["last_slot"] and not retrying:
             return False
         directory = self.directory / f"global-review-{slot:05d}-{uuid.uuid4().hex[:8]}"
         directory.mkdir()
@@ -144,6 +150,7 @@ class GlobalReviewSupervision:
                 0, slot - current["last_slot"] - 1
             )
             current["last_slot"] = slot
+            current.pop("stale_retry", None)
             current["pending"] = dict(
                 directory=str(directory),
                 slot=slot,
@@ -274,6 +281,7 @@ class GlobalReviewSupervision:
             state = review.read(review.folder(self.service) / "state.json")
             state.pop("pending", None)
             state.pop("last_error", None)
+            state.pop("stale_retry", None)
             state["last_review_at"] = time.time()
             # Fixed slots already consumed; a slow reviewer never shifts the origin.
             elapsed_slot = max(
@@ -307,6 +315,26 @@ class GlobalReviewSupervision:
                 0, elapsed - state["last_slot"]
             )
             state["last_slot"] = max(state["last_slot"], elapsed)
+            if (
+                pending
+                and message in {
+                    "Research structure changed during global review; stale decision",
+                    "Cited evidence changed during global review",
+                }
+                and state.get("config", {}).get("enabled")
+                and state["policy_revision"] == pending["body"]["policy_revision"]
+                and elapsed == pending["body"]["schedule_slot"]
+            ):
+                # Never apply a stale plan. Retry with a fresh frozen packet at
+                # most twice in this fixed hourly slot, without stopping work.
+                retries = state.setdefault("stale_retry_counts", {})
+                count = retries.get(str(elapsed), 0)
+                if count < 2:
+                    retries[str(elapsed)] = count + 1
+                    state["stale_retry"] = dict(
+                        slot=elapsed, policy_revision=state["policy_revision"],
+                        after=time.time() + 30, attempt=count + 1,
+                    )
             put(review.folder(self.service) / "state.json", state)
         if pending:
             put(pending["directory"] / "error.json", dict(error=message, at=time.time()))

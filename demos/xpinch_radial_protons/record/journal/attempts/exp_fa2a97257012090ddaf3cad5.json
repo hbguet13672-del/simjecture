@@ -1,0 +1,56 @@
+{
+  "id": "exp_fa2a97257012090ddaf3cad5",
+  "created_at": 1796452895.1096113,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "compare_boundary.py",
+  "inputs": {
+    "compare_boundary.py": "9eedc03dd78b9ed3ffa6bc7208d1b6c85e1a214c91815a19562787dcc98dbcf2",
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/pilot_raw.tar.gz": "959c6da3a7ac9e992663dcd99c2dcd792b8dfcf7134cc3a5bd73ee630bf50476",
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/diagnostic_result.json": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/particle_work.json": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/pilot_raw.tar.gz": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "65e94d87b68b0337440eef3a9d0276690fba2cccc3b81bc9edc6d8c6e1679316",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "measured_wall_seconds": 1.3105954939965159,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "boundary_comparison.json": {
+      "sha256": "0396724a60bef21666071e921fb71de0817166c1a18de13e0a3d5ae178972cb6",
+      "reported_values": {
+        "common_ids": 256,
+        "cases.exp_f402cacde1e9e0b97439e4c2.initial_total_j": 21.274263177344253,
+        "cases.exp_f402cacde1e9e0b97439e4c2.actual_end_ns": 0.0040000000000002004,
+        "cases.exp_f402cacde1e9e0b97439e4c2.final_total_j": 8.590543274779419,
+        "cases.exp_f402cacde1e9e0b97439e4c2.absorbed_energy_j": 0.5955976759949365,
+        "cases.exp_f402cacde1e9e0b97439e4c2.poynting_out_j": 11.745834933625632,
+        "cases.exp_f402cacde1e9e0b97439e4c2.energy_residual_j": -0.3422872929442633,
+        "cases.exp_f402cacde1e9e0b97439e4c2.energy_relative_residual": -0.016089266645379175,
+        "cases.exp_f402cacde1e9e0b97439e4c2.work_relative_l1_error": 0.002466958931305915,
+        "cases.exp_f402cacde1e9e0b97439e4c2.tracked_abs_work_j.wr_j": 5.015457080994911e-08,
+        "cases.exp_f402cacde1e9e0b97439e4c2.tracked_abs_work_j.wphi_j": 3.3693023420146233e-10,
+        "cases.exp_f402cacde1e9e0b97439e4c2.tracked_abs_work_j.wz_j": 8.135000471301408e-08
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "ee3903c4af58b5607432d8585b91d99b38f8be8f7d06dab1a0415751acb76049"
+}

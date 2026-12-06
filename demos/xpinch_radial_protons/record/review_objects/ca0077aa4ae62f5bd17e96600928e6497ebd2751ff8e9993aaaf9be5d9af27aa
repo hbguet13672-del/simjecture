@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_fc58e3b8c0fa435491ec2cd334f28c00", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": ".", "max_bytes": 12000}

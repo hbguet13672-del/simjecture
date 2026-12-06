@@ -1,0 +1,171 @@
+{
+  "id": "exp_4577c69fa9fab933ab710e11",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796484183.2700858,
+  "timeout": 1637.5280439853668,
+  "requested_timeout": 20,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_5f6047e44c57ca94f10e13b5",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "audit_retained_corrections.py",
+    "args": [],
+    "inputs": {
+      "audit_retained_corrections.py": "987421ae0de0840cc552e3242618013091b2659fb2fdaae5301ac4f5750a783d",
+      "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+      "fixed_voltage_findings.json": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+      "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+      "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+      "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+      "shared_formula_control.json": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+      "finite_gap_gate.json": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+      "RESULTS.md": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "retained_corrections.json",
+    "RETAINED_CORRECTIONS.md"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "max_stored_partition_error_mev": [
+      "retained_corrections.json",
+      "max_stored_partition_error_mev"
+    ],
+    "qualified_selfgenerated_detector_bridge": [
+      "retained_corrections.json",
+      "qualified_selfgenerated_detector_bridge"
+    ],
+    "zero_e_lower_aperture_count": [
+      "retained_corrections.json",
+      "zero_e_lower_aperture_count"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_08f42c5c32a84303282630bb",
+  "research_direction": "retained_scope_correction",
+  "pid": 710826,
+  "worker_identity": {
+    "pid": 710826,
+    "starttime": "38465626",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_4577c69fa9fab933ab710e11"
+    ],
+    "launched_at": "2026-12-05T15:23:03.528303+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796484183.5283995,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 879720,
+    "retained_workspace_bytes": 451993,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.25352445896714926,
+    "workspace_bytes": 451993,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "RESULTS.md": {
+      "sha256": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978",
+      "bytes": 57014
+    },
+    "RETAINED_CORRECTIONS.md": {
+      "sha256": "38b189825636d5abad6aee9c7041959c7cdf0d868ca34ab822a026895791cf76",
+      "bytes": 3796
+    },
+    "analyze_fixed_voltage.py": {
+      "sha256": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+      "bytes": 6047
+    },
+    "audit_retained_corrections.py": {
+      "sha256": "987421ae0de0840cc552e3242618013091b2659fb2fdaae5301ac4f5750a783d",
+      "bytes": 7534
+    },
+    "constraint_control.json": {
+      "sha256": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+      "bytes": 33617
+    },
+    "data_audit.json": {
+      "sha256": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "bytes": 83573
+    },
+    "finite_gap_gate.json": {
+      "sha256": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+      "bytes": 10511
+    },
+    "fixed_voltage_findings.json": {
+      "sha256": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+      "bytes": 5713
+    },
+    "retained_corrections.json": {
+      "sha256": "62600420014d6a3f0ad1559b02d73cc2b31e32073323d1f4fac3c228ab804350",
+      "bytes": 20470
+    },
+    "shared_formula_control.json": {
+      "sha256": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+      "bytes": 5981
+    },
+    "voltage_inputs/voltage_controls.json": {
+      "sha256": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+      "bytes": 35407
+    },
+    "voltage_inputs/voltage_traces.npz": {
+      "sha256": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+      "bytes": 182330
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796484183.8143024
+}

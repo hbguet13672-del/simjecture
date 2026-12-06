@@ -1,0 +1,78 @@
+{
+  "remaining_seconds": 22378.305109262466,
+  "experiment": {
+    "id": "exp_eb13a686e6136938ba7fd760",
+    "status": "running",
+    "execution": {
+      "wall_seconds": null,
+      "returncode": null,
+      "timed_out": null
+    },
+    "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace",
+    "execution_heartbeat": {
+      "health": {
+        "available": true,
+        "process_alive": true,
+        "process_count": 2,
+        "cpu_seconds": 969.96,
+        "resident_memory_bytes": 731688960
+      },
+      "elapsed_wall_seconds": 330.25606792100007,
+      "stdout_bytes": 1926,
+      "stderr_bytes": 3274,
+      "workspace_bytes": 209570021,
+      "observed_at": 1796453436.641002
+    },
+    "outputs": [
+      "diagnostic_result.json",
+      "diagnostic_repair_summary.json",
+      "particle_work.json",
+      "boundary_history.json",
+      "pilot_raw.tar.gz",
+      "requested_inputs",
+      "used_inputs"
+    ],
+    "error": null
+  }
+}
+spatial_next_test_note.json {
+  "id": "note_b8cb2c559487ab68bdb563ac",
+  "created_at": 1796453157.9040928,
+  "authority": "worker_note",
+  "statement": "执行审查48e6348d4dc34ce0b60e0543a104da93的revise保留项：exp_eb13a686e6136938ba7fd760已启动64×64×160、2fs×2000步同窗空间与采样耦合控制。源xpinch_boundary.py、boundary_hooks.py，依据exp_3dbd0cf66e1151152a43014c及exp_fa2a97257012090ddaf3cad5。保留密度、CH2真实质量及Maxwell方程，不删除Er。边界已敏感，后续完成能量及三分量电功比较。前一note附加source_files/evidence_refs不受API支持，现将身份记入正文。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}
+boundary_plan_note.json {
+  "id": "note_23cf6fc2918502783ed3c00c",
+  "created_at": 1796452628.3855433,
+  "authority": "worker_note",
+  "statement": "承接9B e8ec38379bcc4373a4429b4ac89670fb revise与0bf8df05de1b49d2b86a349c2618165f：关闭4ps时间控制。轴向周期场/粒子回路与既有全吸收4ps基线作同初态边界对照；只诊断端面耗尽，不宣称周期回路代表实验电极。记录全部六面能流、粒子损失、场和电流历史、Wr/Wphi/Wz，敏感则阻断未经限定长窗归因。先4ps后决定空间加密与长窗。保持原初态、密度及方程。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_9ffac3ed223fd178b6dbf36d",
+    "exp_8bdcc42b38e0eec400df36b5"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "PEC加10%输入场": "无实验和供能依据，不采用",
+    "轴向周期回路": "消除轴向净粒子流失的条件边界对照，几何改变显式保留",
+    "空间细化": "边界比较后在相关场形成窗执行"
+  },
+  "estimated_seconds": 2400.0,
+  "evidence_bindings": {
+    "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74",
+    "exp_9ffac3ed223fd178b6dbf36d": "1b4d26ef629a3c646db9f825dfd952f9b975ea2fc1d2bf1510387c5a3754817a",
+    "exp_8bdcc42b38e0eec400df36b5": "dee4274234bcbb58b9ecea796bca2144cf1c502cbab9589eab83e48ccc160148"
+  }
+}
+input files ['boundary_inputs/exp_3dbd0cf66e1151152a43014c/pilot_raw.tar.gz', 'boundary_inputs/exp_3dbd0cf66e1151152a43014c/diagnostic_result.json', 'boundary_inputs/exp_3dbd0cf66e1151152a43014c/particle_work.json', 'boundary_inputs/exp_f402cacde1e9e0b97439e4c2/pilot_raw.tar.gz', 'boundary_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json', 'boundary_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json']

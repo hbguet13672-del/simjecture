@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_746fc7e58e744771a316df916f317c24", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "fixed_voltage_transport", "source": "fixed_voltage_pair.py", "args": [], "outputs": ["voltage_pair.json", "voltage_traces.npz"], "timeout": 100, "inputs": ["finite_return.py", "axial_cold_start.py", "timing_inputs/axial_table.json", "return_inputs/return_summary.json", "return_inputs/return_traces.npz"], "stage": "exploration", "measurements": {"qualifying_33": ["voltage_pair.json", "qualifying_33"]}, "storage_forecast": {"raw_bytes": 1500000, "temporary_bytes": 1000000, "archive_bytes": 2500000}}

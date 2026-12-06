@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 18, in analyze
+    return self._call('analyze', source=source, args=args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: lab.analyze records exploration with purpose='diagnostic'. Use lab.run with an approved method for claim evidence.

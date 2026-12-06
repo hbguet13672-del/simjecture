@@ -1,0 +1,13 @@
+{
+  "zero_source_charge_max": 0.0,
+  "reverse_charge_relative": 0.0,
+  "center_quadrature_relative_voltage": 3.6307101414964315e-07,
+  "mean_value_relative_voltage": 6.092425767033691e-18,
+  "reference_voltage_ratio_panel_integrated": 0.9567077387829975,
+  "source_sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+  "source_experiments": [
+    "exp_f746809d1673b2a05684a66d",
+    "exp_01bb0dc382f479be95871b57"
+  ],
+  "scope": "Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence."
+}

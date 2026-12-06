@@ -1105,6 +1105,10 @@ def rank(service, state, ranking):
 
 
 def jump_authorization(service, plan, *, stage, identity):
+    from .research_policy import science_first
+
+    if science_first(service):
+        return None
     config = configuration(service)
     if not config or not config.jump.enabled or stage != "evidence" or not plan:
         return None
@@ -1153,6 +1157,10 @@ def admission_guard(
         return
     if len(service._all("experiments")) >= config.max_experiments:
         raise ValueError("Goal exploration experiment budget exhausted")
+    from .research_policy import science_first
+
+    if science_first(service):
+        return  # The actual source, outputs and resource bounds are checked by run().
     if state is None:
         from .scientific_state import Journal
 
@@ -1216,6 +1224,22 @@ def validate_goal_assessment(service, state, assessment):
     if goal is None:
         raise ValueError("Independently assess whether the original scientific goal is answered")
     synthesis = GoalSynthesis.model_validate(goal)
+    from .research_policy import science_first
+
+    if science_first(service):
+        if synthesis.answered:
+            valid = {
+                r["id"] for r in service._all("experiments") if r["status"] == "succeeded"
+            } | {
+                r["id"] for r in service._all("reviews")
+                if r.get("verdict", {}).get("decision") == "approved"
+                and not r.get("superseded_by")
+            }
+            if any(not refs or set(refs) - valid for refs in synthesis.coverage.values()):
+                raise ValueError("Goal coverage must cite actual results or approved claim reviews")
+            if assessment["decision"] != "accept":
+                raise ValueError("An answered goal must have an accepted synthesis")
+        return synthesis
     if synthesis.answered:
         if set(synthesis.coverage) != _leaves(state):
             raise ValueError("A goal answer must cover every current leaf subproblem")
@@ -1264,7 +1288,11 @@ def view(service, state):
     budget = budget_status(service, state)
     due = _reframe_reasons(service, state)
     review = latest_goal_review(state)
-    if not _current(state):
+    from .research_policy import science_first
+
+    if science_first(service):
+        phase = "budget_closeout" if budget["exhausted"] else "deep_exploration"
+    elif not _current(state):
         phase = "macro_decomposition"
     elif budget["exhausted"]:
         phase = "budget_closeout"
@@ -1489,7 +1517,7 @@ class Outcome(TasteModel):
 
 
 class Resolution(TasteModel):
-    metric: Identifier | None = Field(
+    metric: str | None = Field(
         default=None, description="Name the metric when several observables share a unit."
     )
     predicted_difference: Annotated[float, Field(ge=0, allow_inf_nan=False)]
@@ -1522,13 +1550,13 @@ class Direction(TasteModel):
     controls: Annotated[list[Text], Field(min_length=1, max_length=16)]
     estimated_seconds: Positive
     metrics: Annotated[
-        dict[Identifier, Annotated[list[Text], Field(min_length=2, max_length=2)]],
+        dict[str, Annotated[list[str], Field(min_length=2, max_length=2)]],
         Field(
-            max_length=12, description="Optional prospective metric aliases to [output, JSON path]"
+            description="Optional prospective metric names to [output, literal field selector]"
         ),
     ] = Field(default_factory=dict)
-    measurement_definitions: dict[Identifier, MeasurementDefinition] = Field(
-        default_factory=dict, max_length=12
+    measurement_definitions: dict[str, MeasurementDefinition] = Field(
+        default_factory=dict
     )
     predictions: list[Prediction] = Field(
         default_factory=list,
@@ -1644,6 +1672,8 @@ class Select(TasteModel):
         ),
     )
     director_ref: Identifier | None = None
+    memory_refs: list[Identifier] = Field(default_factory=list, max_length=8,
+        description="Reviewed memories actually adopted for this choice; declare before execution")
 
 
 class Reflect(TasteModel):
@@ -1711,7 +1741,7 @@ class Deliver(TasteModel):
     summary: Text = Field(
         description="Investigator interpretation; the host independently computes evidence status"
     )
-    limitations: Annotated[list[Text], Field(min_length=1, max_length=32)]
+    limitations: Annotated[list[Text], Field(max_length=32)]
     open_questions: Annotated[list[Text], Field(max_length=32)]
 
 
@@ -2408,6 +2438,7 @@ def _select(service, state, spec):
             plan=note["id"],
             reason=spec.reason,
             director_ref=node.get("director_ref"),
+            **({"memory_refs": spec.memory_refs} if spec.memory_refs else {}),
             at=now,
             comparison=[
                 {
@@ -2826,6 +2857,10 @@ def _report_state(service, handoff_hash):
 
 
 def _independent_handoffs(service):
+    from .research_policy import science_first
+
+    if science_first(service):
+        return False  # The independent report review also assesses whether the findings suffice.
     return bool(service.manifest.get("free_exploration")) or bool(
         service.manifest.get("director_policy", {}).get("enabled")
     )
@@ -3226,6 +3261,9 @@ def _check_handoff_references(state, spec):
 
 
 def _tree(service, state, revision):
+    from .research_policy import science_first
+
+    streamlined = science_first(service)
     ranking, remaining = _rank(service, state)
     allocation = allocation_projection(service, state)
     by_id = {r["direction"]: r for r in ranking}
@@ -3237,6 +3275,19 @@ def _tree(service, state, revision):
     )
     handoff = state["handoff"]
     pending = state.get("pending", [])
+    standalone = [
+        r for r in service._all("experiments") if not r.get("research_direction")
+    ] if streamlined else []
+    if streamlined:
+        pending = sorted(set(pending) | {
+            r["id"] for r in standalone if r["status"] in {"queued", "running"}
+        })
+        results.extend(dict(
+            kind="exploratory_diagnostic" if r.get("stage") == "exploration"
+            else "intermediate_result",
+            experiment=r["id"], direction="root", status="recorded_result",
+            stage=r.get("stage", "evidence"), outputs=r.get("artifacts", {}),
+        ) for r in standalone if r["status"] == "succeeded")
     interventions = _interventions(service, state)
     unanswered = [m["id"] for m in interventions if m["response"] is None]
     if unanswered and remaining > 0:
@@ -3284,6 +3335,9 @@ def _tree(service, state, revision):
         )
     else:
         phase, reason = "formulate", "Formulate a discriminating direction for the frozen objective"
+    if streamlined and not handoff and not unanswered and remaining > 0:
+        phase = "await_experiment" if pending else "investigate"
+        reason = "Inspect actual results and choose the next useful calculation or analysis"
     from .scientific_state import migrated_steering_ids
 
     maintenance_ids = migrated_steering_ids(service.root)
@@ -3349,6 +3403,13 @@ def _tree(service, state, revision):
         edges=[],
         delivery=None,
     )
+    if streamlined:
+        data["nodes"][0].update(
+            evidence_refs=[r["id"] for r in standalone if r["status"] == "succeeded"],
+            current_experiments=[dict(id=r["id"], status=r["status"])
+                                 for r in standalone if r["id"] in pending],
+        )
+        data["stop_recommended"] = not pending and remaining <= 0
     if free := view(service, state):
         data["free_exploration"] = free
         if proof := service.parallel_proof_status():
@@ -3438,6 +3499,8 @@ def _tree(service, state, revision):
         )
         handoff_hash = digest(handoff)
         report = _report_state(service, handoff_hash)
+        if streamlined and report.get("status") == "accepted" and not pending:
+            data["stop_recommended"] = True
         if free and report.get("goal_assessment"):
             synthesis = report["goal_assessment"]
             free["goal_answered"] = bool(synthesis["answered"] and report["status"] == "accepted")
@@ -3521,6 +3584,7 @@ def exploration_schema():
 def exploration_command(service, action, payload=None, *, key=None, expected_revision=None):
     """Serialize tree updates under the same native study lock as plan and receipt admission."""
     _scope(service)
+    from .research_policy import science_first
     payload = {} if payload is None else payload
     if action in {"schema", "status", "tree"}:
         Empty.model_validate(payload)
@@ -3554,7 +3618,7 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
         _refresh(service, state)
         if action == "checkpoint":
             _refresh_handoff_request(service, state)
-        if state["handoff"] and action not in {
+        if not science_first(service) and state["handoff"] and action not in {
             "checkpoint",
             "deliver",
             "observe",
@@ -3593,6 +3657,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                         "Review must independently verify this experiment and matching claim"
                     )
         elif action == "deliver":
+            from .research_policy import science_first
+
             already_sealed = bool(state["handoff"])
             _refresh_handoff_request(service, state)
             retained_at_cutoff = not already_sealed and bool(state["handoff"])
@@ -3605,7 +3671,9 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                 raise ValueError(
                     "Respond to the pending operator intervention before early handoff"
                 )
-            if state.get("pending"):
+            if state.get("pending") or (science_first(service) and any(
+                r["status"] in {"queued", "running"} for r in service._all("experiments")
+            )):
                 raise ValueError("An experiment is running; await or cancel it before delivering")
             if (
                 not retained_at_cutoff
@@ -3622,7 +3690,8 @@ def exploration_command(service, action, payload=None, *, key=None, expected_rev
                     state, ranking, remaining, director_enabled=_independent_handoffs(service)
                 )
                 _check_handoff_references(state, spec)
-                if remaining > 0 and requirements["pending_review_refs"]:
+                if (remaining > 0 and requirements["pending_review_refs"]
+                        and not science_first(service)):
                     raise ValueError(
                         "Await the pending independent claim review before early handoff"
                     )

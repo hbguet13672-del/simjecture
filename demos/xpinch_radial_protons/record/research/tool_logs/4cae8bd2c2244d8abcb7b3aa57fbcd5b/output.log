@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 53, in note
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for ResearchNote
+evidence_refs
+  Extra inputs are not permitted [type=extra_forbidden, input_value=['exp_03b3dc88db99f322daa...d4df4ce709b911e0129312'], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

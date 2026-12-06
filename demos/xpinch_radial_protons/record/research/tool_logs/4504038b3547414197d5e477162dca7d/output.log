@@ -1,0 +1,23 @@
+<class 'list'>
+[('root', 'root'), ('macro:selfconsistent', 'subproblem'), ('macro:orbit_bounds', 'subproblem'), ('macro:radial_rivals', 'subproblem'), ('macro:axial_reachability', 'subproblem'), ('macro:ledger_validity', 'subproblem'), ('macro:experimental_bridge', 'subproblem'), ('axial_cold_start', 'direction'), ('field_source_bounds', 'direction'), ('finite_electrode_source_budget', 'direction'), ('finite_gap_orbits', 'direction'), ('matched_electron_transport', 'direction'), ('preserved_initial_energy_audit', 'direction'), ('xpinch_3d_pilot', 'direction'), ('xpinch_4ps_control', 'direction'), ('xpinch_boundary_gate', 'direction'), ('xpinch_dt_control', 'direction'), ('xpinch_em', 'direction'), ('xpinch_field_ledger', 'direction')]
+{
+  "direction": "finite_electrode_source_budget",
+  "target": "experimental_bridge",
+  "family": "f9cc20a980d7813cf245d0794a1341613746f9765bbd77a8bc7cb3d45e4b3b87",
+  "scope": {
+    "gap_mm": 2.5,
+    "kind": "conditional_electrostatic_geometry",
+    "radius_um": 105.0,
+    "source_fitted": false
+  },
+  "completed_steps": [],
+  "remaining_seconds": 1100.0,
+  "matched_outcomes": [],
+  "status": "planned",
+  "at": 1796460059.0326915,
+  "action": null,
+  "evidence_refs": [],
+  "next_action": "误差不合格保留未识别，不重开旧PIC。",
+  "authority": "receipt-bound planning decision; never scientific acceptance"
+}
+director_dfaf15883cca1de426e18693

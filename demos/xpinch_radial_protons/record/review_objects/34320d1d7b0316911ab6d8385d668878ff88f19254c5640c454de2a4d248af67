@@ -1,0 +1,236 @@
+Exit code: 0
+96a24b6755", "transport_audit_inputs/radial/initial_particles.h5": "8f513150ab6543b0337630d5816a5a471930bce2454be0f87a59448df2a5bf9d", "transport_audit_inputs/radial/transport_history.json": "b666c548142c1008b8c1eb148546fa896655dfe4c41e873899cd8cc33911388e", "transport_audit_inputs/radial/transport_source_record.json": "8e52fbdd9efbdbc837ff78f5f77954955a2fcf3e8cd96373a64e26742d2c581b", "transport_audit_inputs/radial/diagnostic_repair_summary.json": "d4be90477c3c84a7248bc24bcd1497c0fc783fd67ee68f0e5f1b677b476db26c", "transport_audit_inputs/radial/transport_summary.json": "026ff1fb196c8f4aaa31e3cf38bb33e8519ad72efb2b4f2460e1fc5b74d637ef", "transport_audit_inputs/radial/reduced/particle_energy.txt": "8f5cbd422ed96ac894eee549b98d9d0f40ff685ff273eba5967acc976beb60ed", "transport_audit_inputs/axial/initial_particles.h5": "f5d0cbfe63931f3198fd73f3c8e8fe2181d2cfd7ea1f122f12044bb5c5317044", "transport_audit_inputs/axial/transport_history.json": "6c9909dc8cae205baab393d7c8a0c9929eaa6ec3074ca0961d5aaa7f37b4422e", "transport_audit_inputs/axial/transport_source_record.json": "2c1eb3c78a499c97185e6b6bb2b86f6dbbda51c30ded4c77eca0ced7bd8a28e7", "transport_audit_inputs/axial/diagnostic_repair_summary.json": "f6526f12954a161abd329cc5db768fc2a3f879a35d2636cbe3378433c4935de7", "transport_audit_inputs/axial/transport_summary.json": "efa25c9f26d69ace03e86a974e0e996438dd81de3f463d2163209c2d00d7a120", "transport_audit_inputs/axial/reduced/particle_energy.txt": "8927d8c26b540d61c014d785ff36883235a428c067303845b7c3003c622bd0ea"}, "capability": null, "runtime_sha256": null}, "outputs": ["initial_energy_audit_v2.json", "initial_energy_audit_v2.png"], "commitment": null, "key": "audit-time-label-revise-e05f0aa2", "measurements": {"initial_difference_j": ["initial_energy_audit_v2.json", "max_initial_accounting_difference_j"]}, "stage": "exploration", "method": null, "review_documents": null, "parent_experiment": "exp_d33feb8440ac42eb81845feb", "purpose": "diagnostic", "plan": "note_79c48af8dd530b00c78a020d", "research_direction": "preserved_initial_energy_audit", "pid": 633333, "worker_identity": {"pid": 633333, "starttime": "35976506", "argv": ["/home/lenovo/src/simjecture/.venv/bin/python", "-m", "conjecture_solver.research_service", "--root", "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205", "--execute", "exp_39f094ed60ba585efc0646ce"], "launched_at": "2026-12-05T08:28:12.070762+00:00", "run_directory": null}}
+initial_definition_crosscheck_receipt.json {"id": "exp_8ba5065bcd75e21c1de97901", "status": "queued", "operator_guidance_ids": ["steer_a578c3bd4c374438a1dc37a7f96ade20"], "created_at": 1796459538.344187, "timeout": 15759.197511911392, "requested_timeout": 60, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "execution_deadline": 1796475297.5416996, "workspace_limit_bytes": 4294967296, "global_plan_id": "global_98c21db4969d0382a7770dba", "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces", "binding": {"source": "crosscheck_initial_definitions.py", "args": [], "inputs": {"crosscheck_initial_definitions.py": "16d9f177a93253170d2387c35e0f3ae433567144e5e361981a27274d2f439598", "definition_inputs/initial_energy_audit_v2.json": "4f85c5a34c4ba8980e1b1381331f8cb6bb18a3fd070e72560e920cc6e0abf281", "definition_crosscheck_plan.json": "062e9116980d86ab533d7d8a8d8ab4d275fc99181aea3b1e996667cfe603d7ee", "definition_inputs/4ps/particle_energy.txt": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d", "definition_inputs/4ps/result.json": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38", "definition_inputs/4ps/solver_driver.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5", "definition_inputs/4ps/ledger.json": "809b7c928a7112e77174abd6f7694d512efa18e19c230919367c1ba820e7ac7a", "definition_inputs/4ps/used_inputs": "9e663ec4d12c2134fe89840f7a91ba2cf96f1d841628daee5e83e78223e9ce3a", "definition_inputs/4ps/initial_particles.h5": "061de6b3617fc8e8235e570d300c315f5af283084e9d8f2a63b4b61d9850c520", "transport_audit_inputs/baseline/initial_particles.h5": "493cc611a311c5cbac0ffa5dd9a98f349c6ea9a221c61b86e60f0b3ba8d1f150", "transport_audit_inputs/baseline/diagnostic_repair_summary.json": "2dbff98c8b69a088299a47930fdb3e85705019d06c2a6ae4ba0cc454f50a698a", "transport_audit_inputs/baseline/reduced/particle_energy.txt": "616ceed33e865f3407be7d53c8b1b0c6cc271aeced0806f08bfc1d96a24b6755", "transport_audit_inputs/radial/initial_particles.h5": "8f513150ab6543b0337630d5816a5a471930bce2454be0f87a59448df2a5bf9d", "transport_audit_inputs/radial/diagnostic_repair_summary.json": "d4be90477c3c84a7248bc24bcd1497c0fc783fd67ee68f0e5f1b677b476db26c", "transport_audit_inputs/radial/reduced/particle_energy.txt": "8f5cbd422ed96ac894eee549b98d9d0f40ff685ff273eba5967acc976beb60ed", "transport_audit_inputs/axial/initial_particles.h5": "f5d0cbfe63931f3198fd73f3c8e8fe2181d2cfd7ea1f122f12044bb5c5317044", "transport_audit_inputs/axial/diagnostic_repair_summary.json": "f6526f12954a161abd329cc5db768fc2a3f879a35d2636cbe3378433c4935de7", "transport_audit_inputs/axial/reduced/particle_energy.txt": "8927d8c26b540d61c014d785ff36883235a428c067303845b7c3003c622bd0ea"}, "capability": null, "runtime_sha256": null}, "outputs": ["initial_definition_crosscheck.json", "INITIAL_DEFINITION_CHECK.md"], "commitment": null, "key": "definitions-c3415863-crosscheck-bound-active-plan", "measurements": {"definition_checks_pass": ["initial_definition_crosscheck.json", "all_definition_checks_pass"], "max_species_t0_difference_j": ["initial_definition_crosscheck.json", "max_species_t0_difference_j"]}, "stage": "exploration", "method": null, "review_documents": null, "parent_experiment": "exp_39f094ed60ba585efc0646ce", "purpose": "diagnostic", "plan": "note_79c48af8dd530b00c78a020d", "research_direction": "preserved_initial_energy_audit", "pid": 635849, "worker_identity": {"pid": 635849, "starttime": "36001133", "argv": ["/home/lenovo/src/simjecture/.venv/bin/python", "-m", "conjecture_solver.research_service", "--root", "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205", "--execute", "exp_8ba5065bcd75e21c1de97901"], "launched_at": "2026-12-05T08:32:18.347792+00:00", "run_directory": null}}
+initial_audit_selected.json {"schema_version": 1, "revision": 52, "constraints": {"operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。", "requirements": {}}, "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。", "root": "root", "active": "preserved_initial_energy_audit", "recommended": "preserved_initial_energy_audit", "plan": "note_79c48af8dd530b00c78a020d", "phase": "investigate", "decision_reason": "Resolving power is unknown. Estimate it for the most valuable feasible candidate.", "stop_recommended": false, "handoff_requirements": {"required": true, "directions": ["preserved_initial_energy_audit"], "untested_review_refs": ["review_d04c77dd7df797146564429d"], "review_refs": ["review_d04c77dd7df797146564429d"], "pending_review_refs": []}, "handoff_review_mode": "independent_director", "handoff_request": null, "handoff_review_history": [], "review_feedback": [{"review": "review_d04c77dd7df797146564429d", "claim_id": "root", "directions": ["axial_cold_start"], "experiments": ["exp_35f0f72c478f6347343b4c04", "exp_d01b413d3cf6bc0069e4f12d"], "decision": "needs_revision", "disposition": "unresolved", "evidence_gaps": ["缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。", "提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。", "没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。", "AXIAL_FINDINGS.md、所引既往审查及冻结阈值缺少可读取的完整引用；现有结果可验证具体数值和局部收敛，不能验证阈值的原始定义与承诺时点。沿程势能残差也没有独立冻结的验收界限。"], "next_test": "先补交上述实验约束、AXIAL_FINDINGS.md及阈值承诺的紧凑不可变引用，并优先检查已有记录，无需仅因审查顺序重跑当前轨道计算。若要支持 root，应在实验允许的极性、场来源和有限几何下，以经过实际演化、守恒及边界验证的自洽模型，记录粒子径向/轴向电功和系统能量预算，比较轴向加速磁偏转与竞争径向机制，并检验事先固定且未用于调参的可证伪预测。若已有覆盖原命题适用条件的充分物理反例，可独立提交证伪审查，无需等待后续修正假说完成。", "next_test_metrics": {"axial_work_mev": "逐粒子轴向电功 q∫Ez vz dt；单位 MeV。", "radial_work_mev": "逐粒子径向电功 q∫Er vr dt；单位 MeV。", "end_energy_mev": "首次逃逸或撞击边界时的质子动能；单位 MeV。", "exit_angle_deg": "首次逃逸动量相对正轴向的夹角；单位 degree。", "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。", "source_radius_um": "与实验采用相同定义的质子发射源径向尺度；单位 μm。", "emission_duration_ns": "与实验采用相同定义的质子发射持续时间；单位 ns。", "axial_voltage_mv": "沿实际加速路径的轴向电势差或对应电场线积分，并说明静电/感应成分；单位 MV。"}, "packet_sha256": "8aa76ad455925b67367e3bf35db563ca7b6c4c9881e45753dcb60ae246d26fb5"}], "selections": [{"at": 1796447359.7037113, "comparison": [{"detectability_status": "unknown", "direction": "xpinch_em", "eligible": true, "estimated_seconds": 12000.0, "marginal_value": null, "potential_value": 0.7925, "reason": null, "value_per_second": null}, {"detectability_status": "unknown", "direction": "xpinch_3d_pilot", "eligible": true, "estimated_seconds": 300.0, "marginal_value": null, "potential_value": 0.57, "reason": null, "value_per_second": null}], "direction": "xpinch_3d_pilot", "director_ref": null, "mcts_selection": {"candidates": [{"direction": "xpinch_em", "eligible": true, "mcts_mean_value": 0.0, "mcts_path": ["root", "problem:selfconsistent", "direction:xpinch_em"], "mcts_uct": [1000001.0, 1000000.39625], "mcts_visits": 0, "reason": null}, {"direction": "xpinch_3d_pilot", "eligible": true, "mcts_mean_value": 0.0, "mcts_path": ["root", "problem:selfconsistent", "direction:xpinch_3d_pilot"], "mcts_uct": [1000001.0, 1000000.285], "mcts_visits": 0, "reason": null}], "decomposition_revision": 1}, "plan": "note_2b16b9f62835e3e59abbf73c", "previous": null, "reason": "执行已登记32×32×80、100步三维原型，直接检验现有CPU能力的维数支持、诊断与吞吐。旧笔记未精确绑定测试，由本次选择生成冻结计划。"}, {"at": 1796447861.3940732, "comparison": [{"detectability_status": "unknown", "direction": "xpinch_em", "eligible": true, "estimated_seconds": 12000.0, "marginal_value": null, "potential_value": 0.7925, "reason": null, "value_per_second": null}, {"detectability_status": "unknown", "direction": "xpinch_dt_control", "eligible": true, "estimated_seconds": 300.0, "ma
+tree keys ['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history', 'review_feedback', 'selections', 'reflections', 'director_review_needed', 'score_authority', 'remaining_experiment_seconds', 'ranking', 'allocation', 'pending_experiments', 'interventions', 'pending_interventions', 'events', 'nodes', 'edges', 'delivery', 'free_exploration']
+decomp {"at": 1796455056.8621755, "diagnostics_at_revision": 20, "evidence_refs": ["exp_f96f105d9f0eed20b0f5f3ad", "exp_03b3dc88db99f322daac60fe", "exp_aed4df4ce709b911e0129312", "exp_0c73c24d856879ea8ff5d85
+audit node {}
+    75	Further distribution of this work must maintain attribution to
+    76	the author(s) and the published article ’s title, journal citation,
+    77	and DOI.
+    78	PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+    79	Editors' Suggestion
+    80	0031-9007=26=136(14)=145101(7) 145101-1 Published by the American Physical Society
+    81	
+    82	mechanisms in Z-pinch plasmas have so far been associated
+    83	with the axial direction toward the cathode [15]. This Letter
+    84	therefore reveals new aspects of the ion acceleration and
+    85	demonstrates the potential of an X-pinch-driven proton
+    86	source as a novel platform for the study of pulsed-power
+    87	plasmas.
+    88	Experimental setup —The ion emission from the CH 2
+    89	fiber X pinches is studied on the XP (390–500 kA, 70 ns rise
+    90	time, Cornell University [28]) and MAIZE (350 –490 kA,
+    91	200 ns rise time, University of Michigan [29,30]) gener-
+    92	ators. Since the fibers are nonconductive, most of the
+    93	experiments are performed in a hybrid X-pinch configura-
+    94	tion with a short A-K gap. The hybrid X pinch consists of
+    95	solid conical electrodes with a cone angle of 60° and a 1-mm
+    96	hole on the axis. The A-K gap between the cones varies
+    97	from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+    98	diameter, are loaded through the holes in the cones. Figure1
+    99	shows the experimental setup and layout of the diagnostics
+   100	used on MAIZE.
+   101	Properties of the ion emission are measured by a suite of
+   102	ion detectors, some of which were described in [27]:a n
+   103	ion spectrometer based on an absorber method, an ion
+   104	pinhole camera, an ion slit step-wedge camera, a radial
+   105	ion-beam profile detector, and an ion deflectometry
+   106	detector with a grid. In several shots, the protons from
+   107	the X pinch are used to probe an exploding wire placed in
+   108	the return-current post [see Fig. 1(a)]. The ion diagnostics
+   109	use CR-39 detectors and GafChromic HD-V2 films. The
+   110	time evolution of soft x-rays is monitored by filtered
+   111	photoconducting detectors (PCDs). On MAIZE, a scin-
+   112	tillator–photomultiplier tube detector (PMT), shielded by
+   113	5 cm of lead, measures high-energy bremsstrahlung
+   114	radiation ( > 0.5 MeV) and, if produced, neutrons [31].
+   115	Neutron yields are detected by a Be-activation probe
+   116	and bubble detector-personal neutron dosimeters [32].
+   117	To observe X-pinch dynamics, a 12-frame visible self-
+   118	emission imaging diagnostic and a 4-frame extreme
+   119	ultraviolet (XUV) camera with 200 μm diameter pinholes,
+   120	both with 5 ns exposure, are fielded.
+   121	Experimental results —The hybrid X-pinch experiments
+   122	on MAIZE and XP utilize CH2 fibers of different diameters.
+   123	Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+   124	Such a thin fiber disintegrates rapidly with a gap observed at
+   125	the cathode shortly after 47 ns. Necking at both electrodes
+   126	leads to a characteristic spherical-like expansion in the
+   127	center of the A-K gap. Multiple implosions of the plasma
+   128	generated from the fiber and the electrodes may occur. At
+   129	about 67 ns, the implosion at the anode results in plasma
+   130	ejection and another gap that occupies a large part of the
+   131	interelectrode space. This event is typically accompanied by
+   132	a nanosecond pulse of > 0.5 MeV photons, as shown in
+   133	Fig. 3, which displays the waveforms of the current, soft
+   134	x-ray, and hard x-ray emissions. During the hard x-ray
+   135	emission, the current reaches 250 kA, i.e., more than half
+   136	the 380 kA peak at 200 ns. The intensity of the hard x-rays
+   137	on MAIZE and XP correlates closely with the proton energy
+   138	observed at the radial ion detectors [33].
+   139	Proton emission —Reproducible proton acceleration to
+   140	energies > 1 MeV is achieved using CH 2 fibers with
+   141	diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+   142	MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+   143	energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+   144	and is observed on both the MAIZE and XP generators.
+   145	The most energetic protons are recorded by CR-39 solid-
+   146	state nuclear track detectors, which have the great
+   147	Return
+   148	urrentc
+   149	rdo
+   150	Exploding wire
+   151	Anode
+   152	Cathode
+   153	Hybrid
+   154	X pinch
+   155	Current
+   290	Current
+   291	Time (ns)
+   292	mμ 7.7 ,langis DCP
+   293	)V(  raly
+   294	m 
+   295	mμ 6.7 
+   296	and lA
+   297	)V( dael fo 
+   298	mc 5 ,egatlov
+   299	T
+   300	MP & rotallitnics 0100
+   301	200
+   302	300
+   303	400
+   304	)Ak( tnerruC
+   305	FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+   306	bremsstrahlung radiation ( > 0.5 MeV) from MAIZE shot no.
+   307	3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+   308	for variations in transit times from each detector to oscilloscopes.
+   309	The time-of-flight of photons and the transit time of electrons in
+   310	PMT are also taken into account.
+   311	1.0 1.5 2.0 2.5 3.0
+   312	4
+   313	5
+   314	6
+   315	0
+   316	 k)
+   317	1( eulav yarg
+   318	dimension (mm)
+   319	horizontal
+   320	vertical
+   321	10 10 0
+   322	protons
+   323	20
+   324	0
+   325	10
+   326	10
+   327	20
+   328	soft
+   329	x-rays
+   330	b)()a(
+   331	c)(d ) (
+   332	80 mμ
+   333	100 mμ
+   334	8 0.>
+   335	MeV
+   336	x (mm)
+   337	z(mm)
+   338	>3.2
+   339	MeV
+   340	4.5 mm
+   341	25 mμ
+   342	FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+   343	fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+   344	by soft x-rays ( > 1 keV) on the HD-V2 film and by protons on
+   345	CR-39. The values of > 0.8 MeV and > 3.2 MeV represent the
+   346	proton energies needed to penetrate (i) 10 μm Al foil, and
+   347	(ii) 10 μm Al foil together with one HD-V2 layer, respectively.
+   348	The darkness of CR-39 is proportional to the number and
+   349	visibility of proton tracks. (c) Horizontal and vertical profiles
+   350	of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+   351	microscope image recording proton tracks at the location marked
+   352	by the green rectangle in part (b).
+   353	PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+   354	145101-3
+   355	
+   356	pinhole camera and the ion slit-step wedge spectrometer
+   357	[33]. These observations provide the key insights into the
+   358	parameters of the ion source, which are essential for
+   359	understanding the ion acceleration mechanism.
+   360	Discussion—Ion acceleration in current-carrying plasma
+   361	configurations has been studied since the 1950s [7,34],b u t
+   362	the underlying mechanism remains unexplained [15].O u r
+   363	hybrid X-pinch experiments reproduce several earlier
+   364	observations while also providing new insight into the
+   365	acceleration process.
+   366	A key result from both MAIZE and XP is the proton
+   367	acceleration to 3 MeV . This energy corresponds to an
+   368	acceleration voltage ∼20 times higher than the MAIZE
+   369	output voltage. The voltage multiplication may arise from
+   370	rapid disruption of the conduction current, likely on a
+   371	subnanosecond timescale [16]. Supporting this, a fast B-dot
+   372	probe on MAIZE detects a sharp dI=dt dip during the hard
+   373	x-ray pulse, with the fast Fourier transform showing a
+   374	frequency spectrum extending to 1.5 GHz. Importantly, the
+   375	current dip is only a response to rapid changes within the X
+   376	pinch itself. This raises a critical question: what generates
+   377	the impedance Z causing the current drop and driving the
+   378	voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+   379	discussion in [16]). From this perspective, it is worth
+   380	noting that the emission of energetic particles correlates
+   381	with the gap formation seen in Fig. 2. This observation
+   382	suggests that the current disruption could be caused by the
+   383	transition from a collisional current in unstable plasmas to a
+   384	beam current in a collisionless gap [16]. Additionally, the
+   385	formation of this gap highlights the importance of using
+   386	low-mass fibers, as confirmed also in neutron-producing
+   387	experiments with deuterated fiber Z pinches [35] and X
+   388	pinches [26]. On MAIZE and XP , the highest proton energy
+   389	occurs with 30 μmC H 2 fibers. This diameter corresponds
+   390	to a linear mass of 7 μg=cm, which is at least one order of
+   391	magnitude lower than the optimal mass for x-ray-producing
+   392	X pinches on MAIZE and XP [36]. The dynamics of X
+   393	pinches aimed at ion acceleration and x-ray emission are
+   394	therefore fundamentally different, with the low mass
+   395	leading to early implosions. Multiple implosions and
+   396	explosions during the current rise allow gaps to be formed
+   397	at later times, enabling proton acceleration at sufficiently
+   398	high currents even on MAIZE with a 200 ns rise time.
+   399	Multiple proton pulses may occur but do not hinder
+   400	applications, as the most energetic beam can be isolated
+   401	using thicker absorbers.
+   402	So far, most hypotheses explaining ion emission in Z
+   403	pinches have focused on axial acceleration toward the
+   404	cathode [14,15]. A new phenomenon observed in the hybrid
+   405	X pinches on MAIZE and XP is the emission of MeV
+   406	protons in the radial direction. One might argue that the
+   407	radial emission comes from axially accelerated protons that
+   408	are bent in the azimuthal magnetic field. This hypothesis is
+   409	precisely what the well-defined A-K gap of the hybrid X
+   410	pinch helps us to rule out: we must explain a significant
+25:density physics, materials science, radiobiology, radio-
+30:j × B force density. At present, Z pinches are primarily
+69:the anode-cathode (A-K) gap distance are insufficient to
+83:with the axial direction toward the cathode [15]. This Letter
+108:the return-current post [see Fig. 1(a)]. The ion diagnostics
+125:the cathode shortly after 47 ns. Necking at both electrodes
+129:about 67 ns, the implosion at the anode results in plasma
+147:Return
+151:Anode
+152:Cathode
+205:Cathode
+206:Anode
+243:varies from shot to shot (see Supplemental Material [33]).
+257:proton source to appear above the anode. Consequently, the
+368:acceleration voltage ∼20 times higher than the MAIZE
+369:output voltage. The voltage multiplication may arise from
+378:voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+404:cathode [14,15]. A new phenomenon observed in the hybrid
+422:even toward the anode. This conclusion also accounts for
+440:density laboratory plasmas [39], but its wider use in
+446:capability, one return-current rod was replaced with an
+483:pinch in the return-current post and the object of study in
+693:transformer drivers for high energy density physics appli-
+703:[33] See Supplemental Material at http://link.aps.org/suppleme
+733:energy-density laboratory plasmas, Rev. Mod. Phys. 95,
+
+Full console and rotated archives: tool_logs/6737d723b9544286b7046666e19f73bb/

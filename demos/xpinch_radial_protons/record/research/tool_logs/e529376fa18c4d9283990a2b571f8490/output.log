@@ -1,0 +1,12 @@
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+231:  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+332:needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+assess_report (report='RESULTS.md', **kw)
+director_ack (decision, **kw)
+director_status ()
+report_assessment_status (identifier)

@@ -1,0 +1,25 @@
+60403073 shot.math '&&0&&&0&'
+60403295 shot.math '&&0&&&0&'
+60403049 shot.supplies 'dualghv&Main&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&20&20&ghv&Positive&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&cmon1&Voltage Pos&0.0645&-0.00085&8&10&30&4&30&COM5&ghv&Negative&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&cmon1&Voltage Neg&0.064541&-0.00085&8&10&30&4&30&COM6&premag&Laser&#Area Interlock&#&1&2.1&Load3.5&mon1&Laser Monitor&-2.872&0&10&25&0.5&Laser Charge&'
+60403289 shot.supplies 'dualghv&Main&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&20&20&ghv&Positive&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&cmon1&Voltage Pos&0.0645&-0.00085&8&10&30&4&30&COM5&ghv&Negative&#Area Interlock&Equip Interlock&#&1&125&Load100&60&20&30&cmon1&Voltage Neg&0.064541&-0.00085&8&10&30&4&30&COM6&premag&Laser&#Area Interlock&#&1&2.1&Load3.5&mon1&Laser Monitor&-2.872&0&10&25&0.5&Laser Charge&'
+60403055 shot.triggers '\x00\x00\x00\x01\x00\x00\x00\x08\x00\x00\x00\nltd-trig-PT55?0d�\x04��\n>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0fltd-trig-scopes?0f��Bj>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x08Q switch?0"L�\x15�J>������@\x1a\x00\x00\x00\x00\x00\x00\x01\x01\x00\x01\x00\x00\x00\x0flaser amplifier\x00\x00\x00\x00\x00\x00\x00\x00>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0cStreak Sweep?0Q��P�\x0e>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0bStreak Gate?0c�R\x1bU�>!.\x0b�&֕@\x14\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\nSpec 750 Gate?0p����9>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\nPT55-trig-mon?0d�\x04��\n>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x01@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04BNC8\x00\x00\x00\x05COM12\x01\x00\x00@\x08\x00\x00\x00\x00\x00\x00\x01'
+60403319 shot.triggers '\x00\x00\x00\x01\x00\x00\x00\x08\x00\x00\x00\nltd-trig-PT55?0d�\x04��\n>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0fltd-trig-scopes?0f��Bj>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x08Q switch?0"L�\x15�J>������@\x1a\x00\x00\x00\x00\x00\x00\x01\x01\x00\x01\x00\x00\x00\x0flaser amplifier\x00\x00\x00\x00\x00\x00\x00\x00>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0cStreak Sweep?0Q��P�\x0e>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x0bStreak Gate?0c�R\x1bU�>!.\x0b�&֕@\x14\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\nSpec 750 Gate?0p����9>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\nPT55-trig-mon?0d�\x04��\n>������@\x14\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x01@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04BNC8\x00\x00\x00\x05COM12\x01\x00\x00@\x08\x00\x00\x00\x00\x00\x00\x01'
+60403064 shot.path 'PTH0\x00\x00\x00,\x00\x00\x00\x06\x01C\x05Users\x0bners-plasma\x07Dropbox\x05MAIZE\x05shots'
+60403304 shot.path 'PTH0\x00\x00\x00,\x00\x00\x00\x06\x01C\x05Users\x0bners-plasma\x07Dropbox\x05MAIZE\x05shots'
+60402974 (10000, 2) first [-5.51800e+02 -7.04225e-03] last [1.4480e+03 8.1573e-03] range [-5.5180e+02 -4.9689e-01] [1.448e+03 1.000e+00] max row [110.8   1. ]
+60403220 (10000, 2) first [-5.50800e+02 -1.67027e-02] last [1.44900e+03 1.31987e-02] range [-550.8      -1.1119] [1.449e+03 1.000e+00] max row [123.6   1. ]
+60403007 (10000, 2) first [-1.500e-07 -9.375e-02] last [1.84980e-06 1.08594e-01] range [-1.500000e-07 -6.614844e+00] [1.84980e-06 1.33125e+01] max row [5.12600e-07 1.33125e+01]
+60403247 (10000, 2) first [-1.50000e-07 -2.23438e-01] last [1.84980e-06 1.76563e-01] range [-1.5000000e-07 -1.4874219e+01] [1.8498000e-06 1.3377344e+01] max row [5.2440000e-07 1.3377344e+01]
+ValueError: could not convert string to float: '"Record Length"'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/lenovo/src/simjecture/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 1381, in loadtxt
+    arr = _read(fname, dtype=dtype, comment=comment, delimiter=delimiter,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 1035, in _read
+    arr = _load_from_filelike(
+          ^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string '"Record Length"' to float64 at row 0, column 1.

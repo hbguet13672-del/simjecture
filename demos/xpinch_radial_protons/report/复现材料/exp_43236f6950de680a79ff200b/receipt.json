@@ -1,0 +1,146 @@
+{
+  "id": "exp_43236f6950de680a79ff200b",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796481477.6935723,
+  "timeout": 4343.092147111893,
+  "requested_timeout": 30,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "analyze_energy_necessity.py",
+    "args": [],
+    "inputs": {
+      "analyze_energy_necessity.py": "eeb1923f62711104027cb8d48f387457f392e68bebf5807a4acae5e9e87b77ec",
+      "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+      "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "energy_necessity.json",
+    "energy_necessity.png"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "max_extended_energy_mev": [
+      "energy_necessity.json",
+      "max_extended_energy_mev"
+    ],
+    "min_shortfall_mev": [
+      "energy_necessity.json",
+      "min_shortfall_mev"
+    ],
+    "max_ledger_error_mev": [
+      "energy_necessity.json",
+      "max_ledger_error_mev"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_85d0eafdfe4dd76c20948f70",
+  "research_direction": "cr39_energy_necessity",
+  "pid": 701146,
+  "worker_identity": {
+    "pid": 701146,
+    "starttime": "38195069",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_43236f6950de680a79ff200b"
+    ],
+    "launched_at": "2026-12-05T14:37:57.963578+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796481477.9636972,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"survivors\": 24, \"min_shortfall_mev\": 0.15037185493513405, \"max_shortfall_mev\": 0.15403969409595852, \"max_extended_energy_mev\": 2.999628145064866, \"minimum_deficit_after_original_tail_mev\": 0.15037185493513405, \"max_ledger_error_mev\": 1.9109158699848194e-12}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 629615,
+    "retained_workspace_bytes": 364662,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.8582031389814802,
+    "workspace_bytes": 364662,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "analyze_energy_necessity.py": {
+      "sha256": "eeb1923f62711104027cb8d48f387457f392e68bebf5807a4acae5e9e87b77ec",
+      "bytes": 4198
+    },
+    "axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "energy_necessity.json": {
+      "sha256": "d6475b20f5a38c3ed2f4e6779ac10baa20475776c9d0ff15af9cb183322fca78",
+      "bytes": 30760
+    },
+    "energy_necessity.png": {
+      "sha256": "3a8dae501865e45127762107ebe46660dcc6fa990e97f06b9ba45b38967208e5",
+      "bytes": 68949
+    },
+    "klir2026.txt": {
+      "sha256": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+      "bytes": 34751
+    },
+    "return_inputs/return_summary.json": {
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "bytes": 17564
+    },
+    "timing_inputs/axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "bytes": 203612
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796481478.8470337
+}

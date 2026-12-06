@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"path\": \"return_direction.json\", \"max_bytes\": 12000}", "name": "read_file", "description": null}, "id": "call_68badfd377094fe5ae37cfc01f72f2cc", "type": "function"}]}

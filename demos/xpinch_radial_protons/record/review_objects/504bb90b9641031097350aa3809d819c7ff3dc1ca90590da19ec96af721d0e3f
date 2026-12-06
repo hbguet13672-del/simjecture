@@ -1,0 +1,95 @@
+Exit code: 0
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+mechanisms or decision-relevant regimes with forecast outcomes, physical controls, costs,
+goal_link and the specific human decision each result would change. Compare their expected
+knowledge value, detectability and cost. Use lab.explore('propose', {'directions': [...]})
+and lab.explore('select', {'direction': ID, 'reason': WHY, 'claim_id': 'root'}).
+The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+For an independently testable new claim under a proposed direction, first freeze the
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+successor or pivot. Replan on a contested change of scientific direction with the Director.
+When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
+result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
+Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+the schema describes an optional theory_candidate with scope, discriminatory predictions,
+falsifiers and evidence references. Never self-certify novelty or scientific truth.
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+(necessary geometry/physics/inference), without prescribing a solver or literature list.
+keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+exploration Separate evidence-strength ratings for support of the main proposition, its refutation and established goals of comparable scientific value'}, 'authority': 'Weighted coverage of fixed original-goal criteria; investigator estimates and independent review are separate; not a truth probability or an automatic stopping rule'}, 'goal_review': None, 'goal_review_history': [{'assessment': {'answer': '组合分支结论尚未回答原始问题。当前宏观分解revision 4的叶子为orbit_bounds、radial_rivals、axial_reachability、ledger_validity和experimental_bridge，其review_refs均为空；现有独立root裁决也明确保持整体未决，不能充作各叶子的完成覆盖。预赋能轨道出现106.525度转向的矛盾结果挑战无条件磁偏转排除，但属于条件模型且全扫描正则动量控制曾超标。反向冷启动见证加强了机制可辨识性结论，未建立实验场生成。PIC残差、静电源需求及保存子集时序不能跨分支拼接成实验解释，报告接受也不构成目标解决。', 'answered': False, 'coverage': {'axial_reachability': [], 'experimental_bridge': [], 'ledger_validity': [], 'orbit_bounds': [], 'radial_rivals': []}, 'criterion_scores': {'discriminate': {'completion': 0.4, 'evidence_refs': ['review_d04c77dd7df797146564429d', 'exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'finding': '独立审查支持给定场中径向MeV末态可完全由轴向电功与磁偏转形成，否定由末态方向唯一推断做功方向。', 'remaining': ['证明所需局域极性、场幅和输运几何的实验可达性，并在合格自洽演化中比较Wr与Wz。']}, 'predict': {'completion': 0.0, 'evidence_refs': [], 'finding': '尚无经独立物理检验、未用于调参的修正假设预测。', 'remaining': []}, 'reproduce': {'completion': 0.0, 'evidence_refs': [], 'finding': '尚无合格的实验约束下自洽能谱、角分布及源时空尺度复现。', 'remaining': []}, 'rivals': {'completion': 0.0, 'evidence_refs': [], 'finding': '条件源预算重叠；动态配对误差超过待归因响应，尚不能受控区分电流中断、电子束与库仑爆炸。', 'remaining': []}}, 'next_decomposition': ['在orbit_bounds下区分连续参数域的解析可达性与有限回流、实际损失几何的输运稳健性；在axial_reachability下独立保留场生成问题，避免把输运存在性当作实验可达性。', '在experimental_bridge下新增主文开放数据的约束提取，逐项区分实测值、诊断反演和未知量，并将关键几何未知量转化为可改变分类的测量要求。', 'ledger_validity保留完整残差与独立分量功门槛；radial_rivals保留耦合候选。由worker依据新结果自主重分解，保持原始复现、机制区分、竞争机制证伪和独立预测成功条件。'], 'research_support': None, 'unresolved_questions': ['实验中的局域Ez相对电流极性、路径积分和持续时间是否允许条件轴向见证？', '有限回流、锥形电极、轴孔及探测器接受度是否保留这些见证？', '何种合格自洽演化能在完整能量与电荷收支下产生径向MeV质子及其源时空尺度？', '电流中断、电子束集体场与电荷分离能否通过误差小于响应的干预区分？', '修正物理假设能否通过预先固定、未用于调参的独立预测检验？']}, 'at': 1796463746.3979268, 'decomposition_revision': 4, 'director_ref': 'director_46772cf38ad64f2fc25f66bc', 'evidence_sha256': '85d47bfe4068a102b780273b67d7df39138102dd8f458dbc24729f898289778b'}], 'goal_answered': False, 'authority': 'Search scores and transferred evidence are provisional; native claim reviews decide science', 'jump': {'config': {'enabled': True, 'contribution_threshold': 0.75, 'success_probability_threshold': 0.8}, 'recommended': None, 'experiments': []}}}
+
+Full console and rotated archives: tool_logs/765bdc911cb846a8a9cdf3f61d487f51/

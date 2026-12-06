@@ -1,0 +1,69 @@
+{
+  "id": "exp_3dbd0cf66e1151152a43014c",
+  "created_at": 1796452751.6342452,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_boundary.py",
+  "inputs": {
+    "xpinch_boundary.py": "5a68df095e16cdd01ae5a8068a5eca52387d9e141c108fc9b71274b98aa8a909",
+    "boundary_hooks.py": "d66838fa9e0fa3ed2194a0e96d7a5263a358c5cb89c78e57e228ee2f0a06a1d9"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--dt-fs",
+    "2",
+    "--steps",
+    "2000",
+    "--refine",
+    "1"
+  ],
+  "implementation": "0bd0af35e1e90a7d94f1947c4fc5b95dd9ac9e468353e0566f2b4798c81179ad",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "measured_wall_seconds": 90.6471766740433,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+        "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+        "plan_ref": "xpinch_boundary_gate",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.1773411319591105,
+        "stepping_seconds": 85.62916959403083,
+        "evolve_seconds": 85.80651072598994
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "particle_work.json": {
+      "sha256": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+      "reported_values": {},
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "f4e9badf87c4c00c6f4b51044214e80f963f50364aa31e95e47c4fb05e87e27b"
+}

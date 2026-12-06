@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_c554ee15331f4acebf5f505a7651cb10", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nimport json\nfrom pathlib import Path\nfrom lab import lab\ns=lab.status()\nprint('remaining_seconds',s['remaining_seconds'])\nfor r in s['experiments']:\n if r['id']=='exp_d01b413d3cf6bc0069e4f12d':\n  print(json.dumps({k:r.get(k) for k in ['id','status','execution','error','workspace']},ensure_ascii=False))\n  w=Path(r['workspace'])\n  for name in ['axial_boris_progress.json','axial_boris_result.json']:\n   p=w/name\n   if p.exists():\n    v=json.loads(p.read_text());print(name,json.dumps({k:x for k,x in v.items() if k not in ['controls','analytic_controls']},ensure_ascii=False))\nprint('global',json.dumps(s['global_goal_review'],ensure_ascii=False))\nPY", "timeout_seconds": 30}

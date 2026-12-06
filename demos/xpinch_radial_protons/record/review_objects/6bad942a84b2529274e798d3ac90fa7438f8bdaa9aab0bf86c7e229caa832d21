@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_f326e2018bf04524a37c581242a40d8a", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom pathlib import Path\nimport json,shutil\np=Path('../experiments/exp_d7c71b5f41d373c7d6c308eb/workspace')\nfor n in ['constraint_control.json','constraint_cells.csv','constraint_routes.png']:shutil.copy2(p/n,n)\nj=json.loads(Path('constraint_control.json').read_text());print('mismatches',j['mismatch_locations'])\nfor c in j['cell_checks']:\n if not c['agrees_with_preserved_ooxml']:print(c)\nprint('ratios',j['image_ratio_checks'])\nprint('sources hashed',all(x['matches_full_manifest'] for x in j['selected_sources']))\nPY\nsed -n '140,230p' RESULTS.md", "timeout_seconds": 10}

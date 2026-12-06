@@ -1,0 +1,14 @@
+{
+  "at": 1796478721.061903,
+  "article_id": 30860120,
+  "doi": "10.6084/m9.figshare.30860120.v1",
+  "public_inventory_count": 211,
+  "verified_downloads": 134,
+  "verified_bytes": 28146384,
+  "md5_and_sha256_verified": true,
+  "metadata_path": "figshare_30860120/article.json",
+  "index_path": "figshare_30860120/FILE_INDEX.json",
+  "download_manifest": "figshare_30860120/DOWNLOAD_MANIFEST.json",
+  "source_route": "Windows native HTTPS",
+  "scope": "Downloaded files no larger than 2 MiB. Larger original detector images remain listed in the full index."
+}

@@ -1,0 +1,5 @@
+exp_f746809d1673b2a05684a66d electrode_budget.json
+exp_01bb0dc382f479be95871b57 electrode_control.json
+exp_b19e612157d02d94dbfc2ee8 electrode_linearity.json
+ack {'id': 'director_aee39aa6d9259b96e08a01c4', 'response': 'plan', 'reason': '按已有回执直接推进解释和独立范围审查，保留不可归因限制；后继只测能改变输入或干预选择的问题。', 'plan': 'note_c8b5c4a3e2b8244329ab29ff', 'created_at': 1796460992.7120686, 'authority': 'Worker response; not scientific approval'}
+compute_remaining 13944.465546369553

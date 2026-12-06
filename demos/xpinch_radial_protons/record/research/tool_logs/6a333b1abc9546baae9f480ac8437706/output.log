@@ -1,0 +1,162 @@
+are below the detection limit of our neutron detectors
+(< 106). Additionally, the energy spectrum of the detected
+protons decreases monotonically, with cutoff energies
+typically reaching 2.3 MeV —ac h a r a c t e r i s t i ct h a ti s
+inconsistent with the DD-fusion reaction.
+Near the cut-off energy, the proton emission shows
+angular anisotropy and is not detected by all radial
+detectors. The specific radial direction of the proton beam
+varies from shot to shot (see Supplemental Material [33]).
+In the shot presented in Fig. 4, the proton beam hit the
+deflectometry detector. The fastest protons penetrated
+10 μm of Al and a single layer of 109 μm thick HD-V2
+film, indicating a proton end-point energy of at least
+3.15 MeV . As shown in Fig. 4(d), the proton fluence in
+the selected area is above 107 protons=cm2. Calculating
+with the detector distance of 95 mm, the peak fluence of
+3.15 MeV protons exceeds 109 protons=sr.
+Figure 4(b) displays the shadow of the deflectometry
+grid produced by the proton beam (on CR-39) and the soft
+x-rays (on HD-V2 placed in front of CR-39). The azimuthal
+magnetic field, acting on moving protons through the
+Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+proton source to appear above the anode. Consequently, the
+3 MeV proton grid shadow is below the shadow formed by
+the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+effective size of the proton source can be determined.
+Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+vides a method for estimating the upper limit of the proton
+pulse duration. The vertical penumbra of 100 μmi n
+Fig. 4(c) corresponds to a rapid current variation of
+5k A [27]. At the time of hard x-ray (and presumably
+proton) emission, this rapid current variation occurs within
+1 ns. Consequently, the 3 MeV proton source is estimated
+to last less than 1 ns. At lower proton energies, both the
+pulse duration and proton source sizes are larger. For proton
+energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+comprises several exposures mutually shifted, likely by
+different magnetic field values. Multiple sources of MeV
+protons are also observed in the images obtained by the ion
+0 50 100 150 200
+0
+5
+by the green rectangle in part (b).
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-3
+
+pinhole camera and the ion slit-step wedge spectrometer
+[33]. These observations provide the key insights into the
+parameters of the ion source, which are essential for
+understanding the ion acceleration mechanism.
+Discussion—Ion acceleration in current-carrying plasma
+configurations has been studied since the 1950s [7,34],b u t
+the underlying mechanism remains unexplained [15].O u r
+hybrid X-pinch experiments reproduce several earlier
+observations while also providing new insight into the
+acceleration process.
+A key result from both MAIZE and XP is the proton
+acceleration to 3 MeV . This energy corresponds to an
+acceleration voltage ∼20 times higher than the MAIZE
+output voltage. The voltage multiplication may arise from
+rapid disruption of the conduction current, likely on a
+subnanosecond timescale [16]. Supporting this, a fast B-dot
+probe on MAIZE detects a sharp dI=dt dip during the hard
+x-ray pulse, with the fast Fourier transform showing a
+frequency spectrum extending to 1.5 GHz. Importantly, the
+current dip is only a response to rapid changes within the X
+pinch itself. This raises a critical question: what generates
+the impedance Z causing the current drop and driving the
+voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+discussion in [16]). From this perspective, it is worth
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+[31] G. V . Dowhan, J. M. Chen, K. Rezac, J. Novotny, V .
+Munzar, D. E. J. White, A. P . Shah, L. R. Tafoya, M. A.
+Mangan, N. M. Jordan, D. Klir, and R. D. McBride, Neutron
+generation in a deuterated- polyethylene-fiber hybrid
+X-pinch on the MAIZE LTD, IEEE Trans. Plasma Sci.
+53, 1186 (2025) .
+[32] H. Ing, R. Noulty, and T. McLean, Bubble detectors —a
+maturing technology, Radiat. Meas. 27, 1 (1997) .
+[33] See Supplemental Material at http://link.aps.org/suppleme
+ntal/10.1103/qdgp-tydj for the following details: (i) the
+correlation between hard x-rays and proton emission; (ii) the
+dependence of maximum proton energy on fiber diameter;
+(iii) a table of proton-beam parameters for all hybrid
+X-pinch shots with thin polyethylene fibers; (iv) the blurring
+and shifting of images from the ion pinhole camera and the
+ion slit-step wedge spectrometer; (v) the simulation of the
+synthetic radiograph by charged-particle tracking code.
+[34] I. Kurchatov, On the possibility of producing thermonuclear
+reactions in a gas discharge, J. Nucl. Energy 4, 193 (1957) .
+[35] F. Y oung, S. Stephanakis, and D. Mosher, Neutron and
+energetic ion production in exploded polyethylene fibers,
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.json {'url': 'https://iopscience.iop.org/article/10.1088/1367-2630/aac545/pdf', 'pdf_file': 'literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.pdf', 'text_file': 'literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.txt', 'sha256': '4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5', 'pages': 15, 'bytes': 2964955, 'retrieved_at': '2026-12-05T08:27:56.947935+00:00', 'scientific_evidence_eligible': False}
+literature_searches/literature_search_558f26c3f33186c2.json {'schema_version': '0.1.0', 'id': 'literature_search_558f26c3f33186c2', 'hypothesis_sha256': 'c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef', 'query': '"Coulomb explosion of hot spot" Oreshkin 2016 092701', 'purpose': '核对原论文候选库仑爆炸场源的假设，区别静电电荷需求与实际自洽供能，不将预算代理称为机制验证。', 'requested_results': 3, 'status': 'completed', 'sources': [{'id': 'openalex:W3000668731', 'kind': 'paper', 'provider': 'openalex', 'title': 'Thermal filamentation instabilities developing in imploding plasma liners', 'authors': ['V. I. Oreshkin', 'Rina B. Baksht', 'Evgeny V. Oreshkin', 'Alexander G. Rousskikh', 'Alexander S. Zhigalin'], 'publication_year': 2020, 'doi': '10.1088/1361-6587/ab6b01', 'url': 'https://doi.org/10.1088/1361-6587/ab6b01', 'full_text_url': 'https://iopscience.iop.org/article/10.1088/1361-6587/ab6b01/pdf', 'abstract': 'Filamentation i
+literature_searches/literature_search_e25cea6a4ea01af4.json {'schema_version': '0.1.0', 'id': 'literature_search_e25cea6a4ea01af4', 'hypothesis_sha256': 'c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef', 'query': 'Klir Ion acceleration mechanism mega-ampere gas-puff Z-pinches 2018 053064', 'purpose': '有限间隙桥接：核查2026论文参考文献16的3MV供能、相对极性、回流和局域电势约束；区分其他装置理论假设与本实验测量。承接revise 82eabed7b3814db0a8f4fa4643ab9f98，初始能审计未定位漏记，不重启旧输运细化。', 'requested_results': 4, 'status': 'completed', 'sources': [{'id': 'openalex:W2999149374', 'kind': 'paper', 'provider': 'openalex', 'title': 'Spatial distribution of ion emission in gas-puff z-pinches and dense plasma foci', 'authors': ['D. Klír', 'A. V. Shishlov', 'Stuart L. Jackson', 'Vladimir A. Kokshenev', 'P. Kubeš', 'K. Řezáč', 'Andrey Beresnyak', 'R. K. Cherdizov', 'J. Cikhardt', 'Balzhima Cikhardtova', 'G. N. Dudkin', 'Joseph Engelbrecht', 'Fedor I. Furs
+literature_searches/literature_search_ebb4dd8dd277b2c0.json {'schema_version': '0.1.0', 'id': 'literature_search_ebb4dd8dd277b2c0', 'hypothesis_sha256': 'c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef', 'query': '"Ion acceleration mechanism in mega-ampere gas-puff Z-pinches"', 'purpose': '核查PRL2026参考文献16本身，而非2020摘要：局域轴向电场相对常规电流方向、3MV推断、有限间隙/回流供能适用条件。执行revise e05f0aa204444c348eaf4dfc062015fa及原3000秒桥接，避免把跨装置事实作为本实验输入。', 'requested_results': 3, 'status': 'completed', 'sources': [{'id': 'openalex:W2803624191', 'kind': 'paper', 'provider': 'openalex', 'title': 'Ion acceleration mechanism in mega-ampere gas-puff z-pinches', 'authors': ['D. Klír', 'A. V. Shishlov', 'Vladimir A. Kokshenev', 'P. Kubeš', 'K. Řezáč', 'R. K. Cherdizov', 'J. Cikhardt', 'Balzhima Cikhardtova', 'G. N. Dudkin', 'Fedor I. Fursov', 'Tomáš Hyhlík', 'Jan Kaufman', 'Boris M. Kovalchuk', 'J. Krása', 'Jozef Kravarik', 
+literature_searches/literature_search_47a10d8255ace72b.json {'schema_version': '0.1.0', 'id': 'literature_search_47a10d8255ace72b', 'hypothesis_sha256': 'c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef', 'query': '"Energetic electron and ion beam generation in plasma opening switches"', 'purpose': '核对电子束集体加速候选，明确负电子束自身静电场和正电荷尾场的区别，设计可追溯源干预。', 'requested_results': 3, 'status': 'completed', 'sources': [{'id': 'openalex:W2142015596', 'kind': 'paper', 'provider': 'openalex', 'title': 'Energetic electron and ion beam generation in plasma opening switches', 'authors': ['Ya. E. Krasik', 'A. Weingarten'], 'publication_year': 1998, 'doi': '10.1109/27.669633', 'url': 'https://doi.org/10.1109/27.669633', 'full_text_url': None, 'abstract': 'In this paper, we present measurements of ion and electron flows in a nanosecond plasma opening switch (NPOS) and a microsecond plasma opening switch (MPO
+RESULTS exists False

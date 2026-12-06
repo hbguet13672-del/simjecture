@@ -1,0 +1,5 @@
+explore (operation='tree', payload=None, **kw)
+director_ack (decision, **kw)
+note (statement, **kw)
+review (experiments, conclusion, **kw)
+assess_report (report='RESULTS.md', **kw)

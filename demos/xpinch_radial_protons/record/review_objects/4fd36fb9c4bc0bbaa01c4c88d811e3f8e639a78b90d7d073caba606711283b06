@@ -1,0 +1,148 @@
+{
+  "id": "exp_cc656b4c0e491fa4ac6f77f9",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796482161.09127,
+  "timeout": 3299.667946577072,
+  "requested_timeout": 100,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485461.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "fixed_voltage_pair.py",
+    "args": [],
+    "inputs": {
+      "fixed_voltage_pair.py": "202efa98cb27ec0e401ca28d37f3fb45934b87e0f64cec1d633b744d061c33a0",
+      "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "return_inputs/return_traces.npz": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "voltage_pair.json",
+    "voltage_traces.npz"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "qualifying_33": [
+      "voltage_pair.json",
+      "qualifying_33"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 1500000,
+    "temporary_bytes": 1000000,
+    "archive_bytes": 2500000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_39e3d2716953aae290633a91",
+  "research_direction": "fixed_voltage_transport",
+  "pid": 705758,
+  "worker_identity": {
+    "pid": 705758,
+    "starttime": "38263408",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_cc656b4c0e491fa4ac6f77f9"
+    ],
+    "launched_at": "2026-12-05T14:49:21.389917+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796482161.3900287,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"qualifying_33\": 1, \"wall_seconds\": 0.25267695100046694, \"reference_threshold_mev\": 3.15, \"threshold_reference\": \"Shot3366 upstream of stated Al and HD-V2 stack; no duplicate subtraction. Experimental uncertainty not supplied.\", \"advice_ref\": \"f0cf3832b5dd43568a1c8a586a7376fb revise\", \"scope\": \"Conditional prescribed-field transport only; conical surfaces terminate trajectories. Ez does not obey conducting-cone boundary potentials. Actual return current, local field generation and circuit dynamics unresolved. Axis crossings retained; no initial-state scan.\"}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 3002225,
+    "retained_workspace_bytes": 1597492,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.7060523899854161,
+    "workspace_bytes": 1597492,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "finite_return.py": {
+      "sha256": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "bytes": 6346
+    },
+    "fixed_voltage_pair.py": {
+      "sha256": "202efa98cb27ec0e401ca28d37f3fb45934b87e0f64cec1d633b744d061c33a0",
+      "bytes": 2901
+    },
+    "return_inputs/return_summary.json": {
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "bytes": 17564
+    },
+    "return_inputs/return_traces.npz": {
+      "sha256": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad",
+      "bytes": 1169482
+    },
+    "timing_inputs/axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "bytes": 203612
+    },
+    "voltage_pair.json": {
+      "sha256": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "bytes": 10429
+    },
+    "voltage_traces.npz": {
+      "sha256": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+      "bytes": 182330
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796482162.121663
+}

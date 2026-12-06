@@ -1,0 +1,70 @@
+Exit code: 0
+succeeded
+                  48    21 MiB    21 MiB\nPhysicalParticleContainer::AddPlasma()       960    16 MiB    16 MiB\nDiagnostics::FilterComputePackFlush()         66   818 KiB  3431 KiB\nParticleContainer::BuildRedistributeMask       9  2278 KiB  2331 KiB\nPhysicalParticleContainer::Evolve()           36  1623 KiB  1659 KiB\nWarpX::SyncCurrent()                         900    18 KiB  1170 KiB\nFillBoundary_nowait()                       1200   477   B   325 KiB\nFilter::ApplyStencil(MultiFab)              3033  2633   B   288 KiB\n--------------------------------------------------------------------\n\nAMReX (26.07) finalized", 'stderr': '', 'timed_out': False, 'cancelled': False, 'workspace_exceeded': False, 'temporary_root': '/home/lenovo/.local/state/simjecture/experiment-workspaces', 'peak_workspace_bytes': 76506860, 'retained_workspace_bytes': 76500971, 'partial_outputs': {}, 'omitted_output_count': 0, 'output_collection_errors': [], 'stdout_truncated': False, 'stderr_truncated': False, 'heartbeat_count': 0, 'wall_seconds': 6.54369185102405, 'workspace_bytes': 76500971, 'executor_sha256': '3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975', 'simulation_policy': {'mode': 'health_review', 'review_after_seconds': 7200, 'review_interval_seconds': 900}, 'driver_timeout_policy_sha256': 'fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc', 'resource_limits': {'max_file_bytes': 4294967296, 'max_workspace_bytes': 4294967296, 'max_memory_bytes': 4294967296}}
+{
+  "checks": {
+    "completed": true,
+    "scientific_evidence_eligible": false,
+    "finite_reduced": true
+  },
+  "advice_ref": "114ee6886ee14e489b61cc7878fb0403",
+  "plan_ref": "note_45023e1add00ea9f485e7880",
+  "backend": {
+    "omp_num_threads": "4",
+    "geometry": "3D Cartesian",
+    "scheme": "explicit Yee"
+  },
+  "initialization_seconds": 0.15815674100304022,
+  "stepping_seconds": 2.046455656993203,
+  "evolve_seconds": 2.204612397996243,
+  "actual_steps": 100,
+  "actual_end_ns": 0.0002,
+  "realized_dt_s": 2.0000000000000167e-15,
+  "steps_per_second": 48.86497279248506,
+  "assumptions": {
+    "Te_eV": 100.0,
+    "Ti_eV": 10.0,
+    "ne_m3": 1e+24,
+    "a_m": 0.00015,
+    "current_A": 260000.0,
+    "drift_m_s": -22957815.609233007,
+    "boundary_model": "absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection",
+    "initial_state": "neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted"
+  },
+  "scales": {
+    "dx_m": 3.125e-05,
+    "cfl": 0.03323236921484536,
+    "omega_pe_dt": 0.1128292045468191,
+    "debye_m": 7.433941994700463e-08,
+    "debye_over_dx": 0.002378861438304148,
+    "skin_m": 5.314093265198896e-06,
+    "skin_over_dx": 0.1700509844863647,
+    "B_at_a_T": 219.1351271798585,
+    "omega_ce_dt_at_a": 0.07708384924447849,
+    "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+  },
+  "raw_files": {
+    "raw/reduced/field_energy.txt": 8843,
+    "raw/reduced/particle_energy.txt": 19537,
+    "raw/reduced/poynting.txt": 28250,
+    "raw/reduced/number.txt": 19597,
+    "raw/fields/fields/openpmd_000100.h5": 7260438,
+    "raw/fields/fields/paraview.pmd": 16,
+    "raw/fields/fields/openpmd_000000.h5": 7260438,
+    "raw/particles/particles/openpmd_000100.h5": 18947567,
+    "raw/particles/particles/paraview.pmd": 16,
+    "raw/particles/particles/openpmd_000000.h5": 18947567
+  },
+  "requested_steps": 100,
+  "reduced_headers": {
+    "field_energy.txt": "#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)",
+    "particle_energy.txt": "#[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)",
+    "poynting.txt": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)",
+    "number.txt": "#[0]step() [1]time(s) [2]total_macroparticles() [3]electrons_macroparticles() [4]hydrogen_macroparticles() [5]carbon_macroparticles() [6]total_weight() [7]electrons_weight() [8]hydrogen_weight() [9]carbon_weight()"
+  },
+  "output_archive_bytes": 23987539,
+  "wall_seconds": 6.285458670987282
+}
+
+
+Full console and rotated archives: tool_logs/a1e83a935f404890847af86beee927b4/

@@ -1,0 +1,13 @@
+13:call lab.review with its experiment ID and your argument, then end the turn.
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+192:  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).

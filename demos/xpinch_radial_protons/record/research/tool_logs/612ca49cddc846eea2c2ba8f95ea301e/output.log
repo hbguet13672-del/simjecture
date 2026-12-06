@@ -1,0 +1,29 @@
+{
+  "id": "exp_eb13a686e6136938ba7fd760",
+  "status": "succeeded",
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace",
+  "artifact_locations": {
+    "diagnostic_result.json": "coordinator",
+    "diagnostic_repair_summary.json": "coordinator",
+    "particle_work.json": "coordinator",
+    "boundary_history.json": "coordinator",
+    "pilot_raw.tar.gz": "coordinator",
+    "requested_inputs": "coordinator",
+    "used_inputs": "coordinator"
+  },
+  "collection_deferred": false,
+  "execution": {
+    "wall_seconds": 686.70925996796,
+    "returncode": 0,
+    "timed_out": false
+  }
+}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 35, in fetch_remote
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Select a completed worker experiment

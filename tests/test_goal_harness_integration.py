@@ -19,6 +19,7 @@ def combined_study(tmp_path):
     service = ResearchService.create(
         tmp_path / "combined",
         "Distinguish transport mechanisms and their physical limits",
+        workflow_policy="reviewed",
         completion_policy="explore",
         wall_seconds=360,
         execution_backend="process-cooperative",
@@ -42,8 +43,10 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
     from tests.test_research_helpers import assignment, request, result
 
     service = ResearchService.create(
-        tmp_path / "reunion", "Distinguish transport mechanisms",
-        completion_policy="explore", wall_seconds=360,
+        tmp_path / "reunion",
+        "Distinguish transport mechanisms",
+        completion_policy="explore",
+        wall_seconds=360,
         execution_backend="process-cooperative",
         free_exploration={"hypothesis_scope": {"transport": "Periodic diffusion and damping"}},
         scientific_taste={"extensions": {"isolation": "active", "visibility": "active"}},
@@ -54,13 +57,23 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
         "from pathlib import Path\nPath('result.json').write_text('{\"amplitude\":0.5}')"
     )
     initialize(service)
-    service.explore("propose", {"directions": [proposal("existing"), proposal(
-        "limit", "limits",
-        question="When do finite boundaries change the inferred decay?",
-        mechanism="Changing domain topology separates boundary effects from local transport",
-        observable="Amplitude sensitivity to domain topology",
-        test="Compare two domain topologies at fixed diffusivity and physical time",
-    )]})
+    service.explore(
+        "propose",
+        {
+            "directions": [
+                proposal("existing"),
+                proposal(
+                    "limit",
+                    "limits",
+                    question="When do finite boundaries change the inferred decay?",
+                    mechanism='Changing domain topology separates boundary effects from local '
+                        'transport',
+                    observable="Amplitude sensitivity to domain topology",
+                    test="Compare two domain topologies at fixed diffusivity and physical time",
+                ),
+            ]
+        },
+    )
     item = request(service, independent_ideas=True)
     ids = service.assign_helpers(
         [assignment(item["id"], name) for name in ["full.txt", "raw.txt"]], [], director="fixture"
@@ -77,18 +90,29 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
         assert data["macro_tree"]["free_exploration"]["decomposition"]["revision"] == 1
         reviewed.append(data)
         retained = proposal(
-            "independent", "spatial" if fits_macro else "nonexistent_leaf",
+            "independent",
+            "spatial" if fits_macro else "nonexistent_leaf",
             question="Does a second spatial harmonic separate the two mechanisms?",
             mechanism="Compare two registered Fourier modes under identical transport",
             test="Measure relative second-mode decay in the same periodic domain",
             observable="Relative Fourier-mode amplitude",
         )
-        return dict(request=item["id"], proposals=[
-            dict(helper=ids[0], decision="revise", direction=retained,
-                 rationale="Retain a distinct spatial discriminator with explicit controls"),
-            dict(helper=ids[1], decision="reject",
-                 rationale="This proposal lacks a distinct executable discriminator"),
-        ])
+        return dict(
+            request=item["id"],
+            proposals=[
+                dict(
+                    helper=ids[0],
+                    decision="revise",
+                    direction=retained,
+                    rationale="Retain a distinct spatial discriminator with explicit controls",
+                ),
+                dict(
+                    helper=ids[1],
+                    decision="reject",
+                    rationale="This proposal lacks a distinct executable discriminator",
+                ),
+            ],
+        )
 
     flow = ScientificWorkflow(service, decide, time.time() + 60)
     flow.settle()
@@ -99,10 +123,21 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
     assert ("independent" in service.explore()["free_exploration"]["assignments"]) == fits_macro
     tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
     chosen = service.explore()["recommended"]
-    json.loads(tools["research_direction"].forward("select", {"direction": chosen, "reason": "Run the existing in-scope test"}))
-    record = json.loads(tools["run_direction_probe"].forward(
-        chosen, "calc.py", [], ["result.json"], 5, stage="exploration",
-    ))
+    json.loads(
+        tools["research_direction"].forward(
+            "select", {"direction": chosen, "reason": "Run the existing in-scope test"}
+        )
+    )
+    record = json.loads(
+        tools["run_direction_probe"].forward(
+            chosen,
+            "calc.py",
+            [],
+            ["result.json"],
+            5,
+            stage="exploration",
+        )
+    )
     finish(service, record["id"])
     assert service._read("experiments", record["id"])["status"] == "succeeded"
     assert len(reviewed) == 1
@@ -110,7 +145,8 @@ def test_independent_idea_admission_never_blocks_existing_scientific_work(tmp_pa
 
 @pytest.mark.parametrize("ledger_prediction_ids", [False, True])
 def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scoped(
-    tmp_path, ledger_prediction_ids,
+    tmp_path,
+    ledger_prediction_ids,
 ):
     service = combined_study(tmp_path)
     initialize(service)
@@ -186,9 +222,7 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
     flow = ScientificWorkflow(service, decisions, time.time() + 90)
     tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
     operation = tools["research_direction"].forward
-    prepared = json.loads(
-        operation("prepare", {"direction": "amplitude"})
-    )
+    prepared = json.loads(operation("prepare", {"direction": "amplitude"}))
     assert prepared["selection_pending"]
     assert prepared["portfolio"]["host_recommended"] == service.explore()["recommended"]
     assert prepared["portfolio"]["macro_revision"] == 1
@@ -260,7 +294,8 @@ def test_macro_search_and_harness_share_real_execution_and_keep_hypotheses_scope
     assert next_direction == "spatial_alternative"
     followup = json.loads(
         operation(
-            "prepare", {"direction": next_direction},
+            "prepare",
+            {"direction": next_direction},
         )
     )
     assert followup["selection_pending"]
@@ -308,20 +343,33 @@ def test_stage_context_pages_large_proof_methods_without_losing_assignment(tmp_p
     initialize(service)
     tree = service.explore("tree")
     proof = {
-        "status": "running", "activity": "Agent working", "remaining_seconds": 1234,
-        "methods": [{"id": "approved_method", "status": "continue",
-                     "source": "original solver source\n" * 120000}],
-        "experiments": [{"id": f"exp_{i}", "diagnostics": "measured data" * 1000}
-                        for i in range(20)],
+        "status": "running",
+        "activity": "Agent working",
+        "remaining_seconds": 1234,
+        "methods": [
+            {
+                "id": "approved_method",
+                "status": "continue",
+                "source": "original solver source\n" * 120000,
+            }
+        ],
+        "experiments": [
+            {"id": f"exp_{i}", "diagnostics": "measured data" * 1000} for i in range(20)
+        ],
         "authority": "Independent reviews retain their declared scope",
     }
     tree["free_exploration"]["parallel_proof"] = proof
     monkeypatch.setattr(service, "explore", lambda action="tree": tree)
-    flow = ScientificWorkflow(service, lambda *args: pytest.fail("No new model call"),
-                              time.time() + 60)
+    flow = ScientificWorkflow(
+        service, lambda *args: pytest.fail("No new model call"), time.time() + 60
+    )
     flow.task = "Continue the original paired experiment; preserve the operator controls."
-    request = {"messages": [{"role": "system", "content": "Authority"},
-                            {"role": "user", "content": flow.task}]}
+    request = {
+        "messages": [
+            {"role": "system", "content": "Authority"},
+            {"role": "user", "content": flow.task},
+        ]
+    }
     projected = flow.visibility(request)
     text = projected["messages"][1]["content"]
     data = json.loads(text.split("\n", 1)[1])
@@ -412,15 +460,27 @@ def test_novelty_revision_replaces_an_unexecuted_widening_slot_and_retains_histo
 
 
 def test_completed_candidate_generation_survives_host_retry_without_another_model_call(
-    tmp_path, monkeypatch,
+    tmp_path,
+    monkeypatch,
 ):
     service = combined_study(tmp_path)
     initialize(service)
     first = proposal("amplitude")
-    service.explore("propose", {"directions": [first, proposal(
-        "limits_test", "limits", question="When does a boundary limit matter?",
-        mechanism="Finite boundaries perturb local decay", test="Compare boundary residuals",
-    )]})
+    service.explore(
+        "propose",
+        {
+            "directions": [
+                first,
+                proposal(
+                    "limits_test",
+                    "limits",
+                    question="When does a boundary limit matter?",
+                    mechanism="Finite boundaries perturb local decay",
+                    test="Compare boundary residuals",
+                ),
+            ]
+        },
+    )
     generated = []
 
     def decide(task, schema, data):
@@ -430,15 +490,20 @@ def test_completed_candidate_generation_survives_host_retry_without_another_mode
         generated.append(data)
         bundle = portfolio(first)
         bundle["designs"][1]["direction"].update(
-            subproblem="spatial", scope_refs=first["scope_refs"],
+            subproblem="spatial",
+            scope_refs=first["scope_refs"],
             hypothesis_ids=first["hypothesis_ids"],
         )
         return bundle
 
     flow = ScientificWorkflow(service, decide, time.time() + 90)
-    monkeypatch.setattr(flow, "_bind_macro_portfolio", lambda *a: (_ for _ in ()).throw(
-        RuntimeError("Host transfer interrupted after candidate generation")
-    ))
+    monkeypatch.setattr(
+        flow,
+        "_bind_macro_portfolio",
+        lambda *a: (_ for _ in ()).throw(
+            RuntimeError("Host transfer interrupted after candidate generation")
+        ),
+    )
     with pytest.raises(RuntimeError, match="Host transfer interrupted"):
         flow.prepare_selection("amplitude")
     recovered = ScientificWorkflow(service, decide, time.time() + 90)
@@ -455,13 +520,15 @@ def test_single_target_experiment_can_compare_frozen_rivals_without_changing_tar
     initialize(service)
     first = proposal("amplitude", hypothesis_ids=["diffusion"])
     service.explore("propose", {"directions": [first]})
-    flow = ScientificWorkflow(service, lambda *a: None, time.time()+60)
+    flow = ScientificWorkflow(service, lambda *a: None, time.time() + 60)
     tree = flow._research_tree(service.explore("tree"))
     requested = next(n for n in tree["nodes"] if n["id"] == "amplitude")
     macro = flow._macro_contract(tree, requested)
     bundle = portfolio(first)
     bundle["designs"][1]["direction"].update(
-        subproblem="spatial", hypothesis_ids=["diffusion"], scope_refs=["transport"],
+        subproblem="spatial",
+        hypothesis_ids=["diffusion"],
+        scope_refs=["transport"],
     )
     parsed = MacroPortfolio.model_validate(bundle)
     flow._bind_macro_portfolio(parsed, macro, tree)
@@ -480,17 +547,30 @@ def test_single_target_experiment_can_compare_frozen_rivals_without_changing_tar
 def test_native_macro_ready_selection_ignores_display_groups_and_other_leaves(tmp_path):
     service = combined_study(tmp_path)
     initialize(service)
-    service.explore("propose", {"directions": [proposal("ready"), proposal(
-        "other_leaf", "limits", question="Does finite size affect transport?",
-        mechanism="Boundary sensitivity changes the profile", test="Compare two domains",
-    )]})
-    flow = ScientificWorkflow(service, lambda *a: pytest.fail("Ready selection made a model call"),
-                              time.time()+60)
-    tools = {t.name: t for t in agent_tools(service.work, flow.deadline,
-                                         scientific_workflow=flow)}
-    result = json.loads(tools["research_direction"].forward(
-        "select", {"direction": "ready", "reason": "Run an already executable discriminator"}
-    ))
+    service.explore(
+        "propose",
+        {
+            "directions": [
+                proposal("ready"),
+                proposal(
+                    "other_leaf",
+                    "limits",
+                    question="Does finite size affect transport?",
+                    mechanism="Boundary sensitivity changes the profile",
+                    test="Compare two domains",
+                ),
+            ]
+        },
+    )
+    flow = ScientificWorkflow(
+        service, lambda *a: pytest.fail("Ready selection made a model call"), time.time() + 60
+    )
+    tools = {t.name: t for t in agent_tools(service.work, flow.deadline, scientific_workflow=flow)}
+    result = json.loads(
+        tools["research_direction"].forward(
+            "select", {"direction": "ready", "reason": "Run an already executable discriminator"}
+        )
+    )
     assert result["active"] == "ready"
     assert any(d["direction"] == "ready" for d in flow._state()["decisions"].values())
     assert not Journal(service, "active").snapshot("memory")[1].get("decisions")

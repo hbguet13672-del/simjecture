@@ -1,0 +1,136 @@
+{
+  "checks": {
+    "completed": true,
+    "scientific_evidence_eligible": false,
+    "finite_reduced": true
+  },
+  "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+  "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+  "plan_ref": "xpinch_boundary_gate",
+  "backend": {
+    "omp_num_threads": "4",
+    "geometry": "3D Cartesian",
+    "scheme": "explicit Yee"
+  },
+  "initialization_seconds": 3.220078610989731,
+  "stepping_seconds": 651.1752528589568,
+  "evolve_seconds": 654.3953314699465,
+  "actual_steps": 2000,
+  "actual_end_ns": 0.0040000000000002004,
+  "realized_dt_s": 2.0000000000001934e-15,
+  "steps_per_second": 3.071369790573408,
+  "assumptions": {
+    "Te_eV": 100.0,
+    "Ti_eV": 10.0,
+    "ne_m3": 1e+24,
+    "a_m": 0.00015,
+    "current_A": 260000.0,
+    "drift_m_s": -22957815.609233007,
+    "boundary_model": "axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted",
+    "initial_state": "neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted"
+  },
+  "scales": {
+    "dx_m": 1.5625e-05,
+    "cfl": 0.06646473842969072,
+    "omega_pe_dt": 0.1128292045468191,
+    "debye_m": 7.433941994700463e-08,
+    "debye_over_dx": 0.004757722876608296,
+    "skin_m": 5.314093265198896e-06,
+    "skin_over_dx": 0.3401019689727294,
+    "B_at_a_T": 219.1351271798585,
+    "omega_ce_dt_at_a": 0.07708384924447849,
+    "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+  },
+  "raw_files": {
+    "raw/reduced/field_energy.txt": 177044,
+    "raw/reduced/particle_energy.txt": 387238,
+    "raw/reduced/poynting.txt": 559551,
+    "raw/reduced/number.txt": 387298,
+    "raw/fields/fields/openpmd_002000.h5": 57723158,
+    "raw/fields/fields/paraview.pmd": 16,
+    "raw/fields/fields/openpmd_000000.h5": 57723158,
+    "raw/particles/particles/openpmd_002000.h5": 117514708,
+    "raw/particles/particles/paraview.pmd": 16,
+    "raw/particles/particles/openpmd_000000.h5": 151068143
+  },
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.2740267896517,
+  "initial_particle_j": 0.04697852634295212,
+  "final_total_j": 8.95369074627758,
+  "absorbed_energy_j": 0.16603295805420057,
+  "absorbed_count": 452148,
+  "absorbed_by_species_face_j": [
+    [
+      0.04157811009707236,
+      0.04141317761327888,
+      0.0,
+      0.041607597020241784,
+      0.04143407332360754,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      113332,
+      112806,
+      0,
+      113199,
+      112811,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.811291386773979,
+  "energy_closure_error_j": -0.34301169854593994,
+  "energy_relative_residual": -0.016123496596929677,
+  "tracked_particles": 256,
+  "work_max_abs_error_mev": 0.0010495907455922516,
+  "work_relative_l1_error": 0.0022849501208630505,
+  "diagnostic_seconds": 339.693544562906,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)",
+  "requested_steps": 2000,
+  "reduced_headers": {
+    "field_energy.txt": "#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)",
+    "particle_energy.txt": "#[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)",
+    "poynting.txt": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)",
+    "number.txt": "#[0]step() [1]time(s) [2]total_macroparticles() [3]electrons_macroparticles() [4]hydrogen_macroparticles() [5]carbon_macroparticles() [6]total_weight() [7]electrons_weight() [8]hydrogen_weight() [9]carbon_weight()"
+  },
+  "output_archive_bytes": 176174056,
+  "wall_seconds": 686.3324348280439
+}

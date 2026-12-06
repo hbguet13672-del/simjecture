@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"name\": \"python-experiment\", \"path\": \"SKILL.md\"}", "name": "read_skill", "description": null}, "id": "call_95633f31802c4544bf0eec1638695b15", "type": "function"}]}

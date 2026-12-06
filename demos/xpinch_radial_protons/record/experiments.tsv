@@ -1,0 +1,62 @@
+id	purpose	parent	plan	stage	execution	capability	source_sha256	wall_seconds	args
+exp_3fe80e32115cf0f43708c27f			note_2b16b9f62835e3e59abbf73c	exploration	failed	warpx-cpu-26.07	6f4c21f893b190471fc20cacac0bb142fb1bb8c77b4449fc32caabf8d09e0feb	3.118923853035085	[]
+exp_4fd46429047ad483cf77f37a			note_2b16b9f62835e3e59abbf73c	exploration	failed	warpx-cpu-26.07	cf11bb1afc578154c09fcf328749fe6137b631b9eb95545f2a44a2108a897c8a	0.25412293494446203	[]
+exp_9aab036146396183101be452			note_2b16b9f62835e3e59abbf73c	exploration	succeeded	warpx-cpu-26.07	ed659130e5d1edc5564066df462b66d9d5bd242902c9ce4c39bfce5b77543a63	6.191151238977909	[]
+exp_6bf2b2365bfe84693a621600			note_45023e1add00ea9f485e7880	exploration	succeeded	warpx-cpu-26.07	07132dc133aabe7770d9287136f30e9b2c5186172bde1aa6402eb6d09a5c0543	6.54369185102405	"[""--dt-fs"", ""2""]"
+exp_a40b97ab6a53c08708096aa8			note_45023e1add00ea9f485e7880	exploration	succeeded	warpx-cpu-26.07	07132dc133aabe7770d9287136f30e9b2c5186172bde1aa6402eb6d09a5c0543	8.404076252016239	"[""--dt-fs"", ""1""]"
+exp_4b20c8c23d01dff6fc3afbc7	diagnostic		note_45023e1add00ea9f485e7880	exploration	succeeded		2785ed98b2a38ec299cc6c858429c5e2e26856fa26d48518cf9cdc4223975fe8	0.3037697239778936	[]
+exp_ffb1942f18a80230a14c836f			note_91e5c2f6a3c46507c3ec1829	evidence	succeeded		2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48	80.75031938694883	[]
+exp_0bb914ef0999de2ae185ab44			note_91e5c2f6a3c46507c3ec1829	evidence	succeeded		3cbc5a256f3bcf3683377c76db514a60c10892ad89341a8d93eb1cc6e03978e4	2.718273917969782	[]
+exp_ac3c69ff133505366a092b61			note_91e5c2f6a3c46507c3ec1829	evidence	succeeded		d1444129f266cdf04a6f8e69578462ad7fab5ab1d6a4b2757374ff57db912f29	1.1589133610250428	[]
+exp_35f0f72c478f6347343b4c04			note_f7a914dd7b55b23a3a75220b	evidence	succeeded		a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb	24.390563110995572	[]
+exp_d01b413d3cf6bc0069e4f12d			note_f7a914dd7b55b23a3a75220b	evidence	succeeded		8529d68ea546da907477e67657e6aeb5583d61b4b8e401a106c581ac8bf3fe71	48.396324575005565	[]
+exp_59d1cdc5dba2d6f12f0fc139	diagnostic		note_f7a914dd7b55b23a3a75220b	exploration	succeeded		6a588ce1ad1cb66b2e5f81cda66bf066f240085e114968fba29d5a606ca82e48	1.3107553820009343	[]
+exp_d50337cc3b94ff124fe861e0	diagnostic		note_bab7452d557c05274046701e	exploration	succeeded		18e743de16dd08ad2311c7e0ff9e64500b046ce9c30a099730e0e32d1757008e	0.3041638580034487	[]
+exp_f402cacde1e9e0b97439e4c2			note_bab7452d557c05274046701e	exploration	succeeded	warpx-cpu-26.07	b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629	84.90278622496407	"[""--dt-fs"", ""2"", ""--steps"", ""2000""]"
+exp_9ffac3ed223fd178b6dbf36d	validation		note_2784c487ef777d727374c50c	exploration	succeeded	warpx-cpu-26.07	b0d8a320d4d8e1841aaa53da6be316f08803c16ce415a12020d36ddf950d0997	190.0568490389851	"[""--dt-fs"", ""1"", ""--steps"", ""4000""]"
+exp_8bdcc42b38e0eec400df36b5	diagnostic		note_2784c487ef777d727374c50c	exploration	succeeded		d930b56e422761dad69e263f0df2aad7ac89b1ef066316ec78052015cbdaece3	0.25472437700955197	[]
+exp_3dbd0cf66e1151152a43014c			note_2a89c6178d9387befec7fda2	exploration	succeeded	warpx-cpu-26.07	5a68df095e16cdd01ae5a8068a5eca52387d9e141c108fc9b71274b98aa8a909	90.6471766740433	"[""--dt-fs"", ""2"", ""--steps"", ""2000"", ""--refine"", ""1""]"
+exp_fa2a97257012090ddaf3cad5	diagnostic		note_2a89c6178d9387befec7fda2	exploration	succeeded		9eedc03dd78b9ed3ffa6bc7208d1b6c85e1a214c91815a19562787dcc98dbcf2	1.3105954939965159	[]
+exp_eb13a686e6136938ba7fd760			note_2a89c6178d9387befec7fda2	exploration	succeeded	warpx-cpu-26.07	5a68df095e16cdd01ae5a8068a5eca52387d9e141c108fc9b71274b98aa8a909	686.70925996796	"[""--dt-fs"", ""2"", ""--steps"", ""2000"", ""--refine"", ""2""]"
+exp_8c4a81eb3395e3f551f23a2a	diagnostic	exp_eb13a686e6136938ba7fd760	note_2a89c6178d9387befec7fda2	exploration	succeeded		4697a559edcfec8008e18a1ac46451163bca1ee57e1d0cd1d79ef6c527b8682a	4.682964068022557	"[""spatial_inputs/coarse"", ""spatial_inputs/fine""]"
+exp_0c73c24d856879ea8ff5d853	diagnostic		note_2a89c6178d9387befec7fda2	exploration	succeeded		31f6d3c68ddc0bc99a8b492f979109fdf288e27cd9697ccb50f86ba7d594db29	4.632709936995525	"[""spatial_inputs/coarse"", ""spatial_inputs/fine""]"
+exp_9734b661f3dc67c629cc56a6			note_591eaffee4504875ba412823	exploration	failed	warpx-cpu-26.07	1f0b4a3fcff419fcb181a3eb44519dd5dafb586cb8c08342aa089e290585ba24	0.3548876519780606	"[""--boundary"", ""open"", ""--steps"", ""2000"", ""--dt-fs"", ""2""]"
+exp_03b3dc88db99f322daac60fe			note_591eaffee4504875ba412823	exploration	succeeded	warpx-cpu-26.07	f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d	3.9801639200304635	"[""--boundary"", ""open"", ""--steps"", ""2000"", ""--dt-fs"", ""2""]"
+exp_aed4df4ce709b911e0129312			note_591eaffee4504875ba412823	exploration	succeeded	warpx-cpu-26.07	f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d	4.884417674969882	"[""--boundary"", ""closed"", ""--steps"", ""2000"", ""--dt-fs"", ""2""]"
+exp_f96f105d9f0eed20b0f5f3ad			note_591eaffee4504875ba412823	exploration	succeeded	warpx-cpu-26.07	86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5	88.46674135199282	"[""--dt-fs"", ""2"", ""--steps"", ""2000""]"
+exp_d244b2792f93dab621fd1306	diagnostic		note_591eaffee4504875ba412823	exploration	succeeded		e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179	0.3042043999885209	[]
+exp_f04b591f112ec50b67de697d			note_9d6b0d98d30c9d0c20de7f94	exploration	succeeded		86f14b127267c6c474f15a0b938bcd1db1386cc8298be9039f53f0f2bb8fcfb5	0.454971820989158	[]
+exp_4b0723f0f2840a88f6f94514			note_9d6b0d98d30c9d0c20de7f94	exploration	succeeded		792d3ec382999212d8dbea8ded689987a574c634c3a4f997c6e107b3ef5759cd	0.6050610709935427	[]
+exp_bd19610b4d3ca14083c9c3e9	diagnostic		note_9d6b0d98d30c9d0c20de7f94	exploration	succeeded		ab9d02e8330c4623fa41d2f202bafa62ef8cdfc944eb7c05441bd662a10d13b0	0.2536802089889534	[]
+exp_3ef75f42c31fe3f4f04eb306			note_ec4c38bccfee89d73a3d858e	exploration	succeeded	warpx-cpu-26.07	fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827	344.60212858900195	"[""--transport"", ""none"", ""--dt-fs"", ""2"", ""--steps"", ""6000"", ""--refine"", ""1""]"
+exp_3aea2456b564c149df5c7ccb			note_ec4c38bccfee89d73a3d858e	exploration	failed	warpx-cpu-26.07	fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827	356.62342808098765	"[""--transport"", ""radial"", ""--dt-fs"", ""2"", ""--steps"", ""6000"", ""--refine"", ""1""]"
+exp_089311f8237a6f601f390a9a			note_ec4c38bccfee89d73a3d858e	exploration	succeeded	warpx-cpu-26.07	fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827	324.71622983703855	"[""--transport"", ""axial"", ""--dt-fs"", ""2"", ""--steps"", ""6000"", ""--refine"", ""1""]"
+exp_93ef26e0f7b2291b496c594a	diagnostic		note_ec4c38bccfee89d73a3d858e	exploration	succeeded		97724dd1fb771623697a01ae0cb6aefb55d805d563bfcc8d1e99b0bb41134814	1.3102391340071335	"[""--case"", ""baseline"", ""--experiment"", ""exp_3ef75f42c31fe3f4f04eb306""]"
+exp_a4feb1b42ba4813520a733b3	diagnostic	exp_089311f8237a6f601f390a9a	note_ec4c38bccfee89d73a3d858e	exploration	succeeded		c603d5a3492a8ab662f8becb2931875b6fe01b5bc624c81da1e1f757ee5bf1b8	4.234477865044028	[]
+exp_d33feb8440ac42eb81845feb	diagnostic	exp_a4feb1b42ba4813520a733b3	note_79c48af8dd530b00c78a020d	exploration	succeeded		10cee7bc6e10e1b9273c650ab7afdd1535c0a13d4a990857e92e44949271b3f6	1.566694320004899	[]
+exp_39f094ed60ba585efc0646ce	diagnostic	exp_d33feb8440ac42eb81845feb	note_79c48af8dd530b00c78a020d	exploration	succeeded		4f0eb14e8f40aa72ba3c5eb781a2168157b33ff88829a6fcf288c13f2fe5d7af	1.5651510879979469	[]
+exp_8ba5065bcd75e21c1de97901	diagnostic	exp_39f094ed60ba585efc0646ce	note_79c48af8dd530b00c78a020d	exploration	succeeded		16d9f177a93253170d2387c35e0f3ae433567144e5e361981a27274d2f439598	0.6074095380026847	[]
+exp_f746809d1673b2a05684a66d			note_d0aa6291d3b2b8dda1cd4f70	exploration	succeeded		aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09	22.93338744295761	"[""main""]"
+exp_01bb0dc382f479be95871b57	validation	exp_f746809d1673b2a05684a66d	note_d0aa6291d3b2b8dda1cd4f70	exploration	succeeded		aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09	9.714535077975597	"[""control""]"
+exp_9ebf568561c8dfee8d11e8ed	diagnostic		note_d0aa6291d3b2b8dda1cd4f70	exploration	succeeded		0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86	1.2104892939678393	[]
+exp_b19e612157d02d94dbfc2ee8			note_d0aa6291d3b2b8dda1cd4f70	exploration	succeeded		a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac	1.562411310034804	[]
+exp_9f5a7ac8fae76e85ed5b241e			note_600db833f0fef492336c78bd	exploration	succeeded		4d8d4146f4eacd876233333430e07ae818816ec6bac10a3ab11aae4d84a81f63	0.2539090150385164	[]
+exp_0deb5e55e360859f26dae706	diagnostic		note_4882f6e179a30cba3bb8b9b4	exploration	succeeded		2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6	1.008857104985509	[]
+exp_d0834a2e69c4b768a907cf53	diagnostic		note_4882f6e179a30cba3bb8b9b4	exploration	succeeded		b8293d66f9729b9c70401dd538cfc20aeec2825e0799774aca4497f8cb785305	0.856347257969901	[]
+exp_924ca4ad4859fe855bbbf99e			note_efc8b1f3e65c485c6fe54b20	exploration	succeeded		b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a	0.5074286419549026	"[""analytic""]"
+exp_0d7dd4c85e4619b568bf00c2			note_efc8b1f3e65c485c6fe54b20	exploration	succeeded		b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a	0.707193830050528	"[""pilot""]"
+exp_f4f5ee67554740b0487d6171			note_efc8b1f3e65c485c6fe54b20	exploration	succeeded		b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a	3.778122572985012	"[""main""]"
+exp_71179d2d3d826c2ca844fa78			note_efc8b1f3e65c485c6fe54b20	exploration	succeeded		d3d4ea4f342adf85c2d9ebef77c35e2d40a684a515fdadf21ac3afcc0e87adb5	14.439140515984036	"[""paired""]"
+exp_886dbf2538979be18578c752			note_efc8b1f3e65c485c6fe54b20	exploration	succeeded		d3d4ea4f342adf85c2d9ebef77c35e2d40a684a515fdadf21ac3afcc0e87adb5	5.589058501005638	"[""limits""]"
+exp_d1d3481882bdd1f76bb68df8	diagnostic	exp_f4f5ee67554740b0487d6171	note_0a014c7d219d66a75a008380	exploration	succeeded		d7ccde2613d53ad534c5c9c2c54bf560d7593cceb6c114a7082de4928958e7b2	1.815140346006956	[]
+exp_4890ee4e3de87d759af9fff7	diagnostic		note_7d3c4c12fbc7254dd2cacced	exploration	failed		9a05e815fbedb749abc7b5f66328086f8ec300788db47c21a369b38e8c5df92f	3.9023457710281946	[]
+exp_b642334205466f5f6662fa8e	diagnostic	exp_4890ee4e3de87d759af9fff7	note_7d3c4c12fbc7254dd2cacced	exploration	failed		37a67f948c534e3443b845ad1a1f56450330c356770bf2a29d8b887322cff5ee	4.298322496993933	[]
+exp_14db772b885bb52da18d2316	diagnostic	exp_b642334205466f5f6662fa8e	note_7d3c4c12fbc7254dd2cacced	exploration	succeeded		6a6487de9a286117d5cd02e77ec5a1e348999e7cba23f2ce440954e2a2c7ca52	4.248498453991488	[]
+exp_d7c71b5f41d373c7d6c308eb	diagnostic		note_7d3c4c12fbc7254dd2cacced	exploration	succeeded		8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e	0.9607692210120149	[]
+exp_990cdf121174b3599543b59e	diagnostic		note_7d3c4c12fbc7254dd2cacced	exploration	succeeded		0f588a53b458e0a002efd715196210f056249e435a686e39af8de04fb4d4c534	0.30452607898041606	[]
+exp_43236f6950de680a79ff200b	diagnostic		note_85d0eafdfe4dd76c20948f70	exploration	succeeded		eeb1923f62711104027cb8d48f387457f392e68bebf5807a4acae5e9e87b77ec	0.8582031389814802	[]
+exp_e7863ee44ee3742822ca3fd2	diagnostic		note_85d0eafdfe4dd76c20948f70	exploration	succeeded		27bd76dfee2d831a9eb537c9561bb023e39c6c7a9a524086fce1b82aa5e73dca	0.605808978958521	[]
+exp_cc656b4c0e491fa4ac6f77f9			note_39e3d2716953aae290633a91	exploration	succeeded		202efa98cb27ec0e401ca28d37f3fb45934b87e0f64cec1d633b744d061c33a0	0.7060523899854161	[]
+exp_66c29cf430cff670f88fbd70			note_39e3d2716953aae290633a91	exploration	succeeded		6622019e54337bd2d2daf08e098fcb73f53037bc20c49aacf6c3d2fef1d8d11c	30.806203287967946	[]
+exp_68a393d4294903ed87111701	diagnostic		note_39e3d2716953aae290633a91	exploration	succeeded		a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa	1.6606255620135926	[]
+exp_4577c69fa9fab933ab710e11	diagnostic		note_08f42c5c32a84303282630bb	exploration	succeeded		987421ae0de0840cc552e3242618013091b2659fb2fdaae5301ac4f5750a783d	0.25352445896714926	[]

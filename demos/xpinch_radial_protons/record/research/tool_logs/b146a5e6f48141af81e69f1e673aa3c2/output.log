@@ -1,0 +1,16 @@
+missing links []
+sections ['## 实验目标、输入和独立审查范围', '## 条件轴向供能见证及本轮时序判别', '## 新增有限回流与锥面输运：条件性存在结果', '## 自洽动态探索为何尚不能归因', '## 有限电极和竞争场源：保留条件需求', '## 恢复资料的实际核验、控制和规划出口', '## 下一实验的可检验介入、预测及重开条件', '## 证据交付与未解决原命题', '## 1. 证明或支持主目标：原始主命题的支持证据', '## 2. 证伪主目标：对同一原始主命题的反驳证据', '## 3. 证明或支持其他同等价值目标：已建立的机制可辨识性结论', '## 报告状态、图件缺项及复现入口']
+未取得相关数据内容 False
+新增内容未取得 False
+77未下载 False
+预算为0 False
+补充材料链接及论文数据DOI为待取得 False
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/exp_990cdf121174b3599543b59e.json'

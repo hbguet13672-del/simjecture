@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for CycleUpdate
+  Value error, Complete a recorded step or retain an explicit inconclusive cycle [type=value_error, input_value={'direction': 'preserved_...分配，不重算。'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error

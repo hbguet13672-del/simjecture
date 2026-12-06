@@ -52,8 +52,15 @@ def test_native_worker_tools_share_plan_receipt_and_measured_output(tmp_path):
     assert receipt["plan"] == selected["plan"]
     assert receipt.get("stage", "evidence") == "evidence"
     with pytest.raises(ValueError, match="stage must"):
-        run("direction_test", "calc.py", [], ["result.json"], 4.0,
-            inputs=["measurement.json"], stage="invalid")
+        run(
+            "direction_test",
+            "calc.py",
+            [],
+            ["result.json"],
+            4.0,
+            inputs=["measurement.json"],
+            stage="invalid",
+        )
     end = time.monotonic() + 8
     while True:
         result = json.loads(
@@ -93,7 +100,11 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
     from .test_autonomous_exploration import direction
 
     service = ResearchService.create(
-        tmp_path, "Measure a coordinate drift", wall_seconds=90, completion_policy="explore",
+        tmp_path,
+        "Measure a coordinate drift",
+        workflow_policy="reviewed",
+        wall_seconds=90,
+        completion_policy="explore",
         execution_backend="process-cooperative",
     )
     service.freeze_protocol("Compare matched-time positions and report diagnostic limits.")
@@ -106,8 +117,12 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
         "x = json.loads(Path('positions.json').read_text())\n"
         "Path('result.json').write_text(json.dumps({'mean': statistics.mean(x)}))\n"
     )
-    params = dict(source="fit.py", inputs=["positions.json"], outputs=["result.json"],
-                  measurements={"mean_mm": ["result.json", "mean"]})
+    params = dict(
+        source="fit.py",
+        inputs=["positions.json"],
+        outputs=["result.json"],
+        measurements={"mean_mm": ["result.json", "mean"]},
+    )
     with pytest.raises(ValueError, match="Select"):
         analyze(**params, direction="fit")
     act("propose", {"directions": [direction("fit")]})
@@ -123,15 +138,16 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
         time.sleep(0.05)
     restarted = ResearchService(tmp_path)
     tree = restarted.explore("checkpoint")
-    observation, = tree["nodes"][1]["observations"]
+    (observation,) = tree["nodes"][1]["observations"]
     assert observation["status"] == "checked_diagnostic"
     assert observation["observed_metrics"] == {"mean_mm": 1}
     assert restarted.measurement_context() == [
         {"experiment": receipt["id"], "stage": "exploration", "values": {"mean_mm": 1}}
     ]
     from conjecture_solver.scientific_cognition import _knowledge_state
+
     state = _knowledge_state(restarted, {})
-    observed, = state["observations"].values()
+    (observed,) = state["observations"].values()
     assert observed["value"] == 1 and observed["qualification"] == "diagnostic"
     assert state["verified"] == state["splits"] == {}
     with pytest.raises(ValueError):
@@ -143,7 +159,9 @@ def test_diagnostic_python_survives_context_reset_and_report_freeze(tmp_path):
     experiment = service.root / "experiments" / receipt["id"] / "workspace"
     (experiment / "result.json").write_text('{"mean": -10}')
     assert restarted.measurement_context() == []
-    assert restarted.explore("checkpoint")["nodes"][1]["observations"][0]["status"] == "inconclusive"
+    assert (
+        restarted.explore("checkpoint")["nodes"][1]["observations"][0]["status"] == "inconclusive"
+    )
 
 
 def test_native_direction_schema_and_invalid_field_recovery(tmp_path):
@@ -190,8 +208,12 @@ def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_p
     from .test_research_taste import demo, feedback, finish, register, search
 
     s = ResearchService.create(
-        tmp_path, "Distinguish diffusion from damping", wall_seconds=180, completion_policy="explore",
-        execution_backend="process-cooperative", scientific_taste={"mode": "active"},
+        tmp_path,
+        "Distinguish diffusion from damping",
+        wall_seconds=180,
+        completion_policy="explore",
+        execution_backend="process-cooperative",
+        scientific_taste={"mode": "active"},
     )
     s.freeze_protocol("Keep physical parameters fixed.")
     (s.work / "diffusion.py").write_text(demo.CALCULATION)
@@ -200,9 +222,19 @@ def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_p
     metrics = {"amplitude": ["result.json", "amplitude"], "alias": ["result.json", "amplitude"]}
     if search_first:
         search(s)
-    s.explore("propose", {"directions": [direction(
-        "modes", test=candidate["operation"], metrics=metrics, issue_id="issue_decay",
-    )]})
+    s.explore(
+        "propose",
+        {
+            "directions": [
+                direction(
+                    "modes",
+                    test=candidate["operation"],
+                    metrics=metrics,
+                    issue_id="issue_decay",
+                )
+            ]
+        },
+    )
     selected = s.explore("select", {"direction": "modes", "reason": "Resolve wave-number scaling"})
     plan = selected["nodes"][1]["plan"]
     if not search_first:
@@ -217,6 +249,7 @@ def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_p
     # registration from the original selected direction on restart.
     if not search_first:
         from conjecture_solver.research_service import put
+
         receipt.pop("measurements")
         put(s.root / "experiments" / (receipt["id"] + ".json"), receipt)
         assert s.measurement_context()[0]["values"]["amplitude"] == pytest.approx(0.725892638682465)
@@ -226,12 +259,13 @@ def test_direction_search_and_predictions_share_one_real_diffusion_receipt(tmp_p
     store = {}
     state = _knowledge_state(restarted, store)
     from conjecture_solver.scientific_cognition import director_frontier
+
     director = director_frontier(restarted, store, {"progress"})
     assert director["observation_count"] == director["prediction_splits"] == 1
     assert director["observations"][0]["value"] == pytest.approx(0.725892638682465)
-    observed, = state["observations"].values()
+    (observed,) = state["observations"].values()
     assert observed["value"] == pytest.approx(0.725892638682465)
-    split, = state["splits"].values()
+    (split,) = state["splits"].values()
     assert split["matches"] == "mechanism_diffusion" and split["experiments"] == [receipt["id"]]
     assert state["verified"] == {}
     feedback(restarted, receipt)

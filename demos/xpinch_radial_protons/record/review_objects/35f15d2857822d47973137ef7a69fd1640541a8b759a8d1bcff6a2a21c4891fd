@@ -1,0 +1,20 @@
+{
+  "id": "note_7d3c4c12fbc7254dd2cacced",
+  "created_at": 1796478989.0771258,
+  "authority": "worker_note",
+  "statement": "\u6838\u9a8c211\u6587\u4ef6\u6e05\u5355\u53ca134\u6062\u590d\u6587\u4ef6\uff1b\u89e3\u6790\u771f\u5b9eXLSX\u5355\u5143\u683c\u3001\u516c\u5f0f/\u7f13\u5b58\u548c\u6ce2\u5f62\u5934/\u5217\uff0c\u8bb0\u5f55\u5355\u4f4d\u3001\u7b26\u53f7\u3001\u65f6\u95f4\u57fa\u51c6\u4e0e\u8eab\u4efd\u7591\u70b9\uff0c\u5bf9\u7167\u8bba\u6587\u56fe\u8868\u3002\u6bd4\u8f83\u5fc5\u8981\u5f2f\u8f6c\u65f6\u5e8f\u548c\u63a2\u6d4b\u5668\u63a5\u53d7\u5ea6\u4e24\u8def\u3002\u767b\u8bb0PNG\u4e0e\u7f3a\u6d4b\u6e05\u5355\uff0c\u4e0d\u65b0\u8dd1\u6c42\u89e3\u5668\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction recovered_data_audit",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "blocked": "\u5c40\u57df\u91cf\u6216\u5fc5\u8981\u6807\u5b9a\u7f3a\u5931\uff0c\u4e0d\u80fd\u5224\u522b\u3002",
+    "usable": "\u627e\u5230\u81f3\u5c11\u4e00\u4e2a\u53ef\u7528\u4e8e\u540e\u7ee7\u6bd4\u8f83\u7684\u7ea6\u675f\u3002"
+  },
+  "estimated_seconds": 2400.0,
+  "evidence_bindings": {}
+}

@@ -1,0 +1,221 @@
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+{
+  "id": "xpinch_4ps_control",
+  "parent": "xpinch_em",
+  "title": "承接9B修订：4 ps同窗独立时间步与完整账本对照",
+  "question": "2fs减半为1fs是否改变4ps能量闭合和长窗配置选择？",
+  "mechanism": "固定三维Yee/Boris、CH2真实质量、260kA高斯载流初态及吸收边界，仅改变dt。",
+  "observable": "末态能量、吸收能、Poynting通量、稳定粒子身份的Wr/Wphi/Wz及动能误差。",
+  "test": "xpinch_diagnostic.py与diagnostic_hooks.py独立1fs×4000步，对比exp_f402cacde1e9e0b97439e4c2的2fs×2000步；物理窗均4ps。",
+  "controls": [
+    "初态能量和实际终时一致",
+    "保留原末态能量差1%门限及全部失败项",
+    "完整场/粒子/吸收/Poynting账本，通量已经计入，不重复扣除",
+    "未解析横向skin和Debye尺度及边界模型限制独立保留"
+  ],
+  "estimated_seconds": 400,
+  "contribution_kind": "numerical_control",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "时间敏感则修复配置，否则仅继续库存、边界及空间门控，不能直接授予物理资格。",
+  "subproblem": "selfconsistent",
+  "hypothesis_ids": [
+    "h_disruption",
+    "h_axial"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_f402cacde1e9e0b97439e4c2"
+  ],
+  "evidence_context": "直接承接9B 0f112e5a87504f5783c677c1adecdd84 revise及note_634263866c292de5e2125aa3。基线残差−0.0160893、电功L1误差0.00246696；11.7458J Poynting流出已计入。",
+  "metrics": {
+    "actual_end_ns": [
+      "diagnostic_result.json",
+      "actual_end_ns"
+    ],
+    "energy_relative_residual": [
+      "diagnostic_result.json",
+      "energy_relative_residual"
+    ],
+    "work_relative_l1_error": [
+      "diagnostic_result.json",
+      "work_relative_l1_error"
+    ],
+    "completed": [
+      "diagnostic_result.json",
+      "checks.completed"
+    ],
+    "energy_pair_difference": [
+      "pair_4ps.json",
+      "energy_pair_difference"
+    ],
+    "ledger_available": [
+      "pair_4ps.json",
+      "ledger_available"
+    ]
+  },
+  "measurement_definitions": {
+    "actual_end_ns": {
+      "unit": "ns",
+      "definition": "实际reduced末行时间"
+    },
+    "energy_relative_residual": {
+      "unit": "1",
+      "definition": "(末态场粒子能+吸收动能+Poynting流出−初态能)/初态能"
+    },
+    "work_relative_l1_error": {
+      "unit": "1",
+      "definition": "跟踪质子电功与动能增量绝对误差总和/动能增量绝对值总和"
+    },
+    "completed": {
+      "unit": "1",
+      "definition": "实际步数与有限值检查，不代表物理资格"
+    },
+    "energy_pair_difference": {
+      "unit": "1",
+      "definition": "两个4ps独立回执的末态场粒子能量绝对差/2fs基线末态能量"
+    },
+    "ledger_available": {
+      "unit": "1",
+      "definition": "场、粒子、吸收能及Poynting通量全部有限且可读取"
+    }
+  },
+  "outcomes": {
+    "consistent": {
+      "probability": 0.55,
+      "knowledge_value": 0.5,
+      "prediction": "同窗末态能量差<1%且账本可恢复。",
+      "decision": "保留短窗时间一致性，继续边界及空间门控。"
+    },
+    "sensitive": {
+      "probability": 0.45,
+      "knowledge_value": 0.6,
+      "prediction": "末态差>=1%或电功诊断明显敏感。",
+      "decision": "保留失败并定位误差，更新长窗预算。"
+    }
+  },
+  "distinctness": "原0.2ps配对不能替代新增4ps损失窗控制。",
+  "goal_link": "自洽复现和电功归因的时间误差控制。",
+  "decision_target": "是否保持2fs长窗配置，或先修复时间离散和诊断。",
+  "discrimination_cycle": {
+    "target": "selfconsistent",
+    "scope": {
+      "window_ns": 0.004,
+      "grid": "32x32x80",
+      "dt_fs": 1
+    },
+    "steps": [
+      {
+        "id": "run_half",
+        "phase": "execution",
+        "seconds": 220,
+        "purpose": "独立1fs同窗控制执行",
+        "independent": true
+      },
+      {
+        "id": "compare",
+        "phase": "analysis",
+        "seconds": 130,
+        "purpose": "初态与完整账本比较",
+        "depends_on": [
+          "run_half"
+        ]
+      }
+    ],
+    "omitted_phases": {
+      "preparation": "复用现有参数化诊断。",
+      "control": "本独立执行即为对已有2fs基线的控制。",
+      "review": "工程控制不裁决机制，方法审查随物理证据。"
+    },
+    "reserve_seconds": 50,
+    "exits": [
+      {
+        "outcome": "consistent",
+        "conditions": [
+          {
+            "metric": "energy_pair_difference",
+            "upper": 0.01
+          },
+          {
+            "metric": "ledger_available",
+            "equals": true
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "run_half",
+          "compare"
+        ],
+        "next_action": "继续边界及空间门控。"
+      },
+      {
+        "outcome": "sensitive",
+        "conditions": [
+          {
+            "metric": "energy_pair_difference",
+            "lower": 0.01
+          }
+        ],
+        "action": "inconclusive",
+        "requires_steps": [
+          "run_half",
+          "compare"
+        ],
+        "next_action": "定位误差并保留失败。"
+      }
+    ],
+    "inconclusive_action": "保留输出及限制，不证伪物理。",
+    "cost_basis": "4ps基线84.90秒，dt减半约170秒，另含分析余量。"
+  }
+}import json
+from lab import lab
+D=dict(id='xpinch_4ps_control',parent='xpinch_em',title='承接9B修订：4 ps同窗独立时间步与完整账本对照',question='2fs减半为1fs是否改变4ps能量闭合和长窗配置选择？',mechanism='固定三维Yee/Boris、CH2真实质量、260kA高斯载流初态及吸收边界，仅改变dt。',observable='末态能量、吸收能、Poynting通量、稳定粒子身份的Wr/Wphi/Wz及动能误差。',test='xpinch_diagnostic.py与diagnostic_hooks.py独立1fs×4000步，对比exp_f402cacde1e9e0b97439e4c2的2fs×2000步；物理窗均4ps。',controls=['初态能量和实际终时一致','保留原末态能量差1%门限及全部失败项','完整场/粒子/吸收/Poynting账本，通量已经计入，不重复扣除','未解析横向skin和Debye尺度及边界模型限制独立保留'],estimated_seconds=400,contribution_kind='numerical_control',bridge_to='xpinch_em',bridge_test='时间敏感则修复配置，否则仅继续库存、边界及空间门控，不能直接授予物理资格。',subproblem='selfconsistent',hypothesis_ids=['h_disruption','h_axial'],scope_refs=['goal'],evidence_refs=['exp_f402cacde1e9e0b97439e4c2'],evidence_context='直接承接9B 0f112e5a87504f5783c677c1adecdd84 revise及note_634263866c292de5e2125aa3。基线残差−0.0160893、电功L1误差0.00246696；11.7458J Poynting流出已计入。',metrics={'actual_end_ns':['diagnostic_result.json','actual_end_ns'],'energy_relative_residual':['diagnostic_result.json','energy_relative_residual'],'work_relative_l1_error':['diagnostic_result.json','work_relative_l1_error'],'completed':['diagnostic_result.json','checks.completed']},measurement_definitions={'actual_end_ns':dict(unit='ns',definition='实际reduced末行时间'),'energy_relative_residual':dict(unit='1',definition='(末态场粒子能+吸收动能+Poynting流出−初态能)/初态能'),'work_relative_l1_error':dict(unit='1',definition='跟踪质子电功与动能增量绝对误差总和/动能增量绝对值总和'),'completed':dict(unit='1',definition='实际步数与有限值检查，不代表物理资格')},outcomes={'consistent':dict(probability=.55,knowledge_value=.5,prediction='同窗末态能量差<1%且账本可恢复。',decision='保留短窗时间一致性，继续边界及空间门控。'),'sensitive':dict(probability=.45,knowledge_value=.6,prediction='末态差>=1%或电功诊断明显敏感。',decision='保留失败并定位误差，更新长窗预算。')},distinctness='原0.2ps配对不能替代新增4ps损失窗控制。',goal_link='自洽复现和电功归因的时间误差控制。',decision_target='是否保持2fs长窗配置，或先修复时间离散和诊断。',discrimination_cycle=dict(target='selfconsistent',scope={'window_ns':.004,'grid':'32x32x80','dt_fs':1},steps=[dict(id='run_half',phase='execution',seconds=220,purpose='独立1fs同窗控制执行',independent=True),dict(id='compare',phase='analysis',seconds=130,purpose='初态与完整账本比较',depends_on=['run_half'])],omitted_phases={'preparation':'复用现有参数化诊断。','control':'本独立执行即为对已有2fs基线的控制。','review':'工程控制不裁决机制，方法审查随物理证据。'},reserve_seconds=50,exits=[dict(outcome='consistent',conditions=[dict(metric='energy_pair_difference',upper=.01),dict(metric='ledger_available',equals=True)],action='complete',requires_steps=['run_half','compare'],next_action='继续边界及空间门控。'),dict(outcome='sensitive',conditions=[dict(metric='energy_pair_difference',lower=.01)],action='inconclusive',requires_steps=['run_half','compare'],next_action='定位误差并保留失败。')],inconclusive_action='保留输出及限制，不证伪物理。',cost_basis='4ps基线84.90秒，dt减半约170秒，另含分析余量。'))
+open('direction_4ps.json','w').write(json.dumps(D,ensure_ascii=False,indent=2))
+print(json.dumps(lab.explore('propose',{'directions':[D]}),ensure_ascii=False))
+{
+  "id": "note_634263866c292de5e2125aa3",
+  "created_at": 1796451866.57123,
+  "authority": "worker_note",
+  "statement": "承接9B 0f112e5a87504f5783c677c1adecdd84 revise及Director replan：先一次4ps同窗dt/2(1fs×4000步)，与exp_f402cacde1e9e0b97439e4c2配对，保留1%末态差标准及完整边界账本，检验能量和电功诊断；不将未解析横向空间误差视为机制。生成WINDOW_PLAN.md/window_budget.json，列150000步/6368秒基线及全周期。遵从优先全局计划，长窗前必须完成库存、边界及数值门控；门控失败则有界边界敏感性实验，不能以旧局部计划绕过。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f402cacde1e9e0b97439e4c2"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "时间误差": "同窗dt减半使结果明显改变，先修复",
+    "边界空间误差": "dt减半不足以修复，比较边界与网格，不赋予机制资格"
+  },
+  "estimated_seconds": 2400.0,
+  "evidence_bindings": {
+    "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74"
+  }
+}

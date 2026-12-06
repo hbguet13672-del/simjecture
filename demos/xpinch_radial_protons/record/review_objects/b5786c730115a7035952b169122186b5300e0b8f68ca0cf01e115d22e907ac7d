@@ -1,0 +1,411 @@
+Exit code: 0
+class MultiFabWrapper(object):
+    """Wrapper around MultiFabs
+    This provides a convenient way to query and set data in the MultiFabs.
+    The indexing is based on global indices.
+
+    Parameters
+    ----------
+     mf_name: string, optional
+         The name of the MultiFab to be accessed, as specified in the MultiFab registry.
+         The Multifab will be accessed anew from WarpX everytime it is called if this
+         argument is given instead of directly providing the Multifab. Either this
+         or the mf must be specified.
+
+     mf: MultiFab, optional
+         The Multifab that is wrapped. Either this or mf_name must be specified.
+
+     idir: int, optional
+         For MultiFab that is an element of a vector, the direction number, 0, 1, or 2.
+
+     level: int
+         The refinement level
+
+     create_new: boolean, optional
+         If True, a new MultiFab with the name mf_name, idir, and level will be
+         created and added to the registry. The following input parameters
+         are used to set the properties of the MultiFab.
+
+     ba: BoxArray, optional
+         The BoxArray for the new MultiFab, defaults to warpx.boxArray(level).
+
+     dm: DistributionMapping, optional
+         The DistributionMapping for the new MultiFab, defaults to warpx.DistributionMap(level)
+
+     ncomp: int, optional
+         The number of components for the new MultiFab, defaults to 1.
+
+     ngrow: IntVect or int, optional
+         The number of guard cells for the new MultiFab, defaults to 0.
+
+     initial_value: float, optional
+         The initial value for the new MultiFab, defaults to 0.
+
+     remake: boolean, optional
+         Whether the new MultiFab is to be remade, for example during a load balance.
+         Defaults to True.
+
+     redistribute_on_remake: boolean, optional
+         Whether the data in the new MultiFab is redistributed when it is remade.
+         Defaults to True.
+    """
+
+    def __init__(
+        self,
+        mf=None,
+        mf_name=None,
+        idir=None,
+        level=0,
+        create_new=False,
+        ba=None,
+        dm=None,
+        ncomp=1,
+        ngrow=0,
+        initial_value=0.0,
+        remake=True,
+        redistribute_on_remake=True,
+    ):
+        import warnings
+
+        warnings.warn(
+            """The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.""",
+            UserWarning,
+            stacklevel=2,
+        )
+
+        self._mf = mf
+        self.mf_name = mf_name
+        self.idir = idir
+        self.level = level
+        self.create_new = create_new
+        self.ba = ba
+        self.dm = dm
+        self.ncomp = ncomp
+        self.ngrow = ngrow
+        self.initial_value = initial_value
+        self.remake = remake
+        self.redistribute_on_remake = redistribute_on_remake
+
+        self.dim = libwarpx.dim
+
+        if self.create_new:
+            self.create_new_MultiFab()
+
+    def __len__(self):
+        "Returns the number of blocks"
+        return self.mf.size
+
+    def __iter__(self):
+        "The iteration is over the MultiFab"
+        return self.mf.__iter__()
+
+    def __getitem__(self, index):
+        """Returns slice of the MultiFab using global indexing, as a numpy array.
+        This uses numpy array indexing, with the indexing relative to the global array.
+        The slice ranges can cross multiple blocks and the result will be gathered into a single
+        array.
+
+        In an MPI context, this is a global operation. An "allgather" is performed so that the full
+        result is returned on all processors.
+
+        Note that the index is in fortran ordering and that 0 is the lower boundary of the whole domain.
+
+        The default range of the indices includes only the valid cells. The ":" index will include all of
+        the valid cels and no ghost cells. The ghost cells can be accessed using imaginary numbers, with
+        negative imaginary numbers for the lower ghost cells, and positive for the upper ghost cells.
+        The index "[-1j]" for example refers to the first lower ghost cell, and "[1j]" to the first upper
+        ghost cell. To access all cells, ghosts and valid cells, use an empty tuple for the index, i.e. "[()]".
+
+        Parameters
+        ----------
+        index : the index using numpy style indexing
+            Index of the slice to return.
+        """
+        return self.mf.__getitem__(index)
+
+    def __setitem__(self, index, value):
+        """Sets the slice of the MultiFab using global indexing.
+        This uses numpy array indexing, with the indexing relative to the global array.
+        The slice ranges can cross multiple blocks and the value will be distributed accordingly.
+        Note that this will apply the value to both valid and ghost cells.
+
+        In an MPI context, this is a local operation. On each processor, the blocks within the slice
+        range will be set to the value.
+
+        Note that the index is in fortran ordering and that 0 is the lower boundary of the whole domain.
+
+        The default range of the indices includes only the valid cells. The ":" index will include all of
+        the valid cels and no ghost cells. The ghost cells can be accessed using imaginary numbers, with
+        negative imaginary numbers for the lower ghost cells, and positive for the upper ghost cells.
+        The index "[-1j]" for example refers to the first lower ghost cell, and "[1j]" to the first upper
+        ghost cell. To access all cells, ghosts and valid cells, use an empty tuple for the index, i.e. "[()]".
+
+        Parameters
+        ----------
+        index : the index using numpy style indexing
+            Index of the slice to return.
+        value : scalar or array
+            Input value to assign to the specified slice of the MultiFab
+        """
+        self.mf.__setitem__(index, value)
+
+    def __getattr__(self, name):
+        # For attributes not explicitly defined here, return the
+        # attribute of the underlying MultiFab
+        return getattr(self.mf, name)
+
+    @property
+    def mf(self):
+        if self._mf is not None:
+            return self._mf
+        else:
+            # Always fetch this anew in case the C++ MultiFab is recreated
+            warpx = libwarpx.libwarpx_so.get_instance()
+            fields = warpx.multifab_register()
+            if self.idir is not None:
+                direction = libwarpx.libwarpx_so.Direction(self.idir)
+                return fields.get(self.mf_name, dir=direction, level=self.level)
+            else:
+                return fields.get(self.mf_name, level=self.level)
+
+    def create_new_MultiFab(self):
+        warpx = libwarpx.libwarpx_so.get_instance()
+        fields = warpx.multifab_register()
+
+        if self.idir is not None:
+            fields.alloc_init(
+                self.mf_name,
+                libwarpx.libwarpx_so.Direction(self.idir),
+                self.level,
+                (self.ba or warpx.boxArray(self.level)),
+                (self.dm or warpx.DistributionMap(self.level)),
+                self.ncomp,
+                libwarpx.amr.IntVect(self.ngrow),
+                self.initial_value,
+                self.remake,
+                self.redistribute_on_remake,
+            )
+        else:
+            fields.alloc_init(
+                self.mf_name,
+                self.level,
+                (self.ba or warpx.boxArray(self.level)),
+                (self.dm or warpx.DistributionMap(self.level)),
+                self.ncomp,
+                libwarpx.amr.IntVect(self.ngrow),
+                self.initial_value,
+    def __init__(self):
+        self._particle_buffer = None
+
+    @property
+    def particle_buffer(self):
+        if self._particle_buffer is None:
+            try:
+                self._particle_buffer = libwarpx.warpx.get_particle_boundary_buffer()
+            except AttributeError as e:
+                msg = "You must initialize WarpX before accessing a ParticleBoundaryBufferWrapper's particle_buffer."
+                raise AttributeError(msg) from e
+
+        return self._particle_buffer
+
+    def get_particle_boundary_buffer_size(self, species_name, boundary, local=False):
+        """
+        This returns the number of particles that have been scraped so far in the simulation
+        from the specified boundary and of the specified species.
+
+        Parameters
+        ----------
+
+        species_name   : str
+            Return the number of scraped particles of this species
+
+        boundary       : str
+            The boundary from which to get the scraped particle data in the
+            form x/y/z_hi/lo
+
+        local          : bool
+            Whether to only return the number of particles in the current
+            processor's buffer
+        """
+        return self.particle_buffer.get_num_particles_in_container(
+            species_name, self._get_boundary_number(boundary), local=local
+        )
+
+    def get_particle_boundary_buffer(self, species_name, boundary, comp_name, level):
+        """
+        This returns a list of numpy or cupy arrays containing the particle array data
+        for a species that has been scraped by a specific simulation boundary.
+
+        The data for the arrays are not copied, but share the underlying
+        memory buffer with WarpX. The arrays are fully writeable.
+
+        You can find `here <https://github.com/BLAST-WarpX/warpx/blob/319e55b10ad4f7c71b84a4fb21afbafe1f5b65c2/Examples/Tests/particle_boundary_interaction/PICMI_inputs_rz.py>`_
+        an example of a simple case of particle-boundary interaction (reflection).
+
+        Parameters
+        ----------
+
+            species_name   : str
+                The species name that the data will be returned for.
+
+            boundary       : str
+                The boundary from which to get the scraped particle data in the
+                form x/y/z_hi/lo or eb.
+
+            comp_name      : str
+                The component of the array data that will be returned.
+                "x", "y", "z", "ux", "uy", "uz", "w"
+                "stepScraped", "deltaTimeScraped", "timeScraped",
+                if boundary='eb': "nx", "ny", "nz"
+
+            level          : int
+                Which AMR level to retrieve scraped particle data from.
+        """
+        xp, cupy_status = load_cupy()
+
+        part_container = self.particle_buffer.get_particle_container(
+            species_name, self._get_boundary_number(boundary)
+        )
+        data_array = []
+        # loop over the real attributes
+        if comp_name in part_container.real_soa_names:
+            comp_idx = part_container.get_real_comp_index(comp_name)
+            for ii, pti in enumerate(
+                libwarpx.libwarpx_so.BoundaryBufferParIter(part_container, level)
+            ):
+                soa = pti.soa()
+                data_array.append(xp.array(soa.get_real_data(comp_idx), copy=False))
+        # loop over the integer attributes
+        elif comp_name in part_container.int_soa_names:
+            comp_idx = part_container.get_int_comp_index(comp_name)
+            for ii, pti in enumerate(
+                libwarpx.libwarpx_so.BoundaryBufferParIter(part_container, level)
+            ):
+                soa = pti.soa()
+                data_array.append(xp.array(soa.get_int_data(comp_idx), copy=False))
+        else:
+            raise RuntimeError("Name %s not found" % comp_name)
+        return data_array
+
+    def get_particle_scraped_this_step(self, species_name, boundary, comp_name, level):
+        """
+        This returns a list of numpy or cupy arrays containing the particle array data
+        for particles that have been scraped at the current timestep,
+        for a specific species and simulation boundary.
+
+        The data for the arrays is a view of the underlying boundary buffer in WarpX ;
+        writing to these arrays will therefore also modify the underlying boundary buffer.
+
+        Parameters
+        ----------
+
+            species_name   : str
+                The species name that the data will be returned for.
+
+            boundary       : str
+                The boundary from which to get the scraped particle data in the
+                form x/y/z_hi/lo or eb.
+
+            comp_name      : str
+                The component of the array data that will be returned.
+                "x", "y", "z", "ux", "uy", "uz", "w"
+                "stepScraped", "deltaTimeScraped", "timeScraped",
+                if boundary='eb': "nx", "ny", "nz"
+
+            level          : int
+                Which AMR level to retrieve scraped particle data from.
+        """
+237:      - **Field gather and current depositions:**
+238:        Exact energy conservation requires matching gather and deposition.
+737:.. pp:param:: warpx.n_field_gather_buffer
+741:    Default: :pp:param:`warpx.n_field_gather_buffer = n_current_deposition_buffer + 1` (one cell larger than ``n_current_deposition_buffer`` on the fine grid).
+743:    When using mesh refinement, particles that are located inside a refinement patch, but within ``n_field_gather_buffer`` cells of the edge of the patch, gather the fields from the lower refinement level, instead of gathering the fields from the refinement patch itself.
+761:.. pp:param:: particles.gather_from_main_grid
+765:    in the list will gather their fields from the main grid
+1849:.. pp:param:: <species_name>.do_not_gather
+1854:    If ``1`` is given, field gather from grids will not be done,
+1868:    User-defined integer particle attribute for species, ``species_name``.
+1869:    These integer attributes will be initialized with user-defined functions
+1871:    If the user-defined integer attribute is ``<int_attrib_name>`` then the
+1872:    following required parameter must be specified to initialize the attribute.
+1874:    * ``<species_name>.attribute.<int_attrib_name>(x,y,z,ux,uy,uz,t)`` (``string``)
+1883:        then, an integer attribute ``upstream`` is added to all electron particles
+1890:    User-defined real particle attribute for species, ``species_name``.
+1891:    These real attributes will be initialized with user-defined functions
+1893:    If the user-defined real attribute is ``<real_attrib_name>`` then the
+1894:    following required parameter must be specified to initialize the attribute.
+1896:    * ``<species_name>.attribute.<real_attrib_name>(x,y,z,ux,uy,uz,t)`` (``string``)
+3289:Particle push, charge and current deposition, field gathering
+3338:.. pp:param:: algo.field_gathering
+3342:    The algorithm for field gathering. Available options are:
+3344:     * ``energy-conserving``: gathers directly from the grid points (either staggered
+3347:       the nodes, and then gather from the nodes.
+3350:    Default: :pp:param:`algo.field_gathering = energy-conserving` with collocated or staggered grids (note that ``energy-conserving`` and ``momentum-conserving`` are equivalent with collocated grids), :pp:param:`algo.field_gathering = momentum-conserving` with hybrid grids.
+3583:    This determines whether the PSATD JRhom algorithm is used, where current deposition and field update are performed multiple times within one time step, while field gathering is performed only once.
+3845:    nodal grid, must be used with momentum-conserving field gathering algorithm,
+3846:    :pp:param:`algo.field_gathering = momentum-conserving`).
+3854:    Whether to use a Galerkin scheme when gathering fields to particles.
+3855:    When set to ``1``, the interpolation orders used for field-gathering are reduced for certain field components along certain directions.
+3856:    For example, :math:`E_z` is gathered using :pp:param:`algo.particle_shape` along :math:`(x,y)` and :pp:param:`algo.particle_shape - 1` along :math:`z`.
+3859:    Default: :pp:param:`interpolation.galerkin_scheme = 0` with collocated grids, or momentum-conserving field gathering, or when :pp:param:`algo.current_deposition = direct` ; :pp:param:`interpolation.galerkin_scheme = 1` otherwise.
+3874:    The order of interpolation used with staggered or hybrid grids (:pp:param:`warpx.grid_type = staggered` or :pp:param:`warpx.grid_type = hybrid`) and momentum-conserving field gathering (:pp:param:`algo.field_gathering = momentum-conserving`) to interpolate the electric and magnetic fields from the cell centers to the cell nodes, before gathering the fields from the cell nodes to the particle positions.
+4423:    Note that the fields gathered in the same way as during the simulation, and do not include any applied fields.
+4436:    Note that the fields gathered in the same way as during the simulation, and do not include any applied fields.
+4663:In addition to their usual attributes, the saved particles have
+4664:   an integer attribute ``stepScraped``, which indicates the PIC iteration at which each particle was absorbed at the boundary,
+4665:   a real attribute ``deltaTimeScraped``, which indicates the time between the time associated to ``stepScraped``
+4667:   a real attribute ``timeScraped``, which indicates the exact time when the paritcle hit the boundary,
+time, Cornell University [28]) and MAIZE (350 –490 kA,
+200 ns rise time, University of Michigan [29,30]) gener-
+ators. Since the fibers are nonconductive, most of the
+experiments are performed in a hybrid X-pinch configura-
+tion with a short A-K gap. The hybrid X pinch consists of
+solid conical electrodes with a cone angle of 60° and a 1-mm
+hole on the axis. The A-K gap between the cones varies
+from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+diameter, are loaded through the holes in the cones. Figure1
+shows the experimental setup and layout of the diagnostics
+used on MAIZE.
+Properties of the ion emission are measured by a suite of
+ion detectors, some of which were described in [27]:a n
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+radial proton emission observed here, the X pinch itself
+could serve as a natural source for this technique.
+Proton radiography—Recently, proton radiography has
+proven to be a powerful diagnostic tool of high-energy-
+
+Full console and rotated archives: tool_logs/da73bd190b3c47e1a1515b2c23745cfc/

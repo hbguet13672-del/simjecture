@@ -17,7 +17,7 @@ class ProgressRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, strict=True)
     experiment: str = Field(pattern=r"^exp_[a-z0-9_-]+$")
     output: str = Field(min_length=1)
-    path: str = Field(min_length=1)
+    path: str
     quantity: str = Field(min_length=1, max_length=160)
     unit: str = Field(min_length=1, max_length=80)
     target: float = Field(allow_inf_nan=False)
@@ -31,7 +31,7 @@ class ProgressRequest(BaseModel):
 
 class ProgressService:
     def progress(self, **kwargs):
-        """Record a target observation from a successful, hash-verified JSON output."""
+        """Record a numeric target observation from a successful, hash-verified output."""
         from .research_service import fingerprint, put
 
         body = ProgressRequest.model_validate(kwargs).model_dump(mode="json")
@@ -43,7 +43,7 @@ class ProgressService:
         ][0]["metrics"]["value"]
         value = cell["value"]
         if cell["status"] != "available" or type(value) not in {int, float}:
-            raise ValueError("Progress requires a finite numeric value from a recorded JSON output")
+            raise ValueError("Progress requires a finite numeric value from a recorded output")
         body.update(
             value=value,
             artifact_sha256=cell["sha256"],

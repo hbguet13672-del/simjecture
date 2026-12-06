@@ -1,0 +1,22 @@
+{
+  "id": "note_1a5a803f1ed863e733d01af6",
+  "created_at": 1796458143.1272478,
+  "authority": "worker_note",
+  "statement": "落实已revise的9B意见2e9574c4e976418d8628ca10e4f6b3f3：独立重算原生场/粒子/Poynting及逐面吸收账本、带权独立电功误差与样本覆盖；氢增能维持末域内加已吸收减初态定义，不重复计入系统闭合。零外部冲量供能不证明守恒。径向失败回执仅在实际留存数据范围内核查，不能重标为成功。轴向exp_089311f8237a6f601f390a9a沿原6000步、2fs、refine=1执行；两配对完整残差绝对值之和<氢增能差绝对值20%、功L1<5%及原网格门槛不变。下一独立审计绑定本意见与原note_ec4c38bccfee89d73a3d858e；空间控制仅在能改变识别决策时执行，任何省略须记录具体未识别出口。",
+  "kind": "implementation",
+  "experiments": [
+    "exp_3ef75f42c31fe3f4f04eb306",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3ef75f42c31fe3f4f04eb306": "e59cac2f9294d260cd5eee043994785b2e51b0d7326c7dd960e37c5952d03f43",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "exp_d1d3481882bdd1f76bb68df8",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796477380.244202,
+  "timeout": 8440.555639505386,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_e34489468672d406709bb3c7",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "summarize_return.py",
+    "args": [],
+    "inputs": {
+      "summarize_return.py": "d7ccde2613d53ad534c5c9c2c54bf560d7593cceb6c114a7082de4928958e7b2",
+      "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "return_inputs/return_controls.json": "38023f61a8ddd7319af8cc455df67d109f6db0f9c8c07c059b2b4479357d96f3",
+      "return_inputs/return_limits.json": "6fd0470256cc20fe1bd39c723c192fb53fd801ff65371dde312a79a9838d0613",
+      "return_inputs/return_traces.npz": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad",
+      "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "return_findings.json",
+    "return_trajectories.png",
+    "return_work_histories.png",
+    "return_classification_controls.png"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "controls_pass": [
+      "return_findings.json",
+      "controls_pass"
+    ],
+    "max_endpoint_energy_error_mev": [
+      "return_findings.json",
+      "max_endpoint_energy_error_mev"
+    ],
+    "survivors": [
+      "return_findings.json",
+      "survivors"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": "exp_f4f5ee67554740b0487d6171",
+  "purpose": "diagnostic",
+  "plan": "note_0a014c7d219d66a75a008380",
+  "research_direction": "retained_return_diagnostics",
+  "pid": 671760,
+  "worker_identity": {
+    "pid": 671760,
+    "starttime": "37785324",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_d1d3481882bdd1f76bb68df8"
+    ],
+    "launched_at": "2026-12-05T13:29:40.500656+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796477380.5007553,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"review_ref\": \"bcd90b75197049b4bb929a8520d914a0\", \"plan\": \"note_36fa253d62b596d34c80c634\", \"parent_experiment\": \"exp_f4f5ee67554740b0487d6171\", \"pilot_survivors\": 1, \"pilot_cases\": 2, \"pilot_interpretation\": \"one closed-field success in the two-configuration feasibility pilot, not a probability\", \"total_representatives\": 32, \"closed_representatives\": 24, \"uncontrolled_survivors\": 18, \"survivors\": 18, \"controls_pass\": true, \"min_angle_margin_deg\": 5.385491206177733, \"max_trace_work_residual_mev\": 1.1877610006649775e-11, \"max_endpoint_energy_error_mev\": 8.881784197001252e-16, \"sources\": [\"exp_0d7dd4c85e4619b568bf00c2\", \"exp_f4f5ee67554740b0487d6171\", \"exp_71179d2d3d826c2ca844fa78\", \"exp_886dbf2538979be18578c752\"]}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 3586240,
+    "retained_workspace_bytes": 2080204,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.815140346006956,
+    "workspace_bytes": 2080204,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "return_classification_controls.png": {
+      "sha256": "6c817c33fa5eb0c00e869b16600491ca88d0b0eed934e0a4f532b248fa3d2bb9",
+      "bytes": 148085
+    },
+    "return_findings.json": {
+      "sha256": "a83d8c92af95235324129d514bf8f0b4b2f4c18daa93e542040e72c5c39f6606",
+      "bytes": 19389
+    },
+    "return_inputs/return_controls.json": {
+      "sha256": "38023f61a8ddd7319af8cc455df67d109f6db0f9c8c07c059b2b4479357d96f3",
+      "bytes": 101302
+    },
+    "return_inputs/return_limits.json": {
+      "sha256": "6fd0470256cc20fe1bd39c723c192fb53fd801ff65371dde312a79a9838d0613",
+      "bytes": 6924
+    },
+    "return_inputs/return_summary.json": {
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "bytes": 17564
+    },
+    "return_inputs/return_traces.npz": {
+      "sha256": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad",
+      "bytes": 1169482
+    },
+    "return_trajectories.png": {
+      "sha256": "f9fb56a4ec7fac6edf894c16c8d41fc1b9b14294f24b0f7c83918784b99f66d6",
+      "bytes": 259904
+    },
+    "return_work_histories.png": {
+      "sha256": "8c65a7984f4706cc494f05423e3a25abe69eee35fa2029be90a326a7e92b30c0",
+      "bytes": 146790
+    },
+    "summarize_return.py": {
+      "sha256": "d7ccde2613d53ad534c5c9c2c54bf560d7593cceb6c114a7082de4928958e7b2",
+      "bytes": 7152
+    },
+    "timing_inputs/axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "bytes": 203612
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796477382.3421593
+}

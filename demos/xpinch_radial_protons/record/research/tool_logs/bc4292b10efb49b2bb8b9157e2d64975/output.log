@@ -1,0 +1,102 @@
+2:Read the current remaining_seconds from lab.status() when budgeting a test.
+11:After submitting a run, use lab.status() to inspect its receipt. If still running,
+13:call lab.review with its experiment ID and your argument, then end the turn.
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+100:  bytes total, shared with active experiments. lab.status() reports current allowances.
+101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+179:  Remote probe deadlines/retries are reported in lab.status()['registration'], including
+192:  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+202:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+216:- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+217:  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+308:schema before a large run. Check remaining_seconds in lab.status() to budget validation.
+309:Operator budget extensions appear in lab.status()['budget']; use its live clock.
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+470:Do not edit service records or other studies. Resume from lab.status() and your notes.
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+Near the cut-off energy, the proton emission shows
+angular anisotropy and is not detected by all radial
+detectors. The specific radial direction of the proton beam
+varies from shot to shot (see Supplemental Material [33]).
+In the shot presented in Fig. 4, the proton beam hit the
+deflectometry detector. The fastest protons penetrated
+10 μm of Al and a single layer of 109 μm thick HD-V2
+film, indicating a proton end-point energy of at least
+3.15 MeV . As shown in Fig. 4(d), the proton fluence in
+the selected area is above 107 protons=cm2. Calculating
+with the detector distance of 95 mm, the peak fluence of
+3.15 MeV protons exceeds 109 protons=sr.
+Figure 4(b) displays the shadow of the deflectometry
+grid produced by the proton beam (on CR-39) and the soft
+x-rays (on HD-V2 placed in front of CR-39). The azimuthal
+magnetic field, acting on moving protons through the
+Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+proton source to appear above the anode. Consequently, the
+3 MeV proton grid shadow is below the shadow formed by
+the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+effective size of the proton source can be determined.
+Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+vides a method for estimating the upper limit of the proton
+pulse duration. The vertical penumbra of 100 μmi n
+Fig. 4(c) corresponds to a rapid current variation of
+5k A [27]. At the time of hard x-ray (and presumably
+proton) emission, this rapid current variation occurs within
+1 ns. Consequently, the 3 MeV proton source is estimated
+to last less than 1 ns. At lower proton energies, both the
+pulse duration and proton source sizes are larger. For proton
+energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+comprises several exposures mutually shifted, likely by
+different magnetic field values. Multiple sources of MeV
+protons are also observed in the images obtained by the ion
+0 50 100 150 200
+0
+5
+10
+15
+>1.3 keV photons
+>0.5 MeV photons
+Current
+Time (ns)
+mμ 7.7 ,langis DCP
+)V(  raly
+m 
+mμ 6.7 
+and lA
+)V( dael fo 
+mc 5 ,egatlov
+T
+MP & rotallitnics 0100
+200
+300
+400
+)Ak( tnerruC
+FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+bremsstrahlung radiation ( > 0.5 MeV) from MAIZE shot no.
+3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+for variations in transit times from each detector to oscilloscopes.
+The time-of-flight of photons and the transit time of electrons in
+PMT are also taken into account.
+analyze (source, args=(), **kw)
+note (statement, **kw)
+status (compact=True)

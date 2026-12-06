@@ -1,0 +1,362 @@
+remaining 2513.11630654335 clock 1796483848.2049916
+plan {"id": "global_5f6047e44c57ca94f10e13b5", "created_at": 1796483724.0364761, "status": "ready", "track": "root", "instructions": "Retain the existing main proposition as a hypothesis under test, decomposition, goal criteria, target observables and scientific holds. Preserve the original question without predetermining a radial-mechanism winner. Keep root active and proof disabled. Execute the corrective retained-output experiment below and submit its concrete correction record for independent assessment. Preserve frozen originals; place corrections and supersession links in new artifacts. Do not rerun orbit integration, plasma evolution, Gaussian-tail integration or workbook extraction. Do not treat technical corrections, numerical controls or report acceptance as experimental mechanism support. Existing PIC attribution and physical-bridge restrictions remain in force.", "action": "execute", "experiments": [{"question": "Which bounded scientific conclusions survive correction of the kinetic-partition equation, zero-Ez event summary and recovered-source constraint interpretation, and does any preserved result close the original field-generation or detector bridge?", "intervention": "
+reports [('report_5cf1ca11c2f79505064e98fa', 'failed'), ('report_7ff25b24380f9651fb0e6b46', 'resolved'), ('report_87950606bffac508a5b52417', 'resolved'), ('report_db2bb4bbbaa636a465ccbfe5', 'resolved')]
+
+FILE analyze_fixed_voltage.py
+"""Retained-data diagnostics following revised advice eb6bf13c53294532afd08e532c1480df. No orbit integration."""
+import json,math,hashlib
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from axial_cold_start import energy,fields,C,Q,REST
+from finite_return import byfield
+
+pair=json.loads(Path('voltage_inputs/voltage_pair.json').read_text());ctrl=json.loads(Path('voltage_inputs/voltage_controls.json').read_text());tr=np.load('voltage_inputs/voltage_traces.npz')
+rows=[];fig,ax=plt.subplots(2,3,figsize=(14,8));colors={1:'tab:blue',5:'tab:orange',229:'tab:green'}
+max_err=0.;max_power=0.
+for r in pair['rows']:
+ k=f"case{r['case_id']}_V{r['voltage_mv']}";t=tr[k+'_t_ns'];y=tr[k+'_state'];x,z,ux,uz,w=y
+ u2=ux*ux+uz*uz;gamma=np.sqrt(1+u2);K=energy(ux,uz)
+ # Additive relativistic partition convention: K_i=p_i*v_i/(gamma+1).
+ kr=REST*ux*ux/(gamma+1);kz=REST*uz*uz/(gamma+1)
+ p=r['parameters'];by=np.array([byfield(p,float(xx),float(zz),'closed',5.,5.) for xx,zz in zip(x,z)]);ez=np.array([fields(p,float(xx),float(zz))[1] for xx,zz in zip(x,z)])
+ vx=C*ux/gamma;vz=C*uz/gamma
+ pr=-Q*vx*vz*by; pz=Q*vz*vx*by
+ max_power=max(max_power,float(np.max(abs(pr+pz))));max_err=max(max_err,float(np.max(abs(K-1e-5-w))))
+ end=dict(case_id=r['case_id'],voltage_mv=r['voltage_mv'],sign=p['sign'],current_ka=p['I_kA'],event=r['event'],end_ns=r['end_ns'],end_x_mm=float(x[-1]),end_z_mm=float(z[-1]),energy_mev=float(K[-1]),wz_mev=float(w[-1]),wr_mev=0.,angle_deg=r['angle_deg'],kr_mev=float(kr[-1]),kz_mev=float(kz[-1]),ez_v_per_m=float(ez[-1]),by_t=float(by[-1]),btheta_t=float(by[-1]*np.sign(x[-1])),aperture_loss=r['aperture_loss'],conductor_loss=r['conductor_loss'],axis_crossed=r['axis_crossed'],qualifies_315=r['qualifies_315'])
+ rows.append(end);color=colors[r['case_id']];ls='-' if r['voltage_mv']==3.3 else '--';label=f"case{r['case_id']} {r['voltage_mv']}MV"
+ ax[0,0].plot(x,z,ls,color=color,label=label);ax[0,1].plot(t*1000,kr,ls,color=color);ax[0,2].plot(t*1000,kz,ls,color=color);ax[1,0].plot(t*1000,w,ls,color=color);ax[1,1].plot(t*1000,(K-1e-5-w)*1e6,ls,color=color)
+for a,ttl,xl,yl in [(ax[0,0],'Saved meridional paths, y=0','signed x [mm]','z [mm]'),(ax[0,1],'Radial kinetic partition','time [ps]','K_r [MeV]'),(ax[0,2],'Axial kinetic partition','time [ps]','K_z [MeV]'),(ax[1,0],'Independently accumulated axial work','time [ps]','W_z [MeV]'),(ax[1,1],'Work consistency, not plasma closure','time [ps]','K-K0-W_z [eV]')]:a.set(title=ttl,xlabel=xl,ylabel=yl);a.grid(alpha=.2)
+xx=np.linspace(-5,5,300);ext=np.maximum(abs(xx)-.5,0)/math.tan(math.pi/6);ax[0,0].plot(xx,-ext,'k:',lw=.7);ax[0,0].plot(xx,2.5+ext,'k:',lw=.7);ax[0,0].set_ylim(-.1,3);ax[0,0].legend(fontsize=7)
+dts=ctrl['dt_ns'];
+for ch in ctrl['checks']:ax[1,2].loglog(np.array(dts)*1000,np.maximum(ch['angle_errors_deg'],1e-12),'o-',color=colors[ch['case_id']],alpha=.6)
+ax[1,2].axhline(.2,color='r',ls=':',label='frozen 0.2 deg');ax[1,2].set(title='Independent Boris vs DOP853',xlabel='Boris dt [ps]',ylabel='angle difference [deg]');ax[1,2].legend(fontsize=8);ax[1,2].grid(alpha=.2)
+fig.suptitle('EXPLORATORY prescribed static fields; Er=Etheta=Br=Bz=0; 10 eV start\nexp_cc656b4c0e491fa4ac6f77f9 + exp_66c29cf430cff670f88fbd70; stop at FIRST event',fontsize=10);fig.tight_layout(rect=(0,0,1,.94));fig.savefig('fixed_voltage_diagnostics.png',dpi=150);plt.close(fig)
+# Conditional field slice, not a self-generated field or measured data.
+p=pair['rows'][1]['parameters'];xx=np.linspace(-5,5,241);zz=np.linspace(0,2.5,161);BB=np.array([[byfield(p,float(x),float(z),'closed',5.,5.) for x in xx] for z in zz]);fig,axs=plt.subplots(1,2,figsize=(10,3.8));m=axs[0].pcolormesh(xx,zz,BB,shading='auto',cmap='RdBu_r');fig.colorbar(m,ax=axs[0],label='By [T]');axs[0].set(title='Prescribed By; case1, 3.3MV, y=0',xlabel='signed x [mm]',ylabel='z [mm]');zp=np.linspace(0,.12,400);ee=np.array([fields(p,0.,float(z))[1] for z in zp]);axs[1].plot(zp*1000,ee/1e9);axs[1].set(title='Prescribed Gaussian Ez; Er=0',xlabel='z [um]',ylabel='Ez [GV/m]');fig.suptitle('EXPLORATORY static conditional fields; no plasma feedback or conducting-potential boundary solution',fontsize=9);fig.tight_layout();fig.savefig('fixed_voltage_fields.png',dpi=150);plt.close(fig)
+result=dict(advice_ref='eb6bf13c53294532afd08e532c1480df revise',parent_experiment='exp_cc656b4c0e491fa4ac6f77f9',control_experiment='exp_66c29cf430cff670f88fbd70',rows=rows,qualifying_33=pair['qualifying_33'],controls_pass=ctrl['controls_pass'],max_work_residual_mev=max_err,max_pointwise_magnetic_power_sum_w=max_power,partition_definition='K_i=mc^2*u_i^2/(gamma+1)=p_i*v_i/(gamma+1); additive convention K=Kr+Kz for utheta=0, not separate electric work. Relativistic kinetic energy has no unique coordinate energy split.',field_components='Er=Etheta=Br=Bz=0; Ez(z), Btheta(r,z). By is signed Cartesian y field on y=0; Btheta=sign(x)*By. All static.',boundary='L=2.5mm; hole radius 0.5mm; cone half-angle30deg as loss surface only. R=H=5mm closed B envelope. r=5mm proxy exit; no detector mapping. Ez does not satisfy conducting-cone potentials.',interpretation='Controlled case1 survives the frozen necessary-energy/angular proxy at3.3MV. Prioritize actual local supply and reverse-relative Ez formation; retain axial and radial experimental explanations unresolved. Same-B zero-Ez checks total energy, not physical field generation. No new scans or evolution.',new_input_required=['local vector E/B vs time and current','actu
+
+FILE fixed_voltage_findings.json
+{
+  "advice_ref": "eb6bf13c53294532afd08e532c1480df revise",
+  "parent_experiment": "exp_cc656b4c0e491fa4ac6f77f9",
+  "control_experiment": "exp_66c29cf430cff670f88fbd70",
+  "rows": [
+    {
+      "case_id": 1,
+      "voltage_mv": 3.0,
+      "sign": -1,
+      "current_ka": 260,
+      "event": "radial_boundary",
+      "end_ns": 0.24375128032817736,
+      "end_x_mm": 5.0,
+      "end_z_mm": 1.8748037953799277,
+      "energy_mev": 2.998862004739663,
+      "wz_mev": 2.9988520047392764,
+      "wr_mev": 0.0,
+      "angle_deg": 78.88830823652569,
+      "kr_mev": 2.8874787272376254,
+      "kz_mev": 0.11138327750203758,
+      "ez_v_per_m": 0.0,
+      "by_t": -0.0,
+      "btheta_t": -0.0,
+      "aperture_loss": false,
+      "conductor_loss": false,
+      "axis_crossed": false,
+      "qualifies_315": false
+    },
+    {
+      "case_id": 1,
+      "voltage_mv": 3.3,
+      "sign": -1,
+      "current_ka": 260,
+      "event": "radial_boundary",
+      "end_ns": 0.23474648984347682,
+      "end_x_mm": 4.999999999999999,
+      "end_z_mm": 2.0479031611961522,
+      "energy_mev": 3.29874720521366,
+      "wz_mev": 3.2987372052134005,
+      "wr_mev": 0.0,
+      "angle_deg": 76.94677760278815,
+      "kr_mev": 3.130474950824297,
+      "kz_mev": 0.16827225438936305,
+      "ez_v_per_m": 0.0,
+      "by_t": -1.577299470343466e-30,
+      "btheta_t": -1.577299470343466e-30,
+      "aperture_loss": false,
+      "conductor_loss": false,
+      "axis_crossed": false,
+      "qualifies_315": true
+    },
+    {
+      "case_id": 5,
+      "voltage_mv": 3.0,
+      "sign": 1,
+      "current_ka": 260,
+      "event": "upper_aperture",
+      "end_ns": 0.11547315935444476,
+      "end_x_mm": -0.0024076614053227317,
+      "end_z_mm": 2.500000000000002,
+      "energy_mev": 2.998862004739488,
+      "wz_mev": 2.998852004739079,
+      "wr_mev": 0.0,
+      "angle_deg": 0.588461502125001,
+      "kr_mev": 0.00031632393784977465,
+      "kz_mev": 2.9985456808016377,
+      "ez_v_per_m": 0.0,
+      "by_t": -69.55463060255823,
+      "btheta_t": 69.55463060255823,
+      "aperture_loss": true,
+      "conductor_loss": false,
+      "axis_crossed": true,
+      "qualifies_315": false
+    },
+    {
+      "case_id": 5,
+      "voltage_mv": 3.3,
+      "sign": 1,
+      "current_ka": 260,
+      "event": "upper_aperture",
+      "end_ns": 0.11013617731030312,
+      "end_x_mm": -0.0010311070431634865,
+      "end_z_mm": 2.5,
+      "energy_mev": 3.2987472052130826,
+      "wz_mev": 3.2987372052127966,
+      "wr_mev": 0.0,
+      "angle_deg": 1.4453042819771336,
+      "kr_mev": 0.0020986027177392528,
+      "kz_mev": 3.296648602495343,
+      "ez_v_per_m": 0.0,
+      "by_t": -29.78753428515119,
+      "btheta_t": 29.78753428515119,
+      "aperture_loss": true,
+      "conductor_loss": false,
+      "axis_crossed": true,
+      "qualifies_315": false
+    },
+    {
+      "case_id": 229,
+      "voltage_mv": 3.0,
+      "sign": 1,
+      "current_ka": 300,
+      "event": "upper_aperture",
+      "end_ns": 0.12726496540279905,
+      "end_x_mm": 0.12031856862620902,
+      "end_z_mm": 2.5,
+      "energy_mev": 2.9988620047363526,
+      "wz_mev": 2.9988520047382634,
+      "wr_mev": 0.0,
+      "angle_deg": 17.520730058395554,
+      "kr_mev": 0.27179169010227555,
+      "kz_mev": 2.7270703146340773,
+      "ez_v_per_m": 0.0,
+      "by_t": 249.04939178344796,
+      "btheta_t": 249.04939178344796,
+      "aperture_loss": true,
+      "conductor_loss": false,
+      "axis_crossed": true,
+      "qualifies_315": false
+    },
+    {
+      "case_id": 229,
+      "voltage_mv": 3.3,
+      "sign": 1,
+      "current_ka": 300,
+      "event": "upper_aperture",
+      "end_ns": 0.12077894051456436,
+      "end_x_mm": 0.0837430233333217,
+      "end_z_mm": 2.5,
+      "energy_mev": 3.2987472052118787,
+      "wz_mev": 3.2987372052134454,
+      "wr_mev": 0.0,
+      "angle_deg": 24.381234789086978,
+      "kr_mev": 0.5621359276743103,
+      "kz_mev": 2.7366112775375684,
+      "ez_v_per_m": 0.0,
+      "by_t": 358.0378428917743,
+      "btheta_t": 358.0378428917743,
+      "aperture_loss": true,
+      "conductor_loss": false,
+      "axis_crossed": true,
+      "qualifies_315": false
+    }
+  ],
+  "qualifying_33": 1,
+  "controls_pass": true,
+  "max_work_residual_mev": 9.976908188491507e-12,
+  "max_pointwise_magnetic_power_sum_w": 1.3877787807814457e-17,
+  "partition_definition": "K_i=mc^2*u_i^2/(gamma+1)=p_i*v_i/(gamma+1); additive convention K=Kr+Kz for utheta=0, not separate electric work. Relativistic kinetic energy has no unique coordinate energy split.",
+  "field_components": "Er=Etheta=Br=Bz=0; Ez(z), Btheta(r,z). By is signed Cartesian y field on y=0; Btheta=sign(x)*By. All static.",
+  "boundary": "L=2.5mm; hole radius 0.5mm; cone half-angle30deg as loss surface only. R=H=5mm closed B envelope. r=5mm proxy exit; no detector mapping. Ez does not satisfy conducting-cone potentials.",
+  "interpretation": "Controlled case1 survives the frozen necessary-energy/angular proxy at3.3MV. Prioritize actual local supply and reverse-relative Ez formation; retain axial and radial experimental explanations unresolved. Same-B zero-Ez checks total energy, not physical field generation. No new scans or evolution.",
+  "new_input_required": [
+    "local vector E/B vs time and current",
+    "actual path-integrated supply and return geometry",
+    "azimuth-resolved measurements with pose, calibration and uncertainty"
+  ],
+  "sha256": {
+    "voltage_inputs/voltage_pair.json": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+    "voltage
+
+FILE constraint_control.json
+local-Ez relation giving relative polarity, path integral and duration",
+        "Relationship between HXR episode / remote dI/dt and the actual accelerating local field"
+      ],
+      "decision_if_present": "Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.",
+      "current_decision": "No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost"
+    },
+    {
+      "route": "detector_acceptance",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/T4",
+          "value": "3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder",
+          "uncertainty": "not supplied"
+        },
+        {
+          "source": "klir2026.txt Fig1/Fig4",
+          "value": "source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV",
+          "uncertainty": "no full response/registration covariance"
+        },
+        {
+          "source": "60403619 / 60403766 (prior metadata audit)",
+          "value": "original CR39/RCF images available; scanner metadata alone not object-to-model registration",
+          "uncertainty": "no inferred calibration"
+        }
+      ],
+      "needed": [
+        "Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty",
+        "Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty",
+        "Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference"
+      ],
+      "decision_if_present": "Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.",
+      "current_decision": "No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost"
+    }
+  ],
+  "downstream_physical_comparison_launched": false,
+  "planning_exit": "blocked",
+  "mechanism_verdict": "unresolved; source reading neither falsifies axial work nor establishes radial field formation",
+  "elapsed_s": 0.05798245302867144
+}
+
+FILE shared_formula_control.json
+ath integral and duration",
+        "Relationship between HXR episode / remote dI/dt and the actual accelerating local field"
+      ],
+      "decision_if_present": "Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.",
+      "current_decision": "No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost"
+    },
+    {
+      "route": "detector_acceptance",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/T4",
+          "value": "3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder",
+          "uncertainty": "not supplied"
+        },
+        {
+          "source": "klir2026.txt Fig1/Fig4",
+          "value": "source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV",
+          "uncertainty": "no full response/registration covariance"
+        },
+        {
+          "source": "60403619 / 60403766 (prior metadata audit)",
+          "value": "original CR39/RCF images available; scanner metadata alone not object-to-model registration",
+          "uncertainty": "no inferred calibration"
+        }
+      ],
+      "needed": [
+        "Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty",
+        "Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty",
+        "Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference"
+      ],
+      "decision_if_present": "Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.",
+      "current_decision": "No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost"
+    }
+  ],
+  "discriminating_constraint": false,
+  "planning_exit": "blocked",
+  "scope": "仅检查已选定来源中的约束可用性；211个文件已完整性核验，不声称全部已物理解读。",
+  "failures_retained": [
+    "exp_4890ee4e3de87d759af9fff7",
+    "exp_b642334205466f5f6662fa8e"
+  ],
+  "physical_decision": "两路线缺必要映射，不发起后续物理比较；不把资料缺口解释为物理证伪。"
+}
+
+FILE finite_gap_gate.json
+r_j'] for x in rec])"
+        }
+      ]
+    },
+    {
+      "name": "complete_cost_supported_for_new_geometry",
+      "pass": false,
+      "reason": "Existing 12 ps costs belong to periodic-column drivers, not a qualified finite-gap circuit. No matching new-geometry pilot or complete-cycle throughput exists. Do not infer universal infeasibility from this absence."
+    }
+  ],
+  "source_identities": {
+    "xpinch_transport.py": {
+      "sha256": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+      "lines": 63
+    },
+    "transport_source.py": {
+      "sha256": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+      "lines": 31
+    },
+    "transport_hooks.py": {
+      "sha256": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a",
+      "lines": 183
+    },
+    "xpinch_repaired.py": {
+      "sha256": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "lines": 62
+    },
+    "xpinch_diagnostic.py": {
+      "sha256": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629",
+      "lines": 61
+    },
+    "EXPERIMENT_INPUT_MAP.md": {
+      "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "lines": 28
+    },
+    "transport_pair_audit.json": {
+      "sha256": "751489264fb310836af39e1d78d2ac104a747e9096551760661fd0922cfaeb79",
+      "lines": 325
+    },
+    "finite_gap_gate_plan.json": {
+      "sha256": "d562748b0ea48347745a70dc7d19d47743935b706885fd44f61aa4ff83d4183d",
+      "lines": 14
+    }
+  },
+  "old_periodic_pair_300ps_execution_only_s": [
+    16235.811491851928,
+    17230.106429450097
+  ],
+  "new_geometry_cost_s": null,
+  "new_geometry_cost_unknown_reason": "Boundary, circuit, redistribution and relevant field accuracy are not implemented and qualified in these scripts.",
+  "budget_reset": false,
+  "new_solver_evolution": false,
+  "old_failure_preserved": "exp_3aea2456b564c149df5c7ccb remains failed; its retained partial data are diagnostic only.",
+  "physical_verdict": "Original experimental mechanism unresolved; gate failure does not refute it.",
+  "decision": "Stop dynamic escalation under the active global plan and synthesize bounded findings.",
+  "restart_conditions": [
+    "Instantiate finite conducting geometry, explicit electrode reservoir and return current, with charge/current/external-work accounting.",
+    "Specify conditional local CH2 inventory and plasma state; implement inventory-preserving 270 um neutral redistribution.",
+    "Qualify accelerating fields, detected-particle trajectories and component work under these boundaries with errors below the discriminatory response.",
+    "Measure matching pilot throughput and demonstrate an affordable complete comparison including sensitivity, analysis and independent review."
+  ]
+}
+ZERO [{"case_id": 1, "parent_voltage_mv": 3.0, "initial_energy_mev": 1e-05, "magnetic_sign": -1, "current_ka": 260, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 1, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "timeout", "end_ns": 1.0, "end_x_mm": 0.007180765815344292, "end_z_mm": 0.01424708907560339, "angle_deg": 112.50258387812391, "energy_mev": 1.0000000000000016e-05, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 1.0164395367051604e-20, "nfev": 60017, "success": true, "survives": false}, "boris": {"event": "timeout", "end_ns": 1.0, "end_x_mm": 0.007180765793525439, "end_z_mm": 0.014247089090231254, "angle_deg": 112.50258323374256, "energy_mev": 9.999999999973919e-06, "wz_mev": 0.0, "work_error": 8.697898991038658e-18, "survives": false, "end_u": [0.00013488319202453332, -5.587757233259596e-05]}, "energy_drift_mev": 2.6081838511854416e-17, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 2.6268549548333866e-08, "angle_error_deg": 6.443813589385172e-07}, {"case_id": 1, "parent_voltage_mv": 3.3, "initial_energy_mev": 1e-05, "magnetic_sign": -1, "current_ka": 260, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 1, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "timeout", "end_ns": 1.0, "end_x_mm": 0.007180765815344292, "end_z_mm": 0.01424708907560339, "angle_deg": 112.50258387812391, "energy_mev": 1.0000000000000016e-05, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 1.0164395367051604e-20, "nfev": 60017, "success": true, "survives": false}, "boris": {"event": "timeout", "end_ns": 1.0, "end_x_mm": 0.007180765793525439, "end_z_mm": 0.014247089090231254, "angle_deg": 112.50258323374256, "energy_mev": 9.999999999973919e-06, "wz_mev": 0.0, "work_error": 8.697898991038658e-18, "survives": false, "end_u": [0.00013488319202453332, -5.587757233259596e-05]}, "energy_drift_mev": 2.6081838511854416e-17, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 2.6268549548333866e-08, "angle_error_deg": 6.443813589385172e-07}, {"case_id": 5, "parent_voltage_mv": 3.0, "initial_energy_mev": 1e-05, "magnetic_sign": 1, "current_ka": 260, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 5, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "timeout", "end_ns": 1.0, "end_x_mm": -0.0007834791702283252, "end_z_mm": 0.03848732378388096, "angle_deg": 43.25750907445085, "energy_mev": 9.999999999999894e-06, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 3.614007241618348e-20, "nfev": 60017, "success": true, "survives": false}, "boris": {"event": "timeout", "end_ns": 1.0, "end_x_mm": -0.0007834791692604942, "end_z_mm": 0.03848732377934637, "angle_deg": 43.25750909384096, "energy_mev": 9.99999999999908e-06, "wz_mev": 0.0, "work_error": 5.212076068771462e-19, "survives": false, "end_u": [0.00010005013312502072, 0.00010632849778977827]}, "energy_drift_mev": 9.215718466126788e-19, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 4.636721356622604e-09, "angle_error_deg": 1.9390107297567738e-08}, {"case_id": 5, "parent_voltage_mv": 3.3, "initial_energy_mev": 1e-05, "magnetic_sign": 1, "current_ka": 260, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 5, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "timeout", "end_ns": 1.0, "end_x_mm": -0.0007834791702283252, "end_z_mm": 0.03848732378388096, "angle_deg": 43.25750907445085, "energy_mev": 9.999999999999894e-06, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 3.614007241618348e-20, "nfev": 60017, "success": true, "survives": false}, "boris": {"event": "timeout", "end_ns": 1.0, "end_x_mm": -0.0007834791692604942, "end_z_mm": 0.03848732377934637, "angle_deg": 43.25750909384096, "energy_mev": 9.99999999999908e-06, "wz_mev": 0.0, "work_error": 5.212076068771462e-19, "survives": false, "end_u": [0.00010005013312502072, 0.00010632849778977827]}, "energy_drift_mev": 9.215718466126788e-19, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 4.636721356622604e-09, "angle_error_deg": 1.9390107297567738e-08}, {"case_id": 229, "parent_voltage_mv": 3.0, "initial_energy_mev": 1e-05, "magnetic_sign": 1, "current_ka": 300, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 229, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "lower_aperture", "end_ns": 0.18639664223123278, "end_x_mm": 0.14577357626097348, "end_z_mm": -3.5151867311053464e-19, "angle_deg": 151.65518702054473, "energy_mev": 9.999999999999958e-06, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 1.4681904419074538e-20, "nfev": 11192, "success": true, "survives": false}, "boris": {"event": "lower_aperture", "end_ns": 0.18639664237979833, "end_x_mm": 0.14577357626100612, "end_z_mm": -2.4175114408025783e-18, "angle_deg": 151.6551870186221, "energy_mev": 9.999999999992278e-06, "wz_mev": 0.0, "work_error": 2.5744154710215703e-18, "survives": false, "end_u": [6.93170404175178e-05, -0.00012849485004585577]}, "energy_drift_mev": 7.72324641306471e-18, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 3.264055698936338e-11, "angle_error_deg": 1.92264337783854e-09}, {"case_id": 229, "parent_voltage_mv": 3.3, "initial_energy_mev": 1e-05, "magnetic_sign": 1, "current_ka": 300, "return_radius_mm": 5.0, "closure_length_mm": 5.0, "dop": {"case_id": 229, "kind": "closed", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "cone", "event": "lower_aperture", "end_ns": 0.18639664223123278, "end_x_mm": 0.14577357626097348, "end_z_mm": -3.5151867311053464e-19, "angle_deg": 151.65518702054473, "energy_mev": 9.999999999999958e-06, "wz_mev": 0.0, "wr_mev": 0.0, "work_error": 1.4681904419074538e-20, "nfev": 11192, "success": true, "survives": false}, "boris": {"event": "lower_aperture", "end_ns": 0.18639664237979833, "end_x_mm": 0.14577357626100612, "end_z_mm": -2.4175114408025783e-18, "angle_deg": 151.6551870186221, "energy_mev": 9.999999999992278e-06, "wz_mev": 0.0, "work_error": 2.5744154710215703e-18, "survives": false, "end_u": [6.93170404175178e-05, -0.00012849485004585577]}, "energy_drift_mev": 7.72324641306471e-18, "wz_abs_mev": 0.0, "event_match": true, "position_error_um": 3.264055698936338e-11, "angle_error_deg": 1.92264337783854e-09}]

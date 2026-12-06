@@ -1,0 +1,1 @@
+{"role": "tool", "content": "{\"ok\": false, \"fields\": [{\"field\": \"direction\", \"reason\": \"Cycle exits use declared, receipt-backed metrics\"}]}", "tool_call_id": "call_15ae539f440d4ae2b4f8817c151a7df2"}

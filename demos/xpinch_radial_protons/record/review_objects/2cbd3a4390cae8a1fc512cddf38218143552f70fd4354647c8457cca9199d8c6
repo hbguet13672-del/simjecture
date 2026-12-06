@@ -1,0 +1,66 @@
+Exit code: 0
+1613:        pywarpx.warpx.do_dive_cleaning = self.divE_cleaning
+1614:        pywarpx.warpx.do_divb_cleaning = self.divB_cleaning
+1616:        pywarpx.warpx.do_pml_dive_cleaning = self.pml_divE_cleaning
+1617:        pywarpx.warpx.do_pml_divb_cleaning = self.pml_divB_cleaning
+2188:    do_external_diva_cleaning: bool (default=True)
+2189:        This flag can be used to disable divA cleaning. This may be necessary when using a non-periodic
+2235:        do_external_diva_cleaning=None,
+2264:        self.do_external_diva_cleaning = do_external_diva_cleaning
+2334:            pywarpx.external_vector_potential.do_diva_cleaning = (
+2335:                self.do_external_diva_cleaning
+2615:    warpx_do_initial_div_cleaning: bool, default=True
+2616:        Flag that controls whether or not to execute the Projection based B-field divergence cleaner.
+2618:    warpx_projection_div_cleaner_atol: float
+2619:        Controls the absolute tolerance used in the divergence cleaner solve.
+2621:    warpx_projection_div_cleaner_rtol: float
+2622:        Controls the relative tolerance used in the divergence cleaner solve.
+2626:        self.do_initial_div_cleaning = kw.pop("warpx_do_initial_div_cleaning", None)
+2627:        self.div_cleaner_atol = kw.pop("warpx_projection_div_cleaner_atol", None)
+2628:        self.div_cleaner_rtol = kw.pop("warpx_projection_div_cleaner_rtol", None)
+2636:            pywarpx.warpx.do_initial_div_cleaning = self.do_initial_div_cleaning
+2638:                "projection_div_cleaner", "atol", self.div_cleaner_atol
+2641:                "projection_div_cleaner", "rtol", self.div_cleaner_rtol
+2655:    warpx_do_initial_div_cleaning: bool, default=True
+2656:        Flag that controls whether or not to execute the Projection based B-field divergence cleaner.
+2658:    warpx_projection_div_cleaner_atol: float
+2659:        Controls the absolute tolerance used in the divergence cleaner solve.
+2661:    warpx_projection_div_cleaner_rtol: float
+2662:        Controls the relative tolerance used in the divergence cleaner solve.
+2672:        self.do_initial_div_cleaning = kw.pop("warpx_do_initial_div_cleaning", None)
+2673:        self.div_cleaner_atol = kw.pop("warpx_projection_div_cleaner_atol", None)
+2674:        self.div_cleaner_rtol = kw.pop("warpx_projection_div_cleaner_rtol", None)
+2686:            pywarpx.warpx.do_initial_div_cleaning = self.do_initial_div_cleaning
+2688:                "projection_div_cleaner", "atol", self.div_cleaner_atol
+2691:                "projection_div_cleaner", "rtol", self.div_cleaner_rtol
+2703:    warpx_do_initial_div_cleaning: bool, default=True
+2704:        Flag that controls whether or not to execute the Projection based B-field divergence cleaner.
+2706:    warpx_projection_div_cleaner_atol: float
+2707:        Controls the absolute tolerance used in the divergence cleaner solve.
+2709:    warpx_projection_div_cleaner_rtol: float
+2710:        Controls the relative tolerance used in the divergence cleaner solve.
+2717:        self.do_initial_div_cleaning = kw.pop("warpx_do_initial_div_cleaning", None)
+2718:        self.div_cleaner_atol = kw.pop("warpx_projection_div_cleaner_atol", None)
+2719:        self.div_cleaner_rtol = kw.pop("warpx_projection_div_cleaner_rtol", None)
+2765:            pywarpx.warpx.do_initial_div_cleaning = self.do_initial_div_cleaning
+2767:                "projection_div_cleaner", "atol", self.div_cleaner_atol
+2770:                "projection_div_cleaner", "rtol", self.div_cleaner_rtol
+2828:    warpx_do_initial_div_cleaning : bool, optional
+2829:        If True, run the projection-based divergence cleaner on the loaded B field
+2834:        When several applied B-field maps are stacked, each map is cleaned independently.
+2837:    warpx_projection_div_cleaner_atol : float, optional
+2838:        Absolute tolerance for the divergence cleaner solve.
+2840:    warpx_projection_div_cleaner_rtol : float, optional
+2841:        Relative tolerance for the divergence cleaner solve.
+2872:        self.do_initial_div_cleaning = kw.pop("warpx_do_initial_div_cleaning", None)
+2873:        self.div_cleaner_atol = kw.pop("warpx_projection_div_cleaner_atol", None)
+2874:        self.div_cleaner_rtol = kw.pop("warpx_projection_div_cleaner_rtol", None)
+2929:            # div cleaner knobs are global-ish: last set value wins
+2930:            pywarpx.warpx.do_initial_div_cleaning = self.do_initial_div_cleaning
+2932:                "projection_div_cleaner", "atol", self.div_cleaner_atol
+2935:                "projection_div_cleaner", "rtol", self.div_cleaner_rtol
+4222:                    "divB",
+4242:                elif dataname == "divb":
+4243:                    fields_to_plot.add("divB")
+
+Full console and rotated archives: tool_logs/aafc3e84c5b64d0caae25901aacf14e3/

@@ -1,0 +1,61 @@
+# algo
+algo.evolve_scheme = "explicit"
+algo.maxwell_solver = "Yee"
+
+# amr
+amr.max_grid_size = 32
+amr.max_level = 0
+amr.n_cell = 32 32 80
+
+# boundary
+boundary.field_hi = absorbing_silver_mueller absorbing_silver_mueller periodic
+boundary.field_lo = absorbing_silver_mueller absorbing_silver_mueller periodic
+boundary.particle_hi = absorbing_silver_mueller absorbing_silver_mueller periodic
+boundary.particle_lo = absorbing_silver_mueller absorbing_silver_mueller periodic
+
+# diagnostics
+diagnostics.diags_names = fields
+
+# field_energy
+field_energy.intervals = 1
+field_energy.path = "raw/reduced/"
+field_energy.type = "FieldEnergy"
+
+# fields
+fields.diag_type = "Full"
+fields.fields_to_plot = Bx By Bz Ex Ey Ez
+fields.file_prefix = "raw/fields/fields"
+fields.format = "openpmd"
+fields.intervals = 2000
+fields.openpmd_backend = "h5"
+fields.openpmd_encoding = "f"
+fields.write_species = 0
+
+# geometry
+geometry.dims = "3"
+geometry.prob_hi = 0.0005 0.0005 0.0025
+geometry.prob_lo = -0.0005 -0.0005 0.0
+
+# max_step
+max_step = 2000
+
+# poynting
+poynting.intervals = 1
+poynting.path = "raw/reduced/"
+poynting.type = "FieldPoyntingFlux"
+
+# warpx
+warpx.B_ext_grid_init_style = "parse_b_ext_grid_function"
+warpx.Bx_external_grid_function(x,y,z) = "-y*(0.052000000028307534*(1-exp(-(x*x+y*y+1.e-40)/(2.2499999999999996e-08)))/(x*x+y*y+1.e-40))"
+warpx.By_external_grid_function(x,y,z) = "x*(0.052000000028307534*(1-exp(-(x*x+y*y+1.e-40)/(2.2499999999999996e-08)))/(x*x+y*y+1.e-40))"
+warpx.Bz_external_grid_function(x,y,z) = "0.0"
+warpx.E_ext_grid_init_style = "parse_e_ext_grid_function"
+warpx.Ex_external_grid_function(x,y,z) = "0.0"
+warpx.Ey_external_grid_function(x,y,z) = "0.0"
+warpx.Ez_external_grid_function(x,y,z) = "0.0"
+warpx.const_dt = 2e-15
+warpx.do_initial_div_cleaning = 0
+warpx.random_seed = 271828
+warpx.reduced_diags_names = field_energy poynting
+warpx.used_inputs_file = "used_inputs"
+warpx.verbose = 0

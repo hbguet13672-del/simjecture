@@ -1,0 +1,231 @@
+electrode report # 有限电极静电源需求：有界结果与误差范围
+
+本报告承接已 revise 的 1806394a67f245e0bf898213f6c8a033、03e752a12c2440dab83c037521612c98 和 Director director_aee39aa6d9259b96e08a01c4。保持原方向 finite_electrode_source_budget、计划 note_d0aa6291d3b2b8dda1cd4f70、完整1100秒周期及原3000秒桥接累计分配；不扩大扫描，不推进PIC。以下均为探索诊断，独立审查尚未授予实验机制资格。
+
+最强局部判断：指定正球源与接地薄锥面条件下，参考中心源平均表面电势为孤立球的0.9567073914；冻结域最大电势变化10.95406466%，出现在 source_low（间隙内轴向位置比例0.1）。据原10%规划阈值，后续源需求应显式保留导体与源位置。此结果不测量实验净电荷，也不建立电荷形成、持续时间或质子加速机制。仅中心参考的变化为4.32926%，不能把最大变化说成中心源结果。
+
+## 冻结定义及输入
+
+原阈值见 electrode_direction.json 的 controls、discrimination_test、discrimination_cycle，注册早于上述回执：几何电势变化10%；参考及最敏感几何的128/256面板需求电荷相对差≤1%；独立接地平面像电荷控制误差≤1%。阈值用于规划出口，不是严格物理误差界。半径R=105 μm是条件源选择；论文的约210 μm是虚源推断尺寸，两者不具有已验证等价性。
+
+边界元输入：毫米为长度单位；两接地等势、零厚度环形锥面，间隙2.5 mm、孔半径0.5 mm、外半径5 mm、半锥角30°；无背面、驱动电压、等离子体屏蔽和回流动力学。源是球对称指定正电荷。球外场等同中心点源，诱导势在整个源球内调和。冻结比较另含有孔/无孔平面、2.1/2.8 mm间隙、轴向位置比例0.1/0.9、外半径2.5/10 mm；这些变体不全是实测几何。
+
+## 回执与数值
+
+|回执|实际工作|结果与限度|
+|---|---|---|
+|exp_f746809d1673b2a05684a66d|原静电求解，22.9334秒|成功产生electrode_budget.json；原观测绑定失败是大JSON须先紧凑分析，非求解失败。由下一回执读取，不重跑。|
+|exp_9ebf568561c8dfee8d11e8ed|紧凑JSON与PNG分析，1.21049秒|max_geometry_shift=0.10954064658；mesh_relative=4.77341772e-5；reference_voltage_ratio=0.95670739143；reference_charge_nc=40.29792679；sensitive_charge_nc=43.29599579。|
+|exp_01bb0dc382f479be95871b57|独立像电荷控制，9.71454秒|接地平面由有限圆盘逼近；control_relative=3.55340484e-4；control_mesh_relative=0.00101998056，均小于1%。共享核函数，非完全独立求解器。|
+|exp_b19e612157d02d94dbfc2ee8|零源、反号与均值控制，1.56241秒|零源最大诱导电荷0；反号相对差0；mean_value_relative_voltage=6.09242577e-18。此控制不同执行回执，但复用边界元算子。|
+
+孤立球表面3.3 MV需要38.55332442 nC。薄锥条件下线性缩放至参考40.2979 nC、最敏感43.2960 nC，仅是需求。3.3 MV来自目标能量的条件静电换算，不是电压测量或拟合成功。有限几何诱导能按固定源与导体响应计算，不能填入旧PIC动态账本。
+
+## 三类误差必须分开
+
+1. mesh_relative 是参考及最敏感配置的需求电荷在128和256面板之间的最大相对变化，4.7734e-5。小变化只表示这两档网格相近，不能证明所有几何或动力学收敛。
+2. 非配点残差在各面板1/4和3/4位置计算 (V_ind+V_source)/V_source。冻结域最大RMS为4.33748359e-4，最大点值为0.00616755252；它检查导体面离开配点后的等势偏差，非源球电势误差的严格上界。配点线性代数残差也不等同此项。自面板自适应积分警告保留，不能以网格差或像电荷控制掩盖。
+3. mean_value_relative_voltage 定义为 |R(<V_ind>_sphere−V_ind(center))|/|1+R V_ind(center)|，其中R与坐标同用mm，球面均值由80点Gauss–Legendre极角积分、面板核由64点积分计算；自势归一化为1。6.09e-18检验同一诱导势表示的调和均值性质及积分一致性，不检验边界解真实精度、非线性屏蔽、场形成或动态能量守恒。center_quadrature_relative_voltage=3.63071014e-7另比较面板中心点近似与面板积分；对应panel_integrated参考电势比0.95670773878。
+
+## 科学出口与后继
+
+原10%/1%数值规则给出保留有限导体及源位置的规划依据。最敏感值超过10%约0.954个百分点；现有残差不是严格全解误差界，因此独立审查可进一步限制阈值结论的可信度。中心源假设与最大域变化的命题措辞区别保留，不宣称证伪中心源弱敏感性。
+
+有限静电计算完全不解除动态阻断：旧12ps径向/轴向配对响应−0.002699275706 J，而完整残差绝对值之和1.498115088 J，原20%门限0.000539855141 J。不可扣纯场残差，也不可把调和均值小误差当作动态资格。下一决策在NEXT_DISCRIMINATOR.md比较补充电荷/定向流、具体缺陷修复和新实验来源；没有新增可辨识能力就不重跑旧柱配对。
+
+![有限电极几何、源面电势及独立像电荷控制；探索静电快照，无时间演化](electrode_comparison.png)
+
+关键源文件：electrode_bem.py、electrode_linearity_control.py、analyze_electrode.py、closeout_electrode.py、electrode_direction.json、EXPERIMENT_INPUT_MAP.md；源数据：electrode_closeout_inputs/。回执清单保存于experiments/对应ID.json。独立方法审查与科学批准保持分开。
+
+hooks
+# Source intervention variant; same WarpX solver; momentum source recorded separately.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1])
+# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.
+# Simple random sampling without replacement within strata; record HT inclusion weights.
+radii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb
+priority=hids.astype(np.uint64)^np.uint64(271828)
+with np.errstate(over='ignore'):
+ priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)
+selected=[];inclusion={};stratum_rows=[]
+for st in np.unique(strata):
+ inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())
+ for j in ii:inclusion[int(hids[j])]=k/n
+ stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})
+selected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])
+sample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}
+sample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)
+Path('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))
+for ident,x,u,w in zip(hids,hx,hu,hw):
+ if ident in chosen:
+  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}
+for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+ a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+ # trapezoidal integration of nodal axes, cell integral on cell-centered axes.
+ weights=np.ones(a0.shape)
+ for axis in range(3):
+  if a0.shape[axis]==cells[axis]+1:
+   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5
+ initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))
+initial_energy+=initial_particle_energy
+
+def before():
+ global saved,Eold,diag_time
+ t0=time.monotonic()
+ ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)
+ saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}
+ Eold=electric();diag_time+=time.monotonic()-t0
+
+def scrape():
+ global diag_time
+ t0=time.monotonic(); Enew=None
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc)
+  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)
+  if np.any(outside):
+   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]
+   # Unique face assignment at corners: first violated dimension, then its side.
+   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])
+   for f in range(6):
+    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))
+  if isp!=1: continue
+  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]
+  if len(ids1)==0:continue
+  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()
+  # Unwrap a possible periodic crossing before midpoint work integration.
+  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])
+  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])
+  # Independent field integral. No kinetic increment enters the work estimate.
+  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))
+  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)
+  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius
+  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius
+  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)
+  kval=kinetic(u1,m)
+  for j,i in enumerate(ids1):
+   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1
+ diag_time+=time.monotonic()-t0
+callbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)
+
+def finalize_diagnostics():
+ global diagnostic_summary
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))
+
+# All raw fields used below are taken from the self-consistent solver.
+history=[]
+boundary_step=0
+def sample_boundary():
+ global boundary_step
+ boundary_step+=1
+ if boundary_step%100: return
+ row={'step':boundary_step}
+ for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+  row[component+'_max_abs']=float(np.max(np.abs(arr)))
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)
+  charge=[-e,e,6*e][isp]
+  row[names[isp]+'_number']=float(w.sum())
+  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))
+  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.
+ history.append(row)
+ Path('boundary_history.json').write_text(json.dumps(history))
+callbacks.installafterstep(sample_boundary)
+
+# Source-specific diagnostics; reference sphere is a model volume, not experimental virtual source.
+source_history=[]
+charges=[-e,e,6*e]
+center=np.array([0.,0.,1.25e-3]); ref_radius=105e-6
+# Fixed diagnostic points, identical physical coordinates on both meshes.
+angles=np.arange(8)*2*np.pi/8
+probe_x=np.array([[rr*np.cos(th),rr*np.sin(th),zz] for rr in [52.5e-6,105e-6,157.5e-6] for zz in [1.1975e-3,1.25e-3,1.3025e-3] for th in angles])
+probe_r=np.hypot(probe_x[:,0],probe_x[:,1])
+last_probe=None
+last_probe_time=None
+initial_h_j=float(sum(kinetic(read_pc(pcs[1])[2],masses[1])*read_pc(pcs[1])[3]))
+def transport_sample(initial=False):
+ global last_probe,last_probe_time
+ step=0 if initial else boundary_step
+ if (not initial) and step%100: return
+ row={'step':step,'time_s':step*dt,'species':{}}
+ totalq=0.
+ for isp,(pc,m,q) in enumerate(zip(pcs,masses,charges)):
+  ids,x,u,w=read_pc(pc);v=u/np.sqrt(1+np.sum(u*u,axis=1)[:,None]/c**2)
+  sphere=np.sum((x-center)**2,axis=1)<ref_radius**2
+  rr=np.hypot(x[:,0],x[:,1]);vr=np.divide(x[:,0]*v[:,0]+x[:,1]*v[:,1],rr,out=np.zeros_like(rr),where=rr>0)
+  qs=float(np.sum(q*w[sphere]));totalq+=qs
+  row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}
+ row['sphere_net_charge_nc']=totalq*1e9
+ efield=electric();ep=gather(efield,probe_x)
+ # Cartesian curl-B on each native Yee component; differentiate at its own stagger,
+ # then interpolate to fixed probes. This is a diagnostic estimate, not a solver change.
+ bs=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Bx','By','Bz']]
+ curl=np.stack([gather([np.gradient(bs[2],spacing[1],axis=1)],probe_x)[:,0]-gather([np.gradient(bs[1],spacing[2],axis=2)],probe_x)[:,0],gather([np.gradient(bs[0],spacing[2],axis=2)],probe_x)[:,0]-gather([np.gradient(bs[2],spacing[0],axis=0)],probe_x)[:,0],gather([np.gradient(bs[1],spacing[0],axis=0)],probe_x)[:,0]-gather([np.gradient(bs[0],spaci
+method submission
+{
+  "id": "method_843dcabb6bfd9c3e75c0a6a0",
+  "status": "queued",
+  "created_at": 1796461560.6343565,
+  "binding": {
+    "source": "electrode_bem.py",
+    "inputs": {
+      "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "sources": {
+    "electrode_bem.py": "import os\nos.environ['OPENBLAS_NUM_THREADS']='1'\nimport numpy as np\nfrom scipy.special import ellipk\nfrom scipy.integrate import quad\nfrom numpy.polynomial.legendre import leggauss\nimport json,sys,time\nfrom pathlib import Path\n# Lengths in mm; potential in k_e Q / mm. Constant charge density on annular panels.\ndef panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):\n    # Cosine spacing resolves edges. Conductors are explicitly thin annular sheets.\n    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2\n    a=edges[:-1];b=edges[1:];r=(a+b)/2\n    slope=(1/np.tan(np.pi/6)) if cone else 0.\n    if single:return a,b,r,np.zeros(n),np.zeros(n)\n    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]\ndef kernel(r,z,rp,zp):\n    den=(r+rp)**2+(z-zp)**2\n    m=4*r*rp/den\n    return 2/np.pi*ellipk(np.minimum(m,1-1e-15))/np.sqrt(den)\ndef matrix(rt,zt,p,ng=24):\n    a,b,r,z,s=p;x,w=leggauss(ng)\n    rp=(a[:,None]+b[:,None])/2+(b-a)[:,None]*x/2\n    zp=z[:,None]+s[:,None]*(rp-r[:,None])\n    weights=w[None,:]*rp/(a+b)[:,None]\n    out=np.zeros((len(rt),len(r)))\n    for j in range(ng):out+=kernel(rt[:,Non
+{
+  "id": "method_a04321536eb0a252b7f75860",
+  "status": "queued",
+  "created_at": 1796455397.1434042,
+  "binding": {
+    "source": "xpinch_repaired.py",
+    "inputs": {
+      "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "sources": {
+    "xpinch_repaired.py": "\"\"\"Frozen 3-D throughput prototype; exploratory, never physical qualification.\nPlan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.\n\"\"\"\nimport os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\nos.environ['OMP_NUM_THREADS']='4'\nimport json, time, math, tarfile, traceback, argparse\np=argparse.ArgumentParser();p.add_argument(\"--dt-fs\",type=float,required=True);p.add_argument(\"--steps\",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()\ndt_requested=args.dt_fs*1e-15; nsteps=args.steps\nassert nsteps>0\nfrom pathlib import Path\nimport numpy as np\nstart=time.monotonic()\nr={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df0
+analysis examples

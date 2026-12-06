@@ -1,0 +1,20 @@
+{
+  "id": "note_79c48af8dd530b00c78a020d",
+  "created_at": 1796458983.8096552,
+  "authority": "worker_note",
+  "statement": "\u53ea\u8bfb\u4e09\u4f8b\u4fdd\u5b58\u7684\u521d\u59cbopenPMD\u7c92\u5b50\u548c\u5386\u53f2/reduced/\u4f9b\u80fd\u8bb0\u5f55\uff0c\u72ec\u7acb\u79ef\u5206\u5e76\u4fdd\u6301\u573a\u53ca\u8fb9\u754c\u9879\u539f\u503c\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction preserved_initial_energy_audit",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "consistent": "\u521d\u59cb\u80fd\u52a0\u8109\u51b2\u4e0e\u8d26\u672c\u5dee\u4e0d\u8d85\u8fc71e-6 J\u3002",
+    "defect": "\u5dee\u5927\u4e8e1e-6 J\u4e14\u4e0d\u80fd\u7531\u65f6\u5e8f\u89e3\u91ca\u3002"
+  },
+  "estimated_seconds": 300.0,
+  "evidence_bindings": {}
+}

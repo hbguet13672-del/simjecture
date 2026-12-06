@@ -657,6 +657,10 @@ class SimjectureRequestHandler(BaseHTTPRequestHandler):
                 result = self.server.application.study_global_review(
                     payload.get("campaign"), payload,
                 )
+            elif endpoint == "study-exploration-structure":
+                result = self.server.application.study_exploration_structure(
+                    payload.get("campaign"), payload,
+                )
             elif endpoint == "new-study":
                 result = workspace.new_study(payload.get("project"))
             elif endpoint == "prepare":

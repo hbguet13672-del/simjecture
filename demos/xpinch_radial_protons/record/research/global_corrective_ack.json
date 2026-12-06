@@ -1,0 +1,71 @@
+{
+  "plan": {
+    "id": "note_1604927f2d63f45ee5f114ac",
+    "created_at": 1796476759.4162583,
+    "authority": "worker_note",
+    "statement": "执行global_e34489468672d406709bb3c7：保留root及全部科学holds，不启动proof。不复跑已失败PIC或重做初始能量审计。首行解释以exp_39f094ed60ba585efc0646ce及exp_8ba5065bcd75e21c1de97901取代旧说法：step0/time0在脉冲前；残差不变。有限导体/储库/回流实现及场准确度前提仍缺，exp_9f5a7ac8fae76e85ed5b241e与配对残差1.498115088J阻断三个依赖物理实验。当前可执行工作为保存轨迹的分析和独立范围审查；资料核验仅为前提核查，不能解除门控。保留18/24/32区别，最终四个原目标仍insufficient，900秒报告余量不变。",
+    "kind": "next_test",
+    "experiments": [],
+    "sources": [],
+    "claim": "root",
+    "supersedes": null,
+    "alternatives": {},
+    "estimated_seconds": 3600.0,
+    "evidence_bindings": {}
+  },
+  "ack": {
+    "id": "global_e34489468672d406709bb3c7",
+    "created_at": 1796476684.2880976,
+    "status": "ready",
+    "track": "root",
+    "instructions": "Retain the existing decomposition, main proposition, fixed hypothesis scope, target observables, and success criteria. Keep root active and proof disabled. Preserve every receipt, source, failed output, and prior review. Apply the affected-evidence holds and explicitly supersede the erroneous first-reduced-row interpretation using the existing corrected audit; do not repeat that calculation. Preserve the distinction between 18 qualifying closed-field configurations, 24 closed-field configurations, and 32 total rows. Obtain the outstanding independent scope assessment from the preserved finite-return sources and actual outputs; integrator agreement may support only conditional transport. Do not treat this assessment as a new physical repeat. The following designs specify the corrective physical bridge and its dependent tests. Their launch prerequisite is conjunctive: experimentally defensible inputs or an independently justified reduction, implemented charge and energy supply, accuracy relevant to the proposed discrimination, and demonstrated complete affordability within the host's actual remaining allocation and reporting reserve. The existing failed gate remains failed unless new substantive evidence satisfies those conditions. Do not spend the remaining reporting interval attempting an unsupported solver replacement, repeat a failed configuration, reset a cumulative allocation, or extend a deadline. If prerequisites are unavailable or time has expired, execute no new simulations and finish the stable report assessment with all four original-goal judgments insufficient. Correcting the report and preserving an unresolved conclusion is the required fallback, not evidence that the physical mechanisms are false.",
+    "action": "execute",
+    "experiments": [
+      {
+        "question": "Can an experimentally defensible finite-gap CH2 configuration generate the accelerating fields with charge, energy, and accuracy sufficient for a mechanism comparison?",
+        "intervention": "Only if the launch prerequisites are demonstrably met, instantiate the 2.5 mm reference gap, 60-degree full cone angle, 0.5 mm axial-hole radius, and approximately 260 kA conventional current with an explicit electrode reservoir and return-current path. Declare local CH2 inventory, density, temperatures, charge states, and external supply, labeling unmeasured quantities as conditional. Compare continuous current with inventory-preserving neutral redistribution over a declared 270 micrometer axial segment. Record the redistribution's changes in momentum, current, and energy. Evolve particles and fields together without prescribing the target MeV voltage or deleting Maxwell components. Use one boundary or field-scale variation only where it can reverse the mechanism classification. Existing unchanged periodic-column runs and static source calculations cannot satisfy this design.",
+        "observations": [
+          "Initial inventory, charge, kinetic and field energy, reservoir charge transfer, and external work in SI units.",
+          "Self-generated field location, polarity, amplitude, and history relative to the intervention.",
+          "Synchronized actual surface charge flux, charge continuity, and field-particle-boundary-reservoir energy balance.",
+          "Early proton component work and the uncertainty relevant to the competing responses.",
+          "Measured complete cost for the paired acceleration and escape interval, consequential control, analysis, and independent review."
+        ],
+        "decision_rule": "Advance only if the physical mapping or reviewed reduction preserves the original observables and the relevant field/work uncertainty cannot reverse the proposed classification. Preserve the frozen paired energy-attribution threshold: the sum of absolute complete residuals must be below 20% of the absolute hydrogen-gain difference; do not subtract a vacuum residual. If the response is indistinguishable from zero, require a justified absolute resolution before claiming absence. A smaller scalar residual alone does not qualify accelerating fields. Missing implementation, failed accuracy, or unaffordable complete cost yields insufficient evidence and ends escalation; it does not refute a mechanism.",
+        "resources": "Existing authorized local CPU backend, serial execution. No new allocation: use only the host-verified unspent portion of the original cumulative bridge allowance, capped by its remaining 1800-second gate allowance and actual campaign time. Preserve the existing synthesis/review and final reporting reserves. Maximum 4 GiB per experiment and 40 GiB total including archives. If no qualifying allowance remains, do not launch."
+      },
+      {
+        "question": "Does the qualified finite-gap comparison reproduce the experimental radial energetic population, and which electric components supply its energy?",
+        "intervention": "Conditional on passing the first design and complete affordability, evolve the continuous-current and localized-redistribution cases through their measured acceleration and escape episode without endpoint tuning. Record first outward crossings and conductor losses with positions, momenta, statistical weights, and independently accumulated Wr, Wphi, and Wz. Retain synchronized work and bending histories for the energetic population and map those protons through the modeled external field into the paper's actual radial diagnostic acceptance. Reconstruct the virtual-source dimensions and emission duration using equivalent diagnostic definitions. Apply only the consequential uncertainty variation selected by the first design.",
+        "observations": [
+          "Weighted detected energy-angle distribution and population near the experimental high-energy endpoint.",
+          "Wr, Wphi, Wz, kinetic gain, and magnetic-bending histories for detected energetic protons.",
+          "Complete energy balance and uncertainty for the measured response.",
+          "Equivalent high-energy virtual-source diameter, height, and emission-duration observables.",
+          "Whether the selected uncertainty variation changes reproduction or work attribution."
+        ],
+        "decision_rule": "Credit reproduction only if self-generated detected emission agrees with the original experimental observables within defensible uncertainty. Axial work sufficient to explain the gain with subsequent bending retains the axial explanation; resolved dominant radial work identifies radial energy transfer but not its unique source. If uncertainty can reverse either conclusion, retain insufficient evidence. A qualified negative result constrains only its declared physically admissible domain. Neither a 5 mm exit nor a broad 60–120 degree classification substitutes for the detector comparison.",
+        "resources": "No new time or hardware. At most the genuinely unspent portion of the previously authorized 6000-second paired-evolution and analysis allowance, further capped by actual campaign time after protecting existing review/report reserves. Serial execution; unchanged 4 GiB per experiment and 40 GiB total. Do not launch unless the measured complete comparison fits."
+      },
+      {
+        "question": "Can a qualified explanatory candidate survive a source-specific rival challenge and predict an unused physical condition without retuning?",
+        "intervention": "Conditional on qualified reproduction and remaining complete affordability, select reservoir electron replenishment or directed electron injection using the reproduced charge and current histories. Fix competing predictions and falsifiers before execution, account for all injected charge, momentum, current, and energy, and permit full field feedback. Select an unused physical condition only after verifying that it did not enter calibration or outcome selection. Fix its energy-angle, polarity, or timing prediction before observing its response. If prerequisites fail, preserve this design as unexecuted and use the remaining authorized synthesis work to state which measurements would discriminate the surviving candidates.",
+        "observations": [
+          "Predicted and observed detected proton response to the physical source intervention.",
+          "Net charge, actual surface charge transfer, directed current, external work, and proton component work.",
+          "Prediction and outcome at the unused physical condition without retuning.",
+          "Explicit applicability domain, rejected submodels, and alternatives remaining coupled or unresolved."
+        ],
+        "decision_rule": "Reject a candidate only when its fixed prediction or necessary condition fails beyond established uncertainty in its declared domain. Preserve multiple candidates when predictions overlap or the intervention changes inseparable causes. A bare negative-beam electrostatic restriction does not exclude collective beam acceleration. A formulated prediction is not a successful independent test. If preceding gates or affordability fail, conclude that the original revised-hypothesis goal remains insufficient.",
+        "resources": "No additional allocation. At most the genuinely unspent portion of the previously authorized 1600-second intervention/prediction allowance, capped further by actual remaining time and existing synthesis/review reserves. Serial existing CPU execution and unchanged storage limits. No simulation may begin after the applicable host-enforced compute deadline."
+      }
+    ],
+    "max_parallel_experiments": 1,
+    "retired_plans": [],
+    "abandoned_files": [],
+    "abandoned_capabilities": [],
+    "abandoned_methods": [],
+    "acknowledged_at": 1796476759.7604613,
+    "implementation_note": "note_1604927f2d63f45ee5f114ac"
+  }
+}

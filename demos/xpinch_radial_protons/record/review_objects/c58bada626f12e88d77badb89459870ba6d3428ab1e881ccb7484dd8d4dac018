@@ -1,0 +1,2120 @@
+{
+  "retrieved_at": 1796478577.3699226,
+  "article_id": 30860120,
+  "doi": "10.6084/m9.figshare.30860120.v1",
+  "version": 1,
+  "title": "Experimental data from hybrid x-pinch experiments on XP and MAIZE.",
+  "files": [
+    {
+      "id": 60402968,
+      "name": "3366and3369-table-UM-2024-November-Xpinch.xlsx",
+      "size": 15565,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402968",
+      "supplied_md5": "acebeeff90a46a210fe8f475e0accce3",
+      "computed_md5": "acebeeff90a46a210fe8f475e0accce3",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": 60402971,
+      "name": "delays-UM-2024-Oct_V2.xlsx",
+      "size": 13657,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402971",
+      "supplied_md5": "d0be71f589c5987290cffd074c958ea4",
+      "computed_md5": "d0be71f589c5987290cffd074c958ea4",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": 60402974,
+      "name": "03369-output_dIdt.csv",
+      "size": 194842,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402974",
+      "supplied_md5": "c85ec2280a2d393ba79019606fd28fb4",
+      "computed_md5": "c85ec2280a2d393ba79019606fd28fb4",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60402977,
+      "name": "03369-output_FCC.csv",
+      "size": 189991,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402977",
+      "supplied_md5": "9e15e9ebfd0c84c82d54a1f6b561ec3f",
+      "computed_md5": "9e15e9ebfd0c84c82d54a1f6b561ec3f",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60402980,
+      "name": "nTOF-UM-2024-Oct.xls",
+      "size": 78848,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402980",
+      "supplied_md5": "d1d5d7ab7ce5c7d04cbef9141b2a5dc2",
+      "computed_md5": "d1d5d7ab7ce5c7d04cbef9141b2a5dc2",
+      "mimetype": "application/vnd.ms-excel"
+    },
+    {
+      "id": 60403004,
+      "name": "03369-output_nTOF_B2.csv",
+      "size": 208555,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403004",
+      "supplied_md5": "29d1e0969f46e2552b33dc131c46c8c8",
+      "computed_md5": "29d1e0969f46e2552b33dc131c46c8c8",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403007,
+      "name": "03369_000_001_Anode_Rog_1.txt",
+      "size": 191757,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403007",
+      "supplied_md5": "4449ed25e4dfb45e84bc5aee6e14c88e",
+      "computed_md5": "4449ed25e4dfb45e84bc5aee6e14c88e",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403040,
+      "name": "03369_001_001_Anode_Rog_1.txt",
+      "size": 53585,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403040",
+      "supplied_md5": "71f59d3c712fe8be8bc60c3f14af6fd0",
+      "computed_md5": "71f59d3c712fe8be8bc60c3f14af6fd0",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403037,
+      "name": "03369_002_001_Anode_Rog_3.txt",
+      "size": 190356,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403037",
+      "supplied_md5": "701f27a8dfdcb72091dfff24e15edd07",
+      "computed_md5": "701f27a8dfdcb72091dfff24e15edd07",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403043,
+      "name": "03369_001_003_FC_Mon.txt",
+      "size": 58009,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403043",
+      "supplied_md5": "cc126fc4fe055bfb44dca30b449c5756",
+      "computed_md5": "cc126fc4fe055bfb44dca30b449c5756",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403046,
+      "name": "shot.notes",
+      "size": 4,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403046",
+      "supplied_md5": "f1d3ff8443297732862df21dc4e57262",
+      "computed_md5": "f1d3ff8443297732862df21dc4e57262",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403052,
+      "name": "shot.cameras",
+      "size": 165,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403052",
+      "supplied_md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "computed_md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "mimetype": "application/x-font-sfn"
+    },
+    {
+      "id": 60403055,
+      "name": "shot.triggers",
+      "size": 408,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403055",
+      "supplied_md5": "77fea23b46f77987d71df22c9baf5c97",
+      "computed_md5": "77fea23b46f77987d71df22c9baf5c97",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403058,
+      "name": "shot.scopes",
+      "size": 2703,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403058",
+      "supplied_md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "computed_md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403061,
+      "name": "03369_001_002_Bdot.txt",
+      "size": 48520,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403061",
+      "supplied_md5": "110f71b897de37fa6c607fced8846759",
+      "computed_md5": "110f71b897de37fa6c607fced8846759",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403064,
+      "name": "shot.path",
+      "size": 52,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403064",
+      "supplied_md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "computed_md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403034,
+      "name": "scopes.txt",
+      "size": 1644,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403034",
+      "supplied_md5": "65decd032dc7ff06e4d233f808f8a812",
+      "computed_md5": "65decd032dc7ff06e4d233f808f8a812",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403049,
+      "name": "shot.supplies",
+      "size": 418,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403049",
+      "supplied_md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "computed_md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60402983,
+      "name": "03369-output_MCP.csv",
+      "size": 189521,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402983",
+      "supplied_md5": "821978b009126f9e6f60f1f2ba2c993c",
+      "computed_md5": "821978b009126f9e6f60f1f2ba2c993c",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60402986,
+      "name": "03369-output_nTOF_A1.csv",
+      "size": 189588,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402986",
+      "supplied_md5": "2ec7f24272cab3694ec083a373b7a82a",
+      "computed_md5": "2ec7f24272cab3694ec083a373b7a82a",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403070,
+      "name": "3526.csv",
+      "size": 828343,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403070",
+      "supplied_md5": "3008c76d55d6c0c7f34ff3821053c10e",
+      "computed_md5": "3008c76d55d6c0c7f34ff3821053c10e",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403073,
+      "name": "shot.math",
+      "size": 8,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403073",
+      "supplied_md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "computed_md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403067,
+      "name": "03369-output_nTOF_B1.csv",
+      "size": 206805,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403067",
+      "supplied_md5": "fcc7cf21a1a9a5d43cadb914347f12d7",
+      "computed_md5": "fcc7cf21a1a9a5d43cadb914347f12d7",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403076,
+      "name": "03369_002_002_pcd_A.txt",
+      "size": 184479,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403076",
+      "supplied_md5": "9d5db8cd62231c7b4d473a5fee39b79e",
+      "computed_md5": "9d5db8cd62231c7b4d473a5fee39b79e",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403001,
+      "name": "03369_000_004_XUV_Mon.txt",
+      "size": 186175,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403001",
+      "supplied_md5": "5ca7d7d2db387303bd82d3be81559cf3",
+      "computed_md5": "5ca7d7d2db387303bd82d3be81559cf3",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403112,
+      "name": "03369_002_001_Anode_Rog_2.txt",
+      "size": 51800,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403112",
+      "supplied_md5": "16490bd8db525ac0d38a619fa19aa558",
+      "computed_md5": "16490bd8db525ac0d38a619fa19aa558",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60402998,
+      "name": "03369_000_002_Bdot.txt",
+      "size": 187950,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402998",
+      "supplied_md5": "870d1e3292736c8b4c15168cccaff99f",
+      "computed_md5": "870d1e3292736c8b4c15168cccaff99f",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403106,
+      "name": "03369_001_004_XUV_Mon.txt",
+      "size": 51147,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403106",
+      "supplied_md5": "43c5bb7a5031639332bb2f3ae57fcfe8",
+      "computed_md5": "43c5bb7a5031639332bb2f3ae57fcfe8",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403115,
+      "name": "03369_002_003_NTOFB1.txt",
+      "size": 59984,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403115",
+      "supplied_md5": "548ade0927bef87685f3d6172e7c82c4",
+      "computed_md5": "548ade0927bef87685f3d6172e7c82c4",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403109,
+      "name": "03369_002_002_NTOFA.txt",
+      "size": 58625,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403109",
+      "supplied_md5": "378879ef2dc40fbb169b66c157f1b356",
+      "computed_md5": "378879ef2dc40fbb169b66c157f1b356",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403118,
+      "name": "03369_002_004_NTOFB2.txt",
+      "size": 55151,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403118",
+      "supplied_md5": "40a8ba29e415abde82a992b71509b014",
+      "computed_md5": "40a8ba29e415abde82a992b71509b014",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403121,
+      "name": "03369_003_001_Anode_Rog_3.txt",
+      "size": 53683,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403121",
+      "supplied_md5": "f2385d533e56e04a5d0c7857dd21a5ff",
+      "computed_md5": "f2385d533e56e04a5d0c7857dd21a5ff",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60402995,
+      "name": "03369-output_PCD_B.csv",
+      "size": 195107,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402995",
+      "supplied_md5": "ee2931ca0e16601208e2ba3d8190afce",
+      "computed_md5": "ee2931ca0e16601208e2ba3d8190afce",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403124,
+      "name": "03369_003_003_pcd_B.txt",
+      "size": 51562,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403124",
+      "supplied_md5": "769e00536a17d191c16c047bfa23e70f",
+      "computed_md5": "769e00536a17d191c16c047bfa23e70f",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403127,
+      "name": "03369_003_004_pcd_C.txt",
+      "size": 56541,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403127",
+      "supplied_md5": "2d642df14d43a2e43c6cbed1190a8652",
+      "computed_md5": "2d642df14d43a2e43c6cbed1190a8652",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60402992,
+      "name": "03369-output_PCD_A.csv",
+      "size": 191908,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402992",
+      "supplied_md5": "a8d4a7e32063a944ce1a8d5b9b126df5",
+      "computed_md5": "a8d4a7e32063a944ce1a8d5b9b126df5",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403130,
+      "name": "03369_003_002_pcd_A.txt",
+      "size": 51070,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403130",
+      "supplied_md5": "bcfe7638936cbe207933207b26644659",
+      "computed_md5": "bcfe7638936cbe207933207b26644659",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403133,
+      "name": "shot.data",
+      "size": 960803,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403133",
+      "supplied_md5": "90990bc2fce32150d3b375ca56de75e4",
+      "computed_md5": "90990bc2fce32150d3b375ca56de75e4",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403136,
+      "name": "BE_3369.Asc",
+      "size": 1221,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403136",
+      "supplied_md5": "99a89e82bdadba8a251e596977ca9813",
+      "computed_md5": "99a89e82bdadba8a251e596977ca9813",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60402989,
+      "name": "03369-output_nTOF_A2.csv",
+      "size": 183608,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60402989",
+      "supplied_md5": "a0517a705d1f5823a4791faea73d2702",
+      "computed_md5": "a0517a705d1f5823a4791faea73d2702",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403142,
+      "name": "M1 69_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "size": 1939803,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403142",
+      "supplied_md5": "0b6bb5a450f411cfac4f93f6a896e7bc",
+      "computed_md5": "0b6bb5a450f411cfac4f93f6a896e7bc",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403031,
+      "name": "03369_002_004_pcd_C.txt",
+      "size": 193088,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403031",
+      "supplied_md5": "8d1d4b4b38e6d0f26b7401871169cba6",
+      "computed_md5": "8d1d4b4b38e6d0f26b7401871169cba6",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403139,
+      "name": "BE_3369.Mcs",
+      "size": 2304,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403139",
+      "supplied_md5": "62e8f10ad8d238e621cb59ffc01faf53",
+      "computed_md5": "62e8f10ad8d238e621cb59ffc01faf53",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403148,
+      "name": "W 69_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "size": 1990206,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403148",
+      "supplied_md5": "58b72755cceb99649121e6b014d5b93d",
+      "computed_md5": "58b72755cceb99649121e6b014d5b93d",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403145,
+      "name": "3369-time-data.csv",
+      "size": 3969123,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403145",
+      "supplied_md5": "cbe878c1f98b7817fb2dfe71e61655ed",
+      "computed_md5": "cbe878c1f98b7817fb2dfe71e61655ed",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403028,
+      "name": "03369_001_003_NTOFB1.txt",
+      "size": 186848,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403028",
+      "supplied_md5": "4b9f6b7a3e012423d7302ef9d636bb8b",
+      "computed_md5": "4b9f6b7a3e012423d7302ef9d636bb8b",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403025,
+      "name": "03369_002_003_pcd_B.txt",
+      "size": 189131,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403025",
+      "supplied_md5": "b5d590f77269a9dda685be9d089460dc",
+      "computed_md5": "b5d590f77269a9dda685be9d089460dc",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403157,
+      "name": "Sequence  54   (UHSi241HS0125) _005.jpg",
+      "size": 199230,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403157",
+      "supplied_md5": "8c5bc77e7753ef8f787e34446d36826f",
+      "computed_md5": "8c5bc77e7753ef8f787e34446d36826f",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403151,
+      "name": "DSC02314.JPG",
+      "size": 4093500,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403151",
+      "supplied_md5": "a20a59e26a7fd8763fae78f5fe61e967",
+      "computed_md5": "a20a59e26a7fd8763fae78f5fe61e967",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403154,
+      "name": "DSC02345.JPG",
+      "size": 2568202,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403154",
+      "supplied_md5": "b335860783542be9dd8bdafa80cc8507",
+      "computed_md5": "b335860783542be9dd8bdafa80cc8507",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403169,
+      "name": "DSC02317.JPG",
+      "size": 3873182,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403169",
+      "supplied_md5": "ba45f20c9e1c5fc8e8a12fa4444f3693",
+      "computed_md5": "ba45f20c9e1c5fc8e8a12fa4444f3693",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403166,
+      "name": "Sequence  54   (UHSi241HS0125) _002.jpg",
+      "size": 186766,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403166",
+      "supplied_md5": "63ac25d0bdf248a87e614e9403e5caf7",
+      "computed_md5": "63ac25d0bdf248a87e614e9403e5caf7",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403163,
+      "name": "Sequence  54   (UHSi241HS0125) _003.jpg",
+      "size": 197510,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403163",
+      "supplied_md5": "8746b93096c062fa128b556417f2c274",
+      "computed_md5": "8746b93096c062fa128b556417f2c274",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403160,
+      "name": "Sequence  54   (UHSi241HS0125) _004.jpg",
+      "size": 198535,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403160",
+      "supplied_md5": "8b55c1156e3e4d09a83aa3b677644912",
+      "computed_md5": "8b55c1156e3e4d09a83aa3b677644912",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403022,
+      "name": "03369_001_004_NTOFB2.txt",
+      "size": 195894,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403022",
+      "supplied_md5": "193271ed336ad209d6310780ac49eb2e",
+      "computed_md5": "193271ed336ad209d6310780ac49eb2e",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403178,
+      "name": "Sequence  54   (UHSi241HS0125) _010.jpg",
+      "size": 187738,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403178",
+      "supplied_md5": "38afd48b73221df33b39dc056ae5325c",
+      "computed_md5": "38afd48b73221df33b39dc056ae5325c",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403181,
+      "name": "Sequence  54   (UHSi241HS0125) _008.jpg",
+      "size": 193347,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403181",
+      "supplied_md5": "ec2104555edeeb429afa123f3edca00d",
+      "computed_md5": "ec2104555edeeb429afa123f3edca00d",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403187,
+      "name": "DSC02316.JPG",
+      "size": 3565891,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403187",
+      "supplied_md5": "aaa2e74d0fc2835bbe1c8ca706fc0e39",
+      "computed_md5": "aaa2e74d0fc2835bbe1c8ca706fc0e39",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403175,
+      "name": "DSC02346.JPG",
+      "size": 2809749,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403175",
+      "supplied_md5": "23db590f1e280fcb6ee7e98ae20aa595",
+      "computed_md5": "23db590f1e280fcb6ee7e98ae20aa595",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403172,
+      "name": "Sequence  54   (UHSi241HS0125) _001.jpg",
+      "size": 180961,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403172",
+      "supplied_md5": "ee57588b853d6e7bc1bee9b0fbdeba53",
+      "computed_md5": "ee57588b853d6e7bc1bee9b0fbdeba53",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403019,
+      "name": "03369_000_003_FC_Mon.txt",
+      "size": 188813,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403019",
+      "supplied_md5": "c81a777a2e2e45c21f1b362b7e1889d1",
+      "computed_md5": "c81a777a2e2e45c21f1b362b7e1889d1",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403184,
+      "name": "Sequence  54   (UHSi241HS0125) _009.jpg",
+      "size": 191260,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403184",
+      "supplied_md5": "af36b4fe7948c1f959d8dfc9a0b4014e",
+      "computed_md5": "af36b4fe7948c1f959d8dfc9a0b4014e",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403205,
+      "name": "DSC02308.JPG",
+      "size": 3963570,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403205",
+      "supplied_md5": "4f246ae8f588c7cc73537c8529e30ffa",
+      "computed_md5": "4f246ae8f588c7cc73537c8529e30ffa",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403202,
+      "name": "DSC02261.JPG",
+      "size": 3980333,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403202",
+      "supplied_md5": "e646b44789280d8911f3dfd895237b49",
+      "computed_md5": "e646b44789280d8911f3dfd895237b49",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403208,
+      "name": "Sequence  54   (UHSi241HS0125) _011.jpg",
+      "size": 188103,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403208",
+      "supplied_md5": "e0261ce3808235ab2f1eb1832878d31b",
+      "computed_md5": "e0261ce3808235ab2f1eb1832878d31b",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403214,
+      "name": "DSC02304.JPG",
+      "size": 4173014,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403214",
+      "supplied_md5": "e8e682dc61edf275b74a0a2506c8fa34",
+      "computed_md5": "e8e682dc61edf275b74a0a2506c8fa34",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403211,
+      "name": "DSC02303.JPG",
+      "size": 3689787,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403211",
+      "supplied_md5": "6a5d9634ef0434f71b9b6cc98724d1e8",
+      "computed_md5": "6a5d9634ef0434f71b9b6cc98724d1e8",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403199,
+      "name": "DSC02309.JPG",
+      "size": 3988722,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403199",
+      "supplied_md5": "102a59478ca9937872119674fec15bbc",
+      "computed_md5": "102a59478ca9937872119674fec15bbc",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403196,
+      "name": "DSC02315.JPG",
+      "size": 3861327,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403196",
+      "supplied_md5": "1553f1c1ad052f7d09d9eb275649f7c3",
+      "computed_md5": "1553f1c1ad052f7d09d9eb275649f7c3",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403193,
+      "name": "Sequence  54   (UHSi241HS0125) _006.jpg",
+      "size": 196325,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403193",
+      "supplied_md5": "85e5a240c3bd92c6f259afed87d5a0ec",
+      "computed_md5": "85e5a240c3bd92c6f259afed87d5a0ec",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403190,
+      "name": "Sequence  54   (UHSi241HS0125) _007.jpg",
+      "size": 191605,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403190",
+      "supplied_md5": "defd206580bd03ed0c07eaa705a733b1",
+      "computed_md5": "defd206580bd03ed0c07eaa705a733b1",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403016,
+      "name": "03369_001_001_Anode_Rog_2.txt",
+      "size": 189305,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403016",
+      "supplied_md5": "7dbca834af84e9b879c966dcf691b3cb",
+      "computed_md5": "7dbca834af84e9b879c966dcf691b3cb",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403241,
+      "name": "03366-output_nTOF_B2.csv",
+      "size": 205488,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403241",
+      "supplied_md5": "3d78ac47a6aa7b0a7c21f74eaa96a238",
+      "computed_md5": "3d78ac47a6aa7b0a7c21f74eaa96a238",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403244,
+      "name": "03366-output_PCD_C.csv",
+      "size": 196336,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403244",
+      "supplied_md5": "cdbc1758fe7b1f6ccec95da1cd8dabbe",
+      "computed_md5": "cdbc1758fe7b1f6ccec95da1cd8dabbe",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403247,
+      "name": "03366_000_001_Anode_Rog_1.txt",
+      "size": 192086,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403247",
+      "supplied_md5": "51abd95a3d644b12aa154fb666960586",
+      "computed_md5": "51abd95a3d644b12aa154fb666960586",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403250,
+      "name": "03366-output_PCD_A.csv",
+      "size": 188457,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403250",
+      "supplied_md5": "f824044bee4d784f3d3e8ff52147bd20",
+      "computed_md5": "f824044bee4d784f3d3e8ff52147bd20",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403253,
+      "name": "03366_000_003_FC_Mon.txt",
+      "size": 189219,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403253",
+      "supplied_md5": "efded0b48d8d84552f5dc10b3b7ec7ca",
+      "computed_md5": "efded0b48d8d84552f5dc10b3b7ec7ca",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403256,
+      "name": "03366-output_nTOF_B1.csv",
+      "size": 200707,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403256",
+      "supplied_md5": "73670d2432f0cab3f94db23c9d71c4df",
+      "computed_md5": "73670d2432f0cab3f94db23c9d71c4df",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403259,
+      "name": "03366_001_002_NTOFA.txt",
+      "size": 198475,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403259",
+      "supplied_md5": "7124c2815fadde1396f57863f3cc8565",
+      "computed_md5": "7124c2815fadde1396f57863f3cc8565",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403265,
+      "name": "03366-output_nTOF_A2.csv",
+      "size": 193055,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403265",
+      "supplied_md5": "480472611c1c86273d110f664bba7ba0",
+      "computed_md5": "480472611c1c86273d110f664bba7ba0",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403238,
+      "name": "03366-output_nTOF_A1.csv",
+      "size": 200532,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403238",
+      "supplied_md5": "e95b79f30673173aebe590624552e0e9",
+      "computed_md5": "e95b79f30673173aebe590624552e0e9",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403235,
+      "name": "Sequence  54   (UHSi241HS0125) _012.jpg",
+      "size": 186938,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403235",
+      "supplied_md5": "4f1131343db972033b83a685696631d3",
+      "computed_md5": "4f1131343db972033b83a685696631d3",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403013,
+      "name": "03369_001_002_NTOFA.txt",
+      "size": 198804,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403013",
+      "supplied_md5": "017203239e3ee0245dd2f3a5e51c1e48",
+      "computed_md5": "017203239e3ee0245dd2f3a5e51c1e48",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403217,
+      "name": "DSC02305.JPG",
+      "size": 4188098,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403217",
+      "supplied_md5": "b7f5ed265afa153bbad15395a1e98bb9",
+      "computed_md5": "b7f5ed265afa153bbad15395a1e98bb9",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403220,
+      "name": "03366-output_dIdt.csv",
+      "size": 195234,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403220",
+      "supplied_md5": "3f28b0b4399c5c2e27c5a5ee6c72e0d8",
+      "computed_md5": "3f28b0b4399c5c2e27c5a5ee6c72e0d8",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403223,
+      "name": "03366-output_FCC.csv",
+      "size": 190250,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403223",
+      "supplied_md5": "12869621d5dbf6e56e741344660a97a0",
+      "computed_md5": "12869621d5dbf6e56e741344660a97a0",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403226,
+      "name": "DSC02307.JPG",
+      "size": 3756005,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403226",
+      "supplied_md5": "ae1b45a7ea33c06c009f1432d3d65e54",
+      "computed_md5": "ae1b45a7ea33c06c009f1432d3d65e54",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403229,
+      "name": "03366-output_MCP.csv",
+      "size": 189671,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403229",
+      "supplied_md5": "451650a234ebd7b57673aefc12cc6fd1",
+      "computed_md5": "451650a234ebd7b57673aefc12cc6fd1",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403232,
+      "name": "03366-output_PCD_B.csv",
+      "size": 194256,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403232",
+      "supplied_md5": "0e11fb2c0951786d7b4dd63e9a683829",
+      "computed_md5": "0e11fb2c0951786d7b4dd63e9a683829",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403289,
+      "name": "shot.supplies",
+      "size": 418,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403289",
+      "supplied_md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "computed_md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403286,
+      "name": "03366_000_004_XUV_Mon.txt",
+      "size": 186177,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403286",
+      "supplied_md5": "e0219f1c6fe0f315d244da3cc7a521be",
+      "computed_md5": "e0219f1c6fe0f315d244da3cc7a521be",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403283,
+      "name": "03366_001_004_NTOFB2.txt",
+      "size": 197854,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403283",
+      "supplied_md5": "8da57a22ac6d115f06d36f1290b667a7",
+      "computed_md5": "8da57a22ac6d115f06d36f1290b667a7",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403280,
+      "name": "03366_002_004_pcd_C.txt",
+      "size": 193239,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403280",
+      "supplied_md5": "d8ba76c32d8edd2ef7e1fe5a4b64b997",
+      "computed_md5": "d8ba76c32d8edd2ef7e1fe5a4b64b997",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403277,
+      "name": "03366_002_003_pcd_B.txt",
+      "size": 189031,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403277",
+      "supplied_md5": "fb805bdf4db87c9358b600fb25e518bd",
+      "computed_md5": "fb805bdf4db87c9358b600fb25e518bd",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403274,
+      "name": "03366_001_001_Anode_Rog_2.txt",
+      "size": 189697,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403274",
+      "supplied_md5": "894023c163883851ca3bd3f1fcbd15d0",
+      "computed_md5": "894023c163883851ca3bd3f1fcbd15d0",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403271,
+      "name": "03366_000_002_Bdot.txt",
+      "size": 188203,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403271",
+      "supplied_md5": "980be3ecb3915163feafd55005e48325",
+      "computed_md5": "980be3ecb3915163feafd55005e48325",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403268,
+      "name": "03366_002_001_Anode_Rog_3.txt",
+      "size": 190796,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403268",
+      "supplied_md5": "d8978785127d2849300c24e840dbc27b",
+      "computed_md5": "d8978785127d2849300c24e840dbc27b",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403010,
+      "name": "03369-output_PCD_C.csv",
+      "size": 198865,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403010",
+      "supplied_md5": "bf99287443d59826aa98e801d2737756",
+      "computed_md5": "bf99287443d59826aa98e801d2737756",
+      "mimetype": "text/csv"
+    },
+    {
+      "id": 60403262,
+      "name": "03366_001_003_NTOFB1.txt",
+      "size": 187043,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403262",
+      "supplied_md5": "42c339fc85bf6de58f17b58a3381c7a1",
+      "computed_md5": "42c339fc85bf6de58f17b58a3381c7a1",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403310,
+      "name": "DSC02295.JPG",
+      "size": 4405423,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403310",
+      "supplied_md5": "9d27c2725264f7919fdd4387c1649f2f",
+      "computed_md5": "9d27c2725264f7919fdd4387c1649f2f",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403307,
+      "name": "shot.notes",
+      "size": 4,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403307",
+      "supplied_md5": "f1d3ff8443297732862df21dc4e57262",
+      "computed_md5": "f1d3ff8443297732862df21dc4e57262",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403304,
+      "name": "shot.path",
+      "size": 52,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403304",
+      "supplied_md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "computed_md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403301,
+      "name": "03366_001_001_Anode_Rog_1.txt",
+      "size": 53669,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403301",
+      "supplied_md5": "f9339773ec54270f4d3e97664845a5cc",
+      "computed_md5": "f9339773ec54270f4d3e97664845a5cc",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403298,
+      "name": "scopes.txt",
+      "size": 1644,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403298",
+      "supplied_md5": "65decd032dc7ff06e4d233f808f8a812",
+      "computed_md5": "65decd032dc7ff06e4d233f808f8a812",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403295,
+      "name": "shot.math",
+      "size": 8,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403295",
+      "supplied_md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "computed_md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403292,
+      "name": "03366_002_002_pcd_A.txt",
+      "size": 184290,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403292",
+      "supplied_md5": "b0fc9505e5d86385dde0b1e9531b1e26",
+      "computed_md5": "b0fc9505e5d86385dde0b1e9531b1e26",
+      "mimetype": "application/csv"
+    },
+    {
+      "id": 60403337,
+      "name": "03366_001_003_FC_Mon.txt",
+      "size": 58668,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403337",
+      "supplied_md5": "c3c0b4e582d8be6ee22e6f48323dfec7",
+      "computed_md5": "c3c0b4e582d8be6ee22e6f48323dfec7",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403340,
+      "name": "DSC02302.JPG",
+      "size": 4845642,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403340",
+      "supplied_md5": "9107fd546b284301690a31809f6d23ca",
+      "computed_md5": "9107fd546b284301690a31809f6d23ca",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403343,
+      "name": "03366_002_002_NTOFA.txt",
+      "size": 58330,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403343",
+      "supplied_md5": "891228501ad8ba31448fa78dbd624aaf",
+      "computed_md5": "891228501ad8ba31448fa78dbd624aaf",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403346,
+      "name": "DSC02300.JPG",
+      "size": 4241188,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403346",
+      "supplied_md5": "3081452bc42aed1117311a0a55f0098e",
+      "computed_md5": "3081452bc42aed1117311a0a55f0098e",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403349,
+      "name": "03366_002_004_NTOFB2.txt",
+      "size": 60551,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403349",
+      "supplied_md5": "08370e1fb7bb3a41021eab5fd213378b",
+      "computed_md5": "08370e1fb7bb3a41021eab5fd213378b",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403352,
+      "name": "03366_003_001_Anode_Rog_3.txt",
+      "size": 54007,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403352",
+      "supplied_md5": "05ffc7a4f714794bdb3ac02d07752bea",
+      "computed_md5": "05ffc7a4f714794bdb3ac02d07752bea",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403334,
+      "name": "DSC02299.JPG",
+      "size": 4629250,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403334",
+      "supplied_md5": "8d3a52c0f9205ce3f3580b33d2657528",
+      "computed_md5": "8d3a52c0f9205ce3f3580b33d2657528",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403331,
+      "name": "03366_002_001_Anode_Rog_2.txt",
+      "size": 52125,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403331",
+      "supplied_md5": "a05ef5bb7581909abd92bbe0b0819303",
+      "computed_md5": "a05ef5bb7581909abd92bbe0b0819303",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403328,
+      "name": "03366_001_002_Bdot.txt",
+      "size": 48553,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403328",
+      "supplied_md5": "9f6a6b1347959bf0f40235a6693bb3d9",
+      "computed_md5": "9f6a6b1347959bf0f40235a6693bb3d9",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403325,
+      "name": "shot.scopes",
+      "size": 2703,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403325",
+      "supplied_md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "computed_md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403322,
+      "name": "03366_001_004_XUV_Mon.txt",
+      "size": 50977,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403322",
+      "supplied_md5": "1f610497291f5e1afda547c048bf1388",
+      "computed_md5": "1f610497291f5e1afda547c048bf1388",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403319,
+      "name": "shot.triggers",
+      "size": 408,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403319",
+      "supplied_md5": "77fea23b46f77987d71df22c9baf5c97",
+      "computed_md5": "77fea23b46f77987d71df22c9baf5c97",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403316,
+      "name": "shot.cameras",
+      "size": 165,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403316",
+      "supplied_md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "computed_md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "mimetype": "application/x-font-sfn"
+    },
+    {
+      "id": 60403313,
+      "name": "DSC02296.JPG",
+      "size": 4982245,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403313",
+      "supplied_md5": "bb3bbf15737737c62ec1316a59966535",
+      "computed_md5": "bb3bbf15737737c62ec1316a59966535",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403361,
+      "name": "DSC02301.JPG",
+      "size": 4774887,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403361",
+      "supplied_md5": "4042d9679e9650f29a0b3a9d0e72d318",
+      "computed_md5": "4042d9679e9650f29a0b3a9d0e72d318",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403358,
+      "name": "03366_002_003_NTOFB1.txt",
+      "size": 60225,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403358",
+      "supplied_md5": "dd89ef0e91276af2565dcb454154c2dc",
+      "computed_md5": "dd89ef0e91276af2565dcb454154c2dc",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403355,
+      "name": "DSC02293.JPG",
+      "size": 4276757,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403355",
+      "supplied_md5": "d75ed938ad59f702db00f589f4cd3958",
+      "computed_md5": "d75ed938ad59f702db00f589f4cd3958",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403364,
+      "name": "DSC02318.JPG",
+      "size": 4556903,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403364",
+      "supplied_md5": "0f34392a6fcb4b350cc237c434a227e6",
+      "computed_md5": "0f34392a6fcb4b350cc237c434a227e6",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403370,
+      "name": "03366_003_003_pcd_B.txt",
+      "size": 50548,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403370",
+      "supplied_md5": "f984bb3f51cb6302309531549c5b9e28",
+      "computed_md5": "f984bb3f51cb6302309531549c5b9e28",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403367,
+      "name": "DSC02319.JPG",
+      "size": 4513159,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403367",
+      "supplied_md5": "f000b70bb883bf6bb8ea1d90e68f4d5e",
+      "computed_md5": "f000b70bb883bf6bb8ea1d90e68f4d5e",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403373,
+      "name": "03366_003_002_pcd_A.txt",
+      "size": 51640,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403373",
+      "supplied_md5": "54dba1edf274337a7012597a0202b1a7",
+      "computed_md5": "54dba1edf274337a7012597a0202b1a7",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403376,
+      "name": "03366_003_004_pcd_C.txt",
+      "size": 56376,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403376",
+      "supplied_md5": "79348d20b1e5f1f1fecc5672dd87d845",
+      "computed_md5": "79348d20b1e5f1f1fecc5672dd87d845",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403385,
+      "name": "DSC02324.JPG",
+      "size": 5338627,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403385",
+      "supplied_md5": "daeafd77fed75040f031b4c562d52c57",
+      "computed_md5": "daeafd77fed75040f031b4c562d52c57",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403382,
+      "name": "DSC02322.JPG",
+      "size": 5682707,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403382",
+      "supplied_md5": "2cbf9e3be26d14654238e02c2bf33222",
+      "computed_md5": "2cbf9e3be26d14654238e02c2bf33222",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403388,
+      "name": "shot.data",
+      "size": 960803,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403388",
+      "supplied_md5": "e2e1ee9089aa95c1b428e8680a9fd4de",
+      "computed_md5": "e2e1ee9089aa95c1b428e8680a9fd4de",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403391,
+      "name": "DSC02323.JPG",
+      "size": 5605471,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403391",
+      "supplied_md5": "4d335e7732650131d7df6f28711efa26",
+      "computed_md5": "4d335e7732650131d7df6f28711efa26",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403394,
+      "name": "BE_3364.Asc",
+      "size": 1221,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403394",
+      "supplied_md5": "5dba0fe88ab829668b25b768aa4dce6d",
+      "computed_md5": "5dba0fe88ab829668b25b768aa4dce6d",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403397,
+      "name": "BE_3364.Mcs",
+      "size": 2304,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403397",
+      "supplied_md5": "5d7c814ac95e3345c2436ecca64deee8",
+      "computed_md5": "5d7c814ac95e3345c2436ecca64deee8",
+      "mimetype": "application/octet-stream"
+    },
+    {
+      "id": 60403403,
+      "name": "DSC02321.JPG",
+      "size": 5952200,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403403",
+      "supplied_md5": "e61e43661c1b77c26bc92987d8c06854",
+      "computed_md5": "e61e43661c1b77c26bc92987d8c06854",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403406,
+      "name": "DSC02326.JPG",
+      "size": 5445637,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403406",
+      "supplied_md5": "4b6dee38b02b59a3aaa97613f2cda701",
+      "computed_md5": "4b6dee38b02b59a3aaa97613f2cda701",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403409,
+      "name": "IMG_3845.JPG",
+      "size": 5550334,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403409",
+      "supplied_md5": "544b60dedda1809d8929facebb12323c",
+      "computed_md5": "544b60dedda1809d8929facebb12323c",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403412,
+      "name": "AluminumAbsrobers.jpg",
+      "size": 4260060,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403412",
+      "supplied_md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "computed_md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403427,
+      "name": "DSC02128.JPG",
+      "size": 2786624,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403427",
+      "supplied_md5": "76c7b06879a7e08cb806e02c2d495810",
+      "computed_md5": "76c7b06879a7e08cb806e02c2d495810",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403430,
+      "name": "3366Eoverview.tif",
+      "size": 1064816,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403430",
+      "supplied_md5": "75104818f88113d761e36bd392f4d9eb",
+      "computed_md5": "75104818f88113d761e36bd392f4d9eb",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403433,
+      "name": "3366E_mimosaturaci_50x.tif",
+      "size": 1064816,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403433",
+      "supplied_md5": "1e6612aa51a60c7a139629b7a3e99d19",
+      "computed_md5": "1e6612aa51a60c7a139629b7a3e99d19",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403436,
+      "name": "3366E_nahore_overview.tif",
+      "size": 1064816,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403436",
+      "supplied_md5": "f002202ea8d6693eb29ad9d36c397b2d",
+      "computed_md5": "f002202ea8d6693eb29ad9d36c397b2d",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403442,
+      "name": "Sequence  44   (UHSi241HS0125) _002.jpg",
+      "size": 193420,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403442",
+      "supplied_md5": "929b0b0daedcdcca7ba6d288c88c525a",
+      "computed_md5": "929b0b0daedcdcca7ba6d288c88c525a",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403439,
+      "name": "Sequence  44   (UHSi241HS0125) _001.jpg",
+      "size": 190318,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403439",
+      "supplied_md5": "e3e48dec377353854c10b1ab7eae12ca",
+      "computed_md5": "e3e48dec377353854c10b1ab7eae12ca",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403445,
+      "name": "M2 66_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "size": 2241296,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403445",
+      "supplied_md5": "a6bc351b6e2710677556ff48f7534e60",
+      "computed_md5": "a6bc351b6e2710677556ff48f7534e60",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403448,
+      "name": "A 66_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "size": 4034669,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403448",
+      "supplied_md5": "679771c512912f37d4f4f5ab0b2ba978",
+      "computed_md5": "679771c512912f37d4f4f5ab0b2ba978",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403451,
+      "name": "Sequence  44   (UHSi241HS0125) _003.jpg",
+      "size": 201270,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403451",
+      "supplied_md5": "5fe7e823ad06b6aab4904aedd3bc7961",
+      "computed_md5": "5fe7e823ad06b6aab4904aedd3bc7961",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403463,
+      "name": "Sequence  44   (UHSi241HS0125) _008.jpg",
+      "size": 195911,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403463",
+      "supplied_md5": "b2df4f43a6bcaa2454509f8229444ce1",
+      "computed_md5": "b2df4f43a6bcaa2454509f8229444ce1",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403460,
+      "name": "Sequence  44   (UHSi241HS0125) _007.jpg",
+      "size": 194766,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403460",
+      "supplied_md5": "3b9a605849301d22259b200f602d3b4b",
+      "computed_md5": "3b9a605849301d22259b200f602d3b4b",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403457,
+      "name": "Sequence  44   (UHSi241HS0125) _004.jpg",
+      "size": 199314,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403457",
+      "supplied_md5": "ade0ef8fbe6405725e9201c9db13d7c7",
+      "computed_md5": "ade0ef8fbe6405725e9201c9db13d7c7",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403454,
+      "name": "Sequence  44   (UHSi241HS0125) _006.jpg",
+      "size": 195157,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403454",
+      "supplied_md5": "14f3ffbe0dd1b861259ee8cb07816aef",
+      "computed_md5": "14f3ffbe0dd1b861259ee8cb07816aef",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403493,
+      "name": "W 66_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "size": 2947466,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403493",
+      "supplied_md5": "63bf6ff737ff703dd260af3f854c00e0",
+      "computed_md5": "63bf6ff737ff703dd260af3f854c00e0",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403487,
+      "name": "3366E_mimosaturaci_150x.tif",
+      "size": 3071916,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403487",
+      "supplied_md5": "fa07be7557fb08ca249a7148acc58fb0",
+      "computed_md5": "fa07be7557fb08ca249a7148acc58fb0",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403484,
+      "name": "Sequence  44   (UHSi241HS0125) _010.jpg",
+      "size": 189986,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403484",
+      "supplied_md5": "6cc9d2c7f26446153b7c8429d9ca2da5",
+      "computed_md5": "6cc9d2c7f26446153b7c8429d9ca2da5",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403481,
+      "name": "09591_devB_Bdot.txt",
+      "size": 408790,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403481",
+      "supplied_md5": "99a407329211a17857e14ace9678238f",
+      "computed_md5": "99a407329211a17857e14ace9678238f",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403478,
+      "name": "Sequence  44   (UHSi241HS0125) _012.jpg",
+      "size": 189625,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403478",
+      "supplied_md5": "c68e43656d520d9d0b26a150fa7a77fc",
+      "computed_md5": "c68e43656d520d9d0b26a150fa7a77fc",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403475,
+      "name": "3366-time-data.txt",
+      "size": 4256463,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403475",
+      "supplied_md5": "fe34745cafca4b8e8426fa0e4635825a",
+      "computed_md5": "fe34745cafca4b8e8426fa0e4635825a",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403472,
+      "name": "Sequence  44   (UHSi241HS0125) _005.jpg",
+      "size": 197849,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403472",
+      "supplied_md5": "04901be6bd36265fc4cf14e17d859201",
+      "computed_md5": "04901be6bd36265fc4cf14e17d859201",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403469,
+      "name": "Sequence  44   (UHSi241HS0125) _011.jpg",
+      "size": 189501,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403469",
+      "supplied_md5": "f57f95d4cdefc18dcc6a14350ac54fcb",
+      "computed_md5": "f57f95d4cdefc18dcc6a14350ac54fcb",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403466,
+      "name": "Sequence  44   (UHSi241HS0125) _009.jpg",
+      "size": 193456,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403466",
+      "supplied_md5": "3fe14e2c819423f2b2c8c07b13a8d74e",
+      "computed_md5": "3fe14e2c819423f2b2c8c07b13a8d74e",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403514,
+      "name": "3366E_nahore_50x.tif",
+      "size": 3071916,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403514",
+      "supplied_md5": "453d4f202a2840f723d6a6b75f908a42",
+      "computed_md5": "453d4f202a2840f723d6a6b75f908a42",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403517,
+      "name": "09591_devC_SiD10umAl.txt",
+      "size": 567991,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403517",
+      "supplied_md5": "8fccc1fc2198b2bc46425497bcfb59dd",
+      "computed_md5": "8fccc1fc2198b2bc46425497bcfb59dd",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403520,
+      "name": "09591_devC_SiD12.5Ti.txt",
+      "size": 580597,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403520",
+      "supplied_md5": "d5499d12ab1478a6090cdb806246a8ef",
+      "computed_md5": "d5499d12ab1478a6090cdb806246a8ef",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403523,
+      "name": "09591_devA_Bdot.txt",
+      "size": 12048,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403523",
+      "supplied_md5": "92c0477b16eeb059235599a4ecadccc6",
+      "computed_md5": "92c0477b16eeb059235599a4ecadccc6",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403526,
+      "name": "9591_Data.png",
+      "size": 90144,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403526",
+      "supplied_md5": "39a13000a8eb2507add26311f5e15cd2",
+      "computed_md5": "39a13000a8eb2507add26311f5e15cd2",
+      "mimetype": "image/png"
+    },
+    {
+      "id": 60403511,
+      "name": "09591_devC_PCD6umMylar.txt",
+      "size": 591391,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403511",
+      "supplied_md5": "4722ac00098055631847edd10938a95c",
+      "computed_md5": "4722ac00098055631847edd10938a95c",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403508,
+      "name": "3366E_nahore_150x.tif",
+      "size": 3071916,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403508",
+      "supplied_md5": "1039f40e168f0c53acc821f40c420023",
+      "computed_md5": "1039f40e168f0c53acc821f40c420023",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403505,
+      "name": "09591_devB_ISC.txt",
+      "size": 402700,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403505",
+      "supplied_md5": "ec4d35a1aaa474b036e13d129786f108",
+      "computed_md5": "ec4d35a1aaa474b036e13d129786f108",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403502,
+      "name": "09591_devC_Bdot.txt",
+      "size": 686375,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403502",
+      "supplied_md5": "7e673bc86adf2c907f5b52c97a4c01ba",
+      "computed_md5": "7e673bc86adf2c907f5b52c97a4c01ba",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403499,
+      "name": "09591_devB_PFL.txt",
+      "size": 385337,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403499",
+      "supplied_md5": "b7b558f44ff546705cf60e1e85e668bf",
+      "computed_md5": "b7b558f44ff546705cf60e1e85e668bf",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403496,
+      "name": "3366E_50X_saturace.tif",
+      "size": 3071916,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403496",
+      "supplied_md5": "4452b08310faf9b398c54a8621dce075",
+      "computed_md5": "4452b08310faf9b398c54a8621dce075",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403490,
+      "name": "shot9591-table-XP-2024-June-Xpinch_v4.xlsx",
+      "size": 14733,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403490",
+      "supplied_md5": "de0213c1118701875f8782d9a2595e80",
+      "computed_md5": "de0213c1118701875f8782d9a2595e80",
+      "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+      "id": 60403529,
+      "name": "Ion detector designation.txt",
+      "size": 225,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403529",
+      "supplied_md5": "8cb15a6d36fa2803a8ea884984d741aa",
+      "computed_md5": "8cb15a6d36fa2803a8ea884984d741aa",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 60403532,
+      "name": "DSC02076.JPG",
+      "size": 5449817,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403532",
+      "supplied_md5": "e05f364f0c86dbc5b53185e63c887bd8",
+      "computed_md5": "e05f364f0c86dbc5b53185e63c887bd8",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403535,
+      "name": "3366E_mimosaturaci_50xB.tif",
+      "size": 3071916,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403535",
+      "supplied_md5": "d8278a852f9e843a78bfc321e90ca578",
+      "computed_md5": "d8278a852f9e843a78bfc321e90ca578",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403538,
+      "name": "DSC09642.JPG",
+      "size": 2890972,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403538",
+      "supplied_md5": "13d91987a8ce8cc9a70cd393e83d83cf",
+      "computed_md5": "13d91987a8ce8cc9a70cd393e83d83cf",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403541,
+      "name": "XUV_3369.CR2",
+      "size": 11359559,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403541",
+      "supplied_md5": "fb0f2fc4f24a781730d1402955d2aeca",
+      "computed_md5": "fb0f2fc4f24a781730d1402955d2aeca",
+      "mimetype": "image/x-canon-cr2"
+    },
+    {
+      "id": 60403544,
+      "name": "AluminumAbsorbers.jpg",
+      "size": 4260060,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403544",
+      "supplied_md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "computed_md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403547,
+      "name": "P-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "size": 2225510,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403547",
+      "supplied_md5": "3d05cdf51c1e15fe6190e911cb29b483",
+      "computed_md5": "3d05cdf51c1e15fe6190e911cb29b483",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403565,
+      "name": "DSC09643.JPG",
+      "size": 3461066,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403565",
+      "supplied_md5": "d9f8693367767bc19591c3b69c517dd3",
+      "computed_md5": "d9f8693367767bc19591c3b69c517dd3",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403562,
+      "name": "DSC09670.JPG",
+      "size": 4396893,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403562",
+      "supplied_md5": "c1155d99e54a0711c601d213d2d2665e",
+      "computed_md5": "c1155d99e54a0711c601d213d2d2665e",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403559,
+      "name": "DSC09661.JPG",
+      "size": 3986179,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403559",
+      "supplied_md5": "6b7c8487f0e85033197344ae9f6d3189",
+      "computed_md5": "6b7c8487f0e85033197344ae9f6d3189",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403556,
+      "name": "MB1-91_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "size": 2829145,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403556",
+      "supplied_md5": "5d5fe5b481cce8faa723ca5e43a30b41",
+      "computed_md5": "5d5fe5b481cce8faa723ca5e43a30b41",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403553,
+      "name": "W-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "size": 3253156,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403553",
+      "supplied_md5": "2e448f1fee55156c622ffb4563b4c47c",
+      "computed_md5": "2e448f1fee55156c622ffb4563b4c47c",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403550,
+      "name": "DSC09644.JPG",
+      "size": 3287766,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403550",
+      "supplied_md5": "e9b70734c99f8b854913b413c9eb1b55",
+      "computed_md5": "e9b70734c99f8b854913b413c9eb1b55",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403568,
+      "name": "A-91_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "size": 5785302,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403568",
+      "supplied_md5": "a719d8c4f97bf3d8344e7a86463a8725",
+      "computed_md5": "a719d8c4f97bf3d8344e7a86463a8725",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403571,
+      "name": "DSC02130.JPG",
+      "size": 6139495,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403571",
+      "supplied_md5": "ec7d906077bcfac9c1169a01c60c777c",
+      "computed_md5": "ec7d906077bcfac9c1169a01c60c777c",
+      "mimetype": "image/jpeg"
+    },
+    {
+      "id": 60403607,
+      "name": "E1-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 16327938,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403607",
+      "supplied_md5": "927c0114c8632308f36f73607057d8e2",
+      "computed_md5": "927c0114c8632308f36f73607057d8e2",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403610,
+      "name": "XUV_3366.CR2",
+      "size": 12351554,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403610",
+      "supplied_md5": "ed724b2d60789da313380d10a070d649",
+      "computed_md5": "ed724b2d60789da313380d10a070d649",
+      "mimetype": "image/x-canon-cr2"
+    },
+    {
+      "id": 60403616,
+      "name": "3369-W69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 19646184,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403616",
+      "supplied_md5": "9f505002dc3a3566b7dca2e495f3b134",
+      "computed_md5": "9f505002dc3a3566b7dca2e495f3b134",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403613,
+      "name": "3369-E69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 19540324,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403613",
+      "supplied_md5": "6a039f79cc77d3909446cbb4aef132d3",
+      "computed_md5": "6a039f79cc77d3909446cbb4aef132d3",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403619,
+      "name": "E2-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 15558270,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403619",
+      "supplied_md5": "5938590f130d1455260d522d29e6b076",
+      "computed_md5": "5938590f130d1455260d522d29e6b076",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403622,
+      "name": "3369-A69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 22636100,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403622",
+      "supplied_md5": "4d82f73fb7f8b13eec721c73c49ad024",
+      "computed_md5": "4d82f73fb7f8b13eec721c73c49ad024",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403679,
+      "name": "3369-R69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 24619684,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403679",
+      "supplied_md5": "0a72bd55d2949c4b5f2dbbec33b2750f",
+      "computed_md5": "0a72bd55d2949c4b5f2dbbec33b2750f",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403682,
+      "name": "9591-deflect_E2-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "size": 16760604,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403682",
+      "supplied_md5": "bf2bdf13d75f39ff000b4de264be8f64",
+      "computed_md5": "bf2bdf13d75f39ff000b4de264be8f64",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403685,
+      "name": "9591_E_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "size": 15796222,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403685",
+      "supplied_md5": "a6bebc3c63f40b2896c6f30e8de57615",
+      "computed_md5": "a6bebc3c63f40b2896c6f30e8de57615",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403691,
+      "name": "3366-W66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 19762740,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403691",
+      "supplied_md5": "d794a2717fc960a3f942b14eb78a1d46",
+      "computed_md5": "d794a2717fc960a3f942b14eb78a1d46",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403688,
+      "name": "Sequence  54   (UHSi241HS0125) .tif",
+      "size": 25303056,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403688",
+      "supplied_md5": "3c98f5acf23685e7931750b6f064eb27",
+      "computed_md5": "3c98f5acf23685e7931750b6f064eb27",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403751,
+      "name": "3366-R66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 21535694,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403751",
+      "supplied_md5": "34824399a34ef94b69f309f7e5ee514e",
+      "computed_md5": "34824399a34ef94b69f309f7e5ee514e",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403766,
+      "name": "3366-E66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 23178662,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403766",
+      "supplied_md5": "88a4690866b123fc803191321466a7a1",
+      "computed_md5": "88a4690866b123fc803191321466a7a1",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403769,
+      "name": "R-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 31638666,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403769",
+      "supplied_md5": "2d5fc2a411adae66a7e01fff08beb084",
+      "computed_md5": "2d5fc2a411adae66a7e01fff08beb084",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403772,
+      "name": "9591-spect_MB1-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "size": 22729870,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403772",
+      "supplied_md5": "519926ac824cc9c69186abb87b130796",
+      "computed_md5": "519926ac824cc9c69186abb87b130796",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403775,
+      "name": "Sequence  44   (UHSi241HS0125) .tif",
+      "size": 25303056,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403775",
+      "supplied_md5": "03ba057a6cb17964a7cc79b7845bdaba",
+      "computed_md5": "03ba057a6cb17964a7cc79b7845bdaba",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403778,
+      "name": "3366-A66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "size": 27114030,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403778",
+      "supplied_md5": "63be64062a1d9672e36349feb7ab4e38",
+      "computed_md5": "63be64062a1d9672e36349feb7ab4e38",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403781,
+      "name": "R-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 29681166,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403781",
+      "supplied_md5": "e9997fac026d97807b3abc6d66cb7c02",
+      "computed_md5": "e9997fac026d97807b3abc6d66cb7c02",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403784,
+      "name": "9591-wedge_W-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "size": 26868844,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403784",
+      "supplied_md5": "64e32ec48e3b3bd48d86f918b55abc99",
+      "computed_md5": "64e32ec48e3b3bd48d86f918b55abc99",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403787,
+      "name": "R-66_CR39_(_2hod-NaOH-6M-80deg_1hod-Ethan-NaOH-2N-4.1-60deg_1,13hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 33415222,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403787",
+      "supplied_md5": "ef484212a6b1d42708fca96b4a1c6e6a",
+      "computed_md5": "ef484212a6b1d42708fca96b4a1c6e6a",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403790,
+      "name": "9591_R_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "size": 30411894,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403790",
+      "supplied_md5": "83f4310590cde7c520451fdcae8394b7",
+      "computed_md5": "83f4310590cde7c520451fdcae8394b7",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403793,
+      "name": "9591-anisotropy_A-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "size": 42617640,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403793",
+      "supplied_md5": "0f95d6c0a3fb871bb826388ed28acdb5",
+      "computed_md5": "0f95d6c0a3fb871bb826388ed28acdb5",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403796,
+      "name": "A-69_CR39_gray_16bit_2400dpi-noColorCorrection.tif",
+      "size": 61143102,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403796",
+      "supplied_md5": "0b77c52cb4ff9cc035d1a2a7b5123f07",
+      "computed_md5": "0b77c52cb4ff9cc035d1a2a7b5123f07",
+      "mimetype": "image/tiff"
+    },
+    {
+      "id": 60403802,
+      "name": "Shot 9591 Step filters outside chamber.tif",
+      "size": 160000688,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/60403802",
+      "supplied_md5": "43557bfff413036d0dc8509f37e3aff0",
+      "computed_md5": "43557bfff413036d0dc8509f37e3aff0",
+      "mimetype": "image/tiff"
+    }
+  ],
+  "access_repair": "Windows native HTTPS succeeded for the same public API that returned 403 through the WSL path"
+}

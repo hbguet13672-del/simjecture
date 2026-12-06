@@ -1,0 +1,5 @@
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/scientific_exploration.py:1175:        raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
+559:    def analyze(self, source, args=(), **kwargs):
+568:    def run(
+1618:    def run(self, source, args=(), **kwargs):
+1624:    def analyze(self, source, args=(), **kwargs):

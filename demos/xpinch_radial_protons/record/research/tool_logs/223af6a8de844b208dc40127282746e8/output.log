@@ -1,0 +1,19 @@
+propose {"$defs": {"AllocationReactivation": {"additionalProperties": false, "properties": {"evidence_refs": {"items": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "type": "string"}, "maxItems": 16, "minItems": 1, "title": "Evidence Refs", "type": "array"}, "changed_control": {"maxLength": 2400, "minLength": 1, "title": "Changed Control", "type": "string"}, "different_possible_decision": {"maxLength": 2400, "minLength": 1, "title": "Different Possible Decision", "type": "string"}}, "required": ["evidence_refs", "changed_control", "different_possible_decision"], "title": "AllocationReactivation", "type": "object"}, "CycleStep": {"additionalProperties": false, "properties": {"id": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "title": "Id", "type": "string"}, "phase": {"enum": ["preparation", "execution", "control", "analysis", "review"], "title": "Phase", "type": "string"}, "seconds": {"exclusiveMinimum": 0, "title": "Seconds", "type": "number"}, "depends_on": {"items": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "type": "string"}, "maxItems": 12, "title": "Depends On", "type": "array"}, "purpose": {"maxLength": 2400, "minLength": 1, "title": "Purpose", "type": "string"}, "independent": {"default": false, "title": "Independent", "type": "boolean"}}, "required": ["id", "phase", "seconds", "purpose"], "title": "CycleStep", "type": "object"}, "Direction": {"additionalProperties": false, "properties": {"id": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "title": "Id", "type": "string"}, "parent": {"default": "roo
+files source_intervention_taste_state.json
+source_intervention_note.json
+results # 场源必要条件比较与下一项干预
+
+条件预算比较保留了电子逸失正电荷与束驱动正尾场两个候选，不能从这些预算辨认实验中的场源。裸负电子束自身静电场对向外运动的质子做负功；这只约束裸束直接静电解释，不排除束的集体尾场。
+
+执行回执为 exp_f04b591f112ec50b67de697d（field_source_bounds.py，墙钟0.454972 s）与独立实现 exp_4b0723f0f2840a88f6f94514（field_source_control.py，0.605061 s）。紧凑后处理 exp_bd19610b4d3ca14083c9c3e9 读取相同原始输出并绑定其SHA256，不是第三次物理重复。源、实际输入身份及原论文和既往轴向阈值身份见 field_source_references.json、AXIAL_IMMUTABLE_REFERENCES.json；两项原回执副本存于source_data/。
+
+真空均匀球R=105 μm、表面电势需求3.3 MV时，Q=38.5533244 nC，U=0.07633558 J，最低电子库存密度4.96244e22 m⁻³。3.3 MV来自能量需求；105 μm来自虚源半径，都不是实测带电体或局部电势。在声明ne=1e24 m⁻³、Te=100 eV条件下，亏损比例4.9624%，参考球质量仅占初始2.5 mm纤维约8.11e−6；不能把此库存说成已确定的实验爆炸后状态。
+
+108个几何/屏蔽源需求、2268个库存组合与条件束流域产生2864个必要条件重叠组合，涉及101个源行。这个计数取决于网格，不是机制概率或实验拟合。负束裸场反号、零源、真空球、柱场以及独立Green积分/缩放检查均通过；最大相对差2.75335e−13，低于登记1e−3阈值。这里的高数值精度只属于预算公式与积分，不代表物理模型精度。Yukawa屏蔽在eφ≫Te时不具线性Debye资格；短柱端部和真实返回路径未建模。
+
+参考未屏蔽球中质子由静止加速至2R需9.59225 ps，在2R只获得1.65 MeV；以最终速度估计的过R时间下界4.18701 ps。无阻热回流估计1.17138 ps；Q/260 kA为0.148282 ps。后两者缺少俘获、磁绝缘及回流几何，不是实际中和寿命，却足以说明4 ps诊断不能覆盖该参考加速过程，且必须在下一实验跟踪净电荷随时间变化。
+
+下一变量选择：从相同中性CH2粒子分布出发，比较无干预、局域电子径向外流与轴向定向流；对两干预使用相同选中粒子、相同逐粒子增能，并保留完整Maxwell反馈，使空间电荷由粒子运动建立。匹配的是干预增能而非事后场幅值；定向电流差异正是操纵量。必须记录初态供能、电荷、电流、边界通量、Wr/Wphi/Wz，以及径向c²curlB和−J/ε0。响应窗口至少覆盖参考约10 ps；若场/电功差异小于完整残差或数值敏感性，只报告未识别。该条件干预不是实验MeV发射复现。
+
+原5100 s分配从note_ffd078bc344d0ff20222c985（1796455649.181244）开始核销，不重启。bounds和limits有独立实际回执；interpret由上述紧凑后处理与本文件完成。执行费用合计1.06003 s，准备、解释与审查等待按实际墙钟归入该原分配。控制通过且需求域重叠，触发登记的overlap规划出口；独立审查仍保留原权威。若后续无可负担的可解析响应试验，则缺失输入为局部密度/电离度、回流/电极映射及电荷/束流时序，不能凭预算补齐。
+

@@ -1,0 +1,766 @@
+Observation of Radially Emitted Proton Beams from Low-Mass X-Pinch Plasmas
+D. Klir , 1,* V . Munzar , 1 J. Novotny , 1 K. Rezac , 1 A. M. Bedel , 2 N. G. Chalmers , 3 J. M. Chen , 2
+J. Cikhardt , 1 B. Cikhardtova , 1 N. M. Jordan , 2 V . Juras , 1 P . Kubes , 1 J. Malir, 1 L. R. Tafoya , 2
+K. Turek , 4 D. A. Hammer , 3 and R. D. McBride 2
+1Czech Technical University in Prague , Faculty of Electrical Engineering, 16627 Prague 6, Czech Republic
+2Department of Nuclear Engineering and Radiological Sciences, University of Michigan , Ann Arbor, Michigan 48109, USA
+3Laboratory of Plasma Studies, Cornell University , Ithaca, New York 14853, USA
+4Nuclear Physics Institute, Academy of Sciences of Czech Republic , 18086 Prague, Czech Republic
+(Received 24 July 2025; accepted 27 February 2026; published 7 April 2026)
+Ion acceleration in Z-pinch plasmas is traditionally linked to the axial direction of current. Here, we report
+the radial emission of MeV protons from a low-mass, hydrogen-containing X pinch. Proton energies up to
+3 MeV are observed in a hybrid X pinch with a 30 μm polyethylene fiber at a 400 kA peak current. The low-
+mass load, correlation of protons with hard x-rays, and timing of hard x-ray emission point to proton
+acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration
+mechanism arises from the use of an interelectrode gap that is too short for magnetic fields to bend axially
+accelerated protons by π=2 radians; thus, the observed radial emission implies a substantial radial
+acceleration component. The radial emission also enables X-pinch-driven proton radiography, the excep-
+tional potential of which is demonstrated with exploding wires.
+DOI: 10.1103/qdgp-tydj
+The acceleration of charged particles in astrophysical and
+laboratory plasmas is a fascinating area of research aimed at
+improving our understanding of energetic processes in the
+Universe [1–3] and exploring the development of compact
+particle accelerators for various applications in high-energy-
+density physics, materials science, radiobiology, radio-
+therapy, etc. [4–6]. Since the 1950s, ion acceleration has
+been observed in pulsed-power-driven plasmas [7], namely
+in a Z pinch—a cylindrical current-carrying plasma column,
+which is compressed by its own magnetic field through the
+j × B force density. At present, Z pinches are primarily
+used in research on controlled thermonuclear fusion [8–10]
+and laboratory astrophysics [11–13].
+Research on ion acceleration in Z pinches remains of
+considerable interest as the mechanism has yet to be clearly
+identified [14–16]. The exceptional performance of this
+mechanism was highlighted by the observation of hydrogen
+ions with energies up to 60 MeV in a 3 MA deuterium gas-
+puff Z pinch [17]. For a deeper understanding of the
+acceleration process and for greater application potential,
+a localized and compact source would be useful. One
+possible candidate for concentrating electric current in time
+and space is an X pinch, including both standard (two or
+more micron-scale wires crossed at a single point [18]) and
+hybrid (solid conical electrodes connected by a single wire
+[19]) configurations. X pinches are studied and employed
+primarily as pointlike sources of soft x-rays [20–22], and
+less frequently hard x-rays [23], electron beams [24,25], and
+neutrons [26]. Their potential for ion production remains
+largely unexplored.
+Recently, we investigated the DD-fusion proton produc-
+tion from a hybrid X pinch with 80–160 μm thick deuter-
+ated polyethylene fibers on the MAIZE generator at 500 kA
+currents. During this research, we unexpectedly observed
+deuterons accelerated up to 3 MeV [27]. However, this
+occurred in a single shot only as no MeV deuterons were
+detected in the subsequent dozens of shots, preventing
+reliable characterization of the ion acceleration.
+This Letter presents results from a hybrid X pinch using a
+natural polyethylene (CH 2) fiber with a small diameter
+(≤ 40 μm), which allows reproducible proton beam emis-
+sion and detailed study of the acceleration process and its
+properties. Using 30 μmC H2 fibers on two generators with
+a 400 kA peak current, we independently observe protons
+up to 3.3 MeV , the highest energy reported to date in X
+pinches. At this energy, the size of the (virtual) proton
+source is of about 200 μm. MeV protons are produced after
+fiber disintegration and detected in the radial direction, i.e.,
+perpendicular to the fiber axis. The measured current and
+the anode-cathode (A-K) gap distance are insufficient to
+bend axially accelerated protons toward radial detectors,
+indicating a radial acceleration component. Acceleration
+*Contact author: daniel.klir@fel.cvut.cz
+Published by the American Physical Society under the terms of
+the Creative Commons Attribution 4.0 International license.
+Further distribution of this work must maintain attribution to
+the author(s) and the published article ’s title, journal citation,
+and DOI.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+Editors' Suggestion
+0031-9007=26=136(14)=145101(7) 145101-1 Published by the American Physical Society
+
+mechanisms in Z-pinch plasmas have so far been associated
+with the axial direction toward the cathode [15]. This Letter
+therefore reveals new aspects of the ion acceleration and
+demonstrates the potential of an X-pinch-driven proton
+source as a novel platform for the study of pulsed-power
+plasmas.
+Experimental setup —The ion emission from the CH 2
+fiber X pinches is studied on the XP (390–500 kA, 70 ns rise
+time, Cornell University [28]) and MAIZE (350 –490 kA,
+200 ns rise time, University of Michigan [29,30]) gener-
+ators. Since the fibers are nonconductive, most of the
+experiments are performed in a hybrid X-pinch configura-
+tion with a short A-K gap. The hybrid X pinch consists of
+solid conical electrodes with a cone angle of 60° and a 1-mm
+hole on the axis. The A-K gap between the cones varies
+from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+diameter, are loaded through the holes in the cones. Figure1
+shows the experimental setup and layout of the diagnostics
+used on MAIZE.
+Properties of the ion emission are measured by a suite of
+ion detectors, some of which were described in [27]:a n
+ion spectrometer based on an absorber method, an ion
+pinhole camera, an ion slit step-wedge camera, a radial
+ion-beam profile detector, and an ion deflectometry
+detector with a grid. In several shots, the protons from
+the X pinch are used to probe an exploding wire placed in
+the return-current post [see Fig. 1(a)]. The ion diagnostics
+use CR-39 detectors and GafChromic HD-V2 films. The
+time evolution of soft x-rays is monitored by filtered
+photoconducting detectors (PCDs). On MAIZE, a scin-
+tillator–photomultiplier tube detector (PMT), shielded by
+5 cm of lead, measures high-energy bremsstrahlung
+radiation ( > 0.5 MeV) and, if produced, neutrons [31].
+Neutron yields are detected by a Be-activation probe
+and bubble detector-personal neutron dosimeters [32].
+To observe X-pinch dynamics, a 12-frame visible self-
+emission imaging diagnostic and a 4-frame extreme
+ultraviolet (XUV) camera with 200 μm diameter pinholes,
+both with 5 ns exposure, are fielded.
+Experimental results —The hybrid X-pinch experiments
+on MAIZE and XP utilize CH2 fibers of different diameters.
+Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+Such a thin fiber disintegrates rapidly with a gap observed at
+the cathode shortly after 47 ns. Necking at both electrodes
+leads to a characteristic spherical-like expansion in the
+center of the A-K gap. Multiple implosions of the plasma
+generated from the fiber and the electrodes may occur. At
+about 67 ns, the implosion at the anode results in plasma
+ejection and another gap that occupies a large part of the
+interelectrode space. This event is typically accompanied by
+a nanosecond pulse of > 0.5 MeV photons, as shown in
+Fig. 3, which displays the waveforms of the current, soft
+x-ray, and hard x-ray emissions. During the hard x-ray
+emission, the current reaches 250 kA, i.e., more than half
+the 380 kA peak at 200 ns. The intensity of the hard x-rays
+on MAIZE and XP correlates closely with the proton energy
+observed at the radial ion detectors [33].
+Proton emission —Reproducible proton acceleration to
+energies > 1 MeV is achieved using CH 2 fibers with
+diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+and is observed on both the MAIZE and XP generators.
+The most energetic protons are recorded by CR-39 solid-
+state nuclear track detectors, which have the great
+Return
+urrentc
+rdo
+Exploding wire
+Anode
+Cathode
+Hybrid
+X pinch
+Current
+D-grid
+93-RC
+Bθ
+Proton deﬂectometry
+69 mm26 mm
+CR-39 93-RC
+Proton
+radiography
+CR-39
+Ion spectrometer
+(absorber technique)
+Radial ion beam-proﬁle
+detectorIon deﬂectometry
+with grid
+Ion pinhole
+camera
+Proton
+radiography
+PCDs Fast framing
+camera
+XUV framing
+camera
+(a)
+(b)
+Protons
+Δz
+FIG. 1. Schematics of (a) the hybrid X pinch and (b) the in-
+chamber diagnostics on MAIZE. The same set of ion detectors is
+used on XP .
+37 ns
+ 7sn4
+ 57 ns 67 ns
+ 77 ns
+ 87 ns
+ 97 ns
+Start of HXR
+pulse
+m)
+m
+( 
+Z axis
+0
+4
+2
+240-4 -2
+x (mm)
+-2
+-4
+62 ns
+Cathode
+Anode
+Bθ
+snotorP
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+(b)(a) (c)
+FIG. 2. Data from MAIZE shot no. 3369 with a 30 μmC H 2 fiber. (a) Visible and (b) XUV images of low-mass hybrid X-pinch
+dynamics. (c) Schematic of the conical electrodes.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-2
+
+advantage of being able to unambiguously assign etched
+tracks to ions. The use of CH 2 fibers (rather than CD 2
+fibers [27,31]) further simplifies the analysis, as the
+contribution of DD-fusion protons to the observed signals
+can be neglected. This is supported by measured
+DD-fusion yields, which, for natural polyethylene fibers,
+are below the detection limit of our neutron detectors
+(< 106). Additionally, the energy spectrum of the detected
+protons decreases monotonically, with cutoff energies
+typically reaching 2.3 MeV —ac h a r a c t e r i s t i ct h a ti s
+inconsistent with the DD-fusion reaction.
+Near the cut-off energy, the proton emission shows
+angular anisotropy and is not detected by all radial
+detectors. The specific radial direction of the proton beam
+varies from shot to shot (see Supplemental Material [33]).
+In the shot presented in Fig. 4, the proton beam hit the
+deflectometry detector. The fastest protons penetrated
+10 μm of Al and a single layer of 109 μm thick HD-V2
+film, indicating a proton end-point energy of at least
+3.15 MeV . As shown in Fig. 4(d), the proton fluence in
+the selected area is above 107 protons=cm2. Calculating
+with the detector distance of 95 mm, the peak fluence of
+3.15 MeV protons exceeds 109 protons=sr.
+Figure 4(b) displays the shadow of the deflectometry
+grid produced by the proton beam (on CR-39) and the soft
+x-rays (on HD-V2 placed in front of CR-39). The azimuthal
+magnetic field, acting on moving protons through the
+Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+proton source to appear above the anode. Consequently, the
+3 MeV proton grid shadow is below the shadow formed by
+the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+effective size of the proton source can be determined.
+Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+vides a method for estimating the upper limit of the proton
+pulse duration. The vertical penumbra of 100 μmi n
+Fig. 4(c) corresponds to a rapid current variation of
+5k A [27]. At the time of hard x-ray (and presumably
+proton) emission, this rapid current variation occurs within
+1 ns. Consequently, the 3 MeV proton source is estimated
+to last less than 1 ns. At lower proton energies, both the
+pulse duration and proton source sizes are larger. For proton
+energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+comprises several exposures mutually shifted, likely by
+different magnetic field values. Multiple sources of MeV
+protons are also observed in the images obtained by the ion
+0 50 100 150 200
+0
+5
+10
+15
+>1.3 keV photons
+>0.5 MeV photons
+Current
+Time (ns)
+mμ 7.7 ,langis DCP
+)V(  raly
+m 
+mμ 6.7 
+and lA
+)V( dael fo 
+mc 5 ,egatlov
+T
+MP & rotallitnics 0100
+200
+300
+400
+)Ak( tnerruC
+FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+bremsstrahlung radiation ( > 0.5 MeV) from MAIZE shot no.
+3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+for variations in transit times from each detector to oscilloscopes.
+The time-of-flight of photons and the transit time of electrons in
+PMT are also taken into account.
+1.0 1.5 2.0 2.5 3.0
+4
+5
+6
+0
+ k)
+1( eulav yarg
+dimension (mm)
+horizontal
+vertical
+10 10 0
+protons
+20
+0
+10
+10
+20
+soft
+x-rays
+b)()a(
+c)(d ) (
+80 mμ
+100 mμ
+8 0.>
+MeV
+x (mm)
+z(mm)
+>3.2
+MeV
+4.5 mm
+25 mμ
+FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+by soft x-rays ( > 1 keV) on the HD-V2 film and by protons on
+CR-39. The values of > 0.8 MeV and > 3.2 MeV represent the
+proton energies needed to penetrate (i) 10 μm Al foil, and
+(ii) 10 μm Al foil together with one HD-V2 layer, respectively.
+The darkness of CR-39 is proportional to the number and
+visibility of proton tracks. (c) Horizontal and vertical profiles
+of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+microscope image recording proton tracks at the location marked
+by the green rectangle in part (b).
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-3
+
+pinhole camera and the ion slit-step wedge spectrometer
+[33]. These observations provide the key insights into the
+parameters of the ion source, which are essential for
+understanding the ion acceleration mechanism.
+Discussion—Ion acceleration in current-carrying plasma
+configurations has been studied since the 1950s [7,34],b u t
+the underlying mechanism remains unexplained [15].O u r
+hybrid X-pinch experiments reproduce several earlier
+observations while also providing new insight into the
+acceleration process.
+A key result from both MAIZE and XP is the proton
+acceleration to 3 MeV . This energy corresponds to an
+acceleration voltage ∼20 times higher than the MAIZE
+output voltage. The voltage multiplication may arise from
+rapid disruption of the conduction current, likely on a
+subnanosecond timescale [16]. Supporting this, a fast B-dot
+probe on MAIZE detects a sharp dI=dt dip during the hard
+x-ray pulse, with the fast Fourier transform showing a
+frequency spectrum extending to 1.5 GHz. Importantly, the
+current dip is only a response to rapid changes within the X
+pinch itself. This raises a critical question: what generates
+the impedance Z causing the current drop and driving the
+voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+discussion in [16]). From this perspective, it is worth
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+radial proton emission observed here, the X pinch itself
+could serve as a natural source for this technique.
+Proton radiography—Recently, proton radiography has
+proven to be a powerful diagnostic tool of high-energy-
+density laboratory plasmas [39], but its wider use in
+pulsed-power plasma research is limited by the scarcity
+of high-intensity lasers in conventional laboratories [40].
+The MAIZE and XP experiments show that hybrid X
+pinches can provide pointlike, nanosecond proton sources
+for radial radiography, even at modest currents. To test this
+capability, one return-current rod was replaced with an
+exploding wire test object to be imaged (see Fig. 1) [41].
+We note that the radial proton emission from the X pinch is
+not fully isotropic. Nevertheless, with optimal fiber diam-
+eters (30–40 μm), radiographs are obtained in roughly half
+of the shots [33]. As an example of this capability, Fig. 5
+shows a radiograph of a 25 μm Al wire on MAIZE. This
+point-projection radiograph, taken with > 1.3 MeV pro-
+tons at 73 ns, captures not only a wire core and an
+expanding corona, but also previously unobserved regions
+characterized by turbulent structures. These structures
+have not been resolved in exploding-wire experiments
+before and become accessible through this radiography
+platform. The radiograph demonstrates 100-μm spatial and
+nanosecond temporal resolution. Despite some nonuni-
+formity in proton fluence, the characteristic features of the
+exploding wire are easily identifiable, as they appear on
+both sides of the wire. Typical radiograph features include
+flared shadow images of the core, corona, and bolt head,
+where the flaring makes these objects appear wider at the
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-4
+
+bottom than at the top. As the protons traverse the local
+azimuthal magnetic field of the exploding wire Blocal,t h e y
+are deflected by v × Blocal with the x component vzBlocal;y.
+The flaring effect is due to the trajectories of the probing
+protons being more steeply vertical near the lower parts of
+the objects being imaged (cf. Fig. 1). From the flare angles
+[see the nearly vertical dashed lines in Fig. 5(c)], particle-
+tracking simulations of the radiograph reveal enclosed
+currents of 3 kA at the dense core, 28 kA at the edge of the
+expanding corona, and 51 kA through the bolt head [33].A
+more detailed analysis of this radiograph will be the
+subject of further publications. This example nonetheless
+demonstrates the applicability of the diagnostic platform.
+An even more versatile configuration would place the X
+pinch in the return-current post and the object of study in
+the center of the machine. However, this arrangement
+requires higher-energy protons to traverse the main load on
+axis and reach the detector on the opposite side [42].
+Conclusions—An X pinch has been researched as a point
+x-ray source for over 40 years. The experiments on MAIZE
+and XP significantly advance our understanding by dem-
+onstrating that the hybrid X pinch with CH2 fibers can also
+serve as a nanosecond, sub-mm source emitting proton
+beams in the radial direction. A critical requirement for
+reproducible MeV proton beam production is the use of low
+linear-mass fibers. Protons with energies up to 3 MeV are
+produced using 30 μmC H 2 fibers at peak currents of
+400 kA with rise times of 70 ns (XP) and 200 ns (MAIZE).
+The MAIZE results confirm that proton acceleration is not
+constrained to sub-100-nanosecond generators. These find-
+ings highlight the low-mass hybrid X pinch as a promising
+platform for investigating ion acceleration mechanisms and
+enabling proton radiography, which opens new diagnostic
+opportunities for studying pulsed-power-driven plasma
+physics, in particular the measurement of magnetic fields
+at a plasma periphery [43,44].
+Acknowledgments—The authors would like to thank
+Todd Blanchard, Daniel Hawkes, and Harry Wilhelm
+for their assistance with the experiments on XP; Josef
+Hana and Filip Sanetrnik for fiber manufacturing;
+Professor Simon Bland, Professor Bruce R. Kusse, Dr.
+Nikita Chaturvedi, Dr. George V . Dowhan for helpful
+discussions, and Dr. Anatoly Maksimchuk and Professor
+Karl Krushelnick for providing two nTOF detectors used
+in these experiments. The Czech team was supported by
+the Grant Agency of the Czech Republic (Grant No.
+23-04679S). The UM team was supported by the U.S.
+DOE Office of Science Early Career Research Program
+under Grant No. DE-SC0020239, and by the Center for
+Magnetic Acceleration, Compression, and Heating
+(MACH), part of the U.S. DOE-NNSA Stewardship
+Science Academic Alliances Program under Cooperative
+Agreement No. DE-NA0004148. The LPS team was
+supported by NNSA funding under the HEDLP Joint
+Program with DOE FES Grant No. DE-NA0004027.
+Data availability—The data that support the findings of
+this article are openly available at [45].
+[1] A. Bell, Turbulent amplification of magnetic field and
+diffusive shock acceleration of cosmic rays, Mon. Not. R.
+Astron. Soc. 353, 550 (2004) .
+[2] J. L. Burch et al., Electron-scale measurements of magnetic
+reconnection in space, Science 352, aaf2939 (2016) .
+[3] N. J. Fox, M. C. V elli, S. D. Bale, R. Decker, A. Driesman,
+R. A. Howard, J. C. Kasper, J. Kinnison, M. Kusterer, D.
+Lario, M. K. Lockwood, D. J. McComas, N. E. Raouafi, and
+A. Szabo, The solar probe plus mission: Humanity ’s first
+visit to our star, Space Sci. Rev. 204, 7 (2016) .
+[4] S. Mangles, C. Murphy, Z. Najmudin, A. Thomas, J. Collier,
+A. Dangor, E. Divall, P . Foster, J. Gallacher, C. Hooker, D.
+Jaroszynski, A. Langley, W. Mori, P . Norreys, F. Tsung, R.
+Viskup, B. Walton, and K. Krushelnick, Monoenergetic
+beams of relativistic electrons from intense laser-plasma
+interactions, Nature (London) 431, 535 (2004) .
+[5] V . Malka, J. Faure, Y . A. Gauduel, E. Lefebvre, A. Rousse,
+and K. T. Phuoc, Principles and applications of compact
+laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+[6] A. Macchi, M. Borghesi, and M. Passoni, Ion acceleration
+by superintense laser-plasma interaction, Rev. Mod. Phys.
+85, 751 (2013) .
+[7] O. Anderson, W. Baker, A. Stirling, J. Ise, and R. Pyle,
+Neutron production in linear deuterium pinches, Phys. Rev.
+110, 1375 (1958) .
+[8] S. A. Slutz, M. C. Herrmann, R. A. V esey, A. B. Sefkow,
+D. B. Sinars, D. C. Rovang, K. J. Peterson, and M. E.
+Cuneo, Pulsed-power-driven cylindrical liner implosions
+of laser preheated fuel magnetized with an axial field, Phys.
+Plasmas 17, 056303 (2010) .
+[9] M. R. Gomez et al., Performance scaling in magnetized liner
+inertial fusion experiments, Phys. Rev. Lett. 125, 155002
+(2020).
+Photo of
+25 m Al wireμ
+0-5 5
+x (mm)
+3sn7 tahpargoidaR
+>1. MeV protons3
+CR-39
+Turbulent
+E,B-ﬁelds?
+Dense core &
+B-ﬁeld eﬀect
+Expanded
+corona &
+B-ﬁeld
+eﬀect
+1005
+x (mm)
+b)()a(
+0-5 5
+x (mm)
+Synthetic radiograph
+1. MeV protons5
+(c)
+1
+(mm)0
+Electrode
+-10 -5
+Blocal
+vzFx
+Bolt head
+FIG. 5. (a) Preshot photograph, (b) experimental, and (c) syn-
+thetic X-pinch-driven proton radiographs of the 25 μm Al wire in
+MAIZE shot no. 3369. A 20 μm Al foil is used to absorb protons
+with energies below 1.3 MeV . Spatial scales correspond to the
+plane of the wire.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-5
+
+[10] Y . Zhang, U. Shumlak, B. A. Nelson, R. P . Golingo, T. R.
+Weber, A. D. Stepanov, E. L. Claveau, E. G. Forbes, Z. T.
+Draper, J. M. Mitrani, H. S. McLean, K. K. Tummel, D. P .
+Higginson, and C. M. Cooper, Sustained neutron production
+from a sheared-flow stabilized z pinch, Phys. Rev. Lett. 122,
+135001 (2019) .
+[11] S. V . Lebedev, A. Frank, and D. D. Ryutov, Exploring
+astrophysics-relevant magnetohydrodynamics with pulsed-
+power laboratory facilities, Rev. Mod. Phys. 91, 025002
+(2019).
+[12] J. D. Hare, L. Suttle, S. V . Lebedev, N. F. Loureiro, A.
+Ciardi, G. C. Burdiak, J. P . Chittenden, T. Clayson, C.
+Garcia, N. Niasse, T. Robinson, R. A. Smith, N. Stuart,
+F. Suzuki-Vidal, G. F. Swadling, J. Ma, J. Wu, and Q. Yang,
+Anomalous heating and plasmoid formation in a driven
+magnetic reconnection experiment, Phys. Rev. Lett. 118,
+085001 (2017) .
+[13] R. Datta et al. , Plasmoid formation and strong radiative
+cooling in a driven magnetic reconnection experiment,
+Phys. Rev. Lett. 132, 155102 (2024) .
+[14] D. Ryutov, M. Derzon, and M. Matzen, The physics of fast
+Z–pinches, Rev. Mod. Phys. 72, 167 (2000) .
+[15] M. G. Haines, A review of the dense Z-pinch, Plasma Phys.
+Controlled Fusion 53, 093001 (2011) .
+[16] D. Klir et al. , Ion acceleration mechanism in mega-ampere
+gas-puff Z-pinches, New J. Phys. 20, 053064 (2018) .
+[17] D. Klir, A. Shishlov, V , V . A. Kokshenev, S. L. Jackson, K.
+Rezac, R. K. Cherdizov, J. Cikhardt, G. N. Dudkin, F.
+Fursov, I, J. Krasa, J. Kravarik, P . Kubes, N. E. Kurmaev,
+V . Munzar, N. A. Ratakhin, K. Turek, and V . A. V arlachev,
+Production of energetic protons, deuterons, and neutrons up
+to 60 MeV via disruption of a current-carrying plasma
+column at 3 MA, New J. Phys. 22, 103036 (2020) .
+[18] S. Zakharov, G. Ivanenkov, A. Kolomenskij, S. Pikuz, A.
+Samokhin, and I. Ulshmid, Wire X-pinch in a high-current
+diode, Pis ’ma Zh. Tekh. Fiz. 8, 1060 (1982), https://www
+.mathnet.ru/php/journal.phtml?jrnid=pjtf&wshow=&optio
+n_lang=eng [Sov. Tech. Phys. Lett. 8, 456 (1982)].
+[19] T. A. Shelkovenko, S. A. Pikuz, A. D. Cahill, P . F. Knapp,
+D. A. Hammer, D. B. Sinars, I. N. Tilikin, and S. N. Mishin,
+Hybrid X-pinch with conical electrodes, Phys. Plasmas 17,
+112707 (2010) .
+[20] T. Shelkovenko, D. Sinars, S. Pikuz, and D. Hammer,
+Radiographic and spectroscopic studies of X-pinch plasma
+implosion dynamics and x-ray burst emission character-
+istics, Phys. Plasmas 8, 1305 (2001) .
+[21] D. B. Sinars, R. D. McBride, S. A. Pikuz, T. A.
+Shelkovenko, D. F. Wenger, M. E. Cuneo, E. P . Y u, J. P .
+Chittenden, E. C. Harding, S. B. Hansen, B. P . Peyton, D. J.
+Ampleford, and C. A. Jennings, Investigation of high-
+temperature bright plasma x-ray sources produced in
+5-MA X-pinch experiments, Phys. Rev. Lett. 109,
+155002 (2012) .
+[22] S. A. Pikuz, T. A. Shelkovenko, and D. A. Hammer,
+X-pinch. Part I, Plasma Phys. Rep. 41, 291 (2015) .
+[23] T. A. Shelkovenko, S. A. Pikuz, C. L. Hoyt, A. D. Cahill, L.
+Atoyan, D. A. Hammer, I. N. Tilikin, A. R. Mingaleev,
+V . M. Romanova, and A. V . Agafonov, A source of hard
+x-ray radiation based on hybrid x pinches, Phys. Plasmas
+23, 103303 (2016) .
+[24] V . Kantsyrev, D. Fedin, A. Shlyaptseva, S. Hansen, D.
+Chamberlain, and N. Ouart, Energetic electron beam gen-
+eration and anisotropy of hard x-ray emission from 0.9 to
+1.0 MA high-Z X pinches, Phys. Plasmas 10, 2519 (2003) .
+[25] T. A. Shelkovenko, S. A. Pikuz, A. R. Mingaleev, A. V .
+Agafonov, V . M. Romanova, A. E. Ter-Oganes ’yan, S. I.
+Tkachenko, I. C. Blesener, M. D. Mitchell, K. M. Chandler,
+B. R. Kusse, and D. A. Hammer, Accelerated electrons and
+hard x-ray emission from X-pinches, Plasma Phys. Rep. 34,
+754 (2008) .
+[26] K. Mittal, D. Kalantar, N. Qi, D. Hammer, K. Gerber, and J.
+Sethian, Neutron-production in dense X-pinch plasmas
+produced from deuterated polyethylene fibers, J. Appl.
+Phys. 70, 6712 (1991) .
+[27] V . Munzar, G. Dowhan, D. Klir, J. Novotny, K. Rezac, J.
+Chen, J. Cikhardt, B. Cikhardtova, V . Juras, N. Jordan, P .
+Kubes, J. Malir, L. Tafoya, K. Turek, and R. McBride, Self-
+driven ion deflectometry measurements using MeV fusion-
+driven protons and accelerated deuterons in the deuterated
+hybrid X-pinch on the MAIZE LTD generator, Plasma Phys.
+Controlled Fusion 66, 075021 (2024) .
+[28] D. Kalantar, An experimental study of the dynamics of
+X-pinch and Z-pinch plasmas, Ph.D. thesis, Cornell
+University, 1993.
+[29] R. M. Gilgenbach, M. R. Gomez, J. C. Zier, W. W.
+Tang, D. M. French, Y . Y . Lau, M. G. Mazarakis, M. E.
+Cuneo, M. D. Johnston, B. V . Oliver, T. A. Mehlhorn, A. A.
+Kim, and V . A. Sinebryukhov, MAIZE: A 1 MA LTD-
+driven Z-pinch at the University of Michigan, in DENSE
+Z-PINCHES, AIP Conference Proceedings V ol. 1088,
+edited by D. Hammer and B. Kusse (US DOE, Natl
+Nucl Secur Agcy; US DOE, Off Fus Energy Sci; US
+Naval Res Lab; Sandia Natl Lab, 2009), pp. 259, 7th
+International Conference on Dense Z-Pinches, Alexandria,
+V A, 2008.
+[30] R. D. McBride et al. , A primer on pulsed power and linear
+transformer drivers for high energy density physics appli-
+cations, IEEE Trans. Plasma Sci. 46, 3928 (2018) .
+[31] G. V . Dowhan, J. M. Chen, K. Rezac, J. Novotny, V .
+Munzar, D. E. J. White, A. P . Shah, L. R. Tafoya, M. A.
+Mangan, N. M. Jordan, D. Klir, and R. D. McBride, Neutron
+generation in a deuterated- polyethylene-fiber hybrid
+X-pinch on the MAIZE LTD, IEEE Trans. Plasma Sci.
+53, 1186 (2025) .
+[32] H. Ing, R. Noulty, and T. McLean, Bubble detectors —a
+maturing technology, Radiat. Meas. 27, 1 (1997) .
+[33] See Supplemental Material at http://link.aps.org/suppleme
+ntal/10.1103/qdgp-tydj for the following details: (i) the
+correlation between hard x-rays and proton emission; (ii) the
+dependence of maximum proton energy on fiber diameter;
+(iii) a table of proton-beam parameters for all hybrid
+X-pinch shots with thin polyethylene fibers; (iv) the blurring
+and shifting of images from the ion pinhole camera and the
+ion slit-step wedge spectrometer; (v) the simulation of the
+synthetic radiograph by charged-particle tracking code.
+[34] I. Kurchatov, On the possibility of producing thermonuclear
+reactions in a gas discharge, J. Nucl. Energy 4, 193 (1957) .
+[35] F. Y oung, S. Stephanakis, and D. Mosher, Neutron and
+energetic ion production in exploded polyethylene fibers,
+J. Appl. Phys. 48, 3642 (1977) .
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-6
+
+[36] T. A. Shelkovenko, S. A. Pikuz, S. A. Mishin, A. R.
+Mingaleev, I. N. Tilikin, P . F. Knapp, A. D. Cahill, C. L.
+Hoyt, and D. A. Hammer, Hybrid X-pinches, Plasma Phys.
+Rep. 38, 359 (2012) .
+[37] Y . Krasik and A. Weingarten, Energetic electron and ion
+beam generation in plasma opening switches, IEEE Trans.
+Plasma Sci. 26, 208 (1998) .
+[38] V . I. Oreshkin, E. V . Oreshkin, S. A. Chaikovsky, and A. P .
+Artyomov, Coulomb explosion of “hot spot,” Phys. Plasmas
+23, 092701 (2016) .
+[39] D. B. Schaeffer, A. F. A. Bott, M. Borghesi, K. A. Flippo,
+W. Fox, J. Fuchs, C. Li, F. H. Seguin, H.-S. Park, P .
+Tzeferacos, and L. Willingale, Proton imaging of high-
+energy-density laboratory plasmas, Rev. Mod. Phys. 95,
+045007 (2023) .
+[40] D. Mariscal, C. McGuffey, J. V alenzuela, M. S. Wei, J. P .
+Chittenden, N. Niasse, R. Presura, S. Haque, M. Wallace, A.
+Arias, A. Covington, H. Sawada, P . Wiewior, and F. N. Beg,
+Measurement of pulsed-power-driven magnetic fields via
+proton deflectometry, Appl. Phys. Lett. 105, 224103 (2014).
+[41] We note that exploding wires are some of the earliest plasma
+objects to be studied in a laboratory setting, dating back to at
+least 1774: E. Nairne, VII. Electrical experiments by Mr.
+Edward Nairne, of London, mathematical instrument-maker,
+made with a machine of his own workmanship, a description
+of which is prefixed. Philosophical Transactions of the Royal
+Society of London vol. 64, p. 79 (1774).
+[42] V . Munzar, D. Klir, J. Cikhardt, B. Cikhardtova, J. Kravarik,
+P . Kubes, and K. Rezac, Investigation of magnetic fields in
+Z-pinches via multi-MeV proton deflectometry, IEEE Trans.
+Plasma Sci. 46, 3891 (2018) .
+[43] D. Mikitchuk, M. Cvejic, R. Doron, E. Kroupp, C.
+Stollberg, Y . Maron, A. L. V elikovich, N. D. Ouart, J. L.
+Giuliani, T. A. Mehlhorn, E. P . Y u, and A. Fruchtman,
+Effects of a preembedded axial magnetic field on the current
+distribution in a Z-pinch implosion, Phys. Rev. Lett. 122,
+045001 (2019) .
+[44] C. Stollberg, E. Kroupp, D. Mikitchuk, P . Sharma, M.
+Cvejic, V . Bernshtam, R. Doron, E. Stambulchik, Y . Maron,
+A. Fruchtman, I. E. Ochs, N. J. Fisch, and U. Shumlak,
+Observation of fast current redistribution in an imploding
+plasma column, Phys. Rev. Lett. 130, 205101 (2023) .
+[45] D. Klir, Experimental data from hybrid X-pinch experi-
+ments on XP and MAIZE, 2025, 10.6084/m9.fig-
+share.30860120.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-7

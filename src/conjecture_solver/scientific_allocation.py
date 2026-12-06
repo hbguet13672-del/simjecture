@@ -55,7 +55,7 @@ class CycleStep(TasteModel):
 
 
 class MetricCondition(TasteModel):
-    metric: Identifier
+    metric: str
     lower: float | None = Field(default=None, allow_inf_nan=False)
     upper: float | None = Field(default=None, allow_inf_nan=False)
     absolute: bool = False

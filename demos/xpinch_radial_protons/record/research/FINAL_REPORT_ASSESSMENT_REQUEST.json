@@ -1,0 +1,14 @@
+{
+  "id": "report_397e77320aa9f4296701cfb7",
+  "status": "queued",
+  "created_at": 1796485715.2499092,
+  "reason": "计算截止后的当前完整综合快照；已先用原生deliver交接revision112，保留answered=false。请评估全部当前记录、原始目标及七叶覆盖，特别是局部给定场反例、3.3MV探索见证、指定膜层3MV短缺、PIC归因失败、211恢复与已查子集区别、纠错及两份已accepted限定报告。最新Director的26/95mm解析数值后继未实施并有阻断记录，不请求科学完成或解除holds。主命题50/50充分度15，局部成果评分为范围证据判断非真值概率；图件引用及未解码限制明示。固定本版后请独立裁决报告，不继承旧版accepted。",
+  "target": null,
+  "report": "report_reviews/397e77320aa9f4296701cfb7484459abaefebba367352a0a42051bb84e6821ed/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/397e77320aa9f4296701cfb7484459abaefebba367352a0a42051bb84e6821ed/packet.json",
+  "report_sha256": "01058508211e839cfd95606870aad2cbd0de38b9dc8d5cbda4062ba2c2901053",
+  "packet_sha256": "a5ce66ec392de4968a51c0afa9717d8ef4ad81bac460d0bd450e00dc925848c6",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true
+}

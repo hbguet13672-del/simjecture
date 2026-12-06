@@ -91,9 +91,12 @@ def study(tmp_path):
         tmp_path / "goal-study",
         "Identify the decay mechanism and its validity limits",
         completion_policy="explore",
+        workflow_policy="reviewed",
         wall_seconds=360,
         execution_backend="process-cooperative",
-        free_exploration=dict(hypothesis_scope={"transport": "Periodic diffusion and damping"}),
+        free_exploration=dict(
+            hypothesis_scope={"transport": "Periodic diffusion and damping"}, initial_breadth=2
+        ),
     )
     s.freeze_protocol("Preserve periodic boundaries, fixed final time and the two-grid check.")
     (s.work / "solver.py").write_text(demo.CALCULATION)
@@ -732,7 +735,7 @@ def test_goal_answer_requires_distinct_current_scientific_reviews_for_all_subpro
     assert result["delivery"]["pending_independent_report_review"]
 
 
-def test_final_report_review_requires_goal_synthesis_even_after_compute_cutoff(study):
+def test_bounded_report_review_keeps_goal_synthesis_optional_after_compute_cutoff(study):
     from conjecture_solver.research_finalization import ReportAssessment, ResearchFinalization
 
     change_config(study, max_experiments=1)
@@ -740,12 +743,12 @@ def test_final_report_review_requires_goal_synthesis_even_after_compute_cutoff(s
     scientific_run(study)
     proxy = SimpleNamespace(service=study)
     packet = {"scientific_snapshot": {"exploration": study.explore()}}
-    with pytest.raises(ValueError, match="original scientific goal"):
-        ResearchFinalization._validate_goal_report_assessment(
-            proxy,
-            ReportAssessment(decision="accepted", summary="Bounded report", issues=[]),
-            packet,
-        )
+    ResearchFinalization._validate_goal_report_assessment(
+        proxy,
+        ReportAssessment(decision="accepted", summary="Bounded report", issues=[]),
+        packet,
+    )
+    assert not study.explore()["free_exploration"]["goal_answered"]
     verdict = ReportAssessment(
         decision="accepted",
         summary="Bounded report",

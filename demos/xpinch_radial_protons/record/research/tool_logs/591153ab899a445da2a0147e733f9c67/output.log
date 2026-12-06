@@ -1,0 +1,5 @@
+decomposition keys ['at', 'diagnostics_at_revision', 'evidence_refs', 'evidence_sha256', 'experiments_at_revision', 'goal_criteria', 'lineage', 'main_proposition', 'operation', 'rationale', 'reassignments', 'revision', 'subproblems', 'target_observables']
+nodes list
+active global_b537e2f1199c36da78eb2df6 ready
+latest global_b537e2f1199c36da78eb2df6
+pending None

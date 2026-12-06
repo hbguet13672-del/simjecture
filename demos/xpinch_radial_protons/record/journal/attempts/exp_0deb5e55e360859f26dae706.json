@@ -1,0 +1,53 @@
+{
+  "id": "exp_0deb5e55e360859f26dae706",
+  "created_at": 1796462708.762963,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "analyze_orbit_timing.py",
+  "inputs": {
+    "analyze_orbit_timing.py": "2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6",
+    "timing_inputs/axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "timing_inputs/axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "7a4dd2b54f4066a63786ec88c928ec3ed17d6ce7be141c135bc86cf83c1e20a4",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_4882f6e179a30cba3bb8b9b4",
+  "measured_wall_seconds": 1.008857104985509,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "orbit_timing.json": {
+      "sha256": "262891170a54a205c451257eaf30220f580d3a01f96c02799e5cf438ebb71696",
+      "reported_values": {
+        "source_experiment": "exp_35f0f72c478f6347343b4c04",
+        "review_trace": "e24ba712a73a41bca8ab71950752d8c3 revise",
+        "source_sha256.axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+        "source_sha256.axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+        "source_sha256.axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+        "saved_trajectory_count": 10,
+        "selected_saved_count": 3,
+        "selected_table_count": 28,
+        "selected_min_delay_ps": 15.55740688096364,
+        "selected_min_delay_lower_ps": 15.41737111156963,
+        "max_event_bracket_ps": 0.25,
+        "max_endpoint_error_mev": 3.979039320256561e-12
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "971314aa3adeb81762e0c5cf7cc0a6ce97e3c9faa1a351c9906408773709de8f"
+}

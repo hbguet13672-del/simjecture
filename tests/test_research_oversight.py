@@ -68,8 +68,10 @@ def test_completed_status_is_published_after_final_report(tmp_path, monkeypatch)
     s, supervisor = make(tmp_path)
     monkeypatch.setattr(supervisor, "process_methods", lambda: None)
     monkeypatch.setattr(supervisor, "process_reviews", lambda: None)
+    monkeypatch.setattr(supervisor, "maintain_journal", lambda: None)
+    monkeypatch.setattr(supervisor, "finalize_report", lambda: None)
     monkeypatch.setattr(supervisor.service, "status", lambda: {"completed": True})
-    monkeypatch.setattr(supervisor.service, "cancel_active", lambda: None)
+    monkeypatch.setattr(supervisor.service, "cancel_active", lambda **kwargs: None)
     report_path = s.root / "research_report.json"
     put(report_path, {"completed": False})
 
@@ -90,8 +92,9 @@ def test_failed_final_report_cannot_publish_completed_status(tmp_path, monkeypat
     _, supervisor = make(tmp_path)
     monkeypatch.setattr(supervisor, "process_methods", lambda: None)
     monkeypatch.setattr(supervisor, "process_reviews", lambda: None)
+    monkeypatch.setattr(supervisor, "finalize_report", lambda: None)
     monkeypatch.setattr(supervisor.service, "status", lambda: {"completed": True})
-    monkeypatch.setattr(supervisor.service, "cancel_active", lambda: None)
+    monkeypatch.setattr(supervisor.service, "cancel_active", lambda **kwargs: None)
     monkeypatch.setattr("conjecture_solver.research_supervisor.time.sleep", lambda seconds: None)
 
     def broken_report(*args):

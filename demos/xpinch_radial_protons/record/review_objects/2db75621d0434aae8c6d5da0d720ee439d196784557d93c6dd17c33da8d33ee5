@@ -1,0 +1,115 @@
+Exit code: 0
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+  This queues prompt director attention.
+For an independently testable new claim under a proposed direction, first freeze the
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+successor or pivot. Replan on a contested change of scientific direction with the Director.
+When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
+result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
+Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+the schema describes an optional theory_candidate with scope, discriminatory predictions,
+falsifiers and evidence references. Never self-certify novelty or scientific truth.
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+# 下一判别与门控核销
+
+本记录追溯9B `e24ba712a73a41bca8ab71950752d8c3`（revise），以及Director `director_39dce7f06e00c5ffaf7095a0`、`director_ba1ddf2bd465ba204c444da6`。已通过 `note_56c59393b8bc7bb4fc00935d` 回应重规划。全局计划与原始目标保持，proof关闭；计算截止1796474937.5416996，报告保留900秒。以下成本是包含准备、执行、必要控制、分析、审查的规划上限，不是求解器终止计时器。
+
+## 已完成门控
+
+回执 `exp_9f5a7ac8fae76e85ed5b241e`：0.253909秒，探索性只读审计，`all_gates_pass=0`。已有JSON和Markdown不重复执行，原420秒累计分配核销为未决。源码身份完整保存在finite_gap_gate.json：xpinch_transport.py SHA256 fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827；transport_hooks.py SHA256 0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a。
+
+| 项目 | 状态及可核查依据 | 能改变的决定 |
+|---|---|---|
+| 完整能量收支 | 实测不合格：两例绝对残差之和1.4981150879663652 J > 0.2×氢增能差绝对值=0.0005398551412244323 J；响应−0.0026992757061221617 J。来源exp_a4feb1b42ba4813520a733b3 | 不能按输运差归因，不能扣纯场残差补救 |
+| 导体/储库/回流 | 当前提交驱动未实现。xpinch_transport.py:21轴向周期，横向吸收；xpinch_diagnostic.py:49仅全吸收损失几何 | 不启动原全系统配对；不推断WarpX后端普遍无能力 |
+| 270 μm中性CH2重分配 | 当前脚本未实现。transport_source.py改变105 μm球内电子动量，非库存守恒中性段重分配 | 不把已有脉冲作为电流中断实验 |
+| 脉冲供能与动量 | 存在性单项通过：transport_source.py:28记录电荷0、供能、动量及域电流变化 | 保留账本观察，不能授予电路闭合资格 |
+| 同步球面通量 | 未实现且保留数据不能恢复：transport_hooks.py:152为体内电流矩除直径 | 不把该量当连续性约束 |
+| 场精度和探测质子功历史 | 相关精度未获合格检查；Debye/dx=0.00238、skin/dx=0.170；末累计功不含PIC轨迹 | 不把总体均能一致或样本功和一致作为尾部准确度 |
+| 新几何完整成本 | 未检查；已有成本属于周期柱 | 无匹配原型不能认证可负担，也不能据此宣称普遍不可行 |
+
+## 三个具体候选
+
+1. **修复真实球面电荷通量诊断**：定位缺陷为transport_hooks.py:152，用稳定粒子ID逐步记录穿过R=105 μm球面的带符号q w及边界流。零源自由穿越、反向、电荷守恒和时间步对照应使累计Q变化与真实交叉误差低于1%，并须在12 ps有界加载窗检查。若闭合则可选择实际电荷补充，若不闭合则不进行该干预。准备900、执行1000、独立控制1500、分析700、审查800、保留400，共5300秒。此修复并不能恢复旧数据或修复1.498 J残差、未解析场及有限电极；即使通过仍不能改变当前原目标升级决定，因此本轮不实施。没有定位完整能量残差的具体缺陷，不作泛化重写。
+
+2. **保留轨迹的供能与弯转时序代理（选择）**：原始冷启动exp_35f0f72c478f6347343b4c04中保存的反向见证case 1/2/9及匹配同向case 5，均有实际t和x,z,p,Wz，不需积分。假设A：获得90%最终能量之前已发生主要弯转（功与角时段重叠）；假设B：先获得90%能量后才达到60°径向接受下限。操作量Δt=t首次60°−t90；还报告t90、末事件、功误差、场所在z、在12 ps获得的能量比例及达到角度。Δt>10 ps且事件插值区间<1 ps则下一动态/诊断须区分供能与飞行阶段；Δt≤0或不确定区间跨零则仅靠终态和延迟不足，应优先同步分量功。此为旧数据上新诊断，不是独立预测验证，也不把给定3MV或反向极性视作实验输入。全体被保存轨迹逐条分析，避免只展示成功见证；所有MeV逃逸由原始表识别，缺轨迹者明示。控制：原表末态核对、时间单调与有限值、分量功独立残差、时间事件仅用相邻保存点区间给出分辨率；不能插值穿越首事件以后。响应窗口0–实际首事件（最长1ns）。完整预算准备200、执行100、控制300、分析500、审查500、保留200=1800秒。关联xpinch_em，说明其需要测量的时序与所需覆盖。不重新做旧参数扫描或资格控制。
+
+3. **身份明确的新约束来源**：原论文参考文献33，`https://link.aps.org/supplemental/10.1103/qdgp-tydj`，原文承诺含全部低质量纤维shot参数和合成质子照相轨迹。现有literature目录仅2018 NJP论文，未见该补充材料。可改变决定的是有无对局域Ez相对电流极性、电子回流或加速段时序的直接约束：有则约束反向见证可达性，无则保留未知。固定版本、逐页引用、与主文和已保存源身份核对；未提供参数不能用默认零补齐。响应窗口为硬X射线脉冲/发射时240–300kA附近，所需局域轴向电势不确定度应小于候选3MV的符号/幅度区分；本文没有这样的已知误差界，不能预言检索成功。完整成本准备200、检索300、来源核对300、映射400、审查500、保留200=1900秒。可先定位实际材料，不能凭标题假定它含局域测量。
+
+优先候选2因源数据已保存、响应定义清楚且无需新增求解器；并作一次候选3定位，若仅失败定位则登记为缺测。图像同时复用已有12ps字段、实际时序和终点误差结果；不将出图计为新物理证据。原实验机制仍未决。
+NOW 1796462876.0905044 remaining 12961.604637861252
+reviews [{'id': 'review_d04c77dd7df797146564429d', 'created_at': 1796449914.6000962, 'claim': 'root', 'status': 'resolved', 'verdict': {'claim_id': 'root', 'decision': 'needs_revision', 'disposition': 'unresolved', 'rationale': '提交记录支持一个有界的机制辨识结果，但不足以支持或证伪 target_claim.statement 的整体命题。源码中的相对论洛伦兹力符号、单位换算、电功积分及静电势能诊断一致；DOP853 与 Boris 使用相同的给定场方程，后者独立实现推进及边界事件定位。已读取原始轨迹表片段、Boris 汇总、具体极性配对和解析对照。例如 case_id=1 在 Er=0、外加3 MV高斯轴向电势、反向磁场及2.5 mm吸收间隙中，首次到达径向边界时能量为2.998862 MeV、角度为99.453590°，轴向电功为2.998852 MeV；对应同向 case_id=5 则先撞击上电极。三档 Boris 步长确认该局部见证，并显示沿程能量—势能残差约按二阶收敛。记录汇总报告28个反向见证、60个对照案例事件全部匹配，最细步长最大角度差0.002158°、位置差0.003830 μm。由此可接受：在所声明的给定场模型内，近径向MeV末态并不必然要求径向电场做功。该结果不能证明实验中的3 MV轴向场或反向相对极性能够产生，也不能排除实验约束下轴向机制不足。模型没有求解等离子体与电磁场的自洽反馈，因而不能完成 root 要求的实验复现、竞争机制证伪及修正假说独立预测。160个同向初态的零计数仅涉及所采样网格和1 ns观察窗。zero_e 对照实际同时采用零电流，是自由飞行检查；uniform_b 才检验非零磁场演化，且只覆盖低能、小回旋角情形。冻结验收阈值的原始文本未提供可读取引用，不能独立确认“通过冻结阈值”的说法。NPZ轨迹未检查，局部判断依据已读取的JSON数值与源码，不以二进制哈希替代验证。本裁决针对 root，不能因请求结论缩小范围而批准整体命题。', 'evidence_gaps': ['缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。', '提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。', '没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。', 'AXIAL_FINDINGS.md、所引既往审查及冻结阈值缺少可读取的完整引用；现有结果可验证具体数值和局部收敛，不能验证阈值的原始定义与承诺时点。沿程势能残差也没有独立冻结的验收界限。'], 'next_test': '先补交上述实验约束、AXIAL_FINDINGS.md及阈值承诺的紧凑不可变引用，并优先检查已有记录，无需仅因审查顺序重跑当前轨道计算。若要支持 root，应在实验允许的极性、场来源和有限几何下，以经过实际演化、守恒及边界验证的自洽模型，记录粒子径向/轴向电功和系统能量预算，比较轴向加速磁偏转与竞争径向机制，并检验事先固定且未用于调参的可证伪预测。若已有覆盖原命题适用条件的充分物理反例，可独立提交证伪审查，无需等待后续修正假说完成。', 'research_support': {'main_support': {'statement': '实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足，且竞争机制可由受控预测区分。', 'support': 0.5, 'argument': '两个提交实验没有模拟电流中断或径向电场产生，也没有测试实验允许场条件下轴向机制的充分性，因此不能正向确立该主张。0.5表示当前对这一实验物理主张保持未决，并非获得一半验证。', 'evidence_refs': ['exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'scope': '原始 main_proposition 的实验物理解释。', 'limitations': ['给定场测试粒子结果不能代替自洽场生成及实验约束验证。']}, 'main_refutation': {'statement': '上述实验物理主张被提交证据否定。', 'support': 0.5, 'argument': 'Er=0的受控近径向逃逸否定了将末态方向直接等同于做功方向的普遍推断；但外加3 MV与反向磁场尚未证明符合该实验，故它不是对实验约束下主张的充分反例。证据不足不能转化为物理证伪。', 'evidence_refs': ['exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'scope': '原始 main_proposition 的反驳强度，与 main_support 互补。', 'limitations': ['尚未建立反例场配置的实验可实现性。']}, 'evidence_adequacy': 0.15, 'comparable_goals': [{'statement': '在声明的静态给定场、有限吸收间隙及所测初态内，轴向电功与磁偏转能够产生近径向MeV首次逃逸；径向末态本身不能唯一识别径向电功。', 'support': 0.95, 'argument': 'case_id=1提供明确存在见证，同参数反向/同向配对呈现不同首达边界；独立Boris推进、三档步长、静电势能和电功诊断支持该见证的数值可靠性。源码实际检验了极性、场宽、起点、半径和电流变化，超出了单条示意轨道。', 'evidence_refs': ['exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'scope': '外加3 MV、Er=0、指定磁场柱、0<z<2.5 mm、|x|<5 mm及至多1 ns演化；存在性结论。', 'limitations': ['没有实验场来源或自洽反馈结论。', '28个见证是采样轨道数量，不是发射概率；同向零计数不构成连续域排除。', '不能据此确立实验中的能谱、产额、角分布或源尺度。'], 'comparable_value_reason': '它直接解决原始任务的核心辨识问题之一：哪些观测足以区分加速与偏转。受控反例排除了一个可能导致错误机制归因的逻辑推断，具有实质科学价值；其贡献限于机制可辨识性，不能替代完整实验解释。'}], 'strongest_conclusion': '已建立给定场有限几何中的局部反例：近径向MeV逃逸可以完全由轴向电功供能并经磁场偏转形成。实验中的场生成、主导机制及自洽解释仍未解决，root 的整体命题既未获支持，也未被充分证伪。'}, 'criterion_scores': {'discriminate': {'completion': 0.4, 'evidence_refs': ['exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'finding': '有限间隙轨道、电功与势能诊断保留了有条件的轴向加速磁偏转机制，并否定由径向末态唯一推断径向做功。', 'remaining': ['将该条件机制与实际实验的场来源、极性和几何对应。', '在包含径向场与自洽反馈的受控比较中识别实验主导机制。']}, 'predict': {'completion': 0.0, 'finding': '没有提交经过独立检验的修正物理假说及未用于调参的预测；积分器交叉验证不属于独立物理预测。', 'remaining': ['明确适用条件、预先固定的预测和证伪条件，并提交独立测试。']}, 'reproduce': {'completion': 0.0, 'finding': '给定场中的单粒子MeV逃逸没有完成原标准要求的自洽实验复现。', 'remaining': ['在有限间隙、实验电流和CH2反馈下受控复现能谱、角分布及源时空尺度。']}, 'rivals': {'completion': 0.0, 'finding': '本次提交没有电流中断、电子束和库仑爆炸的受控物理比较。', 'remaining': ['比较各机制的能量来源、有效域及可区别的预测，并实际挑战这些预测。']}}, 'next_test_metrics': {'axial_work_mev': '逐粒子轴向电功 q∫Ez vz dt；单位 MeV。', 'radial_work_mev': '逐粒子径向电功 q∫Er vr dt；单位 MeV。', 'end_energy_mev': '首次逃逸或撞击边界时的质子动能；单位 MeV。', 'exit_angle_deg': '首次逃逸动量相对正轴向的夹角；单位 degree。', 'energy_closure_error_j': '包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。', 'source_radius_um': '与实验采用相同定义的质子发射源径向尺度；单位 μm。', 'emission_duration_ns': '与实验采用相同定义的质子发射持续时间；单位 ns。', 'axial_voltage_mv': '沿实际加速路径的轴向电势差或对应电场线积分，并说明静电/感应成分；单位 MV。'}}, 'blocked_by_claims': None}]
+finalization {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 12061.604715585709}
+
+Full console and rotated archives: tool_logs/710e6c65bcc14e8d813e27a1010c1794/

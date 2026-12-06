@@ -1,0 +1,38 @@
+{
+  "id": "exp_9734b661f3dc67c629cc56a6",
+  "created_at": 1796454408.87842,
+  "authority": "host_receipt_projection",
+  "execution": "failed",
+  "stage": "exploration",
+  "source": "field_ledger.py",
+  "inputs": {
+    "field_ledger.py": "1f0b4a3fcff419fcb181a3eb44519dd5dafb586cb8c08342aa089e290585ba24"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--boundary",
+    "open",
+    "--steps",
+    "2000",
+    "--dt-fs",
+    "2"
+  ],
+  "implementation": "f920405350f5e888c72ebe2a2042e2642e6a5af99a601808a803966b5a8503f1",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "measured_wall_seconds": 0.3548876519780606,
+  "error": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"field_ledger.py\", line 20, in <module>\n    sim.write_input_file(file_name='requested_inputs');start=time.monotonic();sim.initialize_inputs();sim.initialize_warpx()\n                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py\", line 3975, in initialize_warpx\n    pywarpx.warpx.init(mpi_comm, max_step=self.max_steps, stop_time=self.max_time)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/WarpX.py\", line 161, in init\n    libwarpx.initialize(argv, mpi_comm=mpi_comm)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/_libwarpx.py\", line 161, in initialize\n    self.amrex_init(argv, mpi_comm)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/_libwarpx.py\", line 151, in amrex_init\n    self.libwarpx_so.amrex_init(argv)\nRuntimeError: amrex::getEnumCaseInsensitive: Unknown enum: absorbing_silver_mueller in AMREX_ENUM(ParticleBoundaryType, Absorbing, Open, Reflecting, Periodic, Thermal, None, Default = Absorbing).",
+  "execution_details": {
+    "returncode": 1,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {},
+  "receipt_sha256": "3bf2f3c157341eb34dd60c20027c0c297ea671af9b83bd533543738ec0a6f3b2"
+}

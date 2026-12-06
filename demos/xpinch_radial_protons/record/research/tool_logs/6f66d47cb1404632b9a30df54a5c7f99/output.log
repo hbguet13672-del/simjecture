@@ -1,0 +1,9 @@
+21:    def director_status(self): return self._call('director_status')
+22:    def global_review_status(self): return self._call('global_review_status')
+30:    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+35:    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+41:    def status(self, compact=True): return self._call('status', compact=compact)
+42:    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+45:    def report_assessment_status(self, identifier):
+46:        return self._call('report_assessment_status', identifier=identifier)
+48:    def waiting_status(self): return self._call('waiting_status')

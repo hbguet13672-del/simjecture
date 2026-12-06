@@ -1,0 +1,24 @@
+tds-3054b-1
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_1: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.6E-8	Terminator: 5E+1
+Bdot: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 1.055E-7	Terminator: 5E+1
+FC_Mon: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 1.045E-7	Terminator: 5E+1
+XUV_Mon: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.7E-8	Terminator: 5E+1
+--------------------------
+tds-3054b-2
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_2: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.763E-8	Terminator: 5E+1
+NTOFA: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.3E-8	Terminator: 5E+1
+NTOFB1: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.1E-8	Terminator: 5E+1
+NTOFB2: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.7E-8	Terminator: 5E+1
+--------------------------
+tds-3054b-3
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_3: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.925E-8	Terminator: 5E+1
+pcd_A: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.95E-8	Terminator: 5E+1
+pcd_B: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.55E-8	Terminator: 5E+1
+pcd_C: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.95E-8	Terminator: 5E+1
+--------------------------

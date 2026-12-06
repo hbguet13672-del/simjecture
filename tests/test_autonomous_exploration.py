@@ -22,6 +22,7 @@ def study(tmp_path):
         tmp_path / "study",
         "Find experimentally accessible diffusion signatures",
         completion_policy="explore",
+        workflow_policy="reviewed",
         wall_seconds=360,
         execution_backend="process-cooperative",
     )

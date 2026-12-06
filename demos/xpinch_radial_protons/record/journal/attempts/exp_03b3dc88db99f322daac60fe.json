@@ -1,0 +1,57 @@
+{
+  "id": "exp_03b3dc88db99f322daac60fe",
+  "created_at": 1796454489.847268,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "field_ledger.py",
+  "inputs": {
+    "field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--boundary",
+    "open",
+    "--steps",
+    "2000",
+    "--dt-fs",
+    "2"
+  ],
+  "implementation": "19b97b5f730bdcd014cb50ace312f5163bb7c6bd47ea57f6a3a7e7fd944fa101",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_9734b661f3dc67c629cc56a6",
+  "implementation_changed": true,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "measured_wall_seconds": 3.9801639200304635,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "field_ledger.json": {
+      "sha256": "1c57345963048cbc2490fcebc11c792474699009eefd143ed06f1244bca83042",
+      "reported_values": {
+        "boundary": "open",
+        "relative_residual": -0.02956081038102164,
+        "residual_j": -0.6274970603963688,
+        "initial_field_j": 21.227329437464565,
+        "final_native_field_j": 0.283477168674926,
+        "final_quadrature_field_j": 0.28347716848283516,
+        "quadrature_native_final_difference_j": -1.9209084323179582e-10,
+        "initial_components_j.Ex": 0.0,
+        "initial_components_j.Ey": 0.0,
+        "initial_components_j.Ez": 0.0,
+        "initial_components_j.Bx": 10.613664718732283,
+        "initial_components_j.By": 10.613664718732283
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "8e6932a45e0c2ae3eda9e24f60a26330678b1c3383b5e9aa889ad1ac59d0881f"
+}

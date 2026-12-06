@@ -1,0 +1,11 @@
+{
+  "status": "closed",
+  "finished_at": 1796486183.029834,
+  "reason": "Independent report review accepted the bounded exploration handoff.",
+  "report_id": null,
+  "report": "report_reviews/2c41a5f6696884a43b0e8eecae3255567a31f049f3937d38187ebee9ef3a3e39/RESULTS.md",
+  "report_sha256": "20b164f165f524bc912bd59320fa0f319b6bc932138e9eb8f6db85919fd3f829",
+  "packet_sha256": "2a328389ae74759735677c507bf8997163069c5806cb842dbf6ec89728896805",
+  "exploration_handoff_sha256": "3dce1ef3697f6c36162189b10453cd3a9f019a749e8e17a463f3c3cbde36a40b",
+  "authority": "Bounded report delivery only; claim reviews are recorded separately."
+}

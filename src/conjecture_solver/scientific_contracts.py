@@ -125,7 +125,7 @@ class Prediction(TasteModel):
     discriminator: Text
     unknown_reason: Text | None = None
     # A named lab.compare metric. Bounds describe a prospective prediction, not acceptance.
-    metric: Annotated[str, Field(min_length=1, max_length=160)] | None = None
+    metric: Annotated[str, Field(min_length=1)] | None = None
     lower: Annotated[float, Field(allow_inf_nan=False)] | None = None
     upper: Annotated[float, Field(allow_inf_nan=False)] | None = None
 
@@ -219,7 +219,7 @@ class Candidate(TasteModel):
             "at native run admission; unchosen alternatives need no dummy programs."
         ),
     )
-    metrics: dict[str, list[str]] = Field(default_factory=dict, max_length=12)
+    metrics: dict[str, list[str]] = Field(default_factory=dict)
     predictions: Annotated[list[Prediction], Field(max_length=16)]
     missing_predictions_reason: Text | None = None
     controls: Annotated[list[Control], Field(min_length=1, max_length=16)]
@@ -287,7 +287,7 @@ class Feedback(TasteModel):
     search: Identifier
     experiment: Identifier
     deviation_reason: Text | None = None
-    metrics: Annotated[dict[str, list[str]], Field(max_length=12)] = Field(default_factory=dict)
+    metrics: dict[str, list[str]] = Field(default_factory=dict)
     interpretation: Text
     issue_conflict: Text | None = None
 
@@ -467,8 +467,8 @@ class SourceDatum(TasteModel):
     uncertainty: str | None = Field(default=None, max_length=2400)
     conditions: dict[str, float | str | bool] = Field(default_factory=dict, max_length=32)
     source: Text
-    quote: str = Field(min_length=1, max_length=6000)
-    locator: Text
+    quote: str = ""
+    locator: str = "not_reported"
 
     @model_validator(mode="after")
     def finite(self):
@@ -479,7 +479,7 @@ class SourceDatum(TasteModel):
 
 
 class ScientificInputs(TasteModel):
-    records: list[SourceDatum] = Field(max_length=256)
+    records: list[SourceDatum]
 
 
 class IntervalChange(TasteModel):
@@ -519,7 +519,6 @@ class Contribution(TasteModel):
     experiments: list[Identifier] = Field(min_length=1, max_length=32)
     metrics: dict[str, Annotated[list[str], Field(min_length=2, max_length=2)]] = Field(
         default_factory=dict,
-        max_length=12,
         description="Metric name to [declared output filename, dotted JSON path], never values",
     )
     uncertainty_change: IntervalChange | None = None
@@ -552,7 +551,16 @@ def source_text(service, name):
     if not path.resolve().is_relative_to(service.work.resolve()):
         raise ValueError("Scientific source is not a regular study file")
     with regular_file(path) as stream:
-        return stream.read().decode("utf-8")
+        raw = stream.read()
+    from .scientific_data import decode_text, selected_data
+
+    try:
+        if raw.startswith((b"%PDF-", b"PK\x03\x04", b"\x93NUMPY")):
+            raise ValueError("Use content reader")
+        return decode_text(raw)[0]
+    except ValueError:
+        value, info = selected_data(path)
+        return json.dumps(dict(data=value, decoding=info), ensure_ascii=False)
 
 
 def _space(text):
@@ -565,12 +573,20 @@ def register_inputs(service, store, records):
     for item in records:
         row = item if isinstance(item, SourceDatum) else SourceDatum.model_validate(item)
         document = source_text(service, row.source)
-        if _space(row.quote) not in _space(document):
-            raise ValueError("Observation or constraint must quote the actual source text")
         body = row.model_dump(mode="json")
-        body.update(source_sha256=_digest(document), authority="source_attributed_input")
+        matched = bool(row.quote.strip()) and _space(row.quote) in _space(document)
+        location = document.find(row.quote) if row.quote else -1
+        start = max(0, location - 1000) if location >= 0 else 0
+        body.update(source_sha256=_digest(document), authority="model_extracted_source_candidate",
+                    quote_literal_match=matched, semantic_status="unreviewed_model_extraction",
+                    source_excerpt=document[start:start + 8000],
+                    source_excerpt_offset=start,
+                    verification_note="Assess value, units, conditions and attribution against the "
+                    "source. A literal match does not verify correctness; retrieve more if needed.")
         old = pool.get(row.id)
-        if old and old != body:
+        if old and (old.get("source_sha256") != body["source_sha256"] or any(
+            old.get(k) != body[k] for k in SourceDatum.model_fields
+        )):
             raise ValueError("A scientific input ID binds an immutable source and datum")
         pool[row.id] = body
         result.append(row.id)
@@ -586,12 +602,7 @@ def derived_helper_sources(service, names=()):
             # Reuse the original source or experiment receipt for observation-only helpers.
             derived.add(name)
             continue
-        if Path(name).suffix.lower() != ".json":
-            continue
         try:
-            path = service.work / name
-            if path.stat().st_size > 262144:
-                continue
             document = json.loads(source_text(service, name))
         except (OSError, ValueError, UnicodeError):
             continue
@@ -600,7 +611,8 @@ def derived_helper_sources(service, names=()):
             host_status = (
                 document.get("hypothesis") == manifest["hypothesis"]
                 and document.get("deadline") == manifest["deadline"]
-                and {"workflow", "experiments", "finalization", "resource_limits"} <= document.keys()
+                and {"workflow", "experiments", "finalization", "resource_limits"}
+                <= document.keys()
             )
             host_tree = (
                 document.get("goal") == manifest["hypothesis"]
@@ -653,7 +665,7 @@ def raw_inputs(service, store=None):
         target = observations if row["kind"] == "observation" else constraints
         target.append(
             {
-                k: row[k]
+                k: row.get(k)
                 for k in (
                     "id",
                     "quantity",
@@ -666,6 +678,11 @@ def raw_inputs(service, store=None):
                     "locator",
                     "source_sha256",
                     "authority",
+                    "semantic_status",
+                    "quote_literal_match",
+                    "source_excerpt",
+                    "source_excerpt_offset",
+                    "verification_note",
                 )
             }
         )
@@ -1047,7 +1064,7 @@ class FreeExplorationConfig(TasteModel):
     max_directions: int = Field(default=128, ge=2, le=10000)
     max_decompositions: int = Field(default=8, ge=1, le=128)
     max_depth: int = Field(default=6, ge=1, le=32)
-    initial_breadth: int = Field(default=2, ge=2, le=16)
+    initial_breadth: int = Field(default=1, ge=1, le=16)
     widening_constant: float = Field(default=2.0, ge=2, le=32, allow_inf_nan=False)
     widening_alpha: float = Field(default=0.5, gt=0, lt=1, allow_inf_nan=False)
     exploration_constant: float = Field(
@@ -1105,7 +1122,7 @@ class Decompose(TasteModel):
     main_proposition: Text | None = None
     operation: Literal["initial", "split", "merge", "reorganize", "supplement", "reprioritize"]
     rationale: Text
-    subproblems: Annotated[list[Subproblem], Field(min_length=2, max_length=128)]
+    subproblems: Annotated[list[Subproblem], Field(min_length=1, max_length=128)]
     target_observables: dict[Identifier, GoalObservable] = Field(
         default_factory=dict, max_length=12
     )
@@ -1130,7 +1147,7 @@ class ScientificAssessment(TasteModel):
 class EvidenceTransfer(TasteModel):
     source: Identifier
     target: Identifier
-    metric_map: Annotated[dict[Identifier, Identifier], Field(min_length=1, max_length=12)]
+    metric_map: Annotated[dict[str, str], Field(min_length=1)]
     rationale: Text
 
 

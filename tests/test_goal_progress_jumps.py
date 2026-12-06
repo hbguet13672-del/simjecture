@@ -15,6 +15,7 @@ def jump_study(tmp_path):
     s = ResearchService.create(
         tmp_path / "jump",
         "Identify the periodic transport mechanism",
+        workflow_policy="reviewed",
         completion_policy="explore",
         wall_seconds=360,
         execution_backend="process-cooperative",

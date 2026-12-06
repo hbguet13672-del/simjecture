@@ -1,0 +1,46 @@
+cwd /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+remaining 1943.978492975235
+workflow minimal
+handoff None
+report_requests [('report_5ce9baf45c64b55bb8df6843', 'resolved'), ('report_5cf1ca11c2f79505064e98fa', 'failed'), ('report_7ff25b24380f9651fb0e6b46', 'resolved'), ('report_87950606bffac508a5b52417', 'resolved'), ('report_db2bb4bbbaa636a465ccbfe5', 'resolved')]
+RESULTS.md True
+RETAINED_CORRECTIONS.md True
+retained_corrections.json True
+CORRECTION_CHANGELOG.json True
+audit_retained_corrections.py True
+fixed_voltage_findings.json True
+voltage_inputs/voltage_controls.json True
+energy_necessity.json True
+finite_gap_gate.json True
+constraint_control.json True
+shared_formula_control.json True
+post_voltage_decomposition.json True
+EXPERIMENT_INPUT_MAP.md True
+klir2026.txt True
+client # Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return s

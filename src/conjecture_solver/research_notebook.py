@@ -7,32 +7,31 @@ remain authoritative; the notebook records interpretation without promoting it t
 from __future__ import annotations
 
 import json
-import math
 import time
 from collections import Counter
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .evidence_paths import evidence_path_parts, evidence_value
-from .research_audit import strict_json
+from .evidence_paths import evidence_path_parts
+from .scientific_data import data_page, selection_preview
 
 
 def validate_measurements(metrics, outputs):
     """Validate output references before admitting a measurement-bearing program."""
-    if not isinstance(metrics, dict) or not 1 <= len(metrics) <= 12:
-        raise ValueError("Declare 1..12 named measurements")
+    if not isinstance(metrics, dict) or not metrics:
+        raise ValueError("Declare named measurements")
     for name, spec in metrics.items():
-        if not isinstance(name, str) or not name.strip() or len(name) > 160:
-            raise ValueError("A measurement needs a short descriptive name and unit if applicable")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("A measurement needs a descriptive name and unit if applicable")
         if not isinstance(spec, (tuple, list)) or len(spec) != 2:
-            raise ValueError("Declare each measurement as [output.json, JSON path]")
+            raise ValueError("Declare each measurement as [output filename, field selector]")
         output, path = spec
         if (
-            not isinstance(output, str) or output not in outputs or not output.endswith(".json")
+            not isinstance(output, str) or output not in outputs
             or not isinstance(path, str)
         ):
-            raise ValueError("Measurements must reference declared JSON outputs and field paths")
+            raise ValueError("Measurements must reference declared outputs and field selectors")
         evidence_path_parts(path)
 
 
@@ -56,6 +55,11 @@ def shorten(value, length=400):
 
 
 class NotebookService:
+    def exploration_map(self, nodes=None, **kwargs):
+        from .research_diagrams import exploration_map
+
+        return exploration_map(self, nodes, **kwargs)
+
     def note(self, statement, *, kind="observation", **kwargs):
         """Append a research note; corrections supersede rather than erase history."""
         from .research_service import fingerprint
@@ -137,13 +141,13 @@ class NotebookService:
             raise ValueError("Experiment plan must name a prior next_test note")
 
     def compare(self, experiments, metrics):
-        """Read scalar metrics from verified recorded JSON; never rank scientific truth."""
+        """Read selected data from verified recorded outputs; never rank scientific truth."""
         from .research_service import sha
 
-        if not 1 <= len(experiments) <= 32 or len(set(experiments)) != len(experiments):
-            raise ValueError("Compare 1..32 distinct experiments")
-        if not isinstance(metrics, dict) or not 1 <= len(metrics) <= 12:
-            raise ValueError("Provide 1..12 metric names mapped to [output, JSON path]")
+        if not experiments or len(set(experiments)) != len(experiments):
+            raise ValueError("Compare distinct experiments")
+        if not isinstance(metrics, dict) or not metrics:
+            raise ValueError("Provide metric names mapped to [output, field selector]")
         for name, spec in metrics.items():
             if not isinstance(name, str) or not isinstance(spec, (list, tuple)) or len(spec) != 2:
                 raise ValueError("Each metric must name [output, JSON path]")
@@ -154,7 +158,6 @@ class NotebookService:
             r = self._read("experiments", identifier)
             w = self.root / "experiments" / identifier / "workspace"
             values = {}
-            documents = {}
             for name, (output, path) in metrics.items():
                 cell = dict(value=None, status="unavailable", output=output, path=path)
                 if r["status"] != "succeeded":
@@ -172,28 +175,20 @@ class NotebookService:
                     ):
                         raise ValueError("Recorded artifact changed; comparison rejected")
                     cell["sha256"] = meta["sha256"]
-                    if artifact.suffix != ".json" or artifact.stat().st_size > 262144:
-                        cell["reason"] = "Record a compact JSON analysis of this artifact first"
-                    else:
-                        try:
-                            if output not in documents:
-                                documents[output] = strict_json(artifact.read_text())
-                            value = evidence_value(documents[output], path)
-                            if isinstance(value, float) and not math.isfinite(value):
-                                raise ValueError("Non-finite metric")
-                            if value is not None and not isinstance(value, (bool, int, float, str)):
-                                raise ValueError("Metric is not a scalar")
-                            if isinstance(value, str) and len(value) > 1000:
-                                raise ValueError("Metric text exceeds 1000 characters")
-                            cell.update(
-                                value=value, status="null" if value is None else "available"
-                            )
-                            if value is None:
-                                cell["reason"] = (
-                                    "Recorded null; do not treat as zero or falsification"
-                                )
-                        except (ValueError, KeyError, IndexError, TypeError, UnicodeError) as error:
-                            cell["reason"] = str(error)
+                    try:
+                        value, info, deferred_size = selection_preview(artifact, path)
+                        cell.update(value=value, decoding=info,
+                                    status="null" if value is None else "available")
+                        if value is None and deferred_size is None:
+                            cell["reason"] = "Recorded null; do not treat as zero or falsification"
+                        if deferred_size is not None:
+                            cell.update(value=None, status="available", value_reference=dict(
+                                experiment=identifier, output=output, selector=path,
+                                reader="lab.read_data", at_least_bytes=deferred_size,
+                            ), reason="Selected data available through paged read_data")
+                    except (ValueError, KeyError, IndexError, TypeError, UnicodeError,
+                            ImportError, OSError) as error:
+                        cell["reason"] = str(error)
                 values[name] = cell
             rows.append(
                 dict(
@@ -208,6 +203,25 @@ class NotebookService:
                 )
             )
         return dict(rows=rows, authority="Recorded values; not a scientific adjudication")
+
+    def read_data(self, experiment, output, selector="", *, offset=0, max_bytes=16384,
+                  format=None, encoding=None, dtype=None, shape=None, member=None):
+        """Read verified data on demand, including arrays and explicit raw representations."""
+        from .research_service import sha
+
+        receipt = self._read("experiments", experiment)
+        workspace = self.root / "experiments" / experiment / "workspace"
+        if output not in receipt["outputs"] or output not in receipt.get("artifacts", {}):
+            raise ValueError("Not a recorded declared output")
+        path = workspace / output
+        digest = receipt["artifacts"][output]["sha256"]
+        if (path.is_symlink() or not path.is_file()
+                or not path.resolve().is_relative_to(workspace.resolve()) or sha(path) != digest):
+            raise ValueError("Recorded artifact changed; reading rejected")
+        return dict(data_page(path, selector, offset=offset, max_bytes=max_bytes,
+                              format=format, encoding=encoding, dtype=dtype, shape=shape,
+                              member=member),
+                    experiment=experiment, output=output, sha256=digest)
 
     def direction_plans(self):
         """Read immutable selected directions without triggering a checkpoint or a new plan."""
@@ -301,17 +315,14 @@ class NotebookService:
                     kind="observation", statement="Inspected fields from a recorded output.",
                     experiments=[experiment], claim=receipt.get("commitment") or "root",
                 ).model_dump(mode="json")
-                self._save_note(dict(note, measured_fields=additional,
-                                     evidence_bindings={experiment: fingerprint(receipt["binding"])}))
+                self._save_note(dict(
+                    note, measured_fields=additional,
+                    evidence_bindings={experiment: fingerprint(receipt["binding"])},
+                ))
         return result
 
     def measurement_cells(self, experiment, fields):
-        items = list(fields.items())
-        cells = {}
-        for start in range(0, len(items), 12):
-            block = dict(items[start:start + 12])
-            cells.update(self.compare([experiment], block)["rows"][0]["metrics"])
-        return cells
+        return self.compare([experiment], fields)["rows"][0]["metrics"] if fields else {}
 
     def recorded_measurements(self, *, limit=None, numeric_only=False):
         """Re-read hashed output fields with their operational definitions and provenance."""
@@ -334,7 +345,8 @@ class NotebookService:
                 row = dict(
                     id=receipt["id"], execution=receipt["status"],
                     stage=receipt.get("stage", "evidence"),
-                    parent_experiment=receipt.get("parent_experiment"), purpose=receipt.get("purpose"),
+                    parent_experiment=receipt.get("parent_experiment"),
+                    purpose=receipt.get("purpose"),
                     source_hash=receipt["binding"]["inputs"][receipt["binding"]["source"]],
                     runtime_hash=receipt["binding"].get("runtime_sha256"),
                     metrics=self.measurement_cells(receipt["id"], fields),

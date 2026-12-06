@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_ad9a8079eca14925b0ac696ff41169a6", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nimport shutil\nfrom pathlib import Path\nfor ident in ['exp_f402cacde1e9e0b97439e4c2','exp_3dbd0cf66e1151152a43014c']:\n p=Path('boundary_inputs')/ident;p.mkdir(parents=True,exist_ok=True)\n for n in ['diagnostic_result.json','particle_work.json','pilot_raw.tar.gz']:shutil.copy2(Path('../experiments')/ident/'workspace'/n,p/n)\nPY", "timeout_seconds": 30}

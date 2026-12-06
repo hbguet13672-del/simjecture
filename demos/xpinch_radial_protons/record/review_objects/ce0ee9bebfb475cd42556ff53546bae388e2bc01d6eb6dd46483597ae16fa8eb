@@ -1,0 +1,238 @@
+Exit code: 0
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+status_before_scope_review.json
+initial_audit_v2_plan.json
+review_linked_status.json
+audit_loaded_ledger.py
+FIELD_SOURCE_RESULTS.md
+sampling_audit.json
+after_audit_tool_error_status.json
+transport_pair_audit.json
+orbit_pz_audit.py
+bridge_replan_ack.json
+audit_start_status.json
+current_global_review.json
+TRANSPORT_PLAN.md
+definition_inputs/initial_energy_audit_v2.json
+bridge_current_tree.json
+FIELD_SOURCE_PLAN.md
+audit_transport_cases.py
+loaded_ledger_audit.json
+audit_transport.py
+INPUT_SOURCES.json
+initial_audit_selected.json
+initial_audit_direction.json
+transport_review_continuation_status.json
+audit_particle_sampling.py
+transport_radial_audit.json
+transport_axial_audit.json
+audit_transport_batch.py
+initial_audit_proposed.json
+transport_baseline_audit.json
+resume_after_initial_audit.json
+WINDOW_PLAN.md
+audit_initial_energy.py
+EXPERIMENT_INPUT_MAP.md
+audit_initial_energy_v2.py
+audit_batch_receipt.json
+global_bridge_plan.json
+audit_axial_events.py
+scope_review_plan.json
+AXIAL_FINDINGS.md
+  recent transport errors. Ask the director for registration_tuning when a measured
+  slow probe needs more time; do not repeat unchanged timed-out calls. Identity changes
+  or rejected requests require repair, not a longer timeout. Report reserve is protected.
+- Keep raw arrays in outputs, with a compact result.json; optionally specify
+  review_documents=['result.json']. Reviewers see compact documents and raw file hashes,
+  not binary contents. Under the remote policy, explicitly fetch those compact documents
+  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+  Use strict JSON (null plus an explicit reason for undefined values),
+  numeric arrays rather than pickle/object arrays, and periodic on-disk checkpoints.
+- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+  save compact PNG figures as declared outputs: key field slices with coordinates/units,
+  time histories and conservation/error controls, plus matched comparisons when available.
+  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+  Use common color scales for comparable fields, explicit times and slice locations;
+  generate an animation only when enough real snapshots were saved. Exploratory/failed
+  results can be plotted with their actual status. Link decisive figures in RESULTS.md.
+  The host collects recorded images and bounded array previews in ../VISUALIZATIONS.md.
+  Generic index-coordinate previews do not replace physically labeled scientific plots.
+  Keep large resident arrays on their worker; collect compact figures as declared outputs.
+- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+For an independently testable new claim under a proposed direction, first freeze the
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+successor or pivot. Replan on a contested change of scientific direction with the Director.
+When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
+result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
+Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+the schema describes an optional theory_candidate with scope, discriminatory predictions,
+falsifiers and evidence references. Never self-certify novelty or scientific truth.
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+# 实验约束与模型输入映射
+
+来源：Klir 等，PRL 136, 145101 (2026)，DOI 10.1103/qdgp-tydj。原文与哈希见 INPUT_SOURCES.json；下列行号指 klir2026.txt。
+
+|量|原文约束|现有模型|可转移范围|
+|---|---|---|---|
+|材料和初始库存|30 μm CH2，7 μg/cm（389–390行）|完全电离高斯CH2，ne=10^24 m^-3，a=150 μm|仅条件化膨胀后局部状态；尚未建立与实测库存和周边等离子体的映射|
+|发射时电流|Rogowski 260±10 kA，阴影反演240±30 kA（260–263行）|初始260 kA、电子漂移电流及对应环向B|初始幅值吻合不建立后续驱动电路|
+|间隙和电极|锥角60°、轴孔1 mm；间隙1.5–3.3 mm（94–98行），MAIZE可重复MeV范围2.1–2.8 mm（139–144行）|2.5 mm长笛卡尔域；给定场轨道用平面吸收端面，PIC对比全吸收与轴向周期|均未复现锥形导体、返回电流和轴孔；周期为端面耗尽敏感性代理|
+|局域电势|3 MV是基于能量与电流中断的推测（366–384行）|轨道代理外加3 MV；PIC初始E=0|不得把外加电压当作实测或自生成电压；反向相对极性未被实验验证|
+|终态质子|最高3.3 MeV，径向探测（139–144行、405–426行）|轨道r=5 mm首次逃逸，角60–120°；PIC短窗电功|逃逸代理尚未映射至探测器接受度及外部传播|
+|源与时间|>3 MeV虚源直径210 μm、高270 μm；脉宽上界<1 ns（264–278行）|初始柱半径及到达边界时间|不是等价观测量；不能据此声称源时空尺度复现|
+
+## 不可放宽的数值与解释限制
+
+密度、温度、电离度及平衡状态均为条件输入。初态并非平衡。细化控制保留物理常数、初态密度、CH2配比和Maxwell方程。粗网格电子惯性长度/dx=0.17005、Debye长度/dx=0.00237886；二倍细化仍不能解析Debye尺度。
+
+完整能量账本为末态场与粒子能 + 吸收粒子动能 + 累计净Poynting流出 − 初态场与粒子能。逐面场通量与粒子吸收量分开核查。相消的周期面通量不表示无局域能流，也不建立实验边界。归因还须以残差相对于被归因质子能量增量衡量。
+
+## 审查和下一项实验的追溯
+
+9B建议39f6d0f877464fa89615ccac36d28c09按revise保留上述账本与归因要求。既有周期4 ps回执exp_3dbd0cf66e1151152a43014c及边界比较exp_fa2a97257012090ddaf3cad5已触发边界敏感分配出口，不重跑同配置。
+
+当前首次后继实验exp_eb13a686e6136938ba7fd760：xpinch_boundary.py --dt-fs 2 --steps 2000 --refine 2；boundary_hooks.py；64×64×160，目标物理终时0.004 ns。它对应xpinch_boundary_gate的spatial步骤，是空间与采样联合细化，不是二者独立收敛。原执行plan为note_2a89c6178d9387befec7fda2，补充追溯note_b8cb2c559487ab68bdb563ac。
+
+粗细网格不匹配粒子身份。compare_spatial.py使用加权电功统计和完整账本，分别报告绝对残差、质子总增能及二者比例。若残差或分量变化阻断供能判别，则先比较具体数值修复、声明物理范围的降维模型和竞争场源代理，再选择能改变下一项机制决策的最小完整周期。时间步配对一致不替代这一门控。
+=== PDF page 1 ===
+             
+PAPER • OPEN ACCESS
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+To cite this article: D Klir et al 2018 New J. Phys. 20 053064
+ 
+View the article online for updates and enhancements.
+ 
+This content was downloaded from IP address 115.154.14.136 on 05/12/2026 at 08:27
+
+=== PDF page 2 ===
+New J. Phys.20 (2018) 053064 https://doi.org/10.1088/1367-2630/aac545
+PAPER
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+D Klir1,7 , A V Shishlov2,3, V A Kokshenev2, P Kubes1 , K Rezac1, R K Cherdizov2, J Cikhardt1,
+B Cikhardtova1, G N Dudkin3, F I Fursov2, T Hyhlik4, J Kaufman5, B M Kovalchuk2,3, J Krasa5, J Kravarik1,
+N E Kurmaev2, A Yu Labetsky2, V Munzar1, H Orcikova6, V N Padalko3, N A Ratakhin2,3, O Sila1, J Stodulka4,
+K Turek6, V A Varlachev3 and R Wagner6
+1 Czech Technical University in Prague, Faculty of Electrical Engineering, 16627 Prague 6, Czechia
+2 Institute of High Current Electronics SB RAS, Tomsk, 634055, Russia
+3 National Research Tomsk Polytechnic University, Tomsk, 634050, Russia
+4 Czech Technical University in Prague, Faculty of Mechanical Engineering, 16627 Prague 6, Czechia
+5 Institute of Physics, Academy of Sciences of Czech Republic, 18221 Prague 8, Czechia
+6 Nuclear Physics Institute, Academy of Sciences of Czech Republic, 18086 Prague, Czechia
+7 Author to whom any correspondence should be addressed.
+E-mail: daniel.klir@fel.cvut.cz
+Keywords: z-pinch, fast ions, diode, ion diagnostics, current disruption
+Supplementary material for this article is availableonline
+Abstract
+Acceleration of high energy ions was observed in z-pinches and dense plasma foci as early as the 1950s.
+Even though many theories have been suggested, the ion acceleration mechanism remains a source of
+controversy. Recently, the experiments on the GIT-12 generator demonstrated acceleration of ions up
+to 30 MeV from a deuterium gas-puff z-pinch. High deuteron energies enable us to obtain unique
+information about spatial, spectral and temporal properties of accelerated ions. In particular, the off-
+axis ion emission from concentric circles of a∼1 cm diameter and the radial lines in an ion beam
+proﬁle are germane for the discussion of acceleration mechanisms. The acceleration of 30 MeV
+deuterons can be explained by the fast increase of an impedance with a sub-nanoseconde-folding
+time. The high(>10 Ω) impedance is attributed to a space-charge limitedﬂow after the effective
+ejection of plasmas fromm=0 constrictions. Detailed knowledge of the ion acceleration mechanism
+is used with a neutron-producing catcher to increase neutron yields above 1013 at a currentof2.7 MA.
+1. Introduction
+The study of ion acceleration in z-pinches commenced with the beginning of the controlled thermonuclear
+fusion research and was closely related to the study of neutron production mechanisms[1, 2]. Already in 1952,
+compressional z-pinches produced signiﬁcant neutron yields from the nuclear fusion of two deuterons. Atﬁrst,
+it was assumed that deuterons were accelerated to fusion energies by multiple elastic collisions in high-
+temperature plasmas. However, in 1956 at Harwell, Kurchatov pointed out that‘acceleration of ions in the
+longitudinal electric ﬁeld is possibly the explanation for the appearance of neutrons’ and that ‘some types of
+instabilityK may play an important role in accelerating particles’ [3]. In a typical compressional z-pinch,
+deuterons were accelerated up to 200 keV energies and produced 108 beam-target neutrons at a 150 kA
+current [1].
+Since the 1960s, fast ions have been extensively studied in dense plasma foci(DPFs) [4, 5]. It was shown that,
+even though more than one acceleration mechanism might play a role, the principal acceleration occurs at the
+time of m=0 instabilities [6]. During the past 60 years, a lot of hypotheses were proposed to explain physical
+processes connected withm=0 instabilities. However, the exact acceleration mechanism has remained the
+source of controversy[6–8]. Recently, state-of-the-art numerical codes have opened up new possibilities to solve
+this very old problem in plasma physics. The dynamics of deuterium gas-puff z-pinches and DPFs was simulated
+by the fully kinetic particle-in-cell LSP code[9–12] as well as by 3D-MHD GORGON code[13]. Most of these
+OPEN ACCESS
+RECEIVED
+19 December 2017
+REVISED
+17 April 2018
+ACCEPTED FOR PUBLICATION
+16 May 2018
+PUBLISHED
+31 May 2018
+Original content from this
+work may be used under
+the terms of theCreative
+Commons Attribution 3.0
+licence.
+Any further distribution of
+this work must maintain
+attribution to the
+author(s) and the title of
+the work, journal citation
+and DOI.
+© 2018 The Author(s). Published by IOP Publishing Ltd on behalf of Deutsche Physikalische Gesellschaft
+
+=== PDF page 3 ===
+simulations attempted to explain a high DD neutron yield of 4×1013 in a deuterium gas-puff on the Z machine
+[14, 15]. In our opinion, it would be useful to have more experimental data to validate numerical codes with
+respect to ion acceleration. For this purpose, we have carried out deuterium gas-puff experiments on the GIT-12
+generator at ∼3 MA current and∼μs rise time. In our previous experiments, the emphasis was put on neutron
+production [16, 17]. On the one hand, neutrons carry the information about accelerated ions[18]. On the other
+hand, neutron production is inﬂuenced also by target deuterons. Therefore, our recent experiments have been
+focused on direct diagnostics of fast ions on GIT-12. GIT-12 is unique in the use of a novel z-pinch conﬁguration
+[19] that is able to accelerate deuterons to an unprecedented energy exceeding 30 MeV. This isﬁfty times the ion
+energy provided by the GIT-12 driving voltage. An advantage of higher energies is smaller inﬂuence of a given
+magnetic ﬁeld on ion trajectories. Another advantage is that multi-MeV deuterons can be analyzed by many
+techniques, including several novel(to z-pinches) diagnostic methods.
+In this paper, we present angular, spatial, spectral and temporal characteristics of ion emission from the
+deuterium gas-puff z-pinch. An important result for the discussion of ion acceleration mechanism is the off-axis
+emission of >20 MeV deuterons from concentric circles of a large diameter. The acceleration of>20 MeV
+deuterons is explained by the increase of the z-pinch impedance with a sub-nanoseconde-folding time. The high
+impedance and the generation of>GV m−1 electric ﬁelds could result from a breakdown of quasi-neutrality and
+a gap formation after the ejection of plasmas fromm=0 constrictions.
+The paper is organized as follows: section2 describes the z-pinch load used in our experiment on GIT-12.
+Section 3 presents the experimental data on the ion emission. Section4 discusses the experimental results and
+provides some conclusions on the ion acceleration mechanism. Section5 describes how our better knowledge of
+the ion acceleration mechanism was used to increase neutron yields above 1013. Finally, section6 summarizes
+the most important points of this paper.
+2. Hybrid deuterium gas-puff on GIT-12
+Our z-pinch experiments on the GIT-12 generator are carried out with a hybrid deuterium gas-puff[17]. In this
+conﬁguration, an inner 8 cm diameter annular deuterium gas-puff is surrounded by an outer hollow cylindrical
+
+Full console and rotated archives: tool_logs/4e352f7e91bd4dc18aa94645455f1f0c/

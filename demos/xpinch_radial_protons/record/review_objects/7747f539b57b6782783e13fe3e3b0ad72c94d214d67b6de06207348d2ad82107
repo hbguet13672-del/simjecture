@@ -1,0 +1,52 @@
+Exit code: 0
+13:call lab.review with its experiment ID and your argument, then end the turn.
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+202:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+282:- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+326:statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+import json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+b=json.loads(Path('electrode_analysis_inputs/electrode_budget.json').read_text());c=json.loads(Path('electrode_analysis_inputs/electrode_control.json').read_text())
+r=b['reference'];sens=max(b['cases'],key=lambda x:abs(x['voltage_ratio']-1))
+out={k:b[k] for k in ['max_geometry_shift','mesh_relative']}
+out.update(reference_voltage_ratio=r['voltage_ratio'],reference_charge_nc=r['required_charge_nc'],sensitive_charge_nc=sens['required_charge_nc'],sensitive_name=sens['name'],control_relative=c['control_relative'],control_mesh_relative=c['mesh_relative'],boundary_rms_max=max(x['boundary_relative_rms'] for x in b['cases']),boundary_max=max(x['boundary_relative_max'] for x in b['cases']),complete_solver_wall_s=b['elapsed_s']+c['elapsed_s'],source_experiments=['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57'],qualification='Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.',review_basis='03e752a12c2440dab83c037521612c98 revise',decision='Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification.')
+Path('electrode_summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+fig,axs=plt.subplots(2,2,figsize=(10,7),constrained_layout=True)
+ax=axs[0,0]
+for sign in [-1,1]:
+ g=r['geometry']; ax.plot(np.array(g['r_mm'])[np.array(g['z_mm'])*sign>0],np.array(g['z_mm'])[np.array(g['z_mm'])*sign>0],color='black')
+t=np.linspace(0,2*np.pi,200);ax.plot(.105*np.cos(t),.105*np.sin(t),label='R=105 um source');ax.set(xlabel='r (mm)',ylabel='z from gap centre (mm)',title='Grounded thin cone surfaces; gap 2.5 mm',xlim=(-.2,2),ylim=(-4,4));ax.legend(fontsize=7)
+ax=axs[0,1];ax.barh([x['name'] for x in b['cases']],[100*(1-x['voltage_ratio']) for x in b['cases']]);ax.axvline(10,color='red',ls='--');ax.set(xlabel='Reduction in mean surface potential (%)',title='Fixed charge; isolated sphere reference')
+ax=axs[1,0]
+for x in [r,sens]:ax.plot(x['surface_theta_deg'],x['surface_voltage_ratio'],label=x['name'])
+ax.set(xlabel='Source polar angle to +z (deg)',ylabel='Potential / isolated sphere potential',title='Sphere surface; static conditional solution');ax.legend()
+ax=axs[1,1]
+for mult in [10,30,100]:
+ cc=[x for x in c['cases'] if x['radius_over_height']==mult];ax.loglog([x['n'] for x in cc],[x['relative_error'] for x in cc],'o-',label=f'disk radius / height = {mult}')
+ax.axhline(.01,color='red',ls='--');ax.set(xlabel='Panels per conductor',ylabel='Relative image-potential error',title='Separate receipt: grounded-plane image control');ax.legend(fontsize=7)
+fig.suptitle('EXPLORATION | exp_f746809 / exp_01bb0dc\nElectrostatic snapshot, no time evolution; integration warnings retained')
+fig.savefig('electrode_comparison.png',dpi=150);plt.close(fig)
+print(json.dumps(out,ensure_ascii=False))
+{"id": "director_934af5e0efc08af9f5fe07c3", "decision": "continue", "next_action": "在下一自然交接回应pending_replan，记录matched_electron_transport的退出、未完成控制及重启条件。先用既有数据修复配对审计的字段与来源绑定，保留径向运行失败状态、实际错误和已覆盖物理时间。随后落实原定3000秒完整桥接周期：交付论文约束到电极、相对极性、回流、密度和供能输入的可追溯映射，逐项区分测量、推断和条件假设；比较有限间隙加载检验、具体缺陷修复和来源约束比较，执行最能改变下一机制决策的可负担方案。已退出方向若需新增实验，先登记证据关联的后继检验或满足重启条件，勿直接重复旧分配。数值检验须预先固定所覆盖过程、物理窗口、竞争预测、独立控制和误差相对响应差的门槛；启动成功或短窗稳定不足以完成桥接。没有具体缺陷依据时不启动盲目源码修补。若缺测输入阻断全系统推断，评估仍能区分存活解释的受控代理或来源比较，记录可改变决策的结果与重启条件。按operator steering对既有数据做lab.analyze后处理，登记带完整科学图注的紧凑PNG并嵌入RESULTS.md，保留plan或parent_experiment关联。所有数值工作须在1796474937.5416996前结束，保留900秒报告余量；规划额度不作为求解器终止计时器。"}
+{"id": "director_8c94b99ad25faf189585e97e", "decision": "replan", "next_action": "在下一自然交接确认本次replan，记录matched_electron_transport退出理由、未完成空间控制及重启条件。先从已有输出修复配对审计的字段/路径绑定，保留径向失败状态并记录实际错误、完成物理时间和可用数据范围；不为此自动重跑求解器。对xpinch_em提交并执行一个有限间隙桥接周期：以已有论文和来源记录列出电极、相对极性、回流、密度及供能的测量约束与明确假设，比较有限间隙加载检验、针对已定位缺陷的数值修复、以及来源约束比较，选择能改变下一机制实验的最高价值检验。首个桥接周期按3000秒完整成本规划，包含解释和独立审查；这是规划额度，不是求解器终止计时器。若执行数值检验，事前固定其局部问题、物理窗口、配对预测、独立控制、完整能量误差相对于响应差的门槛和退出条件；窗口须覆盖被检验过程，不能以启动成功或短窗稳定替代。只有具体缺陷、修复依据和可负担验证支持时才开发私有求解器分支，保存参考安装、源码/构建身份并使用新能力名。桥接后只有完整判别周期仍能在compute_deadline内完成才扩展；若缺测输入或未定位数值误差阻断，则交付明确阻断项及重启条件，并选择仍可改变决策的来源比较。继续用lab.analyze处理已有数据，核验已登记PNG的坐标、单位、时间、切面、来源和探索/失败状态，在RESULTS.md嵌入关键图，保留plan或parent_experiment关联。所有数值工作须在1796474937.5416996前结束，保护900秒报告余量。"}
+{"id": "director_dfaf15883cca1de426e18693", "decision": "continue", "next_action": "在自然交接时，先绑定exp_3aea2456b564c149df5c7ccb的实际错误、已完成物理时间及替代作业的输入/实现差异；若没有差异，说明重试的具体恢复依据。保持当前作业运行，同时以lab.analyze处理已有数据，登记紧凑PNG并在RESULTS.md嵌入关键场切面、真实可用轨迹、净电荷与分量功时序、完整残差和有效对照；注明坐标、单位、时间、切面、来源、样本范围及探索/失败状态，保留plan或parent_experiment关联，不为出图重跑求解器。完成已登记轴向干预后，核对逐粒子供能匹配、独立功误差、配对完整残差及响应差。细网格提交前明确其可改变的判断；若粗网格已显示无法满足既定门槛，先记录对控制计划的修改理由和具体未识别出口，不能把未完成控制写成已通过。保留供能差<1e-10、功L1<5%、配对完整残差绝对值之和小于氢增能差绝对值20%及空间响应门槛；不扣真空残差。按344.60秒/12 ps更新预测，两细轨合计约5514秒仅为未验证估计。配对及必要控制完成后，比较可行的电荷补充、定向流/回流干预与有明确输入决策目标的来源核对，选择最高价值下一试验。数值工作须在1796474937.5416996前结束，保护900秒报告余量。"}
+remaining 15080.864495515823
+
+Full console and rotated archives: tool_logs/c751496042a6453f8b0938b7a370ef83/

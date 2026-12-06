@@ -1,0 +1,136 @@
+{
+  "id": "exp_990cdf121174b3599543b59e",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796480433.6241925,
+  "timeout": 5387.091638803482,
+  "requested_timeout": 30,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "verify_shared_formulas.py",
+    "args": [],
+    "inputs": {
+      "verify_shared_formulas.py": "0f588a53b458e0a002efd715196210f056249e435a686e39af8de04fb4d4c534",
+      "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "shared_formula_control.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "expanded_formula_mismatches_count": [
+      "shared_formula_control.json",
+      "expanded_formula_mismatches"
+    ],
+    "max_cache_difference_ns": [
+      "shared_formula_control.json",
+      "max_cache_difference_ns"
+    ],
+    "discriminating_constraint": [
+      "shared_formula_control.json",
+      "discriminating_constraint"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "research_direction": "recovered_data_audit",
+  "pid": 696238,
+  "worker_identity": {
+    "pid": 696238,
+    "starttime": "38090662",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_990cdf121174b3599543b59e"
+    ],
+    "launched_at": "2026-12-05T14:20:33.966335+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796480433.9664702,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"expanded_formula_mismatches\": 0, \"max_cache_difference_ns\": 0.0, \"planning_exit\": \"blocked\"}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 343597,
+    "retained_workspace_bytes": 174789,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.30452607898041606,
+    "workspace_bytes": 174789,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "constraint_control.json": {
+      "sha256": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+      "bytes": 33617
+    },
+    "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": {
+      "sha256": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "bytes": 118524
+    },
+    "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": {
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "bytes": 13657
+    },
+    "shared_formula_control.json": {
+      "sha256": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+      "bytes": 5981
+    },
+    "verify_shared_formulas.py": {
+      "sha256": "0f588a53b458e0a002efd715196210f056249e435a686e39af8de04fb4d4c534",
+      "bytes": 3010
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796480434.2899582
+}

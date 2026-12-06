@@ -1,0 +1,284 @@
+10:Ion acceleration in Z-pinch plasmas is traditionally linked to the axial direction of current. Here, we report
+12:3 MeV are observed in a hybrid X pinch with a 30 μm polyethylene fiber at a 400 kA peak current. The low-
+14:acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration
+28:in a Z pinch—a cylindrical current-carrying plasma column,
+41:possible candidate for concentrating electric current in time
+53:currents. During this research, we unexpectedly observed
+63:a 400 kA peak current, we independently observe protons
+68:perpendicular to the fiber axis. The measured current and
+105:ion-beam profile detector, and an ion deflectometry
+108:the return-current post [see Fig. 1(a)]. The ion diagnostics
+133:Fig. 3, which displays the waveforms of the current, soft
+135:emission, the current reaches 250 kA, i.e., more than half
+200:240-4 -2
+209:240-4 -2
+211:240-4 -2
+213:240-4 -2
+215:240-4 -2
+217:240-4 -2
+219:240-4 -2
+221:240-4 -2
+224:FIG. 2. Data from MAIZE shot no. 3369 with a 30 μmC H 2 fiber. (a) Visible and (b) XUV images of low-mass hybrid X-pinch
+245:deflectometry detector. The fastest protons penetrated
+252:Figure 4(b) displays the shadow of the deflectometry
+256:Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+261:current of 240 /C6 30 kA, which matches the current of
+266:Considering the 26∶69 magnification [see Fig. 1(a)], the
+273:Fig. 4(c) corresponds to a rapid current variation of
+275:proton) emission, this rapid current variation occurs within
+279:energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+302:300
+305:FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+307:3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+342:FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+343:fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+360:Discussion—Ion acceleration in current-carrying plasma
+370:rapid disruption of the conduction current, likely on a
+375:current dip is only a response to rapid changes within the X
+377:the impedance Z causing the current drop and driving the
+381:with the gap formation seen in Fig. 2. This observation
+382:suggests that the current disruption could be caused by the
+383:transition from a collisional current in unstable plasmas to a
+384:beam current in a collisionless gap [16]. Additionally, the
+396:explosions during the current rise allow gaps to be formed
+398:high currents even on MAIZE with a 200 ns rise time.
+412:300 kA current flows uniformly within a 30 μm radius, and
+413:the entire A-K gap is used to deflect protons —i.e., they are
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+419:opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+425:be explained by current disruption, provided a disrupted
+426:current has a significant radial component jr generating a
+428:flares before the disruption in Fig. 2(b)]. Alternatively, the
+445:for radial radiography, even at modest currents. To test this
+446:capability, one return-current rod was replaced with an
+447:exploding wire test object to be imaged (see Fig. 1) [41].
+471:are deflected by v × Blocal with the x component vzBlocal;y.
+474:the objects being imaged (cf. Fig. 1). From the flare angles
+477:currents of 3 kA at the dense core, 28 kA at the edge of the
+483:pinch in the return-current post and the object of study in
+495:produced using 30 μmC H 2 fibers at peak currents of
+591:MAIZE shot no. 3369. A 20 μm Al foil is used to absorb protons
+620:Controlled Fusion 53, 093001 (2011) .
+628:to 60 MeV via disruption of a current-carrying plasma
+631:Samokhin, and I. Ulshmid, Wire X-pinch in a high-current
+674:driven ion deflectometry measurements using MeV fusion-
+739:proton deflectometry, Appl. Phys. Lett. 105, 224103 (2014).
+749:Z-pinches via multi-MeV proton deflectometry, IEEE Trans.
+754:Effects of a preembedded axial magnetic field on the current
+760:Observation of fast current redistribution in an imploding
+60402980 nTOF-UM-2024-Oct.xls 78848
+60402971 delays-UM-2024-Oct_V2.xlsx 13657
+60403004 03369-output_nTOF_B2.csv 208555
+60402977 03369-output_FCC.csv 189991
+60402968 3366and3369-table-UM-2024-November-Xpinch.xlsx 15565
+60402974 03369-output_dIdt.csv 194842
+60403007 03369_000_001_Anode_Rog_1.txt 191757
+60403040 03369_001_001_Anode_Rog_1.txt 53585
+60403046 shot.notes 4
+60403043 03369_001_003_FC_Mon.txt 58009
+60403037 03369_002_001_Anode_Rog_3.txt 190356
+60403052 shot.cameras 165
+60403055 shot.triggers 408
+60403058 shot.scopes 2703
+60403061 03369_001_002_Bdot.txt 48520
+60403064 shot.path 52
+60403034 scopes.txt 1644
+60403049 shot.supplies 418
+60402983 03369-output_MCP.csv 189521
+60402986 03369-output_nTOF_A1.csv 189588
+60403073 shot.math 8
+60403070 3526.csv 828343
+60403106 03369_001_004_XUV_Mon.txt 51147
+60403001 03369_000_004_XUV_Mon.txt 186175
+60403067 03369-output_nTOF_B1.csv 206805
+60403076 03369_002_002_pcd_A.txt 184479
+60402998 03369_000_002_Bdot.txt 187950
+60403112 03369_002_001_Anode_Rog_2.txt 51800
+60403115 03369_002_003_NTOFB1.txt 59984
+60403109 03369_002_002_NTOFA.txt 58625
+60403118 03369_002_004_NTOFB2.txt 55151
+60403121 03369_003_001_Anode_Rog_3.txt 53683
+60402995 03369-output_PCD_B.csv 195107
+60403124 03369_003_003_pcd_B.txt 51562
+60403127 03369_003_004_pcd_C.txt 56541
+60403130 03369_003_002_pcd_A.txt 51070
+60402992 03369-output_PCD_A.csv 191908
+60403136 BE_3369.Asc 1221
+60402989 03369-output_nTOF_A2.csv 183608
+60403031 03369_002_004_pcd_C.txt 193088
+60403139 BE_3369.Mcs 2304
+60403133 shot.data 960803
+60403028 03369_001_003_NTOFB1.txt 186848
+60403025 03369_002_003_pcd_B.txt 189131
+60403157 Sequence  54   (UHSi241HS0125) _005.jpg 199230
+60403142 M1 69_CR39_(1hod-NaOH-6M-80deg).jpg 1939803
+60403148 W 69_CR39_(3hod-NaOH-6M-80deg).jpg 1990206
+60403166 Sequence  54   (UHSi241HS0125) _002.jpg 186766
+60403163 Sequence  54   (UHSi241HS0125) _003.jpg 197510
+60403160 Sequence  54   (UHSi241HS0125) _004.jpg 198535
+60403022 03369_001_004_NTOFB2.txt 195894
+60403178 Sequence  54   (UHSi241HS0125) _010.jpg 187738
+60403181 Sequence  54   (UHSi241HS0125) _008.jpg 193347
+60403154 DSC02345.JPG 2568202
+60403172 Sequence  54   (UHSi241HS0125) _001.jpg 180961
+60403019 03369_000_003_FC_Mon.txt 188813
+60403184 Sequence  54   (UHSi241HS0125) _009.jpg 191260
+60403175 DSC02346.JPG 2809749
+60403169 DSC02317.JPG 3873182
+60403145 3369-time-data.csv 3969123
+60403187 DSC02316.JPG 3565891
+60403151 DSC02314.JPG 4093500
+60403208 Sequence  54   (UHSi241HS0125) _011.jpg 188103
+60403202 DSC02261.JPG 3980333
+60403193 Sequence  54   (UHSi241HS0125) _006.jpg 196325
+60403190 Sequence  54   (UHSi241HS0125) _007.jpg 191605
+60403016 03369_001_001_Anode_Rog_2.txt 189305
+60403241 03366-output_nTOF_B2.csv 205488
+60403244 03366-output_PCD_C.csv 196336
+60403247 03366_000_001_Anode_Rog_1.txt 192086
+60403250 03366-output_PCD_A.csv 188457
+60403253 03366_000_003_FC_Mon.txt 189219
+60403256 03366-output_nTOF_B1.csv 200707
+60403211 DSC02303.JPG 3689787
+60403259 03366_001_002_NTOFA.txt 198475
+60403196 DSC02315.JPG 3861327
+60403199 DSC02309.JPG 3988722
+60403214 DSC02304.JPG 4173014
+60403238 03366-output_nTOF_A1.csv 200532
+60403205 DSC02308.JPG 3963570
+60403265 03366-output_nTOF_A2.csv 193055
+60403235 Sequence  54   (UHSi241HS0125) _012.jpg 186938
+60403013 03369_001_002_NTOFA.txt 198804
+60403220 03366-output_dIdt.csv 195234
+60403223 03366-output_FCC.csv 190250
+60403229 03366-output_MCP.csv 189671
+60403232 03366-output_PCD_B.csv 194256
+60403289 shot.supplies 418
+60403286 03366_000_004_XUV_Mon.txt 186177
+60403283 03366_001_004_NTOFB2.txt 197854
+60403280 03366_002_004_pcd_C.txt 193239
+60403277 03366_002_003_pcd_B.txt 189031
+60403274 03366_001_001_Anode_Rog_2.txt 189697
+60403271 03366_000_002_Bdot.txt 188203
+60403268 03366_002_001_Anode_Rog_3.txt 190796
+60403010 03369-output_PCD_C.csv 198865
+60403307 shot.notes 4
+60403262 03366_001_003_NTOFB1.txt 187043
+60403304 shot.path 52
+60403301 03366_001_001_Anode_Rog_1.txt 53669
+60403298 scopes.txt 1644
+60403295 shot.math 8
+60403292 03366_002_002_pcd_A.txt 184290
+60403337 03366_001_003_FC_Mon.txt 58668
+60403343 03366_002_002_NTOFA.txt 58330
+60403349 03366_002_004_NTOFB2.txt 60551
+60403352 03366_003_001_Anode_Rog_3.txt 54007
+60403226 DSC02307.JPG 3756005
+60403217 DSC02305.JPG 4188098
+60403331 03366_002_001_Anode_Rog_2.txt 52125
+60403325 shot.scopes 2703
+60403328 03366_001_002_Bdot.txt 48553
+60403322 03366_001_004_XUV_Mon.txt 50977
+60403319 shot.triggers 408
+60403316 shot.cameras 165
+60403310 DSC02295.JPG 4405423
+60403358 03366_002_003_NTOFB1.txt 60225
+60403346 DSC02300.JPG 4241188
+60403334 DSC02299.JPG 4629250
+60403340 DSC02302.JPG 4845642
+60403370 03366_003_003_pcd_B.txt 50548
+60403373 03366_003_002_pcd_A.txt 51640
+60403376 03366_003_004_pcd_C.txt 56376
+60403355 DSC02293.JPG 4276757
+60403313 DSC02296.JPG 4982245
+60403361 DSC02301.JPG 4774887
+60403388 shot.data 960803
+60403394 BE_3364.Asc 1221
+60403397 BE_3364.Mcs 2304
+60403367 DSC02319.JPG 4513159
+60403364 DSC02318.JPG 4556903
+60403385 DSC02324.JPG 5338627
+60403412 AluminumAbsrobers.jpg 4260060
+60403406 DSC02326.JPG 5445637
+60403430 3366Eoverview.tif 1064816
+60403433 3366E_mimosaturaci_50x.tif 1064816
+60403436 3366E_nahore_overview.tif 1064816
+60403442 Sequence  44   (UHSi241HS0125) _002.jpg 193420
+60403439 Sequence  44   (UHSi241HS0125) _001.jpg 190318
+60403382 DSC02322.JPG 5682707
+60403409 IMG_3845.JPG 5550334
+60403451 Sequence  44   (UHSi241HS0125) _003.jpg 201270
+60403463 Sequence  44   (UHSi241HS0125) _008.jpg 195911
+60403460 Sequence  44   (UHSi241HS0125) _007.jpg 194766
+60403391 DSC02323.JPG 5605471
+60403457 Sequence  44   (UHSi241HS0125) _004.jpg 199314
+60403454 Sequence  44   (UHSi241HS0125) _006.jpg 195157
+60403403 DSC02321.JPG 5952200
+60403484 Sequence  44   (UHSi241HS0125) _010.jpg 189986
+60403481 09591_devB_Bdot.txt 408790
+60403478 Sequence  44   (UHSi241HS0125) _012.jpg 189625
+60403427 DSC02128.JPG 2786624
+60403472 Sequence  44   (UHSi241HS0125) _005.jpg 197849
+60403469 Sequence  44   (UHSi241HS0125) _011.jpg 189501
+60403466 Sequence  44   (UHSi241HS0125) _009.jpg 193456
+60403445 M2 66_CR39_(1hod-NaOH-6M-80deg).jpg 2241296
+60403517 09591_devC_SiD10umAl.txt 567991
+60403475 3366-time-data.txt 4256463
+60403520 09591_devC_SiD12.5Ti.txt 580597
+60403523 09591_devA_Bdot.txt 12048
+60403526 9591_Data.png 90144
+60403511 09591_devC_PCD6umMylar.txt 591391
+60403505 09591_devB_ISC.txt 402700
+60403493 W 66_CR39_(3hod-NaOH-6M-80deg).jpg 2947466
+60403487 3366E_mimosaturaci_150x.tif 3071916
+60403502 09591_devC_Bdot.txt 686375
+60403499 09591_devB_PFL.txt 385337
+60403490 shot9591-table-XP-2024-June-Xpinch_v4.xlsx 14733
+60403529 Ion detector designation.txt 225
+60403448 A 66_CR39_(2hod-NaOH-6M-80deg).jpg 4034669
+60403514 3366E_nahore_50x.tif 3071916
+60403508 3366E_nahore_150x.tif 3071916
+60403535 3366E_mimosaturaci_50xB.tif 3071916
+60403496 3366E_50X_saturace.tif 3071916
+60403538 DSC09642.JPG 2890972
+60403532 DSC02076.JPG 5449817
+60403541 XUV_3369.CR2 11359559
+60403547 P-91_CR39_(3hod-NaOH-6M-80deg).jpg 2225510
+60403565 DSC09643.JPG 3461066
+60403544 AluminumAbsorbers.jpg 4260060
+60403559 DSC09661.JPG 3986179
+60403562 DSC09670.JPG 4396893
+60403556 MB1-91_CR39_(1hod-NaOH-6M-80deg).jpg 2829145
+60403553 W-91_CR39_(3hod-NaOH-6M-80deg).jpg 3253156
+60403550 DSC09644.JPG 3287766
+60403568 A-91_CR39_(2hod-NaOH-6M-80deg).jpg 5785302
+60403571 DSC02130.JPG 6139495
+60403607 E1-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif 16327938
+60403610 XUV_3366.CR2 12351554
+60403616 3369-W69-RCF_48bit_2400dpi_noColorCorrection.tif 19646184
+60403613 3369-E69-RCF_48bit_2400dpi_noColorCorrection.tif 19540324
+60403619 E2-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif 15558270
+60403622 3369-A69-RCF_48bit_2400dpi_noColorCorrection.tif 22636100
+60403682 9591-deflect_E2-91_RCF_48bit_2400dpi-noColorCorr.tif 16760604
+60403679 3369-R69-RCF_48bit_2400dpi_noColorCorrection.tif 24619684
+60403685 9591_E_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif 15796222
+60403691 3366-W66-RCF_48bit_2400dpi_noColorCorrection.tif 19762740
+60403751 3366-R66-RCF_48bit_2400dpi_noColorCorrection.tif 21535694
+60403688 Sequence  54   (UHSi241HS0125) .tif 25303056
+60403766 3366-E66-RCF_48bit_2400dpi_noColorCorrection.tif 23178662
+60403769 R-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif 31638666
+60403772 9591-spect_MB1-91-RCF_48bit_2400dpi-noColorCorr.tif 22729870
+60403775 Sequence  44   (UHSi241HS0125) .tif 25303056
+60403784 9591-wedge_W-91-RCF_48bit_2400dpi-noColorCorr.tif 26868844
+60403778 3366-A66-RCF_48bit_2400dpi_noColorCorrection.tif 27114030
+60403781 R-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif 29681166
+60403787 R-66_CR39_(_2hod-NaOH-6M-80deg_1hod-Ethan-NaOH-2N-4.1-60deg_1,13hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif 33415222
+60403790 9591_R_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif 30411894
+60403793 9591-anisotropy_A-91_RCF_48bit_2400dpi-noColorCorr.tif 42617640
+60403796 A-69_CR39_gray_16bit_2400dpi-noColorCorrection.tif 61143102
+60403802 Shot 9591 Step filters outside chamber.tif 160000688
+analyze (source, args=(), **kw)
+note (statement, **kw)
+director_ack (decision, **kw)
+taste (operation='state', payload=None, **kw)
+global_review_ack (decision, **kw)

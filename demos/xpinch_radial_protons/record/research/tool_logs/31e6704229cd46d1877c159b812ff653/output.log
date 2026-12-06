@@ -1,0 +1,9 @@
+{
+  "source": "xpinch_3d_pilot.py",
+  "args": [],
+  "inputs": {
+    "xpinch_3d_pilot.py": "ed659130e5d1edc5564066df462b66d9d5bd242902c9ce4c39bfce5b77543a63"
+  },
+  "capability": "warpx-cpu-26.07",
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+}

@@ -1,0 +1,2 @@
+running {'wall_seconds': None, 'returncode': None, 'timed_out': None}
+{'health': {'available': True, 'process_alive': True, 'process_count': 2, 'cpu_seconds': 358.06999999999994, 'resident_memory_bytes': 234029056}, 'elapsed_wall_seconds': 90.06961882300675, 'stdout_bytes': 1921, 'stderr_bytes': 3274, 'workspace_bytes': 27692598, 'observed_at': 1796452198.2128952}

@@ -1,0 +1,20 @@
+cwd /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+assess (report='RESULTS.md', **kw)
+status (compact=True)
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+  To expose physical coverage and measured cost, register a successful JSON output:
+  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',

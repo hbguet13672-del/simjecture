@@ -1,0 +1,94 @@
+{
+  "authority": "Frozen file identity and provenance only; not scientific approval",
+  "advice_ref": "76912abeb801470683851a03b6d2e6dd",
+  "advice_disposition": "revise; retained conditional transport, no deleting Ez or unqualified PIC",
+  "director_ref": "director_9806d917c54fd1c1806acd54",
+  "diagnostics_experiment": "exp_d1d3481882bdd1f76bb68df8",
+  "diagnostics_stage": "exploration",
+  "selected_plan": "note_0a014c7d219d66a75a008380",
+  "embedded_program_plan": "note_36fa253d62b596d34c80c634",
+  "parent_experiment": "exp_f4f5ee67554740b0487d6171",
+  "plan_note": "Native selected plan and embedded prior implementation note are distinct references. Existing frozen output is not rewritten. Advice attribution added in this synthesis, not represented as retrospective preregistration.",
+  "files": {
+    "finite_return.py": {
+      "bytes": 6346,
+      "sha256": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a"
+    },
+    "return_controls.py": {
+      "bytes": 8118,
+      "sha256": "d3d4ea4f342adf85c2d9ebef77c35e2d40a684a515fdadf21ac3afcc0e87adb5"
+    },
+    "axial_cold_start.py": {
+      "bytes": 4828,
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+    },
+    "summarize_return.py": {
+      "bytes": 7152,
+      "sha256": "d7ccde2613d53ad534c5c9c2c54bf560d7593cceb6c114a7082de4928958e7b2"
+    },
+    "return_inputs/return_summary.json": {
+      "bytes": 17564,
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7"
+    },
+    "return_inputs/return_controls.json": {
+      "bytes": 101302,
+      "sha256": "38023f61a8ddd7319af8cc455df67d109f6db0f9c8c07c059b2b4479357d96f3"
+    },
+    "return_inputs/return_limits.json": {
+      "bytes": 6924,
+      "sha256": "6fd0470256cc20fe1bd39c723c192fb53fd801ff65371dde312a79a9838d0613"
+    },
+    "return_inputs/return_traces.npz": {
+      "bytes": 1169482,
+      "sha256": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad"
+    },
+    "timing_inputs/axial_table.json": {
+      "bytes": 203612,
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153"
+    },
+    "return_findings.json": {
+      "bytes": 19389,
+      "sha256": "a83d8c92af95235324129d514bf8f0b4b2f4c18daa93e542040e72c5c39f6606"
+    },
+    "return_trajectories.png": {
+      "bytes": 259904,
+      "sha256": "f9fb56a4ec7fac6edf894c16c8d41fc1b9b14294f24b0f7c83918784b99f66d6"
+    },
+    "return_work_histories.png": {
+      "bytes": 146790,
+      "sha256": "8c65a7984f4706cc494f05423e3a25abe69eee35fa2029be90a326a7e92b30c0"
+    },
+    "return_classification_controls.png": {
+      "bytes": 148085,
+      "sha256": "6c817c33fa5eb0c00e869b16600491ca88d0b0eed934e0a4f532b248fa3d2bb9"
+    },
+    "recover_figshare_api.py": {
+      "bytes": 2213,
+      "sha256": "fcb2a23cad5deee032764fd97af30d8695e1e112d35eb5cbb58be3f1cc4ab229"
+    },
+    "figshare_access.json": {
+      "bytes": 1716,
+      "sha256": "223a178336296bc638f79cb72b7b87c052a88e057d0448660e4e7125f530c2f0"
+    },
+    "figshare_recovery/article.body": {
+      "bytes": 118,
+      "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+    },
+    "figshare_recovery/versions.body": {
+      "bytes": 118,
+      "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4"
+    },
+    "director_replan_implementation.json": {
+      "bytes": 1526,
+      "sha256": "3ac0b2974a6b5bad4fd3caf8ff73313884dedaa9dfee261c03884675ca15b560"
+    },
+    "RETURN_CONTROL_COVERAGE.md": {
+      "bytes": 2625,
+      "sha256": "4179fdbe09e8e070b6b9455cd2ac8485ea139914b6bf5da3dd6c7fa36aa873d0"
+    },
+    "integrate_return_report.py": {
+      "bytes": 7081,
+      "sha256": "499194d8f1a2d57a86958990bc38ccc42b27f6dc6af68a9ea3575242cfb3dd71"
+    }
+  }
+}

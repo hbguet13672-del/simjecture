@@ -1,0 +1,137 @@
+{
+  "advice_ref": "8b16585b46904fa4994da1bca729d90e",
+  "parent_experiment": "exp_d7c71b5f41d373c7d6c308eb",
+  "stage": "exploration",
+  "checks": [
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I12",
+      "shared_node_attributes": {
+        "t": "shared",
+        "si": "0"
+      },
+      "shared_node_text": null,
+      "anchor": "I8",
+      "anchor_attributes": {
+        "t": "shared",
+        "ref": "I8:I17",
+        "si": "0"
+      },
+      "anchor_formula": "SUM(F8:H8)",
+      "translated_formula": "=SUM(F12:H12)",
+      "openpyxl_formula": "=SUM(F12:H12)",
+      "xml_cache_ns": 90.85000000000001,
+      "openpyxl_cache_ns": 90.85000000000001,
+      "independent_sum_ns": 90.85000000000001,
+      "cache_difference_ns": 0.0,
+      "formula_match": true,
+      "meaning": "共享公式表示差异；数值缓存检查与实验延迟准确度是不同问题。",
+      "uncertainty": "未提供实验误差；未据缓存精度构造延迟误差。"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I16",
+      "shared_node_attributes": {
+        "t": "shared",
+        "si": "0"
+      },
+      "shared_node_text": null,
+      "anchor": "I8",
+      "anchor_attributes": {
+        "t": "shared",
+        "ref": "I8:I17",
+        "si": "0"
+      },
+      "anchor_formula": "SUM(F8:H8)",
+      "translated_formula": "=SUM(F16:H16)",
+      "openpyxl_formula": "=SUM(F16:H16)",
+      "xml_cache_ns": 75.33333333333333,
+      "openpyxl_cache_ns": 75.33333333333333,
+      "independent_sum_ns": 75.33333333333333,
+      "cache_difference_ns": 0.0,
+      "formula_match": true,
+      "meaning": "共享公式表示差异；数值缓存检查与实验延迟准确度是不同问题。",
+      "uncertainty": "未提供实验误差；未据缓存精度构造延迟误差。"
+    }
+  ],
+  "representation_mismatches_preserved": 2,
+  "expanded_formula_mismatches": 0,
+  "max_cache_difference_ns": 0.0,
+  "routes": [
+    {
+      "route": "same_shot_timing",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/M3/M4",
+          "value": "3366 / ns / 80; HXR entry",
+          "uncertainty": "not supplied in cell"
+        },
+        {
+          "source": "60402971 sheet 3362 F4/I4",
+          "value": "87.8 ns delay cache and formula",
+          "uncertainty": "not supplied; applicability to 3366/3369 unresolved"
+        },
+        {
+          "source": "60402980 W2/W8; Z2/Z8",
+          "value": "shot3366/3369 NTOF-A PMT delay 21.5 ns",
+          "uncertainty": "not supplied; distinct from H9=22.5 ns in sheet3362"
+        },
+        {
+          "source": "60403298 Anode_Rog_1",
+          "value": "86 ns cable delay; attenuation31.6",
+          "uncertainty": "not supplied; distinct metadata conventions need reconciliation"
+        }
+      ],
+      "needed": [
+        "Verified per-shot common emission/field time origin and delay uncertainty/impulse response",
+        "Measurement-to-local-Ez relation giving relative polarity, path integral and duration",
+        "Relationship between HXR episode / remote dI/dt and the actual accelerating local field"
+      ],
+      "decision_if_present": "Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.",
+      "current_decision": "No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost"
+    },
+    {
+      "route": "detector_acceptance",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/T4",
+          "value": "3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder",
+          "uncertainty": "not supplied"
+        },
+        {
+          "source": "klir2026.txt Fig1/Fig4",
+          "value": "source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV",
+          "uncertainty": "no full response/registration covariance"
+        },
+        {
+          "source": "60403619 / 60403766 (prior metadata audit)",
+          "value": "original CR39/RCF images available; scanner metadata alone not object-to-model registration",
+          "uncertainty": "no inferred calibration"
+        }
+      ],
+      "needed": [
+        "Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty",
+        "Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty",
+        "Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference"
+      ],
+      "decision_if_present": "Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.",
+      "current_decision": "No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost"
+    }
+  ],
+  "discriminating_constraint": false,
+  "planning_exit": "blocked",
+  "scope": "仅检查已选定来源中的约束可用性；211个文件已完整性核验，不声称全部已物理解读。",
+  "failures_retained": [
+    "exp_4890ee4e3de87d759af9fff7",
+    "exp_b642334205466f5f6662fa8e"
+  ],
+  "physical_decision": "两路线缺必要映射，不发起后续物理比较；不把资料缺口解释为物理证伪。"
+}

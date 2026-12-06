@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_221798ca9d8741e0b59feac451c84dcc", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "tree", "inputs": {}}

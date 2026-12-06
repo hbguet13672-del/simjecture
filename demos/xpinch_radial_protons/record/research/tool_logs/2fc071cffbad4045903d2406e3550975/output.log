@@ -1,0 +1,49 @@
+lab.py:4:    def _call(self, operation, /, **arguments):
+lab.py:12:    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+lab.py:13:    def search_literature(self, query, purpose, max_results=5):
+lab.py:16:    def analyze(self, source, args=(), **kw):
+lab.py:19:    def progress(self, **kw): return self._call('progress', **kw)
+lab.py:20:    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+lab.py:21:    def director_status(self): return self._call('director_status')
+lab.py:22:    def global_review_status(self): return self._call('global_review_status')
+lab.py:23:    def global_review_ack(self, decision, **kw):
+lab.py:25:    def director_ack(self, decision, **kw):
+lab.py:27:    def request_time(self, **kw): return self._call('request_time', **kw)
+lab.py:28:    def request_help(self, question, **kw):
+lab.py:30:    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+lab.py:31:    def import_helper_artifact(self, task, artifact, destination):
+lab.py:34:    def machines(self): return self._call('machines')
+lab.py:35:    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+lab.py:36:    def read_instrument(self, capability, **kw):
+lab.py:38:    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+lab.py:39:    def review(self, experiments, conclusion, **kw):
+lab.py:41:    def status(self, compact=True): return self._call('status', compact=compact)
+lab.py:42:    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+lab.py:43:    def assess_report(self, report='RESULTS.md', **kw):
+lab.py:44:        return self._call('assess_report', report=report, **kw)
+lab.py:45:    def report_assessment_status(self, identifier):
+lab.py:47:    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+lab.py:48:    def waiting_status(self): return self._call('waiting_status')
+lab.py:49:    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+lab.py:50:    def method(self, **kw): return self._call('method', **kw)
+lab.py:51:    def register_capability(self, name, **kw):
+lab.py:53:    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+lab.py:54:    def notes(self, **kw): return self._call('notes', **kw)
+lab.py:55:    def brief(self, **kw): return self._call('brief', **kw)
+lab.py:56:    def compare(self, experiments, metrics):
+lab.py:58:    def explore(self, operation='tree', payload=None, **kw):
+lab.py:60:    def taste(self, operation='state', payload=None, **kw):
+RESEARCH_GUIDE.md:163:  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+RESEARCH_GUIDE.md:232:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+RESEARCH_GUIDE.md:237:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+RESEARCH_GUIDE.md:246:  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+RESEARCH_GUIDE.md:264:  continue independent work, or call lab.wait('Await the requested help',
+RESEARCH_GUIDE.md:329:result that changes the next human experiment is a legitimate bounded deliverable.
+RESEARCH_GUIDE.md:330:Before early delivery, compare the best available-data analysis, quantitative theoretical
+RESEARCH_GUIDE.md:335:decision. Otherwise deliver the current results, explain the main limitation and when to
+RESEARCH_GUIDE.md:336:revisit it. Request independent report assessment on the delivered tree.
+RESEARCH_GUIDE.md:337:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+RESEARCH_GUIDE.md:356:original-goal test. Use progress(..., estimate_rate=True, cost_context=..., scaling_argument=...)
+RESEARCH_GUIDE.md:367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+RESEARCH_GUIDE.md:369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+RESEARCH_GUIDE.md:452:At synthesis use the existing deliver action and independent Director, then independent

@@ -1,0 +1,743 @@
+{
+  "review": "review_d04c77dd7df797146564429d",
+  "advice": "b203969822f74e6bb8aec9460f8261d6",
+  "notes": [
+    {
+      "id": "note_f7a914dd7b55b23a3a75220b",
+      "created_at": 1796449264.3653293,
+      "authority": "worker_note",
+      "statement": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction axial_cold_start",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "neither": "无受控MeV径向首逃逸。",
+        "parallel": "同向存在受控径向MeV逃逸。",
+        "reverse": "仅反向存活。"
+      },
+      "estimated_seconds": 1200.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_91e5c2f6a3c46507c3ec1829",
+      "created_at": 1796448455.8801293,
+      "authority": "worker_note",
+      "statement": "DOP853扫描I=210,260,300,330kA，a=15,30,75,150um，K=0.5,1,3,3.3MeV，L=1.5,2.5,3.3mm、初始半径和相对极性。主参数300kA、30um、3MeV、2.5mm。独立Boris与步长减半回执复核主参数、反例及阈值；零场和恒定B基准。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction finite_gap_orbits",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "excluded": "主参数最大偏转<90deg且控制合格。",
+        "inconclusive": "控制不足或仅转向无逃逸。",
+        "loophole": "主参数或邻域存在受控近径向逃逸。"
+      },
+      "estimated_seconds": 1500.0,
+      "evidence_bindings": {},
+      "superseded": false
+    }
+  ],
+  "frozen_nodes": [
+    {
+      "allocation_reactivation": null,
+      "belief_prior_samples": [],
+      "bridge_test": "将存活或失败的相对极性及轴向电功条件带入自洽CH2比较，验证局域场能否自发形成。",
+      "bridge_to": "xpinch_em",
+      "claim_id": "root",
+      "contribution_kind": "constraint",
+      "controls": [
+        "独立Boris电磁推进及dt/2，角差<0.2deg、位置差<2um",
+        "每条DOP853轨道max |K-K0-Wz|/3MeV<1e-7；Er=0",
+        "零磁场电势能基准，零电场低能轨道；事件定位",
+        "仅存在性通过控制可保留；网格扫描不构成全域排除界"
+      ],
+      "decision_relevance": 1.0,
+      "decision_target": "下一自洽实验须检验轴向场方向和局域电势，还是径向电功。",
+      "discrimination_cycle": {
+        "cost_basis": "低维ODE与Boris预计数分钟，留出独立审查。",
+        "exits": [
+          {
+            "action": "pursue",
+            "conditions": [
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": 1.0,
+                "metric": "parallel_mev_radial",
+                "upper": null
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "work_error",
+                "upper": 1e-07
+              }
+            ],
+            "next_action": "带同向存活场进入自洽比较。",
+            "outcome": "parallel",
+            "requires_steps": [
+              "scan",
+              "boris",
+              "analyze",
+              "review"
+            ]
+          },
+          {
+            "action": "complete",
+            "conditions": [
+              {
+                "absolute": false,
+                "equals": 0.0,
+                "lower": null,
+                "metric": "parallel_mev_radial",
+                "upper": null
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": 1.0,
+                "metric": "reverse_mev_radial",
+                "upper": null
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "work_error",
+                "upper": 1e-07
+              }
+            ],
+            "next_action": "报告反向条件，不能全域排除同向。",
+            "outcome": "reverse",
+            "requires_steps": [
+              "scan",
+              "boris",
+              "analyze",
+              "review"
+            ]
+          }
+        ],
+        "inconclusive_action": "控制不足或未识别时保留模型限制，不否定物理。",
+        "omitted_phases": {},
+        "reserve_seconds": 0.0,
+        "scope": {
+          "gap_mm": 2.5,
+          "initial_ev": 10.0,
+          "voltage_mv": 3.0,
+          "window_ns": 1.0
+        },
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "implement",
+            "independent": false,
+            "phase": "preparation",
+            "purpose": "一维电势与电功诊断",
+            "seconds": 250.0
+          },
+          {
+            "depends_on": [],
+            "id": "scan",
+            "independent": false,
+            "phase": "execution",
+            "purpose": "冷启动参数比较",
+            "seconds": 200.0
+          },
+          {
+            "depends_on": [],
+            "id": "boris",
+            "independent": false,
+            "phase": "control",
+            "purpose": "独立电磁Boris及dt/2",
+            "seconds": 250.0
+          },
+          {
+            "depends_on": [],
+            "id": "analyze",
+            "independent": false,
+            "phase": "analysis",
+            "purpose": "相对极性和能量账本",
+            "seconds": 200.0
+          },
+          {
+            "depends_on": [],
+            "id": "review",
+            "independent": false,
+            "phase": "review",
+            "purpose": "独立审查条件结论",
+            "seconds": 300.0
+          }
+        ],
+        "target": "axial_reachability"
+      },
+      "discrimination_test": {
+        "opposite_decisions": "同向存在受控逃逸则保留传统向阴极供能；仅反向存在则自洽实验必须检验反向局域电势形成；均无则优先检验径向电功但仅约束本模型。",
+        "parameter": "相对极性分组的MeV径向首逃逸是否存在",
+        "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7"
+      },
+      "distinctness": "从10eV显式供能，区别预赋3MeV轨道。",
+      "estimated_seconds": 1200.0,
+      "evidence_context": "首项新登记实验明确承接a8af2751f4ec401cb7d6e8462ebeea7a revise。已有E=0、3MeV预赋轨道不能建立加速机制；Boris/Pz重建非第三积分器。传统向阴极为正离子沿常规电流方向，此处sign=+1。无实测Ez，3MV是明确模型条件。",
+      "evidence_refs": [
+        "exp_35f0f72c478f6347343b4c04",
+        "exp_59d1cdc5dba2d6f12f0fc139",
+        "exp_d01b413d3cf6bc0069e4f12d"
+      ],
+      "goal_link": "原始机制区分与传统初态可达性。",
+      "guidance_refs": [],
+      "hypothesis_ids": [
+        "h_parallel_reachable",
+        "h_reverse_required"
+      ],
+      "id": "axial_cold_start",
+      "issue_id": null,
+      "jump_forecast": null,
+      "jump_selected": false,
+      "kind": "direction",
+      "measurement_definitions": {
+        "parallel_mev_radial": {
+          "conditions": {},
+          "definition": "I与Ez同向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数，非发生概率",
+          "uncertainty": null,
+          "unit": "1"
+        },
+        "reverse_mev_radial": {
+          "conditions": {},
+          "definition": "I与Ez反向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数",
+          "uncertainty": null,
+          "unit": "1"
+        },
+        "work_error": {
+          "conditions": {},
+          "definition": "max |K-K0-Wz|/3MeV，全扫描",
+          "uncertainty": null,
+          "unit": "1"
+        }
+      },
+      "mechanism": "静态一维Ez(z)与静态柱电流Btheta；低能质子相对论Lorentz演化。Er=0，显式累计qEz vz。全间隙均匀场与30/100/500um局域高斯电势比较。外部供能和场来源未自洽，此为条件代理。",
+      "metrics": {
+        "parallel_mev_radial": [
+          "axial_result.json",
+          "parallel_mev_radial"
+        ],
+        "reverse_mev_radial": [
+          "axial_result.json",
+          "reverse_mev_radial"
+        ],
+        "work_error": [
+          "axial_result.json",
+          "work_error"
+        ]
+      },
+      "model_features": [],
+      "observable": "首边界能量、动量角、事件时间和位置，初始动能、轴向/径向电功、Hamilton量误差。",
+      "outcomes": {
+        "neither": {
+          "decision": "只约束给定场模型，转自洽径向供能。",
+          "knowledge_value": 0.6,
+          "prediction": "无受控MeV径向首逃逸。",
+          "probability": 0.3
+        },
+        "parallel": {
+          "decision": "传统方向保留，挑战自洽场形成。",
+          "knowledge_value": 0.9,
+          "prediction": "同向存在受控径向MeV逃逸。",
+          "probability": 0.2
+        },
+        "reverse": {
+          "decision": "修正适用条件，检验反向电势可形成性。",
+          "knowledge_value": 0.9,
+          "prediction": "仅反向存活。",
+          "probability": 0.5
+        }
+      },
+      "parent": "macro:axial_reachability",
+      "pilot_for": null,
+      "plan": "note_f7a914dd7b55b23a3a75220b",
+      "predictions": [],
+      "proposed_at": 1796449263.9527261,
+      "question": "给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？",
+      "reduction": null,
+      "repair_candidate": null,
+      "repair_case": null,
+      "replication_of": null,
+      "replication_rationale": null,
+      "resolution": null,
+      "scope_refs": [
+        "goal"
+      ],
+      "scope_relation": "within_goal",
+      "selected_at": 1796449264.3672805,
+      "status": "paused",
+      "subproblem": "axial_reachability",
+      "test": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+      "title": "从低能质子出发的轴向电场供能与相对极性检验",
+      "basis_refs": [
+        "exp_ffb1942f18a80230a14c836f",
+        "exp_0bb914ef0999de2ae185ab44",
+        "exp_ac3c69ff133505366a092b61"
+      ],
+      "review_refs": [],
+      "observations": [
+        {
+          "artifact_count": 5,
+          "artifact_manifest": "experiments/exp_35f0f72c478f6347343b4c04.json",
+          "claim_id": "root",
+          "direction": "axial_cold_start",
+          "execution_status": "succeeded",
+          "experiment": "exp_35f0f72c478f6347343b4c04",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "parallel_mev_radial": 0,
+            "reverse_mev_radial": 28,
+            "work_error": 4.04209998805527e-12
+          },
+          "outputs": [
+            "axial_progress.json",
+            "axial_result.json",
+            "axial_table.json",
+            "axial_traces.npz"
+          ],
+          "reason": "Host verified the recorded artifacts",
+          "reason_code": "artifacts_checked",
+          "sha256": "66fa8be13d5a7325e748a375217ddfc8efa47353d29c1a21825d7ab2c71b8029",
+          "status": "checked_observation",
+          "wall_seconds": 24.390563110995572
+        },
+        {
+          "artifact_count": 6,
+          "artifact_manifest": "experiments/exp_59d1cdc5dba2d6f12f0fc139.json",
+          "claim_id": "root",
+          "direction": "axial_cold_start",
+          "execution_status": "succeeded",
+          "experiment": "exp_59d1cdc5dba2d6f12f0fc139",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "parallel_mev_radial": 0,
+            "parallel_mev_radial_count": 0,
+            "reverse_mev_radial": 28,
+            "reverse_mev_radial_count": 28,
+            "work_error": 4.04209998805527e-12,
+            "work_error_dimensionless": 4.04209998805527e-12
+          },
+          "outputs": [
+            "axial_summary.json",
+            "axial_summary.png"
+          ],
+          "reason": "Host verified exploratory output fields",
+          "reason_code": "exploratory_fields_checked",
+          "sha256": "112c98c9d010a9ea8bad1c23b3102ea8d542d4cdc031484c2cd83b741e5c0fda",
+          "status": "checked_diagnostic",
+          "wall_seconds": 1.3107553820009343
+        },
+        {
+          "artifact_count": 6,
+          "artifact_manifest": "experiments/exp_d01b413d3cf6bc0069e4f12d.json",
+          "claim_id": "root",
+          "direction": "axial_cold_start",
+          "execution_status": "succeeded",
+          "experiment": "exp_d01b413d3cf6bc0069e4f12d",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "event_all_match": true,
+            "max_angle_error_deg": 0.0021582634548380497,
+            "max_fine_potential_error": 1.1300067537985588e-06,
+            "max_fine_work_error": 5.258231627891519e-09,
+            "max_position_error_um": 0.0038297033207769504
+          },
+          "outputs": [
+            "axial_boris_progress.json",
+            "axial_boris_result.json"
+          ],
+          "reason": "Host verified the recorded artifacts",
+          "reason_code": "artifacts_checked",
+          "sha256": "ebfa540281d3c0bc0424944f43bb8227d411ad90b9a1ed50d98f527c6ae44cdb",
+          "status": "checked_observation",
+          "wall_seconds": 48.396324575005565
+        }
+      ],
+      "reviews": [],
+      "current_experiments": [],
+      "priority": null,
+      "research_parent": "root"
+    },
+    {
+      "allocation_reactivation": null,
+      "belief_prior_samples": [],
+      "bridge_test": "若主参数无90deg轨道，则后续自洽轨迹检验径向电功；若存在近径向逃逸反例，把对应初态和场条件纳入自洽比较并修正排除域。",
+      "bridge_to": "xpinch_em",
+      "claim_id": "root",
+      "contribution_kind": "constraint",
+      "controls": [
+        "能量误差<1e-7，Pz=pz+qAz误差/p0<1e-7",
+        "独立Boris步长减半，角度差<0.2deg，首次事件位置差<2um",
+        "反向相对极性和穿轴保留；平面损失几何不能无条件外推真实锥形电极",
+        "零场直线和恒定B圆轨道；磁场不做功不等于不偏转"
+      ],
+      "decision_relevance": 1.0,
+      "decision_target": "条件排除或保留轴向供能后磁偏转，并决定自洽实验需挑战的初态。",
+      "discrimination_cycle": {
+        "cost_basis": "低维ODE预计数分钟，含独立实现和审查；保留完整PIC比较资源。",
+        "exits": [
+          {
+            "action": "complete",
+            "conditions": [
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "reference_max_angle_deg",
+                "upper": 89.99
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "energy_error",
+                "upper": 1e-07
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "canonical_error",
+                "upper": 1e-07
+              }
+            ],
+            "next_action": "将条件排除带回自洽做功判别。",
+            "outcome": "excluded",
+            "requires_steps": [
+              "scan",
+              "boris",
+              "analyze",
+              "review"
+            ]
+          },
+          {
+            "action": "pursue",
+            "conditions": [
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": 1.0,
+                "metric": "radial_escape_count",
+                "upper": null
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "energy_error",
+                "upper": 1e-07
+              },
+              {
+                "absolute": false,
+                "equals": null,
+                "lower": null,
+                "metric": "canonical_error",
+                "upper": 1e-07
+              }
+            ],
+            "next_action": "保留反例并修正磁偏转排除域。",
+            "outcome": "loophole",
+            "requires_steps": [
+              "scan",
+              "boris",
+              "analyze",
+              "review"
+            ]
+          }
+        ],
+        "inconclusive_action": "记录控制误差和几何限制，不把失败视为物理排除。",
+        "omitted_phases": {},
+        "reserve_seconds": 100.0,
+        "scope": {
+          "escape_radius_mm": 5.0,
+          "reference_current_ka": 300.0,
+          "reference_energy_mev": 3.0,
+          "reference_gap_mm": 2.5,
+          "reference_radius_um": 30.0
+        },
+        "steps": [
+          {
+            "depends_on": [],
+            "id": "implement",
+            "independent": false,
+            "phase": "preparation",
+            "purpose": "场、事件和不变量",
+            "seconds": 300.0
+          },
+          {
+            "depends_on": [],
+            "id": "scan",
+            "independent": false,
+            "phase": "execution",
+            "purpose": "DOP853扫描",
+            "seconds": 400.0
+          },
+          {
+            "depends_on": [],
+            "id": "boris",
+            "independent": true,
+            "phase": "control",
+            "purpose": "独立Boris和步长减半",
+            "seconds": 300.0
+          },
+          {
+            "depends_on": [],
+            "id": "analyze",
+            "independent": false,
+            "phase": "analysis",
+            "purpose": "事件和参数域",
+            "seconds": 200.0
+          },
+          {
+            "depends_on": [],
+            "id": "review",
+            "independent": false,
+            "phase": "review",
+            "purpose": "独立条件结论审查",
+            "seconds": 200.0
+          }
+        ],
+        "target": "orbit_bounds"
+      },
+      "discrimination_test": {
+        "opposite_decisions": "最大偏转<90deg保留条件排除并转测径向电功；存在受控径向逃逸则保留轴向供能磁偏转的条件解释、修正排除域。",
+        "parameter": "主参数最大偏转及径向逃逸轨道是否存在",
+        "threshold": "受控最大偏转90deg，径向r=5mm首次逃逸角60–120deg"
+      },
+      "distinctness": "首个有限间隙轨道与不变量扫描，不重复短窗PIC控制。",
+      "estimated_seconds": 1500.0,
+      "evidence_context": "首项新实验直接承接bfbe6f665d9e459fac513fc3ce07a380 revise，保留零场、有限间隙损失、不变量和独立控制；遵守论文300kA、30um半径、3MeV、2.5mm主参数。另承接e75b1331fc51480189fefbb3f446889b revise。前序短窗dt仅工程控制，无磁偏转结论。",
+      "evidence_refs": [
+        "exp_0bb914ef0999de2ae185ab44",
+        "exp_ac3c69ff133505366a092b61",
+        "exp_ffb1942f18a80230a14c836f"
+      ],
+      "goal_link": "原始机制区分、传统理论反例及独立可检验适用条件。",
+      "guidance_refs": [],
+      "hypothesis_ids": [
+        "h_insufficient",
+        "h_loophole"
+      ],
+      "id": "finite_gap_orbits",
+      "issue_id": null,
+      "jump_forecast": null,
+      "jump_selected": false,
+      "kind": "direction",
+      "measurement_definitions": {
+        "canonical_error": {
+          "conditions": {},
+          "definition": "全扫描max |Pz-Pz0|/p0",
+          "uncertainty": null,
+          "unit": "1"
+        },
+        "energy_error": {
+          "conditions": {},
+          "definition": "全扫描max |K-K0|/K0",
+          "uncertainty": null,
+          "unit": "1"
+        },
+        "radial_escape_count": {
+          "conditions": {},
+          "definition": "首事件r=5mm且动量角60–120deg的扫描轨道数，无实验概率含义。",
+          "uncertainty": null,
+          "unit": "1"
+        },
+        "reference_max_angle_deg": {
+          "conditions": {},
+          "definition": "300kA、30um、3MeV、2.5mm近上游平面沿+z注入，在首个边界事件前最大动量角，对初始半径和相对极性取最大。",
+          "uncertainty": null,
+          "unit": "deg"
+        }
+      },
+      "mechanism": "静态均匀圆柱电流的环向B场，柱外1/r衰减；E=0，相对论Lorentz轨道，有限z吸收平面。正反相对极性检查，穿轴后二次弯回完整保留。此为条件磁偏转约束，不解释预赋动能或场生成。",
+      "metrics": {
+        "canonical_error": [
+          "orbit_result.json",
+          "canonical_error"
+        ],
+        "energy_error": [
+          "orbit_result.json",
+          "energy_error"
+        ],
+        "radial_escape_count": [
+          "orbit_result.json",
+          "radial_escape_count"
+        ],
+        "reference_max_angle_deg": [
+          "orbit_result.json",
+          "reference_max_angle_deg"
+        ]
+      },
+      "model_features": [],
+      "observable": "最大偏转角、首次电极/径向边界事件、逃逸角及能量和正则动量误差。",
+      "outcomes": {
+        "excluded": {
+          "decision": "保留条件磁偏转排除，转检验径向电功。",
+          "knowledge_value": 0.8,
+          "prediction": "主参数最大偏转<90deg且控制合格。",
+          "probability": 0.5
+        },
+        "inconclusive": {
+          "decision": "保留事件及几何限制，不裁决实验机制。",
+          "knowledge_value": 0.5,
+          "prediction": "控制不足或仅转向无逃逸。",
+          "probability": 0.2
+        },
+        "loophole": {
+          "decision": "保留反例条件，修正排除范围。",
+          "knowledge_value": 0.9,
+          "prediction": "主参数或邻域存在受控近径向逃逸。",
+          "probability": 0.3
+        }
+      },
+      "parent": "macro:orbit_bounds",
+      "pilot_for": null,
+      "plan": "note_91e5c2f6a3c46507c3ec1829",
+      "predictions": [
+        {
+          "conditions": "300kA、均匀30um半径、3MeV、2.5mm有限间隙",
+          "discriminator": "受控90deg轨道反驳该条件命题",
+          "expected": "主参数不能完成90deg转向。",
+          "lower": null,
+          "mechanism": "h_insufficient",
+          "metric": "reference_max_angle_deg",
+          "numerical_controls": [
+            "能量和Pz",
+            "独立Boris"
+          ],
+          "observable": "主参数最大偏转",
+          "unknown_reason": null,
+          "upper": 89.99
+        },
+        {
+          "conditions": "静态场和平面吸收边界",
+          "discriminator": "受控逃逸反例保留磁偏转替代解释",
+          "expected": null,
+          "lower": null,
+          "mechanism": "h_loophole",
+          "metric": "radial_escape_count",
+          "numerical_controls": [
+            "反向极性",
+            "步长减半"
+          ],
+          "observable": "条件扫描径向逃逸数",
+          "unknown_reason": "完整轨道和事件顺序控制阈值，事前未知。",
+          "upper": null
+        }
+      ],
+      "proposed_at": 1796448439.0433273,
+      "question": "论文电流和间隙下，轴向MeV质子能否在电极碰撞前形成近径向逃逸？",
+      "reduction": null,
+      "repair_candidate": null,
+      "repair_case": null,
+      "replication_of": null,
+      "replication_rationale": null,
+      "resolution": null,
+      "scope_refs": [
+        "goal"
+      ],
+      "scope_relation": "within_goal",
+      "selected_at": 1796448455.882388,
+      "status": "paused",
+      "subproblem": "orbit_bounds",
+      "test": "DOP853扫描I=210,260,300,330kA，a=15,30,75,150um，K=0.5,1,3,3.3MeV，L=1.5,2.5,3.3mm、初始半径和相对极性。主参数300kA、30um、3MeV、2.5mm。独立Boris与步长减半回执复核主参数、反例及阈值；零场和恒定B基准。",
+      "title": "有限间隙相对论轨道：轴向加速后磁偏转的存活条件",
+      "basis_refs": [
+        "exp_4b20c8c23d01dff6fc3afbc7"
+      ],
+      "review_refs": [],
+      "observations": [
+        {
+          "artifact_count": 6,
+          "artifact_manifest": "experiments/exp_0bb914ef0999de2ae185ab44.json",
+          "claim_id": "root",
+          "direction": "finite_gap_orbits",
+          "execution_status": "succeeded",
+          "experiment": "exp_0bb914ef0999de2ae185ab44",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "boris_angle_error": 0.015321869996132165,
+            "boris_event_match": true,
+            "boris_position_error_um": 0.04376945213405148
+          },
+          "outputs": [
+            "boris_progress.json",
+            "boris_result.json"
+          ],
+          "reason": "Host verified the recorded artifacts",
+          "reason_code": "artifacts_checked",
+          "sha256": "ec127adf191e01c01de605f801331f8c0f73e00a2633c30518463a15ed467b4a",
+          "status": "checked_observation",
+          "wall_seconds": 2.718273917969782
+        },
+        {
+          "artifact_count": 6,
+          "artifact_manifest": "experiments/exp_ac3c69ff133505366a092b61.json",
+          "claim_id": "root",
+          "direction": "finite_gap_orbits",
+          "execution_status": "succeeded",
+          "experiment": "exp_ac3c69ff133505366a092b61",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "full_scan_canonical_pass": false,
+            "pz_angle_reconstruction_error_deg": 1.8126253331452423e-05,
+            "radial_electric_work_j": 0,
+            "selected_canonical_error": 8.626677150402884e-11
+          },
+          "outputs": [
+            "orbit_audit.json"
+          ],
+          "reason": "Host verified the recorded artifacts",
+          "reason_code": "artifacts_checked",
+          "sha256": "704d12b36390b38b06b59be6810d466449355d7f9b85e788453977ce80c4187d",
+          "status": "checked_observation",
+          "wall_seconds": 1.1589133610250428
+        },
+        {
+          "artifact_count": 5,
+          "artifact_manifest": "experiments/exp_ffb1942f18a80230a14c836f.json",
+          "claim_id": "root",
+          "direction": "finite_gap_orbits",
+          "execution_status": "succeeded",
+          "experiment": "exp_ffb1942f18a80230a14c836f",
+          "measurement_errors": {},
+          "observed_metrics": {
+            "canonical_error": 3.628026483681879e-07,
+            "energy_error": 2.2046278136400588e-09,
+            "radial_escape_count": 483,
+            "reference_max_angle_deg": 106.52517103487867
+          },
+          "outputs": [
+            "orbit_progress.json",
+            "orbit_result.json",
+            "orbit_table.json",
+            "orbit_traces.npz"
+          ],
+          "reason": "Host verified the recorded artifacts",
+          "reason_code": "artifacts_checked",
+          "sha256": "65310b9f9cac26fba600935cbf946dd63d1ed0cd387f287e044c88e471bc492a",
+          "status": "checked_observation",
+          "wall_seconds": 80.75031938694883
+        }
+      ],
+      "reviews": [],
+      "current_experiments": [],
+      "priority": null,
+      "research_parent": "root"
+    }
+  ]
+}

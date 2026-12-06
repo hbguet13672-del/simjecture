@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files ../experiments/exp_9734b661f3dc67c629cc56a6 | head -20\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_de94274dd6ce42c1a561dbb6ce55acb8", "type": "function"}]}

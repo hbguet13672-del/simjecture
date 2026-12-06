@@ -1,0 +1,3 @@
+{"id": "exp_3ef75f42c31fe3f4f04eb306", "status": "running", "error": null, "execution": {"wall_seconds": null, "returncode": null, "timed_out": null}, "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3ef75f42c31fe3f4f04eb306/workspace"}
+The submitted native evolution is still active; preserve the serial execution order.
+remaining_seconds 18755.30550289154

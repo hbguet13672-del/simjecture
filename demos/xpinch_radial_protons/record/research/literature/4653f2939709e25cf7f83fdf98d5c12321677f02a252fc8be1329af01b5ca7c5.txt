@@ -1,0 +1,635 @@
+=== PDF page 1 ===
+             
+PAPER • OPEN ACCESS
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+To cite this article: D Klir et al 2018 New J. Phys. 20 053064
+ 
+View the article online for updates and enhancements.
+ 
+This content was downloaded from IP address 115.154.14.136 on 05/12/2026 at 08:27
+
+=== PDF page 2 ===
+New J. Phys.20 (2018) 053064 https://doi.org/10.1088/1367-2630/aac545
+PAPER
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+D Klir1,7 , A V Shishlov2,3, V A Kokshenev2, P Kubes1 , K Rezac1, R K Cherdizov2, J Cikhardt1,
+B Cikhardtova1, G N Dudkin3, F I Fursov2, T Hyhlik4, J Kaufman5, B M Kovalchuk2,3, J Krasa5, J Kravarik1,
+N E Kurmaev2, A Yu Labetsky2, V Munzar1, H Orcikova6, V N Padalko3, N A Ratakhin2,3, O Sila1, J Stodulka4,
+K Turek6, V A Varlachev3 and R Wagner6
+1 Czech Technical University in Prague, Faculty of Electrical Engineering, 16627 Prague 6, Czechia
+2 Institute of High Current Electronics SB RAS, Tomsk, 634055, Russia
+3 National Research Tomsk Polytechnic University, Tomsk, 634050, Russia
+4 Czech Technical University in Prague, Faculty of Mechanical Engineering, 16627 Prague 6, Czechia
+5 Institute of Physics, Academy of Sciences of Czech Republic, 18221 Prague 8, Czechia
+6 Nuclear Physics Institute, Academy of Sciences of Czech Republic, 18086 Prague, Czechia
+7 Author to whom any correspondence should be addressed.
+E-mail: daniel.klir@fel.cvut.cz
+Keywords: z-pinch, fast ions, diode, ion diagnostics, current disruption
+Supplementary material for this article is availableonline
+Abstract
+Acceleration of high energy ions was observed in z-pinches and dense plasma foci as early as the 1950s.
+Even though many theories have been suggested, the ion acceleration mechanism remains a source of
+controversy. Recently, the experiments on the GIT-12 generator demonstrated acceleration of ions up
+to 30 MeV from a deuterium gas-puff z-pinch. High deuteron energies enable us to obtain unique
+information about spatial, spectral and temporal properties of accelerated ions. In particular, the off-
+axis ion emission from concentric circles of a∼1 cm diameter and the radial lines in an ion beam
+proﬁle are germane for the discussion of acceleration mechanisms. The acceleration of 30 MeV
+deuterons can be explained by the fast increase of an impedance with a sub-nanoseconde-folding
+time. The high(>10 Ω) impedance is attributed to a space-charge limitedﬂow after the effective
+ejection of plasmas fromm=0 constrictions. Detailed knowledge of the ion acceleration mechanism
+is used with a neutron-producing catcher to increase neutron yields above 1013 at a currentof2.7 MA.
+1. Introduction
+The study of ion acceleration in z-pinches commenced with the beginning of the controlled thermonuclear
+fusion research and was closely related to the study of neutron production mechanisms[1, 2]. Already in 1952,
+compressional z-pinches produced signiﬁcant neutron yields from the nuclear fusion of two deuterons. Atﬁrst,
+it was assumed that deuterons were accelerated to fusion energies by multiple elastic collisions in high-
+temperature plasmas. However, in 1956 at Harwell, Kurchatov pointed out that‘acceleration of ions in the
+longitudinal electric ﬁeld is possibly the explanation for the appearance of neutrons’ and that ‘some types of
+instabilityK may play an important role in accelerating particles’ [3]. In a typical compressional z-pinch,
+deuterons were accelerated up to 200 keV energies and produced 108 beam-target neutrons at a 150 kA
+current [1].
+Since the 1960s, fast ions have been extensively studied in dense plasma foci(DPFs) [4, 5]. It was shown that,
+even though more than one acceleration mechanism might play a role, the principal acceleration occurs at the
+time of m=0 instabilities [6]. During the past 60 years, a lot of hypotheses were proposed to explain physical
+processes connected withm=0 instabilities. However, the exact acceleration mechanism has remained the
+source of controversy[6–8]. Recently, state-of-the-art numerical codes have opened up new possibilities to solve
+this very old problem in plasma physics. The dynamics of deuterium gas-puff z-pinches and DPFs was simulated
+by the fully kinetic particle-in-cell LSP code[9–12] as well as by 3D-MHD GORGON code[13]. Most of these
+OPEN ACCESS
+RECEIVED
+19 December 2017
+REVISED
+17 April 2018
+ACCEPTED FOR PUBLICATION
+16 May 2018
+PUBLISHED
+31 May 2018
+Original content from this
+work may be used under
+the terms of theCreative
+Commons Attribution 3.0
+licence.
+Any further distribution of
+this work must maintain
+attribution to the
+author(s) and the title of
+the work, journal citation
+and DOI.
+© 2018 The Author(s). Published by IOP Publishing Ltd on behalf of Deutsche Physikalische Gesellschaft
+
+=== PDF page 3 ===
+simulations attempted to explain a high DD neutron yield of 4×1013 in a deuterium gas-puff on the Z machine
+[14, 15]. In our opinion, it would be useful to have more experimental data to validate numerical codes with
+respect to ion acceleration. For this purpose, we have carried out deuterium gas-puff experiments on the GIT-12
+generator at ∼3 MA current and∼μs rise time. In our previous experiments, the emphasis was put on neutron
+production [16, 17]. On the one hand, neutrons carry the information about accelerated ions[18]. On the other
+hand, neutron production is inﬂuenced also by target deuterons. Therefore, our recent experiments have been
+focused on direct diagnostics of fast ions on GIT-12. GIT-12 is unique in the use of a novel z-pinch conﬁguration
+[19] that is able to accelerate deuterons to an unprecedented energy exceeding 30 MeV. This isﬁfty times the ion
+energy provided by the GIT-12 driving voltage. An advantage of higher energies is smaller inﬂuence of a given
+magnetic ﬁeld on ion trajectories. Another advantage is that multi-MeV deuterons can be analyzed by many
+techniques, including several novel(to z-pinches) diagnostic methods.
+In this paper, we present angular, spatial, spectral and temporal characteristics of ion emission from the
+deuterium gas-puff z-pinch. An important result for the discussion of ion acceleration mechanism is the off-axis
+emission of >20 MeV deuterons from concentric circles of a large diameter. The acceleration of>20 MeV
+deuterons is explained by the increase of the z-pinch impedance with a sub-nanoseconde-folding time. The high
+impedance and the generation of>GV m−1 electric ﬁelds could result from a breakdown of quasi-neutrality and
+a gap formation after the ejection of plasmas fromm=0 constrictions.
+The paper is organized as follows: section2 describes the z-pinch load used in our experiment on GIT-12.
+Section 3 presents the experimental data on the ion emission. Section4 discusses the experimental results and
+provides some conclusions on the ion acceleration mechanism. Section5 describes how our better knowledge of
+the ion acceleration mechanism was used to increase neutron yields above 1013. Finally, section6 summarizes
+the most important points of this paper.
+2. Hybrid deuterium gas-puff on GIT-12
+Our z-pinch experiments on the GIT-12 generator are carried out with a hybrid deuterium gas-puff[17]. In this
+conﬁguration, an inner 8 cm diameter annular deuterium gas-puff is surrounded by an outer hollow cylindrical
+plasma shell of 35 cm diameter. The main idea behind using the plasma shell is to form a homogeneous,
+uniformly conducting current sheath prior to implosion(see [17, 20] for more details). A hollow cylindrical
+plasma shell consisting of hydrogen and carbon ions is injected between electrodes by 48 polyethylene cable
+guns. The optimal conditions for high deuteron energies and large neutron yields are achieved when the cable
+guns are triggered 1.7–1.8 μs before the main z-pinch current. This timing provides a∼5 μgc m−1 mass loading
+of the plasma shell inside the anode–cathode region. A total linear mass of the deuterium gas-puff is about
+100 μgc m−1. Both the anode and cathode are formed by a stainless-steel(SS) mesh with a transparency of about
+70%. Due to multiple reﬂections of a fraction of the gas onto the mesh electrodes, the gas is spread out over a
+large area. A schematic diagram of our experimental setup together with a simulated gas distribution is
+illustrated in ﬁgure 1.
+The pinch forms between the anode and cathode wire meshes separated by∼25 mm. During implosion
+some mass can be lost through the meshes. An implosion lasts 700 ns, and a maximum velocity reaches
+6.5×105 ms −1. Stagnation occurs at a 2.7 MA current. At stagnation, a constriction is formed near the anode
+as shown inﬁgure 2. Accurate time measurement shows that high energy(>2 MeV) bremsstrahlung radiation
+and the principal neutron pulse are generated immediately after the plasma ejection from the neck(see also the
+increase of x-ray background radiation between−1 and 4 ns). An average neutron yield is 2×1012 per shot.
+3. Experimental results
+3.1. Angular, spatial and spectral properties of ion emission
+The information about ion emission is obtained by a detector placed on the axis(see ﬁgure 3(a)). This detector
+measures simultaneously angular, spatial, and spectral properties of ion emission. The angular distribution is
+measured by large samples of HD-V2 GafChromicﬁlms at about 10 cm below the cathode mesh. Figure3(b)
+shows a typical beam proﬁle of >20 MeV hydrogen ions. The effective area of the detector is reduced by a
+shielding mask and 3 cutouts. At the center of each cutout there is a pinhole, thereby providing a spatial
+distribution of the ion source. Three pinholes are used to estimate ion emission anisotropy.
+Figures 3(c) and (d) show pinhole images of deuterons with energies above 2 and 6 MeV, respectively.
+Evidently, fast ions produced a radiograph of the cathode mesh.(Note: it is theﬁrst ion radiograph produced by
+a z-pinch. A point pinhole acts as a point source used, for example, in laser-driven proton radiography.) The
+marks in the cathode mesh enabled us to identify the radial position of the ion emission in each shot. Analyzing
+tens of shots, we found out that the ion emission center was in the center of the cathode within a 2 mm accuracy.
+2
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 4 ===
+As shown inﬁgure 3(d), a very characteristic feature of the pinhole images is the detection of concentric circles.
+These circles were also observed in DPFs[21, 22] and Ar gas-puff z-pinches[23]. However, the data from those
+experiments were not sufﬁcient to answer a key question: does the annulus represent a real spatial distribution of
+an ion source or is it created by magneticﬁelds after ion acceleration?
+To differentiate between these two hypotheses, we take advantage of high ion energies and the
+comprehensive ion diagnostics on GIT-12. If the circle is created by azimuthal magneticﬁelds which bend ions
+emitted from a divergent point source[24], then the observed diameter will depend on the deuteron energy
+because the Lorentz force depends on the deuteron velocity as shown inﬁgure 4(a).
+From this point of view, a very important result is that the circles seen by various detectors in the stack of the
+pinhole camera are of comparable diameters(see ﬁgures 3(c) and (d)). It indicates that the circles are formed by
+ions with various energies. To conﬁrm this, we used a so-called radiochromicﬁlm (RCF) stack spectroscopy
+[25, 26]. This method is based on the fact that each RCF in the stack has a different sensitivity to deuterons(see
+ﬁgure 5(b)). If there is a high number of RCFs in the stack, the ion energy spectra can be unfolded as in the shot
+presented in ﬁgure 5. The spectrum depends on the region which is selected for analysis. Figures5(c), (d) show
+that the part of the ring at a 1 cm diameter is formed by deuterons with a very broad energy spectrum. It rules out
+the hypothesis that the circle was produced by magneticﬁelds focusing ions from one divergent central point
+source towards a pinhole(see ﬁgure 4(a)). Thus a more plausible explanation is that the circle in pinhole images
+somehow reﬂects the spatial distribution of an ion source. Of course the diameter of a circular source at its origin
+may differ from that observed in the plane of the cathode mesh. The difference between these two diameters,
+i.e.the original diameter and the diameter observed by the pinhole camera, depends on the position of an ion
+Figure 1. Schematic diagram of the experimental setup with the gas distribution at 300μs after valve opening. The time-dependent gas
+distribution was calculated in 2D by an ANSYS FLUENT computationalﬂuid dynamics code.
+Figure 2. (a) Soft x-ray images of a deuterium gas-puff z-pinch. The timet=0 corresponds to the sharp onset of aγ-ray pulse. (b)
+Bremsstrahlung radiation detected by a heavily shielded neutron time-of-ﬂight (nToF) detector.
+3
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 5 ===
+Figure 3. Measurement of angular, spatial and spectral properties of ion emission.(a) Scheme of the axial ion detector.(b) An image of
+the beam proﬁle detected at 10 cm. Images from a three-pinhole camera(magniﬁcation of 0.55 and a pinhole diameter of 0.4 mm)
+recorded by theﬁrst (c) and third (d) layer of a stack of HD-V2ﬁlms. Spatial scales correspond to the plane of the cathode mesh.
+Figure 4. Detection of ions by the pinhole camera.(a) A divergent point source.(b) Collimated ion beams emitted from a circle.
+Because of the charge and current neutralization of ion beams in a low pressure gas, we assume the ballistic transport below the
+cathode mesh.
+4
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 6 ===
+source above the cathode mesh and on the strength of magneticﬁelds. A simple case occurs if there is no
+magnetic ﬁeld along ion paths. However, it seems more likely that magneticﬁelds play some role.
+The model shown inﬁgure 4(b) illustrates how the non-monoenergetic circle can be detected even in the
+presence of magneticﬁelds. The non-monoenergetic annulus could be explained by time-variable magnetic
+ﬁelds and by collimated ion beams emitted from a circle(likely near the anode). As shown inﬁgure 4(b), off-axis
+ions can be focused towards on-axis pinholes for a speciﬁc combination of magneticﬁelds and ion energies. If
+the ion source has a broad energy spectrum and if the magnitude of the magneticﬁeld is changing(but the
+‘topology’ remains the same), the annular ion source will be detected by the on-axis pinhole camera as a non-
+monoenergetic circle. In this case, the detection of ions through pinholes is a function of time and ion energy.
+The role of magneticﬁelds is supported by the ion emission anisotropy observed with the pinhole camera
+along a different line of sights(see differences between individual pinhole images inﬁgure 5(c)). We are able to
+reproduce the most important features observed in three-pinhole images by an appropriate choice of initial
+radii, ion beam divergences and magneticﬁelds. The pinhole images were reconstructed with the product of
+magnetic ﬁeld and ion trajectory length ò ´» q ·BZBd l between 10 and 20 T cm. Further details on the
+reconstruction go beyond the scope of this article and will be the subject of a future paper. Here, we only
+mention that 20 T cm is not a high value considering the total current of 2.7 MA. On the one hand, this shows
+how the current is concentrated near the axis. On the other hand, it should be taken into account that the
+magnetic ﬁeld during the ion acceleration might be decreasing and that the on-axis pinholes detect preferentially
+less deﬂected ions, i.e. provide the information about a relatively weak magneticﬁeld.
+The inﬂuence of magneticﬁelds on ion trajectories is more apparent in the radial lines observed by the beam
+proﬁle detector inﬁgure 3(b). Experimental results suggest that radial lines can be produced by collimated ion
+beams which are deﬂected by azimuthal magneticﬁelds (see ﬁgure 6(a)). To provide a clear evidence of this
+hypothesis, we analyzed the shots where the intersection of radial lines was close to one pinhole. In these cases, it
+was possible to assign radial lines to individual sources. As shown inﬁgure 6(b), the number and position of
+individual spots in the ion pinhole image seem to correlate with the radial lines detected by the beam proﬁle
+detector. This correlation is an important result because it enables one to determine not only the initial position
+of emitted ions but also to estimate the azimuthal magneticﬁeld Bθ along the ion trajectory. In other words, we
+can use, for theﬁrst time, z-pinch driven ion deﬂectometry to evaluate the magneticﬁeld near the z-pinch axis.
+Figure 5. (a) 5 mm thick stack of 21 HD-V2 and EBT-3 GafChromicﬁlms in shot 1845 with(3.4±0.6)×1012 neutrons. (b) Spectral
+response of each RCF in the stack.(c) Image from the three-pinhole camera recorded by the eleventh HD-V2ﬁlm. Spatial scales
+correspond to the plane of the cathode mesh.(d) Deuteron energy distribution functions unfolded from the stack of RCFﬁlms (see
+supplemental material available online at stacks.iop.org/NJP/20/053064/mmedia for the results from a three-pinhole camera).
+Three spectra (black, red and blue) correspond to three regions selected inﬁgure 5(c). (e) Soft x-ray image at the onset of aγ-ray pulse.
+5
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 7 ===
+In the non-relativistic case, if we neglect the effect of radial electricﬁelds and axial magneticﬁelds, the deuteron
+deﬂection θ from the z-axis is given by
+òq = q() · () emE Bzsin 2 d, 1dd
+where e, md and Ed are the deuteron charge, mass andﬁnal kinetic energy after acceleration, respectively.
+Interestingly, the deﬂection angle depends neither on the way how ions are accelerated nor the way how the
+azimuthal magnetic ﬁeld is distributed in the z-pinch. The radial lines displayed inﬁgure 6(b) were near the end-
+point energy (33 MeV in this particular shot). Equation (1) therefore shows that the relatively long radial lines in
+ﬁgure 6(b) were not caused by a broad ion energy spectrum, but mainly by the variability of the integralò qB zd .
+To obtain quantitative results, we simulated trajectories of off-axis ions. The radial lines in the beam proﬁle
+detector and individual spots in the pinhole camera could be easily reproduced with the azimuthal magnetic
+ﬁeld ranging from 10 to>30 T cm (see ﬁgure 6(c)). These values demonstrate that the magneticﬁeld during the
+emission of the most energetic ions is highly time-variable. The variable magneticﬁeld partly justiﬁes the model
+described in the previous paragraphs and displayed inﬁgure 4(b).
+3.2. Time of ion emission
+Our three-pinhole camera can be used with small semiconductor detectors providing some spatial and temporal
+information. However, due to a strong bremsstrahlung pulse, we measure the time of ion emission mostly by the
+method described in[19]: a small piece of a LiF sample is placed below the cathode mesh(see ﬁgures 7(a), (b)).
+This way, >500 keV deuterons are converted to neutrons by the7Li(d, n) reaction. The nuclear reactions of
+deuterons with 7Li isotopes produce the radial neutron peak at about 12 MeV as shown inﬁgure 7(c). The
+production time of this neutron peak is measured by our neutron time-of-ﬂight (nToF) detectors [17]. Because
+of the temporal dispersion of neutrons, one of nToF detectors should be placed as close to a neutron source as
+possible. In our case, the nearest nToF detector is placed at 2 m. At this distance, the dispersion of the neutron
+peak of about 7 ns is on the order of temporal resolution of our detectors[27]. The neutrons and gammas from
+the nToF detector at 2 m are displayed inﬁgure 7(d).I n ﬁgure 7(d), the neutron signal was shifted by the time-of-
+ﬂight of 12 MeV neutrons, i.e.the energy of7Li(d, n) peak. In order to take into account theﬁnite width of the
+energy peak and neutron scattering on GIT-12, we used the Monte Carlo N-particle(MCNP) code [28] and we
+simulated the neutron signal at 2 m. The bestﬁt of the MCNP simulation to the measured signal was obtained
+for the neutron spectrum calculated from the nToF detector at 25.7 m(see ﬁgure 7(c)) and for the neutron
+emission that was simultaneous with>2 MeV photons (see red line inﬁgure 7(d)). It means that the emission of
+>500 keV deuterons lasted for≈10 ns and its start corresponded to the onset of bremsstrahlung radiation.
+We were also interested in the spatial dependence of the ion emission time. For this purpose, we placed LiF
+samples at various radial positions ranging from 0 to 26 mm from the z-pinch axis. Even though the number of
+neutrons from the LiF catcher depended on the radial position of the sample, we did not observe any signiﬁcant
+radial dependence of neutron energy spectra or the rise time of neutron signals at 2 m. It indicates that the onset
+of on-axis ion emission was simultaneous(within 1 ns precision) with the onset of off-axis ions.
+Figure 6. (a) Schematic of radial line production at the beam proﬁle detector. (b) Ion pinhole image(left) and the corresponding part
+of the beam proﬁle detector (right). (c) Simulation of the radial lines originating from the ion sources(in red). Color indicates the
+product Bθ·Z ranging from 10 to 30 T cm. In the shots with a larger detector, the peak value of 60 T cm was observed.
+6
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 8 ===
+3.3. Axial position of ion acceleration
+In the previous section, we have shown that the ion emission started simultaneously with the>2 MeV
+bremsstrahlung radiation. If we consider the correlation of the bremsstrahlung radiation with the plasma
+dynamics shown inﬁgure 2, we can conclude that deuterons are accelerated immediately after the plasma
+ejection from the constriction. At this moment, the plasma column is faintly visible only near the cathode. There
+is no signiﬁcant emission at the original position of the neck. It is therefore natural to expect that ions are
+accelerated in this region with a dramatic change of plasma emission, i.e.in the gap formed near the anode.
+The vertical (axial) position of ion acceleration is studied by two independent methods. Theﬁrst method
+relies on the analysis of images from the pinhole cameras observing the ion source along a different line of sights.
+Because of the magneticﬁeld effects, the analysis of the pinhole images is not straightforward and will be
+described in another paper. Here we want to present the results from a more direct measurement. In the second
+method, we place a pyramid from four wires 1 cm above the cathode mesh(see ﬁgure 8). The main idea is not to
+change the dynamics in the region where the gap is formed. If the ions are accelerated in the gap near the anode,
+the ions can go through the Al wires and can record the pyramid in ion pinhole images below the cathode mesh.
+To conﬁrm this idea, we carried out 3 shots with the Al pyramid. The neutron yields remained at about 2×1012.
+As shown inﬁgure 8(a), the soft x-ray emission above the cathode mesh was signiﬁcantly inﬂuenced by the Al
+wires, however, the plasma dynamics near the anode seemed to be similar as in the shots without an Al pyramid.
+In particular, the gap was formed near the anode after the implosion of a deuterium gas-puff onto the axis. The
+pinhole image of the deuterons with energies above 2.1 MeV is shown inﬁgure 8(c). Here, we can see the shadow
+of the top of the pyramid, namely the aluminum wires crossed at 10 mm above the cathode mesh. This suggests
+that on-axis ions were really accelerated above the pyramid, i.e.in the low-emission region after the plasma
+ejection from necks.
+Figure 7. (a) Photo and (b) ion pinhole image of the cathode mesh and the on-axis LiF sample in shot no.1840 with 2.1×1012
+neutrons. (c) Radial nToF signal at 25.7 m from the deuterium gas-puff with the LiF sample.(d) Experimental (black line) and
+simulated (green line) neutron signal measured by the radial nToF detector at 2.00 m. Red line represents the signal of high energy
+bremsstrahlung radiation above 2 MeV. High energy photons and neutrons were detected by the same detector and recorded on the
+same waveform. The MCNP simulation revealed how the neutron ToF signal was affected by spectrum broadening and by the neutron
+scattering in 20 cm thick lead shielding.
+7
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 9 ===
+4. Discussion of ion acceleration mechanism
+4.1. Most important experimental results
+The most important experimental facts on the ion emission can be summarized as follows:ﬁrst, maximum
+energies of hydrogen ions exceed 30 MeV. Second, ions are emitted not only from the axis but also from
+concentric circles. Third, the≈cm diameter of circles is larger than the diameter of compressed necks. Fourth,
+high energy ions are emitted from many sub-millimeter spots rather than from a dispersed source(see
+ﬁgures 5(c) and 6(b)). Fifth, the ion beam proﬁle at >20 MeV consists of radial lines which are produced by a
+variable magnetic ﬁeld deﬂecting collimated (10 mrad) microbeams. Finally, ions are accelerated in a gap
+which is formed after the plasma ejection from a neck. All these facts together rule out many hypotheses on ion
+acceleration mechanisms.
+In most of the previous works on ion and neutron emission, experimental results allowed more than one
+interpretation, mainly because of low ion energies. In fact, there are several mechanisms which can accelerate
+∼MeV deuterons on MA devices. However, it is difﬁcult to explain all the above experimental results by any of
+the existing theories. In order to show these difﬁculties, we will provide a brief discussion of the most frequent
+hypotheses in what follows.
+4.2. Acceleration mechanisms not based on the generation of axial electricﬁelds
+In this section we consider the mechanisms which are not primarily based on the generation of large axial electric
+ﬁelds. Historically, there has been interest in the thermonuclear mechanism, i.e.in ions accelerated to fusion
+energies by multiple elastic collisions in high-temperature plasmas. In our case, however, the ion acceleration by
+elastic collisions in a compressed z-pinch[8, 29–31] cannot explain 30 MeV deuteron energies, ion emission
+originating outside a neck, and high ion emission anisotropy observed in our experiment(small anisotropy of
+ion emission could arise even from initially isotropic distribution because of the inﬂuence of azimuthal magnetic
+ﬁelds on ion trajectories[32]). The latter two observations also rule out the gas-dynamic model of a neck[8, 33]
+and the Coulomb explosion of hot spots[34]. Another hypothesis is the formation of energetic ion tail by
+microturbulences [7, 35–37]. Current-driven turbulences favor the ion acceleration in the direction of the
+electron ﬂow. This is inconsistent with an intense ion beam collimated towards the cathode. A similar argument
+can be used against collective ion acceleration mechanisms[38]. Further, one can speculate that the ion
+acceleration is a gradual process, such as the Fermi mechanism[3, 39]. However, in that case, we would expect a
+poorly collimated ionﬂow from a dispersed on-axis source rather than well collimated emission from many sub-
+mm off-axis spots.
+It seems difﬁcult to explain high ion energies and collimated ion beams without acceleration in electricﬁelds.
+In what follows, we will therefore focus on another group of the acceleration mechanisms which are based on the
+generation of axial electricﬁelds.
+4.3. Acceleration of high energy deuterons by axial electricﬁelds
+Our experimental observations, particularly the occurrence of collimated microbeams at high energies, indicate
+that high axial electricﬁeld is generated in a low-density region. The acceleration of ions observed in our
+experiment requires the peak voltageV above 30 MV. This voltage isﬁfty times the GIT-12 open-circuit voltage
+Figure 8. (a) Side-on soft x-ray images of the gas-puff implosion onto an Al pyramid. The timet=0 corresponds to the sharp onset of
+a γ-ray pulse. (b) On-axis view of the cathode mesh with the pyramid from 370μm diameter Al wires.(c) Axial ion pinhole image with
+a 300 μm spatial resolution in shot no.1847 with 2.1×1012 neutrons. Spatial scales correspond to the plane of the cathode mesh.
+8
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 10 ===
+of 0.6 MV and, therefore, needs to be explained. The voltage is likely driven by the inductive energy stored
+around the z-pinch during the decrease of a current. The decrease of a current dI/dt=−V/L should last for a
+sufﬁciently long period to accelerateﬁnite-inertia particles. The acceleration of deuterons by a 30 MV voltage
+takes time Δt of 400 ps for a 1 cm gap. Then the current dropΔI equals ò-
+D
+()VL t d
+t
+0 . However, sinceΔt is
+very short (comparable with an electromagnetic transit time inside the chamber), it is difﬁcult to estimate the
+inductance L precisely. Therefore, we calculate the current drop and other conditions required for the
+acceleration of 30 MeV deuterons directly from the Maxwell equations with the displacement current.
+In our simple model, we use the Gaussian proﬁle of an axial current density and we let it exponentially
+decrease with the decay timeτ as
+t=- - ⎜⎟
+⎡
+⎣⎢
+⎛
+⎝⎜
+⎞
+⎠⎟ ⎛⎝ ⎞⎠⎤⎦⎥() · ( )jr t j rw t,e x p 2 exp . 2zo 22
+The drop of this conduction current generates electricﬁelds. In a cylindrical geometry we have
+m
+¶
+¶ = ¶¶ -j⎡⎣⎢ ⎤⎦⎥() ( )Etr r rB j11 1 ,3z z
+¶¶
+¶ = ¶j ()Bt Er .4z
+Knowing E and B, the single-particle motion of deuterons can be calculated for various initial radial positions
+using a relativistic equation of motion and the Lorentz force
+g =+ j() () ( )vt qm Ev Bd d ,5z zr
+g =- j() () ( )vt qm vBd d .6r z
+This way, we can obtain the velocity and the kinetic energy of deuterons accelerated in the gap of a lengthl. The
+results for the initial current of 2.7 MA and the gap length of 1 cm are shown inﬁgure 9. Figure 9(a) shows the
+maximum energy gained by on-axis deuterons with various decay timesτ and current diameters
+=w w22 l n 2FWHM . For instance, 30 MeV energies can be reached with a current decay timeτ≈0.4 ns and
+a current diameterwFWHM=1 cm. A larger diameter(smaller inductance L) requires a shorter decay time and
+vice versa. In all cases, 30 MeV deuterons are accelerated by>3G Vm −1 electric ﬁelds generated during the
+decrease of a conduction current with a sub-ns decay time and with a substantial dropΔI corresponding to a
+signiﬁcant fraction of the total current.(It should be noted that we observe a sharp dip in the dI/dt waveform
+during the ion emission. However, the observed dip in dI/dt is not sufﬁciently huge to generate 30 MV voltages.
+The reason of it could be a limited temporal resolution and relatively distant radial positions of our probes which
+are not able to measure sub-nanosecond changes of the current near the z-pinch axis, see[40].)
+We also study trajectories of off-axis deuterons during acceleration. In order to reproduce the radial lines in
+ﬁgure 6, we are interested in the path of the deuterons originating from∼1 cm radius and accelerated to
+>26 MeV. Several exemplary paths of deuterons emitted at different times during the generation of an
+Figure 9. (a) Maximum energy gained by on-axis deuterons within a 10 mm gap for various decay timesτ and widths wFWHM of a
+2.7 MA current column. (b) Trajectories of deuterons emitted from a∼1 cm diameter and accelerated to 26 MeV during the decrease
+of the current with the diameterwFWHM=1 cm. Color indicates the productBθ·Z ranging from 10 to 25 T cm.
+9
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 11 ===
+electromagnetic pulse are displayed inﬁgure 9(b). Evidently, because of the decreasing magneticﬁeld, the
+deﬂection of ions is falling from 250 to 100 mrad with the productBθ·Z ranging from 25 to 10 T cm. This is in
+agreement with the radial lines observed in the shot presented inﬁgure 6. Even though the results mentioned
+above are derived from the simpliﬁed model which describes only 1 cm of the total z-pinch length, our model
+provides illustrative information on spatial and temporal scales that could explain the acceleration of deuterons
+at a 3 MA current.
+The acceleration by a current drop, sometimes called‘a current disruption’, was suggested decades ago
+[41–43] and later modiﬁed by the effects of peripheral plasmas[44] and electron magnetohydrodynamics
+(EMHD) [45]. Nevertheless, we should note that the current drop is only the response to a rapid change inside
+the z-pinch. Therefore we have to ask: what is the primary cause of electricﬁelds and voltages in the z-pinch?
+From the point of view of an equivalent circuit, we have toﬁnd the source of the impedanceZ>10 Ω causing
+the current drop and the voltage generation according to =» - V ZI L I t dd 3 0 MV. From theﬂuid point
+of view, we have to explain the electricﬁeld above 3 GV m−1 along 1 cm. The latter will be the subject of the
+following section.
+4.4. Acceleration mechanisms based on the generation of axial electricﬁelds
+The origin of axial electricﬁelds in a z-pinch can be discussed on the basis of the individual terms in a generalized
+Ohm’s law. In what follows, we will use Ohm’s law in the form
+h=- ´ + + ´ ()neEv B j j B 1 ,7
+where v is the ﬂuid velocity, n is the electron density and where the pressure gradient and inertia terms are
+neglected.
+Large electric ﬁelds in z-pinches are often ascribed to thev×B term during global[46–49] or local [2, 9, 13,
+50–53] implosions. (Note: mechanisms based on explosions[54, 55] should produce electricﬁelds towards the
+anode.) However, to generate>3G Vm −1 ﬁelds at 3 MA, high implosion velocities or small diameters of a
+current-carrying column are needed. For instance, in the case of a<6×105 ms −1 velocity, a magneticﬁeld
+should be >5 kT which means a pinch radius below 100μm. When we take theﬁnite acceleration time into
+account, the minimal radius should be below 30μm to generate an averageﬁeld above 3 GV m−1 for 400 ps. It is
+not easy to imagine such a small diameter of a still-imploding, 1 cm long plasma column carrying the current of
+almost 3 MA. Especially when we do not observe any implosion during the ion emission. But most importantly,
+a sub-mm diameter would lead to high deuteron energies mainly on the axis whereas we detect similar ion
+energies also at a cm diameter. To explain our observations, one could hypothesize many currentﬁlaments at a
+large radius. In this case, however, the current in each individualﬁlament would be lower and consequently the
+diameter of implodingﬁlaments should be even smaller, likely less than one micrometer. The problem with very
+small diameters also occurs in the case of mechanisms based on the magnetic reconnection during the evolution
+of individual currentﬁlaments [24, 56, 57]. These mechanisms with astrophysical relevance do not intrinsically
+require implosion. However, they need a fast change of a very complex topology of high magneticﬁelds to
+explain our observations mentioned in section3. As a result we have not been able to obtain>3G Vm −1 ﬁelds
+along a 1 cm gap with reasonable parameters. Therefore we should consider other terms in the generalized
+Ohm’s law.
+As for the Hall term, the axial acceleration of ions by thej×B force was considered by Haines[51] and
+partially also by Gribov[58] in the form of EMHD resistance[59]. In our case of reasonableﬁelds Bθ100 T,
+the ue×B term will reach 3 GV m−1, if the relative electron–ion velocity ue is 3×107 ms −1  0.1 c.I ti s
+difﬁcult to see how such a velocity could occur in the radial direction along the whole gap of 1 cm.
+As for the resistive termηj, an anomalously high value is usually explained by current-driven
+microinstabilities that are triggered in low-density plasmas during a disruption. In z-pinches, lower-hybrid or
+ion-acoustic turbulences have been supposed to be the most important[7, 60, 61] and their inﬂuence on ion
+acceleration was discussed[40, 58, 61, 62]. The strength of this hypothesis is that(i) anomalous resistivity does
+not require a sub-mm current diameter,(ii) turbulences might occur after sweeping up the plasma from a neck,
+(iii) their onset could be fast, and(iv) they were observed experimentally in DPFs[63]. The most problematic
+issue is that a sufﬁciently high resistance requires large values of effective collision frequencies andﬂuctuation
+electric ﬁelds. For instance, based on the energy-density consideration, the saturation level ofﬂuctuation ﬁelds is
+given by [64]
+  = ()En m u me ju12 12 12 ,80 sat2 ee e2 e e
+10
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 12 ===
+ = ()E nmu jm ue .9sat ee e20 e e0
+These equations show that it is difﬁcult to support 3 GV m−1 ﬁelds by current densitiesj of the order
+of MA cm−2 even with relativistic electron drift velocitiesue.
+As shown above, there is a difﬁculty to justify>3G Vm −1 electric ﬁelds and >10 Ω impedances in plasma
+loads. Therefore, instead of invoking anomalous collisions, attention could be drawn to another phenomenon
+connected with sweeping up the plasma from a neck. In necks, the line density is decreasing whereas the current
+density, voltage, electron drift velocity and magneticﬁeld are increasing. Under these conditions, the breakdown
+of quasi-neutrality could occur and the collisionless gap could be formed. Of course, the gap formation should
+be conﬁrmed by simulations. However, from the experimental point of view, the occurrence of plasma erosion
+and gap formation in pulsed power devices is not unusual. In fact, the transition from a low impedance plasma to
+a high impedance gap is the main principle of plasma-ﬁlled diodes [65–69]. In the following section, we will
+therefore consider the formation of a gap where an impedance is determined by space-charge limited bipolar
+ﬂow and/or by self-magnetic insulation.
+4.5. Ion acceleration in collisionless gap
+The impedance of a gap can be roughly estimated from the experimentally modiﬁed formula [70, 71] for
+parapotential ﬂow in pinched-electron-beam diodes
+gg g=+ -[] ( ( )) ( )I RDkA 5.5 ln 1 , 10 21 2
+where R is the (plasma) cathode radius, D is the anode–cathode gap, and g =+ eV m c1 e 2. For V=30 MV
+and R/D≈1 we obtain the total current of about 1.5 MA and the impedance of 20Ω. This impedance and the
+signiﬁcant current drop mean that 30 MV voltages can be generated by our z-pinch if the transition from a
+collisional current in unstable plasmas to a beam current in a collisionless gap occurs. Such dynamics is actually
+analogous to the main principle of plasma-ﬁlled diodes and plasma-opening switches where the gap formation
+in plasma is used for power and voltage multiplication[72–74]. Several plasma-ﬁlled diode experiments, e.g.
+[74], even have geometry and results similar to ours. The main differences seem to be higher plasma and current
+densities in our experiment.
+The gap formation explains not only the impedance needed for the generation of 30 MV voltages but also
+other observations such as ion acceleration in a tenuous region after plasma ejection from a constriction. An
+important counter-argument against the diode-like mechanism was raised by Haines who emphasized the role
+of the conservation of a momentum[61]. It is really difﬁcult to reconcile a macroscopic momentum
+conservation law with MA ion currents estimated in[63]. However, if the ion current forms only a fraction of the
+total current (as in [19]), the total momentum is conserved as shown by Adler for various conﬁgurations of ion
+beam systems [75]. From this point of view, it seems more relevant to study the most intriguing result, i.e.the
+formation of rings in our ion pinhole images. Interestingly, similar ion pinhole images were observed in
+pinched-beam diodes (see ﬁgure 7 in[76]). The ring-like structures were also observed in the electron beam
+imprint in a plasma-ﬁlled diode [74]. The latter experiment suggests that the circular ion source might be
+connected with the electronﬂow at the anode. Even though it is still not clear how the rings are created, the
+similarity between our experiment and pinched-beam diodes could support the hypothesis on the gap
+formation. Of course, there are signiﬁcant differences between our z-pinch and ion diodes. However, taking into
+account temporal and spatial characteristics of our ion emission and the need for the high impedance, we
+wonder whether the similarity of the ion pinhole images could be a pure coincidence. In our opinion, the
+connection of ion diodes with ion acceleration in z-pinches should be studied in more detail. We believe that it
+could facilitate the interpretation and simulation of physical processes in both devices.
+5. Generation of 1013 neutrons with a large neutron-producing sample
+The knowledge gained in our experiment has signiﬁcant implications for future research. For instance, the
+spatial and spectral information about the ion source helps us to increase neutron yields. As shown inﬁgures 3,
+5(c) and 7(b), many ions are accelerated at large radii. At the periphery, the number of target deuterons is low
+and thus off-axis deuterons cannot produce a signiﬁcant neutron yield. To increase the number of neutrons, we
+use the following neutron-producing catcher. Below the cathode mesh, we place a 0.4 mm thick deuterated-
+polyethylene (CD2)n disk. Its diameter of 35 mm is large enough to catch most of the ions. On the axis, we use a
+small 1 mm thick LiF sample which is more suitable for>2 MeV deuterons. The photo of the sample together
+with results is displayed inﬁgure 10. The pinhole image inﬁgure 10(b) shows a SS holder as well as the LiF
+sample (CD foil is not seen due to a small contrast between the SS foil and the SS foil with the CD sample).A n
+11
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 13 ===
+intense central ion beam with the end-point energy above 21 MeV hit the LiF sample. Also deuterons from the
+circle of a 1 cm radius interacted with the CD catcher. As a result, in the shot presented inﬁgure 10, we achieved a
+high yield of(1.1±0.3)×1013 neutrons. In order to be conﬁdent with absolute yields, the number of neutrons
+is measured by several independent techniques[77]. The signiﬁcant neutron yield increase with a large neutron-
+producing sample can be seen inﬁgure 10(c) which shows the comparison of nToF signals in 3 different
+conﬁgurations at the same current. The black curve shows the shot with a standard D2 gas-puff z-pinch [78]. The
+blue curve displays the shot when a plasma shell is injected around a gas-puff[17]. Evidently, neutron energies
+are increased signiﬁcantly, and the yield is higher by an order of magnitude. Finally, the red line represents the
+last improvement, i.e.1013 neutrons when the large neutron-producing sample is placed ontheaxis.
+6. Conclusions
+In conclusion, we have been interested in the ion acceleration mechanism in deuterium gas-puff z-pinches. High
+energy deuterons generated in our experiment enable us to obtain unique information for z-pinch physics
+(e.g. about magnetic ﬁelds during the ion emission) and to discuss various hypotheses of ion acceleration. In
+z-pinches, more than one mechanism might play a role. However, the comprehensive results from GIT-12
+indicate that the dominant mechanism, which is able to accelerate 30 MeV deuterons, could be connected with
+transition of MHD unstable plasmas to space-charge limited bipolarﬂow. In this case, the 30 MV voltage is
+driven by the inductive energy which is stored around the z-pinch and which is extracted during a sub-
+nanosecond current drop. This behavior can be characterized as a high-density plasma-ﬁlled diode with a
+microsecond conduction time, nanosecond opening switch andﬁfty-fold voltage multiplication. The suggested
+mechanism could explain the time and space of ion acceleration, a high(>10 Ω) impedance, the generation of a
+30 MV voltage and the radial lines in the beam proﬁle detector. The connection of ion diodes with particle
+acceleration in pinches would justify the usage of the terms‘diode mechanism’ and ‘mini-diode’ in DPF and
+x-pinch papers, respectively.
+The similarity between our z-pinch and ion diodes is supported by the rings observed in pinhole images.
+Unlike the previous works, we show that the observed rings reﬂect both the spatial distribution of an ion source
+and the inﬂuence of magneticﬁelds. The origin of rings of a particular diameter has not been identiﬁed but will
+be the subject of our future research. Since similar circles have been observed in various z-pinch conﬁgurations
+and in pinched-beam diodes, they seem to be suitable benchmarks of numerical codes simulating ion
+acceleration after the ejection of plasmas from constrictions.
+Figure 10. (a) Photo and (b) ion pinhole image of a neutron-producing sample. The values of>4.3, >11 and >21 MeV represent the
+deuteron energies needed to penetrate(i) 0.02 mm Al foil and theﬁrst RCF detector;(ii) 0.1 mm stainless-steel foil, 0.02 mm Al foil
+and the ﬁrst RCF detector;(iii) 1 mm LiF catcher, 0.4 mm (CD2)n sample, 0.1 mm SS foil, a 0.02 mm Al foil and theﬁrst RCF detector,
+respectively. (c) Radial nToF signals at 25.7 m from the deuterium gas-puff without the plasma shell(black line), with the plasma shell
+(blue line), and both with the plasma shell and neutron-producing sample(red line). The relative scale of they-axis is the same for all
+waveforms.
+12
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 14 ===
+Acknowledgments
+The authors are grateful to DrA Beresnyak, DrJGiuliani, DrDB Sinars and DrAL Velikovich for many
+useful discussions regarding this paper and to ProfessorDA Hammer for the suggestion of an impedance
+determined by space-charge limited bipolarﬂow. This research has been supported by the Grant Agency of the
+Czech Republic (Grant No. 16-07036S), the Czech Ministry of Education(Grant Nos. LTT17015 and
+LTAUSA17084), the Czech Technical University in Prague(Grant No. SGS16/223/OHK3/3T/13), and TPU
+Competitiveness Enhancement Program grant.
+ORCID iDs
+D Klir https://orcid.org/0000-0002-0510-3653
+P Kubes https://orcid.org/0000-0003-1356-8765
+References
+[1] Andrianov A Met al 1958 Proc. 2nd United Nations Int. Conf. on Peaceful Uses of Atomic Energyvol 31 (Geneva) ed J H Martens(Geneva:
+United Nations) p 348
+[2] Anderson O A, Baker W R, Colgate S A, Ise J and Pyle R V 1958Phys. Rev. 110 1375
+[3] Kurchatov I V 1956At. Energy 1 359
+[4] Bernard A et al 1998 J. Moscow. Phys. Soc.8 93–170
+[5] Krishnan M 2012IEEE Trans. Plasma Sci.40 3189
+[6] Haines M G 2011Plasma Phys. Control. Fusion53 093001
+[7] Ryutov D D, Derzon M S and Matzen M K 2000Rev. Mod. Phys.72 167
+[8] Vikhrev V V and Korolev V D 2007Plasma Phys. Rep.33 356
+[9] Welch D R, Rose D V, Clark R E, Mostrom C B, Stygar W A and Leeper R J 2009Phys. Rev. Lett.103 255002
+[10] Welch D R, Rose D V, Thoma C, Clark R E, Mostrom C B, Stygar W A and Leeper R J 2010Phys. Plasmas 17 072702
+[11] Schmidt A, Tang V and Welch D 2012Phys. Rev. Lett.109 205003
+[12] Offermann D T, Welch D R, Rose D V, Thoma C, Clark R E, Mostrom C B, Schmidt A E W and Link A J 2016Phys. Rev. Lett.116
+195001
+[13] Appelbe B and Chittenden J 2015Phys. Plasmas 22 102703
+[14] Velikovich A Let al 2007 Phys. Plasmas 14 022701
+[15] Coverdale C Aet al 2007 Phys. Plasmas 14 022706
+[16] Klir D et al 2014 Phys. Rev. Lett.112 095001
+[17] Klir D et al 2015 Plasma Phys. Control. Fusion57 044005
+[18] Knapp P F, Sinars D B and Hahn K D 2013Phys. Plasmas 20 062701
+[19] Klir D et al 2016 Phys. Plasmas 23 032702
+[20] Kokshenev V A, Labetsky A Y, Kovalchuk B M, Chaikovsky S A, Fedunin A V, Fursov F I, Kurmaev N E, Rousskikh A G,
+Shishlov A V and Zhidkova N A 2006 Multi-shell plasmaﬂow switch experiments on the GIT-12 generator14th Symp. on High Current
+Electronics (Tomsk, Russia)pp 272–5 http://hcei.tsc.ru/conf/2010/cat/proc_2006/shce/Paper_067.pdf
+[21] Bertalot L, Herold H, Jager U, Mozer A, Oppenlander T, Sadowski M and Schmidt H 1980Phys. Lett. A 79 389–92
+[22] Kwiatkowski R et al 2011 Nukleonika 56 119–23
+[23] Takasugi K, Iwata M and Nishio M 2016J. Phys.: Conf. Ser.688 012120
+[24] Filippov N A 1980JETP Lett. 31 120
+[25] Nuernberg F, Schollmeier M, Brambrink E, Blazevic A, Carroll D C, Flippo K and Roth M 2009Rev. Sci. Instrum.80 033301
+[26] Schollmeier M, Geissel M, Sefkow A B and Flippo K A 2014Rev. Sci. Instrum.85 043305
+[27] Klir D, Kravarik J, Kubes P, Rezac K, Litseva E, Tomaszewski K, Karpinski L, Paduch M and Scholz M 2011Rev. Sci. Instrum.82 033505
+[28] Goorley T et al 2012 Nucl. Technol. 180 298–315
+[29] Potter D E 1971Phys. Fluids 14 1911
+[30] Vikhrev V V 1986Sov. J. Plasma Phys.12 262
+[31] Riley R, Scudder D, Shlachter J and Lovberg R 1996Phys. Plasmas 3 1314
+[32] Vikhrev Sov V V 1989J. Plasma Phys.15 339
+[33] Trubnikov V A 1990Sov. Phys.—Usp. 33 1061
+[34] Oreshkin V I, Oreshkin E V, Chaikovsky S A and Artyomov A P 2016Phys. Plasmas 23 092701
+[35] Vekshtein G E and Sagdeev R Z 1970JETP Lett 11 194
+[36] Vedenov A A and Ryutov D D 1975Reviews of Plasma Physicsvol 6 ed M A Leontovich(New York: Consultants Bureau) p1
+[37] Galeev A A and Sagdeev R Z 1979Reviews of Plasma Physicsvol 7 ed M A Leontovich(New York: Consultants Bureau) p1
+[38] Graybill S E and Uglum J R 1970J. Appl. Phys.41 236
+[39] Deutsch R and Kies W 1988Plasma Phys. Control. Fusion30 263
+[40] Hirano K, Yamamoto T, Shimoda K and Nakajima H 1989J. Phys. Soc. Jpn.58 3591
+[41] Trubnikov B A 1958Plasma Physics and the Problem of Controlled Thermonuclear Reactions(Moscow: Izd. Akad. Nauk SSSR)
+Trubnikov B A 1960Plasma Physics and the Problem of Controlled Thermonuclear Reactionsvol 4 (New York: Pergamon) p8 7
+[42] Fukai J and Clothiaux E J 1975Phys. Rev. Lett.34 863
+[43] Trubnikov B A and Zhdanov S K 1976Sov. Phys.—JETP 43 48
+[44] Trubnikov B A 1986Sov. J. Plasma Phys.12 271
+[45] Solovyov L 1987Fiz. Plazmy 13 325–35
+[46] Artsimovich L A, Andrianov A M, Dobrokhotov E I, Lukyanov S Y, Podgornyi I M, Sinitsyn V I and Filippov N V 1956Sov. J. At. Energy
+1 375
+[47] Bernstein M J 1970Phys. Rev. Lett.24 724
+13
+New J. Phys.20 (2018) 053064 D Klir et al
+
+=== PDF page 15 ===
+[48] Bernstein M J 1970Phys. Fluids 13 2858
+[49] Newman C E and Petrosian V 1975Phys. Fluids 18 547
+[50] Imshennik V S, Osovets S M and Otroshchenko I V 1973Sov. Phys.—JETP 37 1037
+[51] Haines M 1983Nucl. Instrum. Methods207 179
+[52] McCall G H 1989Phys. Rev. Lett.62 1986
+[53] Shmelev D L, Oreshkin V I and Chaikovsky S A 2017J. Phys.: Conf. Ser.830 012018
+[54] Kondoh Y and Hirano K 1978Phys. Fluids 21 1617
+[55] Uhm H S and Lee T N 1989Phys. Rev. A 40 3915
+[56] Syrovatskii S I 1966Sov. JETP 23 755
+[57] Kubes P et al 2013 Plasma Phys. Control. Fusion55 035011
+[58] Gribkov V Aet al 2007 J. Phys. D: Appl. Phys.40 3592
+[59] Gordeev A V, Kingsep A S and Rudakov L I 1994Phys. Rep. 243 215
+[60] Chittenden J P 1995Phys. Plasmas 2 1242
+[61] Haines M G 2001Laser Part. Beams19 345
+[62] Gary S P 1974Phys. Fluids 17 2135
+[63] Bernard A, Garconnet J P, Jolas A, Le Breton J P and de Mascureau J 1978Plasma Physics and Controlled Nuclear Fusion Researchvol 2
+(Vienna: IAEA) p 159
+[64] Davidson R C and Krall N A 1977Nucl. Fusion 17 1313
+[65] Miller P A, Poukey J W and Wright T P 1975Phys. Rev. Lett.35 940
+[66] Kares R J 1992J. Appl. Phys.71 2155
+[67] Swanekamp S B, Stephanakis S J, Grossmann J M, Weber B V, Kellogg J C, Ottinger P F and Cooperstein G 1993J. Appl. Phys.74 2274
+[68] Grossmann J M, Swanekamp S B, Ottinger P F, Commisso R J, Hinshelwood D D and Weber B V 1995Phys. Plasmas 2 299
+[69] Weber B Vet al 2004 Phys. Plasmas 11 2916
+[70] Cooperstein G and Condon J J 1975J. Appl. Phys.46 1535
+[71] Creedon J M 1975J. Appl. Phys.46 2946
+[72] Meger R A, Commisso R J, Cooperstein G and Goldstein S A 1983Appl. Phys. Lett.42 943
+[73] Ottinger P F, Goldstein S A and Meger R A 1984J. Appl. Phys.56 774
+[74] Kovalchuk B M, Zherlitsyn A A and Pedin N N 2010Laser Part. Beams28 547
+[75] Adler R J 1981J. Appl. Phys.52 3099
+[76] Hinshelwood D Det al 2011 Phys. Plasmas 18 053106
+[77] Cikhardt J et al 2017 IEEE Trans. Plasma Sci.45 3209
+[78] Klir D, Shishlov A V and Kokshenev V A 2013Plasma Phys. Control. Fusion55 085012
+14
+New J. Phys.20 (2018) 053064 D Klir et al

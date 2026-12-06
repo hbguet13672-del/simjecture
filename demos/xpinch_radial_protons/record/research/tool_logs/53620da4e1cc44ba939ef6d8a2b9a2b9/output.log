@@ -1,0 +1,16 @@
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+244:  This uses a separate independent report reviewer and never approves a claim or promotes
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+390:outcomes use score_goal criterion_scores (completion 0..1, evidence_refs, finding, remaining)
+391:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+394:Keep three evidence lines in research_support: main_support, main_refutation, and
+429:test of the original quantity. A useful conditional result need not settle the root.
+442:After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+462:At synthesis use the existing deliver action and independent Director, then independent
+463:report review. The Director must supply goal_assessment on the original question. When

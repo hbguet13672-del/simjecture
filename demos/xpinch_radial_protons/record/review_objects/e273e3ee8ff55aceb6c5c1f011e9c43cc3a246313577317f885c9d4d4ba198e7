@@ -1,0 +1,78 @@
+Exit code: 0
+{"id": "exp_8ba5065bcd75e21c1de97901", "binding": {"source": "crosscheck_initial_definitions.py", "args": [], "inputs": {"crosscheck_initial_definitions.py": "16d9f177a93253170d2387c35e0f3ae433567144e5e361981a27274d2f439598", "definition_inputs/initial_energy_audit_v2.json": "4f85c5a34c4ba8980e1b1381331f8cb6bb18a3fd070e72560e920cc6e0abf281", "definition_crosscheck_plan.json": "062e9116980d86ab533d7d8a8d8ab4d275fc99181aea3b1e996667cfe603d7ee", "definition_inputs/4ps/particle_energy.txt": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d", "definition_inputs/4ps/result.json": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38", "definition_inputs/4ps/solver_driver.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5", "definition_inputs/4ps/ledger.json": "809b7c928a7112e77174abd6f7694d512efa18e19c230919367c1ba820e7ac7a", "definition_inputs/4ps/used_inputs": "9e663ec4d12c2134fe89840f7a91ba2cf96f1d841628daee5e83e78223e9ce3a", "definition_inputs/4ps/initial_particles.h5": "061de6b3617fc8e8235e570d300c315f5af283084e9d8f2a63b4b61d9850c520", "transport_audit_inputs/baseline/initial_particles.h5": "493cc611a311c5cbac0ffa5dd9a98f349c6ea9a221c61b86e60f0b3ba8d1f150", "transport_audit_inputs/baseline/diagnostic_repair_summary.json": "2dbff98c8b69a088299a47930fdb3e85705019d06c2a6ae4ba0cc454f50a698a", "transport_audit_inputs/baseline/reduced/particle_energy.txt": "616ceed33e865f3407be7d53c8b1b0c6cc271aeced0806f08bfc1d96a24b6755", "transport_audit_inputs/radial/initial_particles.h5": "8f513150ab6543b0337630d5816a5a471930bce2454be0f87a59448df2a5bf9d", "transport_audit_inputs/radial/diagnostic_repair_summary.json": "d4be90477c3c84a7248bc24bcd1497c0fc783fd67ee68f0e5f1b677b476db26c", "transport_audit_inputs/radial/reduced/particle_energy.txt": "8f5cbd422ed96ac894eee549b98d9d0f40ff685ff273eba5967acc976beb60ed", "transport_audit_inputs/axial/initial_particles.h5": "f5d0cbfe63931f3198fd73f3c8e8fe2181d2cfd7ea1f122f12044bb5c5317044", "transport_audit_inputs/axial/diagnostic_repair_summary.json": "f6526f12954a161abd329cc5db768fc2a3f879a35d2636cbe3378433c4935de7", "transport_audit_inputs/axial/reduced/particle_energy.txt": "8927d8c26b540d61c014d785ff36883235a428c067303845b7c3003c622bd0ea"}, "capability": null, "runtime_sha256": null}, "key": "definitions-c3415863-crosscheck-bound-active-plan", "source": "crosscheck_initial_definitions.py", "finished_at": 1796459539.5060003, "execution": {"wall_seconds": 0.6074095380026847, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796459538.344187, "status": "succeeded", "parent_experiment": "exp_39f094ed60ba585efc0646ce", "started_at": 1796459538.7082083, "timeout": 15758.831194400787, "requested_timeout": 60, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": "diagnostic", "plan": "note_79c48af8dd530b00c78a020d", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"initial_definition_crosscheck.json": "coordinator", "INITIAL_DEFINITION_CHECK.md": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": null, "commitment": null, "outputs": ["initial_definition_crosscheck.json", "INITIAL_DEFINITION_CHECK.md"], "stage": "exploration", "method": null, "scientific_status": "unreviewed", "review_ids": [], "output_findings": [], "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_8ba5065bcd75e21c1de97901/workspace", "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_8ba5065bcd75e21c1de97901.json"}
+{"advice_ref": "c3415863368349cfbcc8ea0b6d96100b", "plan": "note_9f67e31bb0518f4aa9ba9c66", "parent_experiment": "exp_39f094ed60ba585efc0646ce", "stage": "exploration", "all_definition_checks_pass": true, "max_species_t0_difference_j": 3.469446951953614e-17, "demonstrated_ledger_correction_j": 0.0, "paired_response_change_j": 0.0, "solver_advanced": false, "conclusion": "No species, SI-unit, weighting or true-t0 mismatch identified. Initial reduced diagnostics and stored snapshots are pre-impulse; user-space impulse records remain separately accounted for. 4 ps coverage is checked separately from the 12 ps transport cases. Complete residuals remain unchanged. Close initial-energy audit; proceed to experimental finite-gap/polarity/return/supply mapping within existing allocation. This does not validate kinetic scales or dynamics."}
+[('baseline', 11.999999999999101, -0.7017028464372785), ('radial', 11.999999999999101, -0.7697730638154994), ('axial', 11.999999999999101, -0.7283420241508658), ('4ps', 4.0000000000002, -0.564737161868397)]
+remaining 16288.716736793518
+# 实验约束与模型输入映射
+
+来源：Klir 等，PRL 136, 145101 (2026)，DOI 10.1103/qdgp-tydj。原文与哈希见 INPUT_SOURCES.json；下列行号指 klir2026.txt。
+
+|量|原文约束|现有模型|可转移范围|
+|---|---|---|---|
+|材料和初始库存|30 μm CH2，7 μg/cm（389–390行）|完全电离高斯CH2，ne=10^24 m^-3，a=150 μm|仅条件化膨胀后局部状态；尚未建立与实测库存和周边等离子体的映射|
+|发射时电流|Rogowski 260±10 kA，阴影反演240±30 kA（260–263行）|初始260 kA、电子漂移电流及对应环向B|初始幅值吻合不建立后续驱动电路|
+|间隙和电极|锥角60°、轴孔1 mm；间隙1.5–3.3 mm（94–98行），MAIZE可重复MeV范围2.1–2.8 mm（139–144行）|2.5 mm长笛卡尔域；给定场轨道用平面吸收端面，PIC对比全吸收与轴向周期|均未复现锥形导体、返回电流和轴孔；周期为端面耗尽敏感性代理|
+|局域电势|3 MV是基于能量与电流中断的推测（366–384行）|轨道代理外加3 MV；PIC初始E=0|不得把外加电压当作实测或自生成电压；反向相对极性未被实验验证|
+|终态质子|最高3.3 MeV，径向探测（139–144行、405–426行）|轨道r=5 mm首次逃逸，角60–120°；PIC短窗电功|逃逸代理尚未映射至探测器接受度及外部传播|
+|源与时间|>3 MeV虚源直径210 μm、高270 μm；脉宽上界<1 ns（264–278行）|初始柱半径及到达边界时间|不是等价观测量；不能据此声称源时空尺度复现|
+
+## 不可放宽的数值与解释限制
+
+密度、温度、电离度及平衡状态均为条件输入。初态并非平衡。细化控制保留物理常数、初态密度、CH2配比和Maxwell方程。粗网格电子惯性长度/dx=0.17005、Debye长度/dx=0.00237886；二倍细化仍不能解析Debye尺度。
+
+完整能量账本为末态场与粒子能 + 吸收粒子动能 + 累计净Poynting流出 − 初态场与粒子能。逐面场通量与粒子吸收量分开核查。相消的周期面通量不表示无局域能流，也不建立实验边界。归因还须以残差相对于被归因质子能量增量衡量。
+
+## 审查和下一项实验的追溯
+
+9B建议39f6d0f877464fa89615ccac36d28c09按revise保留上述账本与归因要求。既有周期4 ps回执exp_3dbd0cf66e1151152a43014c及边界比较exp_fa2a97257012090ddaf3cad5已触发边界敏感分配出口，不重跑同配置。
+
+当前首次后继实验exp_eb13a686e6136938ba7fd760：xpinch_boundary.py --dt-fs 2 --steps 2000 --refine 2；boundary_hooks.py；64×64×160，目标物理终时0.004 ns。它对应xpinch_boundary_gate的spatial步骤，是空间与采样联合细化，不是二者独立收敛。原执行plan为note_2a89c6178d9387befec7fda2，补充追溯note_b8cb2c559487ab68bdb563ac。
+
+粗细网格不匹配粒子身份。compare_spatial.py使用加权电功统计和完整账本，分别报告绝对残差、质子总增能及二者比例。若残差或分量变化阻断供能判别，则先比较具体数值修复、声明物理范围的降维模型和竞争场源代理，再选择能改变下一项机制决策的最小完整周期。时间步配对一致不替代这一门控。
+transport_source.py
+source_intervention_note.json
+summarize_field_source.py
+field_source_summary.json
+current_source_state.json
+taste_select_schema.json
+field_source_ack.json
+source_data/exp_f04b591f112ec50b67de697d_receipt.json
+source_data/field_source_summary.json
+source_data/field_source_control.json
+source_data/exp_4b0723f0f2840a88f6f94514_receipt.json
+source_data/field_source_bounds.json
+source_data/exp_bd19610b4d3ca14083c9c3e9_receipt.json
+klir2026.txt
+field_source_direction.json
+taste_source_state.json
+source_intervention_taste_state.json
+field_source_selection.json
+taste_schema_source.json
+source_closeout_status.json
+field_source_references.json
+field_source_control.py
+taste_feedback_schema.json
+source_bound_status.json
+field_source_status.json
+taste_current_schema.json
+explore_schema_current.json
+field_source_bounds.py
+taste_search_schema.json
+klir2026.pdf
+literature_searches/literature_search_47a10d8255ace72b.json
+literature_searches/literature_search_ebb4dd8dd277b2c0.json
+literature_searches/literature_search_e25cea6a4ea01af4.json
+literature_searches/literature_search_558f26c3f33186c2.json
+explore_schema.json
+field_source_proposed.json
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.json
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.pdf
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.txt
+source_selection_status.json
+transport_audit_inputs/radial/transport_source_record.json
+transport_audit_inputs/baseline/transport_source_record.json
+transport_audit_inputs/axial/transport_source_record.json
+tool_logs/context-pages/62018b9ee1436e78d9302882a1523e0b3ab828072532f0c271b5d83392d593fc.txt
+tool_logs/context-pages/45dc8c6749c74f0899df2f101654d74a9d8fcfcc23ed5fd5fcd3172aeba20183.json
+
+Full console and rotated archives: tool_logs/1e5087b8c4444cec98c817e778433493/

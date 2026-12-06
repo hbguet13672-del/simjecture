@@ -1,0 +1,12 @@
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+155:  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+192:  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+208:  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+462:At synthesis use the existing deliver action and independent Director, then independent

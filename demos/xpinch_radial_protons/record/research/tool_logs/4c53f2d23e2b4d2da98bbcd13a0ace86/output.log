@@ -1,0 +1,88 @@
+{'id': 'note_793ebba6c9998938f398288d', 'created_at': 1796481947.998521, 'authority': 'worker_note', 'statement': '承接revise意见f0cf3832b5dd43568a1c8a586a7376fb及director_9e8ff863369e58210ebec66c：尾场核验完成后，固定case1、同向case5、孔损失case229，闭合回流R=5mm,H=5mm及cone损失面、Er=0、10eV初态，复用匹配3.0MV，新增3.3MV。独立Boris/步长减半与同一非零B下零Ez保持10eV。逐条首事件、K、Wz、角度及孔/导体损失。仅条件运动学及必要能量，不建立局域场形成。单独登记范围，原2800秒累计预算不重启，保留900秒报告余量。', 'kind': 'next_test', 'experiments': [], 'sources': [], 'claim': 'root', 'supersedes': None, 'alternatives': {}, 'estimated_seconds': None, 'evidence_bindings': {}}
+{
+  "cost_basis": "2800秒完整周期，沿用已开始成本，不重置2400秒来源周期，保留900秒报告。",
+  "exits": [
+    {
+      "action": "complete",
+      "conditions": [
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": null,
+          "metric": "max_extended_energy_mev",
+          "upper": 3.149999
+        }
+      ],
+      "next_action": "优先额外功或更高供能。",
+      "outcome": "shortfall",
+      "requires_steps": []
+    },
+    {
+      "action": "complete",
+      "conditions": [
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": 3.15,
+          "metric": "max_extended_energy_mev",
+          "upper": null
+        }
+      ],
+      "next_action": "优先实际接受度及场形成。",
+      "outcome": "possible",
+      "requires_steps": []
+    }
+  ],
+  "inconclusive_action": "适用域不明保留未知，不重启轨道/PIC。",
+  "omitted_phases": {},
+  "reserve_seconds": 300.0,
+  "scope": {
+    "new_orbits": false,
+    "rows": 32.0,
+    "shot": 3366.0,
+    "threshold_mev": 3.15
+  },
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "prepare",
+      "independent": false,
+      "phase": "preparation",
+      "purpose": "宏观分解及来源",
+      "seconds": 500.0
+    },
+    {
+      "depends_on": [],
+      "id": "execute",
+      "independent": false,
+      "phase": "execution",
+      "purpose": "必要条件计算",
+      "seconds": 200.0
+    },
+    {
+      "depends_on": [],
+      "id": "control",
+      "independent": true,
+      "phase": "control",
+      "purpose": "独立积分与账本",
+      "seconds": 600.0
+    },
+    {
+      "depends_on": [],
+      "id": "analysis",
+      "independent": false,
+      "phase": "analysis",
+      "purpose": "图件及解释",
+      "seconds": 500.0
+    },
+    {
+      "depends_on": [],
+      "id": "review",
+      "independent": false,
+      "phase": "review",
+      "purpose": "独立评审",
+      "seconds": 700.0
+    }
+  ],
+  "target": "diagnostic_energy"
+}

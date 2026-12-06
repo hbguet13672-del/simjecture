@@ -1,0 +1,2 @@
+{"remaining_seconds": 26319.189185380936, "experiment": {"id": "exp_d01b413d3cf6bc0069e4f12d", "status": "running", "execution": {"wall_seconds": null, "returncode": null, "timed_out": null}, "error": null, "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_d01b413d3cf6bc0069e4f12d/workspace"}}
+global_pending null

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_c616123b12ea40f4adb52a873b81498e", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "pwd\nsed -n '1,240p' diagnostic_hooks.py\npython - <<'PY'\nfrom lab import lab\nprint(lab.status())\nPY", "timeout_seconds": 30}

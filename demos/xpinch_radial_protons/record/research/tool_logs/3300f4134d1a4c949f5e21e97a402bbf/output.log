@@ -1,0 +1,101 @@
+    :type: ``0`` or ``1``
+    :default: ``0``
+    :optional:
+
+    If ``1`` is given, this species will not be pushed
+    by any pusher during the simulation.
+
+.. pp:param:: <species_name>.addIntegerAttributes
+    :type: list of ``string``
+
+    User-defined integer particle attribute for species, ``species_name``.
+    These integer attributes will be initialized with user-defined functions
+    when the particles are generated.
+    If the user-defined integer attribute is ``<int_attrib_name>`` then the
+    following required parameter must be specified to initialize the attribute.
+
+    * ``<species_name>.attribute.<int_attrib_name>(x,y,z,ux,uy,uz,t)`` (``string``)
+        ``t`` represents the physical time in seconds during the simulation.
+        ``x``, ``y``, ``z`` represent particle positions in the unit of meter.
+        ``ux``, ``uy``, ``uz`` represent the particle momenta in the unit of
+        :math:`\gamma v/c`, where
+        :math:`\gamma` is the Lorentz factor,
+        :math:`v/c` is the particle velocity normalized by the speed of light.
+        E.g. If ``electrons.addIntegerAttributes = upstream``
+        and ``electrons.upstream(x,y,z,ux,uy,uz,t) = (x>0.0)*1`` is provided
+        then, an integer attribute ``upstream`` is added to all electron particles
+        and when these particles are generated, the particles with position less than ``0``
+        are assigned a value of ``1``.
+
+.. pp:param:: <species_name>.addRealAttributes
+    :type: list of ``string``
+
+    User-defined real particle attribute for species, ``species_name``.
+    These real attributes will be initialized with user-defined functions
+    when the particles are generated.
+    If the user-defined real attribute is ``<real_attrib_name>`` then the
+    following required parameter must be specified to initialize the attribute.
+
+    * ``<species_name>.attribute.<real_attrib_name>(x,y,z,ux,uy,uz,t)`` (``string``)
+        ``t`` represents the physical time in seconds during the simulation.
+        ``x``, ``y``, ``z`` represent particle positions in the unit of meter.
+        ``ux``, ``uy``, ``uz`` represent the particle momenta in the unit of
+        :math:`\gamma v/c`, where
+        :math:`\gamma` is the Lorentz factor,
+        :math:`v/c` is the particle velocity normalized by the speed of light.
+
+.. pp:param:: <species_name>.save_particles_at_xlo/ylo/zlo/xhi/yhi/zhi/eb
+41:* ``afterstep``: after the time step
+60:   installcallback('afterstep', myplots)
+71:   from pywarpx.callbacks import callfromafterstep
+73:   @callfromafterstep
+299:    "afterstep": {},
+563:def callfromafterstep(f):
+564:    installcallback("afterstep", f)
+568:def installafterstep(f):
+569:    installcallback("afterstep", f)
+4767:    * ``FieldPoyntingFlux``
+140:    warpx_save_particles_at_xlo: bool, default=False
+143:    warpx_save_particles_at_xhi: bool, default=False
+146:    warpx_save_particles_at_ylo: bool, default=False
+149:    warpx_save_particles_at_yhi: bool, default=False
+152:    warpx_save_particles_at_zlo: bool, default=False
+155:    warpx_save_particles_at_zhi: bool, default=False
+158:    warpx_save_particles_at_eb: bool, default=False
+207:    warpx_add_int_attributes: dict
+208:        Dictionary of extra integer particle attributes initialized from an
+211:    warpx_add_real_attributes: dict
+212:        Dictionary of extra real particle attributes initialized from an
+293:        self.save_particles_at_xlo = kw.pop("warpx_save_particles_at_xlo", None)
+294:        self.save_particles_at_xhi = kw.pop("warpx_save_particles_at_xhi", None)
+295:        self.save_particles_at_ylo = kw.pop("warpx_save_particles_at_ylo", None)
+296:        self.save_particles_at_yhi = kw.pop("warpx_save_particles_at_yhi", None)
+297:        self.save_particles_at_zlo = kw.pop("warpx_save_particles_at_zlo", None)
+298:        self.save_particles_at_zhi = kw.pop("warpx_save_particles_at_zhi", None)
+299:        self.save_particles_at_eb = kw.pop("warpx_save_particles_at_eb", None)
+338:        # extra particle attributes
+339:        self.extra_int_attributes = kw.pop("warpx_add_int_attributes", None)
+340:        self.extra_real_attributes = kw.pop("warpx_add_real_attributes", None)
+373:            save_particles_at_xlo=self.save_particles_at_xlo,
+374:            save_particles_at_xhi=self.save_particles_at_xhi,
+375:            save_particles_at_ylo=self.save_particles_at_ylo,
+
+        List of arrays
+            The requested particle array data
+        """
+        data_array = []
+        for pti in libwarpx.libwarpx_so.WarpXParIter(self.particle_container, level):
+            soa = pti.soa()
+            idx = soa.get_idcpu_data()
+            if copy_to_host:
+                data_array.append(idx.to_numpy(copy=True))
+            else:
+                xp, cupy_status = load_cupy()
+                if cupy_status is not None:
+                    libwarpx.amr.Print(cupy_status)
+
+                data_array.append(xp.array(idx, copy=False))
+
+        return data_array
+
+    def get_particle_idcpu(self, level=0, copy_to_host=False):

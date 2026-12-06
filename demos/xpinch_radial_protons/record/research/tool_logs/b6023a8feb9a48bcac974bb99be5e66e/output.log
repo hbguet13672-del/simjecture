@@ -1,0 +1,6 @@
+read_instrument (capability, **kw)
+machines ()
+status (compact=True)
+explore (operation='tree', payload=None, **kw)
+global_review_status ()
+{"local": {"execution_backend": "process-cooperative"}}

@@ -35,6 +35,7 @@ def service(tmp_path):
         wall_seconds=300,
         execution_backend="process-cooperative",
         scientific_taste={"mode": "active"},
+        workflow_policy="reviewed",
     )
     s.freeze_protocol("Preserve physical equations and convergence controls")
     (s.work / "diffusion.py").write_text(demo.CALCULATION)

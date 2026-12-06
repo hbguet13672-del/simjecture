@@ -1,0 +1,35 @@
+{
+  "id": "exp_f746809d1673b2a05684a66d",
+  "created_at": 1796460113.4556222,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "electrode_bem.py",
+  "inputs": {
+    "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+    "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+    "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "main"
+  ],
+  "implementation": "b48c8735eea6bb33d28ac194311f9994f00c411f38785f35914d49f585ae4fa0",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "measured_wall_seconds": 22.93338744295761,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {},
+  "receipt_sha256": "ef08f01c6aca368dcaf481e204c7ca75fa694de67241224ae516c4809bd30731"
+}

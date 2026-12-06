@@ -259,7 +259,9 @@ def test_method_review_can_read_bound_build_wrapper_and_patch_without_new_inputs
     assert sources["sources"]["build.sh"].startswith("patch")
     ref = sources["source_references"]["allow-zero.patch"]
     assert read_asset(service.root, ref["sha256"])["content"] == "- reject_zero\n+ allow_zero\n"
-    assert "solver.bin" in sources["omitted"]
+    binary = sources["source_references"]["solver.bin"]
+    assert not binary["included_inline"]
+    assert read_asset(service.root, binary["sha256"])["view"] == "binary"
     assert method["status"] == "queued" and not method.get("verdict")
     (runtime / "allow-zero.patch").write_text("unreviewed change\n")
     assert read_asset(service.root, ref["sha256"])["content"].startswith("- reject_zero")

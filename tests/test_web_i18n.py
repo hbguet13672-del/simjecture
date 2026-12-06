@@ -902,7 +902,7 @@ def test_dynamic_fallbacks_and_evidence_badges_preserve_raw_records(language_sit
         expect(labels).to_have_text(badges)
         expect(labels.nth(0)).to_have_attribute("data-status", "supported")
         expect(labels.nth(1)).to_have_attribute("data-status", "unresolved")
-        expect(page.locator("#research-trace .research-director")).to_contain_text(report)
+        expect(page.locator("#research-trace .research-finalization")).to_contain_text(report)
         expect(page.locator("#metric-heartbeat")).to_have_text(
             "最近心跳：未知" if language == "zh-CN" else "Heartbeat unknown"
         )
@@ -1160,6 +1160,7 @@ def test_monitor_launch_form_keeps_raw_contract(language_site, language_page, la
     form.locator('[name="backend"]').select_option("codex")
     form.locator('[name="model"]').fill("fixture-model")
     form.locator("#launch-solver-development").select_option("readonly")
+    form.locator("#launch-exploration-structure").select_option("brief")
     form.locator('[name="hypothesis"]').fill("Keep this hypothesis in English")
     form.locator('[name="instruction"]').fill("Keep exact scientific instructions")
     expected = page.evaluate("""() => {
@@ -1168,6 +1169,7 @@ def test_monitor_launch_form_keeps_raw_contract(language_site, language_page, la
           execution_backend:data.execution_backend, capability_directory:null,
           hypothesis:'Keep this hypothesis in English',
           completion_policy:data.completion_policy,
+          exploration_structure:data.exploration_structure,
           instruction:'Keep exact scientific instructions',
           campaign_id:null, max_wall_seconds:Number(data.max_wall_seconds),
           max_command_seconds:Number(data.max_command_seconds), allow_solver_development:false};

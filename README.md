@@ -1,5 +1,9 @@
 # Simjecture
 
+This research build includes the official examples and the group's
+[X-pinch study](demos/xpinch_radial_protons/README.md). For the 2026-12-06 local
+release and source installation, see [the release guide](INSTALL_RELEASE.md).
+
 [![PyPI](https://img.shields.io/pypi/v/simjecture)](https://pypi.org/project/simjecture/)
 [![CI](https://github.com/tomzhu0225/simjecture/actions/workflows/ci.yml/badge.svg)](https://github.com/tomzhu0225/simjecture/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21945748.svg)](https://doi.org/10.5281/zenodo.21945748)

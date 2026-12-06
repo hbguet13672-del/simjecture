@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_3136efed087140828f628109c4a4b339", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "python-experiment", "path": "SKILL.md"}

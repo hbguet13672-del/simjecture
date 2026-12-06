@@ -1,0 +1,227 @@
+{
+  "id": "exp_d7c71b5f41d373c7d6c308eb",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796480204.831612,
+  "timeout": 5615.820858716965,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "check_recovered_constraints.py",
+    "args": [],
+    "inputs": {
+      "check_recovered_constraints.py": "8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e",
+      "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "recovered_xlsx_cells.json": "1a40e2da27419375233c2506b6eb1b97762978b05b47b423d5d24e1120debc6b",
+      "figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "figshare_30860120/data/60403034/scopes.txt": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "figshare_30860120/data/60403298/scopes.txt": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "figshare_30860120/data/60403058/shot.scopes": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "figshare_30860120/data/60403325/shot.scopes": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "figshare_30860120/data/60403046/shot.notes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "figshare_30860120/data/60403307/shot.notes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "figshare_30860120/data/60403073/shot.math": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "figshare_30860120/data/60403295/shot.math": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "figshare_30860120/data/60403070/3526.csv": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "figshare_30860120/data/60402974/03369-output_dIdt.csv": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "figshare_30860120/data/60403220/03366-output_dIdt.csv": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "figshare_30860120/data/60403529/Ion detector designation.txt": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "constraint_control.json",
+    "constraint_cells.csv",
+    "constraint_routes.png"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "cell_mismatches_count": [
+      "constraint_control.json",
+      "cell_mismatches"
+    ],
+    "discriminating_constraint": [
+      "constraint_control.json",
+      "discriminating_constraint"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "research_direction": "recovered_data_audit",
+  "pid": 694840,
+  "worker_identity": {
+    "pid": 694840,
+    "starttime": "38067783",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_d7c71b5f41d373c7d6c308eb"
+    ],
+    "launched_at": "2026-12-05T14:16:45.235082+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796480205.2352328,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"cell_mismatches\": 2, \"discriminating_constraint\": false, \"planning_exit\": \"blocked\", \"elapsed_s\": 0.05798245302867144}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 4152428,
+    "retained_workspace_bytes": 2161610,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.9607692210120149,
+    "workspace_bytes": 2161610,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "check_recovered_constraints.py": {
+      "sha256": "8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e",
+      "bytes": 10960
+    },
+    "constraint_cells.csv": {
+      "sha256": "6c12ffe16c6725d30515afef5edbc39c1ab6e85475031527e94bf6debf99ea60",
+      "bytes": 5100
+    },
+    "constraint_control.json": {
+      "sha256": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+      "bytes": 33617
+    },
+    "constraint_routes.png": {
+      "sha256": "ba2a3f4a7de625d5cdb5442c169dfc635bc634589efdee6c0b6624d950c88fd8",
+      "bytes": 132075
+    },
+    "data_audit.json": {
+      "sha256": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "bytes": 83573
+    },
+    "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": {
+      "sha256": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "bytes": 118524
+    },
+    "figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx": {
+      "sha256": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "bytes": 15565
+    },
+    "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": {
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "bytes": 13657
+    },
+    "figshare_30860120/data/60402974/03369-output_dIdt.csv": {
+      "sha256": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "bytes": 194842
+    },
+    "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls": {
+      "sha256": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "bytes": 78848
+    },
+    "figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt": {
+      "sha256": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "bytes": 191757
+    },
+    "figshare_30860120/data/60403034/scopes.txt": {
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "bytes": 1644
+    },
+    "figshare_30860120/data/60403046/shot.notes": {
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "bytes": 4
+    },
+    "figshare_30860120/data/60403058/shot.scopes": {
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "bytes": 2703
+    },
+    "figshare_30860120/data/60403070/3526.csv": {
+      "sha256": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "bytes": 828343
+    },
+    "figshare_30860120/data/60403073/shot.math": {
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "bytes": 8
+    },
+    "figshare_30860120/data/60403220/03366-output_dIdt.csv": {
+      "sha256": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "bytes": 195234
+    },
+    "figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt": {
+      "sha256": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "bytes": 192086
+    },
+    "figshare_30860120/data/60403295/shot.math": {
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "bytes": 8
+    },
+    "figshare_30860120/data/60403298/scopes.txt": {
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "bytes": 1644
+    },
+    "figshare_30860120/data/60403307/shot.notes": {
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "bytes": 4
+    },
+    "figshare_30860120/data/60403325/shot.scopes": {
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "bytes": 2703
+    },
+    "figshare_30860120/data/60403529/Ion detector designation.txt": {
+      "sha256": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd",
+      "bytes": 225
+    },
+    "recovered_xlsx_cells.json": {
+      "sha256": "1a40e2da27419375233c2506b6eb1b97762978b05b47b423d5d24e1120debc6b",
+      "bytes": 58486
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796480206.2377484
+}

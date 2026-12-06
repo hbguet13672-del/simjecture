@@ -1,0 +1,12 @@
+{"role": "tool", "tool_call_id": "call_2145ed86767e418bbb97dfb4d98f06d7"}
+CONTENT:
+Exit code: 0
+api (source, args=(), **kw) (statement, **kw)
+schema keys ['schema_version', 'actions', 'guide']
+tree keys ['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history', 'review_feedback', 'selections', 'reflections', 'director_review_needed', 'score_authority', 'remaining_experiment_seconds', 'ranking', 'allocation', 'pending_experiments', 'interventions', 'pending_interventions', 'events', 'nodes', 'edges', 'delivery', 'free_exploration']
+timing keys ['source_experiment', 'review_trace', 'source_sha256', 'saved_trajectory_count', 'selected_saved_count', 'selected_table_count', 'missing_selected_ids', 'selected_min_delay_ps', 'selected_min_delay_lower_ps', 'max_event_bracket_ps', 'max_endpoint_error_mev', 'max_work_error_mev', 'time_and_finite_pass', 'rows', 'limitations']
+timing small {"source_experiment": "exp_35f0f72c478f6347343b4c04", "review_trace": "e24ba712a73a41bca8ab71950752d8c3 revise", "saved_trajectory_count": 10, "selected_saved_count": 3, "selected_table_count": 28, "selected_min_delay_ps": 15.55740688096364, "selected_min_delay_lower_ps": 15.41737111156963, "max_event_bracket_ps": 0.25, "max_endpoint_error_mev": 3.979039320256561e-12, "max_work_error_mev": 4.871658632055187e-13, "time_and_finite_pass": true}
+time-data [(60403145, '3369-time-data.csv'), (60403475, '3366-time-data.txt')]
+note schema (decision, **kw)
+
+Full console and rotated archives: tool_logs/a1939fe02fc84ea48c208ad325c2d0af/

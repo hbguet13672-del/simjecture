@@ -1,0 +1,111 @@
+10:C=299792458.; Q=1.602176634e-19; M=1.67262192595e-27; MU=1.25663706212e-6
+11:REST=M*C*C/(1e6*Q); L=2.5
+31: return REST*u2/(np.sqrt(1+u2)+1)
+42: k0=1e-5;u0=math.sqrt(k0/REST*(2+k0/REST))
+{
+  "parent_experiment": "exp_14db772b885bb52da18d2316",
+  "plan": "note_94c6ae5edd9adb2e5096f384",
+  "advice_ref": "b44fcac307a6432888b44d6370d0ae8a",
+  "stage": "exploration",
+  "source_inventory": {
+    "observed_version": "30860120.v1",
+    "files": 211,
+    "verified_bytes_prior_receipt": 994579605,
+    "byte_integrity_scope": "all211 in parent; no rehash of unselected large files here",
+    "parsed_scope": "3 XLSX books and9 numeric tables in parent; selected cells of2 XLSX, one XLS sheet,2 scope text files,4 raw/export files,probe header and label records in this control; other images/binaries not fully interpreted"
+  },
+  "selected_sources": [
+    {
+      "id": 60402968,
+      "name": "3366and3369-table-UM-2024-November-Xpinch.xlsx",
+      "sha256": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60402971,
+      "name": "delays-UM-2024-Oct_V2.xlsx",
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "matches_full_manifest": true
+    },
+{
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "advice_ref": "b44fcac307a6432888b44d6370d0ae8a",
+  "doi": "10.6084/m9.figshare.30860120.v1",
+  "inventory_count": 211,
+  "verified_bytes": 994579605,
+  "hash_failures": 0,
+  "hash_failure_ids": [],
+  "sources": [
+    {
+      "id": 60402980,
+      "name": "nTOF-UM-2024-Oct.xls",
+      "path": "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls",
+      "bytes": 78848,
+      "sha256": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "md5": "d1d5d7ab7ce5c7d04cbef9141b2a5dc2",
+      "verified": true
+    },
+    {
+      "id": 60402971,
+keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+reportrecords [{"id": "report_5ce9baf45c64b55bb8df6843", "status": "resolved", "created_at": 1796483642.6854863, "reason": "维持director_650e580182cfcfd077e6ef42要求的有界交付策略，并立即请求当前报告的独立评估。evidence_changes没有新增实验、方法或科学评审；变化主要在规划与认知记录。worker_activity已有6项实质操作，最近记录称已更新报告和宏观分解并尝试登记交接，不能继续沿用旧execution_loop判定其仅在重复读取，但这些操作也不能替代独立评审。上一轮replan的确认要求继续有效。\nfixed_voltage_transport的关闭反思记录：固定三例中，3.3 MV下仅case1满足指定必要能量界与近径向首次逃逸，case5/229先走轴孔。这足以支持结束该局部比较的扩展，把后续优先问题指向实际供能、局部Ez形成及实验映射；它不建立实验可达性，也不选择实验机制。3.15 MeV仍限于3366炮指定膜层条件，3.3 MV仍是条件输入。\nreport_87950606bffac508a5b52417要求修订宏观分解、逐叶处置和预算依据；更早的accepted报告未覆盖当前科学记录，不能用于结项。现有反思未提供能立即重开场形成或探测映射检验的新输入。预算revision=1已包含授权补偿；本包尚余约2831秒，其中计算窗口约1931秒，另有900秒保护余量。当前综合与评估可行，完整自洽机制比较不可行；不能称预算已经耗尽。此次仅推进报告评估，不接受科学主张或结束研究。", "target": null, "report": "report_reviews/5ce9baf45c64b55bb8df684309b4a77ca7b7741b2606bd5ced582b61565d1d64/RESULTS.md", "source_report": "research/RESULTS.md", "packet": "report_reviews/5ce9baf45c64b55bb8df684309b4a77ca7b7741b2606bd5ced582b61565d1d64/packet.json", "report_sha256": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978", "packet_sha256": "1cc3b146a8da37617897d9664e3a2df01e4e1e070cad13f6ec8ee41c04d9b85d", "authority": "Report review only; never scientific claim acceptance", "current_report_unchanged": true, "attempts": 1, "assessment": {"decision": "needs_revision", "summary": "The strongest established result is a substantive constraint on mechanism identification: within the prescribed-field model, nearly radial MeV escape can be powered entirely by axial electric work. The original case 1 reaches 2.998862 MeV at 99.453590°, with independently integrated Wz=2.998852 MeV and Wr=0; the existing independent scientific review accepts this local interpretation. The new fixed-voltage comparison extends the numerical evidence: at 3.3 MV, case 1 reaches 3.298747 MeV at 76.946778° after 0.234746 ns, exceeding the paper's specified 3.15 MeV pre-stack requirement, while cases 5 and 229 first leave through the upper aperture. These are useful conditional findings, not experimental reproduction. Source equations, original paper text, numerical outputs, execution receipts and existing reviews were inspected; figures were assessed thr
+handoff {
+  "summary": "承接已revise的9B 3e3518e3e7db4f8c85fdfbdc61cc7852及director_64295c11f30405fcab24af97。固定三例3.0/3.3MV比较、独立Boris/减半/同非零B零Ez和只读图件已执行，回执exp_cc656b4c0e491fa4ac6f77f9、exp_66c29cf430cff670f88fbd70、exp_68a393d4294903ed87111701。仅case1在3.3MV满足指定3.15MeV必要界及近径向首逃逸，K=3.298747205MeV,Wz=3.298737205MeV,Wr=0,theta=76.946778deg,t=0.234746490ns；case5/229先走上轴孔。旧3MV尾场上界仍不足至少0.150371855MeV。决定优先实际供能及局域反向Ez形成，不重复求解。宏观分解revision7和RESULTS.md已覆盖全部当前叶子、各自无支持科学裁决、211文件完整性与已查内容子集的区别。原2800秒累计周期不重置；独立review未返回，不自标完成。四项原始目标均未解决，保留给定场局部可辨识性独立结论。请独立评估当前原始目标及下一检验是否有具体可定位输入和完整可负担周期，或允许有界未决交付。",
+  "limitations": [
+    "3.15MeV仅绑定3366指定Al/HD-V2膜前必要能量，不是实测炮电压；实验阈值误差未知。3.3MV为条件输入。",
+    "解析连续场无PIC网格，轴对称u_phi=0不检验三维方位模；锥面为损失面，未满足真实导体场边界。",
+    "独立推进角差0.000334622deg、位置差0.00154984um及零Ez漂移2.60818e-17MeV是数值控制，不是实验误差。",
+    "PIC完整残差1.498115088J未过0.000539855141J门槛；边界、供能、尺度和干预耦合阻断保留。",
+    "211文件均恢复核验不代表科学内容已全库穷尽。已查子集尚无足够局域场映射或充分探测配准。"
+  ],
+  "open_questions": [
+    "实验中足够路径功、反向相对极性和持续时间能否形成？",
+    "真实导体/回流与外部输运是否允许条件见证到达诊断？",
+    "何种合格自洽场生成和源干预能区分Wr/Wz及径向场源？"
+  ],
+  "source_files": [
+    "RESULTS.md",
+    "fixed_voltage_pair.py",
+    "fixed_voltage_controls.py",
+    "voltage_boris.py",
+    "analyze_fixed_voltage.py",
+    "fixed_voltage_findings.json",
+    "fixed_voltage_diagnostics.png",
+    "fixed_voltage_fields.png",
+    "post_voltage_decomposition.json",
+    "energy_necessity.json",
+    "constraint_control.json",
+    "shared_formula_control.json",
+    "EXPERIMENT_INPUT_MAP.md",
+    "FINITE_GAP_GATE.md",
+    "FINAL_HANDOFF_LIVE_STATUS.json"
+  ],
+  "continuation_assessment": {
+    "tests": [
+      {
+        "direction": "axial_cold_start",
+        "test": "用同炮局域极性、路径功及持续时间约束固定见证的实验可达性。",
+        "blocker": "已查电流/充电电压/远端B-dot无到局域Ez物理映射和共同零点误差，未定位新输入；完整约2100至2400秒路线需新输入，当前计算窗口约1980秒。",
+        "reconsider_when": "具体源文件给出有标定局域映射或严格必要条件，且来源控制、解释及评估完整可负担。",
+        "review_refs": [
+          "review_d04c77dd7df797146564429d"
+        ]
+      },
+      {
+        "direction": "xpinch_em",
+        "test": "有限导体储库和驱动回流下自洽形成局域场并比较Wr/Wz与真实诊断。",
+        "blocker": "提交实现缺必要边界/供能且归因门控失败；既有完整比较约23300秒，新动态代理约7800秒为规划估计，未有可定位修复支持缩短。不能从静态轨道吞吐转移新几何报价。",
+        "reconsider_when": "必要实现和实验输入或经独立支持约化成立，实测原型和完整控制/审查能在资源内完成。",
+        "review_refs": [
+          "review_d04c77dd7df797146564429d"
+        ]
+      },
+      {
+        "direction": "recovered_data_audit",
+        "test": "现存轨迹到实际诊断的条件接受度及能损响应映射。",
+        "blocker": "已查子集未建立姿态配准、外场输运与权重；完整映射约2400至2550秒。必要能量已独立比较，不能由此冒充充分接受度。",
+        "reconsider_when": "可定位新增配准/外场/响应文件解除缺测且完整控制评估可负担；不要求重新求解已完成轨道。"
+      }
+    ]
+  }
+}

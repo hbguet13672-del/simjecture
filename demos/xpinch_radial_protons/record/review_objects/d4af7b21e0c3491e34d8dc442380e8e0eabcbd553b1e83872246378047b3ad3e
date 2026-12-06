@@ -1,0 +1,9 @@
+{"role": "assistant"}
+CONTENT:
+接下来执行这条审阅保留的控制：全部 28 条反向逃逸候选及匹配的同向对照，用三个递减步长比较首次边界事件、逃逸能角、位置和电功残差。结果将决定是否保留给定静态场下的极性不对称结论，以及自洽实验是否需要重点检验反向局域电势的形成。
+
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_e176bf5bcbf140aca626606825034dfd", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "axial_cold_start", "source": "axial_boris_control.py", "args": [], "inputs": ["axial_cold_start.py", "cold_axial_table.json", "cold_axial_result.json"], "outputs": ["axial_boris_progress.json", "axial_boris_result.json"], "timeout": 260, "stage": "evidence", "storage_forecast": {"raw_bytes": 1500000, "temporary_bytes": 3000000, "archive_bytes": 3000000}}

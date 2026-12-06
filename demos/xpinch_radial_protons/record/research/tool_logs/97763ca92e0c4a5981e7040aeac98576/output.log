@@ -1,0 +1,16 @@
+# 等供能电子输运干预
+
+承接 revise 意见 febf970aced44888acdd9f9855d990fe，登记方向 matched_electron_transport，冻结选择 note_ec4c38bccfee89d73a3d858e。原始目标、单轨及时间/存储限制不变。
+
+同一中性 CH2 高斯柱、初始磁场、周期轴向边界及横向吸收边界。参考球半径105 μm，中心 z=1.25 mm。对同一球内电子逐粒子增加100 keV，分别改为径向外流或负z定向流，另有无干预基线。初始位置、电荷和两干预的增能匹配；动量、轴向电流及应力变化不匹配，属于操纵量。外部动量源为声明的条件物理变体，不当作实验实测供能。
+
+6000步、2 fs，覆盖12 ps。粗网格32×32×80，拟对两干预作两倍网格控制。尺度及边界的原限制保留。逐粒子电功保持独立积分，记录Wr、Wphi、Wz。球内净电荷及电流每100步记录，固定探针上记录径向Maxwell两项；有限差分与时间不同步误差单报。保留末态原生交错场数组以独立核对场能。
+
+两干预供能相对差必须小于1e-10；独立功L1小于5%；两配对完整残差绝对值之和小于氢增能差绝对值20%；响应差超过网格控制且分类不变，才考虑条件电功判别。不得扣除纯场残差。若持续正净电荷和更大Wr同步出现，下一步优先补充电荷；若轴向流在较小净正电荷下出现相当或更大Wr，优先定向流/回流干预。否则保留未识别。
+
+首条无源基线回执 exp_3ef75f42c31fe3f4f04eb306 已提交。提交与运行状态不是结果。后续严格串行读取已完成回执，再运行径向及轴向干预和必要控制。实际12 ps演化与完整控制完成前，不宣称分辨机制。实验局部密度、电离度、场寿命及电极/回流映射仍为缺测输入。
+
+finalization {"reserve_seconds": 900.0, "compute_deadline": 1796474937.5416996, "phase": "research", "report_status": "not_started", "compute_remaining_seconds": 17651.509922742844}
+methods [('method_a04321536eb0a252b7f75860', 'resolved')]
+commitments []
+source data [('source_data/field_source_bounds.json', 1648476), ('source_data/exp_4b0723f0f2840a88f6f94514_receipt.json', 6170), ('source_data/field_source_control.json', 2331), ('source_data/exp_f04b591f112ec50b67de697d_receipt.json', 5537)]

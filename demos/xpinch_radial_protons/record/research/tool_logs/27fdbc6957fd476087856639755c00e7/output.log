@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 50, in method
+    def method(self, **kw): return self._call('method', **kw)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Instrument readiness requires validation of the current source/runtime

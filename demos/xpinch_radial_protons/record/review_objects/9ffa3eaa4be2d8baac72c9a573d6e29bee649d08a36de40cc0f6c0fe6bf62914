@@ -1,0 +1,237 @@
+Exit code: 0
+boundary_history.json 60 {'step': 100, 'Ex_max_abs': 8358597324.425611, 'Ey_max_abs': 8371375696.815639, 'Ez_max_abs': 17931375326.433342, 'Bx_max_abs': 224.56601395624463, 'By_max_abs': 224.7917052647305, 'Bz_max_abs': 1.596181088846003, 'electrons_number': 176713796952119.25, 'electrons_axial_current_a': 300561.5712445648, 'electrons_max_mev': 0.13530130314244707, 'hydrogen_number': 44178449238029.81, 'hydrogen_axial_current_a': 51.66341701350083, 'hydrogen_max_mev': 0.00029871708438548644, 'carbon_number': 22089224619014.906, 'carbon_axial_current_a': 78.98923097125699, 'carbon_max_mev': 0.0006817767669876249} {'step': 6000, 'Ex_max_abs': 12712235936.440971, 'Ey_max_abs': 14436983083.70793, 'Ez_max_abs': 12326643527.052744, 'Bx_max_abs': 218.12292847198606, 'By_max_abs': 223.76901906972336, 'Bz_max_abs': 32.25153350943359, 'electrons_number': 174476829647661.44, 'electrons_axial_current_a': 9616.906253629042, 'electrons_max_mev': 3.1004047384012146, 'hydrogen_number': 44177857838142.08, 'hydrogen_axial_current_a': -260.5328734905732, 'hydrogen_max_mev': 0.9006900053254964, 'carbon_number': 22089036499948.59, 'carbon_axial_current_a': 233.1402846411645, 'carbon_max_mev': 3.0373146970939007}
+final_native_fields.npz {'Ex': (32, 33, 81), 'Ey': (33, 32, 81), 'Ez': (33, 33, 80), 'Bx': (33, 32, 80), 'By': (32, 33, 80), 'Bz': (32, 32, 81), 'cells': (3,), 'spacing': (3,)}
+cells [32 32 80] spacing [3.125e-05 3.125e-05 3.125e-05]
+field [[0.0, 0.0, 21.2273294518482, 0.0, 21.2273294518482], [6000.0, 1.19999999999991e-11, 5.59341123171172, 0.33193632514145, 5.26147490657027]]
+particle [[0.0, 0.0, 0.046933739879687, 0.0467747687905637, 0.000106617687407244, 5.23534017159735e-05, 1.93157691092209e-16, 2.64692228888261e-16, 2.41334155558057e-18, 2.37008779705679e-18], [6000.0, 1.19999999999991e-11, 2.83843323260359, 1.03089460638811, 0.747693402027415, 1.05984522418806, 1.17902688618856e-14, 5.90849001824427e-15, 1.69246187709418e-14, 4.79805999773025e-14]]
+poynting [[0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [6000.0, 1.19999999999991e-11, 2063730846.80294, 2137392484.06726, -55091624554.5146, 2197969937.73096, 2342030375.85288, 55091624554.5146, 3.03967758524061, 2.96604304121852, -1.03073793046024, 3.05141861362894, 2.92566964042308, 1.03073793046024]]
+{
+  "id": "matched_electron_transport",
+  "parent": "field_source_bounds",
+  "title": "等供能电子径向输运与轴向定向流的自洽响应比较",
+  "question": "相同初始电荷及逐粒子供能下，电子输运方向是否产生可分辨的净电荷及质子电功响应？",
+  "mechanism": "同一中性高斯CH2柱及B初态，对105um球内同一电子群增加100keV/电子并改为径向外流或沿原电子流的负z运动。瞬时动量源是声明的外部供能变体；不改变粒子位置、电荷或Maxwell方程。电流与电荷输运仍耦合，不能直接视作纯机制隔离。",
+  "observable": "12ps参考球净电荷、电子流及供能、Wr/Wphi/Wz与ΔK、完整边界能流及残差。",
+  "test": "32x32x80、2fs、6000步的无源/径向/轴向独立演化，再对两干预做两倍网格控制。记录末态原生场、粒子及Maxwell径向源项。",
+  "controls": [
+    "无干预独立回执；匹配初始位置/电荷及逐粒子增能，源供能相对差<1e-10。",
+    "两干预两倍网格独立回执；分类改变或差异小于控制差时判未识别。电子尺度未解析限制保留。",
+    "两配对完整残差绝对值之和须<氢增能差绝对值的20%，独立功L1<5%才考虑电功归因；不得扣除真空残差。",
+    "同时记录c²curlB和−J/epsilon0，不删电场分量；时间插值误差单列。"
+  ],
+  "estimated_seconds": 8200,
+  "distinctness": "首次等量增能、同初始电荷的电子输运方向干预，不重复4ps资格控制。",
+  "goal_link": "为原始场源竞争实验选择净电荷补充或定向流控制。",
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "响应可解析时下一原始实验操纵电荷补充或定向流；否则保留候选并要求局部电荷/电流时序及可信守恒模型。",
+  "decision_target": "选择下一物理场源干预变量，或指出当前模型无法分辨的具体原因。",
+  "subproblem": "radial_rivals",
+  "hypothesis_ids": [
+    "h_coulomb",
+    "h_beam",
+    "h_unidentified"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "承接已revise意见febf970aced44888acdd9f9855d990fe与note_32351570b4652a840e3524ef；继承FIELD_SOURCE_PLAN.md几何/极性/回流与缺测标签。exp_d01b413d3cf6bc0069e4f12d为给定场Boris，非PIC。既有4ps残差−0.564737J阻断机制归因；12ps仅覆盖参考9.592ps过程，不作实验MeV复现。",
+  "evidence_refs": [
+    "exp_bd19610b4d3ca14083c9c3e9",
+    "exp_4b0723f0f2840a88f6f94514",
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306"
+  ],
+  "outcomes": {
+    "unidentified": {
+      "probability": 0.5,
+      "knowledge_value": 0.5,
+      "prediction": "耦合、残差或空间敏感性阻止分辨。",
+      "decision": "关闭本轮分配，报告阻断和重启输入。"
+    },
+    "resolvable": {
+      "probability": 0.5,
+      "knowledge_value": 0.7,
+      "prediction": "响应可分辨且通过残差及网格门控，按净电荷和Wr关系区分下一控制选择。",
+      "decision": "依响应选择补充电荷或定向流/回流控制。"
+    }
+  },
+  "predictions": [
+    {
+      "mechanism": "h_coulomb",
+      "observable": "净电荷与Wr响应差",
+      "expected": "若持续净亏损主导，径向外流有更大持续正电荷和Wr；均须超过控制差。",
+      "conditions": "同初态和100keV逐粒子增能，12ps；电流仍可耦合。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "完整残差"
+      ],
+      "discriminator": "决定下一补充电荷控制。"
+    },
+    {
+      "mechanism": "h_beam",
+      "observable": "较小净正电荷时的轴向流Wr",
+      "expected": "有效集体响应可使轴向流在较小净电荷时有相当或更大Wr，幅度未知。",
+      "unknown_reason": "无束耦合增益的先验测量。",
+      "conditions": "同供能，完整Maxwell反馈。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "供能匹配"
+      ],
+      "discriminator": "决定下一定向流/回流控制。"
+    }
+  ],
+  "measurement_definitions": {
+    "source_energy_j": {
+      "unit": "J",
+      "definition": "干预后减干预前全电子动能，外部动量源供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "final_charge_nc": {
+      "unit": "nC",
+      "definition": "最终105um参考球内所有物种带权净电荷。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "hydrogen_gain_j": {
+      "unit": "J",
+      "definition": "末域内与已吸收氢动能之和减初氢动能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "closure_j": {
+      "unit": "J",
+      "definition": "末场粒子能+吸收能+向外Poynting能−初总能，初总能含干预供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "resolvable": {
+      "unit": "1",
+      "definition": "响应满足能量残差、功误差、供能匹配及二倍网格分类和幅度门控。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "radial_rivals",
+    "scope": {
+      "window_ps": 12,
+      "source_radius_um": 105,
+      "boost_kev": 100,
+      "dt_fs": 2,
+      "geometry": "conditional_periodic_CH2_column"
+    },
+    "steps": [
+      {
+        "id": "implement",
+        "phase": "preparation",
+        "seconds": 1200,
+        "purpose": "实现动量源、供能和身份记录"
+      },
+      {
+        "id": "triple",
+        "phase": "execution",
+        "seconds": 1500,
+        "purpose": "三个独立12ps轨迹"
+      },
+      {
+        "id": "refine",
+        "phase": "control",
+        "seconds": 3300,
+        "purpose": "两干预二倍空间控制",
+        "independent": true
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 800,
+        "purpose": "控制差及完整误差比较"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 1000,
+        "purpose": "独立范围审查"
+      }
+    ],
+    "reserve_seconds": 400,
+    "exits": [
+      {
+        "outcome": "resolvable",
+        "conditions": [
+          {
+            "metric": "resolvable",
+            "equals": true
+          }
+        ],
+        "requires_steps": [
+          "triple",
+          "refine",
+          "interpret"
+        ],
+        "action": "pursue",
+        "next_action": "按响应选择下一净电荷/定向流控制，保留条件域。"
+      },
+      {
+        "outcome": "unidentified",
+        "conditions": [
+          {
+            "metric": "resolvable",
+            "equals": false
+          }
+        ],
+        "requires_steps": [
+          "triple",
+          "refine",
+          "interpret"
+        ],
+        "action": "inconclusive",
+        "next_action": "报告具体误差或耦合阻断，不判物理排除。"
+      }
+    ],
+    "inconclusive_action": "未完成响应窗口或必要控制则保留未知，不把未见MeV当物理排除。",
+    "cost_basis": "既有88.47s/4ps，三条12ps粗轨约796s；两细轨按8倍成本约4246s，准备解释审查加余量共8200s。规划额度不是终止计时器，受原compute_deadline和900s报告余量约束。"
+  },
+  "metrics": {
+    "source_energy_j": [
+      "transport_summary.json",
+      "source_energy_j"
+    ],
+    "final_charge_nc": [
+      "transport_summary.json",
+      "final_charge_nc"
+    ],
+    "hydrogen_gain_j": [
+      "transport_summary.json",
+      "hydrogen_gain_j"
+    ],
+    "closure_j": [
+      "transport_summary.json",
+      "closure_j"
+    ],
+    "resolvable": [
+      "transport_summary.json",
+      "resolvable"
+    ]
+  },
+  "discrimination_test": {
+    "parameter": "等供能径向/轴向电子输运后的净正电荷、Wr及氢增能差",
+    "threshold": "供能差<1e-10，独立功L1<5%，两配对完整残差绝对值之和<氢增能差绝对值20%；响应差须超过两倍网格变化且分类不变，否则未识别。",
+    "opposite_decisions": "径向外流有持续正电荷及更大Wr时下一步优先补充电荷；轴向流在较小净电荷下有相当或更大Wr时优先定向流/回流干预；误差或耦合不能分开时关闭该比较分配并保留候选。"
+  }
+}import json
+from pathlib import Path
+import numpy as np
+import h5py
+p=Path('ledger_audit_inputs')
+r=json.loads((p/'diagnostic_result.json').read_text());s=json.loads((p/'sample_coverage.json').read_text());w=json.loads((p/'particle_work.json').read_text())
+fe=np.loadtxt(p/'raw/reduced/field_energy.txt');pe=np.loadtxt(p/'raw/reduced/particle_energy.txt');pf=np.loadtxt(p/'raw/reduced/poynting.txt')
+weights=np.array([v['statistical_weight'] for v in w]);dk=np.array([v['final_k_j']-v['initial_k_j'] for v in w]);works=np.array([[v[k] for k in ['wr_j','wphi_j','wz_j']] for v in w]);err=works.sum(axis=1)-dk
+field_export=[]
+for step in [0,2000]:
+ with h5py.File(p/f'raw/fields/fields/openpmd_{step:06d}.h5') as h:
+  group=h[f'data/{step}/fields'];e=sum(np.sum(group['E'][k][...]**2) for k in 'xyz')*0.5*8.8541878128e-12*(3.125e-5)**3;b=sum(np.sum(group['B'][k][...]**2) for k in 'xyz')*0.5/1.25663706212e-6*(3.125e-5)**3
+  native=float(fe[0 if step==0 else -1,2]);field_export.append({'step':step,'exported_cell_center_energy_j':float(e+b),'native_yee_energy_j':native,'export_minus_native_j':float(e+b-native)})
+res=float(fe[-1,2]+pe[-1,2]+r['absorbed_energy_j']+pf[-1,8:14].sum()-r['initial_total_j']);gain=float(pe[-1,4]-pe[0,4])
+o={'source_experiment':'exp_f96f105d9f0eed20b0f5f3ad','advice_ref':'493fad68d4274451b4cc4fbbd0da94c9','actual_end_ns':float(fe[-1,1]*1e9),'actual_steps':int(fe[-1,0]),'finite':bool(np.isfinite(fe).all() and np.isfinite(pe).all() and np.isfinite(pf).all()),'closure_residual_j':res,'hydrogen_gain_j':gain,'abs_residual_over_hydrogen_gain':abs(res)/gain,'weighted_work_l1_relative_error':float(np.sum(weights*abs(err))/np.sum(weights*abs(dk))),'sample_estimated_work_components_j':(weights[:,None]*works).sum(axis=0).tolist(),'sample_estimated_delta_k_j':float(weights@dk),'sample_estimated_work_error_j':float(weights@err),'sample_weight_relative_error':s['estimated_population_weight']/s['population_weight']-1,'sample_radius_relative_error':s['radius_relative_difference'],'effective_sample_n':s['effective_sample_n'],'flux_faces_j':dict(zip(['xlo','ylo','zlo','xhi','yhi','zhi'],pf[-1,8:14].tolist())),'periodic_z_net_flux_j':float(pf[-1,10]+pf[-1,13]),'export_field_integrals':field_export,'field_integral_limitation':'openPMD fields are already cell-centered: no duplicated nodal planes. Squaring exported interpolation is not the native staggered Yee energy. Native initial physical-volume integration from repaired_hooks uses half weights on nodal boundary planes; no final staggered arrays were retained, so final nodal re-integration is unavailable in this receipt. Export-native difference is not electrode work.','wall_seconds':r['wall_seconds'],'stepping_seconds':r['stepping_seconds'],'long_pair_linear_stepping_seconds':r['stepping_seconds']*150,'qualification':'diagnostic exploration; no subtraction of pure-field residual and no mechanism attribution'}
+Path('loaded_ledger_audit.json').write_text(json.dumps(o,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
+
+Full console and rotated archives: tool_logs/5af3e1cda25a4e87a6d47ac24c7b97f8/

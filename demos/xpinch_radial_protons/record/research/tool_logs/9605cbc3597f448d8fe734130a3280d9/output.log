@@ -1,0 +1,102 @@
+{"id": "global_98c21db4969d0382a7770dba", "created_at": 1796458152.755772, "status": "ready", "track": "root", "instructions": "Keep the original main proposition as a proposition to test, and preserve the existing hypothesis scope, goal criteria, observables, and decomposition. Keep root active and proof disabled. Retain the conditional orbit witnesses without additional broad scans. First complete the narrowly defined audit below using preserved outputs. Do not automatically launch the two 12 ps mesh refinements: they become justified only if the audit and experimental mapping show that their outcome could change the original-goal judgment. The next substantive evolution must address finite-gap field generation and escape, rather than merely ranking imposed momentum directions in the periodic column. The retained backend and user-space implementation may be adapted; any reduction needs a stated applicability argument for the original observable. Unknown density, charge state, local mass fraction, and circuit inputs remain conditional and must not be fitted to the desired proton endpoint. Preserve all original residuals and failures. Numerical failure or an unqualified negative result is not physical falsification. Use at most 15100 additional seconds for the four designs combined and reserve 1800 further seconds for synthesis and independent review, capped by the host's actual remaining budget. Preserve compute_deadline=1796474937.5416996 and the campaign deadline=1796475837.5416996, including the final 900-second reporting margin; do not restart prior allocations or infer available resources from a failed stop. Submit newly qualified affected material for independent review before claiming mechanism evidence.", "action": "execute", "experiments": [{"question": "Can the preserved 12 ps outputs resolve a specific accounting defect and support a decision to pursue an experimentally relevant evolution?", "intervention": "Postprocess the existing baseline and radial records without advancing a solver. Reconcile initial and final native Yee field energies, reduced totals, absorbed species energies, integrated face fluxes, and the recorded impulse energy at consistent times and volumes. Use the retained baseline native arrays first. Preserve the original ledger alongside any demonstrably corrected accounting. Inspect actual charge and field histories against the supplied proton work. Identify whether a physical surface-current balance or a synchronized Maxwell
+plan note_9bcea01f6fa44ab4358afd44
+You own this investigation. Choose your plan and use your native tools freely.
+Read the current remaining_seconds from lab.status() when budgeting a test.
+Use the documented lab API below directly; it is sufficient for ordinary Python studies.
+Do not spend the study budget reverse-engineering the host, reading its implementation,
+or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+For a short study, start with the smallest discriminating calculation and reserve time
+for independent review. A simple arithmetic claim needs proportionate evidence.
+Write calculation.py in this working directory; lab.run executes that file directly,
+so args contains only its arguments, not 'python' or the script name. Relative output
+paths are inside the experiment workspace. Include relied-upon files in outputs.
+After submitting a run, use lab.status() to inspect its receipt. If still running,
+end the turn; the host will resume you. When finished, inspect the recorded result,
+call lab.review with its experiment ID and your argument, then end the turn.
+The host handles reviewer transport and verdict schemas; do not implement them yourself.
+Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+with every turn. It automatically records attempts, execution results, source changes
+and chronological relationships. Bounded checkpoint summaries are unreviewed memory.
+You need not maintain the journal manually. RESEARCH_BRIEF.md links to full receipts.
+AVAILABLE SIMJECTURE RESEARCH SKILLS
+Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+A skill is documentation, not proof of installation or scientific qualification. Use the installed capability's actual name and build; examples may describe a different build. For an interactive demonstration, keep preparation proportionate, run a bounded exploratory case, and report limitations. Independent evidence requirements apply when claiming validated research results.
+- athena-mhd: Run and adapt native Princeton Athena C magnetohydrodynamics simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/athena-mhd/SKILL.md
+- atomic-physics: Generate atomic structure and rates; qualify population and line-spectrum models
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/atomic-physics/SKILL.md
+- cst: Operate the experimental WSL bridge to an existing Windows CST installation for magnetostatic commissioning and saved 0D/1D result inspection
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst/SKILL.md
+- cst-geometry: Inspect and edit CST CAD geometry on copies with recorded history and complete profile verification using authorized Windows host tools
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst-geometry/SKILL.md
+- elmer: Run user-authored Elmer FEM models and ElmerGrid mesh conversions; reuse optional conductor and circuit examples
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/elmer/SKILL.md
+- eos: Commission user-installed equation-of-state generators and evaluators; record model identity and validity limits
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/eos/SKILL.md
+- flash-mhd: General guidance for commissioning, running, and assessing user-installed FLASH MHD and extended-MHD simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/flash-mhd/SKILL.md
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',

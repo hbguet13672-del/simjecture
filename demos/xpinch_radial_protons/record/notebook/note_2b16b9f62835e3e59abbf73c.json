@@ -1,0 +1,20 @@
+{
+  "id": "note_2b16b9f62835e3e59abbf73c",
+  "created_at": 1796447359.699364,
+  "authority": "worker_note",
+  "statement": "32\u00d732\u00d780\u4e09\u7ef4\u7f51\u683c\u8986\u76d61\u00d71\u00d72.5mm\uff0ca=0.15mm\u3001\u5cf0\u503cne=1e24/m3\uff0c260kA\u7535\u6d41\uff1bdt=2fs\u6f14\u5316100\u6b65\u3002\u4fdd\u6301\u539f\u59cb\u8d28\u91cf\u6bd4\uff0c\u7aef\u90e8\u5438\u6536\u7c92\u5b50\uff0c\u5f84\u5411\u8f90\u5c04\u8fb9\u754c\uff0c\u521d\u59cbE=0\uff1b\u8f93\u51fa\u539f\u59cb\u8bca\u65ad\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction xpinch_3d_pilot",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "blocked": "\u7ef4\u6570\u3001\u63a5\u53e3\u6216\u6210\u672c\u963b\u65ad\u3002",
+    "runnable": "\u4e09\u7ef4\u8fd0\u884c\u548c\u8bca\u65ad\u5b8c\u6210\u3002"
+  },
+  "estimated_seconds": 300.0,
+  "evidence_bindings": {}
+}

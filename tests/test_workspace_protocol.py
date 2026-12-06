@@ -157,6 +157,70 @@ def test_api_reviewer_reads_verified_asset_and_keeps_native_history(tmp_path, ap
     assert assistant["reasoning_content"] == "private-reasoning"
 
 
+def test_reviewer_format_retry_preserves_readonly_tools_and_evidence(tmp_path, api):
+    from conjecture_solver.review_assets import freeze_json
+
+    url, requests, responses = api
+    reference = freeze_json(tmp_path, {"measured": 0.17, "scope": "conditional"})
+    invalid = '{"decision":"continue"}\n{"decision":"revise"}'
+    responses.extend([
+        response(("read", "read_review_asset", {"sha256": reference["sha256"]})),
+        response(text=invalid),
+        response(text='{"decision":"revise"}'),
+    ])
+    answer = wa.run_agent(
+        "Review the conditional measurement.", tmp_path, dict(model="fixture", base_url=url),
+        judge=True, review_root=tmp_path, wall_seconds=30,
+    )
+    assert json.loads(answer) == {"decision": "revise"} and len(requests) == 3
+    assert requests[2]["messages"][:-2] == requests[1]["messages"]
+    assert requests[2]["messages"][-2]["content"] == invalid
+    assert "FORMAT RECOVERY" in requests[2]["messages"][-1]["content"]
+    assert requests[2]["tools"] == requests[1]["tools"]
+    assert [t["function"]["name"] for t in requests[2]["tools"]] == ["read_review_asset"]
+
+
+def test_reviewer_format_retry_is_bounded_and_does_not_choose_a_verdict(tmp_path, api):
+    url, requests, responses = api
+    invalid = '{"decision":"continue"}\n{"decision":"revise"}'
+    responses.extend([response(text=invalid), response(text=invalid)])
+    with pytest.raises(ValueError, match="invalid JSON after two bounded attempts"):
+        wa.run_agent(
+            "Review the same evidence.", tmp_path, dict(model="fixture", base_url=url),
+            judge=True, wall_seconds=30,
+        )
+    assert len(requests) == 2
+
+
+@pytest.mark.parametrize("report_only", [False, True])
+def test_global_reviewer_retries_inconsistent_decision_with_same_evidence(
+    tmp_path, api, report_only,
+):
+    from tests.test_global_goal_review import track_plan, verdict
+
+    url, requests, responses = api
+    invalid = verdict(scientific_correctness={
+        "status": "unresolved_material_issue",
+        "findings": ["The measured boundary energy remains unaccounted for."],
+        "affected_evidence": [],
+    })
+    corrected = dict(invalid, decision="targeted_check", replacement_plan=[track_plan()])
+    responses.extend([response(text=json.dumps(invalid)), response(text=json.dumps(corrected))])
+    prompt = "You are the fixed independent GLOBAL GOAL REVIEWER of this campaign.\n"
+    if report_only:
+        prompt += "\nOPERATOR OVERRIDE FOR THIS RUN: REPORT ONLY.\n"
+    answer = json.loads(wa.run_agent(
+        prompt, tmp_path, dict(model="fixture", base_url=url), judge=True, wall_seconds=30,
+    ))
+    if report_only:
+        assert answer == invalid and len(requests) == 1
+    else:
+        assert answer == corrected and len(requests) == 2
+        assert requests[1]["messages"][-2]["content"] == json.dumps(invalid)
+        assert "corrective experimental plan" in requests[1]["messages"][-1]["content"]
+        assert answer["scientific_correctness"] == invalid["scientific_correctness"]
+
+
 def test_worker_transport_failure_leaves_agent_loop_for_supervisor(tmp_path, monkeypatch):
     import httpx
     import smolagents.models
@@ -692,7 +756,9 @@ def test_scientific_paging_preserves_native_history_and_latest_result(tmp_path):
 def test_review_only_then_actual_experiment_in_resumed_worker(tmp_path, monkeypatch, api):
     from conjecture_solver.research_service import ResearchService, put
 
-    service = ResearchService.create(tmp_path / "study", "Measure a conditional offset")
+    service = ResearchService.create(
+        tmp_path / "study", "Measure a conditional offset", workflow_policy="reviewed"
+    )
     manifest = dict(service.manifest, completion_policy="explore",
                     scientific_taste={"local_advisor": "active"})
     put(service.root / "research.json", manifest)

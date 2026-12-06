@@ -1,0 +1,322 @@
+# 下一判别与门控核销
+
+本记录追溯9B `e24ba712a73a41bca8ab71950752d8c3`（revise），以及Director `director_39dce7f06e00c5ffaf7095a0`、`director_ba1ddf2bd465ba204c444da6`。已通过 `note_56c59393b8bc7bb4fc00935d` 回应重规划。全局计划与原始目标保持，proof关闭；计算截止1796474937.5416996，报告保留900秒。以下成本是包含准备、执行、必要控制、分析、审查的规划上限，不是求解器终止计时器。
+
+## 已完成门控
+
+回执 `exp_9f5a7ac8fae76e85ed5b241e`：0.253909秒，探索性只读审计，`all_gates_pass=0`。已有JSON和Markdown不重复执行，原420秒累计分配核销为未决。源码身份完整保存在finite_gap_gate.json：xpinch_transport.py SHA256 fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827；transport_hooks.py SHA256 0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a。
+
+| 项目 | 状态及可核查依据 | 能改变的决定 |
+|---|---|---|
+| 完整能量收支 | 实测不合格：两例绝对残差之和1.4981150879663652 J > 0.2×氢增能差绝对值=0.0005398551412244323 J；响应−0.0026992757061221617 J。来源exp_a4feb1b42ba4813520a733b3 | 不能按输运差归因，不能扣纯场残差补救 |
+| 导体/储库/回流 | 当前提交驱动未实现。xpinch_transport.py:21轴向周期，横向吸收；xpinch_diagnostic.py:49仅全吸收损失几何 | 不启动原全系统配对；不推断WarpX后端普遍无能力 |
+| 270 μm中性CH2重分配 | 当前脚本未实现。transport_source.py改变105 μm球内电子动量，非库存守恒中性段重分配 | 不把已有脉冲作为电流中断实验 |
+| 脉冲供能与动量 | 存在性单项通过：transport_source.py:28记录电荷0、供能、动量及域电流变化 | 保留账本观察，不能授予电路闭合资格 |
+| 同步球面通量 | 未实现且保留数据不能恢复：transport_hooks.py:152为体内电流矩除直径 | 不把该量当连续性约束 |
+| 场精度和探测质子功历史 | 相关精度未获合格检查；Debye/dx=0.00238、skin/dx=0.170；末累计功不含PIC轨迹 | 不把总体均能一致或样本功和一致作为尾部准确度 |
+| 新几何完整成本 | 未检查；已有成本属于周期柱 | 无匹配原型不能认证可负担，也不能据此宣称普遍不可行 |
+
+## 三个具体候选
+
+1. **修复真实球面电荷通量诊断**：定位缺陷为transport_hooks.py:152，用稳定粒子ID逐步记录穿过R=105 μm球面的带符号q w及边界流。零源自由穿越、反向、电荷守恒和时间步对照应使累计Q变化与真实交叉误差低于1%，并须在12 ps有界加载窗检查。若闭合则可选择实际电荷补充，若不闭合则不进行该干预。准备900、执行1000、独立控制1500、分析700、审查800、保留400，共5300秒。此修复并不能恢复旧数据或修复1.498 J残差、未解析场及有限电极；即使通过仍不能改变当前原目标升级决定，因此本轮不实施。没有定位完整能量残差的具体缺陷，不作泛化重写。
+
+2. **保留轨迹的供能与弯转时序代理（选择）**：原始冷启动exp_35f0f72c478f6347343b4c04中保存的反向见证case 1/2/9及匹配同向case 5，均有实际t和x,z,p,Wz，不需积分。假设A：获得90%最终能量之前已发生主要弯转（功与角时段重叠）；假设B：先获得90%能量后才达到60°径向接受下限。操作量Δt=t首次60°−t90；还报告t90、末事件、功误差、场所在z、在12 ps获得的能量比例及达到角度。Δt>10 ps且事件插值区间<1 ps则下一动态/诊断须区分供能与飞行阶段；Δt≤0或不确定区间跨零则仅靠终态和延迟不足，应优先同步分量功。此为旧数据上新诊断，不是独立预测验证，也不把给定3MV或反向极性视作实验输入。全体被保存轨迹逐条分析，避免只展示成功见证；所有MeV逃逸由原始表识别，缺轨迹者明示。控制：原表末态核对、时间单调与有限值、分量功独立残差、时间事件仅用相邻保存点区间给出分辨率；不能插值穿越首事件以后。响应窗口0–实际首事件（最长1ns）。完整预算准备200、执行100、控制300、分析500、审查500、保留200=1800秒。关联xpinch_em，说明其需要测量的时序与所需覆盖。不重新做旧参数扫描或资格控制。
+
+3. **身份明确的新约束来源**：原论文参考文献33，`https://link.aps.org/supplemental/10.1103/qdgp-tydj`，原文承诺含全部低质量纤维shot参数和合成质子照相轨迹。现有literature目录仅2018 NJP论文，未见该补充材料。可改变决定的是有无对局域Ez相对电流极性、电子回流或加速段时序的直接约束：有则约束反向见证可达性，无则保留未知。固定版本、逐页引用、与主文和已保存源身份核对；未提供参数不能用默认零补齐。响应窗口为硬X射线脉冲/发射时240–300kA附近，所需局域轴向电势不确定度应小于候选3MV的符号/幅度区分；本文没有这样的已知误差界，不能预言检索成功。完整成本准备200、检索300、来源核对300、映射400、审查500、保留200=1900秒。可先定位实际材料，不能凭标题假定它含局域测量。
+
+优先候选2因源数据已保存、响应定义清楚且无需新增求解器；并作一次候选3定位，若仅失败定位则登记为缺测。图像同时复用已有12ps字段、实际时序和终点误差结果；不将出图计为新物理证据。原实验机制仍未决。
+  Exact operator requirements cannot be waived. lab.run defaults to stage='evidence',
+  which requires method approval for instrument-backed evidence or an explicit operator
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+AXIAL_FINDINGS.md
+AXIAL_IMMUTABLE_REFERENCES.json
+DIAGNOSTIC_REPAIR.md
+ELECTRODE_FINDINGS.md
+EXPERIMENT_INPUT_MAP.md
+FIELD_SOURCE_IMMUTABLE_REFERENCES.json
+FIELD_SOURCE_PLAN.md
+FIELD_SOURCE_RESULTS.md
+FROZEN_THRESHOLDS.md
+INPUT_SOURCES.json
+NEXT_DISCRIMINATOR.md
+REPAIR_DECISION.md
+RESEARCH_BRIEF.md
+RESEARCH_GUIDE.md
+TRANSPORT_PLAN.md
+WINDOW_PLAN.md
+__pycache__
+after_audit_tool_error_status.json
+analyze_electrode.py
+audit_axial_events.py
+audit_batch_receipt.json
+audit_cycle_closed.json
+audit_finite_gap_gate.py
+audit_initial_energy.py
+audit_initial_energy_v2.py
+audit_loaded_ledger.py
+audit_particle_sampling.py
+audit_start_status.json
+audit_transport.py
+audit_transport_batch.py
+audit_transport_cases.py
+axial_boris_checked.json
+axial_boris_control.py
+axial_cold_start.py
+axial_completion_check.json
+axial_current_receipt.json
+axial_current_receipt_v2.json
+axial_direction.json
+axial_launch_note.json
+axial_launch_receipt.json
+axial_selected.json
+axial_summary.json
+boris_checked.json
+boundary_direction.json
+boundary_hooks.py
+boundary_inputs
+boundary_plan_note.json
+boundary_registration.json
+boundary_run_status.json
+bridge_actual_status.json
+bridge_current_tree.json
+bridge_decompose_request.json
+bridge_decomposition.json
+bridge_replan_ack.json
+build_boundary.py
+build_diagnostic.py
+build_transport.py
+closeout_electrode.py
+cold_axial_result.json
+cold_axial_table.json
+compare_4ps.py
+compare_boundary.py
+compare_dt.py
+compare_spatial.py
+continuation_plan_note.json
+continuation_status.json
+control_4ps_receipt.json
+crosscheck_initial_definitions.py
+current_axial_receipt.json
+current_global_review.json
+current_lab_status.json
+current_source_state.json
+current_status.json
+current_transport_status.json
+current_tree.json
+decision_live_status.json
+definition_crosscheck_plan.json
+definition_inputs
+diagnostic_hooks.py
+direction_4ps.json
+directions_initial.json
+dt_comparison.json
+dt_inputs
+electrode_analysis_inputs
+electrode_bem.py
+electrode_closeout_inputs
+electrode_comparison.png
+electrode_control_receipt.json
+electrode_direction.json
+electrode_linearity_control.py
+electrode_method_submission_v2.json
+electrode_proposed.json
+electrode_selected.json
+electrode_status.json
+electrode_summary.json
+explore_schema.json
+explore_schema_current.json
+field_ledger.py
+field_source_ack.json
+field_source_bounds.py
+field_source_bounds_final_cycle.json
+field_source_control.py
+field_source_direction.json
+field_source_proposed.json
+field_source_references.json
+field_source_selection.json
+field_source_status.json
+field_source_summary.json
+finite_electrode_source_budget_final_cycle.json
+finite_gap_gate_ack.json
+finite_gap_gate_direction.json
+finite_gap_gate_plan.json
+finite_gap_gate_registration.json
+finite_gap_orbits.py
+gate_live_status.json
+global_bridge_plan.json
+global_current.json
+initial_audit_direction.json
+initial_audit_proposed.json
+initial_audit_selected.json
+initial_audit_v2_plan.json
+initial_definition_crosscheck_receipt.json
+initial_energy_plan.json
+initial_energy_receipt.json
+initial_energy_v2_receipt.json
+klir2026.pdf
+klir2026.txt
+lab.py
+latest_status.json
+ledger_audit_inputs
+ledger_decomposition.json
+literature
+literature_searches
+live_global.json
+live_status.json
+live_status_transport.json
+loaded_ledger_audit.json
+machine_state.json
+machines_snapshot.json
+mapping_note.json
+matched_electron_transport_final_cycle.json
+matched_transport_direction.json
+matched_transport_proposed.json
+matched_transport_selected.json
+next_test_records.json
+notes_for_budget.json
+notes_reference.json
+orbit_boris_control.py
+orbit_pz_audit.py
+pair_4ps.json
+pair_inputs
+paper-metadata.json
+reduced_energy_budget.py
+register_4ps.py
+register_directions.py
+register_dt.py
+register_electrode.py
+register_reachability.py
+repaired_hooks.py
+replan_ack.json
+replan_response_note.json
+resume_actual_status.json
+resume_after_initial_audit.json
+resume_decision_status.json
+resume_evidence_status.json
+resume_full_status.json
+resume_gate_status.json
+resume_global_status.json
+resume_ledger_state.json
+resume_local_status.json
+resume_status.json
+resume_status_stage.json
+resume_tree.json
+review_linked_status.json
+revise_continuation_status.json
+sampling_audit.json
+scan_result.json
+scan_table.json
+scope_director_status.json
+scope_method_submission.json
+scope_review_plan.json
+scope_status.json
+source_bound_status.json
+source_closeout_status.json
+source_data
+source_intervention_note.json
+source_intervention_taste_state.json
+source_selection_status.json
+spatial_inputs
+spatial_next_test_note.json
+spatial_receipt_snapshot.json
+stage_resume_status.json
+stage_tree.json
+status_before_scope_review.json
+status_for_closeout.json
+successor_plan_note.json
+summarize_axial.py
+summarize_field_source.py
+taste_current_schema.json
+taste_feedback_schema.json
+taste_schema_source.json
+taste_search_schema.json
+taste_select_schema.json
+taste_source_state.json
+tool_logs
+transport_actual_resume.json
+transport_advice_trace.json
+transport_audit_inputs
+transport_axial_audit.json
+transport_axial_fields.png
+transport_axial_ledger.png
+transport_axial_work_error.png
+transport_baseline_audit.json
+transport_baseline_fields.png
+transport_baseline_ledger.png
+transport_baseline_work_error.png
+transport_checkpoint.json
+transport_comparison.png
+transport_current_state.json
+transport_current_status.json
+transport_decision_resume.json
+transport_handoff_status.json
+transport_hooks.py
+transport_latest_receipts.json
+transport_latest_status.json
+transport_launch_status.json
+transport_pair_audit.json
+transport_radial_audit.json
+transport_radial_fields.png
+transport_radial_ledger.png
+transport_radial_work_error.png
+transport_resume_latest.json
+transport_resume_status.json
+transport_resumed_evidence.json
+transport_review_continuation_status.json
+transport_revision_checkpoint.json
+transport_source.py
+tree_closeout_current.json
+tree_current.json
+warpx_parameters_26_07.txt
+window_budget.json
+xpinch_3d_pilot.py
+xpinch_4ps_control.py
+xpinch_boundary.py
+xpinch_diagnostic.py
+xpinch_dt_probe.py
+xpinch_repaired.py
+xpinch_transport.py

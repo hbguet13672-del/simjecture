@@ -1,0 +1,155 @@
+{
+  "id": "exp_f4f5ee67554740b0487d6171",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796464542.0319865,
+  "timeout": 10395.148920059204,
+  "requested_timeout": 180,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_102a7ac0524fa4b78b4481b7",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "finite_return.py",
+    "args": [
+      "main"
+    ],
+    "inputs": {
+      "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "return_direction.json": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797",
+      "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "return_summary.json",
+    "return_traces.npz",
+    "return_progress.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "survivors": [
+      "return_summary.json",
+      "survivors"
+    ],
+    "max_work_error": [
+      "return_summary.json",
+      "max_work_error"
+    ],
+    "wall_seconds": [
+      "return_summary.json",
+      "wall_seconds"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 12000000,
+    "temporary_bytes": 12000000,
+    "archive_bytes": 24000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_efc8b1f3e65c485c6fe54b20",
+  "research_direction": "finite_return_witness",
+  "pid": 661063,
+  "worker_identity": {
+    "pid": 661063,
+    "starttime": "36501503",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_f4f5ee67554740b0487d6171"
+    ],
+    "launched_at": "2026-12-05T09:55:42.389809+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796464542.3899372,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"survivors\": 18, \"cases\": 32, \"max_work_error\": 3.959499395023158e-12, \"wall_seconds\": 3.0725351899745874, \"review_trace\": \"14a3050214c54411acef8cf5e00fd790 revise\"}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 1641584,
+    "retained_workspace_bytes": 1414341,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 3.778122572985012,
+    "workspace_bytes": 1414341,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "EXPERIMENT_INPUT_MAP.md": {
+      "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "bytes": 5826
+    },
+    "axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "finite_return.py": {
+      "sha256": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "bytes": 6346
+    },
+    "return_direction.json": {
+      "sha256": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797",
+      "bytes": 6631
+    },
+    "return_progress.json": {
+      "sha256": "2ca28ddbfacd58f7be64b81eff75718978e653f31481477981f3140408783230",
+      "bytes": 52
+    },
+    "return_summary.json": {
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "bytes": 17564
+    },
+    "return_traces.npz": {
+      "sha256": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad",
+      "bytes": 1169482
+    },
+    "timing_inputs/axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "bytes": 203612
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796464546.196173
+}

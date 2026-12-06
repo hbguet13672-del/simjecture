@@ -1,0 +1,158 @@
+keys ['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history', 'review_feedback', 'selections', 'reflections', 'director_review_needed', 'score_authority', 'remaining_experiment_seconds', 'ranking', 'allocation', 'pending_experiments', 'interventions', 'pending_interventions', 'events', 'nodes', 'edges', 'delivery', 'free_exploration']
+{
+  "cost_basis": "小型轴对称静电问题，完整1100s计入原桥接，不重置预算；不推进PIC。",
+  "exits": [
+    {
+      "action": "complete",
+      "conditions": [
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": null,
+          "metric": "max_geometry_shift",
+          "upper": 0.1
+        },
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": null,
+          "metric": "mesh_relative",
+          "upper": 0.01
+        }
+      ],
+      "next_action": "仅保留声明静电域的孤立源近似。",
+      "outcome": "local",
+      "requires_steps": [
+        "bem",
+        "image",
+        "interpret"
+      ]
+    },
+    {
+      "action": "complete",
+      "conditions": [
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": 0.1,
+          "metric": "max_geometry_shift",
+          "upper": null
+        },
+        {
+          "absolute": false,
+          "equals": null,
+          "lower": null,
+          "metric": "mesh_relative",
+          "upper": 0.01
+        }
+      ],
+      "next_action": "有限导体及源位置纳入下一预算。",
+      "outcome": "boundary",
+      "requires_steps": [
+        "bem",
+        "image",
+        "interpret"
+      ]
+    }
+  ],
+  "inconclusive_action": "误差不合格保留未识别，不重开旧PIC。",
+  "omitted_phases": {},
+  "reserve_seconds": 100.0,
+  "scope": {
+    "gap_mm": 2.5,
+    "kind": "conditional_electrostatic_geometry",
+    "radius_um": 105.0,
+    "source_fitted": false
+  },
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "mapping",
+      "independent": false,
+      "phase": "preparation",
+      "purpose": "固定来源与条件域。",
+      "seconds": 150.0
+    },
+    {
+      "depends_on": [],
+      "id": "bem",
+      "independent": false,
+      "phase": "execution",
+      "purpose": "导体源需求比较。",
+      "seconds": 200.0
+    },
+    {
+      "depends_on": [],
+      "id": "image",
+      "independent": true,
+      "phase": "control",
+      "purpose": "独立解析像电荷控制。",
+      "seconds": 150.0
+    },
+    {
+      "depends_on": [],
+      "id": "interpret",
+      "independent": false,
+      "phase": "analysis",
+      "purpose": "误差、图及范围解释。",
+      "seconds": 200.0
+    },
+    {
+      "depends_on": [],
+      "id": "review",
+      "independent": false,
+      "phase": "review",
+      "purpose": "独立范围审查。",
+      "seconds": 300.0
+    }
+  ],
+  "target": "experimental_bridge"
+}
+register import json
+from pathlib import Path
+from lab import lab
+d={
+'id':'finite_electrode_source_budget','title':'有限锥电极与轴孔对局域电荷源需求的条件检验',
+'question':'论文几何是否使105um指定球源的平均电势相对孤立球改变超过10%？',
+'mechanism':'轴对称静电边界元求等势导体诱导电荷；球外势等同中心点源，诱导势在球内调和，其球面均值等于中心值。冻结源与等势条件，仅检验静电需求，不能解释电荷形成和动态电功。',
+'observable':'平均电势比、修正需求电荷nC、面板细化差、像电荷解析差及导体面残差。',
+ 'test':'R=105um，gap=2.5mm，孔半径0.5mm，外径参数5mm，锥半角30deg；比较有孔平面、锥及孤立球。变间隙2.1/2.8mm、z/L=.1/.5/.9及外半径2.5/10mm。64/128/256面板加密，独立回执以大圆盘逼近接地平面的像电荷解析解。',
+'controls':['独立回执对接地平面像电荷解析解，最终误差<1%。','面板加密后修正需求电荷差<1%；导体面非配点残差单列。','零源与电荷反号；保持原动态完整残差，不扣真空残差。'],
+'estimated_seconds':1100,'contribution_kind':'constraint','bridge_to':'xpinch_em','bridge_test':'变化>10%则后续有限几何源预算保留电极和位置；≤10%仅允许声明静电域的孤立球近似。原动态桥接保持未决。',
+'decision_target':'决定下一源预算使用孤立球近似还是优先纳入有限导体与源位置。',
+'discrimination_test':{'parameter':'max_geometry_shift','threshold':'10%几何电势变化；网格及像电荷误差各≤1%。','opposite_decisions':'超过10%则有限导体和源位置必须进入下一需求预算；低于10%仅在所测静电域继续孤立球近似。'},
+'distinctness':'首次有限锥电极和轴孔静电源需求比较，不重复dt或旧PIC边界控制。','goal_link':'约束原命题自洽机制比较的场源输入。','subproblem':'experimental_bridge','hypothesis_ids':['h_bridge_local','h_bridge_boundary'],'scope_refs':['goal'],
+'evidence_context':'首项后继明确追溯已revise的03e752a12c2440dab83c037521612c98。初始能审计无缺陷，完整残差仍阻断归因。EXPERIMENT_INPUT_MAP.md区分测量、推断与未知；不自动1D，不重复旧资格。完整1100s计入原3000s桥接累计分配。',
+'evidence_refs':['exp_39f094ed60ba585efc0646ce','exp_8ba5065bcd75e21c1de97901','exp_bd19610b4d3ca14083c9c3e9','review_d04c77dd7df797146564429d'],
+'metrics':{'reference_voltage_ratio':['electrode_budget.json','reference.voltage_ratio'],'max_geometry_shift':['electrode_budget.json','max_geometry_shift'],'mesh_relative':['electrode_budget.json','mesh_relative']},
+'measurement_definitions':{'reference_voltage_ratio':{'unit':'1','definition':'参考两等势接地锥电极中，指定正球的平均源面电势除以孤立球势。'},'max_geometry_shift':{'unit':'1','definition':'冻结条件域内max abs(Vmean/Visolated-1)。'},'mesh_relative':{'unit':'1','definition':'参考和最敏感几何下两档加密需求电荷相对差最大值。'}},
+'outcomes':{'local':{'probability':.45,'knowledge_value':.5,'prediction':'控制合格且全部几何变化≤10%。','decision':'仅声明静电域继续孤立球近似。'},'boundary':{'probability':.4,'knowledge_value':.65,'prediction':'控制合格且至少一项变化>10%。','decision':'下一源预算纳入有限导体及源位置。'},'unresolved':{'probability':.15,'knowledge_value':.35,'prediction':'控制不足。','decision':'不授予代理机制资格。'}},
+'discrimination_cycle':{'target':'experimental_bridge','scope':{'kind':'conditional_electrostatic_geometry','radius_um':105,'gap_mm':2.5,'source_fitted':False},'steps':[{'id':'mapping','phase':'preparation','seconds':150,'purpose':'固定来源与条件域。'},{'id':'bem','phase':'execution','seconds':200,'purpose':'导体源需求比较。'},{'id':'image','phase':'control','seconds':150,'independent':True,'purpose':'独立解析像电荷控制。'},{'id':'interpret','phase':'analysis','seconds':200,'purpose':'误差、图及范围解释。'},{'id':'review','phase':'review','seconds':300,'purpose':'独立范围审
+analyze import json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+b=json.loads(Path('electrode_analysis_inputs/electrode_budget.json').read_text());c=json.loads(Path('electrode_analysis_inputs/electrode_control.json').read_text())
+r=b['reference'];sens=max(b['cases'],key=lambda x:abs(x['voltage_ratio']-1))
+out={k:b[k] for k in ['max_geometry_shift','mesh_relative']}
+out.update(reference_voltage_ratio=r['voltage_ratio'],reference_charge_nc=r['required_charge_nc'],sensitive_charge_nc=sens['required_charge_nc'],sensitive_name=sens['name'],control_relative=c['control_relative'],control_mesh_relative=c['mesh_relative'],boundary_rms_max=max(x['boundary_relative_rms'] for x in b['cases']),boundary_max=max(x['boundary_relative_max'] for x in b['cases']),complete_solver_wall_s=b['elapsed_s']+c['elapsed_s'],source_experiments=['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57'],qualification='Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.',review_basis='03e752a12c2440dab83c037521612c98 revise',decision='Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification.')
+Path('electrode_summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+fig,axs=plt.subplots(2,2,figsize=(10,7),constrained_layout=True)
+ax=axs[0,0]
+for sign in [-1,1]:
+ g=r['geometry']; ax.plot(np.array(g['r_mm'])[np.array(g['z_mm'])*sign>0],np.array(g['z_mm'])[np.array(g['z_mm'])*sign>0],color='black')
+t=np.linspace(0,2*np.pi,200);ax.plot(.105*np.cos(t),.105*np.sin(t),label='R=105 um source');ax.set(xlabel='r (mm)',ylabel='z from gap centre (mm)',title='Grounded thin cone surfaces; gap 2.5 mm',xlim=(-.2,2),ylim=(-4,4));ax.legend(fontsize=7)
+ax=axs[0,1];ax.barh([x['name'] for x in b['cases']],[100*(1-x['voltage_ratio']) for x in b['cases']]);ax.axvline(10,color='red',ls='--');ax.set(xlabel='Reduction in mean surface potential (%)',title='Fixed charge; isolated sphere reference')
+ax=axs[1,0]
+for x in [r,sens]:ax.plot(x['surface_theta_deg'],x['surface_voltage_ratio'],label=x['name'])
+ax.set(xlabel='Source polar angle to +z (deg)',ylabel='Potential / isolated sphere potential',title='Sphere surface; static conditional solution');ax.legend()
+ax=axs[1,1]
+for mult in [10,30,100]:
+ cc=[x for x in c['cases'] if x['radius_over_height']==mult];ax.loglog([x['n'] for x in cc],[x['relative_error'] for x in cc],'o-',label=f'disk radius / height = {mult}')
+ax.axhline(.01,color='red',ls='--');ax.set(xlabel='Panels per conductor',ylabel='Relative image-potential error',title='Separate receipt: grounded-plane image control');ax.legend(fontsize=7)
+fig.suptitle('EXPLORATION | exp_f746809 / exp_01bb0dc\nElectrostatic snapshot, no time evolution; integration warnings retained')
+fig.savefig('electrode_comparison.png',dpi=150);plt.close(fig)
+print(json.dumps(out,ensure_ascii=False))
+

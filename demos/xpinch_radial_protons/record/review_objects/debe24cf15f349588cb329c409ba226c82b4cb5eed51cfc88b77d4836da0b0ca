@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files -g '*hooks*' -g '*ledger*' -g '*repair*' -g '*method*' -g '*scope*' -g '*pic*'\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_a190dfc0aa24484ebaecf142716e26b6", "type": "function"}]}

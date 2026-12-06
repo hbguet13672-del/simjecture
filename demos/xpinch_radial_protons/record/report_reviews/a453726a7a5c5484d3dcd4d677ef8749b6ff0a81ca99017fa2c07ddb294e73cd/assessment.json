@@ -1,0 +1,7 @@
+{
+  "decision": "accepted",
+  "summary": "Accepted only as the bounded diagnostic_energy report. SHA256-verified report, paper text, source code, recorded outputs and separate tail-integration control support the reported accounting: shot 3366\u2019s 10 \u03bcm Al plus 109 \u03bcm HD-V2 stack supplies the paper-inferred 3.15 MeV incident-energy requirement, without subtracting those layer losses again. Among the 32 retained configurations, 24 qualify for the energy comparison, comprising six column references and 18 closed-return configurations. Under continuation of the original static Gaussian Ez and no additional positive work, their maximum calculated energy is approximately 2.9996281451 MeV, leaving a minimum deficit of approximately 0.1503718549 MeV. This is a conditional result for those retained configurations. The report appropriately identifies unknown experimental threshold and field-continuation uncertainties, distinguishes numerical consistency from certified error bounds, and leaves actual external work, detector acceptance, yield and field formation unresolved. Acceptance does not extend to other axial mechanisms, establish experimental exclusion, promote exploratory evidence, create a retrospective commitment, or approve a scientific claim. The original root goal remains unanswered.",
+  "issues": [],
+  "knowledge_assessments": [],
+  "goal_assessment": null
+}

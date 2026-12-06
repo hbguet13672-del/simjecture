@@ -1,0 +1,107 @@
+Exit code: 0
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+21:Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+43:- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+76:method under relevant boundaries, conservation and accuracy tests before hypothesis evidence.
+107:  resources={'cpus':2,'memory_mb':2048,'gpus':1}. Omit machine for automatic placement;
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+124:  Remote references participate in method and commitment bindings: changing the dataset
+125:  needs a matching method review. Fetch relevant code/configuration dependencies for
+131:  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+139:  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+140:  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+146:  which requires method approval for instrument-backed evidence or an explicit operator
+147:  methods requirement. Unused installed tools do not require qualification; ordinary Python
+148:  experiments do not acquire a methods gate merely because other tools are available.
+149:  An older study's frozen whole-study methods policy still applies after resume.
+154:  method approval. These are exploration, never claim evidence. Link the source experiment
+155:  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+161:  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+175:  Use the returned name (the machine-scoped alias) in run/method/commit/read_instrument.
+178:  instruments always need a source-bound production-method approval before evidence runs.
+186:  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+258:  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+281:  execution, method and scientific checks. Helpers never approve claims.
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+405:goal_contribution, success_probability (chance of an interpretable result within resources,
+410:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+412:freezes actual sources/results, and queues retrospective method review AFTER completion.
+435:experiment with a stated reason. For a major mechanism/method decision compare 2-4
+462:At synthesis use the existing deliver action and independent Director, then independent
+464:unanswered and resources remain, use its next_decomposition suggestions to reframe and
+488:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+493:Operator task and resources:
+keys dict_keys(['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history', 'review_feedback', 'selections', 'reflections', 'director_review_needed', 'score_authority', 'remaining_experiment_seconds', 'ranking', 'allocation', 'pending_experiments', 'interventions', 'pending_interventions', 'events', 'nodes', 'edges', 'delivery', 'free_exploration'])
+
+Full console and rotated archives: tool_logs/e0219dae8fab4804a7774f2c4f3b1a18/

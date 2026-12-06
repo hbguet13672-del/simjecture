@@ -1,0 +1,222 @@
+artifacts [('return_proposed.json', 546637), ('return_plan_note.json', 1305), ('return_direction.json', 6631), ('return_controls.py', 8118), ('return_inputs', 4096), ('return_live_status.json', 935270)]
+{'id': 'note_7cf3e94d55dd5722f2902d63', 'created_at': 1796474930.7234013, 'authority': 'worker_note', 'statement': '报告后处理API被cycle planning exit拒绝，未执行分析；不绕过门控、不重跑求解器。改为从已保存JSON逐案例整理报告，缺新增PNG标明。保留既有场/轨迹图与原探索状态。', 'kind': 'observation', 'experiments': [], 'sources': [], 'claim': 'root', 'supersedes': None, 'alternatives': {}, 'estimated_seconds': None, 'evidence_bindings': {}}
+keys dict_keys(['rows', 'survivors', 'cases', 'max_work_error', 'wall_seconds', 'review_trace', 'limitations'])
+row {'case_id': 1, 'kind': 'column', 'return_radius_mm': 5.0, 'closure_length_mm': 5.0, 'geometry': 'plane', 'event': 'radial_boundary', 'end_ns': 0.23154484748472987, 'end_x_mm': 4.999999999999999, 'end_z_mm': 0.4199854505482812, 'angle_deg': 99.453590092688, 'energy_mev': 2.9988620047401353, 'wz_mev': 2.9988520047397254, 'wr_mev': 0.0, 'work_error': 1.6490512659098992e-12, 'nfev': 7871, 'success': True, 'survives': True}
+controls dict_keys(['cases', 'dt_ns', 'event_all_match', 'max_angle_error_deg', 'max_position_error_um', 'max_fine_work_error', 'max_dop_half_angle_error_deg', 'max_dop_half_position_error_um', 'checks', 'controls_pass', 'wall_seconds', 'advice_ref', 'limitations'])
+limits dict_keys(['zero', 'constant_b', 'zero_position_error_um', 'constant_b_position_error_um', 'limits', 'limit_event_all_match', 'max_limit_angle_error_deg', 'max_limit_position_error_um', 'controls_pass', 'wall_seconds', 'advice_ref', 'limitations'])
+1,
+              "title": "Argument",
+              "type": "string"
+            },
+            "evidence_refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "title": "Evidence Refs",
+              "type": "array"
+            },
+            "scope": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Scope",
+              "type": "string"
+            },
+            "limitations": {
+              "items": {
+                "maxLength": 2400,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 12,
+              "title": "Limitations",
+              "type": "array"
+            },
+            "comparable_value_reason": {
+              "description": "Why this established scientific result has value comparable to the original goal; routine engineering or a speculative option is insufficient",
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Comparable Value Reason",
+              "type": "string"
+            }
+          },
+          "required": [
+            "statement",
+            "support",
+            "argument",
+            "scope",
+            "comparable_value_reason"
+          ],
+          "title": "ComparableGoalSupport",
+          "type": "object"
+        },
+        "EvidenceArgument": {
+          "additionalProperties": false,
+          "properties": {
+            "statement": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Statement",
+              "type": "string"
+            },
+            "support": {
+              "description": "Evidence-strength rating, not a calibrated truth probability",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Support",
+              "type": "number"
+            },
+            "argument": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Argument",
+              "type": "string"
+            },
+            "evidence_refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "title": "Evidence Refs",
+              "type": "array"
+            },
+            "scope": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Scope",
+              "type": "string"
+            },
+            "limitations": {
+              "items": {
+                "maxLength": 2400,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 12,
+              "title": "Limitations",
+              "type": "array"
+            }
+          },
+          "required": [
+            "statement",
+            "support",
+            "argument",
+            "scope"
+          ],
+          "title": "EvidenceArgument",
+          "type": "object"
+        },
+        "GoalCriterionScore": {
+          "additionalProperties": false,
+          "properties": {
+            "completion": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Completion",
+              "type": "number"
+            },
+            "evidence_refs": {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+                "type": "string"
+              },
+              "maxItems": 64,
+              "title": "Evidence Refs",
+              "type": "array"
+            },
+            "finding": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Finding",
+              "type": "string"
+            },
+            "remaining": {
+              "items": {
+                "maxLength": 2400,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 12,
+              "title": "Remaining",
+              "type": "array"
+            }
+          },
+          "required": [
+            "completion",
+            "finding"
+          ],
+          "title": "GoalCriterionScore",
+          "type": "object"
+        },
+        "ResearchSupport": {
+          "additionalProperties": false,
+          "properties": {
+            "main_support": {
+              "$ref": "#/$defs/EvidenceArgument"
+            },
+            "main_refutation": {
+              "$ref": "#/$defs/EvidenceArgument"
+            },
+            "evidence_adequacy": {
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Evidence Adequacy",
+              "type": "number"
+            },
+            "comparable_goals": {
+              "items": {
+                "$ref": "#/$defs/ComparableGoalSupport"
+              },
+              "maxItems": 8,
+              "title": "Comparable Goals",
+              "type": "array"
+            },
+            "strongest_conclusion": {
+              "maxLength": 2400,
+              "minLength": 1,
+              "title": "Strongest Conclusion",
+              "type": "string"
+            }
+          },
+          "required": [
+            "main_support",
+            "main_refutation",
+            "evidence_adequacy",
+            "strongest_conclusion"
+          ],
+          "title": "ResearchSupport",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "criterion_scores": {
+          "maxProperties": 12,
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,95}$": {
+              "$ref": "#/$defs/GoalCriterionScore"
+            }
+          },
+          "title": "Criterion Scores",
+          "type": "object"
+        },
+        "research_support": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchSupport"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "GoalProgressAssessment",
+      "type": "object"
+    }
+  },
+  "guide": "Propose a falsifiable question linked to the frozen goal and a researcher decision. Estimate costs, outcomes and instrument resolution. Select a feasible direction. Use the returned plan in lab.run and the claim ID as commitment for a subclaim. Respond to directed interventions with a decision, reason and next action. Observe actual receipts and reflect before branching. A single relevant experiment can support an intermediate handoff. Closing a direction only closes that test. Use review_feedback as a basis for successors. With compute time left, inspect the attainable tests. Explain any scientifically important limitation and when to revisit it in the handoff. A Director can weigh an actionable alternative to delivery or follow up an existing decision. A cutoff can retain the draft and its limitations. Forecasts, feasibility reviews and report acceptance do not adjudicate scientific claims."
+}

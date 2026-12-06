@@ -1,0 +1,23 @@
+{
+  "id": "report_a453726a7a5c5484d3dcd4d6",
+  "status": "resolved",
+  "created_at": 1796484498.9843326,
+  "reason": "限定范围：核定3366炮指定10um Al和109um HD-V2膜层对应3.15MeV入射必要界，及现存3MV记录在原静态高斯Ez剩余功延拓上界仍缺至少0.150371855MeV。来源exp_43236f6950de680a79ff200b及独立尾场控制exp_e7863ee44ee3742822ca3fd2，energy_necessity.json及原论文242–251行。不得双扣膜损；阈值实验不确定度未给出，能量必要不等于可探测，不据此排除轴向加速机制整体。",
+  "target": "diagnostic_energy",
+  "report": "report_reviews/a453726a7a5c5484d3dcd4d677ef8749b6ff0a81ca99017fa2c07ddb294e73cd/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/a453726a7a5c5484d3dcd4d677ef8749b6ff0a81ca99017fa2c07ddb294e73cd/packet.json",
+  "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "packet_sha256": "75eb2d6fbe1dccfc5d9e02679a9da9fcc2e50b03f86582b1753a22a7718e2445",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "assessment": {
+    "decision": "accepted",
+    "summary": "Accepted only as the bounded diagnostic_energy report. SHA256-verified report, paper text, source code, recorded outputs and separate tail-integration control support the reported accounting: shot 3366’s 10 μm Al plus 109 μm HD-V2 stack supplies the paper-inferred 3.15 MeV incident-energy requirement, without subtracting those layer losses again. Among the 32 retained configurations, 24 qualify for the energy comparison, comprising six column references and 18 closed-return configurations. Under continuation of the original static Gaussian Ez and no additional positive work, their maximum calculated energy is approximately 2.9996281451 MeV, leaving a minimum deficit of approximately 0.1503718549 MeV. This is a conditional result for those retained configurations. The report appropriately identifies unknown experimental threshold and field-continuation uncertainties, distinguishes numerical consistency from certified error bounds, and leaves actual external work, detector acceptance, yield and field formation unresolved. Acceptance does not extend to other axial mechanisms, establish experimental exclusion, promote exploratory evidence, create a retrospective commitment, or approve a scientific claim. The original root goal remains unanswered.",
+    "issues": [],
+    "knowledge_assessments": [],
+    "goal_assessment": null
+  },
+  "resolved_at": 1796484926.700736
+}

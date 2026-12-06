@@ -1,0 +1,22 @@
+{
+  "id": "note_cd5fab2d2db889f1d4508bdd",
+  "created_at": 1796458919.0488098,
+  "authority": "worker_note",
+  "statement": "回应director_8c94b99ad25faf189585e97e，承接9B revise 82eabed7b3814db0a8f4fa4643ab9f98。旧matched_electron_transport维持inconclusive，未作空间控制；配对审计字段现已绑定exp_a4feb1b42ba4813520a733b3，残差1.498115J超过响应20%阈值0.000539855J。先登记只读保存数据的后继初始能审计，保持原残差和失败状态；无已定位缺陷不修补求解器。3000秒完整桥接周期优先核对论文/公开补充数据的电极、相对极性、回流、密度和供能映射，再在有限间隙加载检验、具体缺陷修复与来源比较中选择会改变机制决策且控制可负担者。旧方向重启须具体缺陷修复使误差低于响应20%、独立空间控制可负担并满足有限间隙供能及电子尺度门槛。保留compute_deadline和900秒报告余量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_a4feb1b42ba4813520a733b3",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 3000.0,
+  "evidence_bindings": {
+    "exp_a4feb1b42ba4813520a733b3": "b081317e7691903aff9b32952efecd9d10933cea31c1618fc97962579b62be23",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}

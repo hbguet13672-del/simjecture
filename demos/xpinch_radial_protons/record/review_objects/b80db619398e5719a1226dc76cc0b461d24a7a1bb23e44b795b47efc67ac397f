@@ -1,0 +1,3 @@
+{"role": "tool", "tool_call_id": "call_c412c97f9c8743d8a8c0b0661bf3bca3"}
+CONTENT:
+{"ok": true, "direction": "recovered_data_audit", "recommended": "recovered_data_audit", "revision": 85, "next": "select"}

@@ -1,0 +1,30 @@
+{
+  "id": "global_a8bd85cfe1e5773a2766371c",
+  "created_at": 1796479700.2321897,
+  "status": "ready",
+  "track": "root",
+  "instructions": "Retain the existing main proposition, hypothesis scope, decomposition, observables and success criteria. Keep root active and proof disabled. Preserve all receipts, failed outputs and scientific holds. Correct the recovered-source audit through the concrete design below, using its existing cumulative allowance. Treat only executed and preserved outputs as findings; the failed source's hardcoded discriminating_constraint value is not a result. Preserve the corrected initial-energy interpretation and the distinctions between conditional transport, experimental accessibility and self-consistent reproduction. The prior finite-gap field-generation, detected-population and rival-intervention designs remain dependent on experimentally defensible inputs, implemented supply and boundaries, consequential accuracy and complete affordability. The new source audit alone cannot pass those gates. If it supplies no usable discriminatory constraint, close this data cycle as inconclusive and synthesize the four original-goal judgments as insufficient. Do not repeat orbit scans, add a timing-resolution statistic without a physical observation model, or launch unchanged PIC configurations.",
+  "action": "execute",
+  "experiments": [
+    {
+      "question": "Do the recovered experimental records supply a verified shot-specific constraint that changes the admissibility of the axial-work witnesses or permits comparison with an original detector observable?",
+      "intervention": "Repair the comma/semicolon/whitespace parsing according to the actual file contents and record any further format failures. Reuse the preserved spreadsheet extraction while independently checking consequential cells, formulas, cached values and unit headers against the source workbook. Inspect only the waveforms, scope metadata and detector records needed to establish shot identity, calibration, signal definition, time reference, geometry and uncertainty. Compare two routes: a local-field or necessary-condition restriction supported by an explicit measurement-to-field relation, and a detector comparison supported by pose, registration and exterior transport information. Perform a downstream calculation only if those inputs are present and its result can change a stated goal judgment. Do not substitute total current, charging voltage, a remote B-dot trace or interpolated timing for local Ez; do not infer detector acceptance from the 5 mm exit angle.",
+      "observations": [
+        "Executed audit outputs identifying which files were parsed, which failed, and which integrity checks actually completed.",
+        "Shot-specific values with source IDs, workbook cells or waveform columns, units, formulas and unresolved identity conflicts.",
+        "Calibration, bandwidth or impulse response, synchronization and uncertainty actually available for any proposed timing or field inference.",
+        "Detector geometry and registration actually available, including the distinction between the 2.5 mm reference gap and recorded shot-specific gaps.",
+        "An explicit statement of whether a new constraint changes an admissibility or reproduction judgment, or which missing physical input prevents that change."
+      ],
+      "decision_rule": "Credit a constraint only when its identity, units, calibration and physical mapping are supported by inspected content. Reject a prescribed-field configuration only if an experimentally justified necessary condition fails beyond uncertainty within the same declared domain. Credit detector compatibility only with a supported acceptance and transport mapping; it remains conditional transport unless field generation is independently established. Sampling intervals alone cannot establish or exclude a 15–17 ps physical chronology. If neither route has the required mapping, record no mechanism discrimination and end this cycle as inconclusive. Missing or malformed data do not refute a mechanism. Any subsequent physical execution must still satisfy the unchanged launch gates and frozen attribution threshold.",
+      "resources": "Use only the host-verified unspent portion of the existing 2400-second recovered-data cycle, including repair, interpretation and independent assessment; do not restart its clock. Serial execution on existing authorized local resources, with no new plasma evolution or orbit integration for this audit. Preserve the 900-second reporting reserve and obey the actual host compute and research deadlines. Storage remains at most 4 GiB per experiment and 40 GiB total including archives. If the complete remaining check does not fit, preserve the partial extraction and report the unresolved source constraints."
+    }
+  ],
+  "max_parallel_experiments": 1,
+  "retired_plans": [],
+  "abandoned_files": [],
+  "abandoned_capabilities": [],
+  "abandoned_methods": [],
+  "acknowledged_at": 1796479758.040426,
+  "implementation_note": "note_6c9b72134ff32bbe70e744f2"
+}

@@ -1,0 +1,6 @@
+time 1796482395.9384122
+files ['voltage_status.json', 'voltage_inputs', 'voltage_boris.py', 'fixed_voltage_controls.py', 'voltage_proposed.json', 'voltage_selected.json', 'fixed_voltage_pair.py', 'voltage_direction.json', 'voltage_next_note.json']
+exp_cc656b4c0e491fa4ac6f77f9 succeeded ['voltage_pair.json', 'voltage_traces.npz']
+output paths None None
+exp_66c29cf430cff670f88fbd70 succeeded ['voltage_controls.json']
+output paths None None

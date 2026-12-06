@@ -1,0 +1,661 @@
+
+FILE paper-metadata.json
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T18:01:28Z",
+    "timestamp": 1790877688603,
+    "version": "4.1.0"
+  },
+  "reference-count": 46,
+  "publisher": "American Physical Society (APS)",
+  "issue": "14",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            7
+          ]
+        ],
+        "date-time": "2026-04-07T00:00:00Z",
+        "timestamp": 1775520000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001824",
+      "name": "Grantová Agentura České Republiky",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "23-04679S"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "23-04679S"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001824",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-SC0020239"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-SC0020239"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004148"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004148"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004027"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004027"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006132",
+      "name": "Office of Science",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006132",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006168",
+      "name": "National Nuclear Security Administration",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006168",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "journals.aps.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Phys. Rev. Lett."
+  ],
+  "accepted": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ]
+  },
+  "abstract": "<jats:p>\n                    Ion acceleration in\n                    <a:math xmlns:a=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <a:mi>Z</a:mi>\n                    </a:math>\n                    -pinch plasmas is traditionally linked to the axial direction of current. Here, we report the radial emission of MeV protons from a low-mass, hydrogen-containing\n                    <c:math xmlns:c=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <c:mi>X</c:mi>\n                    </c:math>\n                    pinch. Proton energies up to 3 MeV are observed in a hybrid\n                    <e:math xmlns:e=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <e:mi>X</e:mi>\n                    </e:math>\n                    pinch with a\n                    <g:math xmlns:g=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <g:mrow>\n                        <g:mn>30</g:mn>\n                        <g:mtext> </g:mtext>\n                        <g:mtext> </g:mtext>\n                        <g:mi mathvariant=\"normal\">μ</g:mi>\n                        <g:mrow>\n                          <g:mi mathvariant=\"normal\">m</g:mi>\n                        </g:mrow>\n                      </g:mrow>\n                    </g:math>\n                    polyethylene fiber at a 400 kA peak current. The low-mass load, correlation of protons with hard x-rays, and timing of hard x-ray emission point to proton acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration mechanism arises from the use of an interelectrode gap that is too short for magnetic fields to bend axially accelerated protons by\n                    <k:math xmlns:k=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <k:mi>π</k:mi>\n                      <k:mo>/</k:mo>\n                      <k:mn>2</k:mn>\n                    </k:math>\n                    radians; thus, the observed radial emission implies a substantial radial acceleration component. The radial emission also enables\n                    <m:math xmlns:m=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <m:mi>X</m:mi>\n                    </m:math>\n                    -pinch-driven proton radiography, the exceptional potential of which is demonstrated with exploding wires.\n                  </jats:p>",
+  "DOI": "10.1103/qdgp-tydj",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ],
+    "date-time": "2026-02-27T12:32:04Z",
+    "timestamp": 1772195524000
+  },
+  "update-policy": "https://doi.org/10.1103/crossmark-policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 1,
+  "title": [
+    "Observation of Radially Emitted Proton Beams from Low-Mass\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mi>X</mml:mi>\n                    </mml:math>\n                    -Pinch Plasmas"
+  ],
+  "prefix": "10.1103",
+  "volume": "136",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-0510-3653",
+      "authenticated-orcid": true,
+      "given": "D.",
+      "family": "Klir",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8863-6270",
+      "authenticated-orcid": true,
+      "given": "V.",
+      "family": "Munzar",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-4703-6022",
+      "authenticated-orcid": true,
+      "given": "J.",
+      "family": "Novotny",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+          
+
+FILE axial_cold_start.py
+"""Review a8af2751f4ec401cb7d6e8462ebeea7a: conditional cold-start reachability.
+Prescribed STATIC Ez(z), Btheta(x); no field-generation inference.
+Units x,z mm; time ns; momentum p/(mp c); accumulated W in MeV.
+"""
+import json,math,time,itertools
+from pathlib import Path
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import ndtr
+C=299792458.; Q=1.602176634e-19; M=1.67262192595e-27; MU=1.25663706212e-6
+REST=M*C*C/(1e6*Q); L=2.5
+
+def fields(p,x,z):
+ a=p['a_um']*.001; b=MU*p['I_kA']*1000*p['sign']/(2*math.pi)
+ by=b*x*.001/max((x*.001)**2,(a*.001)**2)
+ if p['profile']=='uniform': ez=p.get('voltage_mv',3.)*1e9/L
+ else:
+  sig=p['sigma_um']*.001; zc=p['z0_mm']+3*sig
+  norm=ndtr((L-zc)/sig)-ndtr(-zc/sig)
+  ez=p.get('voltage_mv',3.)*1e9*math.exp(-.5*((z-zc)/sig)**2)/(sig*math.sqrt(2*math.pi)*norm)
+ return by,ez
+
+def gained(p,z):
+ if p['profile']=='uniform':return p.get('voltage_mv',3.)*(np.asarray(z)-p['z0_mm'])/L
+ sig=p['sigma_um']*.001;zc=p['z0_mm']+3*sig
+ norm=ndtr((L-zc)/sig)-ndtr(-zc/sig)
+ return p.get('voltage_mv',3.)*(ndtr((np.asarray(z)-zc)/sig)-ndtr((p['z0_mm']-zc)/sig))/norm
+
+def energy(ux,uz):
+ u2=ux*ux+uz*uz
+ return REST*u2/(np.sqrt(1+u2)+1)
+
+def integrate(p,rtol=3e-12):
+ def rhs(t,y):
+  x,z,ux,uz,w=y;g=math.sqrt(1+ux*ux+uz*uz);vx=C*ux/g;vz=C*uz/g
+  by,ez=fields(p,x,z); k=Q/M/C*1e-9
+  return [vx*1e-6,vz*1e-6,-k*vz*by,k*(ez+vx*by),ez*vz*1e-15]
+ def lower(t,y):return y[1]
+ def upper(t,y):return L-y[1]
+ def outer(t,y):return 5-abs(y[0])
+ for f in [lower,upper,outer]:f.terminal=True;f.direction=-1
+ k0=1e-5;u0=math.sqrt(k0/REST*(2+k0/REST))
+ y0=[p['a_um']*.001*p['r_over_a'],p['z0_mm'],0,u0,0]
+ sol=solve_ivp(rhs,(0,1),y0,method='DOP853',rtol=rtol,atol=[1e-13,1e-13,1e-15,1e-15,1e-13],max_step=.0005,events=[lower,upper,outer],dense_output=True)
+ ts=np.unique(np.r_[sol.t,(sol.t[1:]+sol.t[:-1])/2]);ys=sol.sol(ts);ks=energy(ys[2],ys[3]);ev='timeout'
+ for j,name in enumerate(['lower_electrode','upper_electrode','radial_boundary']):
+  if len(sol.t_events[j]):ev=name
+ end=ys[:,-1];r=dict(p,success=bool(sol.success),event=ev,end_ns=float(ts[-1]),end_x_mm=float(end[0]),end_z_mm=float(end[1]),exit_angle_deg=math.degrees(math.atan2(abs(end[2]),end[3])),end_energy_mev=float(ks[-1]),initial_energy_mev=k0,axial_work_mev=float(end[4]),radial_work_mev=0.,work_error=float(np.max(abs(ks-k0-ys[4]))/3),potential_error=float(np.max(abs(ks-k0-gained(p,ys[1])))/3),nfev=sol.nfev)
+ return r,(ts,ys)
+
+def main():
+ start=time.monotonic(); rows=[];traces={}
+ combos=itertools.product([260,300],[30,150],[.1,.5,1,2,5],[.001,1.25],[-1,1],['uniform',10.,100/3,500/3])
+ for n,(I,a,r,z,s,prof) in enumerate(combos):
+  p=dict(I_kA=I,a_um=a,r_over_a=r,z0_mm=z,sign=s,profile='uniform' if prof=='uniform' else 'gaussian',sigma_um=0 if prof=='uniform' else prof,voltage_mv=3.)
+  row,tr=integrate(p);row['case_id']=n;rows.append(row)
+  if n%40==0:Path('axial_progress.json').write_text(json.dumps(dict(completed_cases=n+1,wall_seconds=time.monotonic()-start)))
+ esc=[r for r in rows if r['event']=='radial_boundary' and r['end_energy_mev']>=1 and 60<=r['exit_angle_deg']<=120]
+ # Select existence witnesses per polarity/profile plus worst energy errors; do not use scan count as probability.
+ selected={}
+ for s in [-1,1]:
+  for prof in ['uniform','gaussian']:
+   candidates=[r for r in esc if r['sign']==s and r['profile']==prof]
+   for r in candidates[:3]:selected[r['case_id']]=r
+ for r in sorted(rows,key=lambda r:r['work_error'],reverse=True)[:4]:selected[r['case_id']]=r
+ for s in [-1,1]:
+  for prof in ['uniform','gaussian']:
+   r=next(r for r in rows if r['sign']==s and r['profile']==prof);selected[r['case_id']]=r
+ for cid,p in selected.items():
+  _,tr=integrate(p,rtol=5e-14);traces[f'case_{cid}_t_ns']=tr[0];traces[f'case_{cid}_state']=tr[1]
+ result=dict(completed=all(r['success'] for r in rows),cases=len(rows),parallel_mev_radial=sum(r['sign']==1 for r in esc),reverse_mev_radial=sum(r['sign']==-1 for r in esc),work_error=max(r['work_error'] for r in rows),potential_error=max(r['potential_error'] for r in rows),selected=list(selected.values()),escape_examples=esc[:20],wall_seconds=time.monotonic()-start,review_ref='a8af2751f4ec401cb7d6e8462ebeea7a',limitations=['STATIC prescribed fields, externally supplied 3MV, no field-generation claim.','Grid sampling provides existence witnesses, not global exclusion.','Plane absorbing electrodes, no return current, no measured Ez.','Counts are sampled trajectories, not emission probabilities.'])
+ Path('axial_table.json').write_text(json.dumps(rows,indent=2,allow_nan=False));Path('axial_result.json').write_text(json.dumps(result,indent=2,allow_nan=False));np.savez_compressed('axial_traces.npz',**traces)
+ print(json.dumps({k:v for k,v in result.items() if k not in ['selected','escape_examples']}))
+if __name__=='__main__':main()
+
+
+FILE cold_axial_result.json
+{
+  "completed": true,
+  "cases": 320,
+  "parallel_mev_radial": 0,
+  "reverse_mev_radial": 28,
+  "work_error": 4.04209998805527e-12,
+  "potential_error": 1.4321136868981435e-11,
+  "selected": [
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": -1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "radial_boundary",
+      "end_ns": 0.23154484748472987,
+      "end_x_mm": 4.999999999999999,
+      "end_z_mm": 0.4199854505482812,
+      "exit_angle_deg": 99.453590092688,
+      "end_energy_mev": 2.9988620047401353,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988520047397254,
+      "radial_work_mev": 0.0,
+      "work_error": 1.6490512659098992e-12,
+      "potential_error": 5.6912992837017855e-12,
+      "nfev": 7871,
+      "case_id": 1
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": -1,
+      "profile": "gaussian",
+      "sigma_um": 33.333333333333336,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "radial_boundary",
+      "end_ns": 0.25787003594956587,
+      "end_x_mm": 5.0,
+      "end_z_mm": 1.0119098375223559,
+      "exit_angle_deg": 92.16426786053131,
+      "end_energy_mev": 2.999628145064866,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.999618145064854,
+      "radial_work_mev": 0.0,
+      "work_error": 1.2259822786594061e-12,
+      "potential_error": 1.5599373644666532e-12,
+      "nfev": 8189,
+      "case_id": 2
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 1.25,
+      "sign": -1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "radial_boundary",
+      "end_ns": 0.23165267842941067,
+      "end_x_mm": 5.000000000000001,
+      "end_z_mm": 1.6665040793644281,
+      "exit_angle_deg": 99.48635417808968,
+      "end_energy_mev": 2.9959603059040414,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9959503059037296,
+      "radial_work_mev": 0.0,
+      "work_error": 2.5254613215489976e-12,
+      "potential_error": 5.64955489797588e-12,
+      "nfev": 8000,
+      "case_id": 9
+    },
+    {
+      "I_kA": 300,
+      "a_um": 30,
+      "r_over_a": 5,
+      "z0_mm": 0.001,
+      "sign": 1,
+      "profile": "gaussian",
+      "sigma_um": 33.333333333333336,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.1558547592904918,
+      "end_x_mm": 0.0885662091160034,
+      "end_z_mm": 2.4999999999999956,
+      "exit_angle_deg": 22.715271196543995,
+      "end_energy_mev": 2.999628145061487,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.999618145064486,
+      "radial_work_mev": 0.0,
+      "work_error": 4.04209998805527e-12,
+      "potential_error": 4.422536411160157e-12,
+      "nfev": 7925,
+      "case_id": 230
+    },
+    {
+      "I_kA": 300,
+      "a_um": 30,
+      "r_over_a": 5,
+      "z0_mm": 0.001,
+      "sign": 1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.13057813348321018,
+      "end_x_mm": 0.07348472531950034,
+      "end_z_mm": 2.499999999999999,
+      "exit_angle_deg": 33.64475176180148,
+      "end_energy_mev": 2.9988620047380117,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988520047384783,
+      "radial_work_mev": 0.0,
+      "work_error": 3.959499395023158e-12,
+      "potential_error": 6.823874798556062e-12,
+      "nfev": 7388,
+      "case_id": 229
+    },
+    {
+      "I_kA": 300,
+      "a_um": 30,
+      "r_over_a": 2,
+      "z0_mm": 0.001,
+      "sign": 1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.1268676128163428,
+      "end_x_mm": -0.0443750340535471,
+      "end_z_mm": 2.5,
+      "exit_angle_deg": 17.857510519101766,
+      "end_energy_mev": 2.9988620047380343,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988520047399687,
+      "radial_work_mev": 0.0,
+      "work_error": 3.7766826703015494e-12,
+      "potential_error": 4.074814559847558e-12,
+      "nfev": 11648,
+      "case_id": 213
+    },
+    {
+      "I_kA": 300,
+      "a_um": 30,
+      "r_over_a": 5,
+      "z0_mm": 1.25,
+      "sign": 1,
+      "profile": "gaussian",
+      "sigma_um": 33.333333333333336,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.09715082680177416,
+      "end_x_mm": 0.11512225154007179,
+      "end_z_mm": 2.5,
+      "exit_angle_deg": 9.839066088776283,
+      "end_energy_mev": 2.995960305902565,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.995950305903806,
+      "radial_work_mev": 0.0,
+      "work_error": 3.2843357663144466e-12,
+      "potential_error": 3.7190991027576575e-12,
+      "nfev": 4997,
+      "case_id": 238
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": -1,
+      "profile": "uniform",
+      "sigma_um": 0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.3782151760517956,
+      "end_x_mm": 2.5725264603082096,
+      "end_z_mm": 2.5,
+      "exit_angle_deg": 38.08860467203704,
+      "end_energy_mev": 2.998810000000004,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988,
+      "radial_work_mev": 0.0,
+      "work_error": 2.0724163126336257e-15,
+      "potential_error": 1.8781272833242233e-15,
+      "nfev": 11609,
+      "case_id": 0
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": 1,
+      "profile": "uniform",
+      "sigma_um": 0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.20848151395619277,
+      "end_x_mm": 0.0013265907602924866,
+      "end_z_mm": 2.4999999999999996,
+      "exit_angle_deg": 0.13399435459733225,
+      "end_energy_mev": 2.998809999999996,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9987999999999966,
+      "radial_work_mev": 0.0,
+      "work_error": 1.0362081563168128e-15,
+      "potential_error": 1.7763568394002505e-15,
+      "nfev": 6272,
+      "case_id": 4
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": 1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "upper_electrode",
+      "end_ns": 0.11548213376437108,
+      "end_x_mm": 0.002065771149983277,
+      "end_z_mm": 2.5,
+      "exit_angle_deg": 0.6359668378557454,
+      "end_energy_mev": 2.9988620047402748,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988520047399017,
+      "radial_work_mev": 0.0,
+      "work_error": 1.3152442098392687e-12,
+      "potential_error": 3.700447355943955e-12,
+      "nfev": 4073,
+      "case_id": 5
+    }
+  ],
+  "escape_examples": [
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": -1,
+      "profile": "gaussian",
+      "sigma_um": 10.0,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "radial_boundary",
+      "end_ns": 0.23154484748472987,
+      "end_x_mm": 4.999999999999999,
+      "end_z_mm": 0.4199854505482812,
+      "exit_angle_deg": 99.453590092688,
+      "end_energy_mev": 2.9988620047401353,
+      "initial_energy_mev": 1e-05,
+      "axial_work_mev": 2.9988520047397254,
+      "radial_work_mev": 0.0,
+      "work_error": 1.6490512659098992e-12,
+      "potential_error": 5.6912992837017855e-12,
+      "nfev": 7871,
+      "case_id": 1
+    },
+    {
+      "I_kA": 260,
+      "a_um": 30,
+      "r_over_a": 0.1,
+      "z0_mm": 0.001,
+      "sign": -1,
+      "profile": "gaussian",
+      "sigma_um": 33.333333333333336,
+      "voltage_mv": 3.0,
+      "success": true,
+      "event": "radial_boundary",
+      "end_ns": 0.2
+
+FILE AXIAL_FINDINGS.md
+# 轴向供能代理的有界结果
+
+在指定静态柱电流磁场和一维轴向电势模型中，低能质子可以仅由轴向电场供能，并经磁偏转产生近径向首次逃逸。该存在性结果要求所测反向相对极性；它没有建立实验中反向电势的形成机制。
+
+原始扫描回执 `exp_35f0f72c478f6347343b4c04` 使用 `axial_cold_start.py`；独立电磁 Boris 与步长控制回执 `exp_d01b413d3cf6bc0069e4f12d` 使用 `axial_boris_control.py`；汇总回执 `exp_59d1cdc5dba2d6f12f0fc139` 使用 `summarize_axial.py`，读取前两项的完整原始输出。后者是探索性分析，不能替代原始证据回执或独立结论审查。
+
+| 相对极性 | 条件轨道数 | 径向 MeV 首次逃逸 | 上电极损失 | 1 ns 未达边界 |
+|---|---:|---:|---:|---:|
+| I 与 Ez 同向 | 160 | 0 | 153 | 7 |
+| I 与 Ez 反向 | 160 | 28 | 116 | 16 |
+
+28 条存活轨道的动能为 2.99596–2.99963 MeV，动量相对 +z 角为 77.815–99.486°，首次到达 r=5 mm 的时间为 0.22805–0.39719 ns，位置 z=0.20708–2.41644 mm。初始半径范围 3–150 µm。初始动能 10 eV；轴向电功为 2.99595–2.99962 MeV；径向电功严格为零。此处源位置和首逃逸时间不是实验推断的源直径和脉宽。
+
+全扫描最大 |K−K₀−Wz|/(3 MeV) 为 4.04210×10⁻¹²。独立 Boris 控制的最细步长最大角差 0.0021583°、位置差 0.0038297 µm，事件全部一致，最细步长电功误差为 5.25823×10⁻⁹。最坏沿程势能误差发生于 case 245，在 dt=0.02/0.01/0.005 ps 时分别为 54.2267/13.5603/3.39002 eV，收敛阶分别为 1.99962 和 2.00002。该最大沿程误差不同于末态误差，不应将其抹去；冻结计划未对势能误差设独立阈值。原来的角度、位置、电功与事件判据均通过。
+
+适用域：I=260/300 kA，柱半径 a=30/150 µm，r₀/a=0.1/0.5/1/2/5，z₀=1 µm 或 1.25 mm，平面吸收电极 z=0、2.5 mm，初态 10 eV 沿 +z，外部指定 3 MV 电势；均匀场和三种局域高斯轴向场。未测量场源，没有自洽电磁反馈，Er=0。离散扫描计数没有发生概率含义；同向零计数不构成连续参数域排除。
+
+物理含义：径向末态本身不能唯一判断能量来自径向电场。下一自洽实验须测量 Wᵣ、Wz 及局域 Ez 与常规电流的相对方向。若仅形成同向 Ez，当前存活的反向供能代理不能直接解释该状态；若形成反向局域电势，须继续检验它的幅度、长度、持续时间和质子进入位置。无论哪种情况，仍需解释实验最高能量、源尺寸与脉宽。
+
+未解决项：实验中的反向电势是否形成；给定电流剖面与平面电极近似是否可转移；非轴对称性与三维开放边界的作用；电子束、电子逸失与电流重分配的相互耦合。本文所有机制解释均待独立审查。
+
+冻结阈值、原始计划与时间完整副本见AXIAL_IMMUTABLE_REFERENCES.json；其SHA256及本文件追加前原版本、代码、原回执哈希见field_source_references.json。源文件可检查性补齐不改变既有数值或独立审查结论。
+
+
+FILE INPUT_SOURCES.json
+{
+  "source": "Publisher PDF and Crossref metadata",
+  "doi": "10.1103/qdgp-tydj",
+  "url": "https://doi.org/10.1103/qdgp-tydj",
+  "files": {
+    "klir2026.pdf": "3ca7c274e13425770cb066b2786cc24f19fa60f1ad6007f9aed95e8d75337f0a",
+    "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "paper-metadata.json": "6b423ad60d6949134ab384780d7578cdfed91b8e6f8e13dd79350beba99374bd"
+  },
+  "text_note": "Plain text extracted from the supplied publisher PDF. Refer to the PDF for equations and figures."
+}
+
+PNGs ['transport_axial_ledger.png', 'transport_comparison.png', 'transport_baseline_ledger.png', 'transport_radial_fields.png', 'transport_baseline_work_error.png', 'transport_radial_ledger.png', 'transport_baseline_fields.png', 'transport_radial_work_error.png', 'transport_axial_fields.png', 'electrode_comparison.png', 'transport_axial_work_error.png']
+subdirs ['spatial_inputs', 'electrode_closeout_inputs', 'definition_inputs', 'literature', 'tool_logs', 'transport_audit_inputs', 'dt_inputs', 'literature_searches', 'ledger_audit_inputs', '__pycache__', 'source_data', 'boundary_inputs', 'electrode_analysis_inputs', 'pair_inputs']

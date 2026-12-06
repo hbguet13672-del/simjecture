@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files -g '*.py' -g '*RESULTS*' -g '*DECISION*'\\n\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_c9ebc7f62b264ffaa2d2a3d575e04cdf", "type": "function"}]}

@@ -1,0 +1,490 @@
+Exit code: 0
+{'id': 'exp_089311f8237a6f601f390a9a', 'status': 'running', 'execution': {'wall_seconds': None, 'returncode': None, 'timed_out': None}, 'workspace': '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_089311f8237a6f601f390a9a/workspace', 'error': None}
+now 1796458129.803912
+{
+  "id": "matched_electron_transport",
+  "parent": "field_source_bounds",
+  "title": "等供能电子径向输运与轴向定向流的自洽响应比较",
+  "question": "相同初始电荷及逐粒子供能下，电子输运方向是否产生可分辨的净电荷及质子电功响应？",
+  "mechanism": "同一中性高斯CH2柱及B初态，对105um球内同一电子群增加100keV/电子并改为径向外流或沿原电子流的负z运动。瞬时动量源是声明的外部供能变体；不改变粒子位置、电荷或Maxwell方程。电流与电荷输运仍耦合，不能直接视作纯机制隔离。",
+  "observable": "12ps参考球净电荷、电子流及供能、Wr/Wphi/Wz与ΔK、完整边界能流及残差。",
+  "test": "32x32x80、2fs、6000步的无源/径向/轴向独立演化，再对两干预做两倍网格控制。记录末态原生场、粒子及Maxwell径向源项。",
+  "controls": [
+    "无干预独立回执；匹配初始位置/电荷及逐粒子增能，源供能相对差<1e-10。",
+    "两干预两倍网格独立回执；分类改变或差异小于控制差时判未识别。电子尺度未解析限制保留。",
+    "两配对完整残差绝对值之和须<氢增能差绝对值的20%，独立功L1<5%才考虑电功归因；不得扣除真空残差。",
+    "同时记录c²curlB和−J/epsilon0，不删电场分量；时间插值误差单列。"
+  ],
+  "estimated_seconds": 8200,
+  "distinctness": "首次等量增能、同初始电荷的电子输运方向干预，不重复4ps资格控制。",
+  "goal_link": "为原始场源竞争实验选择净电荷补充或定向流控制。",
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "响应可解析时下一原始实验操纵电荷补充或定向流；否则保留候选并要求局部电荷/电流时序及可信守恒模型。",
+  "decision_target": "选择下一物理场源干预变量，或指出当前模型无法分辨的具体原因。",
+  "subproblem": "radial_rivals",
+  "hypothesis_ids": [
+    "h_coulomb",
+    "h_beam",
+    "h_unidentified"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "承接已revise意见febf970aced44888acdd9f9855d990fe与note_32351570b4652a840e3524ef；继承FIELD_SOURCE_PLAN.md几何/极性/回流与缺测标签。exp_d01b413d3cf6bc0069e4f12d为给定场Boris，非PIC。既有4ps残差−0.564737J阻断机制归因；12ps仅覆盖参考9.592ps过程，不作实验MeV复现。",
+  "evidence_refs": [
+    "exp_bd19610b4d3ca14083c9c3e9",
+    "exp_4b0723f0f2840a88f6f94514",
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306"
+  ],
+  "outcomes": {
+    "unidentified": {
+      "probability": 0.5,
+      "knowledge_value": 0.5,
+      "prediction": "耦合、残差或空间敏感性阻止分辨。",
+      "decision": "关闭本轮分配，报告阻断和重启输入。"
+    },
+    "resolvable": {
+      "probability": 0.5,
+      "knowledge_value": 0.7,
+      "prediction": "响应可分辨且通过残差及网格门控，按净电荷和Wr关系区分下一控制选择。",
+      "decision": "依响应选择补充电荷或定向流/回流控制。"
+    }
+  },
+  "predictions": [
+    {
+      "mechanism": "h_coulomb",
+      "observable": "净电荷与Wr响应差",
+      "expected": "若持续净亏损主导，径向外流有更大持续正电荷和Wr；均须超过控制差。",
+      "conditions": "同初态和100keV逐粒子增能，12ps；电流仍可耦合。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "完整残差"
+      ],
+      "discriminator": "决定下一补充电荷控制。"
+    },
+    {
+      "mechanism": "h_beam",
+      "observable": "较小净正电荷时的轴向流Wr",
+      "expected": "有效集体响应可使轴向流在较小净电荷时有相当或更大Wr，幅度未知。",
+      "unknown_reason": "无束耦合增益的先验测量。",
+      "conditions": "同供能，完整Maxwell反馈。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "供能匹配"
+      ],
+      "discriminator": "决定下一定向流/回流控制。"
+    }
+  ],
+  "measurement_definitions": {
+    "source_energy_j": {
+      "unit": "J",
+      "definition": "干预后减干预前全电子动能，外部动量源供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "final_charge_nc": {
+      "unit": "nC",
+      "definition": "最终105um参考球内所有物种带权净电荷。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "hydrogen_gain_j": {
+      "unit": "J",
+      "definition": "末域内与已吸收氢动能之和减初氢动能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "closure_j": {
+      "unit": "J",
+      "definition": "末场粒子能+吸收能+向外Poynting能−初总能，初总能含干预供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "resolvable": {
+      "unit": "1",
+      "definition": "响应满足能量残差、功误差、供能匹配及二倍网格分类和幅度门控。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "radial_rivals",
+    "scope": {
+      "window_ps": 12,
+      "source_radius_um": 105,
+      "boost_kev": 100,
+      "dt_fs": 2,
+      "geometry": "conditional_periodic_CH2_column"
+    },
+    "steps": [
+      {
+        "id": "implement",
+        "phase": "preparation",
+        "seconds": 1200,
+        "purpose": "实现动量源、供能和身份记录"
+      },
+      {
+        "id": "triple",
+        "phase": "execution",
+        "seconds": 1500,
+        "purpose": "三个独立12ps轨迹"
+      },
+      {
+        "id": "refine",
+        "phase": "control",
+        "seconds": 3300,
+        "purpose": "两干预二倍空间控制",
+        "independent": true
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 800,
+        "purpose": "控制差及完整误差比较"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 1000,
+        "purpose": "独立范围审查"
+      }
+    ],
+    "reserve_seconds": 400,
+    "exits": [
+      {
+        "outcome": "resolvable",
+        "conditions": [
+          {
+            "metric": "resolvable",
+            "equals": true
+          }
+        ],
+        "requires_steps": [
+          "triple",
+          "refine",
+          "interpret"
+        ],
+        "action": "pursue",
+        "next_action": "按响应选择下一净电荷/定向流控制，保留条件域。"
+      },
+      {
+        "outcome": "unidentified",
+        "conditions": [
+          {
+            "metric": "resolvable",
+            "equals": false
+          }
+        ],
+        "requires_steps": [
+          "triple",
+          "refine",
+          "interpret"
+        ],
+        "action": "inconclusive",
+        "next_action": "报告具体误差或耦合阻断，不判物理排除。"
+      }
+    ],
+    "inconclusive_action": "未完成响应窗口或必要控制则保留未知，不把未见MeV当物理排除。",
+    "cost_basis": "既有88.47s/4ps，三条12ps粗轨约796s；两细轨按8倍成本约4246s，准备解释审查加余量共8200s。规划额度不是终止计时器，受原compute_deadline和900s报告余量约束。"
+  },
+  "metrics": {
+    "source_energy_j": [
+      "transport_summary.json",
+      "source_energy_j"
+    ],
+    "final_charge_nc": [
+      "transport_summary.json",
+      "final_charge_nc"
+    ],
+    "hydrogen_gain_j": [
+      "transport_summary.json",
+      "hydrogen_gain_j"
+    ],
+    "closure_j": [
+      "transport_summary.json",
+      "closure_j"
+    ],
+    "resolvable": [
+      "transport_summary.json",
+      "resolvable"
+    ]
+  },
+  "discrimination_test": {
+    "parameter": "等供能径向/轴向电子输运后的净正电荷、Wr及氢增能差",
+    "threshold": "供能差<1e-10，独立功L1<5%，两配对完整残差绝对值之和<氢增能差绝对值20%；响应差须超过两倍网格变化且分类不变，否则未识别。",
+    "opposite_decisions": "径向外流有持续正电荷及更大Wr时下一步优先补充电荷；轴向流在较小净电荷下有相当或更大Wr时优先定向流/回流干预；误差或耦合不能分开时关闭该比较分配并保留候选。"
+  }
+}
+{
+  "schema_version": 1,
+  "revision": 46,
+  "constraints": {
+    "operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。",
+    "requirements": {}
+  },
+  "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。",
+  "root": "root",
+  "active": "matched_electron_transport",
+  "recommended": "matched_electron_transport",
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "phase": "investigate",
+  "decision_reason": "Resolving power is unknown. Estimate it for the most valuable feasible candidate.",
+  "stop_recommended": false,
+  "handoff_requirements": {
+    "required": true,
+    "directions": [
+      "matched_electron_transport"
+    ],
+    "untested_review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "pending_review_refs": []
+  },
+  "handoff_review_mode": "independent_director",
+  "handoff_request": null,
+  "handoff_review_history": [],
+  "review_feedback": [
+    {
+      "review": "review_d04c77dd7df797146564429d",
+      "claim_id": "root",
+      "directions": [
+        "axial_cold_start"
+      ],
+      "experiments": [
+        "exp_35f0f72c478f6347343b4c04",
+        "exp_d01b413d3cf6bc0069e4f12d"
+      ],
+      "decision": "needs_revision",
+      "disposition": "unresolved",
+      "evidence_gaps": [
+        "缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。",
+        "提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。",
+        "没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。",
+        "AXIAL_FINDINGS.md、所引既往审查及冻结阈值缺少可读取的完整引用；现有结果可验证具体数值和局部收敛，不能验证阈值的原始定义与承诺时点。沿程势能残差也没有独立冻结的验收界限。"
+      ],
+      "next_test": "先补交上述实验约束、AXIAL_FINDINGS.md及阈值承诺的紧凑不可变引用，并优先检查已有记录，无需仅因审查顺序重跑当前轨道计算。若要支持 root，应在实验允许的极性、场来源和有限几何下，以经过实际演化、守恒及边界验证的自洽模型，记录粒子径向/轴向电功和系统能量预算，比较轴向加速磁偏转与竞争径向机制，并检验事先固定且未用于调参的可证伪预测。若已有覆盖原命题适用条件的充分物理反例，可独立提交证伪审查，无需等待后续修正假说完成。",
+      "next_test_metrics": {
+        "axial_work_mev": "逐粒子轴向电功 q∫Ez vz dt；单位 MeV。",
+        "radial_work_mev": "逐粒子径向电功 q∫Er vr dt；单位 MeV。",
+        "end_energy_mev": "首次逃逸或撞击边界时的质子动能；单位 MeV。",
+        "exit_angle_deg": "首次逃逸动量相对正轴向的夹角；单位 degree。",
+        "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+        "source_radius_um": "与实验采用相同定义的质子发射源径向尺度；单位 μm。",
+        "emission_duration_ns": "与实验采用相同定义的质子发射持续时间；单位 ns。",
+        "axial_voltage_mv": "沿实际加速路径的轴向电势差或对应电场线积分，并说明静电/感应成分；单位 MV。"
+      },
+      "packet_sha256": "8aa76ad455925b67367e3bf35db563ca7b6c4c9881e45753dcb60ae246d26fb5"
+    }
+  ],
+  "selections": [
+    {
+      "at": 1796447359.7037113,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": true,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": null,
+          "value_per_second": null
+        }
+      ],
+      "direction": "xpinch_3d_pilot",
+      "director_ref": null,
+      "mcts_selection": {
+        "candidates": [
+          {
+            "direction": "xpinch_em",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_em"
+            ],
+            "mcts_uct": [
+              1000001.0,
+              1000000.39625
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_3d_pilot",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot"
+            ],
+            "mcts_uct": [
+              1000001.0,
+              1000000.285
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          }
+        ],
+        "decomposition_revision": 1
+      },
+      "plan": "note_2b16b9f62835e3e59abbf73c",
+      "previous": null,
+      "reason": "执行已登记32×32×80、100步三维原型，直接检验现有CPU能力的维数支持、诊断与吞吐。旧笔记未精确绑定测试，由本次选择生成冻结计划。"
+    },
+    {
+      "at": 1796447861.3940732,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_dt_control",
+          "eligible": true,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.54,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        }
+      ],
+      "direction": "xpinch_dt_control",
+      "director_ref": null,
+      "mcts_selection": {
+        "candidates": [
+          {
+            "direction": "xpinch_em",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_em"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1000000.39625
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_dt_control",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot",
+              "direction:xpinch_dt_control"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1.2102959906117234,
+              1000000.27
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_3d_pilot",
+            "eligible": false,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1.2102959906117234
+            ],
+            "mcts_visits": 3,
+            "reason": "terminal receipt available; reflect before designing a new test"
+          }
+        ],
+        "decomposition_revision": 1
+      },
+      "plan": "note_45023e1add00ea9f485e7880",
+      "previous": "xpinch_3d_pilot",
+      "reason": "落实9B ef6aed9177ff4f138fa324ce365b1604 revise；已读真实原型：仅0.2ps、Debye/dx=0.00238、skin/dx=0.170，先完成已登记的同物理窗dt配对与边界账本，不能据此判机制。"
+    },
+    {
+      "at": 1796448455.882388,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "finite_gap_orbits",
+          "eligible": true,
+          "estimated_seconds": 1500.0,
+          "marginal_value": null,
+          "potential_value": 0.77,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_dt_control",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.54,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        }
+      ],
+      "direction": "finite_ga
+
+Full console and rotated archives: tool_logs/2e801dd11a1c4e4195b5518811be56ed/

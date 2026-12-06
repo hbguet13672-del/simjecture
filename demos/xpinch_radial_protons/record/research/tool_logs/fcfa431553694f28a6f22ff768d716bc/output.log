@@ -1,0 +1,64 @@
+{"id": "exp_39f094ed60ba585efc0646ce", "status": "succeeded", "error": null, "execution": {"wall_seconds": 1.5651510879979469, "returncode": 0, "timed_out": false}}
+remaining 16516.597021579742
+139: Proton emission —Reproducible proton acceleration to
+140: energies > 1 MeV is achieved using CH 2 fibers with
+141: diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+142: MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+143: energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+144: and is observed on both the MAIZE and XP generators.
+145: The most energetic protons are recorded by CR-39 solid-
+403: pinches have focused on axial acceleration toward the
+404: cathode [14,15]. A new phenomenon observed in the hybrid
+405: X pinches on MAIZE and XP is the emission of MeV
+406: protons in the radial direction. One might argue that the
+407: radial emission comes from axially accelerated protons that
+408: are bent in the azimuthal magnetic field. This hypothesis is
+409: precisely what the well-defined A-K gap of the hybrid X
+410: pinch helps us to rule out: we must explain a significant
+411: radial velocity component of 3 MeV protons. Suppose that a
+412: 300 kA current flows uniformly within a 30 μm radius, and
+413: the entire A-K gap is used to deflect protons —i.e., they are
+414: accelerated axially to 3 MeV over a short distance and
+415: deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+416: extreme conditions, the protons cannot be bent by π=2
+417: radians. Moreover, we must consider the bending back
+418: toward the axis due to the azimuthal magnetic field on the
+419: opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+420: we believe that the hybrid X-pinch experiments provide the
+421: first evidence of ion acceleration in the radial direction, or
+422: even toward the anode. This conclusion also accounts for
+423: the unexpected anisotropy of neutron emission observed in
+424: deuterated X pinches [31]. The radial acceleration can still
+425: be explained by current disruption, provided a disrupted
+426: current has a significant radial component jr generating a
+427: radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+428: flares before the disruption in Fig. 2(b)]. Alternatively, the
+429: observed radial emission could point to collective ion
+430: acceleration by an electron beam [37], Coulomb explosion
+431: [38], or an as-yet-unknown mechanism. To unambiguously
+432: identify the underlying mechanism, diagnostics capable of
+433: detecting transient electric and magnetic fields during ion
+434: acceleration are needed. Proton radiography offers a suitable
+701: [32] H. Ing, R. Noulty, and T. McLean, Bubble detectors —a
+702: maturing technology, Radiat. Meas. 27, 1 (1997) .
+703: [33] See Supplemental Material at http://link.aps.org/suppleme
+704: ntal/10.1103/qdgp-tydj for the following details: (i) the
+705: correlation between hard x-rays and proton emission; (ii) the
+706: dependence of maximum proton energy on fiber diameter;
+707: (iii) a table of proton-beam parameters for all hybrid
+708: X-pinch shots with thin polyethylene fibers; (iv) the blurring
+709: and shifting of images from the ion pinhole camera and the
+710: ion slit-step wedge spectrometer; (v) the simulation of the
+711: synthetic radiograph by charged-particle tracking code.
+712: [34] I. Kurchatov, On the possibility of producing thermonuclear
+102: ion detectors, some of which were described in [27]:a n
+103: ion spectrometer based on an absorber method, an ion
+104: pinhole camera, an ion slit step-wedge camera, a radial
+105: ion-beam profile detector, and an ion deflectometry
+106: detector with a grid. In several shots, the protons from
+107: the X pinch are used to probe an exploding wire placed in
+108: the return-current post [see Fig. 1(a)]. The ion diagnostics
+109: use CR-39 detectors and GafChromic HD-V2 films. The
+110: time evolution of soft x-rays is monitored by filtered
+source files literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.txt
+results missing

@@ -1,0 +1,24 @@
+{
+  "id": "note_b7587d855a1407d84e475a69",
+  "created_at": 1796453177.2216449,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_fa2a97257012090ddaf3cad5"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "wphi_relative_l1_difference": [
+      "boundary_comparison.json",
+      "work_comparison.wphi_j.relative_l1_difference"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_fa2a97257012090ddaf3cad5": "f07ff21b718a1217bbccd5f3d963e2bd2d62bb2ffe95ca5552dbaf20473c2f35"
+  }
+}

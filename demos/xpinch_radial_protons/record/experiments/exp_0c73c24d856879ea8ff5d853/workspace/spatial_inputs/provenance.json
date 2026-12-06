@@ -1,0 +1,36 @@
+{
+  "coarse": {
+    "experiment": "exp_3dbd0cf66e1151152a43014c",
+    "files": {
+      "diagnostic_result.json": {
+        "sha256": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+        "bytes": 4882
+      },
+      "particle_work.json": {
+        "sha256": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+        "bytes": 89177
+      },
+      "pilot_raw.tar.gz": {
+        "sha256": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333",
+        "bytes": 22407481
+      }
+    }
+  },
+  "fine": {
+    "experiment": "exp_eb13a686e6136938ba7fd760",
+    "files": {
+      "diagnostic_result.json": {
+        "sha256": "601fd49f1b9c682952056afb93ae126e183a53cc7a6f3b9fdd69d6f7a8873dbf",
+        "bytes": 4889
+      },
+      "particle_work.json": {
+        "sha256": "8fdf176738d57d496db3eecb7d4ae662b3dc396bfd65dcc62853e055d41ad461",
+        "bytes": 89183
+      },
+      "pilot_raw.tar.gz": {
+        "sha256": "69df27c318fb45ad2b6fc61a41573e1b1d6e3bbcd43d5e64e973f73091fb962b",
+        "bytes": 176174056
+      }
+    }
+  }
+}

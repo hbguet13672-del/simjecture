@@ -1,0 +1,62 @@
+{
+  "id": "exp_0bb914ef0999de2ae185ab44",
+  "created_at": 1796448742.8660681,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "evidence",
+  "source": "orbit_boris_control.py",
+  "inputs": {
+    "orbit_boris_control.py": "3cbc5a256f3bcf3683377c76db514a60c10892ad89341a8d93eb1cc6e03978e4",
+    "finite_gap_orbits.py": "2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48",
+    "scan_result.json": "ffd01daaeeffcb697e53f3b9779e2eeb46e304d27b4de7740af14f735789979e",
+    "scan_table.json": "809c47d1855a22814389753e64a2a040c5f1596c6b89363e4e455630242a2500"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "010590b416d4c677ad5004fe81365cf097b9eedd3f866e2deb99ce18e121da70",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_91e5c2f6a3c46507c3ec1829",
+  "measured_wall_seconds": 2.718273917969782,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "boris_result.json": {
+      "sha256": "ad313bf436ee76635ab079d3ed5219e15f26be755a2e103222b33d8bace69f77",
+      "reported_values": {
+        "completed": true,
+        "cases": 36,
+        "event_all_match": true,
+        "max_fine_angle_difference_deg": 0.015321869996132165,
+        "max_half_angle_difference_deg": 0.16908290310206908,
+        "max_fine_position_difference_um": 0.04376945213405148,
+        "max_boris_fine_canonical_error": 2.1565569960607656e-05,
+        "max_boris_norm_error": 3.7247982476174e-13,
+        "max_refined_canonical_error": 1.2144896199828281e-11,
+        "zero_position_error_um": 1.5654677554266527e-07,
+        "uniform_position_error_um": 1.7948143414606774e-07,
+        "wall_seconds": 2.2648992760223337
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "boris_progress.json": {
+      "sha256": "a5b3075de4cedaa9ab6a26f66d59589c4861d60e3784a8bcbacb90feb96b7fef",
+      "reported_values": {
+        "completed_cases": 36,
+        "total_cases": 36,
+        "wall_seconds": 2.243351588025689
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "ec127adf191e01c01de605f801331f8c0f73e00a2633c30518463a15ed467b4a"
+}

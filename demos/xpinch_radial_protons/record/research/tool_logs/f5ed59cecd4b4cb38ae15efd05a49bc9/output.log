@@ -1,0 +1,122 @@
+{
+  "advice_ref": "76912abeb801470683851a03b6d2e6dd",
+  "director_ref": "director_9806d917c54fd1c1806acd54",
+  "doi": "10.6084/m9.figshare.30860120",
+  "recovery_change": "public Figshare article/version API replacing previously blocked APS supplemental path",
+  "records": [
+    {
+      "label": "article",
+      "url": "https://api.figshare.com/v2/articles/30860120",
+      "utc": "2026-12-05T13:43:41.382809+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "headers": {
+        "Server": "awselb/2.0",
+        "Date": "Sat, 05 Dec 2026 13:43:46 GMT",
+        "Content-Type": "text/html",
+        "Content-Length": "118",
+        "Connection": "close"
+      },
+      "seconds": 1.1100619310163893,
+      "bytes": 118,
+      "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+      "path": "figshare_recovery/article.body"
+    },
+    {
+      "label": "versions",
+      "url": "https://api.figshare.com/v2/articles/30860120/versions",
+      "utc": "2026-12-05T13:43:42.492997+00:00",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "headers": {
+        "Server": "awselb/2.0",
+        "Date": "Sat, 05 Dec 2026 13:43:47 GMT",
+        "Content-Type": "text/html",
+        "Content-Length": "118",
+        "Connection": "close"
+      },
+      "seconds": 1.001461026025936,
+      "bytes": 118,
+      "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+      "path": "figshare_recovery/versions.body"
+    }
+  ],
+  "article_available": false,
+  "versions_available": false,
+  "files": [],
+  "local_field_constraints": "unknown until actual content examined; HTTP failure is not absence",
+  "new_simulation": false
+}
+   estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of ac
+FILES
+source_selection_status.json
+status_before_scope_review.json
+finite_return.py
+review_linked_status.json
+return_proposed.json
+FIELD_SOURCE_RESULTS.md
+return_plan_note.json
+FIELD_SOURCE_PLAN.md
+field_source_proposed.json
+retained_return_direction.json
+finite_electrode_source_budget_final_cycle.json
+retained_return_selected.json
+field_source_bounds.py
+current_global_review.json
+field_source_status.json
+register_return.py
+FIELD_SOURCE_IMMUTABLE_REFERENCES.json
+source_bound_status.json
+AXIAL_IMMUTABLE_REFERENCES.json
+field_source_control.py
+transport_review_continuation_status.json
+field_source_references.json
+source_closeout_status.json
+INPUT_SOURCES.json
+taste_schema_source.json
+field_source_bounds_final_cycle.json
+field_source_selection.json
+source_intervention_taste_state.json
+summarize_return.py
+retained_return_proposed.json
+taste_source_state.json
+return_direction.json
+return_controls.py
+final_claim_review.json
+field_source_direction.json
+source_data
+field_source_ack.json
+return_inputs
+scope_review_plan.json
+current_source_state.json
+field_source_summary.json
+summarize_field_source.py
+return_live_status.json
+source_intervention_note.json
+transport_source.py

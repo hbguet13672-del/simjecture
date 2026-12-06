@@ -1,0 +1,55 @@
+{
+  "id": "exp_68a393d4294903ed87111701",
+  "created_at": 1796482496.7524383,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "analyze_fixed_voltage.py",
+  "inputs": {
+    "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+    "voltage_inputs/voltage_pair.json": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+    "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+    "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "8088f51794c1bb6a86dceaebee7e0feca01df20606ec283934a486755eba572a",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_39e3d2716953aae290633a91",
+  "measured_wall_seconds": 1.6606255620135926,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "fixed_voltage_findings.json": {
+      "sha256": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+      "reported_values": {
+        "advice_ref": "eb6bf13c53294532afd08e532c1480df revise",
+        "parent_experiment": "exp_cc656b4c0e491fa4ac6f77f9",
+        "control_experiment": "exp_66c29cf430cff670f88fbd70",
+        "qualifying_33": 1,
+        "controls_pass": true,
+        "max_work_residual_mev": 9.976908188491507e-12,
+        "max_pointwise_magnetic_power_sum_w": 1.3877787807814457e-17,
+        "partition_definition": "K_i=mc^2*u_i^2/(gamma+1)=p_i*v_i/(gamma+1); additive convention K=Kr+Kz for utheta=0, not separate electric work. Relativistic kinetic energy has no unique coordinate energy split.",
+        "field_components": "Er=Etheta=Br=Bz=0; Ez(z), Btheta(r,z). By is signed Cartesian y field on y=0; Btheta=sign(x)*By. All static.",
+        "boundary": "L=2.5mm; hole radius 0.5mm; cone half-angle30deg as loss surface only. R=H=5mm closed B envelope. r=5mm proxy exit; no detector mapping. Ez does not satisfy conducting-cone potentials.",
+        "interpretation": "Controlled case1 survives the frozen necessary-energy/angular proxy at3.3MV. Prioritize actual local supply and reverse-relative Ez formation; retain axial and radial experimental explanations unresolved. Same-B zero-Ez checks total energy, not physical field generation. No new scans or evolution.",
+        "sha256.voltage_inputs/voltage_pair.json": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "72ca205df35da4942d34a8d76cc5d58e65a584b66bb7967b1e84997d351564e8"
+}

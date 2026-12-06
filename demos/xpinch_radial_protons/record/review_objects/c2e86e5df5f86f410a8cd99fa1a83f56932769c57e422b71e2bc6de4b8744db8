@@ -1,0 +1,162 @@
+Exit code: 0
+{
+  "at": 1796447119.8223603,
+  "diagnostics_at_revision": 0,
+  "evidence_refs": [],
+  "evidence_sha256": null,
+  "experiments_at_revision": 0,
+  "goal_criteria": {
+    "discriminate": {
+      "complete_when": "有限几何轨迹与做功诊断排除或保留两种机制。",
+      "description": "分离径向做功与轴向加速磁偏转",
+      "weight": 0.3
+    },
+    "predict": {
+      "complete_when": "给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。",
+      "description": "修正假设和独立预测",
+      "weight": 0.15
+    },
+    "reproduce": {
+      "complete_when": "有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。",
+      "description": "自洽复现径向MeV质子及源时空尺度",
+      "weight": 0.35
+    },
+    "rivals": {
+      "complete_when": "中断电流、电子束、库仑爆炸有受控比较和明确有效域。",
+      "description": "尝试证伪竞争性径向机制",
+      "weight": 0.2
+    }
+  },
+  "lineage": {},
+  "main_proposition": "实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。",
+  "operation": "initial",
+  "rationale": "将直接复现、有限轨道反例和径向场来源区分三条互补路径；保持原始目标。",
+  "reassignments": {},
+  "revision": 1,
+  "subproblems": [
+    {
+      "goal_contribution": "直接复现和做功归因",
+      "hypotheses": [
+        {
+          "assumptions": [
+            "可用磁场储能",
+            "Maxwell反馈"
+          ],
+          "falsifier": "实验允许状态下受控径向做功不足。",
+          "id": "h_disruption",
+          "statement": "非轴向电流中断产生径向加速电场。"
+        },
+        {
+          "assumptions": [
+            "有限间隙允许弯转"
+          ],
+          "falsifier": "电流和几何约束排除所需轨迹。",
+          "id": "h_axial",
+          "statement": "轴向电场提供能量，磁场产生径向速度。"
+        }
+      ],
+      "id": "selfconsistent",
+      "parent": "root",
+      "priority": 1.0,
+      "question": "有限间隙中断等离子体能否自洽产生径向MeV质子？",
+      "scope_refs": [
+        "goal"
+      ],
+      "success_criteria": [
+        "有界原型记录有限物理覆盖与吞吐",
+        "受控能角分布与能量收支"
+      ]
+    },
+    {
+      "goal_contribution": "检验传统机制排除及存活条件",
+      "hypotheses": [
+        {
+          "assumptions": [
+            "准静态轴对称环向磁场",
+            "先加速后偏转"
+          ],
+          "falsifier": "收敛的无电极碰撞近径向逃逸轨迹。",
+          "id": "h_insufficient",
+          "statement": "3MeV轴向注入在有限间隙中不能转至径向。"
+        },
+        {
+          "assumptions": [
+            "局部场未直接测量"
+          ],
+          "falsifier": "对应参数域的保守上界排除逃逸。",
+          "id": "h_loophole",
+          "statement": "不同起点或分布式轴向加速可保留替代解释。"
+        }
+      ],
+      "id": "orbit_bounds",
+      "parent": "root",
+      "priority": 0.9,
+      "question": "有限间隙允许多大轴向转径向偏转？",
+      "scope_refs": [
+        "goal"
+      ],
+      "success_criteria": [
+        "扫描注入点能量电流和电极损失",
+        "独立不变量和收敛控制"
+      ]
+    },
+    {
+      "goal_contribution": "竞争机制证伪与独立预测",
+      "hypotheses": [
+        {
+          "assumptions": [
+            "足够电荷亏损与持续时间"
+          ],
+          "falsifier": "能量电荷或持续时间预算不允许。",
+          "id": "h_coulomb",
+          "statement": "电子逸失引发电荷分离径向加速。"
+        },
+        {
+          "assumptions": [
+            "电子束形成并有效耦合"
+          ],
+          "falsifier": "去除或反向电子束不改变加速，或传能不足。",
+          "id": "h_beam",
+          "statement": "电子束集体场加速质子。"
+        },
+        {
+          "assumptions": [
+            "缺少瞬态局部场"
+          ],
+          "falsifier": "候选预测互不重叠且实验只支持其一。",
+          "id": "h_unidentified",
+          "statement": "终态能角数据不能唯一识别径向场来源。"
+        }
+      ],
+      "id": "radial_rivals",
+      "parent": "root",
+      "priority": 0.85,
+      "question": "径向电场来源能否由实验约束和自洽对照辨识？",
+      "scope_refs": [
+        "goal"
+      ],
+      "success_criteria": [
+        "电荷能量和中和时间预算",
+        "电流极性或电荷控制的分离预测"
+      ]
+    }
+  ],
+  "target_observables": {
+    "proton_emission": {
+      "definition": "逃逸源外质子能谱/角度，最高能端约3.3MeV、近径向、源约200um和脉宽<1ns。",
+      "required_features": {
+        "current_constraint": "发射时240–300kA与几何约束",
+        "escape_diagnostics": "逃逸质子能角分布",
+        "finite_gap": "毫米有限A-K间隙及电极损失",
+        "hydrogen_carbon": "低质量CH2氢碳离子与电子响应",
+        "numerical_controls": "网格时间步粒子数能量及边界控制",
+        "self_consistent_em": "电荷电流和电磁场反馈、边界/初始能量可追溯",
+        "work_tracking": "区分径向与轴向电场做功和磁偏转"
+      },
+      "unit": "MeV, rad, ns, um"
+    }
+  }
+}
+nodes [('root', 'root'), ('macro:selfconsistent', 'subproblem'), ('macro:orbit_bounds', 'subproblem'), ('macro:radial_rivals', 'subproblem'), ('finite_gap_orbits', 'active'), ('xpinch_3d_pilot', 'observed'), ('xpinch_dt_control', 'closed'), ('xpinch_em', 'open')]
+
+Full console and rotated archives: tool_logs/af640a49fb004140994329b879f9c5d2/

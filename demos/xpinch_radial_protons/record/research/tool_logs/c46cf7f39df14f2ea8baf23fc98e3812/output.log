@@ -1,0 +1,86 @@
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+22:A skill is documentation, not proof of installation or scientific qualification. Use the installed capability's actual name and build; examples may describe a different build. For an interactive demonstration, keep preparation proportionate, run a bounded exploratory case, and report limitations. Independent evidence requirements apply when claiming validated research results.
+66:The worker saves build/source identities and uses a new capability name. Example provenance:
+67:development={'parent_capability': 'reference-alias', 'change_type': 'numerical',
+93:- lab.run('calculation.py', args=['...'], inputs=['helper.py'], outputs=['result.json'],
+94:  timeout=600, capability=None, commitment=None, key='case-name') returns an experiment
+104:  Installed capability names: ['athena-mhd-bb328f4-r2', 'atomec-1.4.0', 'elmer-0.1', 'fac-1.1.5', 'feos-16.7', 'freecad-1.1.3', 'gmsh-4.15.2', 'iter-pack-1.0', 'm-aneos-1.0', 'material-eos-0.1', 'optab-1.3.1', 'quantum-espresso-7.4', 'singularity-eos-1.12.1', 'warp-lbm-cylinder-1.0', 'warpx-cpu-26.07', 'warpx-cuda-openpmd-26.07'].
+106:  capability aliases. In a configured pool, lab.run accepts machine='worker-id' and
+127:  lab.read_instrument(capability='alias',root='runtime',path='.') lists registered
+132:  capability='instrument-name', model='equations and limits', geometry='axes/boundaries',
+139:  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+158:  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+172:- After building a new instrument, add its descriptor to the configured capability
+173:  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+208:  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+209:  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+220:- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+284:  inputs=[], capability=None, parent='root', rationale='smallest justified change and why').
+324:The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+370:Declare storage_forecast raw_bytes/temporary_bytes/archive_bytes for material output volume;
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+{"schema_version": 1, "revision": 57, "constraints": {"operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。", "requirements": {}}, "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。", "root": "root", "active": "finite_electrode_source_budget", "recommended": "finite_electrode_source_budget", "plan": "note_d0aa6291d3b2b8dda1cd4f70", "phase": "investigate", "decision_reason": "Resolving power is unknown. Estimate it for the most valuable feasible candidate.", "stop_recommended": false, "handoff_requirements": {"required": true, "directions": ["finite_electrode_source_budget"], "untested_review_refs": ["review_d04c77dd7df797146564429d"], "review_refs": ["review_d04c77dd7df797146564429d"], "pending_review_refs": []}, "handoff_review_mode": "independent_director", "handoff_request": null, "handoff_review_history": [], "review_feedback": [{"review": "review_d04c77dd7df797146564429d", "claim_id": "root", "directions": ["axial_cold_start"], "experiments": ["exp_35f0f72c478f6347343b4c04", "exp_d01b413d3cf6bc0069e4f12d"], "decision": "needs_revision", "disposition": "unresolved", "evidence_gaps": ["缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。", "提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。", "没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。", "AXIAL_FINDINGS.md、所引既往审查�

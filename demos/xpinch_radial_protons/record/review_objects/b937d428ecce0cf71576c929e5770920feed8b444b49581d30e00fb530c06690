@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_e7722e4d54dc41f78be86b1ff9628e22", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "pwd\nrg --files | rg 'local_field|summarize_return|resume|access|fetch' | head -35\nsed -n '1,220p' summarize_return.py\nsed -n '1,70p' axial_cold_start.py", "timeout_seconds": 10}

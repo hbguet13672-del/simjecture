@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"path\": \"RESEARCH_GUIDE.md\", \"max_bytes\": 18000}", "name": "read_file", "description": null}, "id": "call_53172f571ac54536a661f9ffd96d9e3a", "type": "function"}]}

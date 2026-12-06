@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "completed": true,
+    "scientific_evidence_eligible": false,
+    "finite_reduced": true
+  },
+  "advice_ref": "8b761606496a490f90c11cd559bdbfa0",
+  "plan_ref": "note_2b16b9f62835e3e59abbf73c",
+  "backend": {
+    "omp_num_threads": "4",
+    "geometry": "3D Cartesian",
+    "scheme": "explicit Yee"
+  },
+  "initialization_seconds": 0.1516188620007597,
+  "stepping_seconds": 1.7773605349939317,
+  "evolve_seconds": 1.9289793969946913,
+  "actual_steps": 100,
+  "actual_end_ns": 0.0002,
+  "realized_dt_s": 2.0000000000000167e-15,
+  "steps_per_second": 56.26320492164041,
+  "assumptions": {
+    "Te_eV": 100.0,
+    "Ti_eV": 10.0,
+    "ne_m3": 1e+24,
+    "a_m": 0.00015,
+    "current_A": 260000.0,
+    "drift_m_s": -22957815.609233007,
+    "boundary_model": "absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection",
+    "initial_state": "neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted"
+  },
+  "scales": {
+    "dx_m": 3.125e-05,
+    "cfl": 0.03323236921484536,
+    "omega_pe_dt": 0.1128292045468191,
+    "debye_m": 7.433941994700463e-08,
+    "debye_over_dx": 0.002378861438304148,
+    "skin_m": 5.314093265198896e-06,
+    "skin_over_dx": 0.1700509844863647,
+    "B_at_a_T": 219.1351271798585,
+    "omega_ce_dt_at_a": 0.07708384924447849,
+    "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+  },
+  "raw_files": {
+    "raw/reduced/field_energy.txt": 8843,
+    "raw/reduced/particle_energy.txt": 19537,
+    "raw/fields/fields/openpmd_000100.h5": 7260438,
+    "raw/fields/fields/paraview.pmd": 16,
+    "raw/fields/fields/openpmd_000000.h5": 7260438,
+    "raw/particles/particles/openpmd_000100.h5": 18947567,
+    "raw/particles/particles/paraview.pmd": 16,
+    "raw/particles/particles/openpmd_000000.h5": 18947567
+  },
+  "output_archive_bytes": 23974969,
+  "wall_seconds": 5.947525360970758
+}

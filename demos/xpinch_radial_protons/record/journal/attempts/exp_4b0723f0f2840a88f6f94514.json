@@ -1,0 +1,52 @@
+{
+  "id": "exp_4b0723f0f2840a88f6f94514",
+  "created_at": 1796456131.9281573,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "field_source_control.py",
+  "inputs": {
+    "field_source_control.py": "792d3ec382999212d8dbea8ded689987a574c634c3a4f997c6e107b3ef5759cd",
+    "source_data/field_source_bounds.json": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+    "FIELD_SOURCE_PLAN.md": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "9bef9dccf42360321f8393a1af75f415418c38852cdb80466329925e73dac653",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_9d6b0d98d30c9d0c20de7f94",
+  "measured_wall_seconds": 0.6050610709935427,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "field_source_control.json": {
+      "sha256": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc",
+      "reported_values": {
+        "control_max_relative": 2.753353101070388e-13,
+        "all_sign_zero_scaling_checks": true,
+        "max_screening_quadrature_change": 3.161915174132446e-13,
+        "control_pass": true,
+        "independent_source_import": false,
+        "wall_seconds": 0.19497030298225582,
+        "reference.charge_c": 3.855332442126871e-08,
+        "reference.energy_j": 0.07633558235411204,
+        "reference.surface_factor": 1.0,
+        "reference.energy_coefficient": 0.6,
+        "reference.radius_um": 105,
+        "reference.voltage_mv": 3.3
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "6fa4c430c1c687042fe2dfbd2baa4519a9d97fa1778d506052f85147505dd02a"
+}

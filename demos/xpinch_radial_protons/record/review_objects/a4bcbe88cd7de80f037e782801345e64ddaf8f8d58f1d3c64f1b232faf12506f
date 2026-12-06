@@ -1,0 +1,95 @@
+{
+  "exp_f04b591f112ec50b67de697d": {
+    "receipt_path": "source_data/exp_f04b591f112ec50b67de697d_receipt.json",
+    "receipt_sha256": "a9a6692e946b5ea3891bc141e6c3eb782b77278d0c8fb8c375847b3a25c2cbaa",
+    "binding": {
+      "source": "field_source_bounds.py",
+      "args": [],
+      "inputs": {
+        "field_source_bounds.py": "86f14b127267c6c474f15a0b938bcd1db1386cc8298be9039f53f0f2bb8fcfb5",
+        "FIELD_SOURCE_PLAN.md": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+        "field_source_references.json": "f8ce47546074468381720964b3ae3f651f0c69ed79b79fbf15eb95815bb2a577",
+        "AXIAL_IMMUTABLE_REFERENCES.json": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_9d6b0d98d30c9d0c20de7f94",
+    "stage": "exploration",
+    "outputs": {
+      "field_source_bounds.json": {
+        "sha256": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+        "bytes": 1648476,
+        "original_path": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f04b591f112ec50b67de697d/workspace/field_source_bounds.json"
+      }
+    }
+  },
+  "exp_4b0723f0f2840a88f6f94514": {
+    "receipt_path": "source_data/exp_4b0723f0f2840a88f6f94514_receipt.json",
+    "receipt_sha256": "6bd7a3ebf62d763786403cea6639211722029bf15dcbf0f599d444decaf8070e",
+    "binding": {
+      "source": "field_source_control.py",
+      "args": [],
+      "inputs": {
+        "field_source_control.py": "792d3ec382999212d8dbea8ded689987a574c634c3a4f997c6e107b3ef5759cd",
+        "source_data/field_source_bounds.json": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+        "FIELD_SOURCE_PLAN.md": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_9d6b0d98d30c9d0c20de7f94",
+    "stage": "exploration",
+    "outputs": {
+      "field_source_control.json": {
+        "sha256": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc",
+        "bytes": 2331,
+        "original_path": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_4b0723f0f2840a88f6f94514/workspace/field_source_control.json"
+      }
+    }
+  },
+  "exp_bd19610b4d3ca14083c9c3e9": {
+    "receipt_path": "source_data/exp_bd19610b4d3ca14083c9c3e9_receipt.json",
+    "receipt_sha256": "d6d6dcb8793ee4ff1d58f17688176e17632bbc9e5af925b14d2b9785cbcbc063",
+    "binding": {
+      "source": "summarize_field_source.py",
+      "args": [],
+      "inputs": {
+        "summarize_field_source.py": "ab9d02e8330c4623fa41d2f202bafa62ef8cdfc944eb7c05441bd662a10d13b0",
+        "source_data/field_source_bounds.json": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+        "source_data/field_source_control.json": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_9d6b0d98d30c9d0c20de7f94",
+    "stage": "exploration",
+    "outputs": {
+      "field_source_summary.json": {
+        "sha256": "6dcd90e49b8b74116a9e79febd43da3e3dcaaba81c32e3e1b4e26d6579154704",
+        "bytes": 2846,
+        "original_path": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_bd19610b4d3ca14083c9c3e9/workspace/field_source_summary.json"
+      }
+    }
+  },
+  "FIELD_SOURCE_PLAN.md": {
+    "sha256": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+    "bytes": 6540
+  },
+  "field_source_references.json": {
+    "sha256": "f8ce47546074468381720964b3ae3f651f0c69ed79b79fbf15eb95815bb2a577",
+    "bytes": 2550
+  },
+  "AXIAL_IMMUTABLE_REFERENCES.json": {
+    "sha256": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f",
+    "bytes": 27883
+  },
+  "klir2026.txt": {
+    "sha256": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "bytes": 34751
+  },
+  "paper-metadata.json": {
+    "sha256": "6b423ad60d6949134ab384780d7578cdfed91b8e6f8e13dd79350beba99374bd",
+    "bytes": 28538
+  }
+}

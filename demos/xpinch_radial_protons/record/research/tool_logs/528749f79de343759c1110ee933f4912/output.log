@@ -1,0 +1,40 @@
+[
+  {
+    "shot": "3369",
+    "raw_id": 60403007,
+    "export_id": 60402974,
+    "rows": 10000,
+    "raw_seconds_to_export_ns_shift": 401.79999999999995,
+    "max_time_transform_residual_ns": 2.2737367544323206e-13,
+    "raw_signal_peak": 13.3125,
+    "max_normalization_residual": 4.976525822542044e-07,
+    "identity_status": "numerical transform correspondence, not calibration or trigger validation"
+  },
+  {
+    "shot": "3366",
+    "raw_id": 60403247,
+    "export_id": 60403220,
+    "rows": 10000,
+    "raw_seconds_to_export_ns_shift": 400.79999999999995,
+    "max_time_transform_residual_ns": 2.2737367544323206e-13,
+    "raw_signal_peak": 13.377344,
+    "max_normalization_residual": 3.7222336513043075e-06,
+    "identity_status": "numerical transform correspondence, not calibration or trigger validation"
+  }
+]
+[['Record Length', '25000', 'Points'], ['Sample Interval', '1.60000002e-011', 's'], ['Trigger Point', '3750', 'Samples'], ['Trigger Time', '9.9195838e-012', 's'], ['B dot probe', '', ''], ['Horizontial Offset', '-6.00000008e-008', 's']]
+
+ 60403046 shot.notes
+b'\x00\x00\x00\x00'
+
+ 60403307 shot.notes
+b'\x00\x00\x00\x00'
+
+ 60403073 shot.math
+b'&&0&&&0&'
+
+ 60403295 shot.math
+b'&&0&&&0&'
+
+ 60403298 scopes.txt
+b'tds-3054b-1\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_1: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.6E-8\tTerminator: 5E+1\r\nBdot: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.055E-7\tTerminator: 5E+1\r\nFC_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.045E-7\tTerminator: 5E+1\r\nXUV_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-2\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_2: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.763E-8\tTerminator: 5E+1\r\nNTOFA: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.3E-8\tTerminator: 5E+1\r\nNTOFB1: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.1E-8\tTerminator: 5E+1\r\nNTOFB2: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-3\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_3: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.925E-8\tTerminator: 5E+1\r\npcd_A: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\npcd_B: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.55E-8\tTerminator: 5E+1\r\npcd_C: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\n--------------------------\r\n'

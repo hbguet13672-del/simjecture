@@ -15,10 +15,10 @@ import time
 from pathlib import Path
 
 from conjecture_solver import scientific_memory as ev
-from conjecture_solver.scientific_contracts import MODULES, enabled
 from conjecture_solver.mvp_launch import start_managed_campaign
 from conjecture_solver.research_service import ResearchService, put
 from conjecture_solver.research_taste_evaluation import evaluate as study_metrics
+from conjecture_solver.scientific_contracts import MODULES, enabled
 from conjecture_solver.study_launch import NativeStudyRequest, materialize_native, resume_native
 from conjecture_solver.study_status import read, supervisor_directory
 

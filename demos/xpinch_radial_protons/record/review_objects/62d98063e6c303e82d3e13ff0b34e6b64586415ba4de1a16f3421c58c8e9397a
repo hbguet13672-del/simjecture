@@ -1,0 +1,295 @@
+Exit code: 0
+"""Frozen 3-D throughput prototype; exploratory, never physical qualification.
+Plan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.
+"""
+import os
+# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f
+os.environ['OMP_NUM_THREADS']='4'
+import json, time, math, tarfile, traceback, argparse
+p=argparse.ArgumentParser();p.add_argument('--transport',choices=['none','radial','axial'],required=True);p.add_argument("--dt-fs",type=float,required=True);p.add_argument("--steps",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()
+dt_requested=args.dt_fs*1e-15; nsteps=args.steps
+assert nsteps>0
+from pathlib import Path
+import numpy as np
+start=time.monotonic()
+r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}
+try:
+ from pywarpx import picmi, callbacks, particle_containers, fields
+ c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6
+ ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.
+ vd=-I/(e*ne*math.pi*a*a)
+ # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).
+ grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)
+ solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')
+ sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)
+ species=[]
+ for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:
+  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.
+  uz=drift/math.sqrt(1-(drift/c)**2)
+  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)
+  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)
+  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)
+ rr='(x*x+y*y+1.e-40)'
+ bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'
+ sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))
+ sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/particles',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='field_energy',diag_type='FieldEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='particle_energy',diag_type='ParticleEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='poynting',diag_type='FieldPoyntingFlux',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='number',diag_type='ParticleNumber',period=1,path='raw/reduced/'))
+ sim.write_input_file(file_name='requested_inputs')
+ init0=time.monotonic(); sim.initialize_inputs(); sim.initialize_warpx(); init1=time.monotonic()
+ exec(Path('transport_source.py').read_text(),globals())
+ exec(Path('transport_hooks.py').read_text(),globals())
+ sim.step(nsteps); end=time.monotonic()
+ finalize_diagnostics()
+ # Completion inferred from realized reduced diagnostic rows, not only requested steps.
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt')); pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'))
+ steps=int(fe[-1,0]); physical=float(fe[-1,1]); finite=bool(np.isfinite(fe).all() and np.isfinite(pe).all())
+ wp=math.sqrt(ne*e*e/(eps*me)); ld=math.sqrt(eps*Te*e/(ne*e*e)); skin=c/wp
+ bm=mu*I/(2*math.pi*a)*(1-math.exp(-1)); wce=e*bm/me
+# User-space diagnostics only: unmodified registered WarpX solver and initial state.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1])
+# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.
+# Simple random sampling without replacement within strata; record HT inclusion weights.
+radii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb
+priority=hids.astype(np.uint64)^np.uint64(271828)
+with np.errstate(over='ignore'):
+ priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)
+selected=[];inclusion={};stratum_rows=[]
+for st in np.unique(strata):
+ inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())
+{
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.274263177344253,
+  "initial_particle_j": 0.04693373987968696,
+  "final_total_j": 8.9591849910802,
+  "absorbed_energy_j": 0.12504823013734498,
+  "absorbed_count": 55983,
+  "absorbed_by_species_face_j": [
+    [
+      0.031343604786301646,
+      0.031235808911809538,
+      0.0,
+      0.031257453288001454,
+      0.031211363151232362,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      14025,
+      13955,
+      0,
+      14026,
+      13977,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.62529279425831,
+  "energy_closure_error_j": -0.564737161868397,
+  "energy_relative_residual": -0.02654555681485629,
+  "tracked_particles": 640,
+  "work_max_abs_error_mev": 0.000616885850722595,
+  "work_relative_l1_error": 0.005955066400752326,
+  "diagnostic_seconds": 47.75761863583466,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+}{
+  "id": "exp_d33feb8440ac42eb81845feb",
+  "status": "queued",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796458994.3063493,
+  "timeout": 16303.235350370407,
+  "requested_timeout": 90,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "audit_initial_energy.py",
+{
+  "id": "note_cd5fab2d2db889f1d4508bdd",
+  "created_at": 1796458919.0488098,
+  "authority": "worker_note",
+  "statement": "回应director_8c94b99ad25faf189585e97e，承接9B revise 82eabed7b3814db0a8f4fa4643ab9f98。旧matched_electron_transport维持inconclusive，未作空间控制；配对审计字段现已绑定exp_a4feb1b42ba4813520a733b3，残差1.498115J超过响应20%阈值0.000539855J。先登记只读保存数据的后继初始能审计，保持原残差和失败状态；无已定位缺陷不修补求解器。3000秒完整桥接周期优先核对论文/公开补充数据的电极、相对极性、回流、密度和供能映射，再在有限间隙加载检验、具体缺陷修复与来源比较中选择会改变机制决策且控制可负担者。旧方向重启须具体缺陷修复使误差低于响应20%、独立空间控制可负担并满足有限间隙供能及电子尺度门槛。保留compute_deadline和900秒报告余量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_a4feb1b42ba4813520a733b3",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 3000.0,
+  "evidence_bindings": {
+    "exp_a4feb1b42ba4813520a733b3": "b081317e7691903aff9b32952efecd9d10933cea31c1618fc97962579b62be23",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}{
+  "id": "note_9bcea01f6fa44ab4358afd44",
+  "created_at": 1796458196.5471694,
+  "authority": "worker_note",
+  "statement": "承接9B revise 2e9574c4e976418d8628ca10e4f6b3f3及note_1a5a803f1ed863e733d01af6，执行global_98c21db4969d0382a7770dba：首先600秒内仅后处理已保存的12ps基线/径向记录，逐项核算原生Yee场能、粒子能量、逐面Poynting和吸收、冲量供能、氢增能及独立带权功误差并登记PNG。保持原残差和配对阈值，不把原生求积差当已证实修正。随后在3000秒内作2.5mm有限间隙、电极/回流及供能映射门控原型，测成本并选择一项会改变场形成判断的边界变化；若电子尺度/边界因果或实验映射不合格，停止升级。仅通过门控和成本检验才执行9500秒配对复现和2000秒竞争/未用间隙预测；共不超过15100秒并保护1800秒综合及独立审查、最终900秒报告余量，截止时间不变。旧周期柱细化不自动执行。已运行轴向作业自然完成后核对，不为径向文件名重跑。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_3ef75f42c31fe3f4f04eb306",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3ef75f42c31fe3f4f04eb306": "e59cac2f9294d260cd5eee043994785b2e51b0d7326c7dd960e37c5952d03f43",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}  not binary contents. Under the remote policy, explicitly fetch those compact documents
+  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+  Use strict JSON (null plus an explicit reason for undefined values),
+  numeric arrays rather than pickle/object arrays, and periodic on-disk checkpoints.
+- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+  save compact PNG figures as declared outputs: key field slices with coordinates/units,
+  time histories and conservation/error controls, plus matched comparisons when available.
+  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+  Use common color scales for comparable fields, explicit times and slice locations;
+  generate an animation only when enough real snapshots were saved. Exploratory/failed
+  results can be plotted with their actual status. Link decisive figures in RESULTS.md.
+  The host collects recorded images and bounded array previews in ../VISUALIZATIONS.md.
+  Generic index-coordinate previews do not replace physically labeled scientific plots.
+  Keep large resident arrays on their worker; collect compact figures as declared outputs.
+- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+top ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+experiments [('exp_f04b591f112ec50b67de697d', 'succeeded'), ('exp_f402cacde1e9e0b97439e4c2', 'succeeded'), ('exp_f96f105d9f0eed20b0f5f3ad', 'succeeded'), ('exp_fa2a97257012090ddaf3cad5', 'succeeded'), ('exp_ffb1942f18a80230a14c836f', 'succeeded')]
+budget {'supported': True, 'operating_limits': {'worker_action_limit': None, 'worker_checkpoint_seconds': None, 'review_seconds': None, 'helper_workers': None}, 'can_extend': True, 'deadline': 1796475837.5416996, 'compute_deadline': 1796474937.5416996, 'remaining_seconds': 16390.224502563477, 'total_seconds': 28800.0, 'original_deadline': 1796475837.5416996, 'revision': 0, 'extensions': [], 'requests': [], 'experiment_limits': [], 'scope': 'Extra campaign time does not change individual experiment limits or evidence rules.'}
+review None
+
+Full console and rotated archives: tool_logs/b0d081afa5ea424cb3176a4bd799d8fa/

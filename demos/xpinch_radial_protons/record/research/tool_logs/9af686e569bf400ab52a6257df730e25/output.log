@@ -1,0 +1,38 @@
+{
+  "now": 1796453786.832652,
+  "remaining_seconds": 22050.84275841713,
+  "experiment": {
+    "id": "exp_eb13a686e6136938ba7fd760",
+    "status": "running",
+    "execution": {
+      "wall_seconds": null,
+      "returncode": null,
+      "timed_out": null
+    },
+    "execution_heartbeat": {
+      "health": {
+        "available": true,
+        "process_alive": true,
+        "process_count": 2,
+        "cpu_seconds": 1908.09,
+        "resident_memory_bytes": 701997056
+      },
+      "elapsed_wall_seconds": 660.5725904849824,
+      "stdout_bytes": 2158,
+      "stderr_bytes": 3274,
+      "workspace_bytes": 441764941,
+      "observed_at": 1796453766.9577017
+    },
+    "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace",
+    "error": null,
+    "outputs": [
+      "diagnostic_result.json",
+      "diagnostic_repair_summary.json",
+      "particle_work.json",
+      "boundary_history.json",
+      "pilot_raw.tar.gz",
+      "requested_inputs",
+      "used_inputs"
+    ]
+  }
+}

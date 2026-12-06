@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"action\": \"select\", \"inputs\": {\"direction\": \"xpinch_field_ledger\"}}", "name": "research_direction", "description": null}, "id": "call_e9a39e2865784faebf0f8d50d27422f7", "type": "function"}]}

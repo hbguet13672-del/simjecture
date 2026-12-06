@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"name\": \"warpx\", \"path\": \"SKILL.md\"}", "name": "read_skill", "description": null}, "id": "call_e8d4b712013a41efbe68ad832a931295", "type": "function"}]}

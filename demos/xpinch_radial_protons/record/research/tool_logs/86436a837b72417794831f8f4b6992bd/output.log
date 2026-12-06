@@ -1,0 +1,360 @@
+"""Frozen 3-D throughput prototype; exploratory, never physical qualification.
+Plan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.
+"""
+import os
+# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f
+os.environ['OMP_NUM_THREADS']='4'
+import json, time, math, tarfile, traceback, argparse
+p=argparse.ArgumentParser();p.add_argument('--transport',choices=['none','radial','axial'],required=True);p.add_argument("--dt-fs",type=float,required=True);p.add_argument("--steps",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()
+dt_requested=args.dt_fs*1e-15; nsteps=args.steps
+assert nsteps>0
+from pathlib import Path
+import numpy as np
+start=time.monotonic()
+r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}
+try:
+ from pywarpx import picmi, callbacks, particle_containers, fields
+ c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6
+ ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.
+ vd=-I/(e*ne*math.pi*a*a)
+ # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).
+ grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)
+ solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')
+ sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)
+ species=[]
+ for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:
+  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.
+  uz=drift/math.sqrt(1-(drift/c)**2)
+  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)
+  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)
+  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)
+ rr='(x*x+y*y+1.e-40)'
+ bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'
+ sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))
+ sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/particles',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='field_energy',diag_type='FieldEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='particle_energy',diag_type='ParticleEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='poynting',diag_type='FieldPoyntingFlux',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='number',diag_type='ParticleNumber',period=1,path='raw/reduced/'))
+ sim.write_input_file(file_name='requested_inputs')
+ init0=time.monotonic(); sim.initialize_inputs(); sim.initialize_warpx(); init1=time.monotonic()
+ exec(Path('transport_source.py').read_text(),globals())
+ exec(Path('transport_hooks.py').read_text(),globals())
+ sim.step(nsteps); end=time.monotonic()
+ finalize_diagnostics()
+ # Completion inferred from realized reduced diagnostic rows, not only requested steps.
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt')); pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'))
+ steps=int(fe[-1,0]); physical=float(fe[-1,1]); finite=bool(np.isfinite(fe).all() and np.isfinite(pe).all())
+ wp=math.sqrt(ne*e*e/(eps*me)); ld=math.sqrt(eps*Te*e/(ne*e*e)); skin=c/wp
+ bm=mu*I/(2*math.pi*a)*(1-math.exp(-1)); wce=e*bm/me
+ r.update({'backend':{'omp_num_threads':os.environ['OMP_NUM_THREADS'],'geometry':'3D Cartesian','scheme':'explicit Yee'},'initialization_seconds':init1-init0,'stepping_seconds':end-init1,'evolve_seconds':end-init0,'actual_steps':steps,'actual_end_ns':physical*1e9,'realized_dt_s':float(fe[-1,1]-fe[-2,1]),'steps_per_second':steps/(end-init1),'assumptions':{'Te_eV':Te,'Ti_eV':Ti,'ne_m3':ne,'a_m':a,'current_A':I,'drift_m_s':vd,'boundary_model':'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted','initial_state':'neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted'},'scales':{'dx_m':dx,'cfl':c*dt*math.sqrt(3)/dx,'omega_pe_dt':wp*dt,'debye_m':ld,'debye_over_dx':ld/dx,'skin_m':skin,'skin_over_dx':skin/dx,'B_at_a_T':bm,'omega_ce_dt_at_a':wce*dt,'thermal_electron_gyroradius_at_a_m':math.sqrt(2*Te*e/me)/wce},'raw_files':{str(p):p.stat().st_size for p in Path('raw').rglob('*') if p.is_file()}})
+ r.update(diagnostic_summary)
+ r['requested_steps']=nsteps
+ r['reduced_headers']={p.name:p.read_text().splitlines()[0] for p in Path('raw/reduced').glob('*.txt')}
+ r['checks'].update(completed=bool(steps==nsteps and finite),finite_reduced=finite)
+ with tarfile.open('pilot_raw.tar.gz','w:gz') as tf: tf.add('raw')
+ r['output_archive_bytes']=Path('pilot_raw.tar.gz').stat().st_size
+except Exception as exc:
+ r['error']=str(exc); r['traceback']=traceback.format_exc(); r['wall_seconds']=time.monotonic()-start
+ Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
+ raise
+r['wall_seconds']=time.monotonic()-start
+Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
+# Frozen conditional momentum-source intervention; no edit of Maxwell fields.
+from hashlib import sha256
+pc_source=particle_containers.ParticleContainerWrapper('electrons')
+components={k:pc_source.get_particle_real_arrays(k,0) for k in ['x','y','z','ux','uy','uz','w']}
+qbefore=0.;kbefore=0.;kafter=0.;selected_weight=0.;selected_n=0; impulse=np.zeros(3);current_before=0.;current_after=0.;id_hash=sha256()
+for tile in range(len(components['x'])):
+ x0=np.stack([components[k][tile] for k in ['x','y','z']],axis=1)
+ u0=np.stack([components[k][tile] for k in ['ux','uy','uz']],axis=1)
+ w0=np.asarray(components['w'][tile]);g0=np.sqrt(1+np.sum(u0*u0,axis=1)/c**2)
+ mask=np.sum((x0-np.array([0.,0.,1.25e-3]))**2,axis=1)<(105e-6)**2
+ id_hash.update(np.ascontiguousarray(x0[mask]).tobytes());id_hash.update(np.ascontiguousarray(w0[mask]).tobytes())
+ selected_weight+=float(w0[mask].sum());selected_n+=int(mask.sum());qbefore+=float(-e*w0.sum())
+ kbefore+=float(np.sum(w0*me*c*c*(np.sum(u0*u0,axis=1)/c**2)/(g0+1)))
+ current_before+=float(np.sum(-e*w0*u0[:,2]/g0)/2.5e-3)
+ u1=u0.copy()
+ if args.transport!='none':
+  g1=g0[mask]+100e3*e/(me*c*c);speed_u=c*np.sqrt(g1*g1-1)
+  if args.transport=='radial':
+   r0=np.hypot(x0[mask,0],x0[mask,1]);unit=np.zeros((len(r0),3));unit[:,0]=np.divide(x0[mask,0],r0,out=np.ones_like(r0),where=r0>0);unit[:,1]=np.divide(x0[mask,1],r0,out=np.zeros_like(r0),where=r0>0)
+  else:
+   unit=np.zeros((int(mask.sum()),3));unit[:,2]=-1.
+  u1[mask]=speed_u[:,None]*unit
+  for j,k in enumerate(['ux','uy','uz']):components[k][tile][:]=u1[:,j]
+ gg=np.sqrt(1+np.sum(u1*u1,axis=1)/c**2)
+ kafter+=float(np.sum(w0*me*c*c*(np.sum(u1*u1,axis=1)/c**2)/(gg+1)))
+ impulse+=np.sum(w0[:,None]*me*(u1-u0),axis=0)
+ current_after+=float(np.sum(-e*w0*u1[:,2]/gg)/2.5e-3)
+source_record={'mode':args.transport,'source_radius_um':105.,'center_m':[0.,0.,1.25e-3],'selected_macro_n':selected_n,'selected_electron_number':selected_weight,'selected_position_weight_sha256':id_hash.hexdigest(),'pre_electron_charge_c':qbefore,'external_charge_c':0.,'electron_energy_before_j':kbefore,'electron_energy_after_j':kafter,'external_energy_j':kafter-kbefore,'target_energy_j':(0. if args.transport=='none' else selected_weight*100e3*e),'external_momentum_kg_m_s':impulse.tolist(),'domain_axial_current_before_a':current_before,'domain_axial_current_after_a':current_after,'impulse_time_s':0.,'source_current_note':'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation','physical_variant':True}
+Path('transport_source_record.json').write_text(json.dumps(source_record,indent=2))
+assert selected_n>0,'source sphere contains no macroparticles'
+assert abs(source_record['external_energy_j']-source_record['target_energy_j'])<max(1e-12,abs(source_record['target_energy_j'])*1e-10)
+# Source intervention variant; same WarpX solver; momentum source recorded separately.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1])
+# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.
+# Simple random sampling without replacement within strata; record HT inclusion weights.
+radii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb
+priority=hids.astype(np.uint64)^np.uint64(271828)
+with np.errstate(over='ignore'):
+ priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)
+selected=[];inclusion={};stratum_rows=[]
+for st in np.unique(strata):
+ inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())
+ for j in ii:inclusion[int(hids[j])]=k/n
+ stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})
+selected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])
+sample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}
+sample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)
+Path('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))
+for ident,x,u,w in zip(hids,hx,hu,hw):
+ if ident in chosen:
+  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}
+for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+ a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+ # trapezoidal integration of nodal axes, cell integral on cell-centered axes.
+ weights=np.ones(a0.shape)
+ for axis in range(3):
+  if a0.shape[axis]==cells[axis]+1:
+   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5
+ initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))
+initial_energy+=initial_particle_energy
+
+def before():
+ global saved,Eold,diag_time
+ t0=time.monotonic()
+ ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)
+ saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}
+ Eold=electric();diag_time+=time.monotonic()-t0
+
+def scrape():
+ global diag_time
+ t0=time.monotonic(); Enew=None
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc)
+  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)
+  if np.any(outside):
+   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]
+   # Unique face assignment at corners: first violated dimension, then its side.
+   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])
+   for f in range(6):
+    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))
+  if isp!=1: continue
+  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]
+  if len(ids1)==0:continue
+  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()
+  # Unwrap a possible periodic crossing before midpoint work integration.
+  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])
+  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])
+  # Independent field integral. No kinetic increment enters the work estimate.
+  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))
+  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)
+  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius
+  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius
+  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)
+  kval=kinetic(u1,m)
+  for j,i in enumerate(ids1):
+   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1
+ diag_time+=time.monotonic()-t0
+callbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)
+
+def finalize_diagnostics():
+ global diagnostic_summary
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))
+
+# All raw fields used below are taken from the self-consistent solver.
+history=[]
+boundary_step=0
+def sample_boundary():
+ global boundary_step
+ boundary_step+=1
+ if boundary_step%100: return
+ row={'step':boundary_step}
+ for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+  row[component+'_max_abs']=float(np.max(np.abs(arr)))
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)
+  charge=[-e,e,6*e][isp]
+  row[names[isp]+'_number']=float(w.sum())
+  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))
+  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.
+ history.append(row)
+ Path('boundary_history.json').write_text(json.dumps(history))
+callbacks.installafterstep(sample_boundary)
+
+# Source-specific diagnostics; reference sphere is a model volume, not experimental virtual source.
+source_history=[]
+charges=[-e,e,6*e]
+center=np.array([0.,0.,1.25e-3]); ref_radius=105e-6
+# Fixed diagnostic points, identical physical coordinates on both meshes.
+angles=np.arange(8)*2*np.pi/8
+probe_x=np.array([[rr*np.cos(th),rr*np.sin(th),zz] for rr in [52.5e-6,105e-6,157.5e-6] for zz in [1.1975e-3,1.25e-3,1.3025e-3] for th in angles])
+probe_r=np.hypot(probe_x[:,0],probe_x[:,1])
+last_probe=None
+last_probe_time=None
+initial_h_j=float(sum(kinetic(read_pc(pcs[1])[2],masses[1])*read_pc(pcs[1])[3]))
+def transport_sample(initial=False):
+ global last_probe,last_probe_time
+ step=0 if initial else boundary_step
+ if (not initial) and step%100: return
+ row={'step':step,'time_s':step*dt,'species':{}}
+ totalq=0.
+ for isp,(pc,m,q) in enumerate(zip(pcs,masses,charges)):
+  ids,x,u,w=read_pc(pc);v=u/np.sqrt(1+np.sum(u*u,axis=1)[:,None]/c**2)
+  sphere=np.sum((x-center)**2,axis=1)<ref_radius**2
+  rr=np.hypot(x[:,0],x[:,1]);vr=np.divide(x[:,0]*v[:,0]+x[:,1]*v[:,1],rr,out=np.zeros_like(rr),where=rr>0)
+  qs=float(np.sum(q*w[sphere]));totalq+=qs
+  row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}
+ row['sphere_net_charge_nc']=totalq*1e9
+ efield=electric();ep=gather(efield,probe_x)
+ # Cartesian curl-B on each native Yee component; differentiate at its own stagger,
+ # then interpolate to fixed probes. This is a diagnostic estimate, not a solver change.
+ bs=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Bx','By','Bz']]
+ curl=np.stack([gather([np.gradient(bs[2],spacing[1],axis=1)],probe_x)[:,0]-gather([np.gradient(bs[1],spacing[2],axis=2)],probe_x)[:,0],gather([np.gradient(bs[0],spacing[2],axis=2)],probe_x)[:,0]-gather([np.gradient(bs[2],spacing[0],axis=0)],probe_x)[:,0],gather([np.gradient(bs[1],spacing[0],axis=0)],probe_x)[:,0]-gather([np.gradient(bs[0],spacing[1],axis=1)],probe_x)[:,0]],axis=1)
+ js=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Jx','Jy','Jz']]
+ jp=gather(js,probe_x)
+ radial=lambda a:(a[:,0]*probe_x[:,0]+a[:,1]*probe_x[:,1])/probe_r
+ er=radial(ep);cb=radial(c*c*curl);jc=radial(-jp/eps)
+ row.update(er_probe_v_m=er.tolist(),curl_b_radial_v_m_s=cb.tolist(),minus_j_radial_v_m_s=jc.tolist())
+ if last_probe is not None:
+  dedt=(er-last_probe)/(step*dt-last_probe_time)
+  row['finite_difference_d_er_v_m_s']=dedt.tolist()
+  row['maxwell_source_mismatch_rms_v_m_s']=float(np.sqrt(np.mean((dedt-cb-jc)**2)))
+  row['maxwell_source_scale_rms_v_m_s']=float(np.sqrt(np.mean(cb**2+jc**2)))
+ last_probe=er.copy();last_probe_time=step*dt
+ source_history.append(row)
+transport_sample(initial=True)
+callbacks.installafterstep(transport_sample)
+original_finalize=finalize_diagnostics
+def finalize_diagnostics():
+ original_finalize()
+ # Retain final native staggered arrays to permit independent volume quadrature.
+ np.savez_compressed('final_native_fields.npz',**{k:np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Ex','Ey','Ez','Bx','By','Bz']},cells=cells,spacing=spacing)
+ Path('transport_history.json').write_text(json.dumps(source_history,indent=2))
+ ids,x,u,w=read_pc(pcs[1]);hfinal=float(np.sum(kinetic(u,masses[1])*w))
+ gain=hfinal+float(absorbed[1].sum())-initial_h_j
+ rec=json.loads(Path('particle_work.json').read_text());weights=np.array([x['statistical_weight'] for x in rec]);dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);we=np.array([x['work_error_j'] for x in rec])
+ summary={'transport':args.transport,'refine':args.refine,'actual_end_ps':float(source_history[-1]['time_s']*1e12),'source_energy_j':source_record['external_energy_j'],'final_charge_nc':source_history[-1]['sphere_net_charge_nc'],'hydrogen_gain_j':gain,'closure_j':diagnostic_summary['energy_closure_error_j'],'resolvable':False,'resolvable_scope':'single trajectory cannot establish matched response or refinement','initial_hydrogen_j':initial_h_j,'final_hydrogen_j':hfinal,'absorbed_hydrogen_j':float(absorbed[1].sum()),'work_weighted_l1_relative':float(np.sum(weights*np.abs(we))/max(np.sum(weights*np.abs(dk)),1e-99)),'sample_work_j':{k:float(sum(v['statistical_weight']*v[k] for v in rec)) for k in ['wr_j','wphi_j','wz_j']},'initial_total_including_source_j':initial_energy,'initial_total_before_source_j':initial_energy-source_record['external_energy_j'],'final_native_field_quadrature_note':'native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic','source_record':source_record,'source_history_rows':len(source_history),'limitations':['conditional periodic column, no experimental electrode/return-current mapping','electron Debye/skin scales unresolved','source impulse is an externally supplied physical variant','Maxwell source finite differences and time mismatch separately reported','no experimental MeV qualification']}
+ Path('transport_summary.json').write_text(json.dumps(summary,indent=2))
+# 实验约束到计算输入的映射
+
+适用文献：Klir等，Phys. Rev. Lett. 136,145101(2026)，DOI 10.1103/qdgp-tydj。原PDF、文本及Crossref信息的SHA256见INPUT_SOURCES.json。本文行号针对klir2026.txt；PDF页码145101-1至7。下列推断不是新增实验测量。
+
+|输入或观测|原文位置|实验约束及证据类型|旧计算使用值或缺口|下一检验决定|
+|---|---|---|---|---|
+|锥电极和轴孔|145101-2，Experimental setup；文本88–100|装置描述：锥角60°，轴孔直径1 mm；A-K间隙1.5–3.3 mm|PIC 1×1×2.5 mm笛卡尔盒，无实体锥；轴向周期模型无电极损失|几何不能由周期端面替代。有限导体代理采用半角30°并显式说明解释；电极外半径未知，须敏感性控制。|
+|可重复高能状态|145101-2，139–144|CH2直径≤40μm；MAIZE 2.1–2.8 mm、XP 2.0–2.5 mm；最高3.3 MeV对应30μm纤维|参考间隙2.5 mm可与两装置范围相交；不能以调节局域状态拟合3.3 MeV|固定参考2.5 mm；2.1、2.8 mm只可作为未拟合条件或声明几何变化，不冒充独立实验验证。|
+|电流|145101-3至4；图3和质子飞行时间段|图3硬X射线时约250 kA；发射时电流由时序推断，非局部电流剖面测量|260 kA高斯电流，a=150μm；轨道300 kA、a=30μm为论文讨论假设|保留总电流来源；局域载流半径、径向分量及回流路径未测。|
+|相对极性|145101-4 Discussion；402–430|传统正离子向阴极；原文讨论常规电流及径向电流中断|静态轨道sign=+为I与Ez同向，sign=−为反向；28条径向见证只在反向子集|没有瞬态反向局域Ez的测量；该见证不能直接反驳实验条件下传统机制。|
+|返回电流|145101-2图1、文本107–108；145101-5 Radiography|存在return-current posts；个别post替换为待诊断爆炸丝|PIC无回流杆/电极/驱动回路；给定B采用无限柱外1/r|回流几何、阻抗、分配及时序不足以唯一重建；孤立柱释放初始磁能不等于实验中断。|
+|局域密度、温度、电离态|全文setup/results未给加速瞬间ne、Te及CH2局域质量分数|未知，发光成像不足以确定局域电子库存及电荷亏损|ne=1e24 m−3、Te=100 eV、Ti=10 eV，H+、C6+、中性高斯柱为条件初态|不能当测量。Debye≈0.0743μm、skin≈5.31μm与31.25μm网格之差仍阻断场精度判断。|
+|原始线质量|145101-4；388–391|30μm CH2纤维7μg/cm=7e−7 kg/m，原始库存|旧高斯柱≈2.1e−10 kg/m，只约原始线质量3e−4|须说明发射区保留质量、碎裂及电极等离子体贡献，不能当全纤维复现。|
+|局域轴向电势|145101-4；366–384|3 MeV离子能量对应约3 MV加速电压，是推断；V≈−L dI/dt≈3MV为候选解释；远端B-dot有1.5GHz频谱|静态轨道直接指定3MV及剖面；没有实验局域Ez(z,r,t)或反向电势|约3MV不是独立测得的局域边界电压，不能用它作为待解释能谱的独立输入证明机制。|
+|外部供能|同上；2018引用Klir等NJP20,053064第4节，literature/4653...txt 323–460|电感储能释放及间隙二极管假说；2018是不同GIT-12装置、氘等离子体和30MV，不能迁移为2026局部电路测量|旧PIC初始场能约21.22J，外加100keV/电子冲量约0.06481J；完整残差未闭合|仅按实际初态与外部冲量记账；缺L、回路电压及供能时序时保留条件域。|
+|源空间/时间|145101-3，deflectometry与TOF段|高能虚源约210μm直径、270μm高、脉宽<1ns，为诊断推断|R=105μm球、a=150μm高斯半径以及12ps覆盖分别为选择的参考域，不是同等源诊断|比较必须使用探测器接受度、虚源重建和发射持续时间，不能以初始几何或首边界时间代替。|
+
+## 当前比较选择与适用范围
+
+本映射承接review_d04c77dd7df797146564429d及已revise的03e752a12c2440dab83c037521612c98：保留显式电功、完整能量预算和匹配物理窗；不重复旧dt或边界资格，不自动降为1D。preserved_initial_energy_audit的原阈值1e−6J已由exp_39f094ed60ba585efc0646ce的2.77556e−17J达到。exp_8ba5065bcd75e21c1de97901逐物种t=0核对差3.46945e−17J；未找到初始能漏记。原始t=0 reduced首行为脉冲前，2fs行不能替代t=0。完整系统残差保持。API拒绝同方向步骤完结绑定后，以inconclusive关闭分配，不能把规划状态当科学接受。
+
+三个可行路线的比较：
+
+1. 有限间隙加载PIC：与原目标最接近，但在旧网格上更换电极不能解决电子尺度和完整残差；局部电路/库存未知。短启动不足以回答场生成。仍保留为后续直接检验，不能认定物理不可行。
+2. 具体缺陷修复：初始能和末态原生/reduced能已经核对，尚未定位能解释完整加载残差的具体缺陷；当前无依据盲改后端。
+3. 有限电极静电源需求：用已报告几何检验此前孤立球Q需求的适用性，可能改变下一步是优先约束源电荷还是边界/位置。采用轴对称导体边界元及独立接地平面像电荷控制。它是冻结正电荷分布的条件静电快照，不模拟中断、电子补充、粒子电功或实验复现；无可归因的动态增能，不新增机制资格。
+
+选择3作为有界源比较，计入原3000秒桥接累计分配。两电极等势接地是只计算诱导势修正的条件，不代表实验两端电压相等；真实驱动场须单独叠加并被测量。源净电荷38.5533nC由孤立R=105μm、表面3.3MV需求指定，不是实验测量。球形源、电极半角解释、外径和源位置全部显式敏感性控制。若变化超过10%且数值误差≤1%，优先保留有限几何预算；若低于10%，仅支持所测静电域的局部近似；误差超标保留未识别，不重开旧PIC。
+RESEARCH_GUIDE.md:31:- elmer: Run user-authored Elmer FEM models and ElmerGrid mesh conversions; reuse optional conductor and circuit examples
+RESEARCH_GUIDE.md:63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+RESEARCH_GUIDE.md:101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+RESEARCH_GUIDE.md:199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+RESEARCH_GUIDE.md:202:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+RESEARCH_GUIDE.md:204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+RESEARCH_GUIDE.md:228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+RESEARCH_GUIDE.md:297:and realized initial/boundary parameters. A self-written passed flag is not validation.
+RESEARCH_GUIDE.md:491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+warpx_parameters_26_07.txt:409:        In electrostatic mode, this solver requires open field boundary conditions (:pp:param:`boundary.field_lo,hi = open`).
+warpx_parameters_26_07.txt:411:        (:pp:param:`<species_name>.initialize_self_fields = 1`) provided that the field BCs are PML (:pp:param:`boundary.field_lo,hi = PML`).
+warpx_parameters_26_07.txt:773:.. pp:param:: boundary.field_lo/hi
+warpx_parameters_26_07.txt:775:        boundary.field_lo,hi
+warpx_parameters_26_07.txt:776:        boundary.field_lo
+warpx_parameters_26_07.txt:777:        boundary.field_hi
+warpx_parameters_26_07.txt:784:    * ``Periodic``: This option can be used to set periodic domain boundaries. Note that if the fields for lo in a certain dimension are set to periodic, then the corresponding upper boundary must also be set to periodic. If particle boundaries are not specified in the input file, then particles boundaries by default will be set to periodic. If particles boundaries are specified, then they must be set to periodic corresponding to the periodic field boundaries.
+warpx_parameters_26_07.txt:789:    * ``absorbing_silver_mueller``: This option can be used to set the Silver-Mueller absorbing boundary conditions. These boundary conditions are simpler and less computationally expensive than the pml, but are also less effective at absorbing the field. They only work with the Yee Maxwell solver.
+warpx_parameters_26_07.txt:791:    * ``damped``: This is the recommended option in the moving direction when using the spectral solver with moving window (currently only supported along z). This boundary condition applies a damping factor to the electric and magnetic fields in the outer half of the guard cells, using a sine squared profile. As the spectral solver is by nature periodic, the damping prevents fields from wrapping around to the other end of the domain when the periodicity is not desired. This boundary condition is only valid when using the spectral solver.
+warpx_parameters_26_07.txt:793:    * ``pec``: This option can be used to set a Perfect Electric Conductor at the simulation boundary. Please see the :ref:`PEC theory section <theory-bc-pec>` for more details. Note that PEC boundary is invalid at ``r=0`` for RZ, RCYLINDER, and RSPHERE. Please use ``none`` option. This boundary condition does not work with the spectral solver.
+warpx_parameters_26_07.txt:794:      There is the additional input parameter ``particles.crop_on_PEC_boundary`` which sets whether particle trajectories are cropped when particles cross PEC boundaries, defaulting to false.
+warpx_parameters_26_07.txt:796:    * ``pmc``: This option can be used to set a Perfect Magnetic Conductor at the simulation boundary. Please see the :ref:`PEC theory section <theory-bc-pmc>` for more details. This is equivalent to ``Neumann``. This boundary condition does not work with the spectral solver.
+warpx_parameters_26_07.txt:798:    * ``pec_insulator``: This option specifies a mixed perfect electric conductor and insulator boundary, where some part of the
+warpx_parameters_26_07.txt:799:      boundary is PEC and some is insulator. In the insulator portion, the normal fields are extrapolated and the tangential fields
+warpx_parameters_26_07.txt:801:      The expressions are given for the low and high boundary on each axis, as listed below. The tangential fields are specified as
+warpx_parameters_26_07.txt:804:      There is the additional input parameter ``particles.crop_on_PEC_boundary`` which sets whether particle trajectories are cropped when particles cross pec_insulator boundaries, defaulting to false.
+warpx_parameters_26_07.txt:806:      * ``insulator.area_x_lo(y,z)``: For the lower x (or r) boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:808:      * ``insulator.area_x_hi(y,z)``: For the upper x (or r) boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:810:      * ``insulator.area_y_lo(x,z)``: For the lower y boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:812:      * ``insulator.area_y_hi(x,z)``: For the upper y boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:814:      * ``insulator.area_z_lo(x,y)``: For the lower z boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:816:      * ``insulator.area_z_hi(x,y)``: For the upper z boundary, expression specifying the insulator location
+warpx_parameters_26_07.txt:818:      * ``insulator.Ey_x_lo(y,z,t)``, ``insulator.Ez_x_lo(y,z,t)``, ``insulator.By_x_lo(y,z,t)``, ``insulator.Bz_x_lo(y,z,t)``: expressions of the tangential field values for the lower x (or r) boundary
+warpx_parameters_26_07.txt:820:      * ``insulator.Ey_x_hi(y,z,t)``, ``insulator.Ez_x_hi(y,z,t)``, ``insulator.By_x_hi(y,z,t)``, ``insulator.Bz_x_hi(y,z,t)``: expressions of the tangential field values for the upper x (or r) boundary
+warpx_parameters_26_07.txt:822:      * ``insulator.Ex_y_lo(x,z,t)``, ``insulator.Ez_y_lo(x,z,t)``, ``insulator.Bx_y_lo(x,z,t)``, ``insulator.Bz_y_lo(x,z,t)``: expressions of the tangential field values for the lower y boundary
+warpx_parameters_26_07.txt:824:      * ``insulator.Ex_y_hi(x,z,t)``, ``insulator.Ez_y_hi(x,z,t)``, ``insulator.Bx_y_hi(x,z,t)``, ``insulator.Bz_y_hi(x,z,t)``: expressions of the tangential field values for the upper y boundary
+warpx_parameters_26_07.txt:826:      * ``insulator.Ex_z_lo(x,y,t)``, ``insulator.Ey_z_lo(x,y,t)``, ``insulator.Bx_z_lo(x,y,t)``, ``insulator.By_z_lo(x,y,t)``: expressions of the tangential field values for the lower z boundary
+warpx_parameters_26_07.txt:828:      * ``insulator.Ex_z_hi(x,y,t)``, ``insulator.Ey_z_hi(x,y,t)``, ``insulator.Bx_z_hi(x,y,t)``, ``insulator.By_z_hi(x,y,t)``: expressions of the tangential field values for the upper z boundary
+warpx_parameters_26_07.txt:830:    * ``none``: No boundary condition is applied to the fields with the electromagnetic solver. This option must be used for the lower boundary, ``r=0``, with RZ, RCYLINDER, and RSPHERE.
+warpx_parameters_26_07.txt:832:    * ``neumann``: For the electrostatic multigrid solver, a Neumann boundary condition (with gradient of the potential equal to 0) will be applied on the specified boundary.
+warpx_parameters_26_07.txt:836:.. pp:param:: boundary.potential_lo/hi_x/y/z
+warpx_parameters_26_07.txt:838:        boundary.potential_lo_x/y/z
+warpx_parameters_26_07.txt:839:        boundary.potential_hi_x/y/z
+warpx_parameters_26_07.txt:840:        boundary.potential_lo_x
+warpx_parameters_26_07.txt:841:        boundary.potential_lo_y
+warpx_parameters_26_07.txt:842:        boundary.potential_lo_z
+warpx_parameters_26_07.txt:843:        boundary.potential_hi_x
+warpx_parameters_26_07.txt:844:        boundary.potential_hi_y
+warpx_parameters_26_07.txt:845:        boundary.potential_hi_z
+warpx_parameters_26_07.txt:854:.. pp:param:: boundary.particle_lo/hi
+warpx_parameters_26_07.txt:856:        boundary.particle_lo
+warpx_parameters_26_07.txt:857:        boundary.particle_hi
+warpx_parameters_26_07.txt:863:    * ``Absorbing``: Particles leaving the boundary will be deleted.
+warpx_parameters_26_07.txt:865:    * ``Periodic``: Particles leaving the boundary will re-enter from the opposite boundary. The field boundary condition must be consistently set to periodic and both lower and upper boundaries must be periodic.
+warpx_parameters_26_07.txt:867:    * ``Reflecting``: Particles leaving the boundary are reflected from the boundary back into the domain.
+warpx_parameters_26_07.txt:868:      When :pp:param:`boundary.reflect_all_velocities` is false, the sign of only the normal velocity is changed, otherwise the sign of all velocities are changed.

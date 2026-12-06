@@ -1,0 +1,225 @@
+axial_summary.json
+compare_4ps.py
+compare_dt.py
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "source_experiments": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_9ffac3ed223fd178b6dbf36d"
+  ],
+  "cases": {
+    "exp_f402cacde1e9e0b97439e4c2": {
+      "initial_total_j": 21.274263177344253,
+      "final_total_j": 8.590543274779419,
+      "absorbed_energy_j": 0.5955976759949365,
+      "poynting_out_j": 11.745834933625632,
+      "energy_closure_error_j": -0.3422872929442633,
+      "energy_relative_residual": -0.016089266645379175,
+      "work_relative_l1_error": 0.002466958931305915,
+      "work_max_abs_error_mev": 0.0015069657213894138,
+      "actual_end_ns": 0.0040000000000002004,
+      "actual_steps": 2000,
+      "stepping_seconds": 80.37445502495393,
+      "diagnostic_seconds": 46.90793508494971,
+      "output_archive_bytes": 22396023
+    },
+    "exp_9ffac3ed223fd178b6dbf36d": {
+      "initial_total_j": 21.274263177344253,
+      "final_total_j": 8.59321016157571,
+      "absorbed_energy_j": 0.5956094753508329,
+      "poynting_out_j": 11.79330488463169,
+      "energy_closure_error_j": -0.29213865578601883,
+      "energy_relative_residual": -0.013732022272673963,
+      "work_relative_l1_error": 0.0024290748596085807,
+      "work_max_abs_error_mev": 0.0015032993277236612,
+      "actual_end_ns": 0.00400000000000015,
+      "actual_steps": 4000,
+      "stepping_seconds": 184.90916072099935,
+      "diagnostic_seconds": 106.70079212728888,
+      "output_archive_bytes": 22861033
+    }
+  },
+  "energy_pair_difference": 0.00031044448656940174,
+  "initial_relative_difference": 0.0,
+  "end_time_difference_ns": 5.0306980803327406e-17,
+  "ledger_available": true,
+  "reconstructed_residuals_j": [
+    -0.3422872929442633,
+    -0.29213865578601883
+  ],
+  "tracked_common_ids": 256,
+  "work_component_comparison": {
+    "wr_j": {
+      "weighted_absolute_difference_j": 1.509501687703256e-10,
+      "baseline_weighted_absolute_sum_j": 5.015457080994911e-08,
+      "relative_l1_difference": 0.0030096991427226365
+    },
+    "wphi_j": {
+      "weighted_absolute_difference_j": 3.338130030314489e-12,
+      "baseline_weighted_absolute_sum_j": 3.3693023420146233e-10,
+      "relative_l1_difference": 0.009907481405537814
+    },
+    "wz_j": {
+      "weighted_absolute_difference_j": 1.0143766455249966e-10,
+      "baseline_weighted_absolute_sum_j": 8.135000471301408e-08,
+      "relative_l1_difference": 0.0012469288097812737
+    },
+    "final_k_j": {
+      "weighted_absolute_difference_j": 1.9225138612273842e-10,
+      "baseline_weighted_absolute_sum_j": 1.3210970046416702e-07,
+      "relative_l1_difference": 0.0014552404967028444
+    },
+    "work_error_j": {
+      "weighted_absolute_difference_j": 1.6342264291035014e-11,
+      "baseline_weighted_absolute_sum_j": 3.7892065664645704e-10,
+      "relative_l1_difference": 0.04312845975637263
+    }
+  },
+  "frozen_energy_threshold": 0.01,
+  "passes_pair_threshold": true,
+  "decision": "close_local_timestep_control",
+  "limitations": [
+    "4 ps同窗时间一致性不等于空间收敛或物理资格。",
+    "全吸收边界和初始库存尚未映射实验。",
+    "能量残差已含Poynting流出，不能重复扣除。"
+  ]
+}
+# 4 ps诊断与时间配对
+
+来源：exp_f402cacde1e9e0b97439e4c2, exp_9ffac3ed223fd178b6dbf36d；审查75902e94a5634681bdaa0b7fc6ab464c。原2 fs×2000步与独立1 fs×4000步均覆盖0.004 ns。相同初态能量及实际终时已在pair_4ps.json逐项核对。
+
+账本为E_final+K_absorbed+S_out-E_initial。S_out已经计入，不再扣除第二次。逐粒子电功独立使用插值电场与速度积分，三分量之和与动能增量比较；稳定idcpu匹配256个跟踪质子。末态能量差0.00031044449，原1%门限通过=True。这不代表绝对守恒误差通过，也不解决欠解析的电子尺度。
+
+全部原值、账本残差和分量差存于pair_4ps.json。
+from pathlib import Path
+s=Path('xpinch_diagnostic.py').read_text()
+s=s.replace('import os\n','import os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\n',1)
+s=s.replace('args=p.parse_args()',"p.add_argument('--refine',type=int,default=1);args=p.parse_args()")
+s=s.replace('dx=1e-3/32;', 'dx=1e-3/(32*args.refine);')
+s=s.replace('number_of_cells=[32,32,80]','number_of_cells=[32*args.refine,32*args.refine,80*args.refine]')
+s=s.replace("['absorbing_silver_mueller']*3","['absorbing_silver_mueller','absorbing_silver_mueller','periodic']")
+s=s.replace("['absorbing']*3","['absorbing','absorbing','periodic']")
+s=s.replace("Path('diagnostic_hooks.py')","Path('boundary_hooks.py')")
+s=s.replace("'absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection'","'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted'")
+s=s.replace("'plan_ref':'note_45023e1add00ea9f485e7880'","'plan_ref':'xpinch_boundary_gate'")
+s=s.replace("'advice_ref':'114ee6886ee14e489b61cc7878fb0403'","'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f'")
+Path('xpinch_boundary.py').write_text(s)
+h=Path('diagnostic_hooks.py').read_text()
+h=h.replace('cells=np.array([32,32,80])','cells=np.array([32,32,80])*args.refine')
+h=h.replace('outside=np.any((x<lo)|(x>=hi),axis=1)','outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)')
+h=h.replace("x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);xm=.5*(x0+x1)","x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()\n  # Unwrap a possible periodic crossing before midpoint work integration.\n  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])\n  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])")
+h=h.replace("diagnostic_summary={'initial_total_j'","diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j'")
+# Compact self-consistent field/current/charge histories, with explicit sampling interval.
+h += '''\n# All raw fields used below are taken from the self-consistent solver.\nhistory=[]\ndef sample_boundary():\n if sim.extension.warpx.getistep(0)%100: return\n row={'step':int(sim.extension.warpx.getistep(0))}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n  row[component+'_max_abs']=float(np.max(np.abs(arr)))\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)\n  charge=[-e,e,6*e][isp]\n  row[names[isp]+'_number']=float(w.sum())\n  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))\n  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.\n history.append(row)\n Path('boundary_history.json').write_text(json.dumps(history))\ncallbacks.installafterstep(sample_boundary)\n'''
+Path('boundary_hooks.py').write_text(h)
+5:1Czech Technical University in Prague , Faculty of Electrical Engineering, 16627 Prague 6, Czech Republic
+9:(Received 24 July 2025; accepted 27 February 2026; published 7 April 2026)
+10:Ion acceleration in Z-pinch plasmas is traditionally linked to the axial direction of current. Here, we report
+11:the radial emission of MeV protons from a low-mass, hydrogen-containing X pinch. Proton energies up to
+12:3 MeV are observed in a hybrid X pinch with a 30 μm polyethylene fiber at a 400 kA peak current. The low-
+14:acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration
+16:accelerated protons by π=2 radians; thus, the observed radial emission implies a substantial radial
+17:acceleration component. The radial emission also enables X-pinch-driven proton radiography, the excep-
+28:in a Z pinch—a cylindrical current-carrying plasma column,
+40:a localized and compact source would be useful. One
+41:possible candidate for concentrating electric current in time
+46:primarily as pointlike sources of soft x-rays [20–22], and
+53:currents. During this research, we unexpectedly observed
+59:natural polyethylene (CH 2) fiber with a small diameter
+62:properties. Using 30 μmC H2 fibers on two generators with
+63:a 400 kA peak current, we independently observe protons
+66:source is of about 200 μm. MeV protons are produced after
+67:fiber disintegration and detected in the radial direction, i.e.,
+68:perpendicular to the fiber axis. The measured current and
+70:bend axially accelerated protons toward radial detectors,
+71:indicating a radial acceleration component. Acceleration
+86:source as a novel platform for the study of pulsed-power
+98:diameter, are loaded through the holes in the cones. Figure1
+104:pinhole camera, an ion slit step-wedge camera, a radial
+108:the return-current post [see Fig. 1(a)]. The ion diagnostics
+119:ultraviolet (XUV) camera with 200 μm diameter pinholes,
+122:on MAIZE and XP utilize CH2 fibers of different diameters.
+123:Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+125:the cathode shortly after 47 ns. Necking at both electrodes
+129:about 67 ns, the implosion at the anode results in plasma
+133:Fig. 3, which displays the waveforms of the current, soft
+135:emission, the current reaches 250 kA, i.e., more than half
+138:observed at the radial ion detectors [33].
+141:diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+143:energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+185:37 ns
+187: 57 ns 67 ns
+188: 77 ns
+189: 87 ns
+190: 97 ns
+224:FIG. 2. Data from MAIZE shot no. 3369 with a 30 μmC H 2 fiber. (a) Visible and (b) XUV images of low-mass hybrid X-pinch
+241:angular anisotropy and is not detected by all radial
+242:detectors. The specific radial direction of the proton beam
+249:the selected area is above 107 protons=cm2. Calculating
+257:proton source to appear above the anode. Consequently, the
+261:current of 240 /C6 30 kA, which matches the current of
+262:260 /C6 10 kA measured by the Rogowski coil during the
+265:effective size of the proton source can be determined.
+267:> 3 MeV proton source is calculated to be 210 μmi n
+268:diameter and 270 μm in height. V ertical blurring of the grid
+269:shadow can result not only from the source size but also
+273:Fig. 4(c) corresponds to a rapid current variation of
+275:proton) emission, this rapid current variation occurs within
+276:1 ns. Consequently, the 3 MeV proton source is estimated
+278:pulse duration and proton source sizes are larger. For proton
+281:different magnetic field values. Multiple sources of MeV
+292:mμ 7.7 ,langis DCP
+295:mμ 6.7 
+305:FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+307:3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+311:1.0 1.5 2.0 2.5 3.0
+342:FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+358:parameters of the ion source, which are essential for
+360:Discussion—Ion acceleration in current-carrying plasma
+370:rapid disruption of the conduction current, likely on a
+375:current dip is only a response to rapid changes within the X
+377:the impedance Z causing the current drop and driving the
+382:suggests that the current disruption could be caused by the
+383:transition from a collisional current in unstable plasmas to a
+384:beam current in a collisionless gap [16]. Additionally, the
+389:occurs with 30 μmC H 2 fibers. This diameter corresponds
+390:to a linear mass of 7 μg=cm, which is at least one order of
+396:explosions during the current rise allow gaps to be formed
+398:high currents even on MAIZE with a 200 ns rise time.
+406:protons in the radial direction. One might argue that the
+407:radial emission comes from axially accelerated protons that
+411:radial velocity component of 3 MeV protons. Suppose that a
+412:300 kA current flows uniformly within a 30 μm radius, and
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+421:first evidence of ion acceleration in the radial direction, or
+424:deuterated X pinches [31]. The radial acceleration can still
+425:be explained by current disruption, provided a disrupted
+426:current has a significant radial component jr generating a
+427:radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+429:observed radial emission could point to collective ion
+436:radial proton emission observed here, the X pinch itself
+437:could serve as a natural source for this technique.
+444:pinches can provide pointlike, nanosecond proton sources
+445:for radial radiography, even at modest currents. To test this
+446:capability, one return-current rod was replaced with an
+448:We note that the radial proton emission from the X pinch is
+477:currents of 3 kA at the dense core, 28 kA at the edge of the
+483:pinch in the return-current post and the object of study in
+488:x-ray source for over 40 years. The experiments on MAIZE
+491:serve as a nanosecond, sub-mm source emitting proton
+492:beams in the radial direction. A critical requirement for
+495:produced using 30 μmC H 2 fibers at peak currents of
+535:visit to our star, Space Sci. Rev. 204, 7 (2016) .
+544:laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+563:3sn7 tahpargoidaR
+618:Z–pinches, Rev. Mod. Phys. 72, 167 (2000) .
+628:to 60 MeV via disruption of a current-carrying plasma
+631:Samokhin, and I. Ulshmid, Wire X-pinch in a high-current
+638:112707 (2010) .
+647:temperature bright plasma x-ray sources produced in
+654:V . M. Romanova, and A. V . Agafonov, A source of hard
+706:dependence of maximum proton energy on fiber diameter;
+734:045007 (2023) .
+754:Effects of a preembedded axial magnetic field on the current
+760:Observation of fast current redistribution in an imploding
+761:plasma column, Phys. Rev. Lett. 130, 205101 (2023) .

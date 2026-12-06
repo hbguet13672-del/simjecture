@@ -283,7 +283,10 @@ class WorkerAdvisor:
                 "report_reviewer",
             }:
                 return None
-        mode = json.loads(manifest.read_text()).get("scientific_taste", {}).get("local_advisor")
+        config = json.loads(manifest.read_text())
+        if config.get("workflow_policy", "reviewed") == "science_first":
+            return None
+        mode = config.get("scientific_taste", {}).get("local_advisor")
         if mode not in ("active", "shadow"):
             return None
         instance = cls(mode, deadline, emit)

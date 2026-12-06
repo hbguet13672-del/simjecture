@@ -1,0 +1,98 @@
+Exit code: 0
+{"remaining_seconds": 13654.079920053482, "experiments": [{"id": "exp_01bb0dc382f479be95871b57", "binding": {"source": "electrode_bem.py", "args": ["control"], "inputs": {"electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09", "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79", "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"}, "capability": null, "runtime_sha256": null}, "key": "electrode-image-independent-control", "source": "electrode_bem.py", "finished_at": 1796460172.5169356, "execution": {"wall_seconds": 9.714535077975597, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796460162.4617543, "status": "succeeded", "parent_experiment": "exp_f746809d1673b2a05684a66d", "started_at": 1796460162.781783, "timeout": 14774.7561814785, "requested_timeout": 180, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": "validation", "plan": "note_d0aa6291d3b2b8dda1cd4f70", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"electrode_control.json": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": null, "commitment": null, "outputs": ["electrode_control.json"], "stage": "exploration", "method": null, "scientific_status": "unreviewed", "review_ids": [], "output_findings": [], "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_01bb0dc382f479be95871b57/workspace", "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_01bb0dc382f479be95871b57.json"}, {"id": "exp_03b3dc88db99f322daac60fe", "binding": {"source": "field_ledger.py", "args": ["--boundary", "open", "--steps", "2000", "--dt-fs", "2"], "inputs": {"field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"}, "capability": "warpx-cpu-26.07", "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"}, "key": null, "source": "field_ledger.py", "finished_at": 1796454494.276402, "execution": {"wall_seconds": 3.9801639200304635, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796454489.847268, "status": "succeeded", "parent_experiment": null, "started_at": 1796454490.1973073, "timeout": 20447.340235233307, "requested_timeout": 300, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": null, "plan": "note_591eaffee4504875ba412823", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"field_ledger.json": "coordinator", "field_raw.tar.gz": "coordinator", "requested_inputs": "coordinator", "used_inputs": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": null, "commitment": null, "outputs": ["field_ledger.json", "field_raw.tar.gz", "requeste
+PNG ['transport_axial_ledger.png', 'transport_comparison.png', 'transport_baseline_ledger.png', 'transport_radial_fields.png', 'transport_baseline_work_error.png', 'transport_radial_ledger.png', 'transport_baseline_fields.png', 'transport_radial_work_error.png', 'transport_axial_fields.png', 'electrode_comparison.png', 'transport_axial_work_error.png']
+results absent
+update_cycle han requiring every possible verification. Define scoped
+numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+complete steps. Independent controls need distinct receipts. For an unidentifiable result,
+update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+Missing peaks and unrecovered local state do not establish small effects or absence of memory.
+A planning exit changes future allocation, never a scientific verdict or an active job's limit.
+If the original question is too broad, refine its subproblems/rivals autonomously with decompose
+inside the original scope and budget. Root wording and original acceptance criteria remain fixed.
+Use planning_issue_catalog IDs and progress fractions for bounded decision-loss reduction in
+strategy forecasts; an explicit no_gain_reason distinguishes zero value from unknown value.
+
+Define main_proposition as the explicit testable proposition about the original question,
+then 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
+and complete_when. Keep them tied to the ORIGINAL proposition across pivots. After real
+outcomes use score_goal criterion_scores (completion 0..1, evidence_refs, finding, remaining)
+or include goal_progress in the existing settle reflection. Engineering work earns zero.
+The host displays provisional and independently reviewed scores separately; a score never
+substitutes for a conclusion or automatically ends research.
+Keep three evidence lines in research_support: main_support, main_refutation, and
+comparable_goals (established results with comparable scientific value, not possible ideas).
+Main support and refutation are COMPLEMENTARY: S and 1-S. The host couples their
+ratings; strengthening one lowers the other. Separately give evidence_adequacy 0..1;
+without actual evidence use neutral 0.5/0.5 and adequacy 0,
+deliver ory theory OR an intermediate
+result that changes the next human experiment is a legitimate bounded deliverable.
+Before early delivery, compare the best available-data analysis, quantitative theoretical
+bound and mechanism-preserving reduced experiment with the costly simulation. A full
+simulation not fitting does not establish that useful attainable research is exhausted.
+Use the existing Director assessment for that decision; add no separate approval cycle.
+Follow up on a feasible experiment when its different outcomes would change a research
+decision. Otherwise deliver the current results, explain the main limitation and when to
+revisit it. Request independent report assessment on the delivered tree.
+Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+the schema describes an optional theory_candidate with scope, discriminatory predictions,
+falsifiers and evidence references. Never self-certify novelty or scientific truth.
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+(necessary geometry/physics/inference), without prescribing a solver or literature list.
+Direct tests declare model_features; a validated reduction cites its independently supported
+claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+(propose the direct test and its controls in one batch if useful). A pilot uses pilot_for
+and bridge_test, retains n
+lab.explore These tools use the
+same immutable study records as the Lab calls described below.
+Start by calling lab.explore('schema') and lab.explore('tree'). Propose genuinely distinct
+mechanisms or decision-relevant regimes with forecast outcomes, physical controls, costs,
+goal_link and the specific human decision each result would change. Compare their expected
+knowledge value, detectability and cost. Use lab.explore('propose', {'directions': [...]})
+and lab.explore('select', {'direction': ID, 'reason': WHY, 'claim_id': 'root'}).
+The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+For an independently testable new claim under a proposed direction, first freeze the
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+successor or pivot. Replan on a contested change of scientific direction with the Director.
+When useful attainable tests are exhausted, a candidate explanatory theory OR an intermediate
+result that changes the next human experiment i
+lab.note( ge resident arrays on their worker; collect compact figures as declared outputs.
+- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'c
+
+Full console and rotated archives: tool_logs/525f71e31f554beb9d185269d5da4057/

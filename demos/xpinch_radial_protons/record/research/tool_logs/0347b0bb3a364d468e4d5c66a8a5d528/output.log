@@ -1,0 +1,31 @@
+electrode_bem.py:10:def panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):
+electrode_bem.py:12:    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2
+electrode_bem.py:14:    slope=(1/np.tan(np.pi/6)) if cone else 0.
+electrode_bem.py:16:    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]
+electrode_bem.py:63:            r=solve(panels(n,outer=h*mult,hole=0,cone=False,single=True),zsource=h)
+electrode_bem.py:69:    configs=[('reference',2.5,.5,5.,True,.5),('flat_hole',2.5,.5,5.,False,.5),('flat_nohole',2.5,0.,5.,False,.5),('gap21',2.1,.5,5.,True,.5),('gap28',2.8,.5,5.,True,.5),('source_low',2.5,.5,5.,True,.1),('source_high',2.5,.5,5.,True,.9),('outer25',2.5,.5,2.5,True,.5),('outer10',2.5,.5,10.,True,.5)]
+electrode_bem.py:70:    for name,gap,hole,outer,cone,f in configs:
+electrode_bem.py:71:        p=panels(128,outer,hole,gap,cone);r=solve(p,zsource=gap*(f-.5),details=True)
+electrode_bem.py:72:        r.update({'name':name,'gap_mm':gap,'hole_radius_mm':hole,'outer_radius_mm':outer,'cone':cone,'source_fraction':f});cases.append(r)
+electrode_bem.py:76:            r=solve(panels(n,c['outer_radius_mm'],c['hole_radius_mm'],c['gap_mm'],c['cone']),zsource=c['gap_mm']*(c['source_fraction']-.5));r.update({'name':c['name'],'n_per_sheet':n});checks.append(r)
+RESEARCH_GUIDE.md:149:  An older study's frozen whole-study methods policy still applies after resume.
+RESEARCH_GUIDE.md:230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+RESEARCH_GUIDE.md:233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+RESEARCH_GUIDE.md:242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+RESEARCH_GUIDE.md:247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+RESEARCH_GUIDE.md:307:recorded cases so one timeout does not discard a whole matrix. Inspect pilot output
+RESEARCH_GUIDE.md:328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+RESEARCH_GUIDE.md:377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+RESEARCH_GUIDE.md:379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+klir2026.txt:44:hybrid (solid conical electrodes connected by a single wire
+klir2026.txt:95:solid conical electrodes with a cone angle of 60° and a 1-mm
+klir2026.txt:96:hole on the axis. The A-K gap between the cones varies
+klir2026.txt:98:diameter, are loaded through the holes in the cones. Figure1
+klir2026.txt:104:pinhole camera, an ion slit step-wedge camera, a radial
+klir2026.txt:119:ultraviolet (XUV) camera with 200 μm diameter pinholes,
+klir2026.txt:170:Ion pinhole
+klir2026.txt:225:dynamics. (c) Schematic of the conical electrodes.
+klir2026.txt:356:pinhole camera and the ion slit-step wedge spectrometer
+klir2026.txt:637:Hybrid X-pinch with conical electrodes, Phys. Plasmas 17,
+klir2026.txt:709:and shifting of images from the ion pinhole camera and the
+klir2026.txt:764:share.30860120.

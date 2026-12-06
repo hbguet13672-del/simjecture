@@ -1,0 +1,19 @@
+{
+  "id": "exp_3dbd0cf66e1151152a43014c",
+  "status": "succeeded",
+  "execution": {
+    "wall_seconds": 90.6471766740433,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "execution_heartbeat": null,
+  "error": null,
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3dbd0cf66e1151152a43014c/workspace",
+  "outputs": [
+    "diagnostic_result.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ]
+}

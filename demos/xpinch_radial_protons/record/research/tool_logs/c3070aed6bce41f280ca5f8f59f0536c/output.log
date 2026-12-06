@@ -1,0 +1,229 @@
+# Copyright 2017-2023 The WarpX Community
+#
+# This file is part of WarpX.
+#
+# Authors: David Grote, Roelof Groenewald, Axel Huebl
+#
+# License: BSD-3-Clause-LBNL
+
+
+from ._libwarpx import libwarpx
+from .LoadThirdParty import load_cupy
+
+
+class ParticleContainerWrapper(object):
+    """Wrapper around particle containers.
+    This provides a convenient way to query and set data in the particle containers.
+
+    Parameters
+    ----------
+    species_name: string
+        The name of the species to be accessed.
+    """
+
+    def __init__(self, species_name):
+        self.name = species_name
+        self._particle_container = None
+
+        import warnings
+
+        warnings.warn(
+            f'ParticleContainerWrapper("{species_name}") is deprecated. '
+            f'Use sim.particles.get("{species_name}") instead.',
+            UserWarning,
+            stacklevel=2,
+        )
+
+    @property
+    def particle_container(self):
+        if self._particle_container is None:
+            try:
+                mypc = libwarpx.warpx.multi_particle_container()
+                self._particle_container = mypc.get(self.name)
+            except AttributeError as e:
+                msg = "You must initialize WarpX before accessing a ParticleContainerWrapper's particle_container."
+                raise AttributeError(msg) from e
+
+        return self._particle_container
+
+    def add_particles(
+        self,
+        x=None,
+        y=None,
+        z=None,
+        ux=None,
+        uy=None,
+        uz=None,
+        w=None,
+        unique_particles=True,
+        **kwargs,
+    ):
+        """
+        A function for adding particles to the WarpX simulation.
+
+        Parameters
+        ----------
+        species_name     : str
+            The type of species for which particles will be added
+
+        x, y, z          : arrays or scalars
+            The particle positions (m) (default = 0.)
+
+        ux, uy, uz       : arrays or scalars
+            The particle proper velocities (m/s) (default = 0.)
+
+        w                : array or scalars
+            Particle weights (default = 0.)
+
+        unique_particles : bool
+            True means the added particles are duplicated by each process;
+            False means the number of added particles is independent of
+            the number of processes (default = True)
+
+        kwargs           : dict
+            Containing an entry for all the extra particle attribute arrays. If
+            an attribute is not given it will be set to 0.
+        """
+        self.particle_container.add_particles(
+            x,
+            y,
+            z,
+            ux,
+            uy,
+            uz,
+            w,
+            unique_particles,
+            **kwargs,
+        )
+
+    def get_particle_count(self, local=False):
+        """
+        Get the number of particles of this species in the simulation.
+
+        Parameters
+        ----------
+
+        local        : bool
+            If True the particle count on this processor will be returned.
+            Default False.
+
+        Returns
+        -------
+
+        int
+            An integer count of the number of particles
+        """
+        return self.particle_container.total_number_of_particles(True, local)
+
+    nps = property(get_particle_count)
+
+    def add_real_comp(self, pid_name, comm=True):
+        """
+        Add a real component to the particle data array.
+
+        Parameters
+        ----------
+
+        pid_name       : str
+            Name that can be used to identify the new component
+
+        comm           : bool
+            Should the component be communicated
+        """
+        self.particle_container.add_real_comp(pid_name, comm)
+
+    def get_particle_real_arrays(self, comp_name, level, copy_to_host=False):
+        """
+        This returns a list of numpy or cupy arrays containing the particle real array data
+        on each tile for this process.
+
+        Unless copy_to_host is specified, the data for the arrays are not
+        copied, but share the underlying memory buffer with WarpX. The
+        arrays are fully writeable.
+
+        Parameters
+        ----------
+
+        comp_name      : str
+            The component of the array data that will be returned
+
+        level          : int
+            The refinement level to reference (default=0)
+
+        copy_to_host   : bool
+            For GPU-enabled runs, one can either return the GPU
+            arrays (the default) or force a device-to-host copy.
+
+        Returns
+        -------
+
+        List of arrays
+            The requested particle array data
+        """
+        comp_idx = self.particle_container.get_real_comp_index(comp_name)
+
+        data_array = []
+        for pti in libwarpx.libwarpx_so.WarpXParIter(self.particle_container, level):
+            soa = pti.soa()
+            idx = soa.get_real_data(comp_idx)
+            if copy_to_host:
+                data_array.append(idx.to_numpy(copy=True))
+            else:
+                xp, cupy_status = load_cupy()
+                if cupy_status is not None:
+                    libwarpx.amr.Print(cupy_status)
+
+                data_array.append(xp.array(idx, copy=False))
+
+        return data_array
+
+    def get_particle_int_arrays(self, comp_name, level, copy_to_host=False):
+        """
+        This returns a list of numpy or cupy arrays containing the particle int array data
+        on each tile for this process.
+
+        Unless copy_to_host is specified, the data for the arrays are not
+        copied, but share the underlying memory buffer with WarpX. The
+        arrays are fully writeable.
+
+        Parameters
+        ----------
+                self.species.add_new_attr(
+                    "attribute." + attr + "(x,y,z,ux,uy,uz,t)", function
+                )
+
+        pywarpx.Particles.particles_list.append(self.species)
+
+        if self.initial_distribution is not None:
+            distributions_is_list = np.iterable(self.initial_distribution)
+            layout_is_list = np.iterable(layout)
+            if not distributions_is_list and not layout_is_list:
+                self.initial_distribution.distribution_initialize_inputs(
+                    self.species_number, layout, self.species, self.density_scale, ""
+                )
+            elif distributions_is_list and (layout_is_list or layout is None):
+                assert layout is None or (
+                    len(self.initial_distribution) == len(layout)
+                ), Exception(
+                    "The initial distribution and layout lists must have the same lenth"
+                )
+                source_names = [
+                    f"dist{i}" for i in range(len(self.initial_distribution))
+                ]
+                self.species.injection_sources = source_names
+                for i, dist in enumerate(self.initial_distribution):
+                    layout_i = layout[i] if layout is not None else None
+                    dist.distribution_initialize_inputs(
+                        self.species_number,
+                        layout_i,
+                        self.species,
+                        self.density_scale,
+                        source_names[i],
+                    )
+            else:
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/include/AMReX_ParticleContainerI.H
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/include/AMReX_ParticleContainer.H
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/include/AMReX_ParticleContainerBase.H
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/extensions/WarpXParticleContainer.py
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/extensions/MultiParticleContainer.py
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/amrex/extensions/ParticleContainer.py

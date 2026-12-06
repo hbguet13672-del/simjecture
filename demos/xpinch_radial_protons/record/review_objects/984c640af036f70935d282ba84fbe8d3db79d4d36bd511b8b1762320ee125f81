@@ -1,0 +1,159 @@
+{
+  "id": "exp_aed4df4ce709b911e0129312",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796454602.72742,
+  "timeout": 20334.457981348038,
+  "requested_timeout": 300,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "field_ledger.py",
+    "args": [
+      "--boundary",
+      "closed",
+      "--steps",
+      "2000",
+      "--dt-fs",
+      "2"
+    ],
+    "inputs": {
+      "field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "field_ledger.json",
+    "field_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 15000000,
+    "temporary_bytes": 15000000,
+    "archive_bytes": 8000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "research_direction": "xpinch_field_ledger",
+  "measurements": {
+    "relative_residual": [
+      "field_ledger.json",
+      "relative_residual"
+    ],
+    "residual_j": [
+      "field_ledger.json",
+      "residual_j"
+    ]
+  },
+  "pid": 567202,
+  "worker_identity": {
+    "pid": 567202,
+    "starttime": "35507572",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_aed4df4ce709b911e0129312"
+    ],
+    "launched_at": "2026-12-05T07:10:03.079589+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796454603.079762,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 2e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (2,2,2)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 0\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (1,1,1)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 4.573 ... 4.573 ... 4.573\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFillBoundary_nowait()                              42018      1.569      1.569      1.569  34.31%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nMultiReducedDiags::ComputeDiags()                   2001     0.4139     0.4139     0.4139   9.05%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nWarpX::Evolve::step                                 2000    0.09914    0.09914    0.09914   2.17%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30018    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6021    0.07121    0.07121    0.07121   1.56%\nWarpX::SyncCurrent()                                2000    0.03014    0.03014    0.03014   0.66%\nWarpX::OneStep_nosub()                              2000    0.02189    0.02189    0.02189   0.48%\nWarpX::UpdateAuxilaryData()                         4003    0.01581    0.01581    0.01581   0.35%\nFabArrayBase::getFB()                              42018    0.01366    0.01366    0.01366   0.30%\nDiagnostics::FilterComputePackFlush()               2002    0.01043    0.01043    0.01043   0.23%\nWarpX::InitData()                                      1   0.007729   0.007729   0.007729   0.17%\nMultiFab::Copy()                                   30018   0.007714   0.007714   0.007714   0.17%\nFillBoundary_nowait(Vector)                         8006   0.005555   0.005555   0.005555   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.004143   0.004143   0.004143   0.09%\nFabArray<FAB>::SumBoundary()                        6000   0.002997   0.002997   0.002997   0.07%\nablastr::utils::communication::SumBoundary          6000   0.002822   0.002822   0.002822   0.06%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002585   0.002585   0.002585   0.06%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002514   0.002514   0.002514   0.05%\nWarpX::OneStep()                                    2000   0.001088   0.001088   0.001088   0.02%\nFlushFormatOpenPMD::WriteToFile()                      2   0.001038   0.001038   0.001038   0.02%\nWarpX::Evolve()                                        1  0.0004058  0.0004058  0.0004058   0.01%\nREG::WarpX::Evolve()                                   1  1.769e-06  1.769e-06  1.769e-06   0.00%\nOther                                              50099     0.0312     0.0312     0.0312   0.68%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      4.407      4.407      4.407  96.37%\nWarpX::Evolve()                                        1      4.407      4.407      4.407  96.37%\nWarpX::Evolve::step                                 2000      4.406      4.406      4.406  96.33%\nWarpX::OneStep()                                    2000      3.195      3.195      3.195  69.85%\nWarpX::OneStep_nosub()                              2000      3.194      3.194      3.194  69.83%\nWarpX::SyncCurrent()                                2000      2.402      2.402      2.402  52.53%\nFillBoundary_nowait()                              42018      1.583      1.583      1.583  34.62%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nablastr::utils::communication::SumBoundary          6000     0.7274     0.7274     0.7274  15.90%\nFabArray<FAB>::SumBoundary()                        6000     0.7245     0.7245     0.7245  15.84%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.7198     0.7198     0.7198  15.74%\nFillBoundary_nowait(Vector)                         8006     0.5735     0.5735     0.5735  12.54%\nMultiReducedDiags::ComputeDiags()                   2001     0.4139     0.4139     0.4139   9.05%\nFillBoundaryAndSync_nowait(Vector)                  4000     0.3048     0.3048     0.3048   6.66%\nFillBoundaryAndSync_nowait()                       12000     0.3022     0.3022     0.3022   6.61%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nMultiFab::Copy()                                   30018    0.08459    0.08459    0.08459   1.85%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30018    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6021    0.07121    0.07121    0.07121   1.56%\nDiagnostics::FilterComputePackFlush()               2002    0.02735    0.02735    0.02735   0.60%\nWarpX::UpdateAuxilaryData()                         4003    0.02394    0.02394    0.02394   0.52%\nWarpX::InitData()                                      1    0.02063    0.02063    0.02063   0.45%\nFabArrayBase::getFB()                              42018     0.0142     0.0142     0.0142   0.31%\nFlushFormatOpenPMD::WriteToFile()                      2    0.01177    0.01177    0.01177   0.26%\nOther                                              50099    0.04276    0.04276    0.04276   0.93%\n-------------------------------------------------------------------------------------------------\n\n\n\nBEGIN REGION WarpX::Evolve()\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFillBoundary_nowait()                              42012      1.569      1.569      1.569  34.30%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nMultiReducedDiags::ComputeDiags()                   2000     0.4136     0.4136     0.4136   9.04%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nWarpX::Evolve::step                                 2000    0.09914    0.09914    0.09914   2.17%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30012    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6000    0.06841    0.06841    0.06841   1.50%\nWarpX::SyncCurrent()                                2000    0.03014    0.03014    0.03014   0.66%\nWarpX::OneStep_nosub()                              2000    0.02189    0.02189    0.02189   0.48%\nWarpX::UpdateAuxilaryData()                         4002     0.0158     0.0158     0.0158   0.35%\nFabArrayBase::getFB()                              42012    0.01366    0.01366    0.01366   0.30%\nDiagnostics::FilterComputePackFlush()               2001     0.0104     0.0104     0.0104   0.23%\nMultiFab::Copy()                                   30012   0.007712   0.007712   0.007712   0.17%\nFillBoundary_nowait(Vector)                         8004   0.005552   0.005552   0.005552   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.004143   0.004143   0.004143   0.09%\nFabArray<FAB>::SumBoundary()                        6000   0.002997   0.002997   0.002997   0.07%\nablastr::utils::communication::SumBoundary          6000   0.002822   0.002822   0.002822   0.06%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002585   0.002585   0.002585   0.06%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002514   0.002514   0.002514   0.05%\nWarpX::OneStep()                                    2000   0.001088   0.001088   0.001088   0.02%\nWarpX::Evolve()                                        1  0.0004058  0.0004058  0.0004058   0.01%\nREG::WarpX::Evolve()                                   1  1.769e-06  1.769e-06  1.769e-06   0.00%\nOther                                              50048    0.02261    0.02261    0.02261   0.49%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      4.407      4.407      4.407  96.37%\nWarpX::Evolve()                                        1      4.407      4.407      4.407  96.37%\nWarpX::Evolve::step                                 2000      4.406      4.406      4.406  96.33%\nWarpX::OneStep()                                    2000      3.195      3.195      3.195  69.85%\nWarpX::OneStep_nosub()                              2000      3.194      3.194      3.194  69.83%\nWarpX::SyncCurrent()                                2000      2.402      2.402      2.402  52.53%\nFillBoundary_nowait()                              42012      1.583      1.583      1.583  34.61%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nablastr::utils::communication::SumBoundary          6000     0.7274     0.7274     0.7274  15.90%\nFabArray<FAB>::SumBoundary()                        6000     0.7245     0.7245     0.7245  15.84%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.7198     0.7198     0.7198  15.74%\nFillBoundary_nowait(Vector)                         8004      0.573      0.573      0.573  12.53%\nMultiReducedDiags::ComputeDiags()                   2000     0.4136     0.4136     0.4136   9.04%\nFillBoundaryAndSync_nowait(Vector)                  4000     0.3048     0.3048     0.3048   6.66%\nFillBoundaryAndSync_nowait()                       12000     0.3022     0.3022     0.3022   6.61%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nMultiFab::Copy()                                   30012    0.08459    0.08459    0.08459   1.85%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30012    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6000    0.06841    0.06841    0.06841   1.50%\nWarpX::UpdateAuxilaryData()                         4002    0.02393    0.02393    0.02393   0.52%\nDiagnostics::FilterComputePackFlush()               2001    0.01765    0.01765    0.01765   0.39%\nFabArrayBase::getFB()                              42012    0.01388    0.01388    0.01388   0.30%\nOther                                              50048    0.03358    0.03358    0.03358   0.73%\n-------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n----------------------------------------------------------\nName                            Nalloc    AvgMem    MaxMem\n----------------------------------------------------------\nThe_Pinned_Arena::Initialize()       1     3   B  8192 KiB\nUnprofiled                          53  9453   B  9472   B\nWarpX::InitData()                    9  1530   B  1536   B\n----------------------------------------------------------\n\nCpu Memory Usage:\n---------------------------------------------------------\nName                            Nalloc   AvgMem    MaxMem\n---------------------------------------------------------\nWarpX::InitData()                   48   16 MiB    16 MiB\nFillBoundary_nowait()           468000  138 KiB  1048 KiB\nWarpX::SyncCurrent()             18000  356 KiB   989 KiB\nFilter::ApplyStencil(MultiFab)   60000   49 KiB   193 KiB\n---------------------------------------------------------\n\nAMReX (26.07) finalized",
+    "stderr": "/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 8963147,
+    "retained_workspace_bytes": 8958905,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 4.884417674969882,
+    "workspace_bytes": 8958905,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "field_ledger.json": {
+      "sha256": "e66486d782d6449b0b3eef725da6f50f838790dc4f587687ff3faac105534800",
+      "bytes": 4502
+    },
+    "field_ledger.py": {
+      "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+      "bytes": 4242
+    },
+    "field_raw.tar.gz": {
+      "sha256": "1e3bed5094de5ea4da5465440d37d494a0166172c1e5188be3f5bc7a8e520aaa",
+      "bytes": 280401
+    },
+    "raw/fields/fields/openpmd_000000.h5": {
+      "sha256": "c37579149044c7aaa74676d9bde33c8bd2a76bfc2b4f4b609ccded74b2e63939",
+      "bytes": 3960457
+    },
+    "raw/fields/fields/openpmd_002000.h5": {
+      "sha256": "bbfb1ee8edfad82bd0e77d536424ef9dd102660c0075fba0c5ae4fe6d2133bcb",
+      "bytes": 3960457
+    },
+    "raw/fields/fields/paraview.pmd": {
+      "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+      "bytes": 16
+    },
+    "raw/reduced/field_energy.txt": {
+      "sha256": "b05b34025325ca53a578d8a975125fd69310374c73bb99c2de127b530a41de7e",
+      "bytes": 177044
+    },
+    "raw/reduced/poynting.txt": {
+      "sha256": "9f6b835f7b7b3a1a5a2bb2e78b289263dfa386b489f45fe340b2ea196d8d7843",
+      "bytes": 565503
+    },
+    "requested_inputs": {
+      "sha256": "74d407728cea14a562e60f99c425cf351bb8ded1aea01c8e65d8c9c8d02888b8",
+      "bytes": 1777
+    },
+    "used_inputs": {
+      "sha256": "15d3cb6d2be1e0622fa21eed11229923b6fd475ee45ad958eb8d1794744d2f29",
+      "bytes": 4506
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796454608.0623102
+}

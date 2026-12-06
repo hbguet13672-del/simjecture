@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"path\": \"tool_logs/context-pages/4a21368e7784ad75af897687ac8a4aad39d170222a14c01a7a9919c37983ec34.json\", \"max_bytes\": 10000}", "name": "read_file", "description": null}, "id": "call_50918e8948fc4df1959837b2cc9253f3", "type": "function"}]}

@@ -1,0 +1,258 @@
+Exit code: 0
+  SSH interruptions; inspect transport_status before deciding a run failed.
+  This study's artifact policy is 'remote'. With 'remote',
+  completion imports the terminal receipt and artifact index without downloading files.
+  Keep bulk data on its worker; lab.fetch_remote(experiment='exp_ID',path='result.json')
+  explicitly caches a hash-verified file. Fetch compact results before progress/compare
+  or independent review. A cache failure does not change completed computation.
+  'eager' retains automatic collection of declared outputs and small text diagnostics.
+  Retained worker data count toward the logical study allowance after completion;
+  caching the same data is not charged twice, but downstream copies are charged.
+  For follow-up work, pass remote_inputs={'fields.h5':{'experiment':'exp_ID',
+  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+  The host freezes the recorded identity and selects the same worker. It verifies an
+  independent local copy there, without a download/reupload. No implicit cross-worker
+  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+  Remote references participate in method and commitment bindings: changing the dataset
+  needs a matching method review. Fetch relevant code/configuration dependencies for
+  source inspection. A hash alone never establishes content or scientific validity.
+  lab.read_instrument(capability='alias',root='runtime',path='.') lists registered
+  read-only instrument files. Use a readable_roots entry from lab.machines() for
+  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+- When using installed scientific instruments, commission with stage='exploration'.
+  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+  capability='instrument-name', model='equations and limits', geometry='axes/boundaries',
+  observable='definition and falsifier', validation='actual evolution/convergence tests',
+  rationale='why this instrument; distinguish observed blockers from anticipated trouble',
+  validation_experiments=['exp_ID'], blocker_experiments=[],
+  limitations=['scientific limitation text']). End the turn for independent review.
+  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+  the legacy blockers argument also expects experiment IDs. Put descriptions in limitations.
+  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+  diagnostic before attempting the full research campaign. Its approval does NOT permit evidence.
+  scope="production" (default) qualifies the hypothesis measurement for evidence collection;
+  it does not establish the hypothesis. Build on working anchors and change one component at a time.
+  Exact operator requirements cannot be waived. lab.run defaults to stage='evidence',
+  which requires method approval for instrument-backed evidence or an explicit operator
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+"""Frozen 3-D throughput prototype; exploratory, never physical qualification.
+Plan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.
+"""
+import os
+# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f
+os.environ['OMP_NUM_THREADS']='4'
+import json, time, math, tarfile, traceback, argparse
+p=argparse.ArgumentParser();p.add_argument('--transport',choices=['none','radial','axial'],required=True);p.add_argument("--dt-fs",type=float,required=True);p.add_argument("--steps",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()
+dt_requested=args.dt_fs*1e-15; nsteps=args.steps
+assert nsteps>0
+from pathlib import Path
+import numpy as np
+start=time.monotonic()
+r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}
+try:
+ from pywarpx import picmi, callbacks, particle_containers, fields
+ c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6
+ ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.
+ vd=-I/(e*ne*math.pi*a*a)
+ # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).
+ grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)
+ solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')
+ sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)
+ species=[]
+ for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:
+  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.
+  uz=drift/math.sqrt(1-(drift/c)**2)
+  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)
+  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)
+  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)
+ rr='(x*x+y*y+1.e-40)'
+ bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'
+ sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))
+ sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/particles',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='field_energy',diag_type='FieldEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='particle_energy',diag_type='ParticleEnergy',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='poynting',diag_type='FieldPoyntingFlux',period=1,path='raw/reduced/'))
+ sim.add_diagnostic(picmi.ReducedDiagnostic(name='number',diag_type='ParticleNumber',period=1,path='raw/reduced/'))
+ sim.write_input_file(file_name='requested_inputs')
+ init0=time.monotonic(); sim.initialize_inputs(); sim.initialize_warpx(); init1=time.monotonic()
+ exec(Path('transport_source.py').read_text(),globals())
+ exec(Path('transport_hooks.py').read_text(),globals())
+ sim.step(nsteps); end=time.monotonic()
+ finalize_diagnostics()
+ # Completion inferred from realized reduced diagnostic rows, not only requested steps.
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt')); pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'))
+ steps=int(fe[-1,0]); physical=float(fe[-1,1]); finite=bool(np.isfinite(fe).all() and np.isfinite(pe).all())
+ wp=math.sqrt(ne*e*e/(eps*me)); ld=math.sqrt(eps*Te*e/(ne*e*e)); skin=c/wp
+ bm=mu*I/(2*math.pi*a)*(1-math.exp(-1)); wce=e*bm/me
+ r.update({'backend':{'omp_num_threads':os.environ['OMP_NUM_THREADS'],'geometry':'3D Cartesian','scheme':'explicit Yee'},'initialization_seconds':init1-init0,'stepping_seconds':end-init1,'evolve_seconds':end-init0,'actual_steps':steps,'actual_end_ns':physical*1e9,'realized_dt_s':float(fe[-1,1]-fe[-2,1]),'steps_per_second':steps/(end-init1),'assumptions':{'Te_eV':Te,'Ti_eV':Ti,'ne_m3':ne,'a_m':a,'current_A':I,'drift_m_s':vd,'boundary_model':'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted','initial_state':'neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted'},'scales':{'dx_m':dx,'cfl':c*dt*math.sqrt(3)/dx,'omega_pe_dt':wp*dt,'debye_m':ld,'debye_over_dx':ld/dx,'skin_m':skin,'skin_over_dx':skin/dx,'B_at_a_T':bm,'omega_ce_dt_at_a':wce*dt,'thermal_electron_gyroradius_at_a_m':math.sqrt(2*Te*e/me)/wce},'raw_files':{str(p):p.stat().st_size for p in Path('raw').rglob('*') if p.is_file()}})
+ r.update(diagnostic_summary)
+ r['requested_steps']=nsteps
+ r['reduced_headers']={p.name:p.read_text().splitlines()[0] for p in Path('raw/reduced').glob('*.txt')}
+ r['checks'].update(completed=bool(steps==nsteps and finite),finite_reduced=finite)
+ with tarfile.open('pilot_raw.tar.gz','w:gz') as tf: tf.add('raw')
+ r['output_archive_bytes']=Path('pilot_raw.tar.gz').stat().st_size
+except Exception as exc:
+ r['error']=str(exc); r['traceback']=traceback.format_exc(); r['wall_seconds']=time.monotonic()-start
+ Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
+ raise
+r['wall_seconds']=time.monotonic()-start
+Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+radial proton emission observed here, the X pinch itself
+could serve as a natural source for this technique.
+Proton radiography—Recently, proton radiography has
+proven to be a powerful diagnostic tool of high-energy-
+density laboratory plasmas [39], but its wider use in
+pulsed-power plasma research is limited by the scarcity
+of high-intensity lasers in conventional laboratories [40].
+The MAIZE and XP experiments show that hybrid X
+pinches can provide pointlike, nanosecond proton sources
+for radial radiography, even at modest currents. To test this
+capability, one return-current rod was replaced with an
+exploding wire test object to be imaged (see Fig. 1) [41].
+We note that the radial proton emission from the X pinch is
+not fully isotropic. Nevertheless, with optimal fiber diam-
+eters (30–40 μm), radiographs are obtained in roughly half
+of the shots [33]. As an example of this capability, Fig. 5
+shows a radiograph of a 25 μm Al wire on MAIZE. This
+point-projection radiograph, taken with > 1.3 MeV pro-
+tons at 73 ns, captures not only a wire core and an
+expanding corona, but also previously unobserved regions
+characterized by turbulent structures. These structures
+have not been resolved in exploding-wire experiments
+before and become accessible through this radiography
+platform. The radiograph demonstrates 100-μm spatial and
+nanosecond temporal resolution. Despite some nonuni-
+formity in proton fluence, the characteristic features of the
+exploding wire are easily identifiable, as they appear on
+both sides of the wire. Typical radiograph features include
+flared shadow images of the core, corona, and bolt head,
+where the flaring makes these objects appear wider at the
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-4
+
+bottom than at the top. As the protons traverse the local
+azimuthal magnetic field of the exploding wire Blocal,t h e y
+are deflected by v × Blocal with the x component vzBlocal;y.
+The flaring effect is due to the trajectories of the probing
+protons being more steeply vertical near the lower parts of
+the objects being imaged (cf. Fig. 1). From the flare angles
+[see the nearly vertical dashed lines in Fig. 5(c)], particle-
+tracking simulations of the radiograph reveal enclosed
+currents of 3 kA at the dense core, 28 kA at the edge of the
+expanding corona, and 51 kA through the bolt head [33].A
+more detailed analysis of this radiograph will be the
+subject of further publications. This example nonetheless
+demonstrates the applicability of the diagnostic platform.
+An even more versatile configuration would place the X
+pinch in the return-current post and the object of study in
+the center of the machine. However, this arrangement
+requires higher-energy protons to traverse the main load on
+axis and reach the detector on the opposite side [42].
+Conclusions—An X pinch has been researched as a point
+x-ray source for over 40 years. The experiments on MAIZE
+and XP significantly advance our understanding by dem-
+onstrating that the hybrid X pinch with CH2 fibers can also
+serve as a nanosecond, sub-mm source emitting proton
+beams in the radial direction. A critical requirement for
+reproducible MeV proton beam production is the use of low
+linear-mass fibers. Protons with energies up to 3 MeV are
+produced using 30 μmC H 2 fibers at peak currents of
+400 kA with rise times of 70 ns (XP) and 200 ns (MAIZE).
+The MAIZE results confirm that proton acceleration is not
+constrained to sub-100-nanosecond generators. These find-
+ings highlight the low-mass hybrid X pinch as a promising
+platform for investigating ion acceleration mechanisms and
+enabling proton radiography, which opens new diagnostic
+opportunities for studying pulsed-power-driven plasma
+physics, in particular the measurement of magnetic fields
+at a plasma periphery [43,44].
+Acknowledgments—The authors would like to thank
+Todd Blanchard, Daniel Hawkes, and Harry Wilhelm
+for their assistance with the experiments on XP; Josef
+Hana and Filip Sanetrnik for fiber manufacturing;
+Professor Simon Bland, Professor Bruce R. Kusse, Dr.
+Nikita Chaturvedi, Dr. George V . Dowhan for helpful
+discussions, and Dr. Anatoly Maksimchuk and Professor
+Karl Krushelnick for providing two nTOF detectors used
+in these experiments. The Czech team was supported by
+the Grant Agency of the Czech Republic (Grant No.
+23-04679S). The UM team was supported by the U.S.
+DOE Office of Science Early Career Research Program
+under Grant No. DE-SC0020239, and by the Center for
+Magnetic Acceleration, Compression, and Heating
+(MACH), part of the U.S. DOE-NNSA Stewardship
+Science Academic Alliances Program under Cooperative
+Agreement No. DE-NA0004148. The LPS team was
+supported by NNSA funding under the HEDLP Joint
+Program with DOE FES Grant No. DE-NA0004027.
+Data availability—The data that support the findings of
+this article are openly available at [45].
+[1] A. Bell, Turbulent amplification of magnetic field and
+diffusive shock acceleration of cosmic rays, Mon. Not. R.
+Astron. Soc. 353, 550 (2004) .
+[2] J. L. Burch et al., Electron-scale measurements of magnetic
+reconnection in space, Science 352, aaf2939 (2016) .
+[3] N. J. Fox, M. C. V elli, S. D. Bale, R. Decker, A. Driesman,
+R. A. Howard, J. C. Kasper, J. Kinnison, M. Kusterer, D.
+Lario, M. K. Lockwood, D. J. McComas, N. E. Raouafi, and
+A. Szabo, The solar probe plus mission: Humanity ’s first
+visit to our star, Space Sci. Rev. 204, 7 (2016) .
+[4] S. Mangles, C. Murphy, Z. Najmudin, A. Thomas, J. Collier,
+A. Dangor, E. Divall, P . Foster, J. Gallacher, C. Hooker, D.
+Jaroszynski, A. Langley, W. Mori, P . Norreys, F. Tsung, R.
+Viskup, B. Walton, and K. Krushelnick, Monoenergetic
+beams of relativistic electrons from intense laser-plasma
+interactions, Nature (London) 431, 535 (2004) .
+[5] V . Malka, J. Faure, Y . A. Gauduel, E. Lefebvre, A. Rousse,
+and K. T. Phuoc, Principles and applications of compact
+laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+[6] A. Macchi, M. Borghesi, and M. Passoni, Ion acceleration
+by superintense laser-plasma interaction, Rev. Mod. Phys.
+85, 751 (2013) .
+[7] O. Anderson, W. Baker, A. Stirling, J. Ise, and R. Pyle,
+Neutron production in linear deuterium pinches, Phys. Rev.
+110, 1375 (1958) .
+[8] S. A. Slutz, M. C. Herrmann, R. A. V esey, A. B. Sefkow,
+D. B. Sinars, D. C. Rovang, K. J. Peterson, and M. E.
+Cuneo, Pulsed-power-driven cylindrical liner implosions
+of laser preheated fuel magnetized with an axial field, Phys.
+Plasmas 17, 056303 (2010) .
+[9] M. R. Gomez et al., Performance scaling in magnetized liner
+inertial fusion experiments, Phys. Rev. Lett. 125, 155002
+(2020).
+Photo of
+25 m Al wireμ
+size 18947567
+['0']
+['carbon', 'electrons', 'hydrogen']
+charge {'macroWeighted': np.uint32(0), 'shape': array([81920], dtype=uint64), 'timeOffset': np.float32(0.0), 'unitDimension': array([0., 0., 1., 1., 0., 0., 0.]), 'unitSI': np.float64(1.0), 'value': np.float64(-1.602176634e-19), 'weightingPower': np.float64(1.0)}
+id {'macroWeighted': np.uint32(0), 'timeOffset': np.float32(0.0), 'unitDimension': array([0., 0., 0., 0., 0., 0., 0.]), 'unitSI': np.float64(1.0), 'weightingPower': np.float64(0.0)}
+mass {'macroWeighted': np.uint32(0), 'shape': array([81920], dtype=uint64), 'timeOffset': np.float32(0.0), 'unitDimension': array([0., 1., 0., 0., 0., 0., 0.]), 'unitSI': np.float64(1.0), 'value': np.float64(9.1093837139e-31), 'weightingPower': np.float64(1.0)}
+momentum {'macroWeighted': np.uint32(0), 'timeOffset': np.float32(0.0), 'unitDimension': array([ 1.,  1., -1.,  0.,  0.,  0.,  0.]), 'weightingPower': np.float64(1.0)}
+position {'macroWeighted': np.uint32(0), 'timeOffset': np.float32(0.0), 'unitDimension': array([1., 0., 0., 0., 0., 0., 0.]), 'weightingPower': np.float64(0.0)}
+positionOffset {'macroWeighted': np.uint32(0), 'timeOffset': np.float32(0.0), 'unitDimension': array([1., 0., 0., 0., 0., 0., 0.]), 'weightingPower': np.float64(0.0)}
+weighting {'macroWeighted': np.uint32(1), 'timeOffset': np.float32(0.0), 'unitDimension': array([0., 0., 0., 0., 0., 0., 0.]), 'unitSI': np.float64(1.0), 'weightingPower': np.float64(1.0)}
+
+Full console and rotated archives: tool_logs/a01749afac2c45fb970134ca89cc0cc3/

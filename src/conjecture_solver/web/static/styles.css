@@ -928,6 +928,11 @@ dialog summary { color: var(--text-soft); font-size: 13px; font-weight: 650; }
 .tab-panel { min-height: 270px; max-height: 560px; overflow: auto; padding: 20px; scrollbar-color: var(--line-strong) transparent; }
 
 .artifact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
+.artifact-direction { margin: 14px 0; min-width: 0; }
+.artifact-direction > summary { padding: 10px 0; cursor: pointer; overflow-wrap: anywhere; }
+.artifact-direction > .artifact-grid { margin-top: 8px; }
+.artifact-group-count { margin-left: 10px; color: var(--text-muted); font-size: 12px; }
+.artifact-experiment { overflow-wrap: anywhere; font-family: monospace; font-size: 11px; }
 .artifact-card { overflow: hidden; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); }
 .artifact-preview { display: grid; overflow: hidden; height: 145px; border-bottom: 1px solid var(--line); background: var(--canvas); place-items: center; }
 .artifact-preview img { width: 100%; height: 100%; object-fit: contain; }

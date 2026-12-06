@@ -1,0 +1,184 @@
+{
+  "id": "exp_a40b97ab6a53c08708096aa8",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796448044.5172608,
+  "timeout": 26892.728396177292,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "xpinch_dt_probe.py",
+    "args": [
+      "--dt-fs",
+      "1"
+    ],
+    "inputs": {
+      "xpinch_dt_probe.py": "07132dc133aabe7770d9287136f30e9b2c5186172bde1aa6402eb6d09a5c0543"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "pilot_result.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 40000000,
+    "temporary_bytes": 80000000,
+    "archive_bytes": 60000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_45023e1add00ea9f485e7880",
+  "research_direction": "xpinch_dt_control",
+  "measurements": {
+    "actual_end_ns": [
+      "pilot_result.json",
+      "actual_end_ns"
+    ],
+    "completed": [
+      "pilot_result.json",
+      "checks.completed"
+    ],
+    "evolve_seconds": [
+      "pilot_result.json",
+      "evolve_seconds"
+    ]
+  },
+  "pid": 550576,
+  "worker_identity": {
+    "pid": 550576,
+    "starttime": "34851751",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_a40b97ab6a53c08708096aa8"
+    ],
+    "launched_at": "2026-12-05T05:20:44.810169+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796448044.8102713,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 1e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (3,3,3)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 1\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (2,2,2)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 8.131 ... 8.131 ... 8.131\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nPhysicalParticleContainer::PushP()                                      1200      1.338      1.338      1.338  16.46%\nPhysicalParticleContainer::Evolve::GatherAndPush                        5990     0.8554     0.8554     0.8554  10.52%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition               5990     0.4975     0.4975     0.4975   6.12%\nRedistribute_partition                                                   603     0.3138     0.3138     0.3138   3.86%\nFilter::ApplyStencil(MultiFab)                                           603     0.2435     0.2435     0.2435   2.99%\nWarpXParticleContainer::ApplyBoundaryConditions()                        600     0.1642     0.1642     0.1642   2.02%\nMultiReducedDiags::ComputeDiags()                                        201     0.1113     0.1113     0.1113   1.37%\nWarpXOpenPMDPlot::SeriesFlush()()                                         14    0.08202    0.08202    0.08202   1.01%\nWarpX::EvolveB()                                                         400    0.06904    0.06904    0.06904   0.85%\nPhysicalParticleContainer::Evolve()                                      600    0.06437    0.06437    0.06437   0.79%\nWarpXParticleContainer::DepositCurrent::Accumulate                      5990     0.0561     0.0561     0.0561   0.69%\nFillBoundary_nowait()                                                   4239    0.04596    0.04596    0.04596   0.57%\nPhysicalParticleContainer::AddPlasma()                                     3    0.04018    0.04018    0.04018   0.49%\nParticleContainer::Redistribute_impl()                                   603    0.03619    0.03619    0.03619   0.45%\nWarpX::SyncCurrent()                                                     200    0.03396    0.03396    0.03396   0.42%\nWarpX::Evolve::step                                                      200    0.02469    0.02469    0.02469   0.30%\nFabArray::setVal()                                                       639     0.0222     0.0222     0.0222   0.27%\nWarpX::EvolveE()                                                         200    0.02185    0.02185    0.02185   0.27%\nWarpX::InitData()                                                          1    0.00885    0.00885    0.00885   0.11%\nDiagnostics::FilterComputePackFlush()                                    404    0.00481    0.00481    0.00481   0.06%\nWarpX::OneStep_nosub()                                                   200   0.003997   0.003997   0.003997   0.05%\nWarpXOpenPMDPlot::WriteOpenPMDFields()                                     4   0.002167   0.002167   0.002167   0.03%\nWarpXOpenPMDPlot::DumpToFile()                                             6   0.001731   0.001731   0.001731   0.02%\nMultiFab::Copy()                                                        3036  0.0009432  0.0009432  0.0009432   0.01%\nWarpXOpenPMDPlot::WriteOpenPMDParticles()                                  4  0.0009051  0.0009051  0.0009051   0.01%\nFlushFormatOpenPMD::WriteToFile()                                          4  0.0007606  0.0007606  0.0007606   0.01%\nFillBoundary_nowait(Vector)                                              812   0.000727   0.000727   0.000727   0.01%\nablastr::utils::communication::SumBoundary                               600  0.0006354  0.0006354  0.0006354   0.01%\nFabArray<FAB>::SumBoundary()                                             600  0.0005905  0.0005905  0.0005905   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                      600  0.0005533  0.0005533  0.0005533   0.01%\nWarpX::OneStep()                                                         200  0.0004048  0.0004048  0.0004048   0.00%\nWarpX::Evolve()                                                            1  0.0001214  0.0001214  0.0001214   0.00%\nPhysicalParticleContainer::AddParticles()                                  3  5.639e-06  5.639e-06  5.639e-06   0.00%\nREG::WarpX::Evolve()                                                       1  1.784e-06  1.784e-06  1.784e-06   0.00%\nOther                                                                  22700    0.05531    0.05531    0.05531   0.68%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1      3.992      3.992      3.992  49.10%\nWarpX::Evolve()                                                            1      3.992      3.992      3.992  49.10%\nWarpX::Evolve::step                                                      200      3.987      3.987      3.987  49.03%\nWarpX::OneStep()                                                         200      1.912      1.912      1.912  23.52%\nWarpX::OneStep_nosub()                                                   200      1.912      1.912      1.912  23.51%\nPhysicalParticleContainer::Evolve()                                      600      1.473      1.473      1.473  18.12%\nPhysicalParticleContainer::PushP()                                      1200      1.338      1.338      1.338  16.46%\nPhysicalParticleContainer::Evolve::GatherAndPush                        5990     0.8554     0.8554     0.8554  10.52%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition               5990     0.4975     0.4975     0.4975   6.12%\nParticleContainer::Redistribute_impl()                                   603     0.3747     0.3747     0.3747   4.61%\nWarpX::SyncCurrent()                                                     200     0.3212     0.3212     0.3212   3.95%\nRedistribute_partition                                                   603     0.3138     0.3138     0.3138   3.86%\nFilter::ApplyStencil(MultiFab)                                           603     0.2435     0.2435     0.2435   2.99%\nWarpXParticleContainer::ApplyBoundaryConditions()                        600     0.1642     0.1642     0.1642   2.02%\nMultiReducedDiags::ComputeDiags()                                        201     0.1113     0.1113     0.1113   1.37%\nWarpX::InitData()                                                          1     0.1104     0.1104     0.1104   1.36%\nDiagnostics::FilterComputePackFlush()                                    404     0.1093     0.1093     0.1093   1.34%\nFlushFormatOpenPMD::WriteToFile()                                          4     0.0912     0.0912     0.0912   1.12%\nWarpXOpenPMDPlot::SeriesFlush()()                                         14    0.08202    0.08202    0.08202   1.01%\nWarpXOpenPMDPlot::WriteOpenPMDParticles()                                  4    0.07401    0.07401    0.07401   0.91%\nWarpXOpenPMDPlot::DumpToFile()                                             6    0.07111    0.07111    0.07111   0.87%\nWarpX::EvolveB()                                                         400    0.06904    0.06904    0.06904   0.85%\nWarpXParticleContainer::DepositCurrent::Accumulate                      5990     0.0561     0.0561     0.0561   0.69%\nFillBoundary_nowait()                                                   4239    0.04832    0.04832    0.04832   0.59%\nPhysicalParticleContainer::AddParticles()                                  3    0.04019    0.04019    0.04019   0.49%\nPhysicalParticleContainer::AddPlasma()                                     3    0.04018    0.04018    0.04018   0.49%\nablastr::utils::communication::SumBoundary                               600     0.0356     0.0356     0.0356   0.44%\nFabArray<FAB>::SumBoundary()                                             600    0.03496    0.03496    0.03496   0.43%\nFabArray<FAB>::SumBoundary_nowait()                                      600    0.03419    0.03419    0.03419   0.42%\nFabArray::setVal()                                                       639     0.0222     0.0222     0.0222   0.27%\nWarpX::EvolveE()                                                         200    0.02185    0.02185    0.02185   0.27%\nWarpXOpenPMDPlot::WriteOpenPMDFields()                                     4    0.01487    0.01487    0.01487   0.18%\nMultiFab::Copy()                                                        3036    0.01074    0.01074    0.01074   0.13%\nFillBoundary_nowait(Vector)                                              812   0.009959   0.009959   0.009959   0.12%\nOther                                                                  22700    0.07724    0.07724    0.07724   0.95%\n---------------------------------------------------------------------------------------------------------------------\n\n\n\nBEGIN REGION WarpX::Evolve()\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nPhysicalParticleContainer::PushP()                                      1200      1.338      1.338      1.338  16.46%\nPhysicalParticleContainer::Evolve::GatherAndPush                        5990     0.8554     0.8554     0.8554  10.52%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition               5990     0.4975     0.4975     0.4975   6.12%\nRedistribute_partition                                                   600     0.3094     0.3094     0.3094   3.80%\nFilter::ApplyStencil(MultiFab)                                           602     0.2429     0.2429     0.2429   2.99%\nWarpXParticleContainer::ApplyBoundaryConditions()                        600     0.1642     0.1642     0.1642   2.02%\nMultiReducedDiags::ComputeDiags()                                        200     0.1106     0.1106     0.1106   1.36%\nWarpX::EvolveB()                                                         400    0.06904    0.06904    0.06904   0.85%\nPhysicalParticleContainer::Evolve()                                      600    0.06437    0.06437    0.06437   0.79%\nWarpXParticleContainer::DepositCurrent::Accumulate                      5990     0.0561     0.0561     0.0561   0.69%\nFillBoundary_nowait()                                                   4227     0.0459     0.0459     0.0459   0.56%\nWarpXOpenPMDPlot::SeriesFlush()()                                          7    0.04125    0.04125    0.04125   0.51%\nParticleContainer::Redistribute_impl()                                   600    0.03591    0.03591    0.03591   0.44%\nWarpX::SyncCurrent()                                                     200    0.03396    0.03396    0.03396   0.42%\nWarpX::Evolve::step                                                      200    0.02469    0.02469    0.02469   0.30%\nWarpX::EvolveE()                                                         200    0.02185    0.02185    0.02185   0.27%\nFabArray::setVal()                                                       613     0.0172     0.0172     0.0172   0.21%\nDiagnostics::FilterComputePackFlush()                                    402   0.004045   0.004045   0.004045   0.05%\nWarpX::OneStep_nosub()                                                   200   0.003997   0.003997   0.003997   0.05%\nMultiFab::Copy()                                                        3024  0.0009405  0.0009405  0.0009405   0.01%\nWarpXOpenPMDPlot::DumpToFile()                                             3  0.0008507  0.0008507  0.0008507   0.01%\nFillBoundary_nowait(Vector)                                              808  0.0007239  0.0007239  0.0007239   0.01%\nablastr::utils::communication::SumBoundary                               600  0.0006354  0.0006354  0.0006354   0.01%\nFabArray<FAB>::SumBoundary()                                             600  0.0005905  0.0005905  0.0005905   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                      600  0.0005533  0.0005533  0.0005533   0.01%\nWarpXOpenPMDPlot::WriteOpenPMDParticles()                                  2  0.0004977  0.0004977  0.0004977   0.01%\nWarpX::OneStep()                                                         200  0.0004048  0.0004048  0.0004048   0.00%\nFlushFormatOpenPMD::WriteToFile()                                          2  0.0002953  0.0002953  0.0002953   0.00%\nWarpX::Evolve()                                                            1  0.0001214  0.0001214  0.0001214   0.00%\nREG::WarpX::Evolve()                                                       1  1.784e-06  1.784e-06  1.784e-06   0.00%\nOther                                                                  22475    0.05051    0.05051    0.05051   0.62%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1      3.992      3.992      3.992  49.10%\nWarpX::Evolve()                                                            1      3.992      3.992      3.992  49.10%\nWarpX::Evolve::step                                                      200      3.987      3.987      3.987  49.03%\nWarpX::OneStep()                                                         200      1.912      1.912      1.912  23.52%\nWarpX::OneStep_nosub()                                                   200      1.912      1.912      1.912  23.51%\nPhysicalParticleContainer::Evolve()                                      600      1.473      1.473      1.473  18.12%\nPhysicalParticleContainer::PushP()                                      1200      1.338      1.338      1.338  16.46%\nPhysicalParticleContainer::Evolve::GatherAndPush                        5990     0.8554     0.8554     0.8554  10.52%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition               5990     0.4975     0.4975     0.4975   6.12%\nParticleContainer::Redistribute_impl()                                   600     0.3699     0.3699     0.3699   4.55%\nWarpX::SyncCurrent()                                                     200     0.3212     0.3212     0.3212   3.95%\nRedistribute_partition                                                   600     0.3094     0.3094     0.3094   3.80%\nFilter::ApplyStencil(MultiFab)                                           602     0.2429     0.2429     0.2429   2.99%\nWarpXParticleContainer::ApplyBoundaryConditions()                        600     0.1642     0.1642     0.1642   2.02%\nMultiReducedDiags::ComputeDiags()                                        200     0.1106     0.1106     0.1106   1.36%\nWarpX::EvolveB()                                                         400    0.06904    0.06904    0.06904   0.85%\nDiagnostics::FilterComputePackFlush()                                    402    0.05801    0.05801    0.05801   0.71%\nWarpXParticleContainer::DepositCurrent::Accumulate                      5990     0.0561     0.0561     0.0561   0.69%\nFillBoundary_nowait()                                                   4227    0.04823    0.04823    0.04823   0.59%\nFlushFormatOpenPMD::WriteToFile()                                          2    0.04589    0.04589    0.04589   0.56%\nWarpXOpenPMDPlot::SeriesFlush()()                                          7    0.04125    0.04125    0.04125   0.51%\nWarpXOpenPMDPlot::WriteOpenPMDParticles()                                  2    0.03807    0.03807    0.03807   0.47%\nWarpXOpenPMDPlot::DumpToFile()                                             3    0.03654    0.03654    0.03654   0.45%\nablastr::utils::communication::SumBoundary                               600     0.0356     0.0356     0.0356   0.44%\nFabArray<FAB>::SumBoundary()                                             600    0.03496    0.03496    0.03496   0.43%\nFabArray<FAB>::SumBoundary_nowait()                                      600    0.03419    0.03419    0.03419   0.42%\nWarpX::EvolveE()                                                         200    0.02185    0.02185    0.02185   0.27%\nFabArray::setVal()                                                       613     0.0172     0.0172     0.0172   0.21%\nMultiFab::Copy()                                                        3024    0.01074    0.01074    0.01074   0.13%\nFillBoundary_nowait(Vector)                                              808   0.009871   0.009871   0.009871   0.12%\nOther                                                                  22475    0.07659    0.07659    0.07659   0.94%\n---------------------------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n-----------------------------------------------------------\nName                             Nalloc    AvgMem    MaxMem\n-----------------------------------------------------------\nThe_Pinned_Arena::Initialize()        1     1   B  8192 KiB\nParticleContainer::addParticles    1920    49 KiB  5520 KiB\nUnprofiled                          126    14 KiB    14 KiB\nWarpX::InitData()                    12  1532   B  1536   B\n-----------------------------------------------------------\n\nCpu Memory Usage:\n--------------------------------------------------------------------\nName                                      Nalloc    AvgMem    MaxMem\n--------------------------------------------------------------------\nWarpX::InitData()                             48    21 MiB    21 MiB\nPhysicalParticleContainer::AddPlasma()       960    16 MiB    16 MiB\nDiagnostics::FilterComputePackFlush()         66   819 KiB  3431 KiB\nParticleContainer::BuildRedistributeMask       9  2292 KiB  2331 KiB\nPhysicalParticleContainer::Evolve()           36  1633 KiB  1659 KiB\nWarpX::SyncCurrent()                        1800    36 KiB  1170 KiB\nFillBoundary_nowait()                       2400  1193   B   325 KiB\nFilter::ApplyStencil(MultiFab)              6033  4940   B   293 KiB\n--------------------------------------------------------------------\n\nAMReX (26.07) finalized",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 76609423,
+    "retained_workspace_bytes": 76603534,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 8.404076252016239,
+    "workspace_bytes": 76603534,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "pilot_raw.tar.gz": {
+      "sha256": "695ca7f615c82aa6696b22cd75b9209ca5a8a23fd571a283997ac510fa8928be",
+      "bytes": 24014983
+    },
+    "pilot_result.json": {
+      "sha256": "04a123a78e11e95a1b5275d839946801e41b5a0f02695d7ad926cfade996793a",
+      "bytes": 2957
+    },
+    "raw/fields/fields/openpmd_000000.h5": {
+      "sha256": "fb3f88c0b9f441f2f3fb302590453f6d074df91628a1d206ef4f6ef419edf97d",
+      "bytes": 7260438
+    },
+    "raw/fields/fields/openpmd_000200.h5": {
+      "sha256": "f44676faf605603e2db594f0be59ef92ee5af3ceba29a0d6ba160b8714d12ddf",
+      "bytes": 7260438
+    },
+    "raw/fields/fields/paraview.pmd": {
+      "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+      "bytes": 16
+    },
+    "raw/particles/particles/openpmd_000000.h5": {
+      "sha256": "ef8c7cc45d6a6a8cb5b9088b06a5321f8d19ca3341df3d68666d36010f107618",
+      "bytes": 18947567
+    },
+    "raw/particles/particles/openpmd_000200.h5": {
+      "sha256": "03bfc1cd576801051fed85e2276fe16f815f9519fa964341bb05f6d0646ed26c",
+      "bytes": 18947567
+    },
+    "raw/particles/particles/paraview.pmd": {
+      "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+      "bytes": 16
+    },
+    "raw/reduced/field_energy.txt": {
+      "sha256": "1e6da63935c9dffeae0696cc7bed9c0907dcb1bcc5e2d42f7778559f7023455b",
+      "bytes": 17643
+    },
+    "raw/reduced/number.txt": {
+      "sha256": "16f50eec8e256e7c0528672b74ac41d2e0093c293e018d6762e404b1015c6c9e",
+      "bytes": 38897
+    },
+    "raw/reduced/particle_energy.txt": {
+      "sha256": "efe51f28901e63d646951e6d7b83b657abdf3c9535d72a0f5029a89bff2911d1",
+      "bytes": 38837
+    },
+    "raw/reduced/poynting.txt": {
+      "sha256": "9beec86e6489bc007ed0d792586186fb647f23d838f285e7686608dcb19f61ed",
+      "bytes": 55950
+    },
+    "requested_inputs": {
+      "sha256": "92cffbb06e56ad0fd113439de99d0777ddad1a0637f0122891ef9940233b8f20",
+      "bytes": 4455
+    },
+    "used_inputs": {
+      "sha256": "7bbc601d0d67122af880b5341e9a345cfa075d94bdebabd83ac3d923c2709843",
+      "bytes": 7881
+    },
+    "xpinch_dt_probe.py": {
+      "sha256": "07132dc133aabe7770d9287136f30e9b2c5186172bde1aa6402eb6d09a5c0543",
+      "bytes": 5889
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "pilot_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796448053.359996
+}

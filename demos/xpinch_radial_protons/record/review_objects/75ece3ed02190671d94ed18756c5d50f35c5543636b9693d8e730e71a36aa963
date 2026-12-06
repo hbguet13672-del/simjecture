@@ -1,0 +1,993 @@
+{
+  "id": "method_a04321536eb0a252b7f75860",
+  "status": "resolved",
+  "created_at": 1796455397.1434042,
+  "binding": {
+    "source": "xpinch_repaired.py",
+    "inputs": {
+      "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "sources": {
+    "xpinch_repaired.py": "\"\"\"Frozen 3-D throughput prototype; exploratory, never physical qualification.\nPlan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.\n\"\"\"\nimport os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\nos.environ['OMP_NUM_THREADS']='4'\nimport json, time, math, tarfile, traceback, argparse\np=argparse.ArgumentParser();p.add_argument(\"--dt-fs\",type=float,required=True);p.add_argument(\"--steps\",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()\ndt_requested=args.dt_fs*1e-15; nsteps=args.steps\nassert nsteps>0\nfrom pathlib import Path\nimport numpy as np\nstart=time.monotonic()\nr={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}\ntry:\n from pywarpx import picmi, callbacks, particle_containers, fields\n c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6\n ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.\n vd=-I/(e*ne*math.pi*a*a)\n # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).\n grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)\n solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')\n sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)\n species=[]\n for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:\n  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.\n  uz=drift/math.sqrt(1-(drift/c)**2)\n  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)\n  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)\n  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)\n rr='(x*x+y*y+1.e-40)'\n bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\n sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\n sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\n sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/particles',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='field_energy',diag_type='FieldEnergy',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='particle_energy',diag_type='ParticleEnergy',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='poynting',diag_type='FieldPoyntingFlux',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='number',diag_type='ParticleNumber',period=1,path='raw/reduced/'))\n sim.write_input_file(file_name='requested_inputs')\n init0=time.monotonic(); sim.initialize_inputs(); sim.initialize_warpx(); init1=time.monotonic()\n exec(Path('repaired_hooks.py').read_text(),globals())\n sim.step(nsteps); end=time.monotonic()\n finalize_diagnostics()\n # Completion inferred from realized reduced diagnostic rows, not only requested steps.\n fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt')); pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'))\n steps=int(fe[-1,0]); physical=float(fe[-1,1]); finite=bool(np.isfinite(fe).all() and np.isfinite(pe).all())\n wp=math.sqrt(ne*e*e/(eps*me)); ld=math.sqrt(eps*Te*e/(ne*e*e)); skin=c/wp\n bm=mu*I/(2*math.pi*a)*(1-math.exp(-1)); wce=e*bm/me\n r.update({'backend':{'omp_num_threads':os.environ['OMP_NUM_THREADS'],'geometry':'3D Cartesian','scheme':'explicit Yee'},'initialization_seconds':init1-init0,'stepping_seconds':end-init1,'evolve_seconds':end-init0,'actual_steps':steps,'actual_end_ns':physical*1e9,'realized_dt_s':float(fe[-1,1]-fe[-2,1]),'steps_per_second':steps/(end-init1),'assumptions':{'Te_eV':Te,'Ti_eV':Ti,'ne_m3':ne,'a_m':a,'current_A':I,'drift_m_s':vd,'boundary_model':'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted','initial_state':'neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted'},'scales':{'dx_m':dx,'cfl':c*dt*math.sqrt(3)/dx,'omega_pe_dt':wp*dt,'debye_m':ld,'debye_over_dx':ld/dx,'skin_m':skin,'skin_over_dx':skin/dx,'B_at_a_T':bm,'omega_ce_dt_at_a':wce*dt,'thermal_electron_gyroradius_at_a_m':math.sqrt(2*Te*e/me)/wce},'raw_files':{str(p):p.stat().st_size for p in Path('raw').rglob('*') if p.is_file()}})\n r.update(diagnostic_summary)\n r['requested_steps']=nsteps\n r['reduced_headers']={p.name:p.read_text().splitlines()[0] for p in Path('raw/reduced').glob('*.txt')}\n r['checks'].update(completed=bool(steps==nsteps and finite),finite_reduced=finite)\n with tarfile.open('pilot_raw.tar.gz','w:gz') as tf: tf.add('raw')\n r['output_archive_bytes']=Path('pilot_raw.tar.gz').stat().st_size\nexcept Exception as exc:\n r['error']=str(exc); r['traceback']=traceback.format_exc(); r['wall_seconds']=time.monotonic()-start\n Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\\n')\n raise\nr['wall_seconds']=time.monotonic()-start\nPath('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\\n')\n",
+    "repaired_hooks.py": "# User-space diagnostics only: unmodified registered WarpX solver and initial state.\nfrom scipy.ndimage import map_coordinates\nlo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells\nnames=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]\npcs=[particle_containers.ParticleContainerWrapper(n) for n in names]\nfaces=['xlo','ylo','zlo','xhi','yhi','zhi']\nabsorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)\nledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.\n# Explicit initial sum: reduced diagnostic starts after step one.\ndef read_pc(pc):\n arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]\n ids=np.concatenate(pc.get_particle_idcpu_arrays(0))\n return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]\ndef kinetic(u,m):\n u2=np.sum(u*u,axis=1)/c**2\n return m*c*c*u2/(np.sqrt(1+u2)+1.)\ndef electric():\n return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]\ndef gather(E,x):\n out=[]\n for a0 in E:\n  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.\n  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)\n  coord=((x-lo)/spacing-offset).T\n  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))\n return np.stack(out,axis=1)\nfor pc,m in zip(pcs,masses):\n ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))\nhids,hx,hu,hw=read_pc(pcs[1])\n# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.\n# Simple random sampling without replacement within strata; record HT inclusion weights.\nradii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb\npriority=hids.astype(np.uint64)^np.uint64(271828)\nwith np.errstate(over='ignore'):\n priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)\nselected=[];inclusion={};stratum_rows=[]\nfor st in np.unique(strata):\n inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())\n for j in ii:inclusion[int(hids[j])]=k/n\n stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})\nselected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])\nsample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}\nsample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)\nPath('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))\nfor ident,x,u,w in zip(hids,hx,hu,hw):\n if ident in chosen:\n  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}\nfor component in ['Ex','Ey','Ez','Bx','By','Bz']:\n a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n # trapezoidal integration of nodal axes, cell integral on cell-centered axes.\n weights=np.ones(a0.shape)\n for axis in range(3):\n  if a0.shape[axis]==cells[axis]+1:\n   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5\n initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))\ninitial_energy+=initial_particle_energy\n\ndef before():\n global saved,Eold,diag_time\n t0=time.monotonic()\n ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)\n saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}\n Eold=electric();diag_time+=time.monotonic()-t0\n\ndef scrape():\n global diag_time\n t0=time.monotonic(); Enew=None\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc)\n  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)\n  if np.any(outside):\n   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]\n   # Unique face assignment at corners: first violated dimension, then its side.\n   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])\n   for f in range(6):\n    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))\n  if isp!=1: continue\n  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]\n  if len(ids1)==0:continue\n  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()\n  # Unwrap a possible periodic crossing before midpoint work integration.\n  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])\n  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])\n  # Independent field integral. No kinetic increment enters the work estimate.\n  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))\n  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)\n  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius\n  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius\n  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)\n  kval=kinetic(u1,m)\n  for j,i in enumerate(ids1):\n   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1\n diag_time+=time.monotonic()-t0\ncallbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)\n\ndef finalize_diagnostics():\n global diagnostic_summary\n fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))\n flux=float(np.sum(pf[-1,8:14]))\n total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy\n records=[]\n for ident,d in ledger.items():\n  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)\n  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))\n Path('particle_work.json').write_text(json.dumps(records,indent=2))\n diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}\n Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))\n\n# All raw fields used below are taken from the self-consistent solver.\nhistory=[]\nboundary_step=0\ndef sample_boundary():\n global boundary_step\n boundary_step+=1\n if boundary_step%100: return\n row={'step':boundary_step}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n  row[component+'_max_abs']=float(np.max(np.abs(arr)))\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)\n  charge=[-e,e,6*e][isp]\n  row[names[isp]+'_number']=float(w.sum())\n  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))\n  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.\n history.append(row)\n Path('boundary_history.json').write_text(json.dumps(history))\ncallbacks.installafterstep(sample_boundary)\n"
+  },
+  "source_references": {
+    "xpinch_repaired.py": {
+      "path": "review_objects/86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "sha256": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "bytes": 6445,
+      "read_only": true,
+      "included_inline": true
+    },
+    "repaired_hooks.py": {
+      "path": "review_objects/6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52",
+      "sha256": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52",
+      "bytes": 9267,
+      "read_only": true,
+      "included_inline": true
+    }
+  },
+  "remote_inputs": {},
+  "solver_development": {
+    "policy": {
+      "allowed": true,
+      "source": "operator_launch_setting",
+      "preserve_reference": true,
+      "qualification": "source_bound_methods_review"
+    },
+    "registration": null
+  },
+  "scope": "instrument",
+  "model": "\u672a\u4fee\u6539WarpX\u663e\u5f0fYee Maxwell\u53caCH2\u7535\u5b50\u79bb\u5b50PIC\uff1b\u56fa\u5b9a\u54c8\u5e0c\u5206\u5c42\u62bd\u6837\u548c\u72ec\u7acbq\u222bE\u00b7vdt\u3002\u5173\u8054\u5df2revise\u610f\u89c1b203969822f74e6bb8aec9460f8261d6\u3002",
+  "geometry": "32x32x80\u4e09\u7ef4\u7b1b\u5361\u5c141x1x2.5mm\uff0c\u8f74\u5411\u5468\u671f\uff0c\u6a2a\u5411Silver-Mueller\u573a\u5438\u6536\u4e0e\u7c92\u5b50\u5438\u6536\uff1b\u6761\u4ef6Gaussian CH2\u67f1\u53ca260kA\u521d\u59cbB\u3002\u672a\u5efa\u7acb\u771f\u5b9e\u7535\u6781\u6216\u8fd4\u56de\u7535\u6d41\u6620\u5c04\u3002",
+  "observable": "\u8bf7\u6c42\u4ec5\u5ba1\u67e5\u5b9e\u96454ps\u52a0\u8f7d\u8bca\u65ad\u7684\u53ef\u68c0\u67e5\u8303\u56f4\u4e0e\u963b\u65ad\uff1aWr/Wphi/Wz\u548c\u0394K\u3001\u5b8c\u6574\u573a\u7c92\u5b50\u8fb9\u754c\u8d26\u672c\u3001\u9010\u9762\u901a\u91cf\u3001\u521d\u6001\u5e26\u6743\u8986\u76d6\uff1b\u4e0d\u8bf7\u6c42MeV\u673a\u5236\u5f52\u56e0\u6216\u5b9e\u9a8c\u590d\u73b0\u8d44\u683c\u3002",
+  "validation": "exp_f96f105d9f0eed20b0f5f3ad\u5b8c\u62102000\u6b65\uff0c\u5b9e\u9645\u7ec8\u65f60.0040000000000002004ns\uff1bexp_d244b2792f93dab621fd1306\u72ec\u7acb\u811a\u672c\u590d\u8bfb\u540c\u4e00\u8f68\u8ff9\uff0c\u975e\u72ec\u7acb\u7269\u7406\u91cd\u590d\u3002\u5b8c\u6574\u6b8b\u5dee\u22120.564737161868397J\u4e3a\u6c22\u589e\u80fd5.74169159\u500d\uff1b\u5e26\u6743L1\u7535\u529f\u8bef\u5dee0.0107863\u3002\u7eaf\u573a\u5f00\u653e\u6b8b\u5dee\u22120.627497060J\u3001\u5468\u671f0.000169619J\uff0c\u7981\u6b62\u6263\u9664\u7eaf\u573a\u6b8b\u5dee\u3002\u5b8c\u6574\u5ba1\u8ba1\u89c1REPAIR_DECISION.md\u53caloaded_ledger_audit.json\u3002",
+  "rationale": "\u5b8c\u6210director_273888e8f0ec162f67f5d103\u8981\u6c42\u7684\u9650\u5b9a\u8303\u56f4\u72ec\u7acb\u5ba1\u67e5\u3002\u539f4200\u79d2\u4e0e1200\u79d2\u5b50\u5468\u671f\u5df2\u6838\u9500\u4e8ewindow_budget.json\uff0c\u672a\u91cd\u542f\u3002\u76f8\u540c\u52a0\u8f7d\u6e90\u7801/runtime\u5df2\u6709\u5b9e\u9645\u9a8c\u8bc1\u56de\u6267\uff1b\u4e0d\u4e3a\u5ba1\u67e5\u91cd\u65b0\u8fd0\u884c\u3002\u5b9e\u6d4b\u5b8c\u6574\u957f\u7a97\u5468\u671f21170\u79d2\u8d85\u5f53\u65f619631\u79d2\u8ba1\u7b97\u4f59\u91cf\uff0c\u4e14\u6b8b\u5dee\u963b\u65ad\u5f52\u56e0\uff0c\u8f6c\u5411\u53ef\u8d1f\u62c5\u6e90\u5e72\u9884\u3002\u540e\u7ee7\u5b9e\u9a8c\u5f15\u7528b203969822f74e6bb8aec9460f8261d6\uff0c\u4fdd\u7559\u5b8c\u6574Maxwell\u53cd\u9988\u4e0e\u5e72\u9884\u4f9b\u80fd\u8d26\u672c\u3002",
+  "evidence": [
+    {
+      "record": {
+        "id": "exp_f96f105d9f0eed20b0f5f3ad",
+        "status": "succeeded",
+        "operator_guidance_ids": [],
+        "created_at": 1796454719.6078882,
+        "timeout": 20217.619285345078,
+        "requested_timeout": 300,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "xpinch_repaired.py",
+          "args": [
+            "--dt-fs",
+            "2",
+            "--steps",
+            "2000"
+          ],
+          "inputs": {
+            "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+            "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+          },
+          "capability": "warpx-cpu-26.07",
+          "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+        },
+        "outputs": [
+          "diagnostic_result.json",
+          "diagnostic_repair_summary.json",
+          "sample_coverage.json",
+          "particle_work.json",
+          "boundary_history.json",
+          "pilot_raw.tar.gz",
+          "requested_inputs",
+          "used_inputs"
+        ],
+        "commitment": null,
+        "key": null,
+        "storage_forecast": {
+          "raw_bytes": 65000000,
+          "temporary_bytes": 65000000,
+          "archive_bytes": 30000000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": null,
+        "plan": "note_591eaffee4504875ba412823",
+        "research_direction": "xpinch_field_ledger",
+        "pid": 567701,
+        "worker_identity": {
+          "pid": 567701,
+          "starttime": "35519260",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_f96f105d9f0eed20b0f5f3ad"
+          ],
+          "launched_at": "2026-12-05T07:11:59.918395+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796454719.9185143,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "::EvolveE()                                                        2000     0.2305     0.2305     0.2305   0.26%\nFabArray::setVal()                                                      6013     0.1718     0.1718     0.1718   0.20%\nParticleContainer::Redistribute_impl()                                  6000     0.1456     0.1456     0.1456   0.17%\namrex::Copy()                                                          30024    0.09895    0.09895    0.09895   0.11%\nWarpX::SyncCurrent()                                                    2000    0.05051    0.05051    0.05051   0.06%\nWarpX::OneStep_nosub()                                                  2000    0.04236    0.04236    0.04236   0.05%\nParticleCopyPlan::build                                                 6000    0.02154    0.02154    0.02154   0.02%\nFillBoundary_nowait(Vector)                                             8008    0.01224    0.01224    0.01224   0.01%\nMultiFab::Copy()                                                       30024    0.01128    0.01128    0.01128   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                     6000   0.004644   0.004644   0.004644   0.01%\nablastr::utils::communication::SumBoundary                              6000   0.004291   0.004291   0.004291   0.00%\nWarpX::OneStep()                                                        2000   0.004288   0.004288   0.004288   0.00%\nFabArray<FAB>::SumBoundary()                                            6000   0.004038   0.004038   0.004038   0.00%\nWarpX::Evolve()                                                            1   0.001195   0.001195   0.001195   0.00%\nREG::WarpX::Evolve()                                                       1  2.123e-05  2.123e-05  2.123e-05   0.00%\nOther                                                                 190281     0.4672     0.4672     0.4672   0.53%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1      83.15      83.15      83.15  94.39%\nWarpX::Evolve()                                                            1      83.15      83.15      83.15  94.39%\nWarpX::Evolve::step                                                     2000      83.15      83.15      83.15  94.39%\nwarpx_py_particlescraper                                                2000      35.88      35.88      35.88  40.74%\nWarpX::OneStep()                                                        2000      16.91      16.91      16.91  19.20%\nWarpX::OneStep_nosub()                                                  2000      16.91      16.91      16.91  19.19%\nPhysicalParticleContainer::Evolve()                                     6000      13.31      13.31      13.31  15.11%\nwarpx_py_beforestep                                                     2000      12.86      12.86      12.86  14.60%\nPhysicalParticleContainer::PushP()                                     12000      12.07      12.07      12.07  13.70%\nPhysicalParticleContainer::Evolve::GatherAndPush                       60861      7.631      7.631      7.631   8.66%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition              60861      4.414      4.414      4.414   5.01%\nWarpX::SyncCurrent()                                                    2000      2.365      2.365      2.365   2.68%\nFilter::ApplyStencil(MultiFab)                                          6002      1.938      1.938      1.938   2.20%\nParticleContainer::Redistribute_impl()                                  6000      1.777      1.777      1.777   2.02%\nWarpXParticleContainer::ApplyBoundaryConditions()                       6000      1.487      1.487      1.487   1.69%\nRedistribute_partition                                                  6000      1.323      1.323      1.323   1.50%\nMultiReducedDiags::ComputeDiags()                                       2000      1.105      1.105      1.105   1.25%\nWarpX::EvolveB()                                                        4000     0.7042     0.7042     0.7042   0.80%\nWarpXParticleContainer::DepositCurrent::Accumulate                     60861     0.5976     0.5976     0.5976   0.68%\nFillBoundary_nowait()                                                  42027     0.5194     0.5194     0.5194   0.59%\nwarpx_py_afterstep                                                      2000     0.4104     0.4104     0.4104   0.47%\nablastr::utils::communication::SumBoundary                              6000     0.2802     0.2802     0.2802   0.32%\nFabArray<FAB>::SumBoundary()                                            6000     0.2759     0.2759     0.2759   0.31%\nFabArray<FAB>::SumBoundary_nowait()                                     6000     0.2701     0.2701     0.2701   0.31%\nWarpX::EvolveE()                                                        2000     0.2305     0.2305     0.2305   0.26%\nFillBoundary_nowait(Vector)                                             8008     0.1977     0.1977     0.1977   0.22%\nFabArray::setVal()                                                      6013     0.1718     0.1718     0.1718   0.20%\nMultiFab::Copy()                                                       30024     0.1102     0.1102     0.1102   0.13%\nParticleCopyPlan::build                                                 6000     0.1052     0.1052     0.1052   0.12%\namrex::Copy()                                                          30024    0.09895    0.09895    0.09895   0.11%\nOther                                                                 190281     0.8019     0.8019     0.8019   0.91%\n---------------------------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n------------------------------------------------------------------------------\nName                             Nalloc  Nfree    AvgMem    MaxMem  CurrentMem\n------------------------------------------------------------------------------\nThe_Pinned_Arena::Initialize()        1      1     0   B  8192 KiB       0   B\nParticleContainer::addParticles    1920   1920  5413   B  5520 KiB       0   B\nUnprofiled                          126     68    14 KiB    14 KiB      14 KiB\nWarpX::InitData()                    12      6  1535   B  1536   B    1536   B\n------------------------------------------------------------------------------\n\nCpu Memory Usage:\n---------------------------------------------------------------------------------------\nName                                      Nalloc  Nfree    AvgMem    MaxMem  CurrentMem\n---------------------------------------------------------------------------------------\nWarpX::InitData()                             48      0    21 MiB    21 MiB      21 MiB\nPhysicalParticleContainer::AddPlasma()       960      0    16 MiB    16 MiB      16 MiB\nDiagnostics::FilterComputePackFlush()         66     54   824 KiB  3431 KiB     825 KiB\nParticleContainer::BuildRedistributeMask       9      0  2318 KiB  2331 KiB    2331 KiB\nPhysicalParticleContainer::Evolve()           36      0  1650 KiB  1659 KiB    1659 KiB\nWarpX::SyncCurrent()                       18000  18000    27 KiB  1170 KiB       0   B\nFillBoundary_nowait()                      36000  36000  1282   B   487 KiB       0   B\nFilter::ApplyStencil(MultiFab)             60033  60033  3821   B   293 KiB       0   B\namrex::packBuffer                           1860   1860     2   B    17 KiB       0   B\n---------------------------------------------------------------------------------------\n\nAMReX (26.07) finalized",
+          "stderr": "<string>:5: UserWarning: ParticleContainerWrapper(\"electrons\") is deprecated. Use sim.particles.get(\"electrons\") instead.\n<string>:5: UserWarning: ParticleContainerWrapper(\"hydrogen\") is deprecated. Use sim.particles.get(\"hydrogen\") instead.\n<string>:5: UserWarning: ParticleContainerWrapper(\"carbon\") is deprecated. Use sim.particles.get(\"carbon\") instead.\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 72489825,
+          "retained_workspace_bytes": 72474113,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 2,
+          "wall_seconds": 88.46674135199282,
+          "workspace_bytes": 72474113,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          },
+          "stdout_excerpt": true,
+          "stdout_original_bytes": 21609
+        },
+        "artifacts": {
+          "boundary_history.json": {
+            "sha256": "f26bee77a75ab6d8bce069a053b2d5172414eeb89aebdf3ace3059a55abf9461",
+            "bytes": 11931
+          },
+          "diagnostic_repair_summary.json": {
+            "sha256": "809b7c928a7112e77174abd6f7694d512efa18e19c230919367c1ba820e7ac7a",
+            "bytes": 1836
+          },
+          "diagnostic_result.json": {
+            "sha256": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+            "bytes": 4876
+          },
+          "particle_work.json": {
+            "sha256": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+            "bytes": 282360
+          },
+          "pilot_raw.tar.gz": {
+            "sha256": "76eb82e6803614acdc0b20a0efe1219bdc7c3c3956f38e13f90951d141b2135a",
+            "bytes": 22407178
+          },
+          "raw/fields/fields/openpmd_000000.h5": {
+            "sha256": "fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+            "bytes": 7260438
+          },
+          "raw/fields/fields/openpmd_002000.h5": {
+            "sha256": "3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9",
+            "bytes": 7260438
+          },
+          "raw/fields/fields/paraview.pmd": {
+            "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+            "bytes": 16
+          },
+          "raw/particles/particles/openpmd_000000.h5": {
+            "sha256": "061de6b3617fc8e8235e570d300c315f5af283084e9d8f2a63b4b61d9850c520",
+            "bytes": 18947567
+          },
+          "raw/particles/particles/openpmd_002000.h5": {
+            "sha256": "2758abf9aab42eac9b3169f45334b86ff52e1b67b8d0753a518dc393b1dbfa86",
+            "bytes": 14753263
+          },
+          "raw/particles/particles/paraview.pmd": {
+            "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+            "bytes": 16
+          },
+          "raw/reduced/field_energy.txt": {
+            "sha256": "2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+            "bytes": 177044
+          },
+          "raw/reduced/number.txt": {
+            "sha256": "489258756349292f42b56fb656320f43369b5fa21147db3f7c261679e1d4e31d",
+            "bytes": 387298
+          },
+          "raw/reduced/particle_energy.txt": {
+            "sha256": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+            "bytes": 387238
+          },
+          "raw/reduced/poynting.txt": {
+            "sha256": "a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+            "bytes": 559551
+          },
+          "repaired_hooks.py": {
+            "sha256": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52",
+            "bytes": 9267
+          },
+          "requested_inputs": {
+            "sha256": "6c270a985f9b172de1eddb21b44e47ccbb5cbf8bbf9b5e7e2dbfa8876b1455be",
+            "bytes": 4424
+          },
+          "sample_coverage.json": {
+            "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+            "bytes": 5077
+          },
+          "used_inputs": {
+            "sha256": "9e663ec4d12c2134fe89840f7a91ba2cf96f1d841628daee5e83e78223e9ce3a",
+            "bytes": 7850
+          },
+          "xpinch_repaired.py": {
+            "sha256": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+            "bytes": 6445
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [
+          {
+            "path": "diagnostic_result.json",
+            "kind": "eligibility_annotation",
+            "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+          }
+        ],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796454808.551239,
+        "receipt_reference": {
+          "path": "experiments/exp_f96f105d9f0eed20b0f5f3ad.json",
+          "sha256": "4bc691dfadf375fef8f7c89e1e8a4940945797935c94602ba07680dca08dd622"
+        }
+      },
+      "documents": {
+        "diagnostic_result.json": "{\n  \"checks\": {\n    \"completed\": true,\n    \"scientific_evidence_eligible\": false,\n    \"finite_reduced\": true\n  },\n  \"advice_ref\": \"e8ec38379bcc4373a4429b4ac89670fb\",\n  \"prior_advice_ref\": \"0bf8df05de1b49d2b86a349c2618165f\",\n  \"plan_ref\": \"xpinch_field_ledger\",\n  \"backend\": {\n    \"omp_num_threads\": \"4\",\n    \"geometry\": \"3D Cartesian\",\n    \"scheme\": \"explicit Yee\"\n  },\n  \"initialization_seconds\": 0.184246234013699,\n  \"stepping_seconds\": 83.46331609698245,\n  \"evolve_seconds\": 83.64756233099615,\n  \"actual_steps\": 2000,\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"realized_dt_s\": 2.0000000000001934e-15,\n  \"steps_per_second\": 23.96262326404628,\n  \"assumptions\": {\n    \"Te_eV\": 100.0,\n    \"Ti_eV\": 10.0,\n    \"ne_m3\": 1e+24,\n    \"a_m\": 0.00015,\n    \"current_A\": 260000.0,\n    \"drift_m_s\": -22957815.609233007,\n    \"boundary_model\": \"axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted\",\n    \"initial_state\": \"neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted\"\n  },\n  \"scales\": {\n    \"dx_m\": 3.125e-05,\n    \"cfl\": 0.03323236921484536,\n    \"omega_pe_dt\": 0.1128292045468191,\n    \"debye_m\": 7.433941994700463e-08,\n    \"debye_over_dx\": 0.002378861438304148,\n    \"skin_m\": 5.314093265198896e-06,\n    \"skin_over_dx\": 0.1700509844863647,\n    \"B_at_a_T\": 219.1351271798585,\n    \"omega_ce_dt_at_a\": 0.07708384924447849,\n    \"thermal_electron_gyroradius_at_a_m\": 1.5388358622104308e-07\n  },\n  \"raw_files\": {\n    \"raw/reduced/field_energy.txt\": 177044,\n    \"raw/reduced/particle_energy.txt\": 387238,\n    \"raw/reduced/poynting.txt\": 559551,\n    \"raw/reduced/number.txt\": 387298,\n    \"raw/fields/fields/openpmd_002000.h5\": 7260438,\n    \"raw/fields/fields/paraview.pmd\": 16,\n    \"raw/fields/fields/openpmd_000000.h5\": 7260438,\n    \"raw/particles/particles/openpmd_002000.h5\": 14753263,\n    \"raw/particles/particles/paraview.pmd\": 16,\n    \"raw/particles/particles/openpmd_000000.h5\": 18947567\n  },\n  \"boundary_model\": \"axially periodic; transversely absorbing\",\n  \"advice_refs\": [\n    \"e8ec38379bcc4373a4429b4ac89670fb\",\n    \"0bf8df05de1b49d2b86a349c2618165f\"\n  ],\n  \"initial_total_j\": 21.274263177344253,\n  \"initial_particle_j\": 0.04693373987968696,\n  \"final_total_j\": 8.9591849910802,\n  \"absorbed_energy_j\": 0.12504823013734498,\n  \"absorbed_count\": 55983,\n  \"absorbed_by_species_face_j\": [\n    [\n      0.031343604786301646,\n      0.031235808911809538,\n      0.0,\n      0.031257453288001454,\n      0.031211363151232362,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ]\n  ],\n  \"absorbed_counts_by_species_face\": [\n    [\n      14025,\n      13955,\n      0,\n      14026,\n      13977,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ]\n  ],\n  \"poynting_out_j\": 11.62529279425831,\n  \"energy_closure_error_j\": -0.564737161868397,\n  \"energy_relative_residual\": -0.02654555681485629,\n  \"tracked_particles\": 640,\n  \"work_max_abs_error_mev\": 0.000616885850722595,\n  \"work_relative_l1_error\": 0.005955066400752326,\n  \"diagnostic_seconds\": 47.75761863583466,\n  \"work_definition\": \"trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK\",\n  \"poynting_header\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\",\n  \"requested_steps\": 2000,\n  \"reduced_headers\": {\n    \"field_energy.txt\": \"#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)\",\n    \"particle_energy.txt\": \"#[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)\",\n    \"poynting.txt\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\",\n    \"number.txt\": \"#[0]step() [1]time(s) [2]total_macroparticles() [3]electrons_macroparticles() [4]hydrogen_macroparticles() [5]carbon_macroparticles() [6]total_weight() [7]electrons_weight() [8]hydrogen_weight() [9]carbon_weight()\"\n  },\n  \"output_archive_bytes\": 22407178,\n  \"wall_seconds\": 88.14406165998662\n}\n",
+        "diagnostic_repair_summary.json": "{\n  \"boundary_model\": \"axially periodic; transversely absorbing\",\n  \"advice_refs\": [\n    \"e8ec38379bcc4373a4429b4ac89670fb\",\n    \"0bf8df05de1b49d2b86a349c2618165f\"\n  ],\n  \"initial_total_j\": 21.274263177344253,\n  \"initial_particle_j\": 0.04693373987968696,\n  \"final_total_j\": 8.9591849910802,\n  \"absorbed_energy_j\": 0.12504823013734498,\n  \"absorbed_count\": 55983,\n  \"absorbed_by_species_face_j\": [\n    [\n      0.031343604786301646,\n      0.031235808911809538,\n      0.0,\n      0.031257453288001454,\n      0.031211363151232362,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ]\n  ],\n  \"absorbed_counts_by_species_face\": [\n    [\n      14025,\n      13955,\n      0,\n      14026,\n      13977,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ]\n  ],\n  \"poynting_out_j\": 11.62529279425831,\n  \"energy_closure_error_j\": -0.564737161868397,\n  \"energy_relative_residual\": -0.02654555681485629,\n  \"tracked_particles\": 640,\n  \"work_max_abs_error_mev\": 0.000616885850722595,\n  \"work_relative_l1_error\": 0.005955066400752326,\n  \"diagnostic_seconds\": 47.75761863583466,\n  \"work_definition\": \"trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK\",\n  \"poynting_header\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\"\n}",
+        "sample_coverage.json": "{\n  \"method\": \"fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum\",\n  \"population_n\": 81920,\n  \"sample_n\": 640,\n  \"population_weight\": 44178449238029.81,\n  \"estimated_population_weight\": 44869261274968.02,\n  \"effective_sample_n\": 382.8371590127422,\n  \"population_radius_um\": 132.9615397825601,\n  \"sample_radius_um\": 131.3961985118785,\n  \"population_z_um\": 1250.0,\n  \"sample_z_um\": 1257.630895235236,\n  \"strata\": [\n    {\n      \"stratum\": 0,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2201215104668.062\n    },\n    {\n      \"stratum\": 1,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2193459550126.923\n    },\n    {\n      \"stratum\": 2,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2217256368619.746\n    },\n    {\n      \"stratum\": 3,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2187768395491.9934\n    },\n    {\n      \"stratum\": 4,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5151453150519.138\n    },\n    {\n      \"stratum\": 5,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5180236959305.8955\n    },\n    {\n      \"stratum\": 6,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 4957933296483.744\n    },\n    {\n      \"stratum\": 7,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5199354949857.025\n    },\n    {\n      \"stratum\": 8,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2748385773011.4434\n    },\n    {\n      \"stratum\": 9,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2950285996606.717\n    },\n    {\n      \"stratum\": 10,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2723357739185.9316\n    },\n    {\n      \"stratum\": 11,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2535597147623.008\n    },\n    {\n      \"stratum\": 12,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1023136320332.0667\n    },\n    {\n      \"stratum\": 13,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1003422095544.9819\n    },\n    {\n      \"stratum\": 14,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 865168259716.2938\n    },\n    {\n      \"stratum\": 15,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1038225015433.8472\n    },\n    {\n      \"stratum\": 16,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 124929200009.97969\n    },\n    {\n      \"stratum\": 17,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 137682742801.1392\n    },\n    {\n      \"stratum\": 18,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 265343835216.17746\n    },\n    {\n      \"stratum\": 19,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 165049374413.91357\n    }\n  ],\n  \"advice_refs\": [\n    \"f532df143f894dc192bff760cee1b94d\",\n    \"39f6d0f877464fa89615ccac36d28c09\"\n  ],\n  \"radius_relative_difference\": 0.011772887657900744\n}",
+        "particle_work.json": {
+          "reference": {
+            "path": "review_objects/de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+            "sha256": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+            "bytes": 282360,
+            "read_only": true
+          },
+          "inspected": false,
+          "note": "Retrieve relevant ranges; not inspected inline"
+        },
+        "boundary_history.json": "[{\"step\": 100, \"Ex_max_abs\": 8358597324.425611, \"Ey_max_abs\": 8371375696.815639, \"Ez_max_abs\": 17931375326.433342, \"Bx_max_abs\": 224.56601395624463, \"By_max_abs\": 224.7917052647305, \"Bz_max_abs\": 1.596181088846003, \"electrons_number\": 176713796952119.25, \"electrons_axial_current_a\": 300561.5712445648, \"electrons_max_mev\": 0.13530130314244707, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": 51.66341701350083, \"hydrogen_max_mev\": 0.00029871708438548644, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": 78.98923097125699, \"carbon_max_mev\": 0.0006817767669876249}, {\"step\": 200, \"Ex_max_abs\": 5752977526.377704, \"Ey_max_abs\": 5672716189.898107, \"Ez_max_abs\": 19150083898.916843, \"Bx_max_abs\": 228.93968799516853, \"By_max_abs\": 228.8229150831734, \"Bz_max_abs\": 2.1620091445138736, \"electrons_number\": 176711338275305.6, \"electrons_axial_current_a\": 310769.60465671547, \"electrons_max_mev\": 0.498683866882453, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": 57.833825240459525, \"hydrogen_max_mev\": 0.0014531086842558367, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": 89.19040733229738, \"carbon_max_mev\": 0.003948310075627424}, {\"step\": 300, \"Ex_max_abs\": 6154042236.592626, \"Ey_max_abs\": 6031128296.834052, \"Ez_max_abs\": 21065919768.30837, \"Bx_max_abs\": 223.33509815866353, \"By_max_abs\": 223.03916843517436, \"Bz_max_abs\": 2.716673460934261, \"electrons_number\": 176702558865506.9, \"electrons_axial_current_a\": 290020.4912652622, \"electrons_max_mev\": 0.8667124626355783, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": 53.577316938490036, \"hydrogen_max_mev\": 0.0033224337642106037, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": 84.26974776599106, \"carbon_max_mev\": 0.009420936344028618}, {\"step\": 400, \"Ex_max_abs\": 6184764619.830615, \"Ey_max_abs\": 5954204974.372902, \"Ez_max_abs\": 24899004862.927933, \"Bx_max_abs\": 226.68788438016912, \"By_max_abs\": 226.59646333992046, \"Bz_max_abs\": 4.102322664289112, \"electrons_number\": 176678911520948.06, \"electrons_axial_current_a\": 265888.4928979193, \"electrons_max_mev\": 1.0952037336044358, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": 41.59280814392669, \"hydrogen_max_mev\": 0.005885112070908993, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": 68.29234840417844, \"carbon_max_mev\": 0.0170063114632728}, {\"step\": 500, \"Ex_max_abs\": 7453238471.593616, \"Ey_max_abs\": 7453172996.913458, \"Ez_max_abs\": 28601045153.683136, \"Bx_max_abs\": 225.61964529319084, \"By_max_abs\": 225.61145046186778, \"Bz_max_abs\": 5.274635754372144, \"electrons_number\": 176638377546899.12, \"electrons_axial_current_a\": 194010.42052626243, \"electrons_max_mev\": 1.4528776903420932, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": 7.2126369130147, \"hydrogen_max_mev\": 0.00878870996520449, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": 19.037344247991445, \"carbon_max_mev\": 0.025649661062086014}, {\"step\": 600, \"Ex_max_abs\": 9918589010.675516, \"Ey_max_abs\": 9835505260.318844, \"Ez_max_abs\": 25523385259.686176, \"Bx_max_abs\": 221.06170207937868, \"By_max_abs\": 221.33554006763688, \"Bz_max_abs\": 12.497380270658788, \"electrons_number\": 176583797490204.56, \"electrons_axial_current_a\": 109018.95728769225, \"electrons_max_mev\": 1.6820576510650158, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -60.278699785769085, \"hydrogen_max_mev\": 0.012127626795124538, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -79.91521575108746, \"carbon_max_mev\": 0.03567814972940219}, {\"step\": 700, \"Ex_max_abs\": 14948585138.897888, \"Ey_max_abs\": 15012639256.750408, \"Ez_max_abs\": 19732590630.813732, \"Bx_max_abs\": 219.49560211672667, \"By_max_abs\": 218.65032293624955, \"Bz_max_abs\": 12.230195575059234, \"electrons_number\": 176460897507040.03, \"electrons_axial_current_a\": -19448.262435339366, \"electrons_max_mev\": 1.8129733393760192, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -131.78273399624837, \"hydrogen_max_mev\": 0.01708417743140585, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -184.6505525268475, \"carbon_max_mev\": 0.04909437097507354}, {\"step\": 800, \"Ex_max_abs\": 16561176747.325306, \"Ey_max_abs\": 16832928423.4055, \"Ez_max_abs\": 18694923014.71905, \"Bx_max_abs\": 220.72600624066223, \"By_max_abs\": 220.29722197390677, \"Bz_max_abs\": 19.10548920984733, \"electrons_number\": 176310752183729.16, \"electrons_axial_current_a\": 20530.990003436815, \"electrons_max_mev\": 1.8277589888678676, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -121.3043502497852, \"hydrogen_max_mev\": 0.022866480597006647, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -164.90741060410792, \"carbon_max_mev\": 0.0661198632295034}, {\"step\": 900, \"Ex_max_abs\": 14062706467.759558, \"Ey_max_abs\": 14408104121.972565, \"Ez_max_abs\": 17962450277.475098, \"Bx_max_abs\": 218.58021096544513, \"By_max_abs\": 218.63057978371592, \"Bz_max_abs\": 18.995947812751766, \"electrons_number\": 175700078159431.3, \"electrons_axial_current_a\": 22987.840510465183, \"electrons_max_mev\": 1.6248116929393002, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -108.03954339626655, \"hydrogen_max_mev\": 0.02995310519068819, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -140.69404270678655, \"carbon_max_mev\": 0.0867622813652212}, {\"step\": 1000, \"Ex_max_abs\": 17268628615.6212, \"Ey_max_abs\": 17380306203.31197, \"Ez_max_abs\": 17578746850.524666, \"Bx_max_abs\": 221.4382136892098, \"By_max_abs\": 221.61027319831229, \"Bz_max_abs\": 13.372495854608976, \"electrons_number\": 175566205569633.38, \"electrons_axial_current_a\": -15470.658138480172, \"electrons_max_mev\": 1.440225906588925, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -132.14175117826943, \"hydrogen_max_mev\": 0.03827146935304119, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -172.8359978367142, \"carbon_max_mev\": 0.11152975448599559}, {\"step\": 1100, \"Ex_max_abs\": 16158503124.599209, \"Ey_max_abs\": 16397307250.339514, \"Ez_max_abs\": 16875086766.797756, \"Bx_max_abs\": 229.51097989685164, \"By_max_abs\": 229.3785434988651, \"Bz_max_abs\": 15.768148627349015, \"electrons_number\": 175339082520268.0, \"electrons_axial_current_a\": 26204.22841657607, \"electrons_max_mev\": 0.7483279206085646, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -122.03743008472925, \"hydrogen_max_mev\": 0.047270949466411326, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -152.5949796722002, \"carbon_max_mev\": 0.13918957342379634}, {\"step\": 1200, \"Ex_max_abs\": 15412173333.40248, \"Ey_max_abs\": 15118571778.133274, \"Ez_max_abs\": 14255387200.514889, \"Bx_max_abs\": 214.70772790966723, \"By_max_abs\": 214.80913585983495, \"Bz_max_abs\": 13.826556244201337, \"electrons_number\": 175061818978646.47, \"electrons_axial_current_a\": -14325.703372597658, \"electrons_max_mev\": 0.8522739769212072, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -136.32645566027566, \"hydrogen_max_mev\": 0.05625807242636623, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -169.5223553746353, \"carbon_max_mev\": 0.1653174500166504}, {\"step\": 1300, \"Ex_max_abs\": 15829085163.31387, \"Ey_max_abs\": 16095810827.859398, \"Ez_max_abs\": 12167836478.369009, \"Bx_max_abs\": 226.11360876629197, \"By_max_abs\": 225.94934550048725, \"Bz_max_abs\": 13.593712083264545, \"electrons_number\": 174832063515315.22, \"electrons_axial_current_a\": 47591.61750336882, \"electrons_max_mev\": 0.9792238379602954, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -123.45231711368396, \"hydrogen_max_mev\": 0.06426306851075898, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -144.39435786259494, \"carbon_max_mev\": 0.1891869561394969}, {\"step\": 1400, \"Ex_max_abs\": 15243623293.914133, \"Ey_max_abs\": 15832516325.645117, \"Ez_max_abs\": 8077856560.581033, \"Bx_max_abs\": 218.41563403297587, \"By_max_abs\": 217.91805054736773, \"Bz_max_abs\": 12.906180775553022, \"electrons_number\": 174812939709777.56, \"electrons_axial_current_a\": 32595.497508487584, \"electrons_max_mev\": 1.2764093732789141, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -137.220841684023, \"hydrogen_max_mev\": 0.06944879117682248, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -159.65989280496447, \"carbon_max_mev\": 0.20466341512556366}, {\"step\": 1500, \"Ex_max_abs\": 14335533980.578674, \"Ey_max_abs\": 14550148092.224829, \"Ez_max_abs\": 8329755244.099492, \"Bx_max_abs\": 223.7919575164831, \"By_max_abs\": 223.90375240489368, \"Bz_max_abs\": 11.742264637082245, \"electrons_number\": 174793307669196.62, \"electrons_axial_current_a\": 60886.30518252592, \"electrons_max_mev\": 1.3480235736550548, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -133.98202947111147, \"hydrogen_max_mev\": 0.07285340698745667, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -148.86709239232022, \"carbon_max_mev\": 0.21482674781391725}, {\"step\": 1600, \"Ex_max_abs\": 13974591172.96116, \"Ey_max_abs\": 13539776585.792826, \"Ez_max_abs\": 8587680015.958573, \"Bx_max_abs\": 221.42100522481866, \"By_max_abs\": 222.55270906675233, \"Bz_max_abs\": 14.598537406070404, \"electrons_number\": 174738746515728.44, \"electrons_axial_current_a\": 50741.738101431016, \"electrons_max_mev\": 1.4638011283306125, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -131.93367255259557, \"hydrogen_max_mev\": 0.07631888434571384, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -139.13700790707813, \"carbon_max_mev\": 0.22517295386545275}, {\"step\": 1700, \"Ex_max_abs\": 15269024750.912611, \"Ey_max_abs\": 15300365425.266998, \"Ez_max_abs\": 7816571828.559859, \"Bx_max_abs\": 226.40176331263675, \"By_max_abs\": 225.7012282749257, \"Bz_max_abs\": 14.26293242508577, \"electrons_number\": 174738746515728.44, \"electrons_axial_current_a\": 56272.605868819745, \"electrons_max_mev\": 1.5528353048699597, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -143.0064833025319, \"hydrogen_max_mev\": 0.08160188937102254, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -149.6324860136133, \"carbon_max_mev\": 0.2409507114701809}, {\"step\": 1800, \"Ex_max_abs\": 15128671849.318966, \"Ey_max_abs\": 14872722318.189667, \"Ez_max_abs\": 7016521569.943458, \"Bx_max_abs\": 224.88156431223692, \"By_max_abs\": 226.3265362047391, \"Bz_max_abs\": 16.895095055041754, \"electrons_number\": 174725186786863.94, \"electrons_axial_current_a\": 49054.98331387356, \"electrons_max_mev\": 1.6333044723798846, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -148.11968279230726, \"hydrogen_max_mev\": 0.08605887318847781, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -150.16040989598557, \"carbon_max_mev\": 0.2542677830609544}, {\"step\": 1900, \"Ex_max_abs\": 14606931501.112803, \"Ey_max_abs\": 14258960369.181465, \"Ez_max_abs\": 7045873651.718742, \"Bx_max_abs\": 223.72507771577713, \"By_max_abs\": 222.621325449736, \"Bz_max_abs\": 19.454774155718507, \"electrons_number\": 174712340727939.7, \"electrons_axial_current_a\": 85964.24065305808, \"electrons_max_mev\": 1.6499686060793544, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -141.66873530323133, \"hydrogen_max_mev\": 0.0875333986956829, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -132.912709368287, \"carbon_max_mev\": 0.25867696333905016}, {\"step\": 2000, \"Ex_max_abs\": 15432874321.190338, \"Ey_max_abs\": 15379429481.684862, \"Ez_max_abs\": 7033602325.821975, \"Bx_max_abs\": 225.39925733512428, \"By_max_abs\": 221.87337524538177, \"Bz_max_abs\": 17.285207654803422, \"electrons_number\": 174711270223029.3, \"electrons_axial_current_a\": 53960.428140176016, \"electrons_max_mev\": 1.5880244601790416, \"hydrogen_number\": 44178449238029.81, \"hydrogen_axial_current_a\": -146.13991296316544, \"hydrogen_max_mev\": 0.08908142103034256, \"carbon_number\": 22089224619014.906, \"carbon_axial_current_a\": -132.29558837378548, \"carbon_max_mev\": 0.2633048679907299}]"
+      },
+      "sources": {
+        "xpinch_repaired.py": "\"\"\"Frozen 3-D throughput prototype; exploratory, never physical qualification.\nPlan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.\n\"\"\"\nimport os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\nos.environ['OMP_NUM_THREADS']='4'\nimport json, time, math, tarfile, traceback, argparse\np=argparse.ArgumentParser();p.add_argument(\"--dt-fs\",type=float,required=True);p.add_argument(\"--steps\",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()\ndt_requested=args.dt_fs*1e-15; nsteps=args.steps\nassert nsteps>0\nfrom pathlib import Path\nimport numpy as np\nstart=time.monotonic()\nr={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}\ntry:\n from pywarpx import picmi, callbacks, particle_containers, fields\n c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6\n ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.\n vd=-I/(e*ne*math.pi*a*a)\n # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).\n grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)\n solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')\n sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)\n species=[]\n for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:\n  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.\n  uz=drift/math.sqrt(1-(drift/c)**2)\n  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)\n  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)\n  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)\n rr='(x*x+y*y+1.e-40)'\n bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\n sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\n sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\n sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/particles',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='field_energy',diag_type='FieldEnergy',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='particle_energy',diag_type='ParticleEnergy',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='poynting',diag_type='FieldPoyntingFlux',period=1,path='raw/reduced/'))\n sim.add_diagnostic(picmi.ReducedDiagnostic(name='number',diag_type='ParticleNumber',period=1,path='raw/reduced/'))\n sim.write_input_file(file_name='requested_inputs')\n init0=time.monotonic(); sim.initialize_inputs(); sim.initialize_warpx(); init1=time.monotonic()\n exec(Path('repaired_hooks.py').read_text(),globals())\n sim.step(nsteps); end=time.monotonic()\n finalize_diagnostics()\n # Completion inferred from realized reduced diagnostic rows, not only requested steps.\n fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt')); pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'))\n steps=int(fe[-1,0]); physical=float(fe[-1,1]); finite=bool(np.isfinite(fe).all() and np.isfinite(pe).all())\n wp=math.sqrt(ne*e*e/(eps*me)); ld=math.sqrt(eps*Te*e/(ne*e*e)); skin=c/wp\n bm=mu*I/(2*math.pi*a)*(1-math.exp(-1)); wce=e*bm/me\n r.update({'backend':{'omp_num_threads':os.environ['OMP_NUM_THREADS'],'geometry':'3D Cartesian','scheme':'explicit Yee'},'initialization_seconds':init1-init0,'stepping_seconds':end-init1,'evolve_seconds':end-init0,'actual_steps':steps,'actual_end_ns':physical*1e9,'realized_dt_s':float(fe[-1,1]-fe[-2,1]),'steps_per_second':steps/(end-init1),'assumptions':{'Te_eV':Te,'Ti_eV':Ti,'ne_m3':ne,'a_m':a,'current_A':I,'drift_m_s':vd,'boundary_model':'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted','initial_state':'neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted'},'scales':{'dx_m':dx,'cfl':c*dt*math.sqrt(3)/dx,'omega_pe_dt':wp*dt,'debye_m':ld,'debye_over_dx':ld/dx,'skin_m':skin,'skin_over_dx':skin/dx,'B_at_a_T':bm,'omega_ce_dt_at_a':wce*dt,'thermal_electron_gyroradius_at_a_m':math.sqrt(2*Te*e/me)/wce},'raw_files':{str(p):p.stat().st_size for p in Path('raw').rglob('*') if p.is_file()}})\n r.update(diagnostic_summary)\n r['requested_steps']=nsteps\n r['reduced_headers']={p.name:p.read_text().splitlines()[0] for p in Path('raw/reduced').glob('*.txt')}\n r['checks'].update(completed=bool(steps==nsteps and finite),finite_reduced=finite)\n with tarfile.open('pilot_raw.tar.gz','w:gz') as tf: tf.add('raw')\n r['output_archive_bytes']=Path('pilot_raw.tar.gz').stat().st_size\nexcept Exception as exc:\n r['error']=str(exc); r['traceback']=traceback.format_exc(); r['wall_seconds']=time.monotonic()-start\n Path('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\\n')\n raise\nr['wall_seconds']=time.monotonic()-start\nPath('diagnostic_result.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\\n')\n",
+        "repaired_hooks.py": "# User-space diagnostics only: unmodified registered WarpX solver and initial state.\nfrom scipy.ndimage import map_coordinates\nlo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells\nnames=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]\npcs=[particle_containers.ParticleContainerWrapper(n) for n in names]\nfaces=['xlo','ylo','zlo','xhi','yhi','zhi']\nabsorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)\nledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.\n# Explicit initial sum: reduced diagnostic starts after step one.\ndef read_pc(pc):\n arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]\n ids=np.concatenate(pc.get_particle_idcpu_arrays(0))\n return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]\ndef kinetic(u,m):\n u2=np.sum(u*u,axis=1)/c**2\n return m*c*c*u2/(np.sqrt(1+u2)+1.)\ndef electric():\n return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]\ndef gather(E,x):\n out=[]\n for a0 in E:\n  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.\n  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)\n  coord=((x-lo)/spacing-offset).T\n  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))\n return np.stack(out,axis=1)\nfor pc,m in zip(pcs,masses):\n ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))\nhids,hx,hu,hw=read_pc(pcs[1])\n# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.\n# Simple random sampling without replacement within strata; record HT inclusion weights.\nradii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb\npriority=hids.astype(np.uint64)^np.uint64(271828)\nwith np.errstate(over='ignore'):\n priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)\nselected=[];inclusion={};stratum_rows=[]\nfor st in np.unique(strata):\n inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())\n for j in ii:inclusion[int(hids[j])]=k/n\n stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})\nselected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])\nsample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}\nsample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)\nPath('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))\nfor ident,x,u,w in zip(hids,hx,hu,hw):\n if ident in chosen:\n  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}\nfor component in ['Ex','Ey','Ez','Bx','By','Bz']:\n a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n # trapezoidal integration of nodal axes, cell integral on cell-centered axes.\n weights=np.ones(a0.shape)\n for axis in range(3):\n  if a0.shape[axis]==cells[axis]+1:\n   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5\n initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))\ninitial_energy+=initial_particle_energy\n\ndef before():\n global saved,Eold,diag_time\n t0=time.monotonic()\n ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)\n saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}\n Eold=electric();diag_time+=time.monotonic()-t0\n\ndef scrape():\n global diag_time\n t0=time.monotonic(); Enew=None\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc)\n  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)\n  if np.any(outside):\n   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]\n   # Unique face assignment at corners: first violated dimension, then its side.\n   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])\n   for f in range(6):\n    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))\n  if isp!=1: continue\n  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]\n  if len(ids1)==0:continue\n  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()\n  # Unwrap a possible periodic crossing before midpoint work integration.\n  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])\n  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])\n  # Independent field integral. No kinetic increment enters the work estimate.\n  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))\n  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)\n  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius\n  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius\n  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)\n  kval=kinetic(u1,m)\n  for j,i in enumerate(ids1):\n   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1\n diag_time+=time.monotonic()-t0\ncallbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)\n\ndef finalize_diagnostics():\n global diagnostic_summary\n fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))\n flux=float(np.sum(pf[-1,8:14]))\n total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy\n records=[]\n for ident,d in ledger.items():\n  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)\n  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))\n Path('particle_work.json').write_text(json.dumps(records,indent=2))\n diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}\n Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))\n\n# All raw fields used below are taken from the self-consistent solver.\nhistory=[]\nboundary_step=0\ndef sample_boundary():\n global boundary_step\n boundary_step+=1\n if boundary_step%100: return\n row={'step':boundary_step}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n  row[component+'_max_abs']=float(np.max(np.abs(arr)))\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)\n  charge=[-e,e,6*e][isp]\n  row[names[isp]+'_number']=float(w.sum())\n  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))\n  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.\n history.append(row)\n Path('boundary_history.json').write_text(json.dumps(history))\ncallbacks.installafterstep(sample_boundary)\n"
+      },
+      "source_references": {
+        "xpinch_repaired.py": {
+          "path": "review_objects/86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+          "sha256": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+          "bytes": 6445,
+          "read_only": true,
+          "included_inline": true
+        },
+        "repaired_hooks.py": {
+          "path": "review_objects/6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52",
+          "sha256": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52",
+          "bytes": 9267,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {
+        "pilot_raw.tar.gz": {
+          "sha256": "76eb82e6803614acdc0b20a0efe1219bdc7c3c3956f38e13f90951d141b2135a",
+          "bytes": 22407178
+        },
+        "requested_inputs": {
+          "sha256": "6c270a985f9b172de1eddb21b44e47ccbb5cbf8bbf9b5e7e2dbfa8876b1455be",
+          "bytes": 4424
+        },
+        "used_inputs": {
+          "sha256": "9e663ec4d12c2134fe89840f7a91ba2cf96f1d841628daee5e83e78223e9ce3a",
+          "bytes": 7850
+        }
+      },
+      "output_findings": [
+        {
+          "path": "diagnostic_result.json",
+          "kind": "eligibility_annotation",
+          "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+        }
+      ]
+    },
+    {
+      "record": {
+        "id": "exp_d244b2792f93dab621fd1306",
+        "status": "succeeded",
+        "operator_guidance_ids": [],
+        "created_at": 1796455065.6496158,
+        "timeout": 20231.58723592758,
+        "requested_timeout": 65,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796475297.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "audit_loaded_ledger.py",
+          "args": [],
+          "inputs": {
+            "audit_loaded_ledger.py": "e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179",
+            "ledger_audit_inputs/diagnostic_result.json": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+            "ledger_audit_inputs/sample_coverage.json": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+            "ledger_audit_inputs/particle_work.json": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+            "ledger_audit_inputs/raw/reduced/field_energy.txt": "2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+            "ledger_audit_inputs/raw/reduced/particle_energy.txt": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+            "ledger_audit_inputs/raw/reduced/poynting.txt": "a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+            "ledger_audit_inputs/raw/fields/fields/openpmd_000000.h5": "fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+            "ledger_audit_inputs/raw/fields/fields/openpmd_002000.h5": "3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9"
+          },
+          "capability": null,
+          "runtime_sha256": null
+        },
+        "outputs": [
+          "loaded_ledger_audit.json"
+        ],
+        "commitment": null,
+        "key": null,
+        "measurements": {
+          "closure_residual_j": [
+            "loaded_ledger_audit.json",
+            "closure_residual_j"
+          ],
+          "residual_over_h_gain": [
+            "loaded_ledger_audit.json",
+            "abs_residual_over_hydrogen_gain"
+          ],
+          "weighted_work_l1_error": [
+            "loaded_ledger_audit.json",
+            "weighted_work_l1_relative_error"
+          ],
+          "actual_end_ns": [
+            "loaded_ledger_audit.json",
+            "actual_end_ns"
+          ]
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": "diagnostic",
+        "plan": "note_591eaffee4504875ba412823",
+        "research_direction": "xpinch_field_ledger",
+        "pid": 571609,
+        "worker_identity": {
+          "pid": 571609,
+          "starttime": "35553864",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_d244b2792f93dab621fd1306"
+          ],
+          "launched_at": "2026-12-05T07:17:45.951038+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796455065.9511466,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 31882178,
+          "retained_workspace_bytes": 15942146,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 0.3042043999885209,
+          "workspace_bytes": 15942146,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "audit_loaded_ledger.py": {
+            "sha256": "e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179",
+            "bytes": 3010
+          },
+          "ledger_audit_inputs/diagnostic_result.json": {
+            "sha256": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+            "bytes": 4876
+          },
+          "ledger_audit_inputs/particle_work.json": {
+            "sha256": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+            "bytes": 282360
+          },
+          "ledger_audit_inputs/raw/fields/fields/openpmd_000000.h5": {
+            "sha256": "fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+            "bytes": 7260438
+          },
+          "ledger_audit_inputs/raw/fields/fields/openpmd_002000.h5": {
+            "sha256": "3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9",
+            "bytes": 7260438
+          },
+          "ledger_audit_inputs/raw/reduced/field_energy.txt": {
+            "sha256": "2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+            "bytes": 177044
+          },
+          "ledger_audit_inputs/raw/reduced/particle_energy.txt": {
+            "sha256": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+            "bytes": 387238
+          },
+          "ledger_audit_inputs/raw/reduced/poynting.txt": {
+            "sha256": "a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+            "bytes": 559551
+          },
+          "ledger_audit_inputs/sample_coverage.json": {
+            "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+            "bytes": 5077
+          },
+          "loaded_ledger_audit.json": {
+            "sha256": "d4e1fd9d33a83f819e6729ae28e7eb6c1caa08642f2945689bd035c286d23233",
+            "bytes": 2114
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796455066.3074393,
+        "receipt_reference": {
+          "path": "experiments/exp_d244b2792f93dab621fd1306.json",
+          "sha256": "3859d8195a857201cdc9debd6f814b193c3c0d74e6603b228e0b34f6bd0d4960"
+        }
+      },
+      "documents": {
+        "loaded_ledger_audit.json": "{\n  \"source_experiment\": \"exp_f96f105d9f0eed20b0f5f3ad\",\n  \"advice_ref\": \"493fad68d4274451b4cc4fbbd0da94c9\",\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"actual_steps\": 2000,\n  \"finite\": true,\n  \"closure_residual_j\": -0.564737161868397,\n  \"hydrogen_gain_j\": 0.09835727901303816,\n  \"abs_residual_over_hydrogen_gain\": 5.741691591463565,\n  \"weighted_work_l1_relative_error\": 0.010786310360909457,\n  \"sample_estimated_work_components_j\": [\n    0.09658026565047993,\n    3.27089582622432e-05,\n    0.0013128245505035039\n  ],\n  \"sample_estimated_delta_k_j\": 0.09829588094196912,\n  \"sample_estimated_work_error_j\": -0.0003700817827234302,\n  \"sample_weight_relative_error\": 0.015636855726106846,\n  \"sample_radius_relative_error\": 0.011772887657900744,\n  \"effective_sample_n\": 382.8371590127422,\n  \"flux_faces_j\": {\n    \"xlo\": 2.96172680716564,\n    \"ylo\": 2.84829519528314,\n    \"zlo\": -0.399774070535756,\n    \"xhi\": 2.96736448964536,\n    \"yhi\": 2.84790630216417,\n    \"zhi\": 0.399774070535756\n  },\n  \"periodic_z_net_flux_j\": 0.0,\n  \"export_field_integrals\": [\n    {\n      \"step\": 0,\n      \"exported_cell_center_energy_j\": 21.18752011790121,\n      \"native_yee_energy_j\": 21.2273294518482,\n      \"export_minus_native_j\": -0.03980933394698738\n    },\n    {\n      \"step\": 2000,\n      \"exported_cell_center_energy_j\": 7.889208352787756,\n      \"native_yee_energy_j\": 7.95295171355645,\n      \"export_minus_native_j\": -0.06374336076869369\n    }\n  ],\n  \"field_integral_limitation\": \"openPMD fields are already cell-centered: no duplicated nodal planes. Squaring exported interpolation is not the native staggered Yee energy. Native initial physical-volume integration from repaired_hooks uses half weights on nodal boundary planes; no final staggered arrays were retained, so final nodal re-integration is unavailable in this receipt. Export-native difference is not electrode work.\",\n  \"wall_seconds\": 88.14406165998662,\n  \"stepping_seconds\": 83.46331609698245,\n  \"long_pair_linear_stepping_seconds\": 12519.497414547368,\n  \"qualification\": \"diagnostic exploration; no subtraction of pure-field residual and no mechanism attribution\"\n}\n"
+      },
+      "sources": {
+        "audit_loaded_ledger.py": "import json\nfrom pathlib import Path\nimport numpy as np\nimport h5py\np=Path('ledger_audit_inputs')\nr=json.loads((p/'diagnostic_result.json').read_text());s=json.loads((p/'sample_coverage.json').read_text());w=json.loads((p/'particle_work.json').read_text())\nfe=np.loadtxt(p/'raw/reduced/field_energy.txt');pe=np.loadtxt(p/'raw/reduced/particle_energy.txt');pf=np.loadtxt(p/'raw/reduced/poynting.txt')\nweights=np.array([v['statistical_weight'] for v in w]);dk=np.array([v['final_k_j']-v['initial_k_j'] for v in w]);works=np.array([[v[k] for k in ['wr_j','wphi_j','wz_j']] for v in w]);err=works.sum(axis=1)-dk\nfield_export=[]\nfor step in [0,2000]:\n with h5py.File(p/f'raw/fields/fields/openpmd_{step:06d}.h5') as h:\n  group=h[f'data/{step}/fields'];e=sum(np.sum(group['E'][k][...]**2) for k in 'xyz')*0.5*8.8541878128e-12*(3.125e-5)**3;b=sum(np.sum(group['B'][k][...]**2) for k in 'xyz')*0.5/1.25663706212e-6*(3.125e-5)**3\n  native=float(fe[0 if step==0 else -1,2]);field_export.append({'step':step,'exported_cell_center_energy_j':float(e+b),'native_yee_energy_j':native,'export_minus_native_j':float(e+b-native)})\nres=float(fe[-1,2]+pe[-1,2]+r['absorbed_energy_j']+pf[-1,8:14].sum()-r['initial_total_j']);gain=float(pe[-1,4]-pe[0,4])\no={'source_experiment':'exp_f96f105d9f0eed20b0f5f3ad','advice_ref':'493fad68d4274451b4cc4fbbd0da94c9','actual_end_ns':float(fe[-1,1]*1e9),'actual_steps':int(fe[-1,0]),'finite':bool(np.isfinite(fe).all() and np.isfinite(pe).all() and np.isfinite(pf).all()),'closure_residual_j':res,'hydrogen_gain_j':gain,'abs_residual_over_hydrogen_gain':abs(res)/gain,'weighted_work_l1_relative_error':float(np.sum(weights*abs(err))/np.sum(weights*abs(dk))),'sample_estimated_work_components_j':(weights[:,None]*works).sum(axis=0).tolist(),'sample_estimated_delta_k_j':float(weights@dk),'sample_estimated_work_error_j':float(weights@err),'sample_weight_relative_error':s['estimated_population_weight']/s['population_weight']-1,'sample_radius_relative_error':s['radius_relative_difference'],'effective_sample_n':s['effective_sample_n'],'flux_faces_j':dict(zip(['xlo','ylo','zlo','xhi','yhi','zhi'],pf[-1,8:14].tolist())),'periodic_z_net_flux_j':float(pf[-1,10]+pf[-1,13]),'export_field_integrals':field_export,'field_integral_limitation':'openPMD fields are already cell-centered: no duplicated nodal planes. Squaring exported interpolation is not the native staggered Yee energy. Native initial physical-volume integration from repaired_hooks uses half weights on nodal boundary planes; no final staggered arrays were retained, so final nodal re-integration is unavailable in this receipt. Export-native difference is not electrode work.','wall_seconds':r['wall_seconds'],'stepping_seconds':r['stepping_seconds'],'long_pair_linear_stepping_seconds':r['stepping_seconds']*150,'qualification':'diagnostic exploration; no subtraction of pure-field residual and no mechanism attribution'}\nPath('loaded_ledger_audit.json').write_text(json.dumps(o,ensure_ascii=False,indent=2,allow_nan=False)+'\\n')\n",
+        "ledger_audit_inputs/diagnostic_result.json": "{\n  \"checks\": {\n    \"completed\": true,\n    \"scientific_evidence_eligible\": false,\n    \"finite_reduced\": true\n  },\n  \"advice_ref\": \"e8ec38379bcc4373a4429b4ac89670fb\",\n  \"prior_advice_ref\": \"0bf8df05de1b49d2b86a349c2618165f\",\n  \"plan_ref\": \"xpinch_field_ledger\",\n  \"backend\": {\n    \"omp_num_threads\": \"4\",\n    \"geometry\": \"3D Cartesian\",\n    \"scheme\": \"explicit Yee\"\n  },\n  \"initialization_seconds\": 0.184246234013699,\n  \"stepping_seconds\": 83.46331609698245,\n  \"evolve_seconds\": 83.64756233099615,\n  \"actual_steps\": 2000,\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"realized_dt_s\": 2.0000000000001934e-15,\n  \"steps_per_second\": 23.96262326404628,\n  \"assumptions\": {\n    \"Te_eV\": 100.0,\n    \"Ti_eV\": 10.0,\n    \"ne_m3\": 1e+24,\n    \"a_m\": 0.00015,\n    \"current_A\": 260000.0,\n    \"drift_m_s\": -22957815.609233007,\n    \"boundary_model\": \"axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted\",\n    \"initial_state\": \"neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted\"\n  },\n  \"scales\": {\n    \"dx_m\": 3.125e-05,\n    \"cfl\": 0.03323236921484536,\n    \"omega_pe_dt\": 0.1128292045468191,\n    \"debye_m\": 7.433941994700463e-08,\n    \"debye_over_dx\": 0.002378861438304148,\n    \"skin_m\": 5.314093265198896e-06,\n    \"skin_over_dx\": 0.1700509844863647,\n    \"B_at_a_T\": 219.1351271798585,\n    \"omega_ce_dt_at_a\": 0.07708384924447849,\n    \"thermal_electron_gyroradius_at_a_m\": 1.5388358622104308e-07\n  },\n  \"raw_files\": {\n    \"raw/reduced/field_energy.txt\": 177044,\n    \"raw/reduced/particle_energy.txt\": 387238,\n    \"raw/reduced/poynting.txt\": 559551,\n    \"raw/reduced/number.txt\": 387298,\n    \"raw/fields/fields/openpmd_002000.h5\": 7260438,\n    \"raw/fields/fields/paraview.pmd\": 16,\n    \"raw/fields/fields/openpmd_000000.h5\": 7260438,\n    \"raw/particles/particles/openpmd_002000.h5\": 14753263,\n    \"raw/particles/particles/paraview.pmd\": 16,\n    \"raw/particles/particles/openpmd_000000.h5\": 18947567\n  },\n  \"boundary_model\": \"axially periodic; transversely absorbing\",\n  \"advice_refs\": [\n    \"e8ec38379bcc4373a4429b4ac89670fb\",\n    \"0bf8df05de1b49d2b86a349c2618165f\"\n  ],\n  \"initial_total_j\": 21.274263177344253,\n  \"initial_particle_j\": 0.04693373987968696,\n  \"final_total_j\": 8.9591849910802,\n  \"absorbed_energy_j\": 0.12504823013734498,\n  \"absorbed_count\": 55983,\n  \"absorbed_by_species_face_j\": [\n    [\n      0.031343604786301646,\n      0.031235808911809538,\n      0.0,\n      0.031257453288001454,\n      0.031211363151232362,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0,\n      0.0\n    ]\n  ],\n  \"absorbed_counts_by_species_face\": [\n    [\n      14025,\n      13955,\n      0,\n      14026,\n      13977,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ],\n    [\n      0,\n      0,\n      0,\n      0,\n      0,\n      0\n    ]\n  ],\n  \"poynting_out_j\": 11.62529279425831,\n  \"energy_closure_error_j\": -0.564737161868397,\n  \"energy_relative_residual\": -0.02654555681485629,\n  \"tracked_particles\": 640,\n  \"work_max_abs_error_mev\": 0.000616885850722595,\n  \"work_relative_l1_error\": 0.005955066400752326,\n  \"diagnostic_seconds\": 47.75761863583466,\n  \"work_definition\": \"trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK\",\n  \"poynting_header\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\",\n  \"requested_steps\": 2000,\n  \"reduced_headers\": {\n    \"field_energy.txt\": \"#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)\",\n    \"particle_energy.txt\": \"#[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)\",\n    \"poynting.txt\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\",\n    \"number.txt\": \"#[0]step() [1]time(s) [2]total_macroparticles() [3]electrons_macroparticles() [4]hydrogen_macroparticles() [5]carbon_macroparticles() [6]total_weight() [7]electrons_weight() [8]hydrogen_weight() [9]carbon_weight()\"\n  },\n  \"output_archive_bytes\": 22407178,\n  \"wall_seconds\": 88.14406165998662\n}\n",
+        "ledger_audit_inputs/sample_coverage.json": "{\n  \"method\": \"fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum\",\n  \"population_n\": 81920,\n  \"sample_n\": 640,\n  \"population_weight\": 44178449238029.81,\n  \"estimated_population_weight\": 44869261274968.02,\n  \"effective_sample_n\": 382.8371590127422,\n  \"population_radius_um\": 132.9615397825601,\n  \"sample_radius_um\": 131.3961985118785,\n  \"population_z_um\": 1250.0,\n  \"sample_z_um\": 1257.630895235236,\n  \"strata\": [\n    {\n      \"stratum\": 0,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2201215104668.062\n    },\n    {\n      \"stratum\": 1,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2193459550126.923\n    },\n    {\n      \"stratum\": 2,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2217256368619.746\n    },\n    {\n      \"stratum\": 3,\n      \"population_n\": 320,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.1,\n      \"population_weight\": 2194491750080.0278,\n      \"estimated_weight\": 2187768395491.9934\n    },\n    {\n      \"stratum\": 4,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5151453150519.138\n    },\n    {\n      \"stratum\": 5,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5180236959305.8955\n    },\n    {\n      \"stratum\": 6,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 4957933296483.744\n    },\n    {\n      \"stratum\": 7,\n      \"population_n\": 1200,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.02666666666666667,\n      \"population_weight\": 4987645852158.475,\n      \"estimated_weight\": 5199354949857.025\n    },\n    {\n      \"stratum\": 8,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2748385773011.4434\n    },\n    {\n      \"stratum\": 9,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2950285996606.717\n    },\n    {\n      \"stratum\": 10,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2723357739185.9316\n    },\n    {\n      \"stratum\": 11,\n      \"population_n\": 1760,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.01818181818181818,\n      \"population_weight\": 2721361952698.75,\n      \"estimated_weight\": 2535597147623.008\n    },\n    {\n      \"stratum\": 12,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1023136320332.0667\n    },\n    {\n      \"stratum\": 13,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1003422095544.9819\n    },\n    {\n      \"stratum\": 14,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 865168259716.2938\n    },\n    {\n      \"stratum\": 15,\n      \"population_n\": 2400,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.013333333333333334,\n      \"population_weight\": 921742559712.5857,\n      \"estimated_weight\": 1038225015433.8472\n    },\n    {\n      \"stratum\": 16,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 124929200009.97969\n    },\n    {\n      \"stratum\": 17,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 137682742801.1392\n    },\n    {\n      \"stratum\": 18,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 265343835216.17746\n    },\n    {\n      \"stratum\": 19,\n      \"population_n\": 14800,\n      \"sample_n\": 32,\n      \"inclusion_probability\": 0.002162162162162162,\n      \"population_weight\": 219370194857.61353,\n      \"estimated_weight\": 165049374413.91357\n    }\n  ],\n  \"advice_refs\": [\n    \"f532df143f894dc192bff760cee1b94d\",\n    \"39f6d0f877464fa89615ccac36d28c09\"\n  ],\n  \"radius_relative_difference\": 0.011772887657900744\n}"
+      },
+      "source_references": {
+        "audit_loaded_ledger.py": {
+          "path": "review_objects/e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179",
+          "sha256": "e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179",
+          "bytes": 3010,
+          "read_only": true,
+          "included_inline": true
+        },
+        "ledger_audit_inputs/diagnostic_result.json": {
+          "path": "review_objects/397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+          "sha256": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+          "bytes": 4876,
+          "read_only": true,
+          "included_inline": true
+        },
+        "ledger_audit_inputs/sample_coverage.json": {
+          "path": "review_objects/9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+          "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+          "bytes": 5077,
+          "read_only": true,
+          "included_inline": true
+        },
+        "ledger_audit_inputs/particle_work.json": {
+          "path": "review_objects/de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+          "sha256": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+          "bytes": 282360,
+          "read_only": true,
+          "included_inline": false
+        },
+        "ledger_audit_inputs/raw/reduced/field_energy.txt": {
+          "path": "review_objects/2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+          "sha256": "2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+          "bytes": 177044,
+          "read_only": true,
+          "included_inline": false
+        },
+        "ledger_audit_inputs/raw/reduced/particle_energy.txt": {
+          "path": "review_objects/c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+          "sha256": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+          "bytes": 387238,
+          "read_only": true,
+          "included_inline": false
+        },
+        "ledger_audit_inputs/raw/reduced/poynting.txt": {
+          "path": "review_objects/a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+          "sha256": "a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+          "bytes": 559551,
+          "read_only": true,
+          "included_inline": false
+        },
+        "ledger_audit_inputs/raw/fields/fields/openpmd_000000.h5": {
+          "path": "review_objects/fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+          "sha256": "fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+          "bytes": 7260438,
+          "read_only": true,
+          "included_inline": false
+        },
+        "ledger_audit_inputs/raw/fields/fields/openpmd_002000.h5": {
+          "path": "review_objects/3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9",
+          "sha256": "3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9",
+          "bytes": 7260438,
+          "read_only": true,
+          "included_inline": false
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {},
+      "output_findings": []
+    },
+    {
+      "record": {
+        "id": "exp_03b3dc88db99f322daac60fe",
+        "status": "succeeded",
+        "operator_guidance_ids": [],
+        "created_at": 1796454489.847268,
+        "timeout": 20447.340235233307,
+        "requested_timeout": 300,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "field_ledger.py",
+          "args": [
+            "--boundary",
+            "open",
+            "--steps",
+            "2000",
+            "--dt-fs",
+            "2"
+          ],
+          "inputs": {
+            "field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"
+          },
+          "capability": "warpx-cpu-26.07",
+          "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+        },
+        "outputs": [
+          "field_ledger.json",
+          "field_raw.tar.gz",
+          "requested_inputs",
+          "used_inputs"
+        ],
+        "commitment": null,
+        "key": null,
+        "storage_forecast": {
+          "raw_bytes": 15000000,
+          "temporary_bytes": 15000000,
+          "archive_bytes": 8000000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": null,
+        "plan": "note_591eaffee4504875ba412823",
+        "research_direction": "xpinch_field_ledger",
+        "measurements": {
+          "relative_residual": [
+            "field_ledger.json",
+            "relative_residual"
+          ],
+          "residual_j": [
+            "field_ledger.json",
+            "residual_j"
+          ]
+        },
+        "pid": 566737,
+        "worker_identity": {
+          "pid": 566737,
+          "starttime": "35496284",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_03b3dc88db99f322daac60fe"
+          ],
+          "launched_at": "2026-12-05T07:08:10.197120+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796454490.1973073,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 2e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (2,2,2)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 0\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (1,1,1)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 3.665 ... 3.665 ... 3.665\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFilter::ApplyStencil(MultiFab)                      6000      1.556      1.556      1.556  42.46%\nWarpX::EvolveB()                                    4000     0.5875     0.5875     0.5875  16.03%\nMultiReducedDiags::ComputeDiags()                   2001     0.4141     0.4141     0.4141  11.30%\nFillBoundary_nowait()                              42018     0.2684     0.2684     0.2684   7.32%\nWarpX::EvolveE()                                    2000     0.1757     0.1757     0.1757   4.80%\nWarpX::Evolve::step                                 2000     0.1049     0.1049     0.1049   2.86%\nwarpx_py_afterstep                                  2000    0.08828    0.08828    0.08828   2.41%\namrex::Copy()                                      30018    0.08439    0.08439    0.08439   2.30%\nFabArray::setVal()                                  6021    0.06634    0.06634    0.06634   1.81%\nWarpX::SyncCurrent()                                2000    0.03135    0.03135    0.03135   0.86%\nWarpX::OneStep_nosub()                              2000    0.02297    0.02297    0.02297   0.63%\nWarpX::UpdateAuxilaryData()                         4003     0.0143     0.0143     0.0143   0.39%\nFabArrayBase::getFB()                              42018    0.01334    0.01334    0.01334   0.36%\nDiagnostics::FilterComputePackFlush()               2002    0.01055    0.01055    0.01055   0.29%\nMultiFab::Copy()                                   30018   0.007457   0.007457   0.007457   0.20%\nWarpX::InitData()                                      1   0.007417   0.007417   0.007417   0.20%\nFillBoundary_nowait(Vector)                         8006   0.004349   0.004349   0.004349   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.003609   0.003609   0.003609   0.10%\nFabArray<FAB>::SumBoundary()                        6000   0.002875   0.002875   0.002875   0.08%\nablastr::utils::communication::SumBoundary          6000   0.002785   0.002785   0.002785   0.08%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002607   0.002607   0.002607   0.07%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002532   0.002532   0.002532   0.07%\nWarpXOpenPMDPlot::WriteOpenPMDFields()                 2   0.001532   0.001532   0.001532   0.04%\nWarpX::OneStep()                                    2000   0.001082   0.001082   0.001082   0.03%\nFlushFormatOpenPMD::WriteToFile()                      2  0.0009022  0.0009022  0.0009022   0.02%\nWarpX::Evolve()                                        1  0.0004534  0.0004534  0.0004534   0.01%\nREG::WarpX::Evolve()                                   1  1.475e-06  1.475e-06  1.475e-06   0.00%\nOther                                              50097    0.02671    0.02671    0.02671   0.73%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      3.484      3.484      3.484  95.08%\nWarpX::Evolve()                                        1      3.484      3.484      3.484  95.08%\nWarpX::Evolve::step                                 2000      3.483      3.483      3.483  95.04%\nWarpX::OneStep()                                    2000      2.764      2.764      2.764  75.42%\nWarpX::OneStep_nosub()                              2000      2.763      2.763      2.763  75.39%\nWarpX::SyncCurrent()                                2000      1.855      1.855      1.855  50.61%\nFilter::ApplyStencil(MultiFab)                      6000      1.556      1.556      1.556  42.46%\nWarpX::EvolveB()                                    4000     0.5875     0.5875     0.5875  16.03%\nMultiReducedDiags::ComputeDiags()                   2001     0.4141     0.4141     0.4141  11.30%\nFillBoundary_nowait()                              42018     0.2818     0.2818     0.2818   7.69%\nablastr::utils::communication::SumBoundary          6000     0.1832     0.1832     0.1832   5.00%\nFabArray<FAB>::SumBoundary()                        6000     0.1804     0.1804     0.1804   4.92%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.1759     0.1759     0.1759   4.80%\nWarpX::EvolveE()                                    2000     0.1757     0.1757     0.1757   4.80%\nMultiFab::Copy()                                   30018    0.09184    0.09184    0.09184   2.51%\nwarpx_py_afterstep                                  2000    0.08828    0.08828    0.08828   2.41%\namrex::Copy()                                      30018    0.08439    0.08439    0.08439   2.30%\nFillBoundary_nowait(Vector)                         8006    0.06754    0.06754    0.06754   1.84%\nFabArray::setVal()                                  6021    0.06634    0.06634    0.06634   1.81%\nFillBoundaryAndSync_nowait(Vector)                  4000    0.05143    0.05143    0.05143   1.40%\nFillBoundaryAndSync_nowait()                       12000    0.04882    0.04882    0.04882   1.33%\nDiagnostics::FilterComputePackFlush()               2002    0.02504    0.02504    0.02504   0.68%\nWarpX::UpdateAuxilaryData()                         4003    0.02192    0.02192    0.02192   0.60%\nWarpX::InitData()                                      1    0.01806    0.01806    0.01806   0.49%\nFabArrayBase::getFB()                              42018    0.01341    0.01341    0.01341   0.37%\nFlushFormatOpenPMD::WriteToFile()                      2    0.01063    0.01063    0.01063   0.29%\nWarpXOpenPMDPlot::WriteOpenPMDFields()                 2   0.009087   0.009087   0.009087   0.25%\nOther                                              50097    0.02962    0.02962    0.02962   0.81%\n-------------------------------------------------------------------------------------------------\n\n\n\nBEGIN REGION WarpX::Evolve()\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFilter::ApplyStencil(MultiFab)                      6000      1.556      1.556      1.556  42.46%\nWarpX::EvolveB()                                    4000     0.5875     0.5875     0.5875  16.03%\nMultiReducedDiags::ComputeDiags()                   2000     0.4138     0.4138     0.4138  11.29%\nFillBoundary_nowait()                              42012     0.2683     0.2683     0.2683   7.32%\nWarpX::EvolveE()                                    2000     0.1757     0.1757     0.1757   4.80%\nWarpX::Evolve::step                                 2000     0.1049     0.1049     0.1049   2.86%\nwarpx_py_afterstep                                  2000    0.08828    0.08828    0.08828   2.41%\namrex::Copy()                                      30012    0.08438    0.08438    0.08438   2.30%\nFabArray::setVal()                                  6000     0.0642     0.0642     0.0642   1.75%\nWarpX::SyncCurrent()                                2000    0.03135    0.03135    0.03135   0.86%\nWarpX::OneStep_nosub()                              2000    0.02297    0.02297    0.02297   0.63%\nWarpX::UpdateAuxilaryData()                         4002    0.01429    0.01429    0.01429   0.39%\nFabArrayBase::getFB()                              42012    0.01334    0.01334    0.01334   0.36%\nDiagnostics::FilterComputePackFlush()               2001     0.0105     0.0105     0.0105   0.29%\nMultiFab::Copy()                                   30012   0.007456   0.007456   0.007456   0.20%\nFillBoundary_nowait(Vector)                         8004   0.004347   0.004347   0.004347   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.003609   0.003609   0.003609   0.10%\nFabArray<FAB>::SumBoundary()                        6000   0.002875   0.002875   0.002875   0.08%\nablastr::utils::communication::SumBoundary          6000   0.002785   0.002785   0.002785   0.08%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002607   0.002607   0.002607   0.07%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002532   0.002532   0.002532   0.07%\nWarpX::OneStep()                                    2000   0.001082   0.001082   0.001082   0.03%\nWarpX::Evolve()                                        1  0.0004534  0.0004534  0.0004534   0.01%\nREG::WarpX::Evolve()                                   1  1.475e-06  1.475e-06  1.475e-06   0.00%\nOther                                              50048    0.02106    0.02106    0.02106   0.57%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      3.484      3.484      3.484  95.08%\nWarpX::Evolve()                                        1      3.484      3.484      3.484  95.08%\nWarpX::Evolve::step                                 2000      3.483      3.483      3.483  95.04%\nWarpX::OneStep()                                    2000      2.764      2.764      2.764  75.42%\nWarpX::OneStep_nosub()                              2000      2.763      2.763      2.763  75.39%\nWarpX::SyncCurrent()                                2000      1.855      1.855      1.855  50.61%\nFilter::ApplyStencil(MultiFab)                      6000      1.556      1.556      1.556  42.46%\nWarpX::EvolveB()                                    4000     0.5875     0.5875     0.5875  16.03%\nMultiReducedDiags::ComputeDiags()                   2000     0.4138     0.4138     0.4138  11.29%\nFillBoundary_nowait()                              42012     0.2816     0.2816     0.2816   7.69%\nablastr::utils::communication::SumBoundary          6000     0.1832     0.1832     0.1832   5.00%\nFabArray<FAB>::SumBoundary()                        6000     0.1804     0.1804     0.1804   4.92%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.1759     0.1759     0.1759   4.80%\nWarpX::EvolveE()                                    2000     0.1757     0.1757     0.1757   4.80%\nMultiFab::Copy()                                   30012    0.09184    0.09184    0.09184   2.51%\nwarpx_py_afterstep                                  2000    0.08828    0.08828    0.08828   2.41%\namrex::Copy()                                      30012    0.08438    0.08438    0.08438   2.30%\nFillBoundary_nowait(Vector)                         8004     0.0674     0.0674     0.0674   1.84%\nFabArray::setVal()                                  6000     0.0642     0.0642     0.0642   1.75%\nFillBoundaryAndSync_nowait(Vector)                  4000    0.05143    0.05143    0.05143   1.40%\nFillBoundaryAndSync_nowait()                       12000    0.04882    0.04882    0.04882   1.33%\nWarpX::UpdateAuxilaryData()                         4002    0.02191    0.02191    0.02191   0.60%\nDiagnostics::FilterComputePackFlush()               2001    0.01695    0.01695    0.01695   0.46%\nFabArrayBase::getFB()                              42012    0.01337    0.01337    0.01337   0.36%\nOther                                              50048    0.03133    0.03133    0.03133   0.85%\n-------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n----------------------------------------------------------\nName                            Nalloc    AvgMem    MaxMem\n----------------------------------------------------------\nThe_Pinned_Arena::Initialize()       1     3   B  8192 KiB\nUnprofiled                          53  9449   B  9472   B\nWarpX::InitData()                    9  1529   B  1536   B\n----------------------------------------------------------\n\nCpu Memory Usage:\n--------------------------------------------------------\nName                            Nalloc   AvgMem   MaxMem\n--------------------------------------------------------\nWarpX::InitData()                   48   16 MiB   16 MiB\nWarpX::SyncCurrent()             18000  443 KiB  989 KiB\nFillBoundary_nowait()            36000   12 KiB  313 KiB\nFilter::ApplyStencil(MultiFab)   60000   58 KiB  193 KiB\n--------------------------------------------------------\n\nAMReX (26.07) finalized",
+          "stderr": "/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 8985773,
+          "retained_workspace_bytes": 8981531,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 3.9801639200304635,
+          "workspace_bytes": 8981531,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "field_ledger.json": {
+            "sha256": "1c57345963048cbc2490fcebc11c792474699009eefd143ed06f1244bca83042",
+            "bytes": 4509
+          },
+          "field_ledger.py": {
+            "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+            "bytes": 4242
+          },
+          "field_raw.tar.gz": {
+            "sha256": "207ae9f54c18362004759d72f322d283ebbbc382890756475c7a8557d29932cb",
+            "bytes": 310836
+          },
+          "raw/fields/fields/openpmd_000000.h5": {
+            "sha256": "1b9d4004fedf38c4f070c0b9ea953990f80b3b0bfae2b1ca5ebc725d169ffd12",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/openpmd_002000.h5": {
+            "sha256": "93af0a57b4352f1d546344f47422388a0fadc98270c87e2741668a08c121f151",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/paraview.pmd": {
+            "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+            "bytes": 16
+          },
+          "raw/reduced/field_energy.txt": {
+            "sha256": "fe8b31237d130c71255ed5b5a03c1969529610ea7706b0652d83af271b064ba8",
+            "bytes": 177044
+          },
+          "raw/reduced/poynting.txt": {
+            "sha256": "495f98702d82518b79a41c28cb8828fbd846c390fbb24dc10a94aaf3e08da95c",
+            "bytes": 557551
+          },
+          "requested_inputs": {
+            "sha256": "434501b51ce745c8cd85f444d094e9d8b399419c56fc1ecbca3671f480b1eb95",
+            "bytes": 1845
+          },
+          "used_inputs": {
+            "sha256": "0087858d34a67699a628f3d677ed2b3660b62c2a608b26d057ea1c07d17c9946",
+            "bytes": 4574
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796454494.276402,
+        "receipt_reference": {
+          "path": "experiments/exp_03b3dc88db99f322daac60fe.json",
+          "sha256": "5c6415f82f88c069058e4a3c1455009f2095a84a95e19308350f40dd8930c21b"
+        }
+      },
+      "documents": {
+        "field_ledger.json": "{\n  \"boundary\": \"open\",\n  \"relative_residual\": -0.02956081038102164,\n  \"residual_j\": -0.6274970603963688,\n  \"initial_field_j\": 21.227329437464565,\n  \"final_native_field_j\": 0.283477168674926,\n  \"final_quadrature_field_j\": 0.28347716848283516,\n  \"quadrature_native_final_difference_j\": -1.9209084323179582e-10,\n  \"initial_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 0.0,\n    \"Bx\": 10.613664718732283,\n    \"By\": 10.613664718732283,\n    \"Bz\": 0.0\n  },\n  \"final_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 0.1374341309255426,\n    \"Bx\": 0.07302151877864627,\n    \"By\": 0.07302151877864628,\n    \"Bz\": 0.0\n  },\n  \"outward_poynting_j\": 20.31635520839327,\n  \"outward_poynting_faces_j\": [\n    5.15432908288851,\n    4.96596225377401,\n    0.0,\n    5.163418539232,\n    5.03264533249875,\n    0.0\n  ],\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"actual_steps\": 2000,\n  \"wall_seconds\": 3.5463911689585075,\n  \"quadrature_history\": [\n    {\n      \"step\": 1,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0002694104541384542,\n        \"Bx\": 10.613518784793511,\n        \"By\": 10.61351878479351,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0010793813973211921,\n        \"Bx\": 10.613075516447788,\n        \"By\": 10.613075516447788,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 10,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.027533088429084456,\n        \"Bx\": 10.597645873557653,\n        \"By\": 10.597645873557653,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 100,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 2.676788442826955,\n        \"Bx\": 8.912975033612135,\n        \"By\": 8.912975033612135,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 10.605363461714914,\n        \"Bx\": 4.28534767193873,\n        \"By\": 4.28534767193873,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 13.54020809656902,\n        \"Bx\": 1.6234948741820165,\n        \"By\": 1.6234948741820165,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 7.458844252287074,\n        \"Bx\": 3.822850278045051,\n        \"By\": 3.822850278045051,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 4.630906731195543,\n        \"Bx\": 3.0436687819463604,\n        \"By\": 3.04366878194636,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 1.7619549172338058,\n        \"Bx\": 1.104483863270023,\n        \"By\": 1.104483863270023,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.9470986036032085,\n        \"Bx\": 0.3099891499230341,\n        \"By\": 0.3099891499230342,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.6799615643538259,\n        \"Bx\": 0.23137692296387483,\n        \"By\": 0.2313769229638749,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.1374341309255426,\n        \"Bx\": 0.07302151877864627,\n        \"By\": 0.07302151877864628,\n        \"Bz\": 0.0\n      }\n    }\n  ],\n  \"headers\": {\n    \"field_energy.txt\": \"#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)\",\n    \"poynting.txt\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\"\n  },\n  \"qualification\": \"\\u8bef\\u5dee\\u5b9a\\u4f4d\\u63a2\\u7d22\\uff1b\\u4e0d\\u4ee5\\u7eaf\\u573a\\u6b8b\\u5dee\\u6263\\u9664\\u52a0\\u8f7d\\u6b8b\\u5dee\\uff1b\\u95ed\\u5408\\u5468\\u671f\\u4ee3\\u7406\\u4e0d\\u4ee3\\u8868\\u5b9e\\u9a8c\\u7535\\u6781\\u3002\",\n  \"advice_refs\": [\n    \"f532df143f894dc192bff760cee1b94d\",\n    \"39f6d0f877464fa89615ccac36d28c09\"\n  ],\n  \"checks\": {\n    \"completed\": true,\n    \"finite\": true\n  }\n}"
+      },
+      "sources": {
+        "field_ledger.py": "\"\"\"Pure Maxwell control for xpinch_field_ledger. No subtraction from loaded residuals.\nLinked revised advice f532df143f894dc192bff760cee1b94d,39f6d0f877464fa89615ccac36d28c09.\n\"\"\"\nimport os\nos.environ['OMP_NUM_THREADS']='4'\nimport argparse,json,math,time,tarfile\nfrom pathlib import Path\nimport numpy as np\nfrom pywarpx import picmi,fields,callbacks\np=argparse.ArgumentParser();p.add_argument('--boundary',choices=['open','closed'],required=True);p.add_argument('--steps',type=int,default=2000);p.add_argument('--dt-fs',type=float,default=2.);a0=p.parse_args()\nc=299792458.;eps=8.8541878128e-12;mu=1.25663706212e-6\ncells=np.array([32,32,80]);lo=np.array([-.5e-3,-.5e-3,0]);hi=np.array([.5e-3,.5e-3,2.5e-3]);spacing=(hi-lo)/cells\npbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing','absorbing','periodic']\nbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing_silver_mueller','absorbing_silver_mueller','periodic']\ngrid=picmi.Cartesian3DGrid(number_of_cells=cells.tolist(),lower_bound=lo.tolist(),upper_bound=hi.tolist(),lower_boundary_conditions=bc,upper_boundary_conditions=bc,lower_boundary_conditions_particles=pbc,upper_boundary_conditions_particles=pbc,warpx_max_grid_size=32)\nsim=picmi.Simulation(solver=picmi.ElectromagneticSolver(grid=grid,method='Yee'),time_step_size=a0.dt_fs*1e-15,max_steps=a0.steps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs')\na=.15e-3;I=260e3;rr='(x*x+y*y+1.e-40)';bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\nsim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\nfor name,typ in [('field_energy','FieldEnergy'),('poynting','FieldPoyntingFlux')]:sim.add_diagnostic(picmi.ReducedDiagnostic(name=name,diag_type=typ,period=1,path='raw/reduced/'))\nsim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=a0.steps,data_list=['E','B'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\nsim.write_input_file(file_name='requested_inputs');start=time.monotonic();sim.initialize_inputs();sim.initialize_warpx()\ndef quadrature():\n out={}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:]);w=np.ones(arr.shape)\n  for ax in range(3):\n   if arr.shape[ax]==cells[ax]+1:\n    sl=[slice(None)]*3;sl[ax]=0;w[tuple(sl)]*=.5;sl[ax]=-1;w[tuple(sl)]*=.5\n  out[component]=float(np.sum(arr*arr*w)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))\n return out\ninitial=quadrature();hist=[];step=0\ndef sample():\n global step\n step+=1\n if step in [1,2,10,100,a0.steps] or step%250==0:hist.append({'step':step,'components_j':quadrature()})\ncallbacks.installafterstep(sample);sim.step(a0.steps);elapsed=time.monotonic()-start\nfinal=quadrature();fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'));flux=float(pf[-1,8:14].sum());ini=sum(initial.values());res=float(fe[-1,2])+flux-ini\nresult={'boundary':a0.boundary,'relative_residual':res/ini,'residual_j':res,'initial_field_j':ini,'final_native_field_j':float(fe[-1,2]),'final_quadrature_field_j':sum(final.values()),'quadrature_native_final_difference_j':sum(final.values())-float(fe[-1,2]),'initial_components_j':initial,'final_components_j':final,'outward_poynting_j':flux,'outward_poynting_faces_j':pf[-1,8:14].tolist(),'actual_end_ns':float(fe[-1,1])*1e9,'actual_steps':int(fe[-1,0]),'wall_seconds':elapsed,'quadrature_history':hist,'headers':{f.name:f.read_text().splitlines()[0] for f in Path('raw/reduced').glob('*.txt')},'qualification':'\u8bef\u5dee\u5b9a\u4f4d\u63a2\u7d22\uff1b\u4e0d\u4ee5\u7eaf\u573a\u6b8b\u5dee\u6263\u9664\u52a0\u8f7d\u6b8b\u5dee\uff1b\u95ed\u5408\u5468\u671f\u4ee3\u7406\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u7535\u6781\u3002','advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09'],'checks':{'completed':int(fe[-1,0])==a0.steps,'finite':bool(np.isfinite(fe).all() and np.isfinite(pf).all())}}\nPath('field_ledger.json').write_text(json.dumps(result,indent=2,allow_nan=False))\nwith tarfile.open('field_raw.tar.gz','w:gz') as tf:tf.add('raw')\n"
+      },
+      "source_references": {
+        "field_ledger.py": {
+          "path": "review_objects/f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "bytes": 4242,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {
+        "field_raw.tar.gz": {
+          "sha256": "207ae9f54c18362004759d72f322d283ebbbc382890756475c7a8557d29932cb",
+          "bytes": 310836
+        },
+        "requested_inputs": {
+          "sha256": "434501b51ce745c8cd85f444d094e9d8b399419c56fc1ecbca3671f480b1eb95",
+          "bytes": 1845
+        },
+        "used_inputs": {
+          "sha256": "0087858d34a67699a628f3d677ed2b3660b62c2a608b26d057ea1c07d17c9946",
+          "bytes": 4574
+        }
+      },
+      "output_findings": []
+    },
+    {
+      "record": {
+        "id": "exp_aed4df4ce709b911e0129312",
+        "status": "succeeded",
+        "operator_guidance_ids": [],
+        "created_at": 1796454602.72742,
+        "timeout": 20334.457981348038,
+        "requested_timeout": 300,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "field_ledger.py",
+          "args": [
+            "--boundary",
+            "closed",
+            "--steps",
+            "2000",
+            "--dt-fs",
+            "2"
+          ],
+          "inputs": {
+            "field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"
+          },
+          "capability": "warpx-cpu-26.07",
+          "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+        },
+        "outputs": [
+          "field_ledger.json",
+          "field_raw.tar.gz",
+          "requested_inputs",
+          "used_inputs"
+        ],
+        "commitment": null,
+        "key": null,
+        "storage_forecast": {
+          "raw_bytes": 15000000,
+          "temporary_bytes": 15000000,
+          "archive_bytes": 8000000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": null,
+        "plan": "note_591eaffee4504875ba412823",
+        "research_direction": "xpinch_field_ledger",
+        "measurements": {
+          "relative_residual": [
+            "field_ledger.json",
+            "relative_residual"
+          ],
+          "residual_j": [
+            "field_ledger.json",
+            "residual_j"
+          ]
+        },
+        "pid": 567202,
+        "worker_identity": {
+          "pid": 567202,
+          "starttime": "35507572",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_aed4df4ce709b911e0129312"
+          ],
+          "launched_at": "2026-12-05T07:10:03.079589+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796454603.079762,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 2e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (2,2,2)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 0\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (1,1,1)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 4.573 ... 4.573 ... 4.573\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFillBoundary_nowait()                              42018      1.569      1.569      1.569  34.31%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nMultiReducedDiags::ComputeDiags()                   2001     0.4139     0.4139     0.4139   9.05%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nWarpX::Evolve::step                                 2000    0.09914    0.09914    0.09914   2.17%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30018    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6021    0.07121    0.07121    0.07121   1.56%\nWarpX::SyncCurrent()                                2000    0.03014    0.03014    0.03014   0.66%\nWarpX::OneStep_nosub()                              2000    0.02189    0.02189    0.02189   0.48%\nWarpX::UpdateAuxilaryData()                         4003    0.01581    0.01581    0.01581   0.35%\nFabArrayBase::getFB()                              42018    0.01366    0.01366    0.01366   0.30%\nDiagnostics::FilterComputePackFlush()               2002    0.01043    0.01043    0.01043   0.23%\nWarpX::InitData()                                      1   0.007729   0.007729   0.007729   0.17%\nMultiFab::Copy()                                   30018   0.007714   0.007714   0.007714   0.17%\nFillBoundary_nowait(Vector)                         8006   0.005555   0.005555   0.005555   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.004143   0.004143   0.004143   0.09%\nFabArray<FAB>::SumBoundary()                        6000   0.002997   0.002997   0.002997   0.07%\nablastr::utils::communication::SumBoundary          6000   0.002822   0.002822   0.002822   0.06%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002585   0.002585   0.002585   0.06%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002514   0.002514   0.002514   0.05%\nWarpX::OneStep()                                    2000   0.001088   0.001088   0.001088   0.02%\nFlushFormatOpenPMD::WriteToFile()                      2   0.001038   0.001038   0.001038   0.02%\nWarpX::Evolve()                                        1  0.0004058  0.0004058  0.0004058   0.01%\nREG::WarpX::Evolve()                                   1  1.769e-06  1.769e-06  1.769e-06   0.00%\nOther                                              50099     0.0312     0.0312     0.0312   0.68%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      4.407      4.407      4.407  96.37%\nWarpX::Evolve()                                        1      4.407      4.407      4.407  96.37%\nWarpX::Evolve::step                                 2000      4.406      4.406      4.406  96.33%\nWarpX::OneStep()                                    2000      3.195      3.195      3.195  69.85%\nWarpX::OneStep_nosub()                              2000      3.194      3.194      3.194  69.83%\nWarpX::SyncCurrent()                                2000      2.402      2.402      2.402  52.53%\nFillBoundary_nowait()                              42018      1.583      1.583      1.583  34.62%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nablastr::utils::communication::SumBoundary          6000     0.7274     0.7274     0.7274  15.90%\nFabArray<FAB>::SumBoundary()                        6000     0.7245     0.7245     0.7245  15.84%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.7198     0.7198     0.7198  15.74%\nFillBoundary_nowait(Vector)                         8006     0.5735     0.5735     0.5735  12.54%\nMultiReducedDiags::ComputeDiags()                   2001     0.4139     0.4139     0.4139   9.05%\nFillBoundaryAndSync_nowait(Vector)                  4000     0.3048     0.3048     0.3048   6.66%\nFillBoundaryAndSync_nowait()                       12000     0.3022     0.3022     0.3022   6.61%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nMultiFab::Copy()                                   30018    0.08459    0.08459    0.08459   1.85%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30018    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6021    0.07121    0.07121    0.07121   1.56%\nDiagnostics::FilterComputePackFlush()               2002    0.02735    0.02735    0.02735   0.60%\nWarpX::UpdateAuxilaryData()                         4003    0.02394    0.02394    0.02394   0.52%\nWarpX::InitData()                                      1    0.02063    0.02063    0.02063   0.45%\nFabArrayBase::getFB()                              42018     0.0142     0.0142     0.0142   0.31%\nFlushFormatOpenPMD::WriteToFile()                      2    0.01177    0.01177    0.01177   0.26%\nOther                                              50099    0.04276    0.04276    0.04276   0.93%\n-------------------------------------------------------------------------------------------------\n\n\n\nBEGIN REGION WarpX::Evolve()\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n-------------------------------------------------------------------------------------------------\nFillBoundary_nowait()                              42012      1.569      1.569      1.569  34.30%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nMultiReducedDiags::ComputeDiags()                   2000     0.4136     0.4136     0.4136   9.04%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nWarpX::Evolve::step                                 2000    0.09914    0.09914    0.09914   2.17%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30012    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6000    0.06841    0.06841    0.06841   1.50%\nWarpX::SyncCurrent()                                2000    0.03014    0.03014    0.03014   0.66%\nWarpX::OneStep_nosub()                              2000    0.02189    0.02189    0.02189   0.48%\nWarpX::UpdateAuxilaryData()                         4002     0.0158     0.0158     0.0158   0.35%\nFabArrayBase::getFB()                              42012    0.01366    0.01366    0.01366   0.30%\nDiagnostics::FilterComputePackFlush()               2001     0.0104     0.0104     0.0104   0.23%\nMultiFab::Copy()                                   30012   0.007712   0.007712   0.007712   0.17%\nFillBoundary_nowait(Vector)                         8004   0.005552   0.005552   0.005552   0.12%\nFillBoundaryAndSync_nowait()                       12000   0.004143   0.004143   0.004143   0.09%\nFabArray<FAB>::SumBoundary()                        6000   0.002997   0.002997   0.002997   0.07%\nablastr::utils::communication::SumBoundary          6000   0.002822   0.002822   0.002822   0.06%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002585   0.002585   0.002585   0.06%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002514   0.002514   0.002514   0.05%\nWarpX::OneStep()                                    2000   0.001088   0.001088   0.001088   0.02%\nWarpX::Evolve()                                        1  0.0004058  0.0004058  0.0004058   0.01%\nREG::WarpX::Evolve()                                   1  1.769e-06  1.769e-06  1.769e-06   0.00%\nOther                                              50048    0.02261    0.02261    0.02261   0.49%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      4.407      4.407      4.407  96.37%\nWarpX::Evolve()                                        1      4.407      4.407      4.407  96.37%\nWarpX::Evolve::step                                 2000      4.406      4.406      4.406  96.33%\nWarpX::OneStep()                                    2000      3.195      3.195      3.195  69.85%\nWarpX::OneStep_nosub()                              2000      3.194      3.194      3.194  69.83%\nWarpX::SyncCurrent()                                2000      2.402      2.402      2.402  52.53%\nFillBoundary_nowait()                              42012      1.583      1.583      1.583  34.61%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nablastr::utils::communication::SumBoundary          6000     0.7274     0.7274     0.7274  15.90%\nFabArray<FAB>::SumBoundary()                        6000     0.7245     0.7245     0.7245  15.84%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.7198     0.7198     0.7198  15.74%\nFillBoundary_nowait(Vector)                         8004      0.573      0.573      0.573  12.53%\nMultiReducedDiags::ComputeDiags()                   2000     0.4136     0.4136     0.4136   9.04%\nFillBoundaryAndSync_nowait(Vector)                  4000     0.3048     0.3048     0.3048   6.66%\nFillBoundaryAndSync_nowait()                       12000     0.3022     0.3022     0.3022   6.61%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nMultiFab::Copy()                                   30012    0.08459    0.08459    0.08459   1.85%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30012    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6000    0.06841    0.06841    0.06841   1.50%\nWarpX::UpdateAuxilaryData()                         4002    0.02393    0.02393    0.02393   0.52%\nDiagnostics::FilterComputePackFlush()               2001    0.01765    0.01765    0.01765   0.39%\nFabArrayBase::getFB()                              42012    0.01388    0.01388    0.01388   0.30%\nOther                                              50048    0.03358    0.03358    0.03358   0.73%\n-------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n----------------------------------------------------------\nName                            Nalloc    AvgMem    MaxMem\n----------------------------------------------------------\nThe_Pinned_Arena::Initialize()       1     3   B  8192 KiB\nUnprofiled                          53  9453   B  9472   B\nWarpX::InitData()                    9  1530   B  1536   B\n----------------------------------------------------------\n\nCpu Memory Usage:\n---------------------------------------------------------\nName                            Nalloc   AvgMem    MaxMem\n---------------------------------------------------------\nWarpX::InitData()                   48   16 MiB    16 MiB\nFillBoundary_nowait()           468000  138 KiB  1048 KiB\nWarpX::SyncCurrent()             18000  356 KiB   989 KiB\nFilter::ApplyStencil(MultiFab)   60000   49 KiB   193 KiB\n---------------------------------------------------------\n\nAMReX (26.07) finalized",
+          "stderr": "/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 8963147,
+          "retained_workspace_bytes": 8958905,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 4.884417674969882,
+          "workspace_bytes": 8958905,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "field_ledger.json": {
+            "sha256": "e66486d782d6449b0b3eef725da6f50f838790dc4f587687ff3faac105534800",
+            "bytes": 4502
+          },
+          "field_ledger.py": {
+            "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+            "bytes": 4242
+          },
+          "field_raw.tar.gz": {
+            "sha256": "1e3bed5094de5ea4da5465440d37d494a0166172c1e5188be3f5bc7a8e520aaa",
+            "bytes": 280401
+          },
+          "raw/fields/fields/openpmd_000000.h5": {
+            "sha256": "c37579149044c7aaa74676d9bde33c8bd2a76bfc2b4f4b609ccded74b2e63939",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/openpmd_002000.h5": {
+            "sha256": "bbfb1ee8edfad82bd0e77d536424ef9dd102660c0075fba0c5ae4fe6d2133bcb",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/paraview.pmd": {
+            "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+            "bytes": 16
+          },
+          "raw/reduced/field_energy.txt": {
+            "sha256": "b05b34025325ca53a578d8a975125fd69310374c73bb99c2de127b530a41de7e",
+            "bytes": 177044
+          },
+          "raw/reduced/poynting.txt": {
+            "sha256": "9f6b835f7b7b3a1a5a2bb2e78b289263dfa386b489f45fe340b2ea196d8d7843",
+            "bytes": 565503
+          },
+          "requested_inputs": {
+            "sha256": "74d407728cea14a562e60f99c425cf351bb8ded1aea01c8e65d8c9c8d02888b8",
+            "bytes": 1777
+          },
+          "used_inputs": {
+            "sha256": "15d3cb6d2be1e0622fa21eed11229923b6fd475ee45ad958eb8d1794744d2f29",
+            "bytes": 4506
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796454608.0623102,
+        "receipt_reference": {
+          "path": "experiments/exp_aed4df4ce709b911e0129312.json",
+          "sha256": "984c640af036f70935d282ba84fbe8d3db79d4d36bd511b8b1762320ee125f81"
+        }
+      },
+      "documents": {
+        "field_ledger.json": "{\n  \"boundary\": \"closed\",\n  \"relative_residual\": 7.990582151859365e-06,\n  \"residual_j\": 0.00016961871973464326,\n  \"initial_field_j\": 21.227329437464565,\n  \"final_native_field_j\": 21.2274990561843,\n  \"final_quadrature_field_j\": 21.227499041799653,\n  \"quadrature_native_final_difference_j\": -1.4384646362941567e-08,\n  \"initial_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 0.0,\n    \"Bx\": 10.613664718732283,\n    \"By\": 10.613664718732283,\n    \"Bz\": 0.0\n  },\n  \"final_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 18.390175762017968,\n    \"Bx\": 1.4186616398908443,\n    \"By\": 1.418661639890844,\n    \"Bz\": 0.0\n  },\n  \"outward_poynting_j\": 0.0,\n  \"outward_poynting_faces_j\": [\n    -9.20164706971203e-16,\n    2.49429061525001e-16,\n    0.0,\n    9.20164706971203e-16,\n    -2.49429061525001e-16,\n    0.0\n  ],\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"actual_steps\": 2000,\n  \"wall_seconds\": 4.475483366986737,\n  \"quadrature_history\": [\n    {\n      \"step\": 1,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0009130276834850333,\n        \"Bx\": 10.613208264504706,\n        \"By\": 10.613208264504705,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0036502035989907367,\n        \"Bx\": 10.611839855130345,\n        \"By\": 10.611839855130345,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 10,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.08975109101773833,\n        \"Bx\": 10.5687949242047,\n        \"By\": 10.5687949242047,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 100,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 4.117953861121688,\n        \"Bx\": 8.554726527973385,\n        \"By\": 8.554726527973385,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 14.381999843891471,\n        \"Bx\": 3.42272244659418,\n        \"By\": 3.42272244659418,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 16.286653661459606,\n        \"Bx\": 2.4703981876711842,\n        \"By\": 2.4703981876711847,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 4.356889758248442,\n        \"Bx\": 8.43526440436513,\n        \"By\": 8.43526440436513,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 8.904387267753378,\n        \"Bx\": 6.161529710836649,\n        \"By\": 6.161529710836648,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 17.780343748269008,\n        \"Bx\": 1.7235639913299483,\n        \"By\": 1.7235639913299479,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 9.803170495645801,\n        \"Bx\": 5.712132033895637,\n        \"By\": 5.712132033895638,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 2.201625885735169,\n        \"Bx\": 9.512888539821923,\n        \"By\": 9.512888539821923,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 18.390175762017968,\n        \"Bx\": 1.4186616398908443,\n        \"By\": 1.418661639890844,\n        \"Bz\": 0.0\n      }\n    }\n  ],\n  \"headers\": {\n    \"field_energy.txt\": \"#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)\",\n    \"poynting.txt\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\"\n  },\n  \"qualification\": \"\\u8bef\\u5dee\\u5b9a\\u4f4d\\u63a2\\u7d22\\uff1b\\u4e0d\\u4ee5\\u7eaf\\u573a\\u6b8b\\u5dee\\u6263\\u9664\\u52a0\\u8f7d\\u6b8b\\u5dee\\uff1b\\u95ed\\u5408\\u5468\\u671f\\u4ee3\\u7406\\u4e0d\\u4ee3\\u8868\\u5b9e\\u9a8c\\u7535\\u6781\\u3002\",\n  \"advice_refs\": [\n    \"f532df143f894dc192bff760cee1b94d\",\n    \"39f6d0f877464fa89615ccac36d28c09\"\n  ],\n  \"checks\": {\n    \"completed\": true,\n    \"finite\": true\n  }\n}"
+      },
+      "sources": {
+        "field_ledger.py": "\"\"\"Pure Maxwell control for xpinch_field_ledger. No subtraction from loaded residuals.\nLinked revised advice f532df143f894dc192bff760cee1b94d,39f6d0f877464fa89615ccac36d28c09.\n\"\"\"\nimport os\nos.environ['OMP_NUM_THREADS']='4'\nimport argparse,json,math,time,tarfile\nfrom pathlib import Path\nimport numpy as np\nfrom pywarpx import picmi,fields,callbacks\np=argparse.ArgumentParser();p.add_argument('--boundary',choices=['open','closed'],required=True);p.add_argument('--steps',type=int,default=2000);p.add_argument('--dt-fs',type=float,default=2.);a0=p.parse_args()\nc=299792458.;eps=8.8541878128e-12;mu=1.25663706212e-6\ncells=np.array([32,32,80]);lo=np.array([-.5e-3,-.5e-3,0]);hi=np.array([.5e-3,.5e-3,2.5e-3]);spacing=(hi-lo)/cells\npbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing','absorbing','periodic']\nbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing_silver_mueller','absorbing_silver_mueller','periodic']\ngrid=picmi.Cartesian3DGrid(number_of_cells=cells.tolist(),lower_bound=lo.tolist(),upper_bound=hi.tolist(),lower_boundary_conditions=bc,upper_boundary_conditions=bc,lower_boundary_conditions_particles=pbc,upper_boundary_conditions_particles=pbc,warpx_max_grid_size=32)\nsim=picmi.Simulation(solver=picmi.ElectromagneticSolver(grid=grid,method='Yee'),time_step_size=a0.dt_fs*1e-15,max_steps=a0.steps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs')\na=.15e-3;I=260e3;rr='(x*x+y*y+1.e-40)';bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\nsim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\nfor name,typ in [('field_energy','FieldEnergy'),('poynting','FieldPoyntingFlux')]:sim.add_diagnostic(picmi.ReducedDiagnostic(name=name,diag_type=typ,period=1,path='raw/reduced/'))\nsim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=a0.steps,data_list=['E','B'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\nsim.write_input_file(file_name='requested_inputs');start=time.monotonic();sim.initialize_inputs();sim.initialize_warpx()\ndef quadrature():\n out={}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:]);w=np.ones(arr.shape)\n  for ax in range(3):\n   if arr.shape[ax]==cells[ax]+1:\n    sl=[slice(None)]*3;sl[ax]=0;w[tuple(sl)]*=.5;sl[ax]=-1;w[tuple(sl)]*=.5\n  out[component]=float(np.sum(arr*arr*w)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))\n return out\ninitial=quadrature();hist=[];step=0\ndef sample():\n global step\n step+=1\n if step in [1,2,10,100,a0.steps] or step%250==0:hist.append({'step':step,'components_j':quadrature()})\ncallbacks.installafterstep(sample);sim.step(a0.steps);elapsed=time.monotonic()-start\nfinal=quadrature();fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'));flux=float(pf[-1,8:14].sum());ini=sum(initial.values());res=float(fe[-1,2])+flux-ini\nresult={'boundary':a0.boundary,'relative_residual':res/ini,'residual_j':res,'initial_field_j':ini,'final_native_field_j':float(fe[-1,2]),'final_quadrature_field_j':sum(final.values()),'quadrature_native_final_difference_j':sum(final.values())-float(fe[-1,2]),'initial_components_j':initial,'final_components_j':final,'outward_poynting_j':flux,'outward_poynting_faces_j':pf[-1,8:14].tolist(),'actual_end_ns':float(fe[-1,1])*1e9,'actual_steps':int(fe[-1,0]),'wall_seconds':elapsed,'quadrature_history':hist,'headers':{f.name:f.read_text().splitlines()[0] for f in Path('raw/reduced').glob('*.txt')},'qualification':'\u8bef\u5dee\u5b9a\u4f4d\u63a2\u7d22\uff1b\u4e0d\u4ee5\u7eaf\u573a\u6b8b\u5dee\u6263\u9664\u52a0\u8f7d\u6b8b\u5dee\uff1b\u95ed\u5408\u5468\u671f\u4ee3\u7406\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u7535\u6781\u3002','advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09'],'checks':{'completed':int(fe[-1,0])==a0.steps,'finite':bool(np.isfinite(fe).all() and np.isfinite(pf).all())}}\nPath('field_ledger.json').write_text(json.dumps(result,indent=2,allow_nan=False))\nwith tarfile.open('field_raw.tar.gz','w:gz') as tf:tf.add('raw')\n"
+      },
+      "source_references": {
+        "field_ledger.py": {
+          "path": "review_objects/f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "bytes": 4242,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {
+        "field_raw.tar.gz": {
+          "sha256": "1e3bed5094de5ea4da5465440d37d494a0166172c1e5188be3f5bc7a8e520aaa",
+          "bytes": 280401
+        },
+        "requested_inputs": {
+          "sha256": "74d407728cea14a562e60f99c425cf351bb8ded1aea01c8e65d8c9c8d02888b8",
+          "bytes": 1777
+        },
+        "used_inputs": {
+          "sha256": "15d3cb6d2be1e0622fa21eed11229923b6fd475ee45ad958eb8d1794744d2f29",
+          "bytes": 4506
+        }
+      },
+      "output_findings": []
+    }
+  ],
+  "validation_experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306",
+    "exp_03b3dc88db99f322daac60fe",
+    "exp_aed4df4ce709b911e0129312"
+  ],
+  "blockers": [],
+  "limitations": [
+    "\u5b8c\u6574\u52a0\u8f7d\u6b8b\u5dee\u4e3a\u6c22\u589e\u80fd5.74\u500d\uff0c\u4e0d\u80fd\u8ba4\u5b9a\u80fd\u91cf\u95ed\u5408\u6216\u4f5c\u673a\u5236\u5f52\u56e0\u3002",
+    "\u672b\u6001\u539f\u751fYee\u4ea4\u9519\u6570\u7ec4\u672a\u4fdd\u7559\uff0c\u5bfc\u51fa\u5355\u5143\u4e2d\u5fc3\u573a\u5e73\u65b9\u79ef\u5206\u4e0d\u7b49\u4e8e\u539f\u751f\u573a\u80fd\u3002",
+    "\u5206\u5c42\u62bd\u6837\u6539\u5584\u521d\u6001\u8986\u76d6\uff0c\u672a\u8bc1\u660e\u9ad8\u80fd\u5c3e\u90e8\u53ca\u7535\u529f\u6536\u655b\u3002",
+    "\u8fb9\u754c\u53ca\u521d\u59cb\u5e93\u5b58\u672a\u5b9e\u9a8c\u6620\u5c04\uff0c\u7535\u5b50\u5c3a\u5ea6\u672a\u89e3\u6790\uff1b\u77ed\u7a97\u4e0d\u652f\u6301MeV\u53d1\u5c04\u590d\u73b0\u3002",
+    "\u91cd\u65b0\u8bb0\u8d26\u4e0d\u7b49\u4e8e\u6570\u503c\u4fee\u590d\uff1b\u7eaf\u573a\u6b8b\u5dee\u4e0d\u5f97\u4ece\u52a0\u8f7d\u6b8b\u5dee\u6263\u9664\u3002"
+  ],
+  "instrument_sources": {
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+    "sources": {},
+    "source_references": {},
+    "omitted": {
+      "bin/python": "Large identity file; not included in the compact text review bundle"
+    },
+    "authority": "Hash-bound runtime text dependencies; not method qualification"
+  },
+  "verdict": {
+    "decision": "continue",
+    "rationale": "Existing source-bound evolution and audit evidence supports limited instrument readiness for reporting diagnostics from the inspected 4 ps conditional CH2 model. Approval covers realized time, sampled work accounting, initial sample coverage, boundary fluxes and the reported energy residual. It does not qualify energy closure, converged component-wise work, MeV mechanism attribution, experimental reproduction or hypothesis evidence.",
+    "findings": [
+      "The instrument-family requirement is satisfied. Solver development is authorized with reference preservation and source-bound qualification; registration is null. The inspected user-space diagnostics do not replace the WarpX solver. The method's two source hashes and runtime identity match exp_f96f105d9f0eed20b0f5f3ad; identity alone does not establish correctness.",
+      "The source implements explicit Yee electromagnetic PIC on a 32\u00d732\u00d780 Cartesian grid spanning 1\u00d71\u00d72.5 mm, with periodic axial boundaries and transverse Silver\u2013Mueller field absorption and particle absorption. The neutral Gaussian CH2 initialization uses ne=10^24 m^-3, radius parameter 150 micrometres, Te=100 eV, Ti=10 eV and a nominal 260 kA drift/current initialization. This is a declared conditional column model without an established electrode or return-current mapping.",
+      "The loaded execution completed 2000 steps at 2 fs, reaching 0.004 ns. The host records exploration stage and no purpose for that execution; its purpose therefore remains unknown. The subsequent diagnostic audit rereads the same trajectory and is not an independent physical replication. These are actual evolution results, not merely operator unit tests.",
+      "The inspected work estimator independently integrates electric work and compares its sum with kinetic-energy change. Fixed spatial strata, deterministic hash selection and inverse-inclusion weights are implemented. The audit reports weighted L1 error 1.079%, estimated population-weight difference 1.564% and effective sample size about 383 from 640 tracked protons. Agreement of summed work does not independently validate each cylindrical component or rare energetic tails.",
+      "The loaded ledger reports initial energy 21.2743 J, final energy 8.95918 J, absorbed particle energy 0.125048 J and outward Poynting energy 11.6253 J. Its residual is -0.564737 J, or -2.655% of initial energy and 5.742 times the hydrogen energy gain. This supports reporting an unresolved accounting/conservation discrepancy, not successful numerical repair or physical attribution.",
+      "The pure-field open and periodic controls report residuals -0.627497 J and +0.000169619 J, respectively. Their source and outputs support boundary-related investigation but do not identify the loaded discrepancy uniquely or justify subtracting the vacuum residual. The loaded final native staggered arrays were not retained, limiting independent final field quadrature.",
+      "Spatial resolution is 31.25 micrometres, while the declared Debye length and electron skin depth are approximately 0.0743 and 5.31 micrometres. Electron scales are unresolved. The 4 ps coverage and existing diagnostics do not establish production-window or spatial convergence, and their limitations are compatible with this narrowly declared diagnostic scope.",
+      "There is concrete diagnostic progress and no demonstrated repeated-polling pattern in the bounded record. Measured stepping throughput is about 23.96 steps/s. The worker's declared 21170-second complete long-window cycle exceeds the snapshot's approximately 20401 seconds remaining; that forecast is not a validated production budget. receipt_progress is empty. Raw archives and used_inputs are listed but their contents were not inspected; the used_inputs asset retrieval was unavailable."
+    ],
+    "next_action": "Consider one compact matched source-intervention commissioning comparison within the affordable time window, retaining Maxwell feedback and recording intervention charge, current and energy alongside work and ledger residuals; treat it as conditional model discrimination.",
+    "prerequisites": [],
+    "evidence_requests": []
+  },
+  "reviewed_at": 1796455523.4562123,
+  "packet_sha256": "88f6784066ef552ee781455e2100bd432a5368cb37a6fb443f52afb8d29044db"
+}

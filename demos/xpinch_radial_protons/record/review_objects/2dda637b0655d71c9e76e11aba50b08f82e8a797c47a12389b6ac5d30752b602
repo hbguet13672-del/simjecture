@@ -1,0 +1,26 @@
+{
+  "id": "note_23cf6fc2918502783ed3c00c",
+  "created_at": 1796452628.3855433,
+  "authority": "worker_note",
+  "statement": "承接9B e8ec38379bcc4373a4429b4ac89670fb revise与0bf8df05de1b49d2b86a349c2618165f：关闭4ps时间控制。轴向周期场/粒子回路与既有全吸收4ps基线作同初态边界对照；只诊断端面耗尽，不宣称周期回路代表实验电极。记录全部六面能流、粒子损失、场和电流历史、Wr/Wphi/Wz，敏感则阻断未经限定长窗归因。先4ps后决定空间加密与长窗。保持原初态、密度及方程。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_9ffac3ed223fd178b6dbf36d",
+    "exp_8bdcc42b38e0eec400df36b5"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "PEC加10%输入场": "无实验和供能依据，不采用",
+    "轴向周期回路": "消除轴向净粒子流失的条件边界对照，几何改变显式保留",
+    "空间细化": "边界比较后在相关场形成窗执行"
+  },
+  "estimated_seconds": 2400.0,
+  "evidence_bindings": {
+    "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74",
+    "exp_9ffac3ed223fd178b6dbf36d": "1b4d26ef629a3c646db9f825dfd952f9b975ea2fc1d2bf1510387c5a3754817a",
+    "exp_8bdcc42b38e0eec400df36b5": "dee4274234bcbb58b9ecea796bca2144cf1c502cbab9589eab83e48ccc160148"
+  }
+}

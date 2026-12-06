@@ -1,0 +1,146 @@
+{"role": "tool", "tool_call_id": "call_c2451c971985400297a1bb0e2c55cc23"}
+CONTENT:
+Exit code: 0
+  do not extrapolate an analysis runtime as simulation throughput. Use measured coverage
+  and remaining cost to choose useful next work. You retain control over your strategy.
+- After building a new instrument, add its descriptor to the configured capability
+  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+  worker, or omit machine for a local instrument. A study with one SSH worker can infer it.
+  Use the returned name (the machine-scoped alias) in run/method/commit/read_instrument.
+  Existing identities cannot change; new runtime variants need new names and qualification.
+  Optionally attach the structured development provenance described above. New registered
+  instruments always need a source-bound production-method approval before evidence runs.
+  Remote probe deadlines/retries are reported in lab.status()['registration'], including
+  recent transport errors. Ask the director for registration_tuning when a measured
+  slow probe needs more time; do not repeat unchanged timed-out calls. Identity changes
+  or rejected requests require repair, not a longer timeout. Report reserve is protected.
+- Keep raw arrays in outputs, with a compact result.json; optionally specify
+  review_documents=['result.json']. Reviewers see compact documents and raw file hashes,
+  not binary contents. Under the remote policy, explicitly fetch those compact documents
+  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+  Use strict JSON (null plus an explicit reason for undefined values),
+  numeric arrays rather than pickle/object arrays, and periodic on-disk checkpoints.
+- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+  save compact PNG figures as declared outputs: key field slices with coordinates/units,
+  time histories and conservation/error controls, plus matched comparisons when available.
+  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+  Use common color scales for comparable fields, explicit times and slice locations;
+  generate an animation only when enough real snapshots were saved. Exploratory/failed
+  results can be plotted with their actual status. Link decisive figures in RESULTS.md.
+  The host collects recorded images and bounded array previews in ../VISUALIZATIONS.md.
+  Generic index-coordinate previews do not replace physically labeled scientific plots.
+  Keep large resident arrays on their worker; collect compact figures as declared outputs.
+- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+  This queues prompt director attention.
+  Set feedback_requirement='required' when you need the returned result before
+  finalizing, or 'advisory' for optional assistance. This declaration is frozen
+  with the request before dispatch; omitting it leaves legacy need unspecified.
+  Use lab.wait to wait for required feedback; the declaration alone does not park you.
+  It does not block independent work or grant scientific approval or permissions.
+  The director can return advice or assign
+  multiple temporary workers with separate workspaces. They inherit your frozen
+  context and attached files, and return explicit artifacts and checks. You may
+  continue independent work, or call lab.wait('Await the requested help',
+  help_requests=[h['id']]) and end the turn. lab.help_status(h['id']) returns the
+  helper results, failures and unresolved issues. A resolved request means a response
+  is available, not that the original problem or scientific claim is solved.
+  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+  'patch.py', 'candidate_patch.py') verifies its recorded hash and copies it without
+  overwriting your files. Imported code/results remain unreviewed; apply the normal
+# 实验约束到计算输入的映射
+
+适用文献：Klir等，Phys. Rev. Lett. 136,145101(2026)，DOI 10.1103/qdgp-tydj。原PDF、文本及Crossref信息的SHA256见INPUT_SOURCES.json。本文行号针对klir2026.txt；PDF页码145101-1至7。下列推断不是新增实验测量。
+
+|输入或观测|原文位置|实验约束及证据类型|旧计算使用值或缺口|下一检验决定|
+|---|---|---|---|---|
+|锥电极和轴孔|145101-2，Experimental setup；文本88–100|装置描述：锥角60°，轴孔直径1 mm；A-K间隙1.5–3.3 mm|PIC 1×1×2.5 mm笛卡尔盒，无实体锥；轴向周期模型无电极损失|几何不能由周期端面替代。有限导体代理采用半角30°并显式说明解释；电极外半径未知，须敏感性控制。|
+|可重复高能状态|145101-2，139–144|CH2直径≤40μm；MAIZE 2.1–2.8 mm、XP 2.0–2.5 mm；最高3.3 MeV对应30μm纤维|参考间隙2.5 mm可与两装置范围相交；不能以调节局域状态拟合3.3 MeV|固定参考2.5 mm；2.1、2.8 mm只可作为未拟合条件或声明几何变化，不冒充独立实验验证。|
+|电流|145101-3至4；图3和质子飞行时间段|图3硬X射线时约250 kA；发射时电流由时序推断，非局部电流剖面测量|260 kA高斯电流，a=150μm；轨道300 kA、a=30μm为论文讨论假设|保留总电流来源；局域载流半径、径向分量及回流路径未测。|
+|相对极性|145101-4 Discussion；402–430|传统正离子向阴极；原文讨论常规电流及径向电流中断|静态轨道sign=+为I与Ez同向，sign=−为反向；28条径向见证只在反向子集|没有瞬态反向局域Ez的测量；该见证不能直接反驳实验条件下传统机制。|
+|返回电流|145101-2图1、文本107–108；145101-5 Radiography|存在return-current posts；个别post替换为待诊断爆炸丝|PIC无回流杆/电极/驱动回路；给定B采用无限柱外1/r|回流几何、阻抗、分配及时序不足以唯一重建；孤立柱释放初始磁能不等于实验中断。|
+|局域密度、温度、电离态|全文setup/results未给加速瞬间ne、Te及CH2局域质量分数|未知，发光成像不足以确定局域电子库存及电荷亏损|ne=1e24 m−3、Te=100 eV、Ti=10 eV，H+、C6+、中性高斯柱为条件初态|不能当测量。Debye≈0.0743μm、skin≈5.31μm与31.25μm网格之差仍阻断场精度判断。|
+|原始线质量|145101-4；388–391|30μm CH2纤维7μg/cm=7e−7 kg/m，原始库存|旧高斯柱≈2.1e−10 kg/m，只约原始线质量3e−4|须说明发射区保留质量、碎裂及电极等离子体贡献，不能当全纤维复现。|
+|局域轴向电势|145101-4；366–384|3 MeV离子能量对应约3 MV加速电压，是推断；V≈−L dI/dt≈3MV为候选解释；远端B-dot有1.5GHz频谱|静态轨道直接指定3MV及剖面；没有实验局域Ez(z,r,t)或反向电势|约3MV不是独立测得的局域边界电压，不能用它作为待解释能谱的独立输入证明机制。|
+|外部供能|同上；2018引用Klir等NJP20,053064第4节，literature/4653...txt 323–460|电感储能释放及间隙二极管假说；2018是不同GIT-12装置、氘等离子体和30MV，不能迁移为2026局部电路测量|旧PIC初始场能约21.22J，外加100keV/电子冲量约0.06481J；完整残差未闭合|仅按实际初态与外部冲量记账；缺L、回路电压及供能时序时保留条件域。|
+|源空间/时间|145101-3，deflectometry与TOF段|高能虚源约210μm直径、270μm高、脉宽<1ns，为诊断推断|R=105μm球、a=150μm高斯半径以及12ps覆盖分别为选择的参考域，不是同等源诊断|比较必须使用探测器接受度、虚源重建和发射持续时间，不能以初始几何或首边界时间代替。|
+
+## 当前比较选择与适用范围
+
+本映射承接review_d04c77dd7df797146564429d及已revise的03e752a12c2440dab83c037521612c98：保留显式电功、完整能量预算和匹配物理窗；不重复旧dt或边界资格，不自动降为1D。preserved_initial_energy_audit的原阈值1e−6J已由exp_39f094ed60ba585efc0646ce的2.77556e−17J达到。exp_8ba5065bcd75e21c1de97901逐物种t=0核对差3.46945e−17J；未找到初始能漏记。原始t=0 reduced首行为脉冲前，2fs行不能替代t=0。完整系统残差保持。API拒绝同方向步骤完结绑定后，以inconclusive关闭分配，不能把规划状态当科学接受。
+
+三个可行路线的比较：
+
+1. 有限间隙加载PIC：与原目标最接近，但在旧网格上更换电极不能解决电子尺度和完整残差；局部电路/库存未知。短启动不足以回答场生成。仍保留为后续直接检验，不能认定物理不可行。
+2. 具体缺陷修复：初始能和末态原生/reduced能已经核对，尚未定位能解释完整加载残差的具体缺陷；当前无依据盲改后端。
+3. 有限电极静电源需求：用已报告几何检验此前孤立球Q需求的适用性，可能改变下一步是优先约束源电荷还是边界/位置。采用轴对称导体边界元及独立接地平面像电荷控制。它是冻结正电荷分布的条件静电快照，不模拟中断、电子补充、粒子电功或实验复现；无可归因的动态增能，不新增机制资格。
+
+选择3作为有界源比较，计入原3000秒桥接累计分配。两电极等势接地是只计算诱导势修正的条件，不代表实验两端电压相等；真实驱动场须单独叠加并被测量。源净电荷38.5533nC由孤立R=105μm、表面3.3MV需求指定，不是实验测量。球形源、电极半角解释、外径和源位置全部显式敏感性控制。若变化超过10%且数值误差≤1%，优先保留有限几何预算；若低于10%，仅支持所测静电域的局部近似；误差超标保留未识别，不重开旧PIC。
+reviews [('review_d04c77dd7df797146564429d', 'resolved')]
+keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+
+Full console and rotated archives: tool_logs/958664a5e03f4c24bed11493a567aa57/

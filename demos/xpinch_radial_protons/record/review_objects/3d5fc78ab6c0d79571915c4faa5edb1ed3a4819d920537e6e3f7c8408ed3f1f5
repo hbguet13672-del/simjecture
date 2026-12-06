@@ -1,0 +1,170 @@
+Exit code: 0
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+193:- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+195:  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+217:  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+218:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+220:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+381:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+419:test of the original quantity. A useful conditional result need not settle the root.
+432:After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+481:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))
+time, Cornell University [28]) and MAIZE (350 –490 kA,
+200 ns rise time, University of Michigan [29,30]) gener-
+ators. Since the fibers are nonconductive, most of the
+experiments are performed in a hybrid X-pinch configura-
+tion with a short A-K gap. The hybrid X pinch consists of
+solid conical electrodes with a cone angle of 60° and a 1-mm
+hole on the axis. The A-K gap between the cones varies
+from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+diameter, are loaded through the holes in the cones. Figure1
+shows the experimental setup and layout of the diagnostics
+used on MAIZE.
+Properties of the ion emission are measured by a suite of
+ion detectors, some of which were described in [27]:a n
+ion spectrometer based on an absorber method, an ion
+pinhole camera, an ion slit step-wedge camera, a radial
+ion-beam profile detector, and an ion deflectometry
+detector with a grid. In several shots, the protons from
+the X pinch are used to probe an exploding wire placed in
+the return-current post [see Fig. 1(a)]. The ion diagnostics
+use CR-39 detectors and GafChromic HD-V2 films. The
+time evolution of soft x-rays is monitored by filtered
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+radial proton emission observed here, the X pinch itself
+could serve as a natural source for this technique.
+Proton radiography—Recently, proton radiography has
+proven to be a powerful diagnostic tool of high-energy-
+density laboratory plasmas [39], but its wider use in
+AXIAL_FINDINGS.md
+DIAGNOSTIC_REPAIR.md
+INPUT_SOURCES.json
+RESEARCH_BRIEF.md
+RESEARCH_GUIDE.md
+WINDOW_PLAN.md
+audit_axial_events.py
+axial_boris_checked.json
+axial_boris_control.py
+axial_cold_start.py
+axial_direction.json
+axial_selected.json
+axial_summary.json
+boris_checked.json
+build_diagnostic.py
+cold_axial_result.json
+cold_axial_table.json
+compare_4ps.py
+compare_dt.py
+continuation_plan_note.json
+continuation_status.json
+control_4ps_receipt.json
+current_lab_status.json
+current_status.json
+current_tree.json
+diagnostic_hooks.py
+direction_4ps.json
+directions_initial.json
+dt_comparison.json
+dt_inputs
+explore_schema.json
+finite_gap_orbits.py
+klir2026.pdf
+klir2026.txt
+lab.py
+latest_status.json
+machine_state.json
+machines_snapshot.json
+notes_reference.json
+orbit_boris_control.py
+orbit_pz_audit.py
+pair_4ps.json
+pair_inputs
+paper-metadata.json
+reduced_energy_budget.py
+register_4ps.py
+register_directions.py
+register_dt.py
+register_reachability.py
+resume_full_status.json
+resume_status.json
+resume_tree.json
+scan_result.json
+scan_table.json
+summarize_axial.py
+tool_logs
+tree_current.json
+warpx_parameters_26_07.txt
+window_budget.json
+xpinch_3d_pilot.py
+xpinch_4ps_control.py
+xpinch_diagnostic.py
+xpinch_dt_probe.py
+
+Full console and rotated archives: tool_logs/3956169d3f394b4d96f609d9c699a014/

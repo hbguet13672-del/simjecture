@@ -1,0 +1,57 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+23:    def global_review_ack(self, decision, **kw):
+24:        return self._call('global_review_ack', decision=decision, **kw)
+39:    def review(self, experiments, conclusion, **kw):
+42:    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+45:    def report_assessment_status(self, identifier):
+46:        return self._call('report_assessment_status', identifier=identifier)
+53:    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+54:    def notes(self, **kw): return self._call('notes', **kw)
+synthesize_constraint_audit.py
+constraint_closeout_ack.json
+VOLTAGE_CLOSEOUT_STATUS.json
+voltage_status.json
+recovered_data_audit.png
+recovered_xlsx_cells.json
+resume_gate_status.json
+finite_gap_gate_plan.json
+constraint_report_assessment_request.json
+voltage_boris.py
+constraint_closeout_plan.json
+voltage_inputs/voltage_pair.json
+voltage_inputs/voltage_traces.npz
+voltage_inputs/voltage_controls.json
+check_recovered_constraints.py
+finite_gap_gate.json
+CURRENT_HANDOFF_STATUS.json
+RESULTS_before_constraint_closeout.md
+constraint_tree_handoff.json
+gate_live_status.json
+RESEARCH_GUIDE.md
+audit_recovered_data.py
+constraint_routes.png
+voltage_next_note.json
+constraint_report_wait.json
+finite_gap_gate_registration.json
+voltage_direction.json
+latest_constraint_report_review.json
+audit_finite_gap_gate.py
+FINAL_HANDOFF_LIVE_STATUS.json
+fixed_voltage_controls.py
+post_voltage_decompose_request.json
+constraint_cells.csv
+RESULTS_before_voltage_closeout.md
+constraint_execution_status.json
+voltage_reflection.json
+finite_gap_gate_ack.json
+fixed_voltage_findings.json
+constraint_control.json
+post_voltage_decomposition.json
+CURRENT_CLOSEOUT_STATUS.json
+voltage_proposed.json
+finite_gap_gate_direction.json
+fixed_voltage_diagnostics.png
+voltage_selected.json
+fixed_voltage_pair.py
+fixed_voltage_fields.png
+analyze_fixed_voltage.py

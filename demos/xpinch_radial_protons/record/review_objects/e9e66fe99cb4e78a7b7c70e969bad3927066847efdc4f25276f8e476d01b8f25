@@ -1,0 +1,159 @@
+{
+  "id": "exp_8bdcc42b38e0eec400df36b5",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796452316.4521558,
+  "timeout": 22980.637832164764,
+  "requested_timeout": 30,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "compare_4ps.py",
+    "args": [],
+    "inputs": {
+      "compare_4ps.py": "d930b56e422761dad69e263f0df2aad7ac89b1ef066316ec78052015cbdaece3",
+      "pair_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+      "pair_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+      "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/diagnostic_result.json": "06247e818295ea0567ec3ebce0a228d2472e38e250bced1ef296b25081479d2a",
+      "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/particle_work.json": "d8fe186f9f62a7aa53f339f9f24b57b6055bccb39d98e2006d3cddfd3e5416d1"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "pair_4ps.json",
+    "window_budget.json",
+    "WINDOW_PLAN.md",
+    "DIAGNOSTIC_REPAIR.md"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "energy_pair_difference": [
+      "pair_4ps.json",
+      "energy_pair_difference"
+    ],
+    "ledger_available": [
+      "pair_4ps.json",
+      "ledger_available"
+    ],
+    "initial_relative_difference": [
+      "pair_4ps.json",
+      "initial_relative_difference"
+    ],
+    "passes_pair_threshold": [
+      "pair_4ps.json",
+      "passes_pair_threshold"
+    ],
+    "full_cycle_seconds": [
+      "window_budget.json",
+      "full_cycle_seconds"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_2784c487ef777d727374c50c",
+  "research_direction": "xpinch_4ps_control",
+  "pid": 560263,
+  "worker_identity": {
+    "pid": 560263,
+    "starttime": "35278945",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_8bdcc42b38e0eec400df36b5"
+    ],
+    "launched_at": "2026-12-05T06:31:56.898639+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796452316.898944,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"energy_pair_difference\": 0.00031044448656940174, \"passes\": true, \"full_cycle_seconds\": 20635.41793374461}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 393270,
+    "retained_workspace_bytes": 199746,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.25472437700955197,
+    "workspace_bytes": 199746,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "DIAGNOSTIC_REPAIR.md": {
+      "sha256": "b49dcbf03a71cd14bc7d40f873293daf86361180509d10dcd4414a020d30b39d",
+      "bytes": 689
+    },
+    "WINDOW_PLAN.md": {
+      "sha256": "f0a210401ff41367c9ba80acf5cc20269732d8071006b688f1d948afc6381799",
+      "bytes": 1428
+    },
+    "compare_4ps.py": {
+      "sha256": "d930b56e422761dad69e263f0df2aad7ac89b1ef066316ec78052015cbdaece3",
+      "bytes": 5870
+    },
+    "pair_4ps.json": {
+      "sha256": "d512f21c2e6d39364a096f77f62ec8209d9883e95cda98656ef656c6ae2b20b6",
+      "bytes": 3157
+    },
+    "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/diagnostic_result.json": {
+      "sha256": "06247e818295ea0567ec3ebce0a228d2472e38e250bced1ef296b25081479d2a",
+      "bytes": 4685
+    },
+    "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/particle_work.json": {
+      "sha256": "d8fe186f9f62a7aa53f339f9f24b57b6055bccb39d98e2006d3cddfd3e5416d1",
+      "bytes": 89116
+    },
+    "pair_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": {
+      "sha256": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+      "bytes": 4684
+    },
+    "pair_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": {
+      "sha256": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+      "bytes": 89169
+    },
+    "window_budget.json": {
+      "sha256": "abebfbff36f4c5fd13e0b2e17b866217b3ff88bb51d47dd20bb7e62ef1a01b85",
+      "bytes": 948
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796452317.1778314
+}

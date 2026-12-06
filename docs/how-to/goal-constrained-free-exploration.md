@@ -1,5 +1,9 @@
 # 给定问题下的自由探索（改进版）
 
+新研究默认采用 `science_first` 工作流：由智能体决定是否宏观分解，并选择宏观探索树或简要探索图。宏观树保留 X-pinch 式层次与证据关联；简图按研究问题和动作归纳步骤。用户可在研究准备页或探索图旁选择自动判断、宏观探索树、简要探索图，手动选择会保存并优先于智能体判断。规划记录不作为运行普通计算的前置门槛。接口及示例见[研究 API](research-service.md)。
+
+以下说明保留 `reviewed` 工作流和已有长程研究的宏观调度协议；其中必须登记的计划、MCTS 分数与综合字段不作为新默认工作流的统一要求。
+
 自由探索是对 Simjecture 原有科研执行架构的上层改进。研究者在启动前给定原始问题、允许的假设范围、排除项与资源预算，之后由 AI 自主执行：
 
 > 宏观分解 → 广度验证 → 科学价值筛选 → 深度探索 → 动态重分解 → 独立综合审查。
@@ -27,7 +31,7 @@ Yamada 等，**The AI Scientist-v2: Workshop-Level Automated Scientific Discover
 
 ## 启动
 
-本机 Windows 副本提供 `Start-Free-Exploration.cmd`，双击可启动独立工作区（默认端口 18775）。`Start-Free-Exploration.ps1 -Check` 验证当前加载的是本副本的源码。启动脚本复用这台机器上既有 Ubuntu WSL 的 `/home/lenovo/src/simjecture/.venv/bin/python` 依赖环境，并通过 `PYTHONPATH` 指定本目录 `src`；不是另附一套完整运行时。新工作区数据保存在本副本的 `artifacts`，与其他运行目录分开。
+Windows 副本提供 `Start-Free-Exploration.cmd`，双击启动工作区（默认端口 18775）。先在 Linux/WSL 中按安装说明准备本目录的 `.venv`；启动脚本使用该目录内的环境，通过 `PYTHONPATH` 指定本目录 `src`，不依赖个人机器上的固定路径。`Start-Free-Exploration.ps1 -Check` 检查实际加载路径，`-Distro` 可指定 WSL 发行版。工作区数据保存在本副本的 `artifacts`。
 
 合并到主工作目录后，启动脚本也支持直接从 `\\wsl.localhost\Ubuntu\home\lenovo\src\simjecture` 运行；`-Check` 会打印并核对实际加载的源码路径。在主工作目录运行时使用该目录原有的 `artifacts`，不会复制或覆盖独立探索目录的研究数据。主服务已有的8765端口入口也能启动此模式，无需另开一个工作区。
 

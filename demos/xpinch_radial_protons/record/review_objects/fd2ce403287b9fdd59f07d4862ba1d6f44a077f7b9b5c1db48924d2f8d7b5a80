@@ -1,0 +1,3 @@
+{"role": "tool", "tool_call_id": "call_7e990ea27e7a4b02afcdf707647facf0"}
+CONTENT:
+{"ok": false, "fields": [{"field": "direction", "reason": "A child direction must stay in its parent's current subproblem"}]}

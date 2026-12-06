@@ -112,31 +112,23 @@ def instrument_source_views(service, binding):
     if installation.contract_hash != binding["runtime_sha256"]:
         raise ValueError("Instrument dependency identity changed before review")
     sources, references, omitted = {}, {}, {}
-    retained_bytes = 0
     for path in dict.fromkeys([installation.executable, *installation.identity_files]):
         name = path.relative_to(installation.runtime_root).as_posix()
-        size = path.stat().st_size
-        if size > 512 * 1024 or retained_bytes + size > 2 * 1024 * 1024:
-            omitted[name] = "Large identity file; not included in the compact text review bundle"
-            continue
-        raw = path.read_bytes()
-        try:
-            if b"\x00" in raw:
-                raise UnicodeError("Binary identity file")
-            text = raw.decode("utf-8")
-        except UnicodeError:
-            omitted[name] = "Binary identity file; not part of the text review bundle"
-            continue
-        reference = freeze_file(service.root, path, expected_sha256=hashlib.sha256(raw).hexdigest())
-        reference["included_inline"] = len(raw) <= INLINE_SOURCE_BYTES
+        reference = freeze_file(service.root, path)
+        reference["included_inline"] = False
         references[name] = reference
-        if reference["included_inline"]:
-            sources[name] = text
-        retained_bytes += len(raw)
+        if reference["bytes"] <= INLINE_SOURCE_BYTES:
+            from .scientific_data import decode_text
+
+            try:
+                sources[name] = decode_text(path.read_bytes())[0]
+                reference["included_inline"] = True
+            except ValueError:
+                pass
     installation.assert_runtime_identity()
     return dict(capability=capability, runtime_sha256=binding["runtime_sha256"],
                 sources=sources, source_references=references, omitted=omitted,
-                authority="Hash-bound runtime text dependencies; not method qualification")
+                authority="Hash-bound runtime dependencies; inspect relevant files on demand")
 
 
 def report_references(service, body, records, source_report):
@@ -227,7 +219,7 @@ def packet_view(root, packet):
     )
     for key, value in packet.items():
         encoded = json.dumps(value).encode()
-        if key == "target_claim" or (
+        if key in {"target_claim", "workflow_policy"} or (
             len(encoded) <= 4096 and len(json.dumps(view).encode()) + len(encoded) < 24000
         ):
             view[key] = value
@@ -262,10 +254,10 @@ def shorten_review_pages(messages):
     return shortened
 
 
-def read_asset(root, digest, *, json_path=None, offset=0, max_bytes=16384):
-    from .evidence_paths import evidence_value
-    from .research_audit import strict_json
+def read_asset(root, digest, *, json_path=None, offset=0, max_bytes=16384,
+               format=None, encoding=None, dtype=None, shape=None, page=0, member=None):
     from .research_service import sha
+    from .scientific_data import data_page
 
     if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
         raise ValueError("Choose a recorded review object SHA256")
@@ -281,28 +273,65 @@ def read_asset(root, digest, *, json_path=None, offset=0, max_bytes=16384):
         raise ValueError("Review object missing or changed")
     with path.open("rb") as stream:
         header = stream.read(256)
-    if header.startswith((b"%PDF-", b"PK\x03\x04")) or b"\x00" in header:
-        return dict(
-            sha256=digest,
-            path=f"review_objects/{digest}",
-            total_bytes=path.stat().st_size,
-            next_offset=None,
-            view="binary",
-            authority=(
-                "Original bytes verified. This tool provides text pages. Inspect binary content "
-                "with an available format-aware reader or consult the recorded numerical data."
-            ),
-        )
-    if json_path:
-        value = evidence_value(strict_json(path.read_text()), json_path)
-        data = json.dumps(value, ensure_ascii=False, allow_nan=False).encode()
-        total = len(data)
-        block = data[offset : offset + max_bytes + 3]
-    else:
-        total = path.stat().st_size
-        with path.open("rb") as stream:
-            stream.seek(offset)
-            block = stream.read(max_bytes + 3)
+    if format == "pdf_image":
+        import io
+
+        import pypdfium2
+
+        with pypdfium2.PdfDocument(path) as document:
+            pdf_page = document[page]
+            try:
+                bitmap = pdf_page.render(scale=1.5)
+                try:
+                    buffer = io.BytesIO()
+                    bitmap.to_pil().save(buffer, format="PNG")
+                finally:
+                    bitmap.close()
+            finally:
+                pdf_page.close()
+        data = buffer.getvalue()
+        rendered = hashlib.sha256(data).hexdigest()
+        target = object_directory(root) / rendered
+        if target.is_symlink() or target.exists() and sha(target) != rendered:
+            raise ValueError("Frozen rendered image changed")
+        if not target.exists():
+            temporary = target.parent / ("." + uuid.uuid4().hex)
+            temporary.write_bytes(data)
+            os.replace(temporary, target)
+        return dict(sha256=digest, view="image", page=page,
+                    image_reference=dict(path=f"review_objects/{rendered}", sha256=rendered),
+                    authority="Rendered PDF page; source bytes verified; no full-read assertion")
+    image = header.startswith((b"\x89PNG\r\n", b"\xff\xd8\xff", b"GIF8", b"II*\x00", b"MM\x00*"))
+    if (image and not format) or format == "image" or header[8:12] == b"WEBP":
+        return dict(sha256=digest, path=f"review_objects/{digest}", view="image",
+                    next_offset=None, authority="Hash-verified original image; inspect visually")
+    binary = header.startswith((b"%PDF-", b"PK\x03\x04", b"\x93NUMPY", b"\x1f\x8b"))
+    binary = binary or b"\x00" in header
+    if json_path is not None or format or encoding or binary or member:
+        try:
+            return dict(data_page(path, json_path or "", offset=offset, max_bytes=max_bytes,
+                                  format=format, encoding=encoding, dtype=dtype, shape=shape,
+                                  member=member),
+                        sha256=digest, json_path=json_path, path=f"review_objects/{digest}",
+                        authority="Hash-verified excerpt; sufficiency needs scientific review")
+        except (ValueError, UnicodeError, ImportError, OSError) as error:
+            if not binary or json_path is not None or format or encoding or member:
+                raise
+            return dict(sha256=digest, path=f"review_objects/{digest}", view="binary",
+                        total_bytes=path.stat().st_size, next_offset=None, reason=str(error),
+                        header_hex=header[:64].hex(),
+                        authority="Choose format/encoding or raw dtype/shape for these bytes")
+    # UTF-8 source pages retain their original byte offsets, including in full-read mode.
+    total = path.stat().st_size
+    with path.open("rb") as stream:
+        stream.seek(offset)
+        block = stream.read(max_bytes + 3)
+    try:
+        block.decode("utf-8")
+    except UnicodeDecodeError as error:
+        if error.reason != "unexpected end of data":
+            return dict(data_page(path, "", offset=offset, max_bytes=max_bytes, format="text"),
+                        sha256=digest, path=f"review_objects/{digest}")
     content, consumed = decode_page(block, max_bytes)
     end = offset + consumed
     return dict(

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_f9dd3bd395d84c6884684d02b4b8e5b4", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "pwd", "timeout_seconds": 10}

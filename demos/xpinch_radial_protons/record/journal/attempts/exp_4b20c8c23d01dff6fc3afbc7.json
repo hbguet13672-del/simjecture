@@ -1,0 +1,61 @@
+{
+  "id": "exp_4b20c8c23d01dff6fc3afbc7",
+  "created_at": 1796448098.8173778,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "compare_dt.py",
+  "inputs": {
+    "compare_dt.py": "2785ed98b2a38ec299cc6c858429c5e2e26856fa26d48518cf9cdc4223975fe8",
+    "reduced_energy_budget.py": "1b4d05ae6842b21255d1a6cc56b53aa6a2eecf508520966cca5d694bb48b366b",
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/pilot_result.json": "5166eea9a014c39d7579ca846fb3abc82b3d3ef4994c15ca2f405b600bedec03",
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/pilot_result.json": "04a123a78e11e95a1b5275d839946801e41b5a0f02695d7ad926cfade996793a",
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/field_energy.txt": "a513f069a24f4a8154831e635c4dc6a78c62920406b5191257afe45d2eb5cf5c",
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/particle_energy.txt": "7b3bd979ecef5bb4b65dc209f3d91b6f2784fc995538866d1af272b768a7e803",
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/poynting.txt": "2216058b30000f899fe0058a7752433eccd26926a9b5b3ba249229bf933efca3",
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/number.txt": "280d7da9c5a396c187d560a3836abc2da3f733bd5b3f2db9e622cc1f52542c19",
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/field_energy.txt": "1e6da63935c9dffeae0696cc7bed9c0907dcb1bcc5e2d42f7778559f7023455b",
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/particle_energy.txt": "efe51f28901e63d646951e6d7b83b657abdf3c9535d72a0f5029a89bff2911d1",
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/poynting.txt": "9beec86e6489bc007ed0d792586186fb647f23d838f285e7686608dcb19f61ed",
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/number.txt": "16f50eec8e256e7c0528672b74ac41d2e0093c293e018d6762e404b1015c6c9e"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "b92152fcd793c3428610e32c3db2811c4cb467308895af867338195f161c9588",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_45023e1add00ea9f485e7880",
+  "measured_wall_seconds": 0.3037697239778936,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "dt_comparison.json": {
+      "sha256": "0b37a97ee6e6b3abedac79eba9a80f22fb5f26e281327671753107887b699e41",
+      "reported_values": {
+        "runs.exp_6bf2b2365bfe84693a621600.budget.schema_version": "0.1.0",
+        "runs.exp_6bf2b2365bfe84693a621600.budget.kind": "warpx_reduced_energy_budget",
+        "runs.exp_6bf2b2365bfe84693a621600.budget.selection_policy": "Select exact non-overlapping total columns from realized headers; never add a total column to its component or per-species columns.",
+        "runs.exp_6bf2b2365bfe84693a621600.budget.points": 101,
+        "runs.exp_6bf2b2365bfe84693a621600.no_particle_loss": true,
+        "runs.exp_6bf2b2365bfe84693a621600.particle_loss_J": 0.0,
+        "runs.exp_6bf2b2365bfe84693a621600.poynting_loss_J": 1.075738351098546,
+        "runs.exp_6bf2b2365bfe84693a621600.open_budget_residual": 0.00029792002725875414,
+        "runs.exp_6bf2b2365bfe84693a621600.initial_step": 0,
+        "runs.exp_6bf2b2365bfe84693a621600.initial_time_s": 0.0,
+        "runs.exp_6bf2b2365bfe84693a621600.result.advice_ref": "114ee6886ee14e489b61cc7878fb0403",
+        "runs.exp_6bf2b2365bfe84693a621600.result.plan_ref": "note_45023e1add00ea9f485e7880"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "823096c01c2ea37659b8f0357353d607b08c0a482eb45c26da2a11e9bce440ea"
+}

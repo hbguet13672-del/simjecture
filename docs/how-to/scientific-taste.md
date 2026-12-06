@@ -175,11 +175,11 @@ PYTHONPATH=src python3 -m conjecture_solver.research_taste_evaluation \
 
 输出目录必须是新的。演示用周期热方程的显式有限差分演化，比较扩散与按 k=1 标定的均匀阻尼预测；运行 n=64/128 的控制计算，检查细化差异与均值守恒。默认不会伪装一次独立科学验收，问题保持 partial。`--mock-review` 只用于演示/测试原有宿主审查协议，并在 verdict 和摘要中明确标记 MOCK REVIEW，不是实际科学评价。
 
-本次真实演示留存在 [demo_summary.json](../../development/harness/demo/demo_summary.json)：细网格振幅约 0.7258926387，粗细网格差 0.0007743815，均值残差约 2.33×10⁻¹⁸；没有 GPT API 调用。这个已知模型算例验证闭环与数值读取，不能证明新 Harness 已提高真实科研水平。
+本次真实演示留存在源码的 `development/harness/demo/demo_summary.json`：细网格振幅约 0.7258926387，粗细网格差 0.0007743815，均值残差约 2.33×10⁻¹⁸；没有 GPT API 调用。这个已知模型算例验证闭环与数值读取，不能证明新 Harness 已提高真实科研水平。
 
 ## 评价与 A—D 对照
 
-预置配置在 [configs](../../demos/scientific_taste/configs/)：A-baseline、B-ledger、C-search、D-both，另有 shadow。真实对照必须固定 GPT 版本/后端、原始任务、指令、工具环境、执行资源、预算及独立 Reviewer 标准。模式配置不自动启动任何真实对照任务。
+预置配置在源码的 `demos/scientific_taste/configs/`：A-baseline、B-ledger、C-search、D-both，另有 shadow。真实对照必须固定 GPT 版本/后端、原始任务、指令、工具环境、执行资源、预算及独立 Reviewer 标准。模式配置不自动启动任何真实对照任务。
 
 评价入口 `python3 -m conjecture_solver.research_taste_evaluation` 从回执及独立标注生成 JSON。原始标注可以是实验标注列表，或：
 

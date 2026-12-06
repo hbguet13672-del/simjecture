@@ -168,7 +168,9 @@ class HelpService:
                             "extract them, or register them with lab.taste('science')."
                         )
                 if "visibility" in active:
-                    views["scheduled"] = context_projection(source, store, active, audience="worker")
+                    views["scheduled"] = context_projection(
+                        source, store, active, audience="worker"
+                    )
                 put(directory / "IDEATION_VIEWS.json", views)
             for name, source in sources.items():
                 target = directory / "inputs" / relative_path(name)
@@ -203,7 +205,11 @@ class HelpService:
                 tasks=[],
                 context_file=str((directory / "CONTEXT.json").relative_to(self.root)),
                 context_sha256=sha(directory / "CONTEXT.json"),
-                **({"views_sha256": sha(directory / "IDEATION_VIEWS.json")} if independent_ideas else {}),
+                **(
+                    {"views_sha256": sha(directory / "IDEATION_VIEWS.json")}
+                    if independent_ideas
+                    else {}
+                ),
             )
             path.parent.mkdir(exist_ok=True)
             put(path, record)
@@ -246,13 +252,14 @@ class HelpService:
         for name, info in (task.get("result") or {}).get("artifacts", {}).items():
             try:
                 source = directory / output_path(name)
-                if (directory.is_symlink() or source.is_symlink()
-                        or not directory.resolve().is_relative_to(self.root)
-                        or not source.resolve().is_relative_to(directory.resolve())):
+                if (
+                    directory.is_symlink()
+                    or source.is_symlink()
+                    or not directory.resolve().is_relative_to(self.root)
+                    or not source.resolve().is_relative_to(directory.resolve())
+                ):
                     raise ValueError("Helper result source escapes its frozen directory")
-                available[name] = freeze_file(
-                    self.root, source, expected_sha256=info["sha256"]
-                )
+                available[name] = freeze_file(self.root, source, expected_sha256=info["sha256"])
             except (OSError, ValueError) as error:
                 unavailable[name] = dict(
                     sha256=info["sha256"],
@@ -269,19 +276,25 @@ class HelpService:
             request = self._read("help_requests", identifier)
             result = dict(
                 request,
-                helpers=[self._help_review_task(self._read("helper_tasks", i))
-                         for i in request["tasks"]],
+                helpers=[
+                    self._help_review_task(self._read("helper_tasks", i)) for i in request["tasks"]
+                ],
                 review_sources=self._help_review_sources(request),
             )
             if request.get("independent_ideas") and request["status"] == "resolved":
                 result["reunion"] = {
                     "original_context": request["context_file"],
                     "original_context_sha256": request["context_sha256"],
-                    "review": "Reopen the full evidence, compare all returned predictions, controls, "
-                              "and counterexamples, and submit qualifying evidence through normal review.",
+                    'review': 'Reopen the full evidence, compare all returned predictions, '
+                        'controls, '
+                    "and counterexamples, and submit qualifying evidence through normal review.",
                     "proposals": [
-                        {"helper": r["id"], "view": r.get("ideation_view"), "status": r["status"],
-                         "artifacts": (r.get("result") or {}).get("artifacts", {})}
+                        {
+                            "helper": r["id"],
+                            "view": r.get("ideation_view"),
+                            "status": r["status"],
+                            "artifacts": (r.get("result") or {}).get("artifacts", {}),
+                        }
                         for r in result["helpers"]
                     ],
                 }
@@ -314,7 +327,9 @@ class HelpService:
 
             for assignments in groups.values():
                 if len({fingerprint(t.model_dump()) for t in assignments}) < 2:
-                    raise ValueError("Grant distinct full and observation-only ideation assignments together")
+                    raise ValueError(
+                        "Grant distinct full and observation-only ideation assignments together"
+                    )
 
     def assign_helpers(self, tasks, replies, *, director, worker_activity=None):
         """Persist assignments before dispatching their temporary agents."""

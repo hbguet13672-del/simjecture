@@ -1,0 +1,7 @@
+{"role": "tool", "tool_call_id": "call_50dba904071a49039e8910cbff09d28c"}
+CONTENT:
+Exit code: 0
+running {'wall_seconds': None, 'returncode': None, 'timed_out': None}
+{'health': {'available': True, 'process_alive': True, 'process_count': 2, 'cpu_seconds': 358.06999999999994, 'resident_memory_bytes': 234029056}, 'elapsed_wall_seconds': 90.06961882300675, 'stdout_bytes': 1921, 'stderr_bytes': 3274, 'workspace_bytes': 27692598, 'observed_at': 1796452198.2128952}
+
+Full console and rotated archives: tool_logs/707218d52b2b4c2e8ae35ab6ee8dca61/

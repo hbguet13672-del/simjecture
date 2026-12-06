@@ -1,0 +1,36 @@
+Exit code: 0
+RESEARCH_GUIDE.md:43:- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+RESEARCH_GUIDE.md:76:method under relevant boundaries, conservation and accuracy tests before hypothesis evidence.
+RESEARCH_GUIDE.md:120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+RESEARCH_GUIDE.md:124:  Remote references participate in method and commitment bindings: changing the dataset
+RESEARCH_GUIDE.md:125:  needs a matching method review. Fetch relevant code/configuration dependencies for
+RESEARCH_GUIDE.md:131:  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+RESEARCH_GUIDE.md:139:  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+RESEARCH_GUIDE.md:140:  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+RESEARCH_GUIDE.md:146:  which requires method approval for instrument-backed evidence or an explicit operator
+RESEARCH_GUIDE.md:147:  methods requirement. Unused installed tools do not require qualification; ordinary Python
+RESEARCH_GUIDE.md:148:  experiments do not acquire a methods gate merely because other tools are available.
+RESEARCH_GUIDE.md:149:  An older study's frozen whole-study methods policy still applies after resume.
+RESEARCH_GUIDE.md:154:  method approval. These are exploration, never claim evidence. Link the source experiment
+RESEARCH_GUIDE.md:155:  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+RESEARCH_GUIDE.md:175:  Use the returned name (the machine-scoped alias) in run/method/commit/read_instrument.
+RESEARCH_GUIDE.md:178:  instruments always need a source-bound production-method approval before evidence runs.
+RESEARCH_GUIDE.md:186:  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+RESEARCH_GUIDE.md:248:  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+RESEARCH_GUIDE.md:271:  execution, method and scientific checks. Helpers never approve claims.
+RESEARCH_GUIDE.md:381:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+RESEARCH_GUIDE.md:400:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+RESEARCH_GUIDE.md:402:freezes actual sources/results, and queues retrospective method review AFTER completion.
+RESEARCH_GUIDE.md:419:test of the original quantity. A useful conditional result need not settle the root.
+RESEARCH_GUIDE.md:425:experiment with a stated reason. For a major mechanism/method decision compare 2-4
+RESEARCH_GUIDE.md:432:After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+RESEARCH_GUIDE.md:478:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+lab.py:16:    def analyze(self, source, args=(), **kw):
+lab.py:23:    def global_review_ack(self, decision, **kw):
+lab.py:39:    def review(self, experiments, conclusion, **kw):
+lab.py:42:    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+lab.py:50:    def method(self, **kw): return self._call('method', **kw)
+lab.py:53:    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+lab.py:54:    def notes(self, **kw): return self._call('notes', **kw)
+
+Full console and rotated archives: tool_logs/651a90a8d40947d180bf49d2804258ff/

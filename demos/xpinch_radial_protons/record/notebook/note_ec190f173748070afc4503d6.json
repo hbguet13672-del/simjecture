@@ -1,0 +1,14 @@
+{
+  "id": "note_ec190f173748070afc4503d6",
+  "created_at": 1796464653.6796403,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5\u5df2revise\u610f\u89c1ed94020a3f784070a91751d605b43641\uff1b\u9996\u9879\u540e\u7eed\u6ce8\u518c\u5b9e\u9a8c\u4e3areturn_controls.py\uff0c\u4fdd\u6301finite_return_witness\u51bb\u7ed3\u7269\u7406\u3001\u539f3MV Ez\u300110eV\u3001case1/2/9/229\u53ca\u9996\u6b21\u8fb9\u754c\u3002\u5bf932\u4ee3\u8868DOP853\u6b65\u957f\u51cf\u534a\u3001\u72ec\u7acbBoris dt=2e-5/1e-5/5e-6ns\uff0c\u4e8b\u4ef6\u4e00\u81f4\u3001\u89d20.2deg\u3001\u4f4d\u7f6e2um\u3001max|K-K0-Wz|/3MeV<1e-7\uff1b\u96f6\u573a\u3001\u5e38B\u3001\u56de\u6d41\u53ca\u95ed\u5408\u957f\u5ea6\u589e\u5927\u67f1\u573a\u6781\u9650\u53e6\u5b58\u72ec\u7acb\u56de\u6267\u3002\u4e0d\u5c0618/24\u8ba1\u6570\u89e3\u91ca\u4e3a\u6982\u7387\uff0c\u4e0d\u5c06\u5c0f\u529f\u6b8b\u5dee\u5f53\u8f68\u8ff9\u8bef\u5dee\u3002\u539f7200\u79d2\u7d2f\u8ba1\u5468\u671f\u53ca900\u79d2\u62a5\u544a\u4fdd\u7559\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1200.0,
+  "evidence_bindings": {}
+}

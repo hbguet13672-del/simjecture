@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 2 validation errors for Propose
+directions
+  Field required [type=missing, input_value={'direction': {'id': 'fix...告900秒不变。'}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+direction
+  Extra inputs are not permitted [type=extra_forbidden, input_value={'id': 'fixed_voltage_tra...报告900秒不变。'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

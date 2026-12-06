@@ -1,0 +1,40 @@
+{
+  "id": "note_88d6efea06668cabb1c5b027",
+  "created_at": 1796449558.9390666,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_d01b413d3cf6bc0069e4f12d"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "event_all_match": [
+      "axial_boris_result.json",
+      "event_all_match"
+    ],
+    "max_angle_error_deg": [
+      "axial_boris_result.json",
+      "max_angle_error_deg"
+    ],
+    "max_position_error_um": [
+      "axial_boris_result.json",
+      "max_position_error_um"
+    ],
+    "max_fine_work_error": [
+      "axial_boris_result.json",
+      "max_fine_work_error"
+    ],
+    "max_fine_potential_error": [
+      "axial_boris_result.json",
+      "max_fine_potential_error"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_d01b413d3cf6bc0069e4f12d": "b46344cee2976a72620c7eba21e6b614d71e71d2be693e0c440ebf623bbeddb0"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "review_ref": "39f6d0f877464fa89615ccac36d28c09",
+  "coarse": {
+    "actual_end_ns": 0.0040000000000002004,
+    "wall_seconds": 90.30751898698509,
+    "initial_total_j": 21.274263177344253,
+    "energy_closure_error_j": -0.5442657203403378,
+    "energy_relative_residual": -0.025583293569478187,
+    "poynting_by_face_j": [
+      2.96251893867439,
+      2.87786577894577,
+      -0.399774070535769,
+      2.96553039459785,
+      2.83984912356844,
+      0.399774070535769
+    ],
+    "axial_net_poynting_j": 0.0,
+    "absorbed_by_species_face_j": [
+      [
+        0.03134360478630163,
+        0.031235808911809538,
+        0.0,
+        0.031257453288001454,
+        0.031211363151232362,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "initial_hydrogen_kinetic_j": 0.00010661768740724358,
+    "final_hydrogen_kinetic_j": 0.0984638967004456,
+    "hydrogen_gain_including_absorbed_j": 0.09835727901303835,
+    "residual_over_final_hydrogen_energy": 5.527566332217631,
+    "residual_over_hydrogen_gain": 5.533558124032583,
+    "work_integration_relative_l1_error": 0.00024554728481408924,
+    "work_sample_count": 256,
+    "work_sample_weight": 15373827.861221869,
+    "work_sample_statistics": {
+      "wr_j": {
+        "weighted_mean_j": 1.2558703022981214e-15,
+        "weighted_mean_absolute_j": 1.2558704873226798e-15,
+        "weighted_quantiles_j": [
+          6.619074599446072e-16,
+          1.3568563891649588e-15,
+          1.6495247458204137e-15,
+          1.842289397908575e-15
+        ]
+      },
+      "wphi_j": {
+        "weighted_mean_j": 7.325629424863309e-19,
+        "weighted_mean_absolute_j": 1.5527854478064573e-18,
+        "weighted_quantiles_j": [
+          -1.9854826480593173e-18,
+          4.742802046947142e-19,
+          3.3537878162989967e-18,
+          6.289666957036032e-18
+        ]
+      },
+      "wz_j": {
+        "weighted_mean_j": 6.89914769218033e-15,
+        "weighted_mean_absolute_j": 6.89914769218033e-15,
+        "weighted_quantiles_j": [
+          6.46380903155282e-15,
+          6.739537228074025e-15,
+          7.516337350259424e-15,
+          8.826077258421013e-15
+        ]
+      },
+      "final_k_j": {
+        "weighted_mean_j": 8.159658068619265e-15,
+        "weighted_mean_absolute_j": 8.159658068619265e-15,
+        "weighted_quantiles_j": [
+          7.892269313977036e-15,
+          8.12909647590184e-15,
+          8.438951532275697e-15,
+          9.050717743507287e-15
+        ]
+      }
+    },
+    "spatial_scales": {
+      "dx_m": 3.125e-05,
+      "cfl": 0.03323236921484536,
+      "omega_pe_dt": 0.1128292045468191,
+      "debye_m": 7.433941994700463e-08,
+      "debye_over_dx": 0.002378861438304148,
+      "skin_m": 5.314093265198896e-06,
+      "skin_over_dx": 0.1700509844863647,
+      "B_at_a_T": 219.1351271798585,
+      "omega_ce_dt_at_a": 0.07708384924447849,
+      "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+    }
+  },
+  "fine": {
+    "actual_end_ns": 0.0040000000000002004,
+    "wall_seconds": 686.3324348280439,
+    "initial_total_j": 21.2740267896517,
+    "energy_closure_error_j": -0.34301169854593994,
+    "energy_relative_residual": -0.016123496596929677,
+    "poynting_by_face_j": [
+      2.98109149033506,
+      2.92641816005432,
+      -0.381174616944382,
+      2.98155372195264,
+      2.92222801443196,
+      0.381174616944382
+    ],
+    "axial_net_poynting_j": 0.0,
+    "absorbed_by_species_face_j": [
+      [
+        0.04157811009707236,
+        0.04141317761327888,
+        0.0,
+        0.041607597020241784,
+        0.04143407332360754,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "initial_hydrogen_kinetic_j": 0.00010614926049339712,
+    "final_hydrogen_kinetic_j": 0.097754958079531,
+    "hydrogen_gain_including_absorbed_j": 0.0976488088190376,
+    "residual_over_final_hydrogen_energy": 3.508893106648096,
+    "residual_over_hydrogen_gain": 3.512707453314744,
+    "work_integration_relative_l1_error": 0.0022849501208630505,
+    "work_sample_count": 256,
+    "work_sample_weight": 32367243411.30561,
+    "work_sample_statistics": {
+      "wr_j": {
+        "weighted_mean_j": 1.60929854799614e-15,
+        "weighted_mean_absolute_j": 1.609298547996503e-15,
+        "weighted_quantiles_j": [
+          3.206264551705732e-17,
+          2.5432274902375913e-15,
+          2.971996838549599e-15,
+          6.291039214525431e-15
+        ]
+      },
+      "wphi_j": {
+        "weighted_mean_j": 2.0296954622705152e-20,
+        "weighted_mean_absolute_j": 3.33321725817033e-19,
+        "weighted_quantiles_j": [
+          -5.824695042237523e-19,
+          3.423361062765789e-20,
+          4.566426236744306e-19,
+          1.613640089208794e-18
+        ]
+      },
+      "wz_j": {
+        "weighted_mean_j": 9.079219432129792e-18,
+        "weighted_mean_absolute_j": 1.0350955362926045e-17,
+        "weighted_quantiles_j": [
+          -2.626324683973916e-18,
+          8.103512426101355e-19,
+          5.8996009583347136e-18,
+          1.066861973816577e-16
+        ]
+      },
+      "final_k_j": {
+        "weighted_mean_j": 1.6193606957973617e-15,
+        "weighted_mean_absolute_j": 1.6193606957973617e-15,
+        "weighted_quantiles_j": [
+          3.474058336263111e-17,
+          2.559608071585287e-15,
+          2.9749535273581223e-15,
+          6.362474970078963e-15
+        ]
+      }
+    },
+    "spatial_scales": {
+      "dx_m": 1.5625e-05,
+      "cfl": 0.06646473842969072,
+      "omega_pe_dt": 0.1128292045468191,
+      "debye_m": 7.433941994700463e-08,
+      "debye_over_dx": 0.004757722876608296,
+      "skin_m": 5.314093265198896e-06,
+      "skin_over_dx": 0.3401019689727294,
+      "B_at_a_T": 219.1351271798585,
+      "omega_ce_dt_at_a": 0.07708384924447849,
+      "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+    }
+  },
+  "comparison": {
+    "wr_j": {
+      "mean_difference_j": 3.5342824569801867e-16,
+      "mean_difference_over_abs_scale": 0.21961633292841737
+    },
+    "wphi_j": {
+      "mean_difference_j": -7.122659878636257e-19,
+      "mean_difference_over_abs_scale": 0.4587021271160213
+    },
+    "wz_j": {
+      "mean_difference_j": -6.8900684727482e-15,
+      "mean_difference_over_abs_scale": 0.9986840085417478
+    },
+    "final_k_j": {
+      "mean_difference_j": -6.540297372821903e-15,
+      "mean_difference_over_abs_scale": 0.8015406182245353
+    }
+  },
+  "limitations": [
+    "空间与采样同时细化，不能独立归因空间误差。",
+    "不同网格不按粒子身份配对；跟踪样本加权统计不等于全粒子或完整逃逸分布。",
+    "周期面净零不证明实验边界成立；大残差阻断供能机制归因。",
+    "初态密度、电子尺度与真实电极映射限制保持。"
+  ],
+  "energy_residual_difference_j": 0.20125402179439789
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "exp_3ef75f42c31fe3f4f04eb306",
+  "status": "running",
+  "remaining_seconds": 18769.242437839508,
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "next_operation": "读取首条12ps基线完成回执，再串行运行径向及轴向等供能电子输运干预；若运行失败只诊断具体实现错误。",
+  "scientific_status": "尚无该试验完成测量，不作机制判断。"
+}

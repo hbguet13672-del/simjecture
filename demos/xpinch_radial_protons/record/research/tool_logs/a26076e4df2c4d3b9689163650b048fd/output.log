@@ -1,0 +1,1087 @@
+  read-only instrument files. Use a readable_roots entry from lab.machines() for
+  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+- When using installed scientific instruments, commission with stage='exploration'.
+  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+  capability='instrument-name', model='equations and limits', geometry='axes/boundaries',
+  observable='definition and falsifier', validation='actual evolution/convergence tests',
+  rationale='why this instrument; distinguish observed blockers from anticipated trouble',
+  validation_experiments=['exp_ID'], blocker_experiments=[],
+  limitations=['scientific limitation text']). End the turn for independent review.
+  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+  the legacy blockers argument also expects experiment IDs. Put descriptions in limitations.
+  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+  diagnostic before attempting the full research campaign. Its approval does NOT permit evidence.
+  scope="production" (default) qualifies the hypothesis measurement for evidence collection;
+{
+  "direction": "finite_electrode_source_budget",
+  "target": "experimental_bridge",
+  "family": "f9cc20a980d7813cf245d0794a1341613746f9765bbd77a8bc7cb3d45e4b3b87",
+  "scope": {
+    "gap_mm": 2.5,
+    "kind": "conditional_electrostatic_geometry",
+    "radius_um": 105.0,
+    "source_fitted": false
+  },
+  "completed_steps": [
+    "bem",
+    "image",
+    "mapping"
+  ],
+  "remaining_seconds": 600.0,
+  "matched_outcomes": [
+    "boundary"
+  ],
+  "status": "awaiting_controls",
+  "at": 1796460059.0326915,
+  "action": null,
+  "evidence_refs": [],
+  "next_action": "误差不合格保留未识别，不重开旧PIC。",
+  "authority": "receipt-bound planning decision; never scientific acceptance"
+}
+{"allocation_reactivation": null, "belief_prior_samples": [], "bridge_test": "变化>10%则后续有限几何源预算保留电极和位置；≤10%仅允许声明静电域的孤立球近似。原动态桥接保持未决。", "bridge_to": "xpinch_em", "claim_id": "root", "contribution_kind": "constraint", "controls": ["独立回执对接地平面像电荷解析解，最终误差<1%。", "面板加密后修正需求电荷差<1%；导体面非配点残差单列。", "零源与电荷反号；保持原动态完整残差，不扣真空残差。"], "decision_relevance": 1.0, "decision_target": "决定下一源预算使用孤立球近似还是优先纳入有限导体与源位置。", "discrimination_cycle": {"cost_basis": "小型轴对称静电问题，完整1100s计入原桥接，不重置预算；不推进PIC。", "exits": [{"action": "complete", "conditions": [{"absolute": false, "equals": null, "lower": null, "metric": "max_geometry_shift", "upper": 0.1}, {"absolute": false, "equals": null, "lower": null, "metric": "mesh_relative", "upper": 0.01}], "next_action": "仅保留声明静电域的孤立源近似。", "outcome": "local", "requires_steps": ["bem", "image", "interpret"]}, {"action": "complete", "conditions": [{"absolute": false, "equals": null, "lower": 0.1, "metric": "max_geometry_shift", "upper": null}, {"absolute": false, "equals": null, "lower": null, "metric": "mesh_relative", "upper": 0.01}], "next_action": "有限导体及源位置纳入下一预算。", "outcome": "boundary", "requires_steps": ["bem", "image", "interpret"]}], "inconclusive_action": "误差不合格保留未识别，不重开旧PIC。", "omitted_phases": {}, "reserve_seconds": 100.0, "scope": {"gap_mm": 2.5, "kind": "conditional_electrostatic_geometry", "radius_um": 105.0, "source_fitted": false}, "steps": [{"depends_on": [], "id": "mapping", "independent": false, "phase": "preparation", "purpose": "固定来源与条件域。", "seconds": 150.0}, {"depends_on": [], "id": "bem", "independent": false, "phase": "execution", "purpose": "导体源需求比较。", "seconds": 200.0}, {"depends_on": [], "id": "image", "independent": true, "phase": "control", "purpose": "独立解析像电荷控制。", "seconds": 150.0}, {"depends_on": [], "id": "interpret", "independent": false, "phase": "analysis", "purpose": "误差、图及范围解释。", "seconds": 200.0}, {"depends_on": [], "id": "review", "independent": false, "phase": "review", "purpose": "独立范围审查。", "seconds": 300.0}], "target": "experimental_bridge"}, "discrimination_test": {"opposite_decisions": "超过10%则有限导体和源位置必须进入下一需求预算；低于10%仅在所测静电域继续孤立球近似。", "parameter": "max_geometry_shift", "threshold": "10%几何电势变化；网格及像电荷误差各≤1%。"}, "distinctness": "首次有限锥电极和轴孔静电源需求比较，不重复dt或旧PIC边界控制。", "estimated_seconds": 1100.0, "evidence_context": "首项后继明确追溯已revise的03e752a12c2440dab83c037521612c98。初始能审计无缺陷，完整残差仍阻断归因。EXPERIMENT_INPUT_MAP.md区分测量、推断与未知；不自动1D，不重复旧资格。完整1100s计入原3000s桥接累计分配。", "evidence_refs": ["exp_01bb0dc382f479be95871b57", "exp_9ebf568561c8dfee8d11e8ed", "exp_b19e612157d02d94dbfc2ee8", "exp_f746809d1673b2a05684a66d"], "goal_link": "约束原命题自洽机制比较的场源输入。", "guidance_refs": [], "hypothesis_ids": ["h_bridge_local", "h_bridge_boundary"], "id": "finite_electrode_source_budget", "issue_id": null, "jump_forecast": null, "jump_selected": false, "kind": "direction", "measurement_definitions": {"max_geometry_shift": {"conditions": {}, "definition": "冻结条件域内max abs(Vmean/Visolated-1)。", "uncertainty": null, "unit": "1"}, "mesh_relative": {"conditions": {}, "definition": "参考和最敏感几何下两档加密需求电荷相对差最大值。", "uncertainty": null, "unit": "1"}, "reference_voltage_ratio": {"conditions": {}, "definition": "参考两等势接地锥电极中，指定正球的平均源面电势除以孤立球势。", "uncertainty": null, "unit": "1"}}, "mechanism": "轴对称静电边界元求等势导体诱导电荷；球外势等同中心点源，诱导势在球内调和，其球面均值等于中心值。冻结源与等势条件，仅检验静电需求，不能解释电荷形成和动态电功。", "metrics": {"max_geometry_shift": ["electrode_budget.json", "max_geometry_shift"], "mesh_relative": ["electrode_budget.json", "mesh_relative"], "reference_voltage_ratio": ["electrode_budget.json", "reference.voltage_ratio"]}, "model_features": [], "observable": "平均电势比、修正需求电荷nC、面板细化差、像电荷解析差及导体面残差。", "outcomes": {"boundary": {"decision": "下一源预算纳入有限导体及源位置。", "knowledge_value": 0.65, "prediction": "控制合格且至少一项变化>10%。", "probability": 0.4}, "local": {"decision": "仅声明静电域继续孤立球近似。", "knowledge_value": 0.5, "prediction": "控制合格且全部几何变化≤10%。", "probability": 0.45}, "unresolved": {"decision": "不授予代理机制资格。", "knowledge_value": 0.35, "prediction": "控制不足。", "probability": 0.15}}, "parent": "macro:experimental_bridge", "pilot_for": null, "plan": "note_d0aa6291d3b2b8dda1cd4f70", "predictions": [], "proposed_at": 1796460058.4893909, "question": "论文几何是否使105um指定球源的平均电势相对孤立球改变超过10%？", "reduction": null, "repair_candidate": null, "repair_case": null, "replication_of": null, "replication_rationale": null, "resolution": null, "scope_refs": ["goal"], "scope_relation": "within_goal", "selected_at": 1796460059.0326915, "status": "observed", "subproblem": "experimental_bridge", "test": "R=105um，gap=2.5mm，孔半径0.5mm，外径参数5mm，锥半角30deg；比较有孔平面、锥及孤立球。变间隙2.1/2.8mm、z/L=.1/.5/.9及外半径2.5/10mm。64/128/256面板加密，独立回执以大圆盘逼近接地平面的像电荷解析解。", "title": "有限锥电极与轴孔对局域电荷源需求的条件检验", "basis_refs": ["exp_39f094ed60ba585efc0646ce", "exp_8ba5065bcd75e21c1de97901", "exp_bd19610b4d3ca14083c9c3e9", "review_d04c77dd7df797146564429d"], "review_refs": [], "observations": [{"artifact_count": 4, "artifact_manifest": "experiments/exp_01bb0dc382f479be95871b57.json", "claim_id": "root", "direction": "finite_electrode_source_budget", "execution_status": "succeeded", "experiment": "exp_01bb0dc382f479be95871b57", "measurement_errors": {}, "observed_metrics": {"control_mesh_relative": 0.0010199805550538121, "control_relative": 0.00035534048408925045}, "outputs": ["electrode_control.json"], "reason": "Host verified exploratory output fields", "reason_code": "exploratory_fields_checked", "sha256": "5f000167c6220b19043fc1975c6ee709361eff1e56552122fce48446b73ab890", "status": "checked_diagnostic", "wall_seconds": 9.714535077975597}, {"artifact_count": 5, "artifact_manifest": "experiments/exp_9ebf568561c8dfee8d11e8ed.json", "claim_id": "root", "direction": "finite_electrode_source_budget", "execution_status": "succeeded", "experiment": "exp_9ebf568561c8dfee8d11e8ed", "measurement_errors": {}, "observed_metrics": {"boundary_max": 0.006167552524041995, "control_relative": 0.00035534048408925045, "max_geometry_shift": 0.10954064657976614, "mesh_relative": 4.7734177233804687e-05, "reference_voltage_ratio": 0.9567073914301486}, "outputs": ["electrode_comparison.png", "electrode_summary.json"], "reason": "Host verified exploratory output fields", "reason_code": "exploratory_fields_checked", "sha256": "e33cb7d8cc377c60d3c1d69360ad44c0ff553b71ce7da7a05299760555534a27", "status": "checked_diagnostic", "wall_seconds": 1.2104892939678393}, {"artifact_count": 3, "artifact_manifest": "experiments/exp_b19e612157d02d94dbfc2ee8.json", "claim_id": "root", "direction": "finite_electrode_source_budget", "execution_status": "succeeded", "experiment": "exp_b19e612157d02d94dbfc2ee8", "measurement_errors": {}, "observed_metrics": {"mean_value_relative_voltage": 6.092425767033691e-18, "reverse_charge_relative": 0.0, "zero_source_charge_max": 0.0}, "outputs": ["electrode_linearity.json"], "reason": "Host verified exploratory output fields", "reason_code": "exploratory_fields_checked", "sha256": "de58488dceb987cfb9cbd6afbef63b5ab4278f7f96b4a6458b05722a6bb84c45", "status": "checked_diagnostic", "wall_seconds": 1.562411310034804}, {"artifact_count": 4, "artifact_manifest": "experiments/exp_f746809d1673b2a05684a66d.json", "claim_id": "root", "direction": "finite_electrode_source_budget", "execution_status": "succeeded", "experiment": "exp_f746809d1673b2a05684a66d", "measurement_errors": {"max_geometry_shift": "Record a compact JSON analysis of this artifact first", "mesh_relative": "Record a compact JSON analysis of this artifact first", "reference_voltage_ratio": "Record a compact JSON analysis of this artifact first"}, "observed_metrics": {}, "outputs": ["electrode_budget.json"], "reason": "Evidence check failed (ValueError): Specified observations are unavailable", "reason_code": "evidence_check_error", "sha256": "ef08f01c6aca368dcaf481e204c7ca75fa694de67241224ae516c4809bd30731", "status": "inconclusive", "wall_seconds": 22.93338744295761}], "reviews": [], "current_experiments": [], "priority": null, "research_parent": "root"}
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T18:01:28Z",
+    "timestamp": 1790877688603,
+    "version": "4.1.0"
+  },
+  "reference-count": 46,
+  "publisher": "American Physical Society (APS)",
+  "issue": "14",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            7
+          ]
+        ],
+        "date-time": "2026-04-07T00:00:00Z",
+        "timestamp": 1775520000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001824",
+      "name": "Grantová Agentura České Republiky",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "23-04679S"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "23-04679S"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001824",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-SC0020239"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-SC0020239"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004148"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004148"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004027"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004027"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006132",
+      "name": "Office of Science",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006132",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006168",
+      "name": "National Nuclear Security Administration",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006168",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "journals.aps.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Phys. Rev. Lett."
+  ],
+  "accepted": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ]
+  },
+  "abstract": "<jats:p>\n                    Ion acceleration in\n                    <a:math xmlns:a=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <a:mi>Z</a:mi>\n                    </a:math>\n                    -pinch plasmas is traditionally linked to the axial direction of current. Here, we report the radial emission of MeV protons from a low-mass, hydrogen-containing\n                    <c:math xmlns:c=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <c:mi>X</c:mi>\n                    </c:math>\n                    pinch. Proton energies up to 3 MeV are observed in a hybrid\n                    <e:math xmlns:e=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <e:mi>X</e:mi>\n                    </e:math>\n                    pinch with a\n                    <g:math xmlns:g=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <g:mrow>\n                        <g:mn>30</g:mn>\n                        <g:mtext> </g:mtext>\n                        <g:mtext> </g:mtext>\n                        <g:mi mathvariant=\"normal\">μ</g:mi>\n                        <g:mrow>\n                          <g:mi mathvariant=\"normal\">m</g:mi>\n                        </g:mrow>\n                      </g:mrow>\n                    </g:math>\n                    polyethylene fiber at a 400 kA peak current. The low-mass load, correlation of protons with hard x-rays, and timing of hard x-ray emission point to proton acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration mechanism arises from the use of an interelectrode gap that is too short for magnetic fields to bend axially accelerated protons by\n                    <k:math xmlns:k=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <k:mi>π</k:mi>\n                      <k:mo>/</k:mo>\n                      <k:mn>2</k:mn>\n                    </k:math>\n                    radians; thus, the observed radial emission implies a substantial radial acceleration component. The radial emission also enables\n                    <m:math xmlns:m=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <m:mi>X</m:mi>\n                    </m:math>\n                    -pinch-driven proton radiography, the exceptional potential of which is demonstrated with exploding wires.\n                  </jats:p>",
+  "DOI": "10.1103/qdgp-tydj",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ],
+    "date-time": "2026-02-27T12:32:04Z",
+    "timestamp": 1772195524000
+  },
+  "update-policy": "https://doi.org/10.1103/crossmark-policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 1,
+  "title": [
+    "Observation of Radially Emitted Proton Beams from Low-Mass\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mi>X</mml:mi>\n                    </mml:math>\n                    -Pinch Plasmas"
+  ],
+  "prefix": "10.1103",
+  "volume": "136",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-0510-3653",
+      "authenticated-orcid": true,
+      "given": "D.",
+      "family": "Klir",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8863-6270",
+      "authenticated-orcid": true,
+      "given": "V.",
+      "family": "Munzar",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-4703-6022",
+      "authenticated-orcid": true,
+      "given": "J.",
+      "family": "Novotny",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2002-2886",
+      "authenticated-orcid": true,
+      "given": "K.",
+      "family": "Rezac",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0038-9215",
+      "authenticated-orcid": true,
+      "given": "A. M.",
+      "family": "Bedel",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-1212-3142",
+      "authenticated-orcid": true,
+      "given": "N. G.",
+      "family": "Chalmers",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/05bnh6r87",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Cornell University"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3432-8069",
+      "authenticated-orcid": true,
+      "given": "J. M.",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8222-8038",
+      "authenticated-orcid": true,
+      "given": "J.",
+      "family": "Cikhardt",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-3636-2794",
+      "authenticated-orcid": true,
+      "given": "B.",
+      "family": "Cikhardtova",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9518-4284",
+      "authenticated-orcid": true,
+      "given": "N. M.",
+      "family": "Jordan",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0007-8202-3060",
+      "authenticated-orcid": true,
+      "given": "V.",
+      "family": "Juras",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1356-8765",
+      "authenticated-orcid": true,
+      "given": "P.",
+      "family": "Kubes",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "J.",
+      "family": "Malir",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-0108-6200",
+      "authenticated-orcid": true,
+      "given": "L. R.",
+      "family": "Tafoya",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3698-2785",
+      "authenticated-orcid": true,
+      "given": "K.",
+      "family": "Turek",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/04jymbd90",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Nuclear Physics Institute, Academy of Sciences of Czech Republic"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-6618-0580",
+      "authenticated-orcid": true,
+      "given": "D. A.",
+      "family": "Hammer",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/05bnh6r87",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Cornell University"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5022-9749",
+      "authenticated-orcid": true,
+      "given": "R. D.",
+      "family": "McBride",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "16",
+  "published-online": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "qdgp-tydjCc1R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1111/j.1365-2966.2004.08097.x",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc2R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aaf2939",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc3R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s11214-015-0211-6",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc4R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nature02939",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc5R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nphys966",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc6R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.85.751",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc7R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRev.110.1375",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc8R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.3333505",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc9R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.125.155002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc10R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.122.135001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc11R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.91.025002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc12R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.118.085001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc13R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.132.155102",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc14R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.72.167",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc15R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/0741-3335/53/9/093001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc16R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1367-2630/aac545",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc17R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1367-2630/abbab5",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc18R1",
+      "first-page": "1060",
+      "type": "journal-article",
+      "volume": "8",
+      "author": "S. Zakharov",
+      "year": "1982",
+      "journal-title": "Pis’ma Zh. Tekh. Fiz.",
+      "ISSN": "https://id.crossref.org/issn/0320-0116",
+      "issn-type": "print"
+    },
+    {
+      "key": "qdgp-tydjCc18R2",
+      "first-page": "456",
+      "type": "journal-article",
+      "volume": "8",
+      "year": "1982",
+      "journal-title": "Sov. Tech. Phys. Lett."
+    },
+    {
+      "key": "qdgp-tydjCc19R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.3504226",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc20R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1351553",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc21R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.109.155002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc22R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X15040054",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc23R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4964771",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc24R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1572489",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc25R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X08090109",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc26R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.349845",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc27R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1361-6587/ad5104",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc28R1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "D. Kalantar, An experimental study of the dynamics of X-pinch and Z-pinch plasmas, Ph.D. thesis, Cornell University, 1993.",
+      "DOI": "10.1109/PLASMA.1993.593256",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc29R1",
+      "volume-title": "DENSE Z-PINCHES",
+      "author": "R. M. Gilgenbach",
+      "year": "2009",
+      "type": "conference-proceedings"
+    },
+    {
+      "key": "qdgp-tydjCc30R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2018.2870099",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc31R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2025.3565461",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc32R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S1350-4487(96)00156-4",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc33R1",
+      "unstructured": "See Supplemental Material at http://link.aps.org/supplemental/10.1103/qdgp-tydj for the following details: (i) the correlation between hard x-rays and proton emission; (ii) the dependence of maximum proton energy on fiber diameter; (iii) a table of proton-beam parameters for all hybrid X-pinch shots with thin polyethylene fibers; (iv) the blurring and shifting of images from the ion pinhole camera and the ion slit-step wedge spectrometer; (v) the simulation of the synthetic radiograph by charged-particle tracking code.",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc34R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/0891-3919(57)90054-2",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc35R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.324277",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc36R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X1204006X",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc37R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/27.669633",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc38R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4961959",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc39R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.95.045007",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc40R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4902982",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc41R1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "We note that exploding wires are some of the earliest plasma objects to be studied in a laboratory setting, dating back to at least 1774: E. Nairne, VII. Electrical experiments by Mr. Edward Nairne, of London, mathematical instrument-maker, made with a machine of his own workmanship, a description of which is prefixed. Philosophical Transactions of the Royal Society of London vol. 64, p. 79 (1774).",
+      "DOI": "10.1098/rstl.1774.0007",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc42R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2018.2874207",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc43R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.122.045001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc44R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.130.205101",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc45R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.6084/m9.figshare.30860120",
+      "type": "dataset"
+    }
+  ],
+  "container-title": [
+    "Physical Review Letters"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://link.aps.org/article/10.1103/qdgp-tydj",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "http://harvest.aps.org/v2/journals/articles/10.1103/qdgp-tydj/fulltext",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T17:16:14Z",
+    "timestamp": 1790874974000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://link.aps.org/doi/10.1103/qdgp-tydj"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "references-count": 46,
+  "journal-issue": {
+    "issue": "14",
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          4
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1103/qdgp-tydj",
+  "relation": {},
+  "ISSN": [
+    "0031-9007",
+    "1079-7114"
+  ],
+  "issn-type": [
+    {
+      "value": "0031-9007",
+      "type": "print"
+    },
+    {
+      "value": "1079-7114",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "2025-07-24",
+      "name": "date_received",
+      "label": "Date Received",
+      "group": {
+        "name": "publication_dates",
+        "label": "Publication dates"
+      }
+    },
+    {
+      "value": "Published by the American Physical Society. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright_statement",
+      "label": "Copyright statement",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    },
+    {
+      "value": "2026",
+      "name": "copyright_year",
+      "label": "Copyright year",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    },
+    {
+      "value": "https://creativecommons.org/licenses/by/4.0/",
+      "name": "creative_commons_license",
+      "label": "Creative Commons license",
+      "group": {
+        "name": "licenses",
+        "label": "Licenses"
+      }
+    },
+    {
+      "value": "©2026 The authors",
+      "name": "copyright_holder",
+      "label": "Copyright holder",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    }
+  ],
+  "article-number": "145101"
+}

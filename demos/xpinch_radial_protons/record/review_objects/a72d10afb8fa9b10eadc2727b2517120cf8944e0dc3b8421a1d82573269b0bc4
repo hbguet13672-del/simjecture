@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_232ba3da25484eca8843ae99493679dd", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom pathlib import Path\ns=Path('RESEARCH_GUIDE.md').read_text()\nfor term in ['director_ack','lab.method(', 'lab.review(', 'parent_experiment']:\n p=s.find(term); print(term,s[max(0,p-400):p+2100])\nPY", "timeout_seconds": 30}

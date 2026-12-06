@@ -1,0 +1,14 @@
+{
+  "id": "note_23bc6a4ec23e28b7f5764920",
+  "created_at": 1796479210.4833744,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5\u5df2revise\u610f\u89c1b44fcac307a6432888b44d6370d0ae8a\uff1b\u5f53\u524d\u6062\u590d\u6570\u636e\u6838\u9a8crecovered_data_audit\u53canote_7d3c4c12fbc7254dd2cacced\u4fdd\u6301\u51bb\u7ed3\u3002\u76f4\u63a5\u6838\u9a8c134/211\u6765\u6e90\u3001XLSX\u7f13\u5b58\u548c\u516c\u5f0f\u3001\u539f\u59cb\u4e0e\u5f52\u4e00\u5316\u5bfc\u51fa\u6ce2\u5f62\uff1b\u82e5\u65e0\u5c40\u57dfEz\u6216\u6709\u6807\u5b9a\u63a5\u53d7\u5ea6\u5219\u4ea4\u4ed8\u5177\u4f53\u7f3a\u6d4b\uff0c\u4e0d\u91cd\u8dd1case229/\u6709\u9650\u56de\u6d41/PIC\u3002\u6b64\u8bb0\u5f55\u4ec5\u52a0\u5f3a\u8ffd\u6eaf\uff0c\u4e0d\u91cd\u7f6eDirector\u66ff\u4ee3\u60272400\u79d2\u603b\u5468\u671f\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 900.0,
+  "evidence_bindings": {}
+}

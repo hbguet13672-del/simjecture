@@ -1,0 +1,20 @@
+{
+  "id": "note_beec6cef60905c550fdfcd5f",
+  "created_at": 1796479661.359419,
+  "authority": "worker_note",
+  "statement": "承接b44fcac307a6432888b44d6370d0ae8a revise：exp_14db772b885bb52da18d2316已核验211文件994579605字节零哈希失败；历史134/211阶段保持原样。选择恢复波形时序可识别性650秒完整后处理周期，比较采样/时间戳与3条保存存活轨迹15–17ps阈值间隔及0.23–0.26ns首逃逸。探测器路线1100秒但缺全姿态/外场映射，暂不执行。采样相位模型只作诊断必要条件，不能由总电流推局域Ez。case229正延迟仍先撞电极。需同步局域场与响应标定才重开机制归因。保持2400秒累计恢复周期及冻结PIC门限，不重跑求解器。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_14db772b885bb52da18d2316",
+    "exp_0deb5e55e360859f26dae706"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 650.0,
+  "evidence_bindings": {
+    "exp_14db772b885bb52da18d2316": "29d0c4b3a646540e026e0f04e7054f0bd4e8d71e532880f6ae256c7c881b3303",
+    "exp_0deb5e55e360859f26dae706": "9c90e2d137c1d295c1f8806c226a6e599791e85a29e30c65a2b53cb1c54634af"
+  }
+}

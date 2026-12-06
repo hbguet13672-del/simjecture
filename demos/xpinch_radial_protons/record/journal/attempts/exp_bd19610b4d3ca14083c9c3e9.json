@@ -1,0 +1,52 @@
+{
+  "id": "exp_bd19610b4d3ca14083c9c3e9",
+  "created_at": 1796456469.4118907,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "summarize_field_source.py",
+  "inputs": {
+    "summarize_field_source.py": "ab9d02e8330c4623fa41d2f202bafa62ef8cdfc944eb7c05441bd662a10d13b0",
+    "source_data/field_source_bounds.json": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+    "source_data/field_source_control.json": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "fede748df1d59966a5d1ed474542032e7053d911a4ffc94d5a4890c2c75300b1",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_9d6b0d98d30c9d0c20de7f94",
+  "measured_wall_seconds": 0.2536802089889534,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "field_source_summary.json": {
+      "sha256": "6dcd90e49b8b74116a9e79febd43da3e3dcaaba81c32e3e1b4e26d6579154704",
+      "reported_values": {
+        "reference.charge_c": 3.855332442126871e-08,
+        "reference.energy_j": 0.07633558235411204,
+        "reference.surface_factor": 1.0,
+        "reference.energy_coefficient": 0.6,
+        "reference.radius_um": 105,
+        "reference.voltage_mv": 3.3,
+        "reference.charge_nc": 38.55332442126871,
+        "reference.minimum_electron_count": 240630924225.9784,
+        "reference.initial_fiber_mass_kg": 1.75e-09,
+        "reference.minimum_ne_m3": 4.962436158255364e+22,
+        "reference.surface_field_gv_per_m": 31.428571428571427,
+        "reference.final_speed_crossing_lower_bound_ps": 4.187012685647064
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "0a8de3e938717583c08ea08031c1756410279ae2f1424abfd9876cc793c30ff3"
+}

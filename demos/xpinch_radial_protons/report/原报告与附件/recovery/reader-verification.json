@@ -1,0 +1,36 @@
+{
+  "at": 1796479344.3277793,
+  "python": "/home/lenovo/src/simjecture/.venv/bin/python",
+  "versions": {
+    "openpyxl": "3.1.5",
+    "xlrd": "2.0.2",
+    "et-xmlfile": "2.0.0"
+  },
+  "checks": [
+    {
+      "id": 60402968,
+      "reader": "openpyxl",
+      "sheets": [
+        "List1"
+      ],
+      "opened": true
+    },
+    {
+      "id": 60402971,
+      "reader": "openpyxl",
+      "sheets": [
+        "3362"
+      ],
+      "opened": true
+    },
+    {
+      "id": 60402980,
+      "reader": "xlrd",
+      "sheets": [
+        "nToF & countrers"
+      ],
+      "opened": true
+    }
+  ],
+  "advisory_id": "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+}

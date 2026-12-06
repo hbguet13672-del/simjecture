@@ -1,0 +1,27 @@
+{"role": "tool", "tool_call_id": "call_f2209ea28e7a4947a2b87bd5f2243cda"}
+CONTENT:
+Exit code: 0
+1919:    If ``1`` particles of this species will be copied to the scraped particle
+1924:    The scraped particle buffer can be used to track particle fluxes out of the
+1926:    The particle data can be written out by setting up a ``BoundaryScrapingDiagnostic``.
+1931:    used to access the scraped particle buffer. An entry is included for every
+1932:    particle in the buffer of the timestep at which the particle was scraped.
+1933:    This can be accessed by passing the argument ``comp_name="stepScraped"`` to
+1938:       When accessing the data via Python, the scraped particle buffer relies on the user
+1940:       buffer will grow unbounded as particles are scraped and therefore could
+4087:``BoundaryScraping`` diagnostics are used to collect the particles that are absorbed at the boundary, throughout the simulation, and
+4148:    Type of diagnostics. ``Full``, ``BackTransformed``, and ``BoundaryScraping``
+4649:Boundary Scraping Diagnostics
+4652:``BoundaryScrapingDiagnostics`` are used to collect the particles that are absorbed at the boundaries, throughout the simulation.
+4653:This diagnostic type is specified by setting :pp:param:`<diag_name>.diag_type` = ``BoundaryScraping``.
+4664:   an integer attribute ``stepScraped``, which indicates the PIC iteration at which each particle was absorbed at the boundary,
+4665:   a real attribute ``deltaTimeScraped``, which indicates the time between the time associated to ``stepScraped``
+4667:   a real attribute ``timeScraped``, which indicates the exact time when the paritcle hit the boundary,
+4670:``BoundaryScrapingDiagnostics`` can be used with :pp:param:`<diag_name>.<species_name>.random_fraction`, :pp:param:`<diag_name>.<species_name>.uniform_stride`, and ``<diag_name>.<species_name>.plot_filter_function``, which have the same behavior as for ``FullDiagnostics``. For ``BoundaryScrapingDiagnostics``, these filters are applied at the time the data is written to file. An implication of this is that more particles may initially be accumulated in memory than are ultimately written. ``t`` in ``plot_filter_function`` refers to the time the diagnostic is written rather than the time the particle crossed the boundary.
+4767:    * ``FieldPoyntingFlux``
+4768:        Integrates the normal Poynting flux over each domain boundary surface and also integrates the flux over time.
+4775:        and of the Poynting vector (a measure of electromagnetic flux) at points in the domain.
+4804:        the value of the Poynting Vector :math:`|S|` of the electromagnetic fields,
+4854:    * ``ParticleNumber``
+
+Full console and rotated archives: tool_logs/eaaed3e823e14d3cacbef0ebe59a6e36/

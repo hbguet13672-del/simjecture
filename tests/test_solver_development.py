@@ -23,7 +23,8 @@ def provenance():
 
 def registry_service(tmp_path, monkeypatch, *, allowed=True):
     service = ResearchService.create(
-        tmp_path / "study", "Fixed hypothesis", allow_solver_development=allowed
+        tmp_path / "study", "Fixed hypothesis", allow_solver_development=allowed,
+        workflow_policy="reviewed",
     )
     service.manifest.update(
         capabilities=str(tmp_path / "registry"), capability_hashes={"reference": "old"}
@@ -33,7 +34,10 @@ def registry_service(tmp_path, monkeypatch, *, allowed=True):
     monkeypatch.setattr(
         "conjecture_solver.research_methods.MVPCapabilityRegistry.discover",
         lambda p, *, names=None: SimpleNamespace(
-            get=lambda name: SimpleNamespace(contract_hash=hashes[name])
+            get=lambda name: SimpleNamespace(
+                contract_hash=hashes[name], executable=service.work / "calc.py",
+                identity_files=[], runtime_root=service.work, assert_runtime_identity=lambda: None,
+            )
         ),
     )
     (service.work / "calc.py").write_text("print(1)\n")

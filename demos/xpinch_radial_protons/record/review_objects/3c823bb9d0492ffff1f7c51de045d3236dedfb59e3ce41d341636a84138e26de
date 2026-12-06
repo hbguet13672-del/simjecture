@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_73ebc65fb5ca4b7fa275275314ebfa83", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "matched_electron_transport", "source": "xpinch_transport.py", "args": ["--transport", "radial", "--dt-fs", "2", "--steps", "6000", "--refine", "1"], "inputs": ["transport_source.py", "transport_hooks.py"], "outputs": ["diagnostic_result.json", "transport_summary.json", "transport_source_record.json", "transport_history.json", "native_final_fields.npz", "particle_work.json", "sample_coverage.json", "diagnostic_repair_summary.json", "boundary_audit.json", "raw_outputs.tar.gz", "requested_inputs", "used_inputs"], "timeout": 7200, "capability": "warpx-cpu-26.07", "stage": "exploration", "storage_forecast": {"raw_bytes": 90000000, "temporary_bytes": 130000000, "archive_bytes": 45000000}}

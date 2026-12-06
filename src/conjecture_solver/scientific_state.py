@@ -193,7 +193,12 @@ def transact(service, lane, family, operation, inputs, callback, key=None, expec
                     raise ValueError(
                         "Study receipts changed before the prospective choice was frozen"
                     )
-        if operation == "oed.rank":
+        if operation == "value_feedback.use" and before != after:
+            use = store["memory_uses"][inputs["decision"]]
+            if any(r.get("plan") == use["plan"] for r in service._all("experiments")):
+                raise ValueError("Experiment started before memory adoption was durably registered")
+        if (operation in {"oed.rank", "oed.calibrate"}
+                and data.get("status") != "needs_predictive_model"):
             source = SourceView(service, lane)
             legacy = source._taste_load()
             row = legacy["searches"][inputs["search"]]
@@ -203,6 +208,10 @@ def transact(service, lane, family, operation, inputs, callback, key=None, expec
                 raise ValueError(
                     "Experiment search changed before the predictive design was frozen"
                 )
+            if operation == "oed.calibrate":
+                from .scientific_ideas import validate_calibration
+
+                validate_calibration(source, store["bayesian_designs"][inputs["search"]])
         commit = before != after or key is not None
         result = dict(
             version=1, mode=lane, family=family, revision=revision + int(commit), data=data
@@ -302,7 +311,9 @@ def checkpoint(service, lane="active"):
 
     modules = COGNITION.intersection(enabled(service, lane))
     if not modules:
-        return memory_checkpoint(service, lane)
+        result = memory_checkpoint(service, lane)
+        oed_checkpoint(service, lane)
+        return result
     from .scientific_cognition import cognition_checkpoint
 
     source = SourceView(service, lane)
@@ -314,7 +325,83 @@ def checkpoint(service, lane="active"):
 
     result = transact(service, lane, "cognition", "host.checkpoint", {}, update)["data"]
     memory_checkpoint(service, lane)
+    oed_checkpoint(service, lane)
     return result
+
+
+def oed_checkpoint(service, lane="active"):
+    if "oed" not in enabled(service, lane):
+        return
+    ideas = Journal(service, lane).snapshot("ideas")[1]
+    if not ideas.get("bayesian_designs"):
+        return
+    source = SourceView(service, lane)
+    for feedback in source._taste_load().get("feedback", {}).values():
+        if (feedback["search"] in ideas.get("bayesian_designs", {})
+                and feedback.get("scientific_evidence_eligible")
+                and feedback["experiment"] not in ideas.get("bayesian_observations", {})):
+            try:
+                command(service, lane, dict(module="oed", action="observe", inputs=dict(
+                    search=feedback["search"], feedback=feedback["id"])))
+            except (ValueError, OSError) as error:
+                service.taste_error("oed_checkpoint", error)
+
+
+def module_status(service):
+    """Readiness is derived from real records, separately from the frozen switch."""
+    modes = service.frozen_taste_config().extensions
+    journal = Journal(service, "active")
+    stores = {
+        family: journal.snapshot(family)[1]
+        for family in ("ideas", "memory", "workflow", "cognition")
+    }
+    ideas, memory, workflow, cognition = (
+        stores[k] for k in ("ideas", "memory", "workflow", "cognition")
+    )
+    rows = {m: dict(configured=mode, status=mode if mode != "active" else "awaiting_event")
+            for m, mode in modes.items()}
+    if modes.get("oed") == "active":
+        laws = len(ideas.get("bayesian_designs", {}))
+        rows["oed"].update(
+            status="active" if laws else "awaiting_predictive_inputs",
+            registered_designs=laws,
+            posterior_updates=len(ideas.get("bayesian_observations", {})),
+            pending_requests=list(workflow.get("oed_requests", {})),
+            next_action="Read oed calibrate/rank schema; use qualified samples and uncertainty "
+            "or supply sourced analytic laws. Scalar scores are not predictive probabilities.",
+        )
+    if modes.get("value_feedback") == "active":
+        uses = len(memory.get("memory_uses", {}))
+        updates = sum(len(v) for v in memory.get("usage_feedback", {}).values())
+        rows["value_feedback"].update(
+            status="active"
+            if updates or memory.get("applied_reports")
+            else "awaiting_independent_review"
+            if uses
+            else "awaiting_memory_adoption",
+            adoptions=uses,
+            reviewed_uses=updates,
+            paired_reports=len(memory.get("applied_reports", {})),
+            next_action="Cite memory_refs at selection or use_memory before execution. Existing "
+            "independent reviews update observed usefulness; "
+            "causal effects require paired evaluation.",
+        )
+    if modes.get("experience") == "active":
+        rows["experience"].update(
+            experiences=len(memory.get("experiences", {})),
+            insights=len(memory.get("insights", {})),
+            pending_settlements=len(workflow.get("pending_settlements", {})),
+            blocked_settlements=workflow.get("settlement_errors", {}),
+        )
+    if modes.get("novelty") == "active":
+        sessions = len(ideas.get("scimon_sessions", {}))
+        rows["novelty"].update(status="active" if sessions else "awaiting_new_idea",
+            searches=len(ideas.get("scimon_receipts", {})), sessions=sessions,
+            next_action="For a new scientific idea call prepare with novelty=true; retain existing "
+                        "ready experiments without repeating literature work.")
+    if modes.get("context") == "active":
+        rows["context"]["items"] = len(cognition.get("playbook", {}).get("items", {}))
+    return rows
 
 
 def brief(service, *, director=False, max_bytes=2500):
@@ -322,6 +409,9 @@ def brief(service, *, director=False, max_bytes=2500):
     if not modules:
         return {}
     body = dict(modules=modules, protocol_version=1)
+    readiness = module_status(service)
+    body["module_status"] = {m: row["status"] for m, row in readiness.items()
+                             if m in {"oed", "value_feedback", "novelty"}}
     if COGNITION.intersection(modules):
         from .scientific_cognition import context_projection, director_frontier
 
@@ -410,8 +500,11 @@ def guidance(config, *, director):
             "repairs; verify surviving alternatives."
         ),
         "oed": (
-            "For registered designs with probability models, compare expected mechanism "
-            "information and cost before selecting an experiment."
+            "For registered designs compare expected information and cost before selection. "
+            "Use oed/calibrate with qualified samples and documented uncertainty, or "
+            "oed/rank with sourced analytic predictive laws. Put calibration specifications "
+            "in predictive_calibration.json for automatic registration before native selection. "
+            "Inspect scientific_record('modules', {}) for missing inputs."
         ),
         "progress": (
             "Consult the separate engineering and independently supported scientific progress "
@@ -441,8 +534,10 @@ def guidance(config, *, director):
             "Recheck conditions and observable capabilities when an earlier idea becomes testable."
         ),
         "value_feedback": (
-            "Update retrieval utility only from an independently reviewed, matched registered "
-            "comparison."
+            "Cite actually adopted reviewed memories using memory_refs in select or "
+            "scientific_record('use_memory', {'decision':ID,'memories':[ID],'reason':...}) before "
+            "execution. Existing independent reviews update bounded observed usefulness. "
+            "Paired registered comparisons separately estimate causal retrieval benefit."
         ),
         "evaluation": (
             "Use the preregistered paired evaluation protocol and inspect coverage of unseen "

@@ -1,0 +1,129 @@
+Exit code: 0
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+import subprocess,json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+cases={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+a={}
+for c,e in cases.items():
+ subprocess.run(['python','audit_transport_cases.py','--case',c,'--experiment',e,'--status','exploration; failed artifact declaration' if c=='radial' else 'exploration'],check=True)
+ a[c]=json.loads(Path('transport_'+c+'_audit.json').read_text())
+r=a['radial'];z=a['axial'];delta=r['hydrogen_gain_j']-z['hydrogen_gain_j'];res=abs(r['closure_j'])+abs(z['closure_j']);s={c:json.loads((Path('transport_audit_inputs')/c/'transport_source_record.json').read_text()) for c in cases}
+source_rel=abs(s['radial']['external_energy_j']-s['axial']['external_energy_j'])/abs(s['radial']['external_energy_j'])
+out={'source_experiments':cases,'cases':a,'radial_minus_axial_h_gain_j':delta,'paired_abs_residual_sum_j':res,'paired_residual_over_response':res/abs(delta),'required_max_residual_j':.2*abs(delta),'energy_matching_relative':source_rel,'same_selected_position_weight':s['radial']['selected_position_weight_sha256']==s['axial']['selected_position_weight_sha256'],'same_selected_population':s['radial']['selected_macro_n']==s['axial']['selected_macro_n'],'supplied_per_selected_electron_ev':{c:s[c]['external_energy_j']/s[c]['selected_electron_number']/1.602176634e-19 for c in ['radial','axial']},'source_energy_gate':source_rel<1e-10,'work_l1_gate':max(r['work_weighted_l1_relative'],z['work_weighted_l1_relative'])<.05,'residual_gate':res<.2*abs(delta),'spatial_gate':'not executed; unchanged periodic comparison is unidentified before refinement','original_residuals_preserved':True,'vacuum_subtraction':False,'surface_charge_flux_recoverable':False,'synchronized_Maxwell_source_balance_recoverable':False,'conclusion':'Conditional transport response remains unidentified. Native final quadrature agreement does not repair the complete residual. No experimental mechanism credit.'}
+Path('transport_pair_audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+fig,ax=plt.subplots(1,3,figsize=(12,4),constrained_layout=True)
+for c,e in cases.items():
+ h=json.loads((Path('transport_audit_inputs')/c/'transport_history.json').read_text());ax[0].plot([x['time_s']*1e12 for x in h],[x['sphere_net_charge_nc'] for x in h],label=c)
+ax[0].set(xlabel='t (ps)',ylabel='Net sphere charge (nC)',title='R=105 um, center z=1250 um');ax[0].legend()
+ax[1].bar(cases.keys(),[a[c]['hydrogen_gain_j'] for c in cases]);ax[1].set(ylabel='Hydrogen gain (J)',title='Total H kinetic increase plus losses')
+ax[2].bar(['radial |R|','axial |R|','|H difference|','0.2|difference|'],[abs(r['closure_j']),abs(z['closure_j']),abs(delta),.2*abs(delta)]);ax[2].set(yscale='log',ylabel='Energy (J)',title='Frozen attribution gate fails');ax[2].tick_params(axis='x',rotation=30)
+fig.suptitle('12 ps conditional periodic CH2 | exploration\nBaseline exp_3ef75f42; radial exp_3aea2456 (artifact failure); axial exp_089311f8')
+fig.savefig('transport_comparison.png',dpi=140)
+357:[33]. These observations provide the key insights into the
+371:subnanosecond timescale [16]. Supporting this, a fast B-dot
+379:discussion in [16]). From this perspective, it is worth
+384:beam current in a collisionless gap [16]. Additionally, the
+451:of the shots [33]. As an example of this capability, Fig. 5
+478:expanding corona, and 51 kA through the bolt head [33].A
+525:this article are openly available at [45].
+621:[16] D. Klir et al. , Ion acceleration mechanism in mega-ampere
+703:[33] See Supplemental Material at http://link.aps.org/suppleme
+762:[45] D. Klir, Experimental data from hybrid X-pinch experi-
+
+Full console and rotated archives: tool_logs/ac6b394ce108443bb524d7d5abc9f2c7/

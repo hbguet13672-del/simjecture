@@ -1,0 +1,30 @@
+{
+  "id": "global_5f6047e44c57ca94f10e13b5",
+  "created_at": 1796483724.0364761,
+  "status": "ready",
+  "track": "root",
+  "instructions": "Retain the existing main proposition as a hypothesis under test, decomposition, goal criteria, target observables and scientific holds. Preserve the original question without predetermining a radial-mechanism winner. Keep root active and proof disabled. Execute the corrective retained-output experiment below and submit its concrete correction record for independent assessment. Preserve frozen originals; place corrections and supersession links in new artifacts. Do not rerun orbit integration, plasma evolution, Gaussian-tail integration or workbook extraction. Do not treat technical corrections, numerical controls or report acceptance as experimental mechanism support. Existing PIC attribution and physical-bridge restrictions remain in force.",
+  "action": "execute",
+  "experiments": [
+    {
+      "question": "Which bounded scientific conclusions survive correction of the kinetic-partition equation, zero-Ez event summary and recovered-source constraint interpretation, and does any preserved result close the original field-generation or detector bridge?",
+      "intervention": "Perform one serial audit of preserved material. Compare the implemented partition in analyze_fixed_voltage.py and fixed_voltage_findings.json from root:exp_68a393d4294903ed87111701 with p=gamma*m*v and u=p/(mc); record the corrected identity Ki=mc^2*ui^2/(gamma+1)=gamma*pi*vi/(gamma+1), distinguishing the correct computed values from the incorrect annotation. Read every zero_e_checks event in voltage_controls.json from root:exp_66c29cf430cff670f88fbd70 and replace the all-timeout narrative with the actual per-case first events and conserved energies. Trace discriminating_constraint=true in root:exp_14db772b885bb52da18d2316 to its explicit supersession in root:exp_d7c71b5f41d373c7d6c308eb and root:exp_990cdf121174b3599543b59e. Produce a correction table linking each original assertion to its inspected source, correction and effect on scientific credit. Reconcile the synthesis with the original goal: keep the stored main proposition as a candidate, and separate missing evidence from refutation. Using the existing physical-gate and detector-route outputs, state whether any executed result supplies the missing bridge; do not invent absent measurements or reinterpret hashes as inspection.",
+      "observations": [
+        "The implemented and corrected algebraic partition identities, with a statement of whether stored numerical values require correction.",
+        "Per-case zero-Ez event, event time, kinetic energy and accumulated work, including case229 lower_aperture near 0.186396642 ns.",
+        "The exact scope and supersession of the recovered audit's discriminatory-constraint assertion, preserving unresolved shot, calibration and detector mappings.",
+        "A source-linked distinction between conditional transport, experimental accessibility, self-consistent reproduction and physical refutation.",
+        "A corrected original-goal synthesis and independent assessment of which bounded findings remain usable; all unresolved physical gaps remain explicit."
+      ],
+      "decision_rule": "Retain a computed partition or trajectory classification only where inspected implementation and preserved results support it; correct annotations without implying new physical validation. Credit the zero-Ez control only for the actual recorded events and absence of electric energy gain. Treat the recovered-source discriminatory assertion as unsupported and superseded unless an already preserved, inspected calibration and physical mapping explicitly establishes it. Numerical agreement, static source requirements and proxy escape cannot satisfy experimental reproduction. If the audit supplies no qualified self-generated field and detector bridge, retain all four original-goal judgments as insufficient and close this correction as a bounded result. Independent assessment must explicitly resolve the corrected scope before affected evidence regains scientific credit; no automatic release of earlier PIC holds.",
+      "resources": "Use only the host-verified unspent portion of the current synthesis and independent-assessment allocation under the existing research deadline and compute cutoff. Do not reset the closed recovered-data, 2800-second energy/transport or earlier PIC cycle allowances, extend the total budget, or consume the protected 900-second reporting reserve for new computation. This is one small retained-data audit on existing authorized local resources; no solver execution or new physical experiment is authorized. Include preparation, correction, interpretation and independent assessment in the available allowance. If that complete cycle cannot fit, preserve the corrections possible within the reporting task and retain an explicit inconclusive assessment with scientific holds. Storage remains at most 4 GiB per experiment and 40 GiB total including archives."
+    }
+  ],
+  "max_parallel_experiments": 1,
+  "retired_plans": [],
+  "abandoned_files": [],
+  "abandoned_capabilities": [],
+  "abandoned_methods": [],
+  "acknowledged_at": 1796483877.9558153,
+  "implementation_note": "note_42009b49b549436486167523"
+}

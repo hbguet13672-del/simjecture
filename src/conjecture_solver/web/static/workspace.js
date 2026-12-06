@@ -895,7 +895,7 @@ function renderProject(force = false) {
     $("brief-criteria").value = b.success_criteria || "";
     $("brief-constraints").value = b.constraints || "";
     $("brief-hours").value = b.hours ?? 1;
-    $("global-goal-review").checked = b.global_goal_review?.enabled ?? true;
+    $("global-goal-review").checked = b.global_goal_review?.enabled ?? false;
     $("global-goal-review").disabled = state.readonly;
     $("global-goal-review-option").hidden = state.settings.research_version === "original";
     $("global-goal-review-help").hidden = state.settings.research_version === "original";
@@ -912,6 +912,7 @@ function renderProject(force = false) {
     $("free-jump-contribution").value = free.jump?.contribution_threshold ?? 0.75;
     $("free-jump-success").value = free.jump?.success_probability_threshold ?? 0.8;
     state.briefPolicy = b.completion_policy || null;
+    $("brief-exploration-structure").value = b.exploration_structure || "auto";
     $("solver-development").checked = b.allow_solver_development ?? !hosted;
     $("solver-development").disabled = hosted || state.readonly;
     window.SimjectureI18n.text($("solver-development-help"), hosted
@@ -1945,6 +1946,7 @@ function briefPayload() {
     constraints: $("brief-constraints").value,
     hours: Number($("brief-hours").value),
     completion_policy: policy,
+    exploration_structure: $("brief-exploration-structure").value,
     global_goal_review: {...(state.project.brief?.global_goal_review || {}),
       enabled: $("global-goal-review").checked, interval_seconds: 3600},
     ...(free ? {free_exploration: free} : {}),
@@ -1983,6 +1985,10 @@ async function renderStudies() {
   const selectedDirections = new Map(Array.from(
     $("study-runs").querySelectorAll(".exploration-tree[data-tree-key]"),
     tree => [tree.dataset.treeKey, tree.dataset.selectedNode],
+  ));
+  const selectedClaims = new Map(Array.from(
+    $("study-runs").querySelectorAll("[data-claim-selection-key]"),
+    panel => [panel.dataset.claimSelectionKey, panel.dataset.selectedClaim],
   ));
   const openDetails = new Set(
     [...$("study-runs").querySelectorAll("details[open]")].map(
@@ -2149,14 +2155,23 @@ async function renderStudies() {
       }
     }
     card.append(controls);
-    if (snap.exploration) {
+    if (snap.exploration || snap.explorations_by_claim) {
       const tree = el("section", undefined, "exploration-tree");
       const canGuide = !state.readonly && !finished && data.live?.remaining > 0;
-      window.ExplorationTree.render(tree, snap.exploration, {
+      const options = {
         onGuide: canGuide ? ((node, button) => action(button, () => openResearchAction(study.campaign, "steer", node))) : null,
         openDetails, key: study.campaign, selectedNode: selectedDirections.get(study.campaign),
+        selectedClaim: selectedClaims.get(study.campaign), selectedNodes: selectedDirections,
         engine: snap.engine,
-      });
+        onStructureChange: state.readonly ? null : async structure => {
+          await api("study-exploration-structure", {campaign: study.campaign, structure});
+          state.studyRevision = "";
+          await renderStudies();
+        },
+      };
+      if (snap.explorations_by_claim) {
+        window.ExplorationTree.renderClaims(tree, snap.explorations_by_claim, options);
+      } else window.ExplorationTree.render(tree, snap.exploration, options);
       heading.after(tree);
     }
     if (study.parent_campaign) {
@@ -2214,27 +2229,51 @@ async function renderStudies() {
       if (
         [
           "RESULTS_INDEX.md",
+// i18n-technical-start: Recorded artifact filenames stay identical across interface languages.
+          "VISUALIZATIONS.md",
+          "VISUALIZATIONS.html",
+// i18n-technical-end
           "STUDY_LEDGER.md",
           "research_report.json",
           data.results_path || "research/RESULTS.md",
         ].includes(artifact.path)
       )
         files.append(linkFile(artifact.path, artifact.name));
+    const ownership = new Map((snap.artifacts || []).filter(a => a.experiment)
+      .map(a => [a.experiment, a.research_group]));
+    const directionContainers = new Map();
+    const all = el("details");
+    const directionContainer = (parent, containers, group) => {
+      group = group || {id: "unassigned", path: []};
+      if (!containers.has(group.id)) {
+        const section = el("details", undefined, "artifact-direction");
+        section.dataset.key = `files-${study.campaign}-${parent === all ? "all-" : ""}${group.id}`;
+        section.dataset.group = group.id;
+        section.open = openDetails.has(section.dataset.key);
+        const title = group.path?.map(node => node.label).join(" / ");
+        section.append(el("summary", title || SimjectureI18n.message(group.id === "study"
+          ? "monitor.artifactStudyGroup" : "monitor.artifactUnassignedGroup")));
+        parent.append(section);
+        containers.set(group.id, section);
+      }
+      return containers.get(group.id);
+    };
     for (const [index, experiment] of (report.experiments || []).entries()) {
-      files.append(
+      const target = directionContainer(files, directionContainers, ownership.get(experiment.id));
+      target.append(
         el(
           "p",
           SimjectureI18n.live(() => `${(index + 1)}. ${((experiment.key || experiment.binding?.source) || SimjectureI18n.t("ui.simulation-2"))} · ${SimjectureI18n.label(experiment.status)}`),
         ),
       );
       if (experiment.binding?.capability) {
-        files.append(el("small", SimjectureI18n.message("ui.bound-instrument", {name: experiment.binding.capability})));
+        target.append(el("small", SimjectureI18n.message("ui.bound-instrument", {name: experiment.binding.capability})));
       }
       for (const output of experiment.outputs || [])
-        files.append(
+        target.append(
           linkFile(`experiments/${experiment.id}/workspace/${output}`, output),
         );
-      if (experiment.machine) files.append(el("p", SimjectureI18n.live(() => SimjectureI18n.t("ui.machine", {p0: experiment.machine, p1: SimjectureI18n.label(experiment.transport_status || "recorded")}))));
+      if (experiment.machine) target.append(el("p", SimjectureI18n.live(() => SimjectureI18n.t("ui.machine", {p0: experiment.machine, p1: SimjectureI18n.label(experiment.transport_status || "recorded")}))));
       const retained = Object.keys(experiment.remote_artifacts || {}).filter(name=>!experiment.artifacts?.[name]);
       if (retained.length) {
         const select = el("select"); SimjectureI18n.attribute(select, "aria-label", () => SimjectureI18n.t("ui.remote-artifact-to-retrieve"));
@@ -2244,14 +2283,22 @@ async function renderStudies() {
           await api("fetch-remote-artifact", {campaign:study.campaign,experiment:experiment.id,path:select.value});
           state.studyRevision = ""; await renderStudies(); toast(SimjectureI18n.message("ui.artifact-retrieved-and-sha256-verified"));
         });
-        files.append(select, fetch);
+        target.append(select, fetch);
       }
     }
-    const all = el("details");
+    for (const artifact of snap.artifacts || []) {
+      if (artifact.preview !== "image") continue;
+      const target = directionContainer(files, directionContainers, artifact.research_group);
+      const figure = window.WorkspaceRich?.figure(
+        `study:${study.campaign}/${artifact.path}`, artifact.title || artifact.name, state.project);
+      if (figure) target.append(figure);
+    }
     all.dataset.key = `all-files-${study.campaign}`;
     all.append(el("summary", SimjectureI18n.message("ui.all-recorded-files")));
+    const allGroups = new Map();
     for (const artifact of snap.artifacts || [])
-      all.append(linkFile(artifact.path, artifact.path));
+      directionContainer(all, allGroups, artifact.research_group)
+        .append(linkFile(artifact.path, artifact.path));
     files.append(all);
     findings.append(files);
     card.append(findings);

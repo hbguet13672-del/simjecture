@@ -1,0 +1,20 @@
+{
+  "id": "note_ffd68f366c10e9eaf99b2f53",
+  "created_at": 1796457857.7387598,
+  "authority": "worker_note",
+  "statement": "承接2e9574c4e976418d8628ca10e4f6b3f3的revise，沿冻结顺序执行轴向输运：6000步、2fs、refine=1，逐粒子增加100keV与径向相同。更正输出登记名为final_native_fields.npz、boundary_history.json、pilot_raw.tar.gz，源程序和物理参数不变。径向exp_3aea2456b564c149df5c7ccb进程返回0且完成12ps，但因错误输出名失败；不重标成功、不为登记重跑，另用独立诊断回执核对已有文件。不翻转氢增能或扣纯场残差，配对残差和网格门槛不变。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_3ef75f42c31fe3f4f04eb306"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_3ef75f42c31fe3f4f04eb306": "e59cac2f9294d260cd5eee043994785b2e51b0d7326c7dd960e37c5952d03f43"
+  }
+}

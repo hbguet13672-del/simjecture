@@ -1,0 +1,67 @@
+{
+  "id": "exp_9ffac3ed223fd178b6dbf36d",
+  "created_at": 1796452107.6118612,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_4ps_control.py",
+  "inputs": {
+    "xpinch_4ps_control.py": "b0d8a320d4d8e1841aaa53da6be316f08803c16ce415a12020d36ddf950d0997",
+    "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--dt-fs",
+    "1",
+    "--steps",
+    "4000"
+  ],
+  "implementation": "86fd6cf092340d8a9bf7f40006ebce9cc6d01eb3f5b36c8318d84505c19e2cf6",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "validation",
+  "plan": "note_2784c487ef777d727374c50c",
+  "measured_wall_seconds": 190.0568490389851,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "06247e818295ea0567ec3ebce0a228d2472e38e250bced1ef296b25081479d2a",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+        "plan_ref": "note_2784c487ef777d727374c50c",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.20183198899030685,
+        "stepping_seconds": 184.90916072099935,
+        "evolve_seconds": 185.11099270998966,
+        "actual_steps": 4000
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "particle_work.json": {
+      "sha256": "d8fe186f9f62a7aa53f339f9f24b57b6055bccb39d98e2006d3cddfd3e5416d1",
+      "reported_values": {},
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "b60fbd05f5584c2590bdfd6e906312091a8c2aae7f5dc6e718391b9644c4af5c"
+}

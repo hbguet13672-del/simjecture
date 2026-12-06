@@ -1,0 +1,57 @@
+{
+  "id": "exp_f4f5ee67554740b0487d6171",
+  "created_at": 1796464542.0319865,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "finite_return.py",
+  "inputs": {
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_direction.json": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797",
+    "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "main"
+  ],
+  "implementation": "acd076abac2b19e910a14d24671f14693b6044ab242ea526467d0430423221bd",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_0d7dd4c85e4619b568bf00c2",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_efc8b1f3e65c485c6fe54b20",
+  "measured_wall_seconds": 3.778122572985012,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "return_summary.json": {
+      "sha256": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+      "reported_values": {
+        "survivors": 18,
+        "cases": 32,
+        "max_work_error": 3.959499395023158e-12,
+        "wall_seconds": 3.0725351899745874,
+        "review_trace": "14a3050214c54411acef8cf5e00fd790 revise"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "return_progress.json": {
+      "sha256": "2ca28ddbfacd58f7be64b81eff75718978e653f31481477981f3140408783230",
+      "reported_values": {
+        "completed": 32,
+        "wall_seconds": 3.072324729000684
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "7cbcfd22152d7f0a087da2a22d33614123ed2add33c2ad030a3f22cc02ebf26a"
+}

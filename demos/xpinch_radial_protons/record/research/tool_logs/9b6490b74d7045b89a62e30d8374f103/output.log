@@ -1,0 +1,103 @@
+231: fibers [27,31]) further simplifies the analysis, as the
+232: contribution of DD-fusion protons to the observed signals
+233: can be neglected. This is supported by measured
+234: DD-fusion yields, which, for natural polyethylene fibers,
+235: are below the detection limit of our neutron detectors
+236: (< 106). Additionally, the energy spectrum of the detected
+237: protons decreases monotonically, with cutoff energies
+238: typically reaching 2.3 MeV —ac h a r a c t e r i s t i ct h a ti s
+239: inconsistent with the DD-fusion reaction.
+240: Near the cut-off energy, the proton emission shows
+241: angular anisotropy and is not detected by all radial
+242: detectors. The specific radial direction of the proton beam
+243: varies from shot to shot (see Supplemental Material [33]).
+244: In the shot presented in Fig. 4, the proton beam hit the
+245: deflectometry detector. The fastest protons penetrated
+246: 10 μm of Al and a single layer of 109 μm thick HD-V2
+247: film, indicating a proton end-point energy of at least
+248: 3.15 MeV . As shown in Fig. 4(d), the proton fluence in
+249: the selected area is above 107 protons=cm2. Calculating
+250: with the detector distance of 95 mm, the peak fluence of
+251: 3.15 MeV protons exceeds 109 protons=sr.
+252: Figure 4(b) displays the shadow of the deflectometry
+253: grid produced by the proton beam (on CR-39) and the soft
+254: x-rays (on HD-V2 placed in front of CR-39). The azimuthal
+255: magnetic field, acting on moving protons through the
+256: Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+257: proton source to appear above the anode. Consequently, the
+258: 3 MeV proton grid shadow is below the shadow formed by
+259: the soft x-rays. According to the method described in [27],
+260: the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+261: current of 240 /C6 30 kA, which matches the current of
+262: 260 /C6 10 kA measured by the Rogowski coil during the
+263: > 0.5 MeV bremsstrahlung emission. From an analysis of
+264: the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+265: effective size of the proton source can be determined.
+266: Considering the 26∶69 magnification [see Fig. 1(a)], the
+369: output voltage. The voltage multiplication may arise from
+370: rapid disruption of the conduction current, likely on a
+371: subnanosecond timescale [16]. Supporting this, a fast B-dot
+372: probe on MAIZE detects a sharp dI=dt dip during the hard
+373: x-ray pulse, with the fast Fourier transform showing a
+374: frequency spectrum extending to 1.5 GHz. Importantly, the
+375: current dip is only a response to rapid changes within the X
+376: pinch itself. This raises a critical question: what generates
+377: the impedance Z causing the current drop and driving the
+378: voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+379: discussion in [16]). From this perspective, it is worth
+380: noting that the emission of energetic particles correlates
+381: with the gap formation seen in Fig. 2. This observation
+382: suggests that the current disruption could be caused by the
+383: transition from a collisional current in unstable plasmas to a
+384: beam current in a collisionless gap [16]. Additionally, the
+385: formation of this gap highlights the importance of using
+386: low-mass fibers, as confirmed also in neutron-producing
+387: experiments with deuterated fiber Z pinches [35] and X
+388: pinches [26]. On MAIZE and XP , the highest proton energy
+389: occurs with 30 μmC H 2 fibers. This diameter corresponds
+390: to a linear mass of 7 μg=cm, which is at least one order of
+391: magnitude lower than the optimal mass for x-ray-producing
+392: X pinches on MAIZE and XP [36]. The dynamics of X
+393: pinches aimed at ion acceleration and x-ray emission are
+394: therefore fundamentally different, with the low mass
+395: leading to early implosions. Multiple implosions and
+396: explosions during the current rise allow gaps to be formed
+397: at later times, enabling proton acceleration at sufficiently
+398: high currents even on MAIZE with a 200 ns rise time.
+399: Multiple proton pulses may occur but do not hinder
+400: applications, as the most energetic beam can be isolated
+401: using thicker absorbers.
+402: So far, most hypotheses explaining ion emission in Z
+403: pinches have focused on axial acceleration toward the
+404: cathode [14,15]. A new phenomenon observed in the hybrid
+405: X pinches on MAIZE and XP is the emission of MeV
+406: protons in the radial direction. One might argue that the
+407: radial emission comes from axially accelerated protons that
+408: are bent in the azimuthal magnetic field. This hypothesis is
+409: precisely what the well-defined A-K gap of the hybrid X
+410: pinch helps us to rule out: we must explain a significant
+411: radial velocity component of 3 MeV protons. Suppose that a
+412: 300 kA current flows uniformly within a 30 μm radius, and
+413: the entire A-K gap is used to deflect protons —i.e., they are
+414: accelerated axially to 3 MeV over a short distance and
+415: deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+416: extreme conditions, the protons cannot be bent by π=2
+417: radians. Moreover, we must consider the bending back
+418: toward the axis due to the azimuthal magnetic field on the
+419: opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+420: we believe that the hybrid X-pinch experiments provide the
+421: first evidence of ion acceleration in the radial direction, or
+422: even toward the anode. This conclusion also accounts for
+423: the unexpected anisotropy of neutron emission observed in
+424: deuterated X pinches [31]. The radial acceleration can still
+425: be explained by current disruption, provided a disrupted
+note (statement, **kw)
+assess_report (report='RESULTS.md', **kw)
+status (compact=True)
+review (experiments, conclusion, **kw)
+tree keys ['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history', 'review_feedback', 'selections', 'reflections', 'director_review_needed', 'score_authority', 'remaining_experiment_seconds', 'ranking', 'allocation', 'pending_experiments', 'interventions', 'pending_interventions', 'events', 'nodes', 'edges', 'delivery', 'free_exploration']
+directions None
+nodes [{'id': 'root', 'parent': None, 'kind': 'root', 'title': '以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。', 'status': 'root', 'evidence_refs': [], 'review_refs': []}, {'id': 'macro:selfconsistent', 'parent': 'root', 'kind': 'subproblem', 'title': '有限间隙中断等离子体能否自洽产生径向MeV质子？', 'question': '有限间隙中断等离子体能否自洽产生径向MeV质子？', 'goal_link': '原始自洽复现及做功归因', 'status': 'subproblem', 'hypotheses': [{'assumptions': ['Maxwell反馈及可用储能'], 'falsifier': '允许条件下受控径向电功不足。', 'id': 'h_disruption', 'statement': '非轴向电流中断产生径向加速电场。'}, {'assumptions': ['有限几何允许输运'], 'falsifier': '允许场和几何排除目标轨迹。', 'id': 'h_axial', 'statement': '轴向电场供能后磁场偏转。'}], 'success_criteria': ['受控有限间隙演化、能角及源时空观测'], 'evidence_refs': [], 'review_refs': []}, {'id': 'macro:orbit_bounds', 'parent': 'root', 'kind': 'subproblem', 'title': '给定预加速能量的柱场磁偏转可达域是什么？', 'question': '给定预加速能量的柱场磁偏转可达域是什么？', 'goal_lin
+active retained_return_diagnostics
+plan note_0a014c7d219d66a75a008380
+phase reflect_or_deliver

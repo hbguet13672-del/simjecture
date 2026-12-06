@@ -1,0 +1,177 @@
+{
+  "transport": "none",
+  "refine": 1,
+  "actual_end_ps": 12.0,
+  "source_energy_j": 0.0,
+  "final_charge_nc": -16.757926552694443,
+  "hydrogen_gain_j": 0.7476009826723283,
+  "closure_j": -0.7017028464372785,
+  "resolvable": false,
+  "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+  "initial_hydrogen_j": 0.0001066176874072436,
+  "final_hydrogen_j": 0.7476934020274144,
+  "absorbed_hydrogen_j": 1.4198332321194565e-05,
+  "work_weighted_l1_relative": 0.043184076938929034,
+  "sample_work_j": {
+    "wr_j": 0.7359283430116424,
+    "wphi_j": 0.004896564406152521,
+    "wz_j": 0.002089185967148391
+  },
+  "initial_total_including_source_j": 21.274263177344253,
+  "initial_total_before_source_j": 21.274263177344253,
+  "final_native_field_quadrature_note": "native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic",
+  "source_record": {
+    "mode": "none",
+    "source_radius_um": 105.0,
+    "center_m": [
+      0.0,
+      0.0,
+      0.00125
+    ],
+    "selected_macro_n": 160,
+    "selected_electron_number": 4045170249780.3604,
+    "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+    "pre_electron_charge_c": -2.831267163821057e-05,
+    "external_charge_c": 0.0,
+    "electron_energy_before_j": 0.04677476879056374,
+    "electron_energy_after_j": 0.04677476879056374,
+    "external_energy_j": 0.0,
+    "target_energy_j": 0.0,
+    "external_momentum_kg_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "domain_axial_current_before_a": 259655.48861259752,
+    "domain_axial_current_after_a": 259655.48861259752,
+    "impulse_time_s": 0.0,
+    "source_current_note": "impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation",
+    "physical_variant": true
+  },
+  "source_history_rows": 61,
+  "limitations": [
+    "conditional periodic column, no experimental electrode/return-current mapping",
+    "electron Debye/skin scales unresolved",
+    "source impulse is an externally supplied physical variant",
+    "Maxwell source finite differences and time mismatch separately reported",
+    "no experimental MeV qualification"
+  ]
+}angles=np.arange(8)*2*np.pi/8
+probe_x=np.array([[rr*np.cos(th),rr*np.sin(th),zz] for rr in [52.5e-6,105e-6,157.5e-6] for zz in [1.1975e-3,1.25e-3,1.3025e-3] for th in angles])
+probe_r=np.hypot(probe_x[:,0],probe_x[:,1])
+last_probe=None
+last_probe_time=None
+initial_h_j=float(sum(kinetic(read_pc(pcs[1])[2],masses[1])*read_pc(pcs[1])[3]))
+def transport_sample(initial=False):
+ global last_probe,last_probe_time
+ step=0 if initial else boundary_step
+ if (not initial) and step%100: return
+ row={'step':step,'time_s':step*dt,'species':{}}
+ totalq=0.
+ for isp,(pc,m,q) in enumerate(zip(pcs,masses,charges)):
+  ids,x,u,w=read_pc(pc);v=u/np.sqrt(1+np.sum(u*u,axis=1)[:,None]/c**2)
+  sphere=np.sum((x-center)**2,axis=1)<ref_radius**2
+  rr=np.hypot(x[:,0],x[:,1]);vr=np.divide(x[:,0]*v[:,0]+x[:,1]*v[:,1],rr,out=np.zeros_like(rr),where=rr>0)
+  qs=float(np.sum(q*w[sphere]));totalq+=qs
+  row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}
+ row['sphere_net_charge_nc']=totalq*1e9
+ efield=electric();ep=gather(efield,probe_x)
+ # Cartesian curl-B on each native Yee component; differentiate at its own stagger,
+ # then interpolate to fixed probes. This is a diagnostic estimate, not a solver change.
+ bs=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Bx','By','Bz']]
+ curl=np.stack([gather([np.gradient(bs[2],spacing[1],axis=1)],probe_x)[:,0]-gather([np.gradient(bs[1],spacing[2],axis=2)],probe_x)[:,0],gather([np.gradient(bs[0],spacing[2],axis=2)],probe_x)[:,0]-gather([np.gradient(bs[2],spacing[0],axis=0)],probe_x)[:,0],gather([np.gradient(bs[1],spacing[0],axis=0)],probe_x)[:,0]-gather([np.gradient(bs[0],spacing[1],axis=1)],probe_x)[:,0]],axis=1)
+ js=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Jx','Jy','Jz']]
+ jp=gather(js,probe_x)
+ radial=lambda a:(a[:,0]*probe_x[:,0]+a[:,1]*probe_x[:,1])/probe_r
+ er=radial(ep);cb=radial(c*c*curl);jc=radial(-jp/eps)
+ row.update(er_probe_v_m=er.tolist(),curl_b_radial_v_m_s=cb.tolist(),minus_j_radial_v_m_s=jc.tolist())
+ if last_probe is not None:
+  dedt=(er-last_probe)/(step*dt-last_probe_time)
+  row['finite_difference_d_er_v_m_s']=dedt.tolist()
+  row['maxwell_source_mismatch_rms_v_m_s']=float(np.sqrt(np.mean((dedt-cb-jc)**2)))
+  row['maxwell_source_scale_rms_v_m_s']=float(np.sqrt(np.mean(cb**2+jc**2)))
+ last_probe=er.copy();last_probe_time=step*dt
+ source_history.append(row)
+transport_sample(initial=True)
+callbacks.installafterstep(transport_sample)
+original_finalize=finalize_diagnostics
+def finalize_diagnostics():
+ original_finalize()
+ # Retain final native staggered arrays to permit independent volume quadrature.
+ np.savez_compressed('final_native_fields.npz',**{k:np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Ex','Ey','Ez','Bx','By','Bz']},cells=cells,spacing=spacing)
+ Path('transport_history.json').write_text(json.dumps(source_history,indent=2))
+ ids,x,u,w=read_pc(pcs[1]);hfinal=float(np.sum(kinetic(u,masses[1])*w))
+ gain=hfinal+float(absorbed[1].sum())-initial_h_j
+ rec=json.loads(Path('particle_work.json').read_text());weights=np.array([x['statistical_weight'] for x in rec]);dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);we=np.array([x['work_error_j'] for x in rec])
+ summary={'transport':args.transport,'refine':args.refine,'actual_end_ps':float(source_history[-1]['time_s']*1e12),'source_energy_j':source_record['external_energy_j'],'final_charge_nc':source_history[-1]['sphere_net_charge_nc'],'hydrogen_gain_j':gain,'closure_j':diagnostic_summary['energy_closure_error_j'],'resolvable':False,'resolvable_scope':'single trajectory cannot establish matched response or refinement','initial_hydrogen_j':initial_h_j,'final_hydrogen_j':hfinal,'absorbed_hydrogen_j':float(absorbed[1].sum()),'work_weighted_l1_relative':float(np.sum(weights*np.abs(we))/max(np.sum(weights*np.abs(dk)),1e-99)),'sample_work_j':{k:float(sum(v['statistical_weight']*v[k] for v in rec)) for k in ['wr_j','wphi_j','wz_j']},'initial_total_including_source_j':initial_energy,'initial_total_before_source_j':initial_energy-source_record['external_energy_j'],'final_native_field_quadrature_note':'native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic','source_record':source_record,'source_history_rows':len(source_history),'limitations':['conditional periodic column, no experimental electrode/return-current mapping','electron Debye/skin scales unresolved','source impulse is an externally supplied physical variant','Maxwell source finite differences and time mismatch separately reported','no experimental MeV qualification']}
+ Path('transport_summary.json').write_text(json.dumps(summary,indent=2))
+  validation_experiments=['exp_ID'], blocker_experiments=[],
+  limitations=['scientific limitation text']). End the turn for independent review.
+  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+  the legacy blockers argument also expects experiment IDs. Put descriptions in limitations.
+  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+  diagnostic before attempting the full research campaign. Its approval does NOT permit evidence.
+  scope="production" (default) qualifies the hypothesis measurement for evidence collection;
+  it does not establish the hypothesis. Build on working anchors and change one component at a time.
+  Exact operator requirements cannot be waived. lab.run defaults to stage='evidence',
+  which requires method approval for instrument-backed evidence or an explicit operator
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+  To expose physical coverage and measured cost, register a successful JSON output:
+  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+    quantity='3D physical time reached', unit='ns', target=20.5, baseline=0,
+    estimate_rate=True, series='same-model-grid-seeded',
+# 仿真结果图册
+
+图片来自已登记的实验输出。通用数组预览使用图中注明的坐标与单位；物理解释及结论以科学报告为准。
+
+共 57 张图；0 项等待处理。
+
+## 传统向阴极轴向电场能否从低能质子生成径向MeV逃逸所需初态？ / 给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？
+
+### exp_35f0f72c478f6347343b4c04
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: axial_traces.npz; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/42e5f2ba211637d5.png)
+
+Array preview: axial_traces.npz; index coordinates and native values unless labeled otherwise.
+
+![Array preview: axial_result.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/d58a67fb1cfe1686.png)
+
+Array preview: axial_result.json; index coordinates and native values unless labeled otherwise.
+
+![Array preview: axial_table.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/1d2ac9804f613f3b.png)
+
+Array preview: axial_table.json; index coordinates and native values unless labeled otherwise.
+
+### exp_59d1cdc5dba2d6f12f0fc139
+
+运行：succeeded；阶段：exploration。
+
+![Recorded figure: axial_summary.png](experiments/exp_59d1cdc5dba2d6f12f0fc139/workspace/axial_summary.png)
+
+Recorded figure: axial_summary.png
+
+![Array preview: axial_summary.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_59d1cdc5dba2d6f12f0fc139/4e2f321b6f471ebb.png)
+
+Array preview: axial_summary.json; index coordinates and native values unless labeled otherwise.
+first history {'step': 0, 'time_s': 0.0, 'species': {'electrons': {'sphere_charge_c': -6.481077254750036e-07, 'sphere_number': 4045170249780.3604, 'domain_charge_c': -2.8312671638210586e-05, 'sphere_kinetic_j': 0.0010888412988791377, 'sphere_current_z_a': 71519.76329845982, 'sphere_current_radial_a': 1201.908599362433, 'domain_kinetic_j': 0.04677476879056374}, 'hydrogen': {'sphere_charge_c': 1.620269313687509e-07, 'sphere_number': 1011292562445.0901, 'domain_charge_c': 7.0781679095526464e-06, 'sphere_kinetic_j': 2.3147280477812183e-06, 'sphere_current_z_a': 0.34505059565784335, 'sphere_current_radial_a': 1.2664442026129497, 'domain_kinetic_j': 0.00010661768740724355}, 'carbon': {'sphere_charge_c': 4.860807941062528e-07, 'sphere_number': 505646281222.54504, 'domain_charge_c': 2.1234503728657938e-05, 'sphere_kinetic_j': 1.24933917028127e-06, 'sphere_current_z_a': -0.9289990643078798, 'sphere_current_radial_a': -0.7662340988019268, 'domain_kinetic_j': 5.2353401715973506e-05}}, 'sphere_net_charge_nc': 0.0, 'er_probe_v_m': [0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0], 'curl_b_radial_v_m_s': [0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0], 'minus_j_radial_v_m_s': [-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+field_energy #[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)
+particle_energy #[0]step() [1]time(s) [2]total(J) [3]electrons(J) [4]hydrogen(J) [5]carbon(J) [6]total_mean(J) [7]electrons_mean(J) [8]hydrogen_mean(J) [9]carbon_mean(J)
+poynting #[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)

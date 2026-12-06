@@ -1,0 +1,53 @@
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 84.90278622496407,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6367.708966872306,
+  "pair_baseline_seconds": 12735.417933744611,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 12735.417933744611,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "加载重叠尚在运行；旧吞吐只作历史参考，完整长窗必须在新实测吞吐和诊断审查后重新预算。纯场残差不扣除加载残差。",
+  "full_cycle_seconds": 20635.41793374461,
+  "updated_at_epoch": 1796454763.9441535,
+  "compute_deadline": 1796474937.5416996,
+  "compute_remaining_seconds": 20173.597546100616,
+  "report_reserve_seconds": 900,
+  "repair_allocation_seconds": 4200,
+  "repair_allocation_restarted": false,
+  "repair_successor_registered_at_epoch": 1796454320.754709,
+  "elapsed_since_repair_successor_seconds": 443.18944454193115,
+  "repair_elapsed_is_lower_bound": true,
+  "repair_pending_experiment": "exp_f96f105d9f0eed20b0f5f3ad",
+  "pure_field_controls": {
+    "open": {
+      "experiment": "exp_03b3dc88db99f322daac60fe",
+      "relative_residual": -0.02956081038102164,
+      "residual_j": -0.6274970603963688
+    },
+    "closed": {
+      "experiment": "exp_aed4df4ce709b911e0129312",
+      "relative_residual": 7.990582151859365e-06,
+      "residual_j": 0.00016961871973464326
+    }
+  },
+  "long_window_authorized": false
+}

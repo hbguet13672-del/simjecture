@@ -1,0 +1,344 @@
+Exit code: 0
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+5:or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+16:with every turn. It automatically records attempts, execution results, source changes
+20:Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+21:Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+59:Experimental solver development is ALLOWED in separate private source forks.
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+64:The director manages budget and strategy; source changes need no new human approval when
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+66:The worker saves build/source identities and uses a new capability name. Example provenance:
+92:Write source normally here. All recorded numerical experiments use the existing sandbox.
+97:  It snapshots source/inputs automatically. Identical calls replay; change key to replicate.
+105:- lab.machines() lists the frozen execution workers, resource budgets and machine-scoped
+107:  resources={'cpus':2,'memory_mb':2048,'gpus':1}. Omit machine for automatic placement;
+113:  Keep bulk data on its worker; lab.fetch_remote(experiment='exp_ID',path='result.json')
+126:  source inspection. A hash alone never establishes content or scientific validity.
+129:  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+131:  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+140:  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+154:  method approval. These are exploration, never claim evidence. Link the source experiment
+161:  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+178:  instruments always need a source-bound production-method approval before evidence runs.
+185:  not binary contents. Under the remote policy, explicitly fetch those compact documents
+199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+282:- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+296:analytic operator. Report conservation residuals, floor/source corrections, convergence,
+326:statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+332:needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+368:to the existing full test without reproposing it. Forecasts require matching source/runtime,
+374:Resource allocation contract: each substantive direction declares discrimination_cycle.
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+405:goal_contribution, success_probability (chance of an interpretable result within resources,
+412:freezes actual sources/results, and queues retrospective method review AFTER completion.
+416:identity, user tool permissions and resource limits. Continue research after the test.
+452:Use link_evidence(source, target, metric_map, rationale) for matching physical contexts,
+461:experiment below an unchanged hypothesis. Scope exclusions and resource ceilings stay fixed.
+464:unanswered and resources remain, use its next_decomposition suggestions to reframe and
+465:continue autonomously. At a resource ceiling, report the strongest supported conclusion,
+488:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+493:Operator task and resources:
+AXIAL_FINDINGS.md
+AXIAL_IMMUTABLE_REFERENCES.json
+DIAGNOSTIC_REPAIR.md
+ELECTRODE_FINDINGS.md
+EXPERIMENT_INPUT_MAP.md
+FIELD_SOURCE_IMMUTABLE_REFERENCES.json
+FIELD_SOURCE_PLAN.md
+FIELD_SOURCE_RESULTS.md
+FROZEN_THRESHOLDS.md
+INPUT_SOURCES.json
+REPAIR_DECISION.md
+RESEARCH_BRIEF.md
+RESEARCH_GUIDE.md
+TRANSPORT_PLAN.md
+WINDOW_PLAN.md
+__pycache__
+after_audit_tool_error_status.json
+analyze_electrode.py
+audit_axial_events.py
+audit_batch_receipt.json
+audit_cycle_closed.json
+audit_initial_energy.py
+audit_initial_energy_v2.py
+audit_loaded_ledger.py
+audit_particle_sampling.py
+audit_start_status.json
+audit_transport.py
+audit_transport_batch.py
+audit_transport_cases.py
+axial_boris_checked.json
+axial_boris_control.py
+axial_cold_start.py
+axial_completion_check.json
+axial_current_receipt.json
+axial_current_receipt_v2.json
+axial_direction.json
+axial_launch_note.json
+axial_launch_receipt.json
+axial_selected.json
+axial_summary.json
+boris_checked.json
+boundary_direction.json
+boundary_hooks.py
+boundary_inputs
+boundary_plan_note.json
+boundary_registration.json
+boundary_run_status.json
+bridge_actual_status.json
+bridge_current_tree.json
+bridge_decompose_request.json
+bridge_decomposition.json
+bridge_replan_ack.json
+build_boundary.py
+build_diagnostic.py
+build_transport.py
+closeout_electrode.py
+cold_axial_result.json
+cold_axial_table.json
+compare_4ps.py
+compare_boundary.py
+compare_dt.py
+compare_spatial.py
+continuation_plan_note.json
+continuation_status.json
+control_4ps_receipt.json
+crosscheck_initial_definitions.py
+current_axial_receipt.json
+current_global_review.json
+current_lab_status.json
+current_source_state.json
+current_status.json
+current_transport_status.json
+current_tree.json
+definition_crosscheck_plan.json
+definition_inputs
+diagnostic_hooks.py
+direction_4ps.json
+directions_initial.json
+dt_comparison.json
+dt_inputs
+electrode_analysis_inputs
+electrode_bem.py
+electrode_closeout_inputs
+electrode_comparison.png
+electrode_control_receipt.json
+electrode_direction.json
+electrode_linearity_control.py
+electrode_proposed.json
+electrode_selected.json
+electrode_status.json
+electrode_summary.json
+explore_schema.json
+explore_schema_current.json
+field_ledger.py
+field_source_ack.json
+field_source_bounds.py
+field_source_control.py
+field_source_direction.json
+field_source_proposed.json
+field_source_references.json
+field_source_selection.json
+field_source_status.json
+field_source_summary.json
+finite_gap_orbits.py
+global_bridge_plan.json
+global_current.json
+initial_audit_direction.json
+initial_audit_proposed.json
+initial_audit_selected.json
+initial_audit_v2_plan.json
+initial_definition_crosscheck_receipt.json
+initial_energy_plan.json
+initial_energy_receipt.json
+initial_energy_v2_receipt.json
+klir2026.pdf
+klir2026.txt
+lab.py
+latest_status.json
+ledger_audit_inputs
+ledger_decomposition.json
+literature
+literature_searches
+live_global.json
+live_status.json
+live_status_transport.json
+loaded_ledger_audit.json
+machine_state.json
+machines_snapshot.json
+mapping_note.json
+matched_transport_direction.json
+matched_transport_proposed.json
+matched_transport_selected.json
+next_test_records.json
+notes_for_budget.json
+notes_reference.json
+orbit_boris_control.py
+orbit_pz_audit.py
+pair_4ps.json
+pair_inputs
+paper-metadata.json
+reduced_energy_budget.py
+register_4ps.py
+register_directions.py
+register_dt.py
+register_electrode.py
+register_reachability.py
+repaired_hooks.py
+replan_ack.json
+replan_response_note.json
+resume_actual_status.json
+resume_after_initial_audit.json
+resume_decision_status.json
+resume_evidence_status.json
+resume_full_status.json
+resume_global_status.json
+resume_ledger_state.json
+resume_local_status.json
+resume_status.json
+resume_status_stage.json
+resume_tree.json
+review_linked_status.json
+sampling_audit.json
+scan_result.json
+scan_table.json
+scope_director_status.json
+scope_method_submission.json
+scope_review_plan.json
+scope_status.json
+source_bound_status.json
+source_closeout_status.json
+source_data
+source_intervention_note.json
+source_intervention_taste_state.json
+source_selection_status.json
+spatial_inputs
+spatial_next_test_note.json
+spatial_receipt_snapshot.json
+stage_resume_status.json
+stage_tree.json
+status_before_scope_review.json
+status_for_closeout.json
+summarize_axial.py
+summarize_field_source.py
+taste_current_schema.json
+taste_feedback_schema.json
+taste_schema_source.json
+taste_search_schema.json
+taste_select_schema.json
+taste_source_state.json
+tool_logs
+transport_actual_resume.json
+transport_advice_trace.json
+transport_audit_inputs
+transport_axial_audit.json
+transport_axial_fields.png
+transport_axial_ledger.png
+transport_axial_work_error.png
+transport_baseline_audit.json
+transport_baseline_fields.png
+transport_baseline_ledger.png
+transport_baseline_work_error.png
+transport_checkpoint.json
+transport_comparison.png
+transport_current_state.json
+transport_current_status.json
+transport_decision_resume.json
+transport_handoff_status.json
+transport_hooks.py
+transport_latest_receipts.json
+transport_latest_status.json
+transport_launch_status.json
+transport_pair_audit.json
+transport_radial_audit.json
+transport_radial_fields.png
+transport_radial_ledger.png
+transport_radial_work_error.png
+transport_resume_latest.json
+transport_resume_status.json
+transport_resumed_evidence.json
+transport_review_continuation_status.json
+transport_revision_checkpoint.json
+transport_source.py
+tree_closeout_current.json
+tree_current.json
+warpx_parameters_26_07.txt
+window_budget.json
+xpinch_3d_pilot.py
+xpinch_4ps_control.py
+xpinch_boundary.py
+xpinch_diagnostic.py
+xpinch_dt_probe.py
+xpinch_repaired.py
+xpinch_transport.py
+
+Full console and rotated archives: tool_logs/2cda878a64774a8eafafa881c5e19efd/

@@ -11,12 +11,14 @@ from tests.test_exploration_browser import ui as ui
 from tests.test_global_goal_review import sup as sup
 
 
-def test_workspace_default_and_saved_off_reaches_launch_contract(site, ui):
+def test_workspace_default_off_and_manual_toggle_reaches_launch_contract(site, ui):
     base, app, project, captured = site
     page, expect = ui
     page.goto(f"{base}/workspace#project={project}&view=autonomous")
     page.locator("#prepare-exploration").click()
     enabled = page.locator("#global-goal-review")
+    expect(enabled).not_to_be_checked()
+    enabled.check()
     expect(enabled).to_be_checked()
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
     expect(page.locator("#global-goal-review-option")).to_contain_text("每小时")

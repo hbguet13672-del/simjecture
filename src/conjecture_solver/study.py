@@ -97,6 +97,11 @@ def configure_parser(parser):
     )
     parser.add_argument("--provider-config")
     parser.add_argument("--completion-policy", choices=["answer", "repair", "explore"])
+    parser.add_argument("--exploration-structure", choices=["auto", "macro", "brief"])
+    parser.add_argument(
+        "--workflow-policy", choices=["science_first", "reviewed"],
+        help="New studies prioritize simulation and reasoning; reviewed restores planning gates",
+    )
     parser.add_argument(
         "--free-exploration-config", type=Path,
         help="Frozen JSON hypothesis range, MCTS settings and experiment/tree budgets for explore",
@@ -106,7 +111,7 @@ def configure_parser(parser):
     parser.add_argument("--director-model")
     parser.add_argument(
         "--global-goal-review", action=argparse.BooleanOptionalAction, default=None,
-        help="Independent campaign-wide goal review (enhanced default: on, every hour)",
+        help="Opt-in independent campaign-wide periodic goal review",
     )
     parser.add_argument(
         "--global-review-interval", type=int,
@@ -457,17 +462,25 @@ def _run(args):
         raise ValueError("New study requires --hypothesis-file")
     from .research_finalization import default_report_reserve
 
+    workflow_policy = getattr(args, "workflow_policy", None) or existing_research.get(
+        "workflow_policy", "reviewed" if existing_research else "science_first"
+    )
     reserve = getattr(args, "report_reserve_seconds", None)
     if reserve is None and not existing_research:
-        reserve = default_report_reserve(args.wall_seconds)
+        reserve = default_report_reserve(
+            args.wall_seconds, streamlined=workflow_policy == "science_first"
+        )
     free_exploration = None
     if getattr(args, "free_exploration_config", None):
         free_exploration = json.loads(args.free_exploration_config.read_text())
     elif not existing_research and getattr(args, "completion_policy", None) == "explore":
-        free_exploration = {"hypothesis_scope": {"goal": hypothesis}}
+        free_exploration = {
+            "hypothesis_scope": {"goal": hypothesis},
+            "initial_breadth": 1 if workflow_policy == "science_first" else 2,
+        }
     if (
         free_exploration or existing_research.get("free_exploration")
-    ) and not args.director_enabled:
+    ) and not args.director_enabled and workflow_policy == "reviewed":
         raise ValueError("Free exploration requires independent automated scientific oversight")
     service = ResearchService.create(
         args.campaign,
@@ -486,6 +499,8 @@ def _run(args):
         if getattr(args, "scientific_taste_config", None)
         else None,
         free_exploration=free_exploration,
+        workflow_policy=workflow_policy,
+        exploration_structure=getattr(args, "exploration_structure", None),
         method_review_scope=existing_research.get("method_review_scope", "study")
         if existing_research
         else "used_instruments",

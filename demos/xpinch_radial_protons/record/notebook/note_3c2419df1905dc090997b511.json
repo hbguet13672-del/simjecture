@@ -1,0 +1,22 @@
+{
+  "id": "note_3c2419df1905dc090997b511",
+  "created_at": 1796477211.2160463,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5\u5df2revise\u610f\u89c1bcd90b75197049b4bb929a8520d914a0\u53caglobal_e34489468672d406709bb3c7\uff1a\u9996\u9879\u767b\u8bb0\u4e3a\u73b0\u670932\u914d\u7f6e\u53ea\u8bfb\u6838\u5bf9\u53caPNG\u540e\u5904\u7406\uff0c\u5206\u522b\u62a5\u544apilot_survivors\u3001survivors\u53ca\u63a7\u5236\u8986\u76d6\uff1b\u4fdd\u7559case229\u3002\u539fPIC\u914d\u5bf9\u4e0d\u8fd0\u884c\uff0c18/24/32\u4ec5\u6761\u4ef6\u8ba1\u6570\uff0c\u5b9e\u9645\u5c40\u57df\u6781\u6027\u573a\u5e45\u65f6\u95f4\u56de\u6d41\u672a\u77e5\u3002\u4f7f\u7528\u539f\u8d44\u65992400\u79d2\u4e0e\u56fe\u4ef6\u8303\u56f4\u8bc4\u4f301800\u79d2\u7d2f\u8ba1\u89c4\u5212\uff0c\u4e0d\u91cd\u7f6e\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f4f5ee67554740b0487d6171",
+    "exp_71179d2d3d826c2ca844fa78",
+    "exp_886dbf2538979be18578c752"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1800.0,
+  "evidence_bindings": {
+    "exp_f4f5ee67554740b0487d6171": "c68df36fa0bedddec23736d306a7787cbe1b26e074de4c9c6ceedd84e8be9eb7",
+    "exp_71179d2d3d826c2ca844fa78": "dff6d1cbfa8b14c98ee1dd519d805cd5388da0a34a1f8f4c6eaf309d37e59968",
+    "exp_886dbf2538979be18578c752": "3695cd077133019d787eb6c56643dea8677bbf098906912a3bccbbea541d983d"
+  }
+}

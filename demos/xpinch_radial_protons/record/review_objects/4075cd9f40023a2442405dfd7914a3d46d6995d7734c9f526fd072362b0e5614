@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"sed -n '1,250p' boundary_hooks.py\\ncat window_budget.json\\nrg --files -g '*boundary*' -g '*GUIDE*' -g '*pair*' -g '*status*'\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_d1bd4cb79629420185e9c0afd5ecafaf", "type": "function"}]}

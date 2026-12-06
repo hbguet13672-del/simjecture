@@ -1,0 +1,176 @@
+radial net charge range nC -60.42725180883192 38.35094777376424
+radial last -7.535030083224214
+radial source {'mode': 'radial', 'source_radius_um': 105.0, 'center_m': [0.0, 0.0, 0.00125], 'selected_macro_n': 160, 'selected_electron_number': 4045170249780.3604, 'selected_position_weight_sha256': '7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e', 'pre_electron_charge_c': -2.831267163821057e-05, 'external_charge_c': 0.0, 'electron_energy_before_j': 0.04677476879056374, 'electron_energy_after_j': 0.1115855413380641, 'external_energy_j': 0.06481077254750037, 'target_energy_j': 0.06481077254750037, 'external_momentum_kg_m_s': [-6.758543130988495e-13, 9.228996253280525e-13, 8.569093104164512e-11], 'domain_axial_current_before_a': 259655.48861259752, 'domain_axial_current_after_a': 253647.8284955269, 'impulse_time_s': 0.0, 'source_current_note': 'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation', 'physical_variant': True}
+axial start 1796457858.9922156
+field_source_references.json
+sed: can't read axial_summary.py: No such file or directory
+{
+  "id": "matched_electron_transport",
+  "parent": "field_source_bounds",
+  "title": "等供能电子径向输运与轴向定向流的自洽响应比较",
+  "question": "相同初始电荷及逐粒子供能下，电子输运方向是否产生可分辨的净电荷及质子电功响应？",
+  "mechanism": "同一中性高斯CH2柱及B初态，对105um球内同一电子群增加100keV/电子并改为径向外流或沿原电子流的负z运动。瞬时动量源是声明的外部供能变体；不改变粒子位置、电荷或Maxwell方程。电流与电荷输运仍耦合，不能直接视作纯机制隔离。",
+  "observable": "12ps参考球净电荷、电子流及供能、Wr/Wphi/Wz与ΔK、完整边界能流及残差。",
+  "test": "32x32x80、2fs、6000步的无源/径向/轴向独立演化，再对两干预做两倍网格控制。记录末态原生场、粒子及Maxwell径向源项。",
+  "controls": [
+    "无干预独立回执；匹配初始位置/电荷及逐粒子增能，源供能相对差<1e-10。",
+    "两干预两倍网格独立回执；分类改变或差异小于控制差时判未识别。电子尺度未解析限制保留。",
+    "两配对完整残差绝对值之和须<氢增能差绝对值的20%，独立功L1<5%才考虑电功归因；不得扣除真空残差。",
+    "同时记录c²curlB和−J/epsilon0，不删电场分量；时间插值误差单列。"
+  ],
+  "estimated_seconds": 8200,
+  "distinctness": "首次等量增能、同初始电荷的电子输运方向干预，不重复4ps资格控制。",
+  "goal_link": "为原始场源竞争实验选择净电荷补充或定向流控制。",
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "响应可解析时下一原始实验操纵电荷补充或定向流；否则保留候选并要求局部电荷/电流时序及可信守恒模型。",
+  "decision_target": "选择下一物理场源干预变量，或指出当前模型无法分辨的具体原因。",
+  "subproblem": "radial_rivals",
+  "hypothesis_ids": [
+    "h_coulomb",
+    "h_beam",
+    "h_unidentified"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "承接已revise意见febf970aced44888acdd9f9855d990fe与note_32351570b4652a840e3524ef；继承FIELD_SOURCE_PLAN.md几何/极性/回流与缺测标签。exp_d01b413d3cf6bc0069e4f12d为给定场Boris，非PIC。既有4ps残差−0.564737J阻断机制归因；12ps仅覆盖参考9.592ps过程，不作实验MeV复现。",
+  "evidence_refs": [
+    "exp_bd19610b4d3ca14083c9c3e9",
+    "exp_4b0723f0f2840a88f6f94514",
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306"
+  ],
+  "outcomes": {
+    "unidentified": {
+      "probability": 0.5,
+      "knowledge_value": 0.5,
+      "prediction": "耦合、残差或空间敏感性阻止分辨。",
+      "decision": "关闭本轮分配，报告阻断和重启输入。"
+    },
+    "resolvable": {
+      "probability": 0.5,
+      "knowledge_value": 0.7,
+      "prediction": "响应可分辨且通过残差及网格门控，按净电荷和Wr关系区分下一控制选择。",
+      "decision": "依响应选择补充电荷或定向流/回流控制。"
+    }
+  },
+  "predictions": [
+    {
+      "mechanism": "h_coulomb",
+      "observable": "净电荷与Wr响应差",
+      "expected": "若持续净亏损主导，径向外流有更大持续正电荷和Wr；均须超过控制差。",
+      "conditions": "同初态和100keV逐粒子增能，12ps；电流仍可耦合。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "完整残差"
+      ],
+      "discriminator": "决定下一补充电荷控制。"
+    },
+    {
+      "mechanism": "h_beam",
+      "observable": "较小净正电荷时的轴向流Wr",
+      "expected": "有效集体响应可使轴向流在较小净电荷时有相当或更大Wr，幅度未知。",
+      "unknown_reason": "无束耦合增益的先验测量。",
+      "conditions": "同供能，完整Maxwell反馈。",
+      "numerical_controls": [
+        "无源",
+        "二倍网格",
+        "供能匹配"
+      ],
+      "discriminator": "决定下一定向流/回流控制。"
+    }
+  ],
+  "measurement_definitions": {
+    "source_energy_j": {
+      "unit": "J",
+      "definition": "干预后减干预前全电子动能，外部动量源供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "final_charge_nc": {
+      "unit": "nC",
+      "definition": "最终105um参考球内所有物种带权净电荷。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "hydrogen_gain_j": {
+      "unit": "J",
+      "definition": "末域内与已吸收氢动能之和减初氢动能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "closure_j": {
+      "unit": "J",
+      "definition": "末场粒子能+吸收能+向外Poynting能−初总能，初总能含干预供能。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    },
+    "resolvable": {
+      "unit": "1",
+      "definition": "响应满足能量残差、功误差、供能匹配及二倍网格分类和幅度门控。",
+      "uncertainty": "配对完整残差及独立功误差、二倍网格响应差分别报告；不以既有残差作误差上界。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "radial_rivals",
+    "scope": {
+      "window_ps": 12,
+      "source_radius_um": 105,
+      "boost_kev": 100,
+      "dt_fs": 2,
+      "geometry": "conditional_periodic_CH2_column"
+    },
+    "steps": [
+      {
+        "id": "implement",
+        "phase": "preparation",
+        "seconds": 1200,
+        "purpose": "实现动量源、供能和身份记录"
+      },
+      {
+        "id": "triple",
+        "phase": "execution",
+        "seconds": 1500,
+        "purpose": "三个独立12ps轨迹"
+      },
+      {
+        "id": "refine",
+        "phase": "control",
+        "seconds": 3300,
+        "purpose": "两干预二倍空间控制",
+        "independent": true
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 800,
+        "purpose": "控制差及完整误差比较"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 1000,
+        "purpose": "独立范围审查"
+      }
+    ],
+    "reserve_seconds": 400,
+    "exits": [
+      {
+        "outcome": "resolvable",
+        "conditions": [
+          {
+            "metric": "resolvable",
+            "equals": true
+          }
+        ],
+        "requires_steps": [
+          "triple",
+          "refine",
+          "interpret"
+        ],
+        "action": "pursue",
+        "next_action": "按响应选择下一净电荷/定向流控制，保留条件域。"
+      },
+      {
+        "outcome": "unidentified",
+        "conditions": [
+          {
+            "metric": "resolvable",

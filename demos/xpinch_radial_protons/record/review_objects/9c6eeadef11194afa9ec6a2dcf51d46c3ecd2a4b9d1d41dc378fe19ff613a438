@@ -1,0 +1,10 @@
+{"role": "tool", "tool_call_id": "call_422a2bf883714f7e98c84804392e5803"}
+CONTENT:
+Exit code: 0
+decomposition keys ['at', 'diagnostics_at_revision', 'evidence_refs', 'evidence_sha256', 'experiments_at_revision', 'goal_criteria', 'lineage', 'main_proposition', 'operation', 'rationale', 'reassignments', 'revision', 'subproblems', 'target_observables']
+nodes list
+active global_b537e2f1199c36da78eb2df6 ready
+latest global_b537e2f1199c36da78eb2df6
+pending None
+
+Full console and rotated archives: tool_logs/591153ab899a445da2a0147e733f9c67/

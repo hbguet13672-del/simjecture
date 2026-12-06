@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_6e3fa338241f4bff98a6bc8acb3167cc", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "observe", "inputs": {"direction": "field_source_bounds", "experiment": "exp_bd19610b4d3ca14083c9c3e9"}}

@@ -22,6 +22,9 @@ artifacts/
 data/
 !src/conjecture_solver/llm_bench/data/
 !src/conjecture_solver/llm_bench/data/*
+# Retained scientific inputs are part of the immutable X-pinch example.
+!demos/xpinch_radial_protons/**/data/
+!demos/xpinch_radial_protons/**/data/**
 .private/
 
 integrations/dsh/node_modules/

@@ -1,0 +1,686 @@
+Exit code: 0
+��少瞬态局部场"
+                ],
+                "falsifier": "候选预测互不重叠且实验只支持其一。",
+                "id": "h_unidentified",
+                "statement": "终态能角数据不能唯一识别径向场来源。"
+              }
+            ],
+            "id": "radial_rivals",
+            "parent": "root",
+            "priority": 0.85,
+            "question": "径向电场来源能否由实验约束和自洽对照辨识？",
+            "scope_refs": [
+              "goal"
+            ],
+            "success_criteria": [
+              "电荷能量和中和时间预算",
+              "电流极性或电荷控制的分离预测"
+            ]
+          }
+        ],
+        "target_observables": {
+          "proton_emission": {
+            "definition": "逃逸源外质子能谱/角度，最高能端约3.3MeV、近径向、源约200um和脉宽<1ns。",
+            "required_features": {
+              "current_constraint": "发射时240–300kA与几何约束",
+              "escape_diagnostics": "逃逸质子能角分布",
+              "finite_gap": "毫米有限A-K间隙及电极损失",
+              "hydrogen_carbon": "低质量CH2氢碳离子与电子响应",
+              "numerical_controls": "网格时间步粒子数能量及边界控制",
+              "self_consistent_em": "电荷电流和电磁场反馈、边界/初始能量可追溯",
+              "work_tracking": "区分径向与轴向电场做功和磁偏转"
+            },
+            "unit": "MeV, rad, ns, um"
+          }
+        }
+      },
+      {
+        "at": 1796449232.2845826,
+        "diagnostics_at_revision": 6,
+        "evidence_refs": [
+          "exp_ffb1942f18a80230a14c836f",
+          "exp_0bb914ef0999de2ae185ab44",
+          "exp_ac3c69ff133505366a092b61"
+        ],
+        "evidence_sha256": "69931d782a965a655de33b40014fac121be311f795130724cb1c5a910966de12",
+        "experiments_at_revision": 3,
+        "goal_criteria": {
+          "discriminate": {
+            "complete_when": "有限几何轨迹与做功诊断排除或保留两种机制。",
+            "description": "分离径向做功与轴向加速磁偏转",
+            "weight": 0.3
+          },
+          "predict": {
+            "complete_when": "给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。",
+            "description": "修正假设和独立预测",
+            "weight": 0.15
+          },
+          "reproduce": {
+            "complete_when": "有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。",
+            "description": "自洽复现径向MeV质子及源时空尺度",
+            "weight": 0.35
+          },
+          "rivals": {
+            "complete_when": "中断电流、电子束、库仑爆炸有受控比较和明确有效域。",
+            "description": "尝试证伪竞争性径向机制",
+            "weight": 0.2
+          }
+        },
+        "lineage": {
+          "axial_reachability": [
+            "orbit_bounds"
+          ],
+          "orbit_bounds": [
+            "orbit_bounds"
+          ]
+        },
+        "main_proposition": "实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。",
+        "operation": "split",
+        "rationale": "承接a8af2751f4ec401cb7d6e8462ebeea7a revise；反平行预加速轨道存在，需把能量可达性从静态几何单独分出，旧分支完整保留。",
+        "reassignments": {
+          "finite_gap_orbits": "orbit_bounds",
+          "xpinch_3d_pilot": "selfconsistent",
+          "xpinch_dt_control": "selfconsistent",
+          "xpinch_em": "selfconsistent"
+        },
+        "revision": 2,
+        "subproblems": [
+          {
+            "goal_contribution": "直接复现和做功归因",
+            "hypotheses": [
+              {
+                "assumptions": [
+                  "可用磁场储能",
+                  "Maxwell反馈"
+                ],
+                "falsifier": "实验允许状态下受控径向做功不足。",
+                "id": "h_disruption",
+                "statement": "非轴向电流中断产生径向加速电场。"
+              },
+              {
+                "assumptions": [
+                  "有限间隙允许弯转"
+                ],
+                "falsifier": "电流和几何约束排除所需轨迹。",
+                "id": "h_axial",
+                "statement": "轴向电场提供能量，磁场产生径向速度。"
+              }
+            ],
+            "id": "selfconsistent",
+            "parent": "root",
+            "priority": 1.0,
+            "question": "有限间隙中断等离子体能否自洽产生径向MeV质子？",
+            "scope_refs": [
+              "goal"
+            ],
+            "success_criteria": [
+              "有界原型记录有限物理覆盖与吞吐",
+              "受控能角分布与能量收支"
+            ]
+          },
+          {
+            "goal_contribution": "检验传统机制排除及存活条件",
+            "hypotheses": [
+              {
+                "assumptions": [
+                  "准静态轴对称环向磁场",
+                  "先加速后偏转"
+                ],
+                "falsifier": "收敛的无电极碰撞近径向逃逸轨迹。",
+                "id": "h_insufficient",
+                "statement": "3MeV轴向注入在有限间隙中不能转至径向。"
+              },
+              {
+                "assumptions": [
+                  "局部场未直接测量"
+                ],
+                "falsifier": "对应参数域的保守上界排除逃逸。",
+                "id": "h_loophole",
+                "statement": "不同起点或分布式轴向加速可保留替代解释。"
+              }
+            ],
+            "id": "orbit_bounds",
+            "parent": "root",
+            "priority": 0.9,
+            "question": "给定预加速能量的磁偏转条件存在性与误差范围是什么？",
+            "scope_refs": [
+              "goal"
+            ],
+            "success_criteria": [
+              "扫描注入点能量电流和电极损失",
+              "独立不变量和收敛控制"
+            ]
+          },
+          {
+            "goal_contribution": "竞争机制证伪与独立预测",
+            "hypotheses": [
+              {
+                "assumptions": [
+                  "足够电荷亏损与持续时间"
+                ],
+                "falsifier": "能量电荷或持续时间预算不允许。",
+                "id": "h_coulomb",
+                "statement": "电子逸失引发电荷分离径向加速。"
+              },
+              {
+                "assumptions": [
+                  "电子束形成并有效耦合"
+                ],
+                "falsifier": "去除或反向电子束不改变加速，或传能不足。",
+                "id": "h_beam",
+                "statement": "电子束集体场加速质子。"
+              },
+              {
+                "assumptions": [
+                  "缺少瞬态局部场"
+                ],
+                "falsifier": "候选预测互不重叠且实验只支持其一。",
+                "id": "h_unidentified",
+                "statement": "终态能角数据不能唯一识别径向场来源。"
+              }
+            ],
+            "id": "radial_rivals",
+            "parent": "root",
+            "priority": 0.85,
+            "question": "径向电场来源能否由实验约束和自洽对照辨识？",
+            "scope_refs": [
+              "goal"
+            ],
+            "success_criteria": [
+              "电荷能量和中和时间预算",
+              "电流极性或电荷控制的分离预测"
+            ]
+          },
+          {
+            "goal_contribution": "区分预赋能量轨道与具有显式供能过程的条件解释",
+            "hypotheses": [
+              {
+                "assumptions": [
+                  "静态柱电流与一维轴向电势",
+                  "平面吸收电极"
+                ],
+                "falsifier": "受控模型中的逃逸能角不足；仅限制所测场与初态。",
+                "id": "h_parallel_reachable",
+                "statement": "与常规电流同向的轴向电场可以生成近径向MeV逃逸。"
+              },
+              {
+                "assumptions": [
+                  "正离子初态近冷",
+                  "无径向电场"
+                ],
+                "falsifier": "同向分支出现受控MeV径向首逃逸。",
+                "id": "h_reverse_required",
+                "statement": "近径向逃逸优先需要电场与常规电流反向。"
+              }
+            ],
+            "id": "axial_reachability",
+            "parent": "root",
+            "priority": 0.95,
+            "question": "传统向阴极轴向电场能否从低能质子生成径向MeV逃逸所需初态？",
+            "scope_refs": [
+              "goal"
+            ],
+            "success_criteria": [
+              "报告相对极性、首次边界事件和轴向/径向电功",
+              "保持给定场模型与实验场测量的区别"
+            ]
+          }
+        ],
+        "target_observables": {
+          "proton_emission": {
+            "definition": "逃逸源外质子能谱/角度，最高能端约3.3MeV、近径向、源约200um和脉宽<1ns。",
+            "required_features": {
+              "current_constraint": "发射时240–300kA与几何约束",
+              "escape_diagnostics": "逃逸质子能角分布",
+              "finite_gap": "毫米有限A-K间隙及电极损失",
+              "hydrogen_carbon": "低质量CH2氢碳离子与电子响应",
+              "numerical_controls": "网格时间步粒子数能量及边界控制",
+              "self_consistent_em": "电荷电流和电磁场反馈、边界/初始能量可追溯",
+              "work_tracking": "区分径向与轴向电场做功和磁偏转"
+            },
+            "unit": "MeV, rad, ns, um"
+          }
+        }
+      }
+    ],
+    "assignments": {
+      "axial_cold_start": "axial_reachability",
+      "finite_gap_orbits": "orbit_bounds",
+      "xpinch_3d_pilot": "selfconsistent",
+      "xpinch_4ps_control": "selfconsistent",
+      "xpinch_dt_control": "selfconsistent",
+      "xpinch_em": "selfconsistent",
+      "xpinch_boundary_gate": "selfconsistent"
+    },
+    "statistics": {
+      "root": {
+        "visits": 16,
+        "value_sum": 0.27499999999999997,
+        "mean_value": 0.017187499999999998
+      },
+      "problem:orbit_bounds": {
+        "visits": 3,
+        "value_sum": 0.27499999999999997,
+        "mean_value": 0.09166666666666666
+      },
+      "direction:finite_gap_orbits": {
+        "visits": 3,
+        "value_sum": 0.27499999999999997,
+        "mean_value": 0.09166666666666666
+      },
+      "problem:axial_reachability": {
+        "visits": 3,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "direction:axial_cold_start": {
+        "visits": 3,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "problem:selfconsistent": {
+        "visits": 10,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "direction:xpinch_3d_pilot": {
+        "visits": 6,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "direction:xpinch_dt_control": {
+        "visits": 3,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "direction:xpinch_em": {
+        "visits": 4,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      },
+      "direction:xpinch_4ps_control": {
+        "visits": 2,
+        "value_sum": 0.0,
+        "mean_value": 0.0
+      }
+    },
+    "budget": {
+      "exhausted": false,
+      "reasons": [],
+      "admitted_experiments": 16,
+      "max_experiments": 256,
+      "remaining_experiments": 240,
+      "directions": 7,
+      "max_directions": 768,
+      "decomposition_revisions": 2,
+      "max_decompositions": 32
+    },
+    "redecomposition_reasons": [],
+    "evidence_transfers": [],
+    "cross_branch_inferences": [
+      {
+        "direction": "finite_gap_orbits",
+        "source_direction": "finite_gap_orbits",
+        "experiment": "exp_ffb1942f18a80230a14c836f",
+        "receipt_sha256": "65310b9f9cac26fba600935cbf946dd63d1ed0cd387f287e044c88e471bc492a",
+        "hypothesis": "h_insufficient",
+        "metric": "reference_max_angle_deg",
+        "value": 106.52517103487867,
+        "result": "contradicted",
+        "prospective": true,
+        "authority": "provisional_prediction_check",
+        "shared": false
+      }
+    ],
+    "assessments": {},
+    "rollouts": {
+      "exp_0bb914ef0999de2ae185ab44": {
+        "at": 1796449124.948109,
+        "decomposition_revision": 1,
+        "direction": "finite_gap_orbits",
+        "path": [
+          "root",
+          "problem:orbit_bounds",
+          "direction:finite_gap_orbits"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.5,
+          "engineering_only": false,
+          "reason": "Observation does not discriminate the preregistered explanations"
+        }
+      },
+      "exp_35f0f72c478f6347343b4c04": {
+        "at": 1796450004.9020422,
+        "decomposition_revision": 2,
+        "direction": "axial_cold_start",
+        "path": [
+          "root",
+          "problem:axial_reachability",
+          "direction:axial_cold_start"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.5,
+          "engineering_only": false,
+          "reason": "Observation does not discriminate the preregistered explanations"
+        }
+      },
+      "exp_3fe80e32115cf0f43708c27f": {
+        "at": 1796447685.5150974,
+        "decomposition_revision": 1,
+        "direction": "xpinch_3d_pilot",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_4b20c8c23d01dff6fc3afbc7": {
+        "at": 1796448195.9801197,
+        "decomposition_revision": 1,
+        "direction": "xpinch_dt_control",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot",
+          "direction:xpinch_dt_control"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_4fd46429047ad483cf77f37a": {
+        "at": 1796447685.5150986,
+        "decomposition_revision": 1,
+        "direction": "xpinch_3d_pilot",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_59d1cdc5dba2d6f12f0fc139": {
+        "at": 1796450004.9020433,
+        "decomposition_revision": 2,
+        "direction": "axial_cold_start",
+        "path": [
+          "root",
+          "problem:axial_reachability",
+          "direction:axial_cold_start"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_6bf2b2365bfe84693a621600": {
+        "at": 1796448195.9801207,
+        "decomposition_revision": 1,
+        "direction": "xpinch_dt_control",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot",
+          "direction:xpinch_dt_control"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_8bdcc42b38e0eec400df36b5": {
+        "at": 1796452514.3801837,
+        "decomposition_revision": 2,
+        "direction": "xpinch_4ps_control",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_em",
+          "direction:xpinch_4ps_control"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_9aab036146396183101be452": {
+        "at": 1796447685.5150993,
+        "decomposition_revision": 1,
+        "direction": "xpinch_3d_pilot",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_9ffac3ed223fd178b6dbf36d": {
+        "at": 1796452514.3801854,
+        "decomposition_revision": 2,
+        "direction": "xpinch_4ps_control",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_em",
+          "direction:xpinch_4ps_control"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_a40b97ab6a53c08708096aa8": {
+        "at": 1796448195.9801211,
+        "decomposition_revision": 1,
+        "direction": "xpinch_dt_control",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_3d_pilot",
+          "direction:xpinch_dt_control"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_ac3c69ff133505366a092b61": {
+        "at": 1796449124.94811,
+        "decomposition_revision": 1,
+        "direction": "finite_gap_orbits",
+        "path": [
+          "root",
+          "problem:orbit_bounds",
+          "direction:finite_gap_orbits"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.5,
+          "engineering_only": false,
+          "reason": "Observation does not discriminate the preregistered explanations"
+        }
+      },
+      "exp_d01b413d3cf6bc0069e4f12d": {
+        "at": 1796450004.9020448,
+        "decomposition_revision": 2,
+        "direction": "axial_cold_start",
+        "path": [
+          "root",
+          "problem:axial_reachability",
+          "direction:axial_cold_start"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.5,
+          "engineering_only": false,
+          "reason": "Observation does not discriminate the preregistered explanations"
+        }
+      },
+      "exp_d50337cc3b94ff124fe861e0": {
+        "at": 1796450606.294633,
+        "decomposition_revision": 2,
+        "direction": "xpinch_em",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_em"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_f402cacde1e9e0b97439e4c2": {
+        "at": 1796451007.0679302,
+        "decomposition_revision": 2,
+        "direction": "xpinch_em",
+        "path": [
+          "root",
+          "problem:selfconsistent",
+          "direction:xpinch_em"
+        ],
+        "outcome": {
+          "reward": 0.0,
+          "reliability": 0.0,
+          "engineering_only": true,
+          "reason": "No current checked scientific observation"
+        }
+      },
+      "exp_ffb1942f18a80230a14c836f": {
+        "at": 1796449124.9481103,
+        "decomposition_revision": 1,
+        "direction": "finite_gap_orbits",
+        "path": [
+          "root",
+          "problem:orbit_bounds",
+          "direction:finite_gap_orbits"
+        ],
+        "outcome": {
+          "reward": 0.27499999999999997,
+          "reliability": 0.5,
+          "engineering_only": false,
+          "explanation_contribution": 0.5,
+          "mechanism_identification": 1.0,
+          "counterexample_significance": 0.0,
+          "unresolved_questions": [],
+          "followup_potential": 0.5,
+          "reason": "Evidence-gated scientific value heuristic"
+        }
+      }
+    },
+    "completion": {
+      "available": true,
+      "provisional_score": 0.0,
+      "reviewed_score": 0.0,
+      "criteria": [
+        {
+          "id": "discriminate",
+          "complete_when": "有限几何轨迹与做功诊断排除或保留两种机制。",
+          "description": "分离径向做功与轴向加速磁偏转",
+          "weight": 0.3,
+          "provisional": 0.0,
+          "reviewed": 0.0,
+          "evidence_refs": [],
+          "finding": "No current assessed evidence",
+          "remaining": [
+            "有限几何轨迹与做功诊断排除或保留两种机制。"
+          ]
+        },
+        {
+          "id": "predict",
+          "complete_when": "给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。",
+          "description": "修正假设和独立预测",
+          "weight": 0.15,
+          "provisional": 0.0,
+          "reviewed": 0.0,
+          "evidence_refs": [],
+          "finding": "No current assessed evidence",
+          "remaining": [
+            "给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。"
+          ]
+        },
+        {
+          "id": "reproduce",
+          "complete_when": "有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。",
+          "description": "自洽复现径向MeV质子及源时空尺度",
+          "weight": 0.35,
+          "provisional": 0.0,
+          "reviewed": 0.0,
+          "evidence_refs": [],
+          "finding": "No current assessed evidence",
+          "remaining": [
+            "有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。"
+          ]
+        },
+        {
+          "id": "rivals",
+          "complete_when": "中断电流、电子束、库仑爆炸有受控比较和明确有效域。",
+          "description": "尝试证伪竞争性径向机制",
+          "weight": 0.2,
+          "provisional": 0.0,
+          "reviewed": 0.0,
+          "evidence_refs": [],
+          "finding": "No current assessed evidence",
+          "remaining": [
+            "中断电流、电子束、库仑爆炸有受控比较和明确有效域。"
+          ]
+        }
+      ],
+      "research_support": {
+        "main_proposition": "实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。",
+        "provisional": null,
+        "reviewed": null,
+        "authority": "Separate evidence-strength ratings for support of the main proposition, its refutation and established goals of comparable scientific value"
+      },
+      "authority": "Weighted coverage of fixed original-goal criteria; investigator estimates and independent review are separate; not a truth probability or an automatic stopping rule"
+    },
+    "goal_review": null,
+    "goal_review_history": [],
+    "goal_answered": false,
+    "authority": "Search scores and transferred evidence are provisional; native claim reviews decide science",
+    "jump": {
+      "config": {
+        "enabled": true,
+        "contribution_threshold": 0.75,
+        "success_probability_threshold": 0.8
+      },
+      "recommended": null,
+      "experiments": []
+    }
+  }
+}
+Full console and rotated archives: tool_logs/906700969e424ee3b9afbfda773a4a1b/

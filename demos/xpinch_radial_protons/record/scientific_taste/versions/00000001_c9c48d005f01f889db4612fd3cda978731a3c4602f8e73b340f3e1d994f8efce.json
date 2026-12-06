@@ -1,0 +1,68 @@
+{
+  "revision": 1,
+  "issues": {
+    "numerical_validity": {
+      "issue_id": "numerical_validity",
+      "question": "\u81ea\u6d3d\u52a0\u901f\u5f52\u56e0\u662f\u5426\u901a\u8fc7\u65f6\u95f4\u3001\u7a7a\u95f4\u3001\u7c92\u5b50\u7edf\u8ba1\u548c\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u63a7\u5236\uff1f",
+      "claim_id": "root",
+      "priority": "P0",
+      "status": "open",
+      "related_hypotheses": [],
+      "evidence_refs": [],
+      "evidence_gap": "\u539f\u578b\u53ea\u5b8c\u62100.2ps\uff0c\u5c1a\u65e0\u8fb9\u754c\u635f\u5931\u95ed\u5408\u4e14Debye/skin\u672a\u89e3\u6790\u3002",
+      "resolution_criteria": [
+        "\u76f8\u540c\u7269\u7406\u7a97dt/2\u72ec\u7acb\u56de\u6267\u6bd4\u8f83",
+        "\u7a7a\u95f4\u548c\u7c92\u5b50\u7edf\u8ba1\u63a7\u5236",
+        "\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u53ca\u505a\u529f\u8bef\u5dee\u53ef\u6838\u67e5"
+      ],
+      "dependencies": [],
+      "candidate_plans": [],
+      "review_refs": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "at": 1796447722.2717566,
+          "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+          "before": null
+        }
+      ]
+    }
+  },
+  "mechanisms": {},
+  "searches": {},
+  "feedback": {},
+  "observed": {},
+  "requests": {
+    "resume-issue-numerical_validity": {
+      "signature": "29f903848755a1611c0f0d38ff0027065b21918adde24cb144596b955cd3f431",
+      "result": {
+        "issue_id": "numerical_validity",
+        "question": "\u81ea\u6d3d\u52a0\u901f\u5f52\u56e0\u662f\u5426\u901a\u8fc7\u65f6\u95f4\u3001\u7a7a\u95f4\u3001\u7c92\u5b50\u7edf\u8ba1\u548c\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u63a7\u5236\uff1f",
+        "claim_id": "root",
+        "priority": "P0",
+        "status": "open",
+        "related_hypotheses": [],
+        "evidence_refs": [],
+        "evidence_gap": "\u539f\u578b\u53ea\u5b8c\u62100.2ps\uff0c\u5c1a\u65e0\u8fb9\u754c\u635f\u5931\u95ed\u5408\u4e14Debye/skin\u672a\u89e3\u6790\u3002",
+        "resolution_criteria": [
+          "\u76f8\u540c\u7269\u7406\u7a97dt/2\u72ec\u7acb\u56de\u6267\u6bd4\u8f83",
+          "\u7a7a\u95f4\u548c\u7c92\u5b50\u7edf\u8ba1\u63a7\u5236",
+          "\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u53ca\u505a\u529f\u8bef\u5dee\u53ef\u6838\u67e5"
+        ],
+        "dependencies": [],
+        "candidate_plans": [],
+        "review_refs": [],
+        "revision_history": [
+          {
+            "revision": 1,
+            "at": 1796447722.2717566,
+            "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+            "before": null
+          }
+        ],
+        "revision": 1
+      }
+    }
+  },
+  "previous": null
+}

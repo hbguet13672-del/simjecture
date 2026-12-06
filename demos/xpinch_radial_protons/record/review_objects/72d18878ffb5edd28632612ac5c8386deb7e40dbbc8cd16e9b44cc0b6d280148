@@ -1,0 +1,70 @@
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f96f105d9f0eed20b0f5f3ad",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 88.46674135199282,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6635.005601399462,
+  "pair_baseline_seconds": 13270.011202798923,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 13270.011202798923,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "4ps加载和独立审计完成。残差为氢增能5.74169倍，无法作机制归因；完整周期超当前余量。禁止扣纯场残差；停止相同资格控制，转有界场源必要条件比较。",
+  "full_cycle_seconds": 21170.011202798923,
+  "updated_at_epoch": 1796455306.7069979,
+  "compute_deadline": 1796474937.5416996,
+  "compute_remaining_seconds": 19630.834701776505,
+  "report_reserve_seconds": 900,
+  "repair_allocation_seconds": 4200,
+  "repair_allocation_restarted": false,
+  "repair_successor_registered_at_epoch": 1796454320.754709,
+  "elapsed_since_repair_successor_seconds": 443.18944454193115,
+  "repair_elapsed_is_lower_bound": false,
+  "repair_pending_experiment": null,
+  "pure_field_controls": {
+    "open": {
+      "experiment": "exp_03b3dc88db99f322daac60fe",
+      "relative_residual": -0.02956081038102164,
+      "residual_j": -0.6274970603963688
+    },
+    "closed": {
+      "experiment": "exp_aed4df4ce709b911e0129312",
+      "relative_residual": 7.990582151859365e-06,
+      "residual_j": 0.00016961871973464326
+    }
+  },
+  "long_window_authorized": false,
+  "repair_original_start_epoch": 1796454162.5541809,
+  "repair_elapsed_seconds": 1144.1528170108795,
+  "repair_remaining_seconds": 3055.8471829891205,
+  "repair_subcycle_allocation_seconds": 1200,
+  "repair_subcycle_elapsed_seconds": 985.9522888660431,
+  "repair_subcycle_remaining_seconds": 214.0477111339569,
+  "advice_refs": [
+    "b203969822f74e6bb8aec9460f8261d6"
+  ],
+  "audit_experiment": "exp_d244b2792f93dab621fd1306",
+  "repair_close_epoch": 1796455648.8290784,
+  "repair_closed_by": "director_695f1fa03bb7518a22d3ff03",
+  "repair_elapsed_at_close_seconds": 1486.2748975753784,
+  "repair_subcycle_elapsed_at_close_seconds": 1328.074369430542,
+  "repair_unspent_released": true,
+  "repair_status": "closed_inconclusive",
+  "method_ref": "method_a04321536eb0a252b7f75860"
+}

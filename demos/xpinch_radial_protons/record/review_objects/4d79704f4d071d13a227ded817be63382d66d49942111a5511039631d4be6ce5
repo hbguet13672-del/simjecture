@@ -1,0 +1,255 @@
+{"role": "tool", "tool_call_id": "call_6fe152e9eae44b05ba91bf0aa57c8308"}
+CONTENT:
+Exit code: 0
+{
+  "id": "finite_electrode_source_budget",
+  "title": "有限锥电极与轴孔对局域电荷源需求的条件检验",
+  "question": "论文几何是否使105um指定球源的平均电势相对孤立球改变超过10%？",
+  "mechanism": "轴对称静电边界元求等势导体诱导电荷；球外势等同中心点源，诱导势在球内调和，其球面均值等于中心值。冻结源与等势条件，仅检验静电需求，不能解释电荷形成和动态电功。",
+  "observable": "平均电势比、修正需求电荷nC、面板细化差、像电荷解析差及导体面残差。",
+  "test": "R=105um，gap=2.5mm，孔半径0.5mm，外径参数5mm，锥半角30deg；比较有孔平面、锥及孤立球。变间隙2.1/2.8mm、z/L=.1/.5/.9及外半径2.5/10mm。64/128/256面板加密，独立回执以大圆盘逼近接地平面的像电荷解析解。",
+  "controls": [
+    "独立回执对接地平面像电荷解析解，最终误差<1%。",
+    "面板加密后修正需求电荷差<1%；导体面非配点残差单列。",
+    "零源与电荷反号；保持原动态完整残差，不扣真空残差。"
+  ],
+  "estimated_seconds": 1100,
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "变化>10%则后续有限几何源预算保留电极和位置；≤10%仅允许声明静电域的孤立球近似。原动态桥接保持未决。",
+  "decision_target": "决定下一源预算使用孤立球近似还是优先纳入有限导体与源位置。",
+  "discrimination_test": {
+    "parameter": "max_geometry_shift",
+    "threshold": "10%几何电势变化；网格及像电荷误差各≤1%。",
+    "opposite_decisions": "超过10%则有限导体和源位置必须进入下一需求预算；低于10%仅在所测静电域继续孤立球近似。"
+  },
+  "distinctness": "首次有限锥电极和轴孔静电源需求比较，不重复dt或旧PIC边界控制。",
+  "goal_link": "约束原命题自洽机制比较的场源输入。",
+  "subproblem": "experimental_bridge",
+  "hypothesis_ids": [
+    "h_bridge_local",
+    "h_bridge_boundary"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "首项后继明确追溯已revise的03e752a12c2440dab83c037521612c98。初始能审计无缺陷，完整残差仍阻断归因。EXPERIMENT_INPUT_MAP.md区分测量、推断与未知；不自动1D，不重复旧资格。完整1100s计入原3000s桥接累计分配。",
+  "evidence_refs": [
+    "exp_39f094ed60ba585efc0646ce",
+    "exp_8ba5065bcd75e21c1de97901",
+    "exp_bd19610b4d3ca14083c9c3e9",
+    "review_d04c77dd7df797146564429d"
+  ],
+  "metrics": {
+    "reference_voltage_ratio": [
+      "electrode_budget.json",
+      "reference.voltage_ratio"
+    ],
+    "max_geometry_shift": [
+      "electrode_budget.json",
+      "max_geometry_shift"
+    ],
+    "mesh_relative": [
+      "electrode_budget.json",
+      "mesh_relative"
+    ]
+  },
+  "measurement_definitions": {
+    "reference_voltage_ratio": {
+      "unit": "1",
+      "definition": "参考两等势接地锥电极中，指定正球的平均源面电势除以孤立球势。"
+    },
+    "max_geometry_shift": {
+      "unit": "1",
+      "definition": "冻结条件域内max abs(Vmean/Visolated-1)。"
+    },
+    "mesh_relative": {
+      "unit": "1",
+      "definition": "参考和最敏感几何下两档加密需求电荷相对差最大值。"
+    }
+  },
+  "outcomes": {
+    "local": {
+      "probability": 0.45,
+      "knowledge_value": 0.5,
+      "prediction": "控制合格且全部几何变化≤10%。",
+      "decision": "仅声明静电域继续孤立球近似。"
+    },
+    "boundary": {
+      "probability": 0.4,
+      "knowledge_value": 0.65,
+      "prediction": "控制合格且至少一项变化>10%。",
+      "decision": "下一源预算纳入有限导体及源位置。"
+    },
+    "unresolved": {
+      "probability": 0.15,
+      "knowledge_value": 0.35,
+      "prediction": "控制不足。",
+      "decision": "不授予代理机制资格。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "experimental_bridge",
+    "scope": {
+      "kind": "conditional_electrostatic_geometry",
+      "radius_um": 105,
+      "gap_mm": 2.5,
+      "source_fitted": false
+    },
+    "steps": [
+      {
+        "id": "mapping",
+        "phase": "preparation",
+        "seconds": 150,
+        "purpose": "固定来源与条件域。"
+      },
+      {
+        "id": "bem",
+        "phase": "execution",
+        "seconds": 200,
+        "purpose": "导体源需求比较。"
+      },
+      {
+        "id": "image",
+        "phase": "control",
+        "seconds": 150,
+        "independent": true,
+        "purpose": "独立解析像电荷控制。"
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 200,
+        "purpose": "误差、图及范围解释。"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 300,
+        "purpose": "独立范围审查。"
+      }
+    ],
+    "reserve_seconds": 100,
+    "cost_basis": "小型轴对称静电问题，完整1100s计入原桥接，不重置预算；不推进PIC。",
+    "exits": [
+      {
+        "outcome": "local",
+        "conditions": [
+          {
+            "metric": "max_geometry_shift",
+            "upper": 0.1
+          },
+          {
+            "metric": "mesh_relative",
+            "upper": 0.01
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "bem",
+          "image",
+          "interpret"
+        ],
+        "next_action": "仅保留声明静电域的孤立源近似。"
+      },
+      {
+        "outcome": "boundary",
+        "conditions": [
+          {
+            "metric": "max_geometry_shift",
+            "lower": 0.1
+          },
+          {
+            "metric": "mesh_relative",
+            "upper": 0.01
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "bem",
+          "image",
+          "interpret"
+        ],
+        "next_action": "有限导体及源位置纳入下一预算。"
+      }
+    ],
+    "inconclusive_action": "误差不合格保留未识别，不重开旧PIC。"
+  }
+}"""Review a8af2751f4ec401cb7d6e8462ebeea7a: conditional cold-start reachability.
+Prescribed STATIC Ez(z), Btheta(x); no field-generation inference.
+Units x,z mm; time ns; momentum p/(mp c); accumulated W in MeV.
+"""
+import json,math,time,itertools
+from pathlib import Path
+import numpy as np
+from scipy.integrate import solve_ivp
+from scipy.special import ndtr
+C=299792458.; Q=1.602176634e-19; M=1.67262192595e-27; MU=1.25663706212e-6
+REST=M*C*C/(1e6*Q); L=2.5
+
+def fields(p,x,z):
+ a=p['a_um']*.001; b=MU*p['I_kA']*1000*p['sign']/(2*math.pi)
+ by=b*x*.001/max((x*.001)**2,(a*.001)**2)
+ if p['profile']=='uniform': ez=p.get('voltage_mv',3.)*1e9/L
+ else:
+  sig=p['sigma_um']*.001; zc=p['z0_mm']+3*sig
+  norm=ndtr((L-zc)/sig)-ndtr(-zc/sig)
+  ez=p.get('voltage_mv',3.)*1e9*math.exp(-.5*((z-zc)/sig)**2)/(sig*math.sqrt(2*math.pi)*norm)
+ return by,ez
+
+def gained(p,z):
+ if p['profile']=='uniform':return p.get('voltage_mv',3.)*(np.asarray(z)-p['z0_mm'])/L
+ sig=p['sigma_um']*.001;zc=p['z0_mm']+3*sig
+ norm=ndtr((L-zc)/sig)-ndtr(-zc/sig)
+ return p.get('voltage_mv',3.)*(ndtr((np.asarray(z)-zc)/sig)-ndtr((p['z0_mm']-zc)/sig))/norm
+
+def energy(ux,uz):
+ u2=ux*ux+uz*uz
+ return REST*u2/(np.sqrt(1+u2)+1)
+
+def integrate(p,rtol=3e-12):
+ def rhs(t,y):
+  x,z,ux,uz,w=y;g=math.sqrt(1+ux*ux+uz*uz);vx=C*ux/g;vz=C*uz/g
+  by,ez=fields(p,x,z); k=Q/M/C*1e-9
+  return [vx*1e-6,vz*1e-6,-k*vz*by,k*(ez+vx*by),ez*vz*1e-15]
+ def lower(t,y):return y[1]
+ def upper(t,y):return L-y[1]
+ def outer(t,y):return 5-abs(y[0])
+ for f in [lower,upper,outer]:f.terminal=True;f.direction=-1
+ k0=1e-5;u0=math.sqrt(k0/REST*(2+k0/REST))
+ y0=[p['a_um']*.001*p['r_over_a'],p['z0_mm'],0,u0,0]
+ sol=solve_ivp(rhs,(0,1),y0,method='DOP853',rtol=rtol,atol=[1e-13,1e-13,1e-15,1e-15,1e-13],max_step=.0005,events=[lower,upper,outer],dense_output=True)
+ ts=np.unique(np.r_[sol.t,(sol.t[1:]+sol.t[:-1])/2]);ys=sol.sol(ts);ks=energy(ys[2],ys[3]);ev='timeout'
+ for j,name in enumerate(['lower_electrode','upper_electrode','radial_boundary']):
+  if len(sol.t_events[j]):ev=name
+ end=ys[:,-1];r=dict(p,success=bool(sol.success),event=ev,end_ns=float(ts[-1]),end_x_mm=float(end[0]),end_z_mm=float(end[1]),exit_angle_deg=math.degrees(math.atan2(abs(end[2]),end[3])),end_energy_mev=float(ks[-1]),initial_energy_mev=k0,axial_work_mev=float(end[4]),radial_work_mev=0.,work_error=float(np.max(abs(ks-k0-ys[4]))/3),potential_error=float(np.max(abs(ks-k0-gained(p,ys[1])))/3),nfev=sol.nfev)
+ return r,(ts,ys)
+
+def main():
+ start=time.monotonic(); rows=[];traces={}
+ combos=itertools.product([260,300],[30,150],[.1,.5,1,2,5],[.001,1.25],[-1,1],['uniform',10.,100/3,500/3])
+ for n,(I,a,r,z,s,prof) in enumerate(combos):
+  p=dict(I_kA=I,a_um=a,r_over_a=r,z0_mm=z,sign=s,profile='uniform' if prof=='uniform' else 'gaussian',sigma_um=0 if prof=='uniform' else prof,voltage_mv=3.)
+  row,tr=integrate(p);row['case_id']=n;rows.append(row)
+  if n%40==0:Path('axial_progress.json').write_text(json.dumps(dict(completed_cases=n+1,wall_seconds=time.monotonic()-start)))
+ esc=[r for r in rows if r['event']=='radial_boundary' and r['end_energy_mev']>=1 and 60<=r['exit_angle_deg']<=120]
+ # Select existence witnesses per polarity/profile plus worst energy errors; do not use scan count as probability.
+ selected={}
+ for s in [-1,1]:
+  for prof in ['uniform','gaussian']:
+   candidates=[r for r in esc if r['sign']==s and r['profile']==prof]
+   for r in candidates[:3]:selected[r['case_id']]=r
+ for r in sorted(rows,key=lambda r:r['work_error'],reverse=True)[:4]:selected[r['case_id']]=r
+ for s in [-1,1]:
+  for prof in ['uniform','gaussian']:
+   r=next(r for r in rows if r['sign']==s and r['profile']==prof);selected[r['case_id']]=r
+ for cid,p in selected.items():
+  _,tr=integrate(p,rtol=5e-14);traces[f'case_{cid}_t_ns']=tr[0];traces[f'case_{cid}_state']=tr[1]
+ result=dict(completed=all(r['success'] for r in rows),cases=len(rows),parallel_mev_radial=sum(r['sign']==1 for r in esc),reverse_mev_radial=sum(r['sign']==-1 for r in esc),work_error=max(r['work_error'] for r in rows),potential_error=max(r['potential_error'] for r in rows),selected=list(selected.values()),escape_examples=esc[:20],wall_seconds=time.monotonic()-start,review_ref='a8af2751f4ec401cb7d6e8462ebeea7a',limitations=['STATIC prescribed fields, externally supplied 3MV, no field-generation claim.','Grid sampling provides existence witnesses, not global exclusion.','Plane absorbing electrodes, no return current, no measured Ez.','Counts are sampled trajectories, not emission probabilities.'])
+ Path('axial_table.json').write_text(json.dumps(rows,indent=2,allow_nan=False));Path('axial_result.json').write_text(json.dumps(result,indent=2,allow_nan=False));np.savez_compressed('axial_traces.npz',**traces)
+ print(json.dumps({k:v for k,v in result.items() if k not in ['selected','escape_examples']}))
+if __name__=='__main__':main()
+AXIAL_FINDINGS.md
+FIELD_SOURCE_RESULTS.md
+
+Full console and rotated archives: tool_logs/794a9e0718aa49e6a192d541eb0b88ba/

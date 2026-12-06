@@ -1,0 +1,40 @@
+{
+  "remaining_seconds": 22503.84587287903,
+  "experiment": {
+    "id": "exp_eb13a686e6136938ba7fd760",
+    "status": "running",
+    "execution": {
+      "wall_seconds": null,
+      "returncode": null,
+      "timed_out": null
+    },
+    "error": null,
+    "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace",
+    "execution_heartbeat": {
+      "health": {
+        "available": true,
+        "process_alive": true,
+        "process_count": 2,
+        "cpu_seconds": 613.98,
+        "resident_memory_bytes": 728461312
+      },
+      "elapsed_wall_seconds": 210.1515954049537,
+      "stdout_bytes": 1926,
+      "stderr_bytes": 3274,
+      "workspace_bytes": 209264177,
+      "observed_at": 1796453316.5368307
+    }
+  }
+}
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for Empty
+action
+  Extra inputs are not permitted [type=extra_forbidden, input_value='update_cycle', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

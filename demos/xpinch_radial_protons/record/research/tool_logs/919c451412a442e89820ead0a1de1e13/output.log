@@ -1,0 +1,56 @@
+<class 'dict'> ['schema_version', 'revision', 'constraints', 'goal', 'root', 'active', 'recommended', 'plan', 'phase', 'decision_reason', 'stop_recommended', 'handoff_requirements', 'handoff_review_mode', 'handoff_request', 'handoff_review_history']
+return_findings.json {
+  "review_ref": "bcd90b75197049b4bb929a8520d914a0",
+  "plan": "note_36fa253d62b596d34c80c634",
+  "parent_experiment": "exp_f4f5ee67554740b0487d6171",
+  "pilot_survivors": 1,
+  "pilot_cases": 2,
+  "pilot_interpretation": "one closed-field success in the two-configuration feasibility pilot, not a probability",
+  "total_representatives": 32,
+  "closed_representatives": 24,
+  "uncontrolled_survivors": 18,
+  "survivors": 18,
+  "controls_pass": true,
+  "per_case": [
+    {
+      "case_id": 1,
+      "n": 6,
+      "survivors": 6,
+      "angle_min_deg": 65.41078468808621,
+      "angle_max_deg": 84.93093868230761,
+      "energy_min_mev": 2.998862004739147,
+      "energy_max_mev": 2.998862004739663,
+      "event_names": [
+        "radial_boundary"
+      ],
+      "end_min_ns": 0.24214337960338225,
+      "end_max_ns": 0.27384916186363034
+    },
+    {
+      "case_id": 2,
+      "n": 6,
+      "survivors": 6,
+      "angle_min_deg": 65.38549120617773,
+      "angle_max_deg": 82.64669555778934,
+      "en
+source candidates
+finite_return.py
+integrate_return_report.py
+return_proposed.json
+return_plan_note.json
+return_classification_controls.png
+return_scope_submission_note.json
+retained_return_direction.json
+retained_return_selected.json
+register_return.py
+return_findings.json
+return_scope_review_request.json
+summarize_return.py
+retained_return_proposed.json
+return_direction.json
+return_controls.py
+return_trajectories.png
+return_inputs
+return_work_histories.png
+return_live_status.json
+client (statement, **kw)

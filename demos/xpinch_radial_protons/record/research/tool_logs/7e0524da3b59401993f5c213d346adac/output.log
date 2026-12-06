@@ -1,0 +1,126 @@
+hashes {"axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb", "axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153", "axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61"}
+row {"case_id": 0, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": [-331.07710561305254, -330.57710561305254], "t90_interval_ps": [364.4668127273802, 364.7168127273802], "t60_interval_ps": [33.639707114327656, 33.889707114327656], "endpoint_k_error_mev": 4.440892098500626e-15, "endpoint_time_error_ps": 1.2676082405960187e-10, "endpoint_position_error_um": 2.192024384804634e-09, "endpoint_angle_error_deg": 1.6200374375330284e-12, "endpoint_wz_error_mev": 2.6645352591003757e-15, "max_independent_work_error_mev": 5.509481759702339e-15, "work_history_available": true}
+row {"case_id": 1, "selected": true, "finite": true, "time_increasing": true, "delay_interval_ps": [15.41737111156963, 15.69744265035765], "t90_interval_ps": [12.724693787720197, 12.754765326508217], "t60_interval_ps": [28.172136438077846, 28.422136438077846], "endpoint_k_error_mev": 7.931433287922118e-13, "endpoint_time_error_ps": 7.281641956069507e-11, "endpoint_position_error_um": 3.017897044685042e-08, "endpoint_angle_error_deg": 3.2247271519736387e-10, "endpoint_wz_error_mev": 1.1675105326958146e-12, "max_independent_work_error_mev": 2.793321129956894e-13, "work_history_available": true}
+row {"case_id": 2, "selected": true, "finite": true, "time_increasing": true, "delay_interval_ps": [16.581594885434612, 16.947258171731413], "t90_interval_ps": [43.96752482103052, 44.083188107327324], "t60_interval_ps": [60.664782992761936, 60.914782992761936], "endpoint_k_error_mev": 6.989964163039986e-13, "endpoint_time_error_ps": 4.496314431889914e-11, "endpoint_position_error_um": 9.139355938714289e-10, "endpoint_angle_error_deg": 2.6432189770275727e-12, "endpoint_wz_error_mev": 6.941114349956479e-13, "max_independent_work_error_mev": 2.41140440948584e-13, "work_history_available": true}
+row {"case_id": 4, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": null, "t90_interval_ps": [197.6397071143278, 197.8897071143278], "t60_interval_ps": null, "endpoint_k_error_mev": 5.329070518200751e-15, "endpoint_time_error_ps": 8.526512829121202e-14, "endpoint_position_error_um": 8.882320193865049e-13, "endpoint_angle_error_deg": 1.074140776324839e-14, "endpoint_wz_error_mev": 2.220446049250313e-15, "max_independent_work_error_mev": 3.9968028886505635e-15, "work_history_available": true}
+row {"case_id": 5, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": null, "t90_interval_ps": [12.722915202040545, 12.752972651910031], "t60_interval_ps": null, "endpoint_k_error_mev": 5.941913627793838e-13, "endpoint_time_error_ps": 1.0700773600547109e-11, "endpoint_position_error_um": 1.4567340389515238e-12, "endpoint_angle_error_deg": 3.2953639816923896e-12, "endpoint_wz_error_mev": 9.556799795973347e-13, "max_independent_work_error_mev": 2.049471703458039e-13, "work_history_available": true}
+row {"case_id": 9, "selected": true, "finite": true, "time_increasing": true, "delay_interval_ps": [15.623301060854736, 15.90244921110252], "t90_interval_ps": [12.71062118553147, 12.739769335779254], "t60_interval_ps": [28.36307039663399, 28.61307039663399], "endpoint_k_error_mev": 1.1852741010898171e-12, "endpoint_time_error_ps": 3.0610181056545116e-11, "endpoint_position_error_um": 4.330980110134606e-09, "endpoint_angle_error_deg": 4.8558490561845247e-11, "endpoint_wz_error_mev": 1.4792611580105586e-12, "max_independent_work_error_mev": 2.9753977059954195e-13, "work_history_available": true}
+row {"case_id": 213, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": null, "t90_interval_ps": [13.029449983557745, 13.05985722020931], "t60_interval_ps": null, "endpoint_k_error_mev": 2.62323496258432e-12, "endpoint_time_error_ps": 8.054854561123648e-10, "endpoint_position_error_um": 3.927329325486614e-08, "endpoint_angle_error_deg": 4.375833739800328e-08, "endpoint_wz_error_mev": 8.251177519014163e-13, "max_independent_work_error_mev": 4.867217739956686e-13, "work_history_available": true}
+row {"case_id": 229, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": [14.410250217876401, 14.56613156392257], "t90_interval_ps": [12.739972293791494, 12.769116780047378], "t60_interval_ps": [27.17936699792378, 27.306103857714064], "endpoint_k_error_mev": 2.665423437520076e-12, "endpoint_time_error_ps": 2.0827428670600057e-10, "endpoint_position_error_um": 1.837754948267874e-07, "endpoint_angle_error_deg": 7.554759662298238e-08, "endpoint_wz_error_mev": 2.332356530132529e-12, "max_independent_work_error_mev": 3.9879211044535623e-13, "work_history_available": true}
+row {"case_id": 230, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": null, "t90_interval_ps": [44.410454540409226, 44.5140878887344], "t60_interval_ps": null, "endpoint_k_error_mev": 3.979927498676261e-12, "endpoint_time_error_ps": 1.3812950783176348e-10, "endpoint_position_error_um": 1.64160952656155e-09, "endpoint_angle_error_deg": 1.8010979374594172e-09, "endpoint_wz_error_mev": 1.0449419107771973e-12, "max_independent_work_error_mev": 3.6859404417555197e-13, "work_history_available": true}
+row {"case_id": 238, "selected": false, "finite": true, "time_increasing": true, "delay_interval_ps": null, "t90_interval_ps": [44.43198904694188, 44.53546778442383], "t60_interval_ps": null, "endpoint_k_error_mev": 2.382982700055436e-12, "endpoint_time_error_ps": 1.4159695638227277e-10, "endpoint_position_error_um": 2.7830376891913033e-09, "endpoint_angle_error_deg": 1.692718853973929e-09, "endpoint_wz_error_mev": 1.1923795284474181e-12, "max_independent_work_error_mev": 3.126388037344441e-13, "work_history_available": true}
+receipt exp_0deb5e55e360859f26dae706 plan note_4882f6e179a30cba3bb8b9b4 parent None status succeeded stage exploration
+receipt exp_d0834a2e69c4b768a907cf53 plan note_4882f6e179a30cba3bb8b9b4 parent None status succeeded stage exploration
+director [{"id": "director_8f947cc599c036c8ace7d21a", "created_at": 1796463181.188518, "packet_sha256": "6d21fe66a2808910a9a4c3826ae696e29f39f047d175cc09c75b2f552a1eb71d", "control_actions": [], "authority": "Execution strategy; not scientific approval", "decision": "continue", "rationale": "继续retained_orbit_timing的既定完整周期。相较上一轮，新增exp_0deb5e55e360859f26dae706已记录最小事件间隔15.5574ps、最大事件括区间0.25ps、最大末态能量差3.9790e-12MeV，提供了值得完成区间核对和解释的诊断结果。尚不能仅凭这些汇总值确认全部选择、缺失轨迹及差值区间均满足登记出口；exp_d0834a2e69c4b768a907cf53的成功状态也不能替代其具体核对内容。当前方向记录尚未绑定新增回执或完成退出，应优先完成这一步，而非重复计算。worker_activity显示当前回合已有实质操作和新增执行，旧execution_loop已在上一轮审查，不能据此再次判定当前停滞。科学用途仍限于给定场轨迹的事件时序和后续诊断设计，不建立实验可实现性、独立物理重复或自洽机制归因。预算方面，约11878秒计算余量足以完成现有分析、图像和范围审查；沿用实测吞吐估算约23000秒的长窗自洽配对及控制仍不适合启动。保持自然交接，不新增审批门槛。", "scientific_feasibility": "limited", "budget_feasibility": "feasible", "stop_experiments": [], "simulation_assessments": [], "wake_worker": false, "park_worker": false, "report_assessment": null, "closeout_report": null, "handoff_assessment": null, "next_action": "在retained_orbit_timing原1800秒累计周期内，绑定两项新增回执，核对全部保存轨迹、选择及缺失列表、末态一致性和有限单调时间；明确exp_d0834a2e69c4b768a907cf53覆盖了哪些控制。保留登记的t60−t90指标，同时传播两次事件保存点区间，只有差值区间支持登记阈值时才记录对应规划出口。60度事件不是磁偏转起点，90%末态动能不是独立轴向电功历史。完成轨迹、能量/角度时序及事件区间PNG，并复用已有场分布、误差和有效对照图；通过关联原plan或parent_experiment的lab.analyze登记，标明坐标、单位、时间、切面、来源和探索/失败状态，嵌入RESULTS.md，不为出图重跑求解器。完成独立范围审查并按回执结束本次局部判别，不重置分配。随后根据实际结果比较一个能改变下一步机制检验的新判别与未决交接：只有存在新增可用输入、可分离预测和可负担的完整控制周期时才实施；否则说明阻断量、所需测量及重开条件，完成报告并提交独立report assessment。数值工作须在1796474937.5416996前完成，保留900秒报告余量。", "storage_increase": null, "registration_tuning": null, "time_request": null, "operating_limits": null, "helper_tasks": [], "help_replies": [], "strategic_comparison": {"routes": [{"strategy": "deepen", "operation": "推进连续载流与中断配对至0.3ns，取得逃逸能角、分量电功和完整能量收支。", "rationale": "最接近原始自洽复现目标，但现有误差、有限电极实现和吞吐限制未解除，完整周期超过计算余量。", "seconds": 23000.0, "switch_seconds": 300.0, "scenarios": [{"outcome": "配对及控制及时完成且归因误差足够小，可选择后续场源干预。", "probability": 0.01, "resolves": [], "probability_lower": 0.0, "probability_upper": 0.05, "progress": {"agenda_selfconsistent": 0.15, "agenda_radial_rivals": 0.1}}, {"outcome": "截止或归因误差阻止完整判别，新增时间覆盖仍不能裁决机制。", "probability": 0.99, "resolves": [], "probability_lower": 0.95, "probability_upper": 1.0, "progress": {"agenda_selfconsistent": 0.01}}], "direction": "xpinch_em", "cycle_budget": {"preparation": 500.0, "execution": 17300.0, "control": 2500.0, "analysis": 1000.0, "review": 1000.0, "reserve": 700.0, "basis": "沿用已记录324.72至344.60秒/12ps的吞吐估算；未取得新的长窗加速测量。"}, "no_gain_reason": null}, {"strategy": "change_method", "operation": "在定位具体缺陷后，以私有分支修复开放边界能量或通量诊断，并完成独立场控制和加载验证。", "rationale": "可能解除能量归因阻断，但尚无新增具体缺陷定位；有限导体、储库和回流缺项也不能由诊断修复自动补足。", "seconds": 6000.0, "switch_seconds": 150.0, "scenarios": [{"outcome": "具体修复通过加载控制，误差低于待区分响应，可重新设计有界机制比较。", "probability": 0.1, "resolves": [], "probability_lower": 0.02, "probability_upper": 0.3, "progress": {"agenda_ledger_validity": 0.25, "agenda_selfconsistent": 0.05}}, {"outcome": "缺陷定位或验证未成功，记录实现阻断和重开条件。", "probability": 0.9, "resolves": [], "probability_lower": 0.7, "probability_upper": 0.98, "progress": {"agenda_ledger_validity": 0.03}}], "direction": null, "cycle_budget": {"preparation": 900.0, "execution": 1500.0, "control": 1800.0, "analysis": 700.0, "review": 700.0, "reserve": 400.0, "basis": "沿用条件性修复周期估算，尚无新实现的实测成本；执行前须记录缺陷、保留方程及验证方案。"}, "no_gain_reason": null}, {"strategy": "reframe", "operation": "完成已有轨迹时序分析的区间控制、图像、解释及独立范围审查，结束登记的局部判别。", "rationale": "当前首选。新增诊断值使完成本周期更有依据；收益是确定给定场见证所需的时间覆盖和同步记录要求，不能转移为实验机制结论。", "seconds": 1400.0, "switch_seconds": 0.0, "scenarios": [{"outcome": "选择、覆盖和差值区间核对支持登记出口，完成该局部时序问题，并明确后续诊断窗口。", "probability": 0.8, "resolves": ["agenda_contrast_101e5387438b13c1bd4e10dc"], "probability_lower": 0.55, "probability_upper": 0.95, "progress": {"agenda_contrast_101e5387438b13c1bd4e10dc": 1.0, "agenda_axial_reachability": 0.05}}, {"outcome": "覆盖或控制不足使登记出口未决，准确指出缺失量并结束该代理，不作物理反证。", "probability": 0.2, "resolves": [], "probability_lower": 0.05, "probability_upper": 0.45, "progress": {"agenda_contrast_101e5387438b13c1bd4e10dc": 0.2}}], "direction": "retained_orbit_timing", "cycle_budget": {"preparation": 100.0, "execution": 50.0, "control": 250.0, "analysis": 400.0, "review": 500.0, "reserve": 100.0, "basis": "新增执行已产出汇总指标，1400秒为剩余工作规划上界；仍计入原1800秒累计分配，不重新授予周期。概率为主观规划区间。"}, "no_gain_reason": null}, {"strategy": "explore", "operation": "定位一个此前未检查且身份明确的实验来源，核查能否新增局域极性、回流或瞬态供能约束。", "rationale": "新约束可能改变轴向供能与径向场来源的可实现域；目前未确认具体新来源，应先判断信息增量，避免重复检索。", "seconds": 1800.0, "switch_seconds": 100.0, "scenarios": [{"outcome": "取得可追溯的新供能或极性约束，改变下一项自洽干预的输入或优先级。", "probability": 0.1, "resolves": [], "probability_lower": 0.01, "probability_upper": 0.3, "progress": {"agenda_experimental_bridge": 0.12, "agenda_axial_reachability": 0.08, "agenda_radial_rivals": 0.08}}, {"outcome": "未找到新增约束，记录信息缺失和所需测量，保留竞争解释。", "probability": 0.9, "resolves": [], "probability_lower": 0.7, "probability_upper": 0.99, "progress": {"agenda_experimental_bridge": 0.02}}], "direction": null, "cycle_budget": {"preparation": 300.0, "execution": 300.0, "control": 300.0, "analysis": 400.0, "review": 400.0, "reserve": 100.0, "basis": "沿用来源提取与交叉核对的条件性估算；来源可用性未确认，收益不视为已建立。"}, "no_gain_reason": null}], "risk_aversion": 0.25}, "strategic_comparison_result": {"status": "compared", "routes": [{"strategy": "deepen", "operation": "推进连续载流与中断配对至0.3ns，取得逃逸能角、分量电功和完整能量收支。", "direction": "xpinch_em", "eligible": false, "seconds": 23300.0, "expected_gain": 0.03448648648648648, "expected_gain_range": [0.027027027027027025, 0.06432432432432432], "gain_status": "conditional_decision_utility", "reason": "scoped_cycle_exit", "cost_status": "complete_cycle", "cycle_budget": {"preparation": 500.0, "execution": 17300.0, "control": 2500.0, "analysis": 1000.0, "review": 1000.0, "reserve": 700.0, "basis": "沿用已记录324.72至344.60秒/12ps的吞吐估算；未取得新的长窗加速测量。"}, "downside": 0.00738486486486486, "risk_adjusted_gain": 0.032640270270270264, "gain_rate": 1.4008699686811273e-06, "gain_rate_range": [7.797819278505974e-07, 2.7607006147778676e-06], "net": -0.741274253200569, "risk_adjusted": -0.7431204694167852, "utility_range": [-0.7575918207681366, -0.7114364153627312], "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities", "basis": "最接近原始自洽复现目标，但现有误差、有限电极实现和吞吐限制未解除，完整周期超过计算余量。", "opportunity_cost": 0.7757607396870555}, {"strategy": "change_method", "operation": "在定位具体缺陷后，以私有分支修复开放边界能量或通量诊断，并完成独立场控制和加载验证。", "direction": null, "eligible": true, "seconds": 6150.0, "expected_gain": 0.03891891891891892, "expected_gain_range": [0.020756756756756752, 0.08432432432432431], "gain_status": "conditional_decision_utility", "reason": null, "cost_status": "complete_cycle", "cycle_budget": {"preparation": 900.0, "execution": 1500.0, "control": 1800.0, "analysis": 700.0, "review": 700.0, "reserve": 400.0, "basis": "沿用条件性修复周期估算，尚无新实现的实测成本；执行前须记录缺陷、保留方程及验证方案。"}, "downside": 0.020432432432432434, "risk_adjusted_gain": 0.03381081081081081, "gain_rate": 5.497692814765986e-06, "gain_rate_range": [1.4370468029004612e-06, 1.371127224785761e-05], "net": -0.16584196301564724, "risk_adjusted": -0.17095007112375535, "utility_range": [-0.1959230440967283, -0.12043655761024184], "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities", "basis": "可能解除能量归因阻断，但尚无新增具体缺陷定位；有限导体、储库和回流缺项也不能由诊断修复自动补足。", "opportunity_cost": 0.20476088193456615}, {"strategy": "reframe", "operation": "完成已有轨迹时序分析的区间控制、图像、解释及独立范围审查，结束登记的局部判别。", "direction": "retained_orbit_timing", "eligible": true, "seconds": 1400.0, "expected_gain": 1.8075675675675675, "expected_gain_range": [1.371081081081081, 2.069459459459459], "gain_status": "conditional_decision_utility", "reason": null, "cost_status": "complete_cycle", "cycle_budget": {"preparation": 100.0, "execution": 50.0, "control": 250.0, "analysis": 400.0, "review": 500.0, "reserve": 100.0, "basis": "新增执行已产出汇总指标，1400秒为剩余工作规划上界；仍计入原1800秒累计分配，不重新授予周期。概率为主观规划区间。"}, "downside": 0.27935135135135136, "risk_adjusted_gain": 1.7377297297297296, "gain_rate": 0.0012412355212355211, "gain_rate_range": [0.000902179054054054, 0.001478185328185328], "net": 1.76095533428165, "risk_adjusted": 1.691117496443812, "utility_range": [1.216438442389758, 2.0228472261735417], "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities", "basis": "当前首选。新增诊断值使完成本周期更有依据；收益是确定给定场见证所需的时间覆盖和同步记录要求，不能转移为实验机制结论。", "opportunity_cost": 0.0466122332859175}, {"strategy": "explore", "operation": "定位一个此前未检查且身份明确的实验来源，核查能否新增局域极性、回流或瞬态供能约束。", "direction": null, "eligible": true, "seconds": 1900.0, "expected_gain": 0.07848648648648648, "expected_gain_range": [0.017578378378378376, 0.21383783783783783], "gain_status": "conditional_decision_utility", "reason": null, "cost_status": "complete_cycle", "cycle_budget": {"preparation": 300.0, "execution": 300.0, "control": 300.0, "analysis": 400.0, "review": 400.0, "reserve": 100.0, "basis": "沿用来源提取与交叉核对的条件性估算；来源可用性未确认，收益不视为已建立。"}, "downside": 0.06090810810810811, "risk_adjusted_gain": 0.06325945945945946, "gain_rate": 3.329445234708393e-05, "gain_rate_range": [-9.448079658605977e-06, 0.00011254623044096728], "net": 0.015227027027027024, "risk_adjusted": 0.0, "utility_range": [-0.08121081081081082, 0.15057837837837837], "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities", "basis": "新约束可能改变轴向供能与径向场来源的可实现域；目前未确认具体新来源，应先判断信息增量，避免重复检索。", "opportunity_cost": 0.06325945945945946}], "preferred": "reframe", "robust_preference": true, "remaining_seconds": 11756.191670894623, "opportunity_price": 3.329445234708393e-05, "opportunity_price_basis": "runner_up_feasible_forecast_gain_per_second", "root_budget_price": 0.0013609849556648502, "preference_basis": "positive_risk_adjusted_gain_per_complete_cycle_second", "residual_issue_values": {"numerical_validity": 4.0, "radial_attribution": 4.0, "field_origin": 4.0, "experiment_reproduction": 4.0}, "planning_issue_catalog": {"agenda_selfconsistent": {"id": "agenda_selfconsistent", "source_id": "selfconsistent", "parent": "root", "question": "有限间隙中断等离子体能否自洽产生径向MeV质子？", "weight": 0.27027027027027023, "leaf": false, "criteria": ["有界原型记录有限物理覆盖与吞吐", "受控能角分布与能量收支"], "details": "Current exploration tree: selfconsistent", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_orbit_bounds": {"id": "agenda_orbit_bounds", "source_id": "orbit_bounds", "parent": "root", "question": "给定预加速能量的磁偏转条件存在性与误差范围是什么？", "weight": 0.24324324324324323, "leaf": false, "criteria": ["扫描注入点能量电流和电极损失", "独立不变量和收敛控制"], "details": "Current exploration tree: orbit_bounds", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_radial_rivals": {"id": "agenda_radial_rivals", "source_id": "radial_rivals", "parent": "root", "question": "径向电场来源能否由实验约束和自洽对照辨识？", "weight": 0.22972972972972971, "leaf": false, "criteria": ["电荷能量和中和时间预算", "电流极性或电荷控制的分离预测"], "details": "Current exploration tree: radial_rivals", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_axial_reachability": {"id": "agenda_axial_reachability", "source_id": "axial_reachability", "parent": "root", "question": "传统向阴极轴向电场能否从低能质子生成径向MeV逃逸所需初态？", "weight": 0.25675675675675674, "leaf": false, "criteria": ["报告相对极性、首次边界事件和轴向/径向电功", "保持给定场模型与实验场测量的区别"], "details": "Current exploration tree: axial_reachability", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_ledger_validity": {"id": "agenda_ledger_validity", "source_id": "ledger_validity", "parent": "selfconsistent", "question": "开放边界完整账本和带权分量电功能否支持能量转移归因？", "weight": 0.03378378378378378, "leaf": false, "criteria": ["物理终点、逐面通量和加载残差绑定回执", "原生场能与物理体积积分差异可解释，样本覆盖和功误差足够小"], "details": "Current exploration tree: ledger_validity", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_experimental_bridge": {"id": "agenda_experimental_bridge", "source_id": "experimental_bridge", "parent": "selfconsistent", "question": "有限电极、局域极性、回流和库存约束是否允许把条件源需求转移到实验？", "weight": 0.03378378378378378, "leaf": false, "criteria": ["逐项绑定电极、极性、回流、密度及供能来源", "有限几何源需求比较有独立准确度及范围控制"], "details": "Current exploration tree: experimental_bridge", "allocation_family": null, "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": null}, "agenda_contrast_09d31735e449ff847effcc58": {"id": "agenda_contrast_09d31735e449ff847effcc58", "source_id": "contrast_09d31735e449ff847effcc58", "parent": "axial_reachability", "question": "给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？", "weight": 0.12837837837837837, "leaf": true, "criteria": ["下一自洽实验须检验轴向场方向和局域电势，还是径向电功。"], "details": "Current exploration tree: contrast_09d31735e449ff847effcc58", "allocation_family": "09d31735e449ff847effcc58836d542ef1b0123f774719d82c60f9d1b8061ddb", "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": "inconclusive"}, "agenda_contrast_33e7952acae250c6afd9a416": {"id": "agenda_contrast_33e7952acae250c6afd9a416", "source_id": "contrast_33e7952acae250c6afd9a416", "parent": "radial_rivals", "question": "同一参考几何、库存和供能域下，场源必要条件能否改变下一项自洽干预变量？", "weight": 0.11486486486486486, "leaf": true, "criteria": ["选择下一应操纵源变量，重叠时保留两候选，不作实验归因。"], "details": "Current exploration tree: contrast_33e7952acae250c6afd9a416", "allocation_family": "33e7952acae250c6afd9a416dae6d4f99185b02f782bba4ce98a453e126323da", "authority": "planning only; original question and verdict unchanged", "remaining_loss_fraction": 1.0, "allocation_exit": "inconclusive"}, "a
+missing links []
+source metadata {
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T18:01:28Z",
+    "timestamp": 1790877688603,
+    "version": "4.1.0"
+  },
+  "reference-count": 46,
+  "publisher": "American Physical Society (APS)",
+  "issue": "14",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            7
+          ]
+        ],
+        "date-time": "2026-04-07T00:00:00Z",
+        "timestamp": 1775520000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001824",
+      "name": "Grantová Agentura České Republiky",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "23-04679S"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "23-04679S"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001824",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-SC0020239"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-SC0020239"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004148"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004148"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004027"
+      ],
+      "award-info": [
+        {
+ 

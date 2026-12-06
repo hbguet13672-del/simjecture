@@ -1,0 +1,20 @@
+{
+  "id": "note_6c9b72134ff32bbe70e744f2",
+  "created_at": 1796479757.5974047,
+  "authority": "worker_note",
+  "statement": "落实global_a8bd85cfe1e5773a2766371c并追溯已revise的b44fcac307a6432888b44d6370d0ae8a。已有exp_14db772b885bb52da18d2316完成211文件字节校验和修复解析，但discriminating_constraint=true为源中预设判断，不能当成机制结果。撤回note_beec6cef60905c550fdfcd5f的独立采样间隔后继，不执行recovered_timing_resolution。仅在既有2400秒累计周期剩余额度内，以openpyxl和OOXML独立复核关键单元格/缓存/单位；核查少数有关局域场映射、通道标定/同步、探测器姿态和外场资料。输出source_constraint_check.json、关键逐炮表及紧凑PNG。若两条物理映射路线均缺输入，则无机制判别，关闭本周期为inconclusive并综合原四项目标为insufficient，提交有界报告而非科学完成。首次碰撞优先；Wr=0仅给定Er=0；不重跑已完成轨道或PIC，保留全部holds、失败回执与900秒保护报告余量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_14db772b885bb52da18d2316",
+    "exp_4890ee4e3de87d759af9fff7"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {
+    "exp_14db772b885bb52da18d2316": "29d0c4b3a646540e026e0f04e7054f0bd4e8d71e532880f6ae256c7c881b3303",
+    "exp_4890ee4e3de87d759af9fff7": "1f7f12a7acc2e9fc1ad6d7c996f786513824efa7f76c11a386a12465b21db309"
+  }
+}

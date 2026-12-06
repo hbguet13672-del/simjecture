@@ -1,0 +1,12 @@
+remaining 17613.658342838287
+exp_03b3dc88db99f322daac60fe succeeded field_ledger.py
+exp_089311f8237a6f601f390a9a succeeded xpinch_transport.py
+exp_0bb914ef0999de2ae185ab44 succeeded orbit_boris_control.py
+exp_0c73c24d856879ea8ff5d853 succeeded audit_particle_sampling.py
+exp_35f0f72c478f6347343b4c04 succeeded axial_cold_start.py
+exp_3aea2456b564c149df5c7ccb failed xpinch_transport.py
+exp_3dbd0cf66e1151152a43014c succeeded xpinch_boundary.py
+exp_3ef75f42c31fe3f4f04eb306 succeeded xpinch_transport.py
+baseline ['transport_audit_inputs/baseline/transport_summary.json', 'transport_audit_inputs/baseline/sample_coverage.json', 'transport_audit_inputs/baseline/boundary_history.json', 'transport_audit_inputs/baseline/diagnostic_repair_summary.json', 'transport_audit_inputs/baseline/final_native_fields.npz', 'transport_audit_inputs/baseline/transport_history.json', 'transport_audit_inputs/baseline/particle_work.json', 'transport_audit_inputs/baseline/transport_source_record.json', 'transport_audit_inputs/baseline/reduced/field_energy.txt', 'transport_audit_inputs/baseline/reduced/particle_energy.txt', 'transport_audit_inputs/baseline/reduced/poynting.txt', 'transport_audit_inputs/baseline/reduced/number.txt']
+radial ['transport_audit_inputs/radial/transport_summary.json', 'transport_audit_inputs/radial/sample_coverage.json', 'transport_audit_inputs/radial/boundary_history.json', 'transport_audit_inputs/radial/diagnostic_repair_summary.json', 'transport_audit_inputs/radial/final_native_fields.npz', 'transport_audit_inputs/radial/transport_history.json', 'transport_audit_inputs/radial/diagnostic_result.json', 'transport_audit_inputs/radial/particle_work.json', 'transport_audit_inputs/radial/transport_source_record.json', 'transport_audit_inputs/radial/reduced/field_energy.txt', 'transport_audit_inputs/radial/reduced/particle_energy.txt', 'transport_audit_inputs/radial/reduced/poynting.txt', 'transport_audit_inputs/radial/reduced/number.txt']
+global plan note_9bcea01f6fa44ab4358afd44

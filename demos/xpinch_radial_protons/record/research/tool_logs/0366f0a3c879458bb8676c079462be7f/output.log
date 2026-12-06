@@ -1,0 +1,39 @@
+<class 'dict'>
+{}
+experiments 
+observations 
+nodes bserved_metrics': {'actual_end_ns': 0.0040000000000002004, 'closure_residual_j': -0.564737161868397, 'residual_over_h_gain': 5.741691591463565, 'weighted_work_l1_error': 0.010786310360909457}, 'outputs': ['loaded_ledger_audit.json'], 'reason': 'Host verified exploratory output fields', 'reason_code': 'exploratory_fields_checked', 'sha256': '772e9ffa60b274bd8b01920bee15c4491db5753fe73e0b81643859bf0a299229', 'status': 'checked_diagnostic', 'wall_seconds': 0.3042043999885209}, {'artifact_count': 20, 'artifact_manifest': 'experiments/exp_f96f105d9f0eed20b0f5f3ad.json', 'claim_id': 'root', 'direction': 'xpinch_field_ledger', 'execution_status': 'succeeded', 'experiment': 'exp_f96f105d9f0eed20b0f5f3ad', 'measurement_errors': {}, 'observed_metrics': {'loaded_relative_residual': -0.02654555681485629, 'loaded_residual_j': -0.564737161868397, 'sample_radius_relative_difference': 0.011772887657900744, 'work_l1_relative_error': 0.005955066400752326}, 'outputs': ['boundary_history.json', 'diagnostic_repair_summary.json', 'diagnostic_result.json', 'particle_work.json', 'pilot_raw.tar.gz', 'requested_inputs', 'sample_coverage.json', 'used_inputs'], 'reason': 'Host verified exploratory output fields', 'reason_code': 'exploratory_fields_checked', 'sha256': '572e1f60d1ded658af67a1ae2f9a800d3e2d4c886f430de8b5f6ef4a3aee799b', 'status': 'checked_diagnostic', 'wall_seconds': 88.46674135199282}], 'reviews': [], 'current_experiments': [], 'priority': None, 'research_parent': 'xpinch_boundary_gate'}]
+source """Read-only transport synthesis. Traces review bcd90b75197049b4bb929a8520d914a0 (revise).
+No trajectories or fields are re-integrated. All figures conditional/exploratory.
+"""
+import json, math
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+s=json.loads(Path('return_inputs/return_summary.json').read_text())
+c=json.loads(Path('return_inputs/return_controls.json').read_text())
+l=json.loads(Path('return_inputs/return_limits.json').read_text())
+a=json.loads(Path('timing_inputs/axial_table.json').read_text())
+tr=np.load('return_inputs/return_traces.npz')
+closed=[r for r in s['rows'] if r['kind']=='closed']
+checks=[]
+for r in s['rows']:
+ p=a[r['case_id']]
+ key=f"case{p['case_id']}_{r['kind']}_R{r['return_radius_mm']}_H{r['closure_length_mm']}_{r['geometry']}"
+ t=tr[key+'_t'];y=tr[key+'_y']
+ assert y.shape==(5,len(t)) and np.isfinite(y).all() and np.all(np.diff(t)>0)
+ # Independent stable relativistic kinetic energy, no source-solver imports.
+ rest=1.67262192595e-27*299792458.**2/(1.602176634e-19*1e6)
+ u2=y[2]**2+y[3]**2;k=rest*u2/(np.sqrt(1+u2)+1)
+ angle=np.degrees(np.arctan2(abs(y[2,-1]),y[3,-1]))
+ assert abs(k[0]-1e-5)<1e-12
+ checks.append(dict(case_id=p['case_id'],kind=r['kind'],geometry=r['geometry'],return_radius_mm=r['return_radius_mm'],closure_length_mm=r['closure_length_mm'],I_ka=p['I_kA'],relative_polarity=p['sign'],voltage_mv=p['voltage_mv'],initial_ev=k[0]*1e6,gap_mm=2.5,trace_points=len(t),end_time_error_ps=abs(t[-1]-r['end_ns'])*1000,end_position_error_um=1000*math.hypot(y[0,-1]-r['end_x_mm'],y[1,-1]-r['end_z_mm']),end_energy_error_mev=abs(k[-1]-r['energy_mev']),end_angle_error_deg=abs(angle-r['angle_deg']),max_work_residual_mev=float(np.max(abs(k-k[0]-y[4])))))
+cp=bool(c['controls_pass'] and l['controls_pass'] and c['event_all_match'])
+per=[]
+for cid in [1,2,9,229]:
+ rr=[r for r in closed if r['case_id']==cid]
+ per.append(dict(case_id=cid,n=len(rr),survivors=sum(r['survives'] for r in rr),angle_min_deg=min(r['angle_deg'] for r in rr),angle_max_deg=max(r['angle_deg'] for r in rr),energy_min_mev=min(r['energy_mev'] for r in rr),energy_max_mev=max(r['energy_mev'] for r in rr),event_names=sorted(set(r['event'] for r in rr)),end_min_ns=min(r['end_ns'] for r in rr),end_max_ns=max(r['end_ns'] for r in rr)))
+raw_survivors=sum(r['survives'] for r in closed)
+out=dict(review_ref='bcd90b751970

@@ -1,0 +1,58 @@
+{
+  "id": "exp_9f5a7ac8fae76e85ed5b241e",
+  "created_at": 1796462175.0936584,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "audit_finite_gap_gate.py",
+  "inputs": {
+    "audit_finite_gap_gate.py": "4d8d4146f4eacd876233333430e07ae818816ec6bac10a3ab11aae4d84a81f63",
+    "xpinch_transport.py": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+    "transport_source.py": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+    "transport_hooks.py": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a",
+    "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+    "xpinch_diagnostic.py": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629",
+    "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+    "transport_pair_audit.json": "751489264fb310836af39e1d78d2ac104a747e9096551760661fd0922cfaeb79",
+    "finite_gap_gate_plan.json": "d562748b0ea48347745a70dc7d19d47743935b706885fd44f61aa4ff83d4183d"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "e31772afd9d200d5f04950db362cf41e4a36234c77b72e107499148e862a8059",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_600db833f0fef492336c78bd",
+  "measured_wall_seconds": 0.2539090150385164,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "finite_gap_gate.json": {
+      "sha256": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+      "reported_values": {
+        "review_ref": "1806394a67f245e0bf898213f6c8a033",
+        "global_plan": "global_102a7ac0524fa4b78b4481b7",
+        "scope": "retained submitted drivers and retained data only; exploratory implementation audit",
+        "all_gates_pass": 0,
+        "source_identities.xpinch_transport.py.sha256": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+        "source_identities.xpinch_transport.py.lines": 63,
+        "source_identities.transport_source.py.sha256": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+        "source_identities.transport_source.py.lines": 31,
+        "source_identities.transport_hooks.py.sha256": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a",
+        "source_identities.transport_hooks.py.lines": 183,
+        "source_identities.xpinch_repaired.py.sha256": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+        "source_identities.xpinch_repaired.py.lines": 62
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "06c6db893c79cc9149b8dd8a356ce12365855cc84476c2b170486da826c3d67d"
+}

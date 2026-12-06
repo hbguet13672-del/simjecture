@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_8f7ea1d60a6449fdb97c1c53a1b48456", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "measure", "inputs": {"experiment": "exp_4b0723f0f2840a88f6f94514", "metrics": {"control_max_relative": ["field_source_control.json", "control_max_relative"], "control_pass": ["field_source_control.json", "control_pass"], "reference_charge_nc": ["field_source_control.json", "reference.charge_nc"], "reference_energy_j": ["field_source_control.json", "reference.energy_j"], "overlap_count": ["field_source_control.json", "summary.overlap_count"]}}}

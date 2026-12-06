@@ -25,9 +25,9 @@ def test_workspace_defaults_and_custom_settings_survive_switch(tmp_path):
     assert workspace.default_completion_policy() == "answer"
     selected = workspace.save_research_version({"research_version": "enhanced"})
     assert selected["default_completion_policy"] == "explore"
-    assert selected["scientific_taste"]["mode"] == "active"
-    assert selected["scientific_taste"]["local_advisor"] == "active"
-    assert all(v == "active" for v in selected["scientific_taste"]["extensions"].values())
+    assert selected["scientific_taste"]["mode"] == "off"
+    assert selected["scientific_taste"]["local_advisor"] == "off"
+    assert not selected["scientific_taste"]["extensions"]
     config = workspace.save_scientific_taste(
         {
             "scientific_taste": {

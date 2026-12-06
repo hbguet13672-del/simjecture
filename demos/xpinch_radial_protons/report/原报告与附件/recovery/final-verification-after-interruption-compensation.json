@@ -1,0 +1,15 @@
+{
+  "verified_at": 1796486274.1206725,
+  "finished_at": 1796486181.0623882,
+  "report": "report_reviews/2c41a5f6696884a43b0e8eecae3255567a31f049f3937d38187ebee9ef3a3e39/RESULTS.md",
+  "report_sha256": "20b164f165f524bc912bd59320fa0f319b6bc932138e9eb8f6db85919fd3f829",
+  "report_review": "accepted",
+  "original_goal_answered": false,
+  "proof_enabled": false,
+  "active_seconds_charged": 28619.872530698776,
+  "unused_active_seconds": 180.12746930122375,
+  "export_directory": "/mnt/f/reports/simjecture-xpinch-single-8h-20261205/final-after-interruption-compensation",
+  "archive": "/mnt/f/reports/simjecture-xpinch-single-8h-20261205/本轮研究报告与附件_扣除中断.zip",
+  "attachments_copied": 156,
+  "unavailable_links": []
+}

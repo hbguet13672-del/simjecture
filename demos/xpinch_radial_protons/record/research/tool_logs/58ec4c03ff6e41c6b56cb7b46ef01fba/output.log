@@ -1,0 +1,17 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+boundary_plan_note.json
+boundary_registration.json
+WINDOW_PLAN.md
+build_boundary.py
+boundary_direction.json
+window_budget.json
+boundary_hooks.py
+boundary_run_status.json
+lab.py
+reduced_energy_budget.py
+RESEARCH_GUIDE.md
+xpinch_boundary.py
+compare_boundary.py
+{"remaining_seconds": 22737.743847370148, "pending": []}
+run (source, args=(), **kw)
+note (statement, **kw)

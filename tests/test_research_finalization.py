@@ -24,6 +24,7 @@ def fixture(tmp_path, completion_policy="repair"):
         wall_seconds=600,
         report_reserve_seconds=200,
         completion_policy=completion_policy,
+        workflow_policy="reviewed",
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text("Inspect the results and report what they establish.")
@@ -66,7 +67,7 @@ def test_default_reserve_is_bounded_and_legacy_resume_unchanged(tmp_path):
     assert default_report_reserve(1800) == 450
     assert default_report_reserve(30) == 15
     assert default_report_reserve(43200) == 600
-    s = ResearchService.create(tmp_path / "legacy", "old")
+    s = ResearchService.create(tmp_path / "legacy", "old", workflow_policy="reviewed")
     before = (s.root / "research.json").read_bytes()
     ResearchService.create(s.root, "old")
     assert not report_status(s.root, s.manifest)
@@ -260,7 +261,8 @@ def test_reviewed_unresolved_report_never_approves_claim(tmp_path, monkeypatch):
 
 
 def test_extension_during_reporting_preserves_the_reserve_and_allows_a_fresh_report(
-    tmp_path, monkeypatch,
+    tmp_path,
+    monkeypatch,
 ):
     from conjecture_solver.research_budget import extend_budget
 
@@ -336,13 +338,19 @@ def test_unreviewed_separate_report_is_deferred_when_finalization_ends(tmp_path,
     assert "assessment" not in record
 
 
-def test_explicit_retry_of_deferred_handoff_report_uses_existing_review_queue(tmp_path, monkeypatch):
+def test_explicit_retry_of_deferred_handoff_report_uses_existing_review_queue(
+    tmp_path, monkeypatch
+):
     sup = fixture(tmp_path, completion_policy="explore")
     (sup.service.work / "RESULTS.md").write_text("The bounded experiment remains inconclusive.")
     original = sup.service.assess_report()
     path = sup.root / "report_requests" / (original["id"] + ".json")
     record = json.loads(path.read_text())
-    record.update(status="deferred", error="Earlier reviewer returned an invalid verdict.", resolved_at=time.time())
+    record.update(
+        status="deferred",
+        error="Earlier reviewer returned an invalid verdict.",
+        resolved_at=time.time(),
+    )
     put(path, record)
     final = dict(phase="finished", report_status="unreviewed", trigger="cutoff", budget_revision=0)
     put(sup.root / "finalization.json", final)
@@ -625,7 +633,8 @@ def test_current_exploration_report_seals_before_late_steering(tmp_path):
     (s.work / "RESULTS.md").write_text("No verified experiment or theory; retain the target.")
     request = s.assess_report()
     request.update(
-        status="resolved", resolved_at=time.time(),
+        status="resolved",
+        resolved_at=time.time(),
         assessment={"decision": "accepted", "summary": "Bounded report", "issues": []},
     )
     put(s.root / "report_requests" / (request["id"] + ".json"), request)
@@ -725,18 +734,31 @@ def test_resumed_worker_sees_the_question_and_feedback_after_a_local_close(tmp_p
     tree = sup.service.explore()
     tree.update(
         phase="reflect_or_deliver",
-        reflections=[dict(direction="local", decision="close", finding="Local scale measured",
-                          next_question="Can the remaining mechanisms predict the slope?",
-                          evidence_refs=["receipt"])],
-        review_feedback=[dict(review="independent", directions=["local"],
-                              evidence_gaps=["Missing independent time comparison"],
-                              next_test="Compare slopes with matched conditions")],
+        reflections=[
+            dict(
+                direction="local",
+                decision="close",
+                finding="Local scale measured",
+                next_question="Can the remaining mechanisms predict the slope?",
+                evidence_refs=["receipt"],
+            )
+        ],
+        review_feedback=[
+            dict(
+                review="independent",
+                directions=["local"],
+                evidence_gaps=["Missing independent time comparison"],
+                next_test="Compare slopes with matched conditions",
+            )
+        ],
     )
     monkeypatch.setattr(sup.service, "explore", lambda: tree)
     prompt = sup.exploration_prompt("")
     state = json.loads(prompt.split("Current research state: ")[1])
     assert state["latest_reflection"]["next_question"] == tree["reflections"][0]["next_question"]
-    assert state["recent_review_feedback"][0]["next_test"] == tree["review_feedback"][0]["next_test"]
+    assert (
+        state["recent_review_feedback"][0]["next_test"] == tree["review_feedback"][0]["next_test"]
+    )
 
 
 @pytest.mark.parametrize("edit_report", [False, True])
@@ -846,7 +868,9 @@ def test_frozen_report_assets_are_readable_by_native_reviewer(tmp_path):
     assert old["content"] == "0.5"
 
 
-def test_exploration_report_draft_receives_real_numeric_context_and_keeps_stage(tmp_path, monkeypatch):
+def test_exploration_report_draft_receives_real_numeric_context_and_keeps_stage(
+    tmp_path, monkeypatch
+):
     from tests.test_research_notebook import receipt
 
     sup = fixture(tmp_path, completion_policy="explore")

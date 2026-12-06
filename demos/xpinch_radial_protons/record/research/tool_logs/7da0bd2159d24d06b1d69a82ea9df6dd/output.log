@@ -1,0 +1,22 @@
+tree exists True
+phase macro_redecomposition
+audit {'direction': 'preserved_initial_energy_audit', 'target': 'ledger_validity', 'family': '4e8296bd31fe5ec03ae32e699215bf2fd680ef0093c5e5a0065e4fe27c50ab17', 'scope': {'cases': 3.0, 'data_only': True, 'window_ps': 12.0}, 'completed_steps': [], 'remaining_seconds': 300.0, 'matched_outcomes': ['consistent'], 'status': 'awaiting_controls', 'at': 1796458983.8116913, 'action': None, 'evidence_refs': [], 'next_action': '缺数据则报告边界，不推断物理或重启细化。', 'authority': 'receipt-bound planning decision; never scientific acceptance'}
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.json 484
+{
+  "url": "https://iopscience.iop.org/article/10.1088/1367-2630/aac545/pdf",
+  "pdf_file": "literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.pdf",
+  "text_file": "literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.txt",
+  "sha256": "4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5",
+  "pages": 15,
+  "bytes": 2964955,
+  "retrieved_at": "2026-12-05T08:27:56.947935+00:00",
+  "scientific_evidence_eligible": false
+}
+
+RESEARCH_GUIDE.md 48064
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'RESULTS.md'

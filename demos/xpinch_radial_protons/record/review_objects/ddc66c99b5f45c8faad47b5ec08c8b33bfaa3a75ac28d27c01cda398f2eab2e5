@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_f0b530e7e36c4266a9a88877b9e04e16", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "measure", "inputs": {"experiment": "exp_0deb5e55e360859f26dae706", "metrics": {"selected_min_delay_ps": ["orbit_timing.json", "selected_min_delay_ps"], "max_endpoint_error_mev": ["orbit_timing.json", "max_endpoint_error_mev"], "max_event_bracket_ps": ["orbit_timing.json", "max_event_bracket_ps"]}}}

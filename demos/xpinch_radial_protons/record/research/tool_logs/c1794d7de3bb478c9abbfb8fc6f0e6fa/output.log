@@ -1,0 +1,7 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+time 1796463037.9332633 remaining 12799.782814979553
+report_assessments []
+files [('ORBIT_TIMING.md', 1118)]
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AttributeError: 'Client' object has no attribute 'settle'

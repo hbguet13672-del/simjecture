@@ -1,0 +1,3 @@
+{"role": "tool", "tool_call_id": "call_5a3ebfbf500a4f81ab96377e57d0a1d3"}
+CONTENT:
+{"additionalProperties": false, "properties": {"intervention": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "title": "Intervention", "type": "string"}, "decision": {"enum": ["adopt", "clarify", "defer"], "title": "Decision", "type": "string"}, "reason": {"maxLength": 2400, "minLength": 1, "title": "Reason", "type": "string"}, "next_action": {"description": "A concrete change, question for the operator, or condition for reconsideration", "maxLength": 2400, "minLength": 1, "title": "Next Action", "type": "string"}}, "required": ["intervention", "decision", "reason", "next_action"], "title": "InterventionResponse", "type": "object"}

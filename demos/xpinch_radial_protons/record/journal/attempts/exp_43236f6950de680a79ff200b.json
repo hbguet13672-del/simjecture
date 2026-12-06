@@ -1,0 +1,54 @@
+{
+  "id": "exp_43236f6950de680a79ff200b",
+  "created_at": 1796481477.6935723,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "analyze_energy_necessity.py",
+  "inputs": {
+    "analyze_energy_necessity.py": "eeb1923f62711104027cb8d48f387457f392e68bebf5807a4acae5e9e87b77ec",
+    "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "015123d73bbf49dc013e05c290f25d51b90409dac8b00daa6fa0c0273233a11e",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_85d0eafdfe4dd76c20948f70",
+  "measured_wall_seconds": 0.8582031389814802,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "energy_necessity.json": {
+      "sha256": "d6475b20f5a38c3ed2f4e6779ac10baa20475776c9d0ff15af9cb183322fca78",
+      "reported_values": {
+        "shot": 3366,
+        "paper_page": "145101-3",
+        "paper_text_lines": "242-251",
+        "threshold_mev": 3.15,
+        "threshold_reference": "Lower bound on incident/source endpoint energy inferred by paper from passage through 10um Al and 109um HD-V2 to CR-39; not residual kinetic energy at CR-39.",
+        "threshold_uncertainty": "Not quantified in inspected paper text; caption >3.2MeV not treated as uncertainty.",
+        "energy_accounting": "K_CR39=Kexit+Wext-L_Al-L_HDV2-Lother. Use paper-inferred 3.15MeV pre-stack bound: Kexit+Wext-Lother>=3.15; do not subtract Al/HDV2 again.",
+        "total_rows": 32,
+        "survivors": 24,
+        "min_shortfall_mev": 0.15037185493513405,
+        "max_shortfall_mev": 0.15403969409595852,
+        "max_extended_energy_mev": 2.999628145064866
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "64ca4bc5e3f55527d01a65f1e69f4ba92b64496f21deae451dad3b8292ecb122"
+}

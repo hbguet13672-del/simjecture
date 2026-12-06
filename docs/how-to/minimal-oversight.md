@@ -4,11 +4,12 @@ Minimal mode keeps planning, native tools, search, coding and exploratory calcul
 with the worker. The host owns acceptance, provenance, deadlines and independent
 review. A successful numerical process is not a supported scientific result.
 
-New studies expose all available installed tools. Evidence that uses a scientific
-instrument requires a short, source-bound methods review; unused tools require no
-qualification work. Ordinary Python calculations do not acquire this gate just
-because other tools are installed. An explicit operator requirement can require
-methods review for every evidence run. Existing studies keep their saved policy.
+New studies expose all available installed tools and default to science-first
+execution: assess method adequacy together with the results, without a separate
+qualification gate before simulation. An explicit operator requirement can require
+prior methods review. The following commissioning workflow remains available for
+that case and for saved studies using the reviewed policy. Existing studies keep
+their saved policy. See [science-first execution](research-service.md#science-first-execution).
 
 ## Commission, review, collect evidence
 
@@ -495,11 +496,11 @@ workers remain usable without a monitor; prepare a new worker/study to add monit
 
 ## Protected time for a final report
 
-New minimal studies launched from the CLI or GUI reserve the last quarter of the
-wall budget for reporting, with a 10-minute maximum and a 2-minute minimum
-(capped at half of very short budgets). A 30-minute continuation therefore has
-22.5 minutes for numerical work and 7.5 minutes for finishing. Existing studies
-keep their saved policy; a continuation receives a new policy and deadline.
+New science-first studies reserve 10% of budgets of at least ten minutes for reporting,
+with a five-minute ceiling. Shorter studies reserve at least one minute, capped at one
+third of their wall budget. A 30-minute study therefore has 27 minutes for numerical
+work and three minutes for finishing. The reviewed policy retains its earlier default;
+an explicit reserve takes precedence and existing studies keep their saved budgets.
 
 The host bounds experiment execution and agent turns at the numerical cutoff.
 It then wakes the worker to update `research/RESULTS.md`, with findings, figures,
@@ -521,12 +522,12 @@ phase, report assessment and frozen report link. `lab.status()` and
 assessment marks it as changed since review. Both the original study and its
 continuation remain independently inspectable.
 
-Reports open with whether a credible counterexample was found, then distinguish
-**falsified**, **supported within the tested scope**, and **unresolved**. The absence
-of a counterexample alone does not establish support. An unresolved report must
-explain the specific obstacle to judgment and the next discriminating test.
-Report review and the independent claim verdict are shown separately: finishing
-the document cannot silently turn an exploratory result into accepted evidence.
+Report content and acceptance follow [the shared report requirements](report-requirements.md)
+in every enhanced execution mode. These preserve upstream v0.8's rules and add three
+points about answering the question, reproducing decisive results, and disclosing material
+assistance with concise provenance. Report review and the independent claim verdict
+remain separate. Goal scores, coverage maps and per-leaf approvals are not prerequisites
+for accepting a bounded report.
 
 Admitted diagnostic jobs survive the numerical cutoff until their own drafting
 deadline. The host waits for their receipts and resumes the writer before freezing

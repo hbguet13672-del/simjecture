@@ -1,0 +1,206 @@
+48:class MultiFabWrapper(object):
+99:    def __init__(
+    return MultiFabWrapper(mf_name="edge_lengths", idir=2, level=level)
+
+
+def FaceAreasxWrapper(level=0):
+    return MultiFabWrapper(mf_name="face_areas", idir=0, level=level)
+
+
+def FaceAreasyWrapper(level=0):
+    return MultiFabWrapper(mf_name="face_areas", idir=1, level=level)
+
+
+def FaceAreaszWrapper(level=0):
+    return MultiFabWrapper(mf_name="face_areas", idir=2, level=level)
+
+
+def JxFPPlasmaWrapper(level=0):
+    return MultiFabWrapper(mf_name="hybrid_current_fp_plasma", idir=0, level=level)
+
+
+def JyFPPlasmaWrapper(level=0):
+    return MultiFabWrapper(mf_name="hybrid_current_fp_plasma", idir=1, level=level)
+
+
+def JzFPPlasmaWrapper(level=0):
+    return MultiFabWrapper(mf_name="hybrid_current_fp_plasma", idir=2, level=level)
+
+
+def ExFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_fp", idir=0, level=level)
+
+
+def EyFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_fp", idir=1, level=level)
+
+
+def EzFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_fp", idir=2, level=level)
+
+
+def BxFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_fp", idir=0, level=level)
+
+
+def ByFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_fp", idir=1, level=level)
+
+
+def BzFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_fp", idir=2, level=level)
+
+
+def JxFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_fp", idir=0, level=level)
+
+
+def JyFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_fp", idir=1, level=level)
+
+
+def JzFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_fp", idir=2, level=level)
+
+
+def FFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_F_fp", level=level)
+
+
+def GFPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_G_fp", level=level)
+
+
+def ExCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_cp", idir=0, level=level)
+
+
+def EyCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_cp", idir=1, level=level)
+
+
+def EzCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_E_cp", idir=2, level=level)
+
+
+def BxCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_cp", idir=0, level=level)
+
+
+def ByCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_cp", idir=1, level=level)
+
+
+def BzCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_B_cp", idir=2, level=level)
+
+
+def JxCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_cp", idir=0, level=level)
+
+
+def JyCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_cp", idir=1, level=level)
+
+
+def JzCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_j_cp", idir=2, level=level)
+
+
+def FCPPMLWrapper(level=0):
+    return MultiFabWrapper(mf_name="pml_F_cp", level=level)
+
+
+1904:.. pp:param:: <species_name>.save_particles_at_xlo/ylo/zlo/xhi/yhi/zhi/eb
+1906:        <species_name>.save_particles_at_xlo/ylo/zlo
+1907:        <species_name>.save_particles_at_xhi/yhi/zhi
+1908:        <species_name>.save_particles_at_xlo
+1909:        <species_name>.save_particles_at_ylo
+1910:        <species_name>.save_particles_at_zlo
+1911:        <species_name>.save_particles_at_xhi
+1912:        <species_name>.save_particles_at_yhi
+1913:        <species_name>.save_particles_at_zhi
+1914:        <species_name>.save_particles_at_eb
+1921:    the specified direction. **If USE_EB=TRUE** the ``save_particles_at_eb``
+4656::pp:param:`<species_name>.save_particles_at_xlo/ylo/zlo`, :pp:param:`<species_name>.save_particles_at_xhi/yhi/zhi`, and :pp:param:`<species_name>.save_particles_at_eb`.
+4767:    * ``FieldPoyntingFlux``
+64:up to 3.3 MeV , the highest energy reported to date in X
+66:source is of about 200 μm. MeV protons are produced after
+69:the anode-cathode (A-K) gap distance are insufficient to
+83:with the axial direction toward the cathode [15]. This Letter
+91:200 ns rise time, University of Michigan [29,30]) gener-
+96:hole on the axis. The A-K gap between the cones varies
+97:from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+98:diameter, are loaded through the holes in the cones. Figure1
+104:pinhole camera, an ion slit step-wedge camera, a radial
+119:ultraviolet (XUV) camera with 200 μm diameter pinholes,
+125:the cathode shortly after 47 ns. Necking at both electrodes
+129:about 67 ns, the implosion at the anode results in plasma
+136:the 380 kA peak at 200 ns. The intensity of the hard x-rays
+143:energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+170:Ion pinhole
+200:240-4 -2
+209:240-4 -2
+211:240-4 -2
+213:240-4 -2
+215:240-4 -2
+217:240-4 -2
+219:240-4 -2
+221:240-4 -2
+257:proton source to appear above the anode. Consequently, the
+261:current of 240 /C6 30 kA, which matches the current of
+262:260 /C6 10 kA measured by the Rogowski coil during the
+283:0 50 100 150 200
+301:200
+311:1.0 1.5 2.0 2.5 3.0
+356:pinhole camera and the ion slit-step wedge spectrometer
+398:high currents even on MAIZE with a 200 ns rise time.
+404:cathode [14,15]. A new phenomenon observed in the hybrid
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+422:even toward the anode. This conclusion also accounts for
+496:400 kA with rise times of 70 ns (XP) and 200 ns (MAIZE).
+dt_comparison.json
+axial_summary.json
+warpx_parameters_26_07.txt
+AXIAL_FINDINGS.md
+machines_snapshot.json
+audit_axial_events.py
+resume_full_status.json
+klir2026.txt
+machine_state.json
+finite_gap_orbits.py
+current_status.json
+axial_boris_checked.json
+INPUT_SOURCES.json
+directions_initial.json
+resume_status.json
+register_reachability.py
+cold_axial_result.json
+current_tree.json
+current_lab_status.json
+compare_dt.py
+orbit_pz_audit.py
+scan_result.json
+xpinch_dt_probe.py
+lab.py
+reduced_energy_budget.py
+klir2026.pdf
+axial_cold_start.py
+cold_axial_table.json
+RESEARCH_GUIDE.md
+scan_table.json
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/number.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/poynting.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/particle_energy.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/field_energy.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/pilot_result.json
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/number.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/poynting.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/particle_energy.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/field_energy.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/pilot_result.json
+tree_current.json
+boris_checked.json
+paper-metadata.json
+register_dt.py
+tool_logs/b6023a8feb9a48bcac974bb99be5e66e/output.log

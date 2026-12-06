@@ -1,0 +1,181 @@
+{
+  "id": "axial_cold_start",
+  "parent": "root",
+  "title": "从低能质子出发的轴向电场供能与相对极性检验",
+  "question": "给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？",
+  "mechanism": "静态一维Ez(z)与静态柱电流Btheta；低能质子相对论Lorentz演化。Er=0，显式累计qEz vz。全间隙均匀场与30/100/500um局域高斯电势比较。外部供能和场来源未自洽，此为条件代理。",
+  "observable": "首边界能量、动量角、事件时间和位置，初始动能、轴向/径向电功、Hamilton量误差。",
+  "test": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+  "controls": [
+    "独立Boris电磁推进及dt/2，角差<0.2deg、位置差<2um",
+    "每条DOP853轨道max |K-K0-Wz|/3MeV<1e-7；Er=0",
+    "零磁场电势能基准，零电场低能轨道；事件定位",
+    "仅存在性通过控制可保留；网格扫描不构成全域排除界"
+  ],
+  "estimated_seconds": 1200,
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "将存活或失败的相对极性及轴向电功条件带入自洽CH2比较，验证局域场能否自发形成。",
+  "subproblem": "axial_reachability",
+  "hypothesis_ids": [
+    "h_parallel_reachable",
+    "h_reverse_required"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "首项新登记实验明确承接a8af2751f4ec401cb7d6e8462ebeea7a revise。已有E=0、3MeV预赋轨道不能建立加速机制；Boris/Pz重建非第三积分器。传统向阴极为正离子沿常规电流方向，此处sign=+1。无实测Ez，3MV是明确模型条件。",
+  "guidance_refs": [],
+  "evidence_refs": [
+    "exp_ffb1942f18a80230a14c836f",
+    "exp_0bb914ef0999de2ae185ab44",
+    "exp_ac3c69ff133505366a092b61"
+  ],
+  "metrics": {
+    "parallel_mev_radial": [
+      "axial_result.json",
+      "parallel_mev_radial"
+    ],
+    "reverse_mev_radial": [
+      "axial_result.json",
+      "reverse_mev_radial"
+    ],
+    "work_error": [
+      "axial_result.json",
+      "work_error"
+    ]
+  },
+  "measurement_definitions": {
+    "parallel_mev_radial": {
+      "unit": "1",
+      "definition": "I与Ez同向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数，非发生概率"
+    },
+    "reverse_mev_radial": {
+      "unit": "1",
+      "definition": "I与Ez反向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数"
+    },
+    "work_error": {
+      "unit": "1",
+      "definition": "max |K-K0-Wz|/3MeV，全扫描"
+    }
+  },
+  "outcomes": {
+    "parallel": {
+      "probability": 0.2,
+      "knowledge_value": 0.9,
+      "prediction": "同向存在受控径向MeV逃逸。",
+      "decision": "传统方向保留，挑战自洽场形成。"
+    },
+    "reverse": {
+      "probability": 0.5,
+      "knowledge_value": 0.9,
+      "prediction": "仅反向存活。",
+      "decision": "修正适用条件，检验反向电势可形成性。"
+    },
+    "neither": {
+      "probability": 0.3,
+      "knowledge_value": 0.6,
+      "prediction": "无受控MeV径向首逃逸。",
+      "decision": "只约束给定场模型，转自洽径向供能。"
+    }
+  },
+  "distinctness": "从10eV显式供能，区别预赋3MeV轨道。",
+  "goal_link": "原始机制区分与传统初态可达性。",
+  "decision_target": "下一自洽实验须检验轴向场方向和局域电势，还是径向电功。",
+  "discrimination_cycle": {
+    "target": "axial_reachability",
+    "scope": {
+      "voltage_mv": 3.0,
+      "gap_mm": 2.5,
+      "initial_ev": 10.0,
+      "window_ns": 1.0
+    },
+    "steps": [
+      {
+        "id": "implement",
+        "phase": "preparation",
+        "seconds": 250,
+        "purpose": "一维电势与电功诊断"
+      },
+      {
+        "id": "scan",
+        "phase": "execution",
+        "seconds": 200,
+        "purpose": "冷启动参数比较"
+      },
+      {
+        "id": "boris",
+        "phase": "control",
+        "seconds": 250,
+        "purpose": "独立电磁Boris及dt/2"
+      },
+      {
+        "id": "analyze",
+        "phase": "analysis",
+        "seconds": 200,
+        "purpose": "相对极性和能量账本"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 300,
+        "purpose": "独立审查条件结论"
+      }
+    ],
+    "exits": [
+      {
+        "outcome": "parallel",
+        "conditions": [
+          {
+            "metric": "parallel_mev_radial",
+            "lower": 1
+          },
+          {
+            "metric": "work_error",
+            "upper": 1e-07
+          }
+        ],
+        "requires_steps": [
+          "scan",
+          "boris",
+          "analyze",
+          "review"
+        ],
+        "action": "pursue",
+        "next_action": "带同向存活场进入自洽比较。"
+      },
+      {
+        "outcome": "reverse",
+        "conditions": [
+          {
+            "metric": "parallel_mev_radial",
+            "equals": 0
+          },
+          {
+            "metric": "reverse_mev_radial",
+            "lower": 1
+          },
+          {
+            "metric": "work_error",
+            "upper": 1e-07
+          }
+        ],
+        "requires_steps": [
+          "scan",
+          "boris",
+          "analyze",
+          "review"
+        ],
+        "action": "complete",
+        "next_action": "报告反向条件，不能全域排除同向。"
+      }
+    ],
+    "inconclusive_action": "控制不足或未识别时保留模型限制，不否定物理。",
+    "cost_basis": "低维ODE与Boris预计数分钟，留出独立审查。"
+  },
+  "discrimination_test": {
+    "parameter": "相对极性分组的MeV径向首逃逸是否存在",
+    "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7",
+    "opposite_decisions": "同向存在受控逃逸则保留传统向阴极供能；仅反向存在则自洽实验必须检验反向局域电势形成；均无则优先检验径向电功但仅约束本模型。"
+  }
+}

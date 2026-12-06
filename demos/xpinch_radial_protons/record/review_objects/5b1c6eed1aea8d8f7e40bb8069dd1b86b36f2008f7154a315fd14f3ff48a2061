@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_75e9598145844937b5b863a5d917c78b", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "finite_gap_dynamic_gate", "source": "audit_finite_gap_gate.py", "args": [], "outputs": ["finite_gap_gate.json", "FINITE_GAP_GATE.md"], "timeout": 60, "inputs": ["xpinch_transport.py", "transport_source.py", "transport_hooks.py", "xpinch_repaired.py", "xpinch_diagnostic.py", "EXPERIMENT_INPUT_MAP.md", "transport_pair_audit.json", "finite_gap_gate_plan.json"], "stage": "exploration", "measurements": {"all_gates_pass": ["finite_gap_gate.json", "all_gates_pass"]}, "storage_forecast": {"raw_bytes": 25000, "temporary_bytes": 25000, "archive_bytes": 50000}}

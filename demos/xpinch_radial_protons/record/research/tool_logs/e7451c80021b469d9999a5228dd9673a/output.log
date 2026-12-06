@@ -1,0 +1,85 @@
+11:the radial emission of MeV protons from a low-mass, hydrogen-containing X pinch. Proton energies up to
+15:mechanism arises from the use of an interelectrode gap that is too short for magnetic fields to bend axially
+16:accelerated protons by π=2 radians; thus, the observed radial emission implies a substantial radial
+17:acceleration component. The radial emission also enables X-pinch-driven proton radiography, the excep-
+29:which is compressed by its own magnetic field through the
+64:up to 3.3 MeV , the highest energy reported to date in X
+66:source is of about 200 μm. MeV protons are produced after
+67:fiber disintegration and detected in the radial direction, i.e.,
+69:the anode-cathode (A-K) gap distance are insufficient to
+70:bend axially accelerated protons toward radial detectors,
+71:indicating a radial acceleration component. Acceleration
+83:with the axial direction toward the cathode [15]. This Letter
+91:200 ns rise time, University of Michigan [29,30]) gener-
+94:tion with a short A-K gap. The hybrid X pinch consists of
+96:hole on the axis. The A-K gap between the cones varies
+97:from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+104:pinhole camera, an ion slit step-wedge camera, a radial
+119:ultraviolet (XUV) camera with 200 μm diameter pinholes,
+124:Such a thin fiber disintegrates rapidly with a gap observed at
+125:the cathode shortly after 47 ns. Necking at both electrodes
+127:center of the A-K gap. Multiple implosions of the plasma
+129:about 67 ns, the implosion at the anode results in plasma
+130:ejection and another gap that occupies a large part of the
+136:the 380 kA peak at 200 ns. The intensity of the hard x-rays
+138:observed at the radial ion detectors [33].
+141:diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+143:energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+241:angular anisotropy and is not detected by all radial
+242:detectors. The specific radial direction of the proton beam
+255:magnetic field, acting on moving protons through the
+257:proton source to appear above the anode. Consequently, the
+270:from a time-variable azimuthal magnetic field. This pro-
+281:different magnetic field values. Multiple sources of MeV
+283:0 50 100 150 200
+301:200
+311:1.0 1.5 2.0 2.5 3.0
+381:with the gap formation seen in Fig. 2. This observation
+384:beam current in a collisionless gap [16]. Additionally, the
+385:formation of this gap highlights the importance of using
+396:explosions during the current rise allow gaps to be formed
+398:high currents even on MAIZE with a 200 ns rise time.
+404:cathode [14,15]. A new phenomenon observed in the hybrid
+406:protons in the radial direction. One might argue that the
+407:radial emission comes from axially accelerated protons that
+408:are bent in the azimuthal magnetic field. This hypothesis is
+409:precisely what the well-defined A-K gap of the hybrid X
+411:radial velocity component of 3 MeV protons. Suppose that a
+413:the entire A-K gap is used to deflect protons —i.e., they are
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+418:toward the axis due to the azimuthal magnetic field on the
+421:first evidence of ion acceleration in the radial direction, or
+422:even toward the anode. This conclusion also accounts for
+424:deuterated X pinches [31]. The radial acceleration can still
+426:current has a significant radial component jr generating a
+427:radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+429:observed radial emission could point to collective ion
+433:detecting transient electric and magnetic fields during ion
+436:radial proton emission observed here, the X pinch itself
+445:for radial radiography, even at modest currents. To test this
+448:We note that the radial proton emission from the X pinch is
+470:azimuthal magnetic field of the exploding wire Blocal,t h e y
+492:beams in the radial direction. A critical requirement for
+496:400 kA with rise times of 70 ns (XP) and 200 ns (MAIZE).
+503:physics, in particular the measurement of magnetic fields
+526:[1] A. Bell, Turbulent amplification of magnetic field and
+528:Astron. Soc. 353, 550 (2004) .
+529:[2] J. L. Burch et al., Electron-scale measurements of magnetic
+541:interactions, Nature (London) 431, 535 (2004) .
+544:laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+554:of laser preheated fuel magnetized with an axial field, Phys.
+555:Plasmas 17, 056303 (2010) .
+556:[9] M. R. Gomez et al., Performance scaling in magnetized liner
+604:astrophysics-relevant magnetohydrodynamics with pulsed-
+612:magnetic reconnection experiment, Phys. Rev. Lett. 118,
+615:cooling in a driven magnetic reconnection experiment,
+618:Z–pinches, Rev. Mod. Phys. 72, 167 (2000) .
+629:column at 3 MA, New J. Phys. 22, 103036 (2020) .
+642:istics, Phys. Plasmas 8, 1305 (2001) .
+656:23, 103303 (2016) .
+660:1.0 MA high-Z X pinches, Phys. Plasmas 10, 2519 (2003) .
+666:754 (2008) .
+689:Naval Res Lab; Sandia Natl Lab, 2009), pp. 259, 7th
+691:V A, 2008.
+738:Measurement of pulsed-power-driven magnetic fields via
+748:P . Kubes, and K. Rezac, Investigation of magnetic fields in

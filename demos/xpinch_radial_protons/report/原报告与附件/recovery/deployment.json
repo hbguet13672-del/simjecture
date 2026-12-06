@@ -1,0 +1,41 @@
+{
+  "user_instruction": "恢复并继续，把中断时间去掉",
+  "original_active_budget_seconds": 28800,
+  "quota_pause_at": 1796465174.5346782,
+  "quota_resume_at": 1796474611.997957,
+  "excluded_quota_seconds": 9437.463278770447,
+  "previous_finished_at": 1796475322.003001,
+  "original_unused_seconds": 515.5386986732483,
+  "active_seconds_already_charged": 18846.998022556305,
+  "remaining_active_seconds": 9953.001977443695,
+  "report_reserve_seconds": 900,
+  "same_study": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+  "proof_enabled": false,
+  "note": "Elapsed idle time since the prior completed delivery is not charged. Remaining active time starts with this in-place reopening.",
+  "at": 1796476408.1898746,
+  "resumed_pid": 670080,
+  "authorization_id": "extension_bf50fcda650a4e69a1371952d848fd07",
+  "archive": {
+    "research.json": {
+      "path": "operator_resumptions/extension_bf50fcda650a4e69a1371952d848fd07/research.json",
+      "sha256": "f9ffaec017a47cb663bf043b2ae1a60a1e80914a88d2d0e959408d861411f880"
+    },
+    "supervisor/state.json": {
+      "path": "operator_resumptions/extension_bf50fcda650a4e69a1371952d848fd07/state.json",
+      "sha256": "204f8ca415c616e5ac793e2d08b8255a4337cd322fa11e8efece0c6c8108b582"
+    },
+    "campaign_closeout.json": {
+      "path": "operator_resumptions/extension_bf50fcda650a4e69a1371952d848fd07/campaign_closeout.json",
+      "sha256": "564ab2dcc807856b50d6fa5785387e5a71e6ba0accf30f5746817f7980ce58bb"
+    },
+    "finalization.json": {
+      "path": "operator_resumptions/extension_bf50fcda650a4e69a1371952d848fd07/finalization.json",
+      "sha256": "95d1dfcaa52844817b94fac30660e9df666f7320c0eb18ecd3aa61544e1ead67"
+    }
+  },
+  "protected_records_unchanged": 58,
+  "new_compute_deadline_beijing": "2026-12-05T23:44:21.060564+08:00",
+  "new_total_deadline_beijing": "2026-12-05T23:59:21.060564+08:00",
+  "previous_delivery_preserved": "/mnt/f/reports/simjecture-xpinch-single-8h-20261205/completed-deliveries/before-interruption-compensation",
+  "runtime_hashes_match": true
+}

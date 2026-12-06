@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_982ef3f330464370b9a6e3eb8b3480c9", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "finite_electrode_source_budget", "source": "electrode_linearity_control.py", "args": [], "inputs": ["electrode_bem.py"], "outputs": ["electrode_linearity.json"], "timeout": 60, "stage": "exploration", "measurements": {"zero_source_charge_max": ["electrode_linearity.json", "zero_source_charge_max"], "reverse_charge_relative": ["electrode_linearity.json", "reverse_charge_relative"], "mean_value_relative_voltage": ["electrode_linearity.json", "mean_value_relative_voltage"]}, "storage_forecast": {"raw_bytes": 10000, "temporary_bytes": 10000000, "archive_bytes": 30000}}

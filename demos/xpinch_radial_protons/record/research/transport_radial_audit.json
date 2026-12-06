@@ -1,0 +1,99 @@
+{
+  "source_experiment": "exp_3aea2456b564c149df5c7ccb",
+  "stage": "exploration; failed artifact declaration",
+  "actual_end_ps": 11.999999999999101,
+  "closure_j": -0.7697730638154994,
+  "hydrogen_gain_j": 0.7438298341131335,
+  "residual_over_h_gain": 1.0348779095870737,
+  "work_weighted_l1_relative": 0.044537807284430866,
+  "weighted_work_components_j": [
+    0.7252054996591139,
+    0.004682669988008834,
+    0.002884619067189524
+  ],
+  "weighted_delta_k_j": 0.744061982647999,
+  "weighted_signed_work_error_j": -0.01128919393368707,
+  "initial_total_j": 21.339073949891752,
+  "final_field_reduced_j": 5.57553692077975,
+  "final_particle_j": 2.86733195732673,
+  "absorbed_particle_j": 0.1578963029631696,
+  "outward_poynting_j": 11.968535705006602,
+  "external_energy_j": 0.06481077254750037,
+  "absorbed_by_species_face_j": [
+    [
+      0.03943812503894318,
+      0.03935722919213373,
+      0.0,
+      0.03945613536614485,
+      0.03960638453571118,
+      0.0
+    ],
+    [
+      3.557918197807759e-06,
+      3.5503379450576736e-06,
+      0.0,
+      3.543135363769111e-06,
+      3.541894307082069e-06,
+      0.0
+    ],
+    [
+      6.1489175483938104e-06,
+      6.0273411474825235e-06,
+      0.0,
+      6.078322733923398e-06,
+      5.9809629931271895e-06,
+      0.0
+    ]
+  ],
+  "outward_poynting_faces_j": [
+    3.03937674483614,
+    2.96583160712082,
+    -1.03964221254116,
+    3.04057005084777,
+    2.92275730220187,
+    1.03964221254116
+  ],
+  "final_native_trapezoid_components_j": {
+    "Ex": 0.1553677412528566,
+    "Ey": 0.15841371597144693,
+    "Ez": 0.021601132566823195,
+    "Bx": 2.6325188348084385,
+    "By": 2.5904294471717004,
+    "Bz": 0.017206045230471763
+  },
+  "final_native_rectangular_components_j": {
+    "Ex": 0.15719565595380958,
+    "Ey": 0.1608107167249423,
+    "Ez": 0.021811460272368407,
+    "Bx": 2.633038697689768,
+    "By": 2.5908819075640706,
+    "Bz": 0.017452135824752153
+  },
+  "native_trapezoid_minus_reduced_j": -3.7780125694553135e-09,
+  "native_rectangular_minus_reduced_j": 0.005653653249961366,
+  "sample_population_weight_relative_difference": 0.015636855726106846,
+  "sample_radius_relative_difference": 0.011772887657900744,
+  "sample_effective_n": 382.8371590127422,
+  "sample_n": 640,
+  "missing": [
+    "No time-resolved component work retained; particle_work.json stores final cumulative values only.",
+    "No PIC position trajectories retained; initial/final particle distributions are not trajectories.",
+    "No cumulative absorbed-energy time series retained; complete residual shown at final time only."
+  ],
+  "qualification": "Diagnostic audit only. No vacuum subtraction or hydrogen-gain sign change. Nodal quadrature difference is a diagnostic comparison, not missing external supply or a correction of the frozen ledger.",
+  "input_sha256": {
+    "transport_audit_inputs/radial/transport_summary.json": "026ff1fb196c8f4aaa31e3cf38bb33e8519ad72efb2b4f2460e1fc5b74d637ef",
+    "transport_audit_inputs/radial/sample_coverage.json": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+    "transport_audit_inputs/radial/boundary_history.json": "87d21913527a485347039802c34ab3ddfd66a8925c43a94d4265700d0913c064",
+    "transport_audit_inputs/radial/diagnostic_repair_summary.json": "d4be90477c3c84a7248bc24bcd1497c0fc783fd67ee68f0e5f1b677b476db26c",
+    "transport_audit_inputs/radial/final_native_fields.npz": "9ca684a6ce5f10b2620e11f9c4ee4aa33062b1d45cd6fdf5b37257a67b7075a6",
+    "transport_audit_inputs/radial/transport_history.json": "b666c548142c1008b8c1eb148546fa896655dfe4c41e873899cd8cc33911388e",
+    "transport_audit_inputs/radial/diagnostic_result.json": "9235047b17a247f5b4f0c2ee2a0c319db2a57880f5ecd731243eb062cb3e5a41",
+    "transport_audit_inputs/radial/particle_work.json": "484239e876c8673c5778390774ccc4888f31be1b68aa8f7029b3659aafecb1ad",
+    "transport_audit_inputs/radial/transport_source_record.json": "8e52fbdd9efbdbc837ff78f5f77954955a2fcf3e8cd96373a64e26742d2c581b",
+    "transport_audit_inputs/radial/reduced/field_energy.txt": "3d365161cabce362784cac5202fc3115aa53ea042eda9ce5f4c85cc6fdde719c",
+    "transport_audit_inputs/radial/reduced/particle_energy.txt": "8f5cbd422ed96ac894eee549b98d9d0f40ff685ff273eba5967acc976beb60ed",
+    "transport_audit_inputs/radial/reduced/poynting.txt": "14d4b6905d0fc57ba1c2732c80704b39dfc38ed892ae5edd88cfdf2c232b06c3",
+    "transport_audit_inputs/radial/reduced/number.txt": "0a92a41a1722c0edc6e255a4dde575bd85b54a2a3afc36a112fb39ff9ede84ba"
+  }
+}

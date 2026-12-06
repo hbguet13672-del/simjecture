@@ -1,0 +1,76 @@
+{"role": "tool", "tool_call_id": "call_e7ac18f5d3894f92a11ca1069fe9f51d"}
+CONTENT:
+Exit code: 0
+Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+A skill is documentation, not proof of installation or scientific qualification. Use the installed capability's actual name and build; examples may describe a different build. For an interactive demonstration, keep preparation proportionate, run a bounded exploratory case, and report limitations. Independent evidence requirements apply when claiming validated research results.
+- athena-mhd: Run and adapt native Princeton Athena C magnetohydrodynamics simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/athena-mhd/SKILL.md
+- atomic-physics: Generate atomic structure and rates; qualify population and line-spectrum models
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/atomic-physics/SKILL.md
+- cst: Operate the experimental WSL bridge to an existing Windows CST installation for magnetostatic commissioning and saved 0D/1D result inspection
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst/SKILL.md
+- cst-geometry: Inspect and edit CST CAD geometry on copies with recorded history and complete profile verification using authorized Windows host tools
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst-geometry/SKILL.md
+- elmer: Run user-authored Elmer FEM models and ElmerGrid mesh conversions; reuse optional conductor and circuit examples
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/elmer/SKILL.md
+- eos: Commission user-installed equation-of-state generators and evaluators; record model identity and validity limits
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/eos/SKILL.md
+- flash-mhd: General guidance for commissioning, running, and assessing user-installed FLASH MHD and extended-MHD simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/flash-mhd/SKILL.md
+- freecad: Parametric CAD, solid operations and STEP exchange using FreeCAD
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/freecad/SKILL.md
+- gmsh: Geometry preparation and finite-element meshing using Gmsh
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/gmsh/SKILL.md
+- iter-pack: Use CHERAB/Raysect synthetic diagnostics and IMAS data; prepare guided SOLPS-ITER, JOREK and DINA-PS runtimes with upstream examples
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/iter-pack/SKILL.md
+- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/lean/SKILL.md
+- opacity: Commission user-installed opacity-table generators; record model identity and validity limits
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/opacity/SKILL.md
+- python-experiment: Ordinary NumPy/SciPy experiments, PyVista/Matplotlib visualization and prospective evidence contracts
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/python-experiment/SKILL.md
+- quantum-espresso: QE deployment and material-configured scalar/collinear DFT workflow
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/quantum-espresso/SKILL.md
+- scientific-markdown: Write human-facing scientific claims, evidence contracts, laboratory notes, and conclusions as restrained Markdown with readable equations and code identifiers
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/scientific-markdown/SKILL.md
+- warp-lbm: Contributed 2D cylinder fluid dynamics with NVIDIA Warp MRT-LBM, diagnostics and numerical controls
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/warp-lbm/SKILL.md
+- warpx: General guidance for authoring, commissioning, and diagnosing WarpX PICMI simulations
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-short-6.1sol-20261201/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-short-6.1sol-20261201/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/web-runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/web-runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-refactor-6.1sol-20261201/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-refactor-6.1sol-20261201/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-open-6.1sol-20261201/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-open-6.1sol-20261201/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-short-6.1sol-20261201/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-short-6.1sol-20261201/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-6.1sol-20261204/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-6.1sol-20261204/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-global-20261202/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-global-20261202/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-open-6.1sol-20261201/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-open-6.1sol-20261201/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-refactor-6.1sol-20261201/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-refactor-6.1sol-20261201/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/web-runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/web-runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-6.1sol-20261204/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-6.1sol-20261204/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-6.1sol-20261201/runtime/src/conjecture_solver/__pycache__/warpx_confirmation.cpython-312.pyc
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-6.1sol-20261201/runtime/src/conjecture_solver/__pycache__/warpx_campaign.cpython-312.pyc
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-6.1sol-20261201/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-6.1sol-20261201/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-jump-6.1sol-20261201/runtime/src/conjecture_solver/warpx_confirmation.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-jump-6.1sol-20261201/runtime/src/conjecture_solver/warpx_campaign.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-global-20261202/runtime/src/conjecture_solver/adapters/warpx.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-continue-6h-global-20261202/runtime/src/conjecture_solver/warpx_analysis.py
+/home/lenovo/.local/state/simjecture/runs/bowshock-6h-6.1sol-20261201/runtime/src/conjecture_solver/adapters/__pycache__/warpx.cpython-312.pyc
+
+Full console and rotated archives: tool_logs/eed613e00c8f41db95ed78603947d8c2/

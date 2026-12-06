@@ -237,6 +237,7 @@ def test_browser_setup_chat_files_and_autonomous_handoff(tmp_path, provider):
                 assert request["judge_reasoning_effort"] == "high"
                 page.get_by_text("Accepted: falsified.", exact=False).wait_for()
                 page.get_by_text("Results, reports, and simulation files", exact=True).click()
+                page.locator("#study-runs .artifact-direction > summary").first.click()
                 page.get_by_role("link", name="result.json", exact=False).first.wait_for()
                 page.screenshot(path=str(screenshots / "accepted-result.png"), full_page=True)
             page.get_by_role("button", name="Interactive", exact=True).click()

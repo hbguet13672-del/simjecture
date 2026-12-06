@@ -1,0 +1,1 @@
+{"role": "tool", "content": "Exit code: 1\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nKeyError: 'directions'\n\nFull console and rotated archives: tool_logs/b705c21da2284718aa5aadde2b923c68/", "tool_call_id": "call_9f3f17dd1c9d4af084576e8528158ff0"}

@@ -1,0 +1,30 @@
+phase macro_redecomposition
+{
+  "url": "https://iopscience.iop.org/article/10.1088/1367-2630/aac545/pdf",
+  "pdf_file": "literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.pdf",
+  "text_file": "literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.txt",
+  "sha256": "4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5",
+  "pages": 15,
+  "bytes": 2964955,
+  "retrieved_at": "2026-12-05T08:27:56.947935+00:00",
+  "scientific_evidence_eligible": false
+}
+
+=== PDF page 1 ===
+             
+PAPER • OPEN ACCESS
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+To cite this article: D Klir et al 2018 New J. Phys. 20 053064
+ 
+View the article online for updates and enhancements.
+ 
+This content was downloaded from IP address 115.154.14.136 on 05/12/2026 at 08:27
+
+=== PDF page 2 ===
+New J. Phys.20 (2018) 053064 https://doi.org/10.1088/1367-2630/aac545
+PAPER
+Ion acceleration mechanism in mega-ampere gas-puff z-pinches
+D Klir1,7 , A V Shishlov2,3, V A Kokshenev2, P Kubes1 , K Rezac1, R K Cherdizov2, J Cikhardt1,
+B Cikhardtova1, G N Dudkin3, F I Fursov2, T Hyhlik4, J Kaufman5, B M Kovalchuk2,3, J Krasa5, J Kravarik1,
+N E Kurmaev2, A Yu Labets
+cwd /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research

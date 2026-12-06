@@ -1,0 +1,202 @@
+Exit code: 0
+{
+  "direction": "finite_gap_dynamic_gate",
+  "expected_value": 0.799,
+  "marginal_value": null,
+  "potential_value": 0.799,
+  "detectability_status": "unknown",
+  "marginal_value_bounds": [
+    0.0,
+    0.799
+  ],
+  "overlap_with_tested": 0.012915129151291513,
+  "decision_relevance": 1.0,
+  "detectability_ratio": null,
+  "estimated_seconds": 420.0,
+  "jump_eligible": false,
+  "jump_value": 0,
+  "cost_basis": "unmeasured_forecast",
+  "empirical_cost": null,
+  "cost_basis_error": null,
+  "pilot_needed": false,
+  "fits": false,
+  "value_per_second": null,
+  "eligible": false,
+  "reason": "Complete discrimination cycle and existing reservations exceed budget",
+  "mcts_path": [
+    "root",
+    "problem:selfconsistent",
+    "problem:ledger_validity",
+    "direction:finite_gap_dynamic_gate"
+  ],
+  "mcts_visits": 0,
+  "mcts_mean_value": 0.0,
+  "mcts_uct": [
+    0.7417269205691099,
+    2.09629414793641,
+    1000000.3995
+  ],
+  "reward_policy": "scientific_value",
+  "breadth_preferred": false,
+  "goal_probe_preferred": false,
+  "goal_execution_stage": "proxy",
+  "allocation_priority": 1,
+  "discrimination_cycle": {
+    "direction": "finite_gap_dynamic_gate",
+    "target": "ledger_validity",
+    "family": "817caef57b1988531805e494b7a5efb85e3e89a75a429c93bd15412cc735a793",
+    "scope": {
+      "budget_restarts": false,
+      "kind": "retained_implementation_feasibility",
+      "no_solver_rerun": true
+    },
+    "completed_steps": [],
+    "remaining_seconds": 420.0,
+    "matched_outcomes": [],
+    "status": "planned",
+    "at": 1796461981.6186914,
+    "action": null,
+    "evidence_refs": [],
+    "next_action": "保留全部失败和未决，不作物理证伪。",
+    "authority": "receipt-bound planning decision; never scientific acceptance"
+  },
+  "cycle_reservation_seconds": 13300.0
+}
+
+FILE ELECTRODE_FINDINGS.md
+# 有限电极静电源需求：有界结果与误差范围
+
+本报告承接已 revise 的 1806394a67f245e0bf898213f6c8a033、03e752a12c2440dab83c037521612c98 和 Director director_aee39aa6d9259b96e08a01c4。保持原方向 finite_electrode_source_budget、计划 note_d0aa6291d3b2b8dda1cd4f70、完整1100秒周期及原3000秒桥接累计分配；不扩大扫描，不推进PIC。以下均为探索诊断，独立审查尚未授予实验机制资格。
+
+最强局部判断：指定正球源与接地薄锥面条件下，参考中心源平均表面电势为孤立球的0.9567073914；冻结域最大电势变化10.95406466%，出现在 source_low（间隙内轴向位置比例0.1）。据原10%规划阈值，后续源需求应显式保留导体与源位置。此结果不测量实验净电荷，也不建立电荷形成、持续时间或质子加速机制。仅中心参考的变化为4.32926%，不能把最大变化说成中心源结果。
+
+## 冻结定义及输入
+
+原阈值见 electrode_direction.json 的 controls、discrimination_test、discrimination_cycle，注册早于上述回执：几何电势变化10%；参考及最敏感几何的128/256面板需求电荷相对差≤1%；独立接地平面像电荷控制误差≤1%。阈值用于规划出口，不是严格物理误差界。半径R=105 μm是条件源选择；论文的约210 μm是虚源推断尺寸，两者不具有已验证等价性。
+
+边界元输入：毫米为长度单位；两接地等势、零厚度环形锥面，间隙2.5 mm、孔半径0.5 mm、外半径5 mm、半锥角30°；无背面、驱动电压、等离子体屏蔽和回流动力学。源是球对称指定正电荷。球外场等同中心点源，诱导势在整个源球内调和。冻结比较另含有孔/无孔平面、2.1/2.8 mm间隙、轴向位置比例0.1/0.9、外半径2.5/10 mm；这些变体不全是实测几何。
+
+## 回执与数值
+
+|回执|实际工作|结果与限度|
+|---|---|---|
+|exp_f746809d1673b2a05684a66d|原静电求解，22.9334秒|成功产生electrode_budget.json；原观测绑定失败是大JSON须先紧凑分析，非求解失败。由下一回执读取，不重跑。|
+|exp_9ebf568561c8dfee8d11e8ed|紧凑JSON与PNG分析，1.21049秒|max_geometry_shift=0.10954064658；mesh_relative=4.77341772e-5；reference_voltage_ratio=0.95670739143；reference_charge_nc=40.29792679；sensitive_charge_nc=43.29599579。|
+|exp_01bb0dc382f479be95871b57|独立像电荷控制，9.71454秒|接地平面由有限圆盘逼近；control_relative=3.55340484e-4；control_mesh_relative=0.00101998056，均小于1%。共享核函数，非完全独立求解器。|
+|exp_b19e612157d02d94dbfc2ee8|零源、反号与均值控制，1.56241秒|零源最大诱导电荷0；反号相对差0；mean_value_relative_voltage=6.09242577e-18。此控制不同执行回执，但复用边界元算子。|
+
+孤立球表面3.3 MV需要38.55332442 nC。薄锥条件下线性缩放至参考40.2979 nC、最敏感43.2960 nC，仅是需求。3.3 MV来自目标能量的条件静电换算，不是电压测量或拟合成功。有限几何诱导能按固定源与导体响应计算，不能填入旧PIC动态账本。
+
+## 三类误差必须分开
+
+1. mesh_relative 是参考及最敏感配置的需求电荷在128和256面板之间的最大相对变化，4.7734e-5。小变化只表示这两档网格相近，不能证明所有几何或动力学收敛。
+2. 非配点残差在各面板1/4和3/4位置计算 (V_ind+V_source)/V_source。冻结域最大RMS为4.33748359e-4，最大点值为0.00616755252；它检查导体面离开配点后的等势偏差，非源球电势误差的严格上界。配点线性代数残差也不等同此项。自面板自适应积分警告保留，不能以网格差或像电荷控制掩盖。
+3. mean_value_relative_voltage 定义为 |R(<V_ind>_sphere−V_ind(center))|/|1+R V_ind(center)|，其中R与坐标同用mm，球面均值由80点Gauss–Legendre极角积分、面板核由64点积分计算；自势归一化为1。6.09e-18检验同一诱导势表示的调和均值性质及积分一致性，不检验边界解真实精度、非线性屏蔽、场形成或动态能量守恒。center_quadrature_relative_voltage=3.63071014e-7另比较面板中心点近似与面板积分；对应panel_integrated参考电势比0.95670773878。
+
+## 科学出口与后继
+
+原10%/1%数值规则给出保留有限导体及源位置的规划依据。最敏感值超过10%约0.954个百分点；现有残差不是严格全解误差界，因此独立审查可进一步限制阈值结论的可信度。中心源假设与最大域变化的命题措辞区别保留，不宣称证伪中心源弱敏感性。
+
+有限静电计算完全不解除动态阻断：旧12ps径向/轴向配对响应−0.002699275706 J，而完整残差绝对值之和1.498115088 J，原20%门限0.000539855141 J。不可扣纯场残差，也不可把调和均值小误差当作动态资格。下一决策在NEXT_DISCRIMINATOR.md比较补充电荷/定向流、具体缺陷修复和新实验来源；没有新增可辨识能力就不重跑旧柱配对。
+
+![有限电极几何、源面电势及独立像电荷控制；探索静电快照，无时间演化](electrode_comparison.png)
+
+关键源文件：electrode_bem.py、electrode_linearity_control.py、analyze_electrode.py、closeout_electrode.py、electrode_direction.json、EXPERIMENT_INPUT_MAP.md；源数据：electrode_closeout_inputs/。回执清单保存于experiments/对应ID.json。独立方法审查与科学批准保持分开。
+
+
+FILE EXPERIMENT_INPUT_MAP.md
+# 实验约束到计算输入的映射
+
+适用文献：Klir等，Phys. Rev. Lett. 136,145101(2026)，DOI 10.1103/qdgp-tydj。原PDF、文本及Crossref信息的SHA256见INPUT_SOURCES.json。本文行号针对klir2026.txt；PDF页码145101-1至7。下列推断不是新增实验测量。
+
+|输入或观测|原文位置|实验约束及证据类型|旧计算使用值或缺口|下一检验决定|
+|---|---|---|---|---|
+|锥电极和轴孔|145101-2，Experimental setup；文本88–100|装置描述：锥角60°，轴孔直径1 mm；A-K间隙1.5–3.3 mm|PIC 1×1×2.5 mm笛卡尔盒，无实体锥；轴向周期模型无电极损失|几何不能由周期端面替代。有限导体代理采用半角30°并显式说明解释；电极外半径未知，须敏感性控制。|
+|可重复高能状态|145101-2，139–144|CH2直径≤40μm；MAIZE 2.1–2.8 mm、XP 2.0–2.5 mm；最高3.3 MeV对应30μm纤维|参考间隙2.5 mm可与两装置范围相交；不能以调节局域状态拟合3.3 MeV|固定参考2.5 mm；2.1、2.8 mm只可作为未拟合条件或声明几何变化，不冒充独立实验验证。|
+|电流|145101-3至4；图3和质子飞行时间段|图3硬X射线时约250 kA；发射时电流由时序推断，非局部电流剖面测量|260 kA高斯电流，a=150μm；轨道300 kA、a=30μm为论文讨论假设|保留总电流来源；局域载流半径、径向分量及回流路径未测。|
+|相对极性|145101-4 Discussion；402–430|传统正离子向阴极；原文讨论常规电流及径向电流中断|静态轨道sign=+为I与Ez同向，sign=−为反向；28条径向见证只在反向子集|没有瞬态反向局域Ez的测量；该见证不能直接反驳实验条件下传统机制。|
+|返回电流|145101-2图1、文本107–108；145101-5 Radiography|存在return-current posts；个别post替换为待诊断爆炸丝|PIC无回流杆/电极/驱动回路；给定B采用无限柱外1/r|回流几何、阻抗、分配及时序不足以唯一重建；孤立柱释放初始磁能不等于实验中断。|
+|局域密度、温度、电离态|全文setup/results未给加速瞬间ne、Te及CH2局域质量分数|未知，发光成像不足以确定局域电子库存及电荷亏损|ne=1e24 m−3、Te=100 eV、Ti=10 eV，H+、C6+、中性高斯柱为条件初态|不能当测量。Debye≈0.0743μm、skin≈5.31μm与31.25μm网格之差仍阻断场精度判断。|
+|原始线质量|145101-4；388–391|30μm CH2纤维7μg/cm=7e−7 kg/m，原始库存|旧高斯柱≈2.1e−10 kg/m，只约原始线质量3e−4|须说明发射区保留质量、碎裂及电极等离子体贡献，不能当全纤维复现。|
+|局域轴向电势|145101-4；366–384|3 MeV离子能量对应约3 MV加速电压，是推断；V≈−L dI/dt≈3MV为候选解释；远端B-dot有1.5GHz频谱|静态轨道直接指定3MV及剖面；没有实验局域Ez(z,r,t)或反向电势|约3MV不是独立测得的局域边界电压，不能用它作为待解释能谱的独立输入证明机制。|
+|外部供能|同上；2018引用Klir等NJP20,053064第4节，literature/4653...txt 323–460|电感储能释放及间隙二极管假说；2018是不同GIT-12装置、氘等离子体和30MV，不能迁移为2026局部电路测量|旧PIC初始场能约21.22J，外加100keV/电子冲量约0.06481J；完整残差未闭合|仅按实际初态与外部冲量记账；缺L、回路电压及供能时序时保留条件域。|
+|源空间/时间|145101-3，deflectometry与TOF段|高能虚源约210μm直径、270μm高、脉宽<1ns，为诊断推断|R=105μm球、a=150μm高斯半径以及12ps覆盖分别为选择的参考域，不是同等源诊断|比较必须使用探测器接受度、虚源重建和发射持续时间，不能以初始几何或首边界时间代替。|
+
+## 当前比较选择与适用范围
+
+本映射承接review_d04c77dd7df797146564429d及已revise的03e752a12c2440dab83c037521612c98：保留显式电功、完整能量预算和匹配物理窗；不重复旧dt或边界资格，不自动降为1D。preserved_initial_energy_audit的原阈值1e−6J已由exp_39f094ed60ba585efc0646ce的2.77556e−17J达到。exp_8ba5065bcd75e21c1de97901逐物种t=0核对差3.46945e−17J；未找到初始能漏记。原始t=0 reduced首行为脉冲前，2fs行不能替代t=0。完整系统残差保持。API拒绝同方向步骤完结绑定后，以inconclusive关闭分配，不能把规划状态当科学接受。
+
+三个可行路线的比较：
+
+1. 有限间隙加载PIC：与原目标最接近，但在旧网格上更换电极不能解决电子尺度和完整残差；局部电路/库存未知。短启动不足以回答场生成。仍保留为后续直接检验，不能认定物理不可行。
+2. 具体缺陷修复：初始能和末态原生/reduced能已经核对，尚未定位能解释完整加载残差的具体缺陷；当前无依据盲改后端。
+3. 有限电极静电源需求：用已报告几何检验此前孤立球Q需求的适用性，可能改变下一步是优先约束源电荷还是边界/位置。采用轴对称导体边界元及独立接地平面像电荷控制。它是冻结正电荷分布的条件静电快照，不模拟中断、电子补充、粒子电功或实验复现；无可归因的动态增能，不新增机制资格。
+
+选择3作为有界源比较，计入原3000秒桥接累计分配。两电极等势接地是只计算诱导势修正的条件，不代表实验两端电压相等；真实驱动场须单独叠加并被测量。源净电荷38.5533nC由孤立R=105μm、表面3.3MV需求指定，不是实验测量。球形源、电极半角解释、外径和源位置全部显式敏感性控制。若变化超过10%且数值误差≤1%，优先保留有限几何预算；若低于10%，仅支持所测静电域的局部近似；误差超标保留未识别，不重开旧PIC。
+
+
+FILE audit_transport_batch.py
+import subprocess,json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+cases={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+a={}
+for c,e in cases.items():
+ subprocess.run(['python','audit_transport_cases.py','--case',c,'--experiment',e,'--status','exploration; failed artifact declaration' if c=='radial' else 'exploration'],check=True)
+ a[c]=json.loads(Path('transport_'+c+'_audit.json').read_text())
+r=a['radial'];z=a['axial'];delta=r['hydrogen_gain_j']-z['hydrogen_gain_j'];res=abs(r['closure_j'])+abs(z['closure_j']);s={c:json.loads((Path('transport_audit_inputs')/c/'transport_source_record.json').read_text()) for c in cases}
+source_rel=abs(s['radial']['external_energy_j']-s['axial']['external_energy_j'])/abs(s['radial']['external_energy_j'])
+out={'source_experiments':cases,'cases':a,'radial_minus_axial_h_gain_j':delta,'paired_abs_residual_sum_j':res,'paired_residual_over_response':res/abs(delta),'required_max_residual_j':.2*abs(delta),'energy_matching_relative':source_rel,'same_selected_position_weight':s['radial']['selected_position_weight_sha256']==s['axial']['selected_position_weight_sha256'],'same_selected_population':s['radial']['selected_macro_n']==s['axial']['selected_macro_n'],'supplied_per_selected_electron_ev':{c:s[c]['external_energy_j']/s[c]['selected_electron_number']/1.602176634e-19 for c in ['radial','axial']},'source_energy_gate':source_rel<1e-10,'work_l1_gate':max(r['work_weighted_l1_relative'],z['work_weighted_l1_relative'])<.05,'residual_gate':res<.2*abs(delta),'spatial_gate':'not executed; unchanged periodic comparison is unidentified before refinement','original_residuals_preserved':True,'vacuum_subtraction':False,'surface_charge_flux_recoverable':False,'synchronized_Maxwell_source_balance_recoverable':False,'conclusion':'Conditional transport response remains unidentified. Native final quadrature agreement does not repair the complete residual. No experimental mechanism credit.'}
+Path('transport_pair_audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+fig,ax=plt.subplots(1,3,figsize=(12,4),constrained_layout=True)
+for c,e in cases.items():
+ h=json.loads((Path('transport_audit_inputs')/c/'transport_history.json').read_text());ax[0].plot([x['time_s']*1e12 for x in h],[x['sphere_net_charge_nc'] for x in h],label=c)
+ax[0].set(xlabel='t (ps)',ylabel='Net sphere charge (nC)',title='R=105 um, center z=1250 um');ax[0].legend()
+ax[1].bar(cases.keys(),[a[c]['hydrogen_gain_j'] for c in cases]);ax[1].set(ylabel='Hydrogen gain (J)',title='Total H kinetic increase plus losses')
+ax[2].bar(['radial |R|','axial |R|','|H difference|','0.2|difference|'],[abs(r['closure_j']),abs(z['closure_j']),abs(delta),.2*abs(delta)]);ax[2].set(yscale='log',ylabel='Energy (J)',title='Frozen attribution gate fails');ax[2].tick_params(axis='x',rotation=30)
+fig.suptitle('12 ps conditional periodic CH2 | exploration\nBaseline exp_3ef75f42; radial exp_3aea2456 (artifact failure); axial exp_089311f8')
+fig.savefig('transport_comparison.png',dpi=140)
+
+
+FILE closeout_electrode.py
+import json
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+p=Path('electrode_closeout_inputs')
+b=json.loads((p/'electrode_budget.json').read_text());c=json.loads((p/'electrode_control.json').read_text());l=json.loads((p/'electrode_linearity.json').read_text())
+# Compact archive of actual computed scalar fields, no solver calls.
+def compact(x):
+ if isinstance(x,dict):return {k:compact(v) for k,v in x.items() if not isinstance(v,list) or len(v)<30}
+ if isinstance(x,list):return [compact(v) for v in x]
+ return x
+s={'budget':compact(b),'control':compact(c),'linearity':l,'parents':['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57','exp_b19e612157d02d94dbfc2ee8'],'qualification':'探索性静电条件预算；无时间演化或机制归因。'}
+Path('electrode_closeout.json').write_text(json.dumps(s,ensure_ascii=False,indent=2,allow_nan=False))
+r=b['reference'];fig,ax=plt.subplots(1,2,figsize=(9,3.5))
+ax[0].plot(r['surface_theta_deg'],r['surface_voltage_ratio']);ax[0].axhline(r['voltage_ratio'],ls='--',color='black');ax[0].set(xlabel='Source polar angle (degree)',ylabel='V(surface)/V(isolated)',title='R=105 um, centered; static snapshot')
+ax[1].bar(['Geometry shift','Mesh Q difference','Image error','Reference boundary max'],[b['max_geometry_shift'],b['mesh_relative'],c['control_relative'],r['boundary_relative_max']]);ax[1].axhline(.1,ls='--',color='red',label='Geometry threshold 10%');ax[1].axhline(.01,ls=':',color='black',label='Mesh/image threshold 1%');ax[1].set_yscale('log');ax[1].set_ylabel('Dimensionless');ax[1].tick_params(axis='x',rotation=25);ax[1].legend(fontsize=7)
+fig.suptitle('Exploration: exp_f746809 / exp_01bb0dc; grounded thin conical sheets',fontsize=9);fig.tight_layout();fig.savefig('electrode_closeout.png',dpi=140);plt.close(fig)
+print(json.dumps({'keys':list(b),'control_keys':list(c),'max_geometry_shift':b['max_geometry_shift'],'mesh_relative':b['mesh_relative'],'control_relative':c['control_relative']}))
+
+initial_audit_v2_plan.json
+audit_cycle_closed.json
+audit_start_status.json
+transport_pair_audit.json
+after_audit_tool_error_status.json
+sampling_audit.json
+transport_baseline_audit.json
+initial_audit_proposed.json
+transport_axial_audit.json
+transport_radial_audit.json
+initial_audit_direction.json
+initial_audit_selected.json
+loaded_ledger_audit.json
+audit_batch_receipt.json
+resume_after_initial_audit.json
+parent files ['RESULTS_INDEX.md', 'STUDY_LEDGER.md', 'VISUALIZATIONS.md']
+
+Full console and rotated archives: tool_logs/80a8f7db57fc40ac9d6a796c582bbdfd/

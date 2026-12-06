@@ -1,0 +1,20 @@
+{
+  "id": "note_43e4f2cafdc24eaa55f64473",
+  "created_at": 1796480385.438375,
+  "authority": "worker_note",
+  "statement": "承接revise 8b16585b46904fa4994da1bca729d90e；在recovered_data_audit原2400秒累计周期内核查60402971 sheet3362 I12/I16原始OOXML共享公式anchor/ref/si，用openpyxl展开式与F:H缓存独立求和对比；保留exp_d7c71b5f41d373c7d6c308eb的两个表示mismatch及原失败回执。复用已核实来源完成同炮时序和探测器映射逐项阻断；若无共同时间/局域Ez映射或外输运/探测响应，结束资料周期为blocked，不重跑PIC或轨迹。更新RESULTS.md及PNG后交独立评估。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_d7c71b5f41d373c7d6c308eb",
+    "exp_14db772b885bb52da18d2316"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 300.0,
+  "evidence_bindings": {
+    "exp_d7c71b5f41d373c7d6c308eb": "bc3d42afc76cae4553008a587660c6ee34851ae7ca7df41db43c146dab24e9c4",
+    "exp_14db772b885bb52da18d2316": "29d0c4b3a646540e026e0f04e7054f0bd4e8d71e532880f6ae256c7c881b3303"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "at": 1796485370.3500357,
+  "previous_failed_request": "report_5e6b4f8b9fb561d9e3d2c079",
+  "previous_error": "The research tree changed during goal synthesis",
+  "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "report_bytes_unchanged": true,
+  "new_request": "report_08dc34124dd893f376d1c2d3",
+  "new_status": "queued",
+  "scope": "Native fresh-snapshot review retry only; no existing verdict or evidence stage changed."
+}

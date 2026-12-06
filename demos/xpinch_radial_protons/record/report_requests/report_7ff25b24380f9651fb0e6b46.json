@@ -1,0 +1,23 @@
+{
+  "id": "report_7ff25b24380f9651fb0e6b46",
+  "status": "resolved",
+  "created_at": 1796478535.37836,
+  "reason": "\u6309director_9806d917c54fd1c1806acd54\u4e0erevise\u610f\u89c176912abeb801470683851a03b6d2e6dd\u63d0\u4ea4\u72ec\u7acb\u8303\u56f4\u8bc4\u4f30\u3002\u6838\u67e518/24\u95ed\u5408\u914d\u7f6e\u300132\u884c\u9010\u914d\u7f6e\u63a7\u5236\u3001pilot\u8ba1\u6570\u3001case229\u5b54\u4e8b\u4ef6\u53ca\u4e09\u5f20\u65e2\u5b58\u6570\u636ePNG\u7684\u5355\u4f4d\u65f6\u95f4\u6765\u6e90\uff1b\u4ec5\u6838\u5b9a\u7ed9\u5b9a\u9759\u6001\u573a\u6761\u4ef6\u8f93\u8fd0\u53ca\u9650\u5236\uff0c\u4e0d\u8bc6\u522b\u5b9e\u9a8c\u573a\u6e90\u3001\u4e0d\u63d0\u5347\u63a2\u7d22\u8bc1\u636e\u3001\u4e0d\u63a5\u53d7root\u3002\u5b8c\u6574\u6e90\u6570\u636e\u4e0d\u53ef\u53d8\u5f15\u7528\u53ca\u5b9e\u9645\u8bbf\u95ee403\u8bb0\u5f55\u5df2\u94fe\u63a5\u3002",
+  "target": "return_transport",
+  "report": "report_reviews/7ff25b24380f9651fb0e6b469af76bf762292f6c3c679b5b542ade6b7cc0215d/RESULTS.md",
+  "source_report": "research/RETURN_SCOPE_REPORT.md",
+  "packet": "report_reviews/7ff25b24380f9651fb0e6b469af76bf762292f6c3c679b5b542ade6b7cc0215d/packet.json",
+  "report_sha256": "eb7fc9ea86e559c0355304ea67b0df33992dcf02d6a35a01a43f4991576047e9",
+  "packet_sha256": "6db9e58125887554c2df271865b9eff01ae0d3523b49aac6542049130db61d19",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "assessment": {
+    "decision": "accepted",
+    "summary": "Accepted only as a bounded report for return_transport. SHA256-verified report, source code, execution receipts and numerical records agree: 32 configurations include 24 closed-field configurations; cases 1, 2 and 9 each retain six classified escapes, giving 18 conditional survivors. Their energies are approximately 2.99596\u20132.99963 MeV and angles 65.385\u201391.086 degrees. Case 229 exits through the upper aperture in all six closed-field configurations and is correctly distinguished from conductor impact. The pilot count of one is kept separate. Independent Boris calculations at three timesteps and DOP853 step halving preserve first-event and survival classifications across all 32 configurations; reported numerical differences are small relative to classification margins.\n\nThe report appropriately limits these results to selected initial conditions, prescribed static fields and proxy loss boundaries. Fields are evaluated analytically, so these checks do not establish convergence of a discretized electromagnetic field solver. They also do not establish experimental field generation, conductor-consistent electric fields, plasma or circuit feedback, detector acceptance, survival probabilities or continuous-domain exclusion. Endpoint and work-consistency residuals correctly remain distinct from system energy closure and the PIC attribution threshold. Postprocessing is documented as completed exploration, and later provenance annotations do not create retrospective commitments. Plotting code and numerical provenance were inspected; PNG and NPZ hashes were verified, but their binary contents were not independently rendered or decoded. These limitations do not block acceptance of the stated report. Acceptance leaves evidence stages unchanged, approves no scientific claim and cannot answer the original root goal.",
+    "issues": [],
+    "knowledge_assessments": [],
+    "goal_assessment": null
+  },
+  "resolved_at": 1796478651.35952
+}

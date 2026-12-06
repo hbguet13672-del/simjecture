@@ -67,7 +67,7 @@ def materialize_original(request, *, resume=False):
                 request=request.model_dump(
                     mode="json",
                     exclude={"workflow_version", "scientific_taste", "free_exploration",
-                             "global_goal_review"},
+                             "global_goal_review", "workflow_policy", "exploration_structure"},
                 ),
                 resume=resume,
             )

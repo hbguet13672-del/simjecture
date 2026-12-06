@@ -1,0 +1,284 @@
+<class 'list'>
+{
+  "allocation_reactivation": null,
+  "belief_prior_samples": [],
+  "bridge_test": "后继自洽有限CH2必须满足此能量条件且记录径向轴向功和真实接受度。",
+  "bridge_to": "xpinch_em",
+  "claim_id": null,
+  "contribution_kind": "constraint",
+  "controls": [
+    "独立erf积分与gained核对",
+    "逐条能量10eV+Wz核对",
+    "3.15MeV已为膜前需求，不重复计同一膜损"
+  ],
+  "decision_relevance": 1.0,
+  "decision_target": "下一步优先额外供能约束还是几何输运。",
+  "discrimination_cycle": {
+    "cost_basis": "2800秒完整周期，沿用已开始成本，不重置2400秒来源周期，保留900秒报告。",
+    "exits": [
+      {
+        "action": "complete",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": null,
+            "metric": "max_extended_energy_mev",
+            "upper": 3.149999
+          }
+        ],
+        "next_action": "优先额外功或更高供能。",
+        "outcome": "shortfall",
+        "requires_steps": []
+      },
+      {
+        "action": "complete",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": 3.15,
+            "metric": "max_extended_energy_mev",
+            "upper": null
+          }
+        ],
+        "next_action": "优先实际接受度及场形成。",
+        "outcome": "possible",
+        "requires_steps": []
+      }
+    ],
+    "inconclusive_action": "适用域不明保留未知，不重启轨道/PIC。",
+    "omitted_phases": {},
+    "reserve_seconds": 300.0,
+    "scope": {
+      "new_orbits": false,
+      "rows": 32.0,
+      "shot": 3366.0,
+      "threshold_mev": 3.15
+    },
+    "steps": [
+      {
+        "depends_on": [],
+        "id": "prepare",
+        "independent": false,
+        "phase": "preparation",
+        "purpose": "宏观分解及来源",
+        "seconds": 500.0
+      },
+      {
+        "depends_on": [],
+        "id": "execute",
+        "independent": false,
+        "phase": "execution",
+        "purpose": "必要条件计算",
+        "seconds": 200.0
+      },
+      {
+        "depends_on": [],
+        "id": "control",
+        "independent": true,
+        "phase": "control",
+        "purpose": "独立积分与账本",
+        "seconds": 600.0
+      },
+      {
+        "depends_on": [],
+        "id": "analysis",
+        "independent": false,
+        "phase": "analysis",
+        "purpose": "图件及解释",
+        "seconds": 500.0
+      },
+      {
+        "depends_on": [],
+        "id": "review",
+        "independent": false,
+        "phase": "review",
+        "purpose": "独立评审",
+        "seconds": 700.0
+      }
+    ],
+    "target": "diagnostic_energy"
+  },
+  "discrimination_test": {
+    "opposite_decisions": "低于则优先额外供能；达到则优先实际接受度及场形成。",
+    "parameter": "合格首逃逸Kexit加原高斯尾场剩余净正功上界的最大值",
+    "threshold": "3.15MeV，限指定诊断，误差未给。"
+  },
+  "distinctness": "承接已revise建议b00c59217270491d8053e23876aa9967和Director指出的可独立检验必要条件，不重启来源周期。",
+  "estimated_seconds": 2800.0,
+  "evidence_context": null,
+  "evidence_refs": [],
+  "goal_link": "为原xpinch_em探测高能群体提供必要供能边界。",
+  "guidance_refs": [],
+  "hypothesis_ids": [
+    "h_energy_shortfall",
+    "h_energy_possible"
+  ],
+  "id": "cr39_energy_necessity",
+  "issue_id": null,
+  "jump_forecast": null,
+  "kind": "direction",
+  "measurement_definitions": {
+    "max_extended_energy_mev": {
+      "conditions": {},
+      "definition": "合格轨道加原高斯尾场净功上界的最大能量。",
+      "uncertainty": null,
+      "unit": "MeV"
+    },
+    "min_shortfall_mev": {
+      "conditions": {},
+      "definition": "合格轨道max(0,3.15-Kexit)的最小值。",
+      "uncertainty": null,
+      "unit": "MeV"
+    }
+  },
+  "mechanism": "磁力不做功。论文145101-3指定10um Al及109um HD-V2对应膜前能量需求3.15MeV；与5mm出口能量和原高斯Ez尾场的净功上界比较。",
+  "metrics": {
+    "max_extended_energy_mev": [
+      "energy_necessity.json",
+      "max_extended_energy_mev"
+    ],
+    "min_shortfall_mev": [
+      "energy_necessity.json",
+      "min_shortfall_mev"
+    ]
+  },
+  "model_features": [],
+  "observable": "Kexit、Wz、最小所需出口后额外净正功和原场剩余功上界，MeV。",
+  "outcomes": {
+    "possible": {
+      "decision": "保留必要能量兼容，优先接受度及场形成约束。",
+      "knowledge_value": 0.6,
+      "prediction": "至少一条合格见证能量上界达到3.15MeV。",
+      "probability": 0.2
+    },
+    "shortfall": {
+      "decision": "优先约束额外正电功或更高轴向供能。",
+      "knowledge_value": 0.7,
+      "prediction": "所有合格见证能量上界低于3.15MeV。",
+      "probability": 0.8
+    }
+  },
+  "parent": "macro:diagnostic_energy",
+  "pilot_for": null,
+  "plan": null,
+  "predictions": [],
+  "proposed_at": 1796481387.0972006,
+  "question": "既存3MV条件见证在原场剩余功上界内是否足够3.15MeV？",
+  "reduction": null,
+  "repair_candidate": null,
+  "repair_case": null,
+  "replication_of": null,
+  "replication_rationale": null,
+  "resolution": null,
+  "scope_refs": [
+    "goal"
+  ],
+  "scope_relation": "within_goal",
+  "status": "open",
+  "subproblem": "diagnostic_energy",
+  "test": "只重分析32条已保存有限回流记录，不新增轨道。用高斯累积分布求Ez延拓到任意z时的剩余净正功上界。首事件为损失则不能转作可探测轨道。",
+  "title": "3366炮特定CR-39信号的必要供能检验",
+  "basis_refs": [
+    "exp_f4f5ee67554740b0487d6171",
+    "exp_71179d2d3d826c2ca844fa78",
+    "exp_d7c71b5f41d373c7d6c308eb",
+    "exp_990cdf121174b3599543b59e"
+  ],
+  "review_refs": [],
+  "observations": [],
+  "reviews": [],
+  "current_experiments": [],
+  "priority": null,
+  "research_parent": "root"
+}
+ranking [{"direction": "retained_orbit_timing", "expected_value": 0.45999999999999996, "marginal_value": null, "potential_value": 0.45999999999999996, "detectability_status": "unknown", "marginal_value_bounds": [0.0, 0.45999999999999996], "overlap_with_tested": 0.02040816326530612, "decision_relevance": 1.0, "detectability_ratio": null, "estimated_seconds": 1800.0, "jump_eligible": false, "jump_value": 0, "cost_basis": "direction_receipts", "empirical_cost": null, "cost_basis_error": null, "pilot_needed": false, "fits": true, "value_per_second": null, "eligible": false, "reason": "terminal receipt available; reflect before designing a new test", "mcts_path": ["root", "problem:axial_reachability", "direction:axial_cold_start", "direction:retained_orbit_timing"], "mcts_visits": 2, "mcts_mean_value": 0.0, "mcts_uct": [1.7904933812181425, 1.1347027495988895, 1.7941225779941015], "reward_policy": "scientific_value", "breadth_preferred": false, "goal_probe_preferred": false, "goal_execution_stage": "proxy", "allocation_priority": 0, "discrimination_cycle": {"direction": "retained_orbit_timing", "target": "axial_reachability", "family": "101e5387438b13c1bd4e10dc3f5dead929ccf79c78e00ea4707e465b2aa804c2", "scope": {"gap_mm": 2.5, "kind": "retained_prescribed_field_timing", "no_solver_rerun": true, "voltage_mv": 3.0}, "completed_steps": ["control", "interpret", "prepare", "timing"], "remaining_seconds": 700.0, "matched_outcomes": ["separated"], "status": "awaiting_controls", "at": 1796462615.9198616, "action": null, "evidence_refs": [], "next_action": "关闭代理并报告具体缺数据，不作物理证伪。", "authority": "receipt-bound planning decision; never scientific acceptance"}, "cycle_reservation_seconds": 1800.0}, {"direction": "retained_return_diagnostics", "expected_value": 0.52, "marginal_value": null, "potential_value": 0.52, "detectability_status": "unknown", "marginal_value_bounds": [0.0, 0.52], "overlap_with_tested": 0.06420927467300833, "decision_relevance": 1.0, "detectability_ratio": null, "estimated_seconds": 1800.0, "jump_eligible": false, "jump_value": 0, "cost_basis": "direction_receipts", "empirical_cost": null, "cost_basis_error": null, "pilot_needed": false, "fits": true, "value_per_second": null, "eligible": false, "reason": "terminal receipt available; reflect before designing a new test", "mcts_path": ["root", "problem:orbit_bounds", "problem:return_transport", "direction:retained_return_diagnostics"], "mcts_visits": 1, "mcts_mean_value": 0.0, "mcts_uct": [1.3651105267779595, 1.2102959906117234, 2.677132398091701], "reward_policy": "scientific_value", "breadth_preferred": false, "goal_probe_preferred": false, "goal_execution_stage": "proxy", "allocation_priority": 0, "discrimination_cycle": {"direction": "retained_return_diagnostics", "target": "return_transport", "family": "8268e89917d5b56f4bf9c7a573cf5765afaa16cc686918314cfe3bfb31402909", "scope": {"kind": "retained_data_diagnostics", "no_solver_rerun": true, "rows": 32.0}, "completed_steps": [], "remaining_seconds": 1800.0, "matched_outcomes": ["consistent"], "status": "awaiting_controls", "at": 1796477367.9443338, "action": null, "evidence_refs": [], "next_action": "缺失历史明示，不补跑求解器。", "authority": "receipt-bound planning decision; never scientific acceptance"}, "cycle_reservation_seconds": 700.0}, {"direction": "cr39_energy_necessity", "expected_value": 0.6799999999999999, "marginal_value": null, "potential_value": 0.6799999999999999, "detectability_status": "unknown", "marginal_value_bounds": [0.0, 0.6799999999999999], "overlap_with_tested": 0.017467248908296942, "decision_relevance": 1.0, "detectability_ratio": null, "estimated_seconds": 2800.0, "jump_eligible": false, "jump_value": 0, "cost_basis": "unmeasured_forecast", "empirical_cost": null, "cost_basis_error": null, "pilot_needed": false, "fits": false, "value_per_second": null, "eligible": false, "reason": "Complete discrimination cycle and existing reservations exceed budget", "mcts_path": ["root", "problem:selfconsistent", "problem:experi
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()

@@ -1,0 +1,72 @@
+{
+  "id": "exp_8bdcc42b38e0eec400df36b5",
+  "created_at": 1796452316.4521558,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "compare_4ps.py",
+  "inputs": {
+    "compare_4ps.py": "d930b56e422761dad69e263f0df2aad7ac89b1ef066316ec78052015cbdaece3",
+    "pair_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+    "pair_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+    "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/diagnostic_result.json": "06247e818295ea0567ec3ebce0a228d2472e38e250bced1ef296b25081479d2a",
+    "pair_inputs/exp_9ffac3ed223fd178b6dbf36d/particle_work.json": "d8fe186f9f62a7aa53f339f9f24b57b6055bccb39d98e2006d3cddfd3e5416d1"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "21b3716e5d4492f65859ffe6820a9e9b628e37c4c3438430e4ec33c05a3d01bd",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_2784c487ef777d727374c50c",
+  "measured_wall_seconds": 0.25472437700955197,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "pair_4ps.json": {
+      "sha256": "d512f21c2e6d39364a096f77f62ec8209d9883e95cda98656ef656c6ae2b20b6",
+      "reported_values": {
+        "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+        "cases.exp_f402cacde1e9e0b97439e4c2.initial_total_j": 21.274263177344253,
+        "cases.exp_f402cacde1e9e0b97439e4c2.final_total_j": 8.590543274779419,
+        "cases.exp_f402cacde1e9e0b97439e4c2.absorbed_energy_j": 0.5955976759949365,
+        "cases.exp_f402cacde1e9e0b97439e4c2.poynting_out_j": 11.745834933625632,
+        "cases.exp_f402cacde1e9e0b97439e4c2.energy_closure_error_j": -0.3422872929442633,
+        "cases.exp_f402cacde1e9e0b97439e4c2.energy_relative_residual": -0.016089266645379175,
+        "cases.exp_f402cacde1e9e0b97439e4c2.work_relative_l1_error": 0.002466958931305915,
+        "cases.exp_f402cacde1e9e0b97439e4c2.work_max_abs_error_mev": 0.0015069657213894138,
+        "cases.exp_f402cacde1e9e0b97439e4c2.actual_end_ns": 0.0040000000000002004,
+        "cases.exp_f402cacde1e9e0b97439e4c2.actual_steps": 2000,
+        "cases.exp_f402cacde1e9e0b97439e4c2.stepping_seconds": 80.37445502495393
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "window_budget.json": {
+      "sha256": "abebfbff36f4c5fd13e0b2e17b866217b3ff88bb51d47dd20bb7e62ef1a01b85",
+      "reported_values": {
+        "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+        "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+        "baseline_steps": 2000,
+        "baseline_wall_seconds": 84.90278622496407,
+        "target_ns": 0.3,
+        "dt_fs": 2,
+        "target_steps": 150000,
+        "single_baseline_seconds": 6367.708966872306,
+        "pair_baseline_seconds": 12735.417933744611,
+        "steps_phases_seconds.preparation": 600,
+        "steps_phases_seconds.execution_pair": 12735.417933744611,
+        "steps_phases_seconds.control": 3000
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "229c65ef58c1a206271484035ab47a92c524f373f729ce25c7be8dba5820d080"
+}

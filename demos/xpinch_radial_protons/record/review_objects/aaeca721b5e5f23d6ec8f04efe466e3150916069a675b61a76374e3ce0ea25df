@@ -1,0 +1,103 @@
+{"role": "tool", "tool_call_id": "call_0fafeff36ee1471b87c0f32f708523ff"}
+CONTENT:
+Exit code: 0
+{"id": "exp_39f094ed60ba585efc0646ce", "status": "queued", "plan": "note_79c48af8dd530b00c78a020d", "parent_experiment": "exp_d33feb8440ac42eb81845feb"}
+37:deuterons can be explained by the fast increase of an impedance with a sub-nanoseconde-folding
+38:time. The high(>10 Ω) impedance is attributed to a space-charge limitedﬂow after the effective
+89:energy provided by the GIT-12 driving voltage. An advantage of higher energies is smaller inﬂuence of a given
+90:magnetic ﬁeld on ion trajectories. Another advantage is that multi-MeV deuterons can be analyzed by many
+95:deuterons is explained by the increase of the z-pinch impedance with a sub-nanoseconde-folding time. The high
+96:impedance and the generation of>GV m−1 electric ﬁelds could result from a breakdown of quasi-neutrality and
+111:of the plasma shell inside the anode–cathode region. A total linear mass of the deuterium gas-puff is about
+112:100 μgc m−1. Both the anode and cathode are formed by a stainless-steel(SS) mesh with a transparency of about
+116:The pinch forms between the anode and cathode wire meshes separated by∼25 mm. During implosion
+118:6.5×105 ms −1. Stagnation occurs at a 2.7 MA current. At stagnation, a constriction is formed near the anode
+126:measured by large samples of HD-V2 GafChromicﬁlms at about 10 cm below the cathode mesh. Figure3(b)
+131:Evidently, fast ions produced a radiograph of the cathode mesh.(Note: it is theﬁrst ion radiograph produced by
+133:marks in the cathode mesh enabled us to identify the radial position of the ion emission in each shot. Analyzing
+134:tens of shots, we found out that the ion emission center was in the center of the cathode within a 2 mm accuracy.
+142:an ion source or is it created by magneticﬁelds after ion acceleration?
+144:comprehensive ion diagnostics on GIT-12. If the circle is created by azimuthal magneticﬁelds which bend ions
+154:the hypothesis that the circle was produced by magneticﬁelds focusing ions from one divergent central point
+157:may differ from that observed in the plane of the cathode mesh. The difference between these two diameters,
+169:recorded by theﬁrst (c) and third (d) layer of a stack of HD-V2ﬁlms. Spatial scales correspond to the plane of the cathode mesh.
+172:cathode mesh.
+177:source above the cathode mesh and on the strength of magneticﬁelds. A simple case occurs if there is no
+178:magnetic ﬁeld along ion paths. However, it seems more likely that magneticﬁelds play some role.
+180:presence of magneticﬁelds. The non-monoenergetic annulus could be explained by time-variable magnetic
+181:ﬁelds and by collimated ion beams emitted from a circle(likely near the anode). As shown inﬁgure 4(b), off-axis
+182:ions can be focused towards on-axis pinholes for a speciﬁc combination of magneticﬁelds and ion energies. If
+183:the ion source has a broad energy spectrum and if the magnitude of the magneticﬁeld is changing(but the
+186:The role of magneticﬁelds is supported by the ion emission anisotropy observed with the pinhole camera
+189:radii, ion beam divergences and magneticﬁelds. The pinhole images were reconstructed with the product of
+190:magnetic ﬁeld and ion trajectory length ò ´» q ·BZBd l between 10 and 20 T cm. Further details on the
+194:magnetic ﬁeld during the ion acceleration might be decreasing and that the on-axis pinholes detect preferentially
+195:less deﬂected ions, i.e. provide the information about a relatively weak magneticﬁeld.
+196:The inﬂuence of magneticﬁelds on ion trajectories is more apparent in the radial lines observed by the beam
+198:beams which are deﬂected by azimuthal magneticﬁelds (see ﬁgure 6(a)). To provide a clear evidence of this
+203:of emitted ions but also to estimate the azimuthal magneticﬁeld Bθ along the ion trajectory. In other words, we
+204:can use, for theﬁrst time, z-pinch driven ion deﬂectometry to evaluate the magneticﬁeld near the z-pinch axis.
+207:correspond to the plane of the cathode mesh.(d) Deuteron energy distribution functions unfolded from the stack of RCFﬁlms (see
+214:In the non-relativistic case, if we neglect the effect of radial electricﬁelds and axial magneticﬁelds, the deuteron
+219:azimuthal magnetic ﬁeld is distributed in the z-pinch. The radial lines displayed inﬁgure 6(b) were near the end-
+223:detector and individual spots in the pinhole camera could be easily reproduced with the azimuthal magnetic
+224:ﬁeld ranging from 10 to>30 T cm (see ﬁgure 6(c)). These values demonstrate that the magneticﬁeld during the
+225:emission of the most energetic ions is highly time-variable. The variable magneticﬁeld partly justiﬁes the model
+230:method described in[19]: a small piece of a LiF sample is placed below the cathode mesh(see ﬁgures 7(a), (b)).
+260:ejection from the constriction. At this moment, the plasma column is faintly visible only near the cathode. There
+262:accelerated in this region with a dramatic change of plasma emission, i.e.in the gap formed near the anode.
+265:Because of the magneticﬁeld effects, the analysis of the pinhole images is not straightforward and will be
+267:method, we place a pyramid from four wires 1 cm above the cathode mesh(see ﬁgure 8). The main idea is not to
+268:change the dynamics in the region where the gap is formed. If the ions are accelerated in the gap near the anode,
+269:the ions can go through the Al wires and can record the pyramid in ion pinhole images below the cathode mesh.
+271:As shown inﬁgure 8(a), the soft x-ray emission above the cathode mesh was signiﬁcantly inﬂuenced by the Al
+272:wires, however, the plasma dynamics near the anode seemed to be similar as in the shots without an Al pyramid.
+273:In particular, the gap was formed near the anode after the implosion of a deuterium gas-puff onto the axis. The
+275:of the top of the pyramid, namely the aluminum wires crossed at 10 mm above the cathode mesh. This suggests
+278:Figure 7. (a) Photo and (b) ion pinhole image of the cathode mesh and the on-axis LiF sample in shot no.1840 with 2.1×1012
+295:variable magnetic ﬁeld deﬂecting collimated (10 mrad) microbeams. Finally, ions are accelerated in a gap
+309:ion emission could arise even from initially isotropic distribution because of the inﬂuence of azimuthal magnetic
+313:electron ﬂow. This is inconsistent with an intense ion beam collimated towards the cathode. A similar argument
+324:experiment requires the peak voltageV above 30 MV. This voltage isﬁfty times the GIT-12 open-circuit voltage
+326:a γ-ray pulse. (b) On-axis view of the cathode mesh with the pyramid from 370μm diameter Al wires.(c) Axial ion pinhole image with
+327:a 300 μm spatial resolution in shot no.1847 with 2.1×1012 neutrons. Spatial scales correspond to the plane of the cathode mesh.
+332:of 0.6 MV and, therefore, needs to be explained. The voltage is likely driven by the inductive energy stored
+334:sufﬁciently long period to accelerateﬁnite-inertia particles. The acceleration of deuterons by a 30 MV voltage
+340:very short (comparable with an electromagnetic transit time inside the chamber), it is difﬁcult to estimate the
+341:inductance L precisely. Therefore, we calculate the current drop and other conditions required for the
+366:a current diameterwFWHM=1 cm. A larger diameter(smaller inductance L) requires a shorter decay time and
+370:during the ion emission. However, the observed dip in dI/dt is not sufﬁciently huge to generate 30 MV voltages.
+383:electromagnetic pulse are displayed inﬁgure 9(b). Evidently, because of the decreasing magneticﬁeld, the
+392:the z-pinch. Therefore we have to ask: what is the primary cause of electricﬁelds and voltages in the z-pinch?
+393:From the point of view of an equivalent circuit, we have toﬁnd the source of the impedanceZ>10 Ω causing
+394:the current drop and the voltage generation according to =» - V ZI L I t dd 3 0 MV. From theﬂuid point
+405:anode.) However, to generate>3G Vm −1 ﬁelds at 3 MA, high implosion velocities or small diameters of a
+406:current-carrying column are needed. For instance, in the case of a<6×105 ms −1 velocity, a magneticﬁeld
+415:small diameters also occurs in the case of mechanisms based on the magnetic reconnection during the evolution
+417:require implosion. However, they need a fast change of a very complex topology of high magneticﬁelds to
+442:As shown above, there is a difﬁculty to justify>3G Vm −1 electric ﬁelds and >10 Ω impedances in plasma
+445:density, voltage, electron drift velocity and magneticﬁeld are increasing. Under these conditions, the breakdown
+448:and gap formation in pulsed power devices is not unusual. In fact, the transition from a low impedance plasma to
+449:a high impedance gap is the main principle of plasma-ﬁlled diodes [65–69]. In the following section, we will
+450:therefore consider the formation of a gap where an impedance is determined by space-charge limited bipolar
+451:ﬂow and/or by self-magnetic insulation.
+453:The impedance of a gap can be roughly estimated from the experimentally modiﬁed formula [70, 71] for
+456:where R is the (plasma) cathode radius, D is the anode–cathode gap, and g =+ eV m c1 e 2. For V=30 MV
+457:and R/D≈1 we obtain the total current of about 1.5 MA and the impedance of 20Ω. This impedance and the
+458:signiﬁcant current drop mean that 30 MV voltages can be generated by our z-pinch if the transition from a
+461:in plasma is used for power and voltage multiplication[72–74]. Several plasma-ﬁlled diode experiments, e.g.
+464:The gap formation explains not only the impedance needed for the generation of 30 MV voltages but also
+474:connected with the electronﬂow at the anode. Even though it is still not clear how the rings are created, the
+477:account temporal and spatial characteristics of our ion emission and the need for the high impedance, we
+486:use the following neutron-producing catcher. Below the cathode mesh, we place a 0.4 mm thick deuterated-
+507:(e.g. about magnetic ﬁelds during the ion emission) and to discuss various hypotheses of ion acceleration. In
+510:transition of MHD unstable plasmas to space-charge limited bipolarﬂow. In this case, the 30 MV voltage is
+511:driven by the inductive energy which is stored around the z-pinch and which is extracted during a sub-
+513:microsecond conduction time, nanosecond opening switch andﬁfty-fold voltage multiplication. The suggested
+514:mechanism could explain the time and space of ion acceleration, a high(>10 Ω) impedance, the generation of a
+515:30 MV voltage and the radial lines in the beam proﬁle detector. The connection of ion diodes with particle
+520:and the inﬂuence of magneticﬁelds. The origin of rings of a particular diameter has not been identiﬁed but will
+536:useful discussions regarding this paper and to ProfessorDA Hammer for the suggestion of an impedance
+537:determined by space-charge limited bipolarﬂow. This research has been supported by the Grant Agency of the
+
+Full console and rotated archives: tool_logs/fa0b44502233494988e7eee1fea997a7/

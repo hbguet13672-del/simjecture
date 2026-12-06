@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_eb5a1370922e41659c14c6c6c4eade5d", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "rg --files ../experiments/exp_3fe80e32115cf0f43708c27f", "timeout_seconds": 10}

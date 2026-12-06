@@ -13,7 +13,8 @@ from conjecture_solver.study_status import study_status
 
 def prepared(tmp_path):
     service = ResearchService.create(
-        tmp_path / "study", "The physical bound holds", wall_seconds=600
+        tmp_path / "study", "The physical bound holds", wall_seconds=600,
+        workflow_policy="reviewed",
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text("Conclude honestly when no useful affordable test remains.")

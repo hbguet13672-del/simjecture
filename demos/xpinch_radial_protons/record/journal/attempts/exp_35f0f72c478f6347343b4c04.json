@@ -1,0 +1,59 @@
+{
+  "id": "exp_35f0f72c478f6347343b4c04",
+  "created_at": 1796449309.7488987,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "evidence",
+  "source": "axial_cold_start.py",
+  "inputs": {
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "45f2696597c14da70d93cae1acb2814e5adb63a04a688458ccdf35b60b23de91",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_f7a914dd7b55b23a3a75220b",
+  "measured_wall_seconds": 24.390563110995572,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "axial_progress.json": {
+      "sha256": "7f0ae230051a048c7320a968944e2d282a035f523e0c8d450a3a68d4bd25f434",
+      "reported_values": {
+        "completed_cases": 281,
+        "wall_seconds": 21.085219700005837
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "axial_result.json": {
+      "sha256": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35",
+      "reported_values": {
+        "completed": true,
+        "cases": 320,
+        "parallel_mev_radial": 0,
+        "reverse_mev_radial": 28,
+        "work_error": 4.04209998805527e-12,
+        "potential_error": 1.4321136868981435e-11,
+        "wall_seconds": 23.937463378999382,
+        "review_ref": "a8af2751f4ec401cb7d6e8462ebeea7a"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "reported_values": {},
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "66fa8be13d5a7325e748a375217ddfc8efa47353d29c1a21825d7ab2c71b8029"
+}

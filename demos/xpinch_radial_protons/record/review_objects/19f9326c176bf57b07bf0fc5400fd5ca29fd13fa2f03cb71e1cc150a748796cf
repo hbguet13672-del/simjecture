@@ -1,0 +1,151 @@
+Exit code: 0
+erence from penumbra and current variation, not direct local-field chronometry [root:exp_4890ee4e3de87d759af9fff7; root:exp_0deb5e55e360859f26dae706; root:exp_d0834a2e69c4b768a907cf53; root:file:klir2026.txt].",
+          "The PIC attribution obstruction remains quantitative: radial-minus-axial hydrogen gain is -0.002699275706 J, while the sum of absolute complete residuals is 1.498115088 J, exceeding the frozen 0.000539855141 J threshold. Initial-energy reconciliation and native-field quadrature agreement do not repair this discrepancy. Equal electron energy injection also changes momentum and directed current, so it does not isolate charge-separation and beam mechanisms [root:exp_a4feb1b42ba4813520a733b3; root:exp_39f094ed60ba585efc0646ce; root:exp_8ba5065bcd75e21c1de97901; root:exp_3aea2456b564c149df5c7ccb; root:exp_089311f8237a6f601f390a9a].",
+          "The submitted PIC configurations still lack the experimental conductor, reservoir and driven return-current implementation. Their short evolution, unresolved relevant electron scales and missing detected-particle work histories do not establish experimental acceleration. The failed implementation gate constrains these drivers; it does not refute a physical mechanism or establish universal backend incapability [root:exp_9f5a7ac8fae76e85ed5b241e; root:exp_eb13a686e6136938ba7fd760; root:file:xpinch_transport.py].",
+          "No Lorentz-force sign or unit error was identified in the inspected cold-start and finite-return equations. Their outputs support prescribed-field axial work followed by substantial magnetic bending: the finite-return calculation records 18 qualifying configurations among 24 closed-field configurations within 32 total rows. Independent integration supports numerical transport within that model. These are conditional configurations, not emission probabilities or independent physical repetitions [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d; root:exp_f4f5ee67554740b0487d6171; root:exp_71179d2d3d826c2ca844fa78; root:exp_886dbf2538979be18578c752].",
+          "Those witnesses prescribe 3 MV and reverse relative polarity without establishing experimental accessibility. The conical surfaces only terminate trajectories; the imposed electric field does not satisfy conducting-cone boundary potentials. A 5 mm exit with a 60–120 degree momentum angle is not the paper's detector observable. Thus the witnesses challenge direction-only inference but do not refute the experimentally scoped traditional axial hypothesis or reproduce the measured emission [root:exp_f4f5ee67554740b0487d6171; root:review_d04c77dd7df797146564429d; root:file:klir2026.txt].",
+          "Static source requirements remain conditional. Q=4*pi*epsilon0*R*V and U=3*Q*V/5 are consistent for the declared uniform vacuum sphere; the target energy supplies V rather than independently validating it. Electrode corrections and overlapping source budgets establish neither dynamic charge formation nor rival falsification. Inward force from a bare negative beam does not exclude collective beam acceleration [root:exp_f04b591f112ec50b67de697d; root:exp_4b0723f0f2840a88f6f94514; root:exp_bd19610b4d3ca14083c9c3e9; root:exp_9ebf568561c8dfee8d11e8ed]."
+        ],
+        "affected_evidence": [
+          "root:exp_4890ee4e3de87d759af9fff7",
+          "root:exp_d33feb8440ac42eb81845feb",
+          "root:exp_3ef75f42c31fe3f4f04eb306",
+          "root:exp_3aea2456b564c149df5c7ccb",
+          "root:exp_089311f8237a6f601f390a9a",
+          "root:exp_9aab036146396183101be452",
+          "root:exp_6bf2b2365bfe84693a621600",
+          "root:exp_a40b97ab6a53c08708096aa8",
+          "root:exp_4b20c8c23d01dff6fc3afbc7",
+          "root:exp_f402cacde1e9e0b97439e4c2",
+          "root:exp_9ffac3ed223fd178b6dbf36d",
+          "root:exp_8bdcc42b38e0eec400df36b5",
+          "root:exp_3dbd0cf66e1151152a43014c",
+          "root:exp_eb13a686e6136938ba7fd760",
+          "root:exp_8c4a81eb3395e3f551f23a2a",
+          "root:exp_fa2a97257012090ddaf3cad5",
+          "root:exp_f96f105d9f0eed20b0f5f3ad",
+          "root:exp_ffb1942f18a80230a14c836f"
+        ]
+      },
+      "goal_assessment": [
+        {
+          "goal": "Reproduce the experimentally constrained radial energetic proton emission through self-consistent plasma simulation.",
+          "status": "insufficient",
+          "finding": "Neither the conditional PIC evolution nor the prescribed-field trajectories establish self-generated detected emission matching the measured energy distribution, radial diagnostic response and virtual-source observables. Recovered setup records can improve the input mapping, but their audit is incomplete. Numerical and implementation failures are missing support, not physical refutations.",
+          "evidence_refs": [
+            "root:exp_a4feb1b42ba4813520a733b3",
+            "root:exp_9f5a7ac8fae76e85ed5b241e",
+            "root:exp_4890ee4e3de87d759af9fff7",
+            "root:file:klir2026.txt"
+          ],
+          "gaps": [
+            "Experimentally defensible plasma, finite-boundary and external-supply inputs or a justified reduction.",
+            "Qualified self-generated acceleration and escaping energetic populations.",
+            "Detector-compatible energy-angle and virtual-source space-time comparison."
+          ]
+        },
+        {
+          "goal": "Distinguish direct radial electric acceleration from axial acceleration followed by magnetic deflection.",
+{
+  "global_goal_review": {
+    "enabled": true,
+    "interval_seconds": 3600,
+    "interventions_enabled": true,
+    "require_full_read": false,
+    "role": "global_goal_reviewer",
+    "scope": "entire_campaign",
+    "authority_rank": "highest_experiment_design",
+    "reading": null,
+    "policy_revision": 1,
+    "next_review_at": 1796483037.5416996,
+    "last_slot": 9,
+    "skipped_slots": 2,
+    "pending": null,
+    "last_error": null,
+    "last_review_at": 1796479700.3858328,
+    "latest": {
+      "scientific_correctness": {
+        "status": "unresolved_material_issue",
+        "findings": [
+          "The recovered-data audit did not produce its proposed scientific results. Execution failed at np.loadtxt because comma-separated 03369-output_dIdt.csv was read with the whitespace delimiter. Only recovered_xlsx_cells.json survived; data_audit.json, shot_source_units.csv and recovered_data_audit.png are absent. The source's later discriminating_constraint=true and proposed timing comparison were never executed and cannot receive evidential credit [root:exp_4890ee4e3de87d759af9fff7; root:file:audit_recovered_data.py].",
+          "The preserved spreadsheet extraction supplies useful setup information, but requires shot-specific interpretation. Shot 3366 has a cached gap of 2.7032786885 mm derived from an image-ratio formula and a recorded 95 mm deflectometry distance. Row B5 literally identifies 3069 despite the workbook filename referring to 3369. These entries must not be silently substituted for the 2.5 mm reference geometry or assigned to another shot. Charging voltage, peak current and current during emission are different quantities [root:exp_4890ee4e3de87d759af9fff7; root:file:klir2026.txt].",
+          "Inspected Rogowski samples are separated by 0.2 ns; the standalone 3526.csv B-dot acquisition declares a 16 ps sample interval. Neither interval establishes timing uncertainty, instrument response, shot identity, local-field polarity or synchronization. These remote signals cannot directly identify the retained trajectories' 15–17 ps threshold separation or local Ez history. The paper's less-than-1-ns duration is an inference from penumbra and current variation, not direct local-field chronometry [root:exp_4890ee4e3de87d759af9fff7; root:exp_0deb5e55e360859f26dae706; root:exp_d0834a2e69c4b768a907cf53; root:file:klir2026.txt].",
+          "The PIC attribution obstruction remains quantitative: radial-minus-axial hydrogen gain is -0.002699275706 J, while the sum of absolute complete residuals is 1.498115088 J, exceeding the frozen 0.000539855141 J threshold. Initial-energy reconciliation and native-field quadrature agreement do not repair this discrepancy. Equal electron energy injection also changes momentum and directed current, so it does not isolate charge-separation and beam mechanisms [root:exp_a4feb1b42ba4813520a733b3; root:exp_39f094ed60ba585efc0646ce; root:exp_8ba5065bcd75e21c1de97901; root:exp_3aea2456b564c149df5c7ccb; root:exp_089311f8237a6f601f390a9a].",
+          "The submitted PIC configurations still lack the experimental conductor, reservoir and driven return-current implementation. Their short evolution, unresolved relevant electron scales and missing detected-particle work histories do not establish experimental acceleration. The failed implementation gate constrains these drivers; it does not refute a physical mechanism or establish universal backend incapability [root:exp_9f5a7ac8fae76e85ed5b241e; root:exp_eb13a686e6136938ba7fd760; root:file:xpinch_transport.py].",
+          "No Lorentz-force sign or unit error was identified in the inspected cold-start and finite-return equations. Their outputs support prescribed-field axial work followed by substantial magnetic bending: the finite-return calculation records 18 qualifying configurations among 24 closed-field configurations within 32 total rows. Independent integration supports numerical transport within that model. These are conditional configurations, not emission probabilities or independent physical repetitions [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d; root:exp_f4f5ee67554740b0487d6171; root:exp_71179d2d3d826c2ca844fa78; root:exp_886dbf2538979be18578c752].",
+          "Those witnesses prescribe 3 MV and reverse relative polarity without establishing experimental accessibility. The conical surfaces only terminate trajectories; the imposed electric field does not satisfy conducting-cone boundary potentials. A 5 mm exit with a 60–120 degree momentum angle is not the paper's detector observable. Thus the witnesses challenge direction-only inference but do not refute the experimentally scoped traditional axial hypothesis or reproduce the measured emission [root:exp_f4f5ee67554740b0487d6171; root:review_d04c77dd7df797146564429d; root:file:klir2026.txt].",
+          "Static source requirements remain conditional. Q=4*pi*epsilon0*R*V and U=3*Q*V/5 are consistent for the declared uniform vacuum sphere; the target energy supplies V rather than independently validating it. Electrode corrections and overlapping source budgets establish neither dynamic charge formation nor rival falsification. Inward force from a bare negative beam does not exclude collective beam acceleration [root:exp_f04b591f112ec50b67de697d; root:exp_4b0723f0f2840a88f6f94514; root:exp_bd19610b4d3ca14083c9c3e9; root:exp_9ebf568561c8dfee8d11e8ed]."
+        ],
+        "affected_evidence": [
+          "root:exp_4890ee4e3de87d759af9fff7",
+          "root:exp_d33feb8440ac42eb81845feb",
+          "root:exp_3ef75f42c31fe3f4f04eb306",
+          "root:exp_3aea2456b564c149df5c7ccb",
+          "root:exp_089311f8237a6f601f390a9a",
+          "root:exp_9aab036146396183101be452",
+          "root:exp_6bf2b2365bfe84693a621600",
+          "root:exp_a40b97ab6a53c08708096aa8",
+          "root:exp_4b20c8c23d01dff6fc3afbc7",
+          "root:exp_f402cacde1e9e0b97439e4c2",
+          "root:exp_9ffac3ed223fd178b6dbf36d",
+          "root:exp_8bdcc42b38e0eec400df36b5",
+          "root:exp_3dbd0cf66e1151152a43014c",
+          "root:exp_eb13a686e6136938ba7fd760",
+          "root:exp_8c4a81eb3395e3f551f23a2a",
+          "root:exp_fa2a97257012090ddaf3cad5",
+          "root:exp_f96f105d9f0eed20b0f5f3ad",
+          "root:exp_ffb1942f18a80230a14c836f"
+        ]
+{
+  "schema_version": 1,
+  "revision": 93,
+  "constraints": {
+    "operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。",
+    "requirements": {}
+  },
+  "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。",
+  "root": "root",
+  "active": "recovered_data_audit",
+  "recommended": null,
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "phase": "reflect_or_deliver",
+  "decision_reason": "Compare the reviewer's next test with feasible alternatives or document its blocker",
+  "stop_recommended": false,
+  "handoff_requirements": {
+    "required": true,
+    "directions": [],
+    "untested_review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "pending_review_refs": []
+  },
+  "handoff_review_mode": "independent_director",
+  "handoff_request": {
+    "available_refs": [
+      "budget",
+      "capabilities",
+      "exp_01bb0dc382f479be95871b57",
+      "exp_03b3dc88db99f322daac60fe",
+      "exp_089311f8237a6f601f390a9a",
+      "exp_0bb914ef0999de2ae185ab44",
+      "exp_0c73c24d856879ea8ff5d853",
+      "exp_0d7dd4c85e4619b568bf00c2",
+      "exp_0deb5e55e360859f26dae706",
+      "exp_14db772b885bb52da18d2316",
+      "exp_35f0f72c478f6347343b4c04",
+      "exp_39f094ed60ba585efc0646ce",
+      "exp_3aea2456b564c149df5c7ccb",
+      "exp_3dbd0cf66e1151152a43014c",
+      "exp_3ef75f42c31fe3f4f04eb306",
+      "exp_3fe80e32115cf0f43708c27f",
+      "exp_4890ee4e3de87d759af9fff7",
+      "exp_4b0723f0f2840a88f6f94514",
+      "exp_4b20c8c23d01dff6fc3afbc7",
+      "exp_4fd46429047ad483cf77f37a",
+      "exp_59d1cdc5dba2d6f12f0fc139",
+], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_d33feb8440ac42eb81845feb': {'at': 1796459572.8213277, 'decomposition_revision': 3, 'direction': 'preserved_initial_energy_audit', 'path': ['root', 'problem:selfconsistent', 'problem:ledger_validity', 'direction:preserved_initial_energy_audit'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_d50337cc3b94ff124fe861e0': {'at': 1796450606.294633, 'decomposition_revision': 2, 'direction': 'xpinch_em', 'path': ['root', 'problem:selfconsistent', 'direction:xpinch_em'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_d7c71b5f41d373c7d6c308eb': {'at': 1796480645.4129345, 'decomposition_revision': 5, 'direction': 'recovered_data_audit', 'path': ['root', 'problem:selfconsistent', 'problem:experimental_bridge', 'problem:open_data_constraints', 'direction:recovered_data_audit'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_eb13a686e6136938ba7fd760': {'at': 1796453945.592444, 'decomposition_revision': 2, 'direction': 'xpinch_boundary_gate', 'path': ['root', 'problem:selfconsistent', 'direction:xpinch_em', 'direction:xpinch_boundary_gate'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_f04b591f112ec50b67de697d': {'at': 1796456557.9759674, 'decomposition_revision': 3, 'direction': 'field_source_bounds', 'path': ['root', 'problem:radial_rivals', 'direction:field_source_bounds'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_f402cacde1e9e0b97439e4c2': {'at': 1796451007.0679302, 'decomposition_revision': 2, 'direction': 'xpinch_em', 'path': ['root', 'problem:selfconsistent', 'direction:xpinch_em'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_f4f5ee67554740b0487d6171': {'at': 1796474617.9190676, 'decomposition_revision': 5, 'direction': 'finite_return_witness', 'path': ['root', 'problem:orbit_bounds', 'problem:return_transport', 'direction:finite_return_witness'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_f746809d1673b2a05684a66d': {'at': 1796460859.1444058, 'decomposition_revision': 4, 'direction': 'finite_electrode_source_budget', 'path': ['root', 'problem:selfconsistent', 'problem:experimental_bridge', 'direction:finite_electrode_source_budget'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_f96f105d9f0eed20b0f5f3ad': {'at': 1796455056.8616462, 'decomposition_revision': 2, 'direction': 'xpinch_field_ledger', 'path': ['root', 'problem:selfconsistent', 'direction:xpinch_em', 'direction:xpinch_boundary_gate', 'direction:xpinch_field_ledger'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_fa2a97257012090ddaf3cad5': {'at': 1796453016.3208504, 'decomposition_revision': 2, 'direction': 'xpinch_boundary_gate', 'path': ['root', 'problem:selfconsistent', 'direction:xpinch_em', 'direction:xpinch_boundary_gate'], 'outcome': {'reward': 0.0, 'reliability': 0.0, 'engineering_only': True, 'reason': 'No current checked scientific observation'}}, 'exp_ffb1942f18a80230a14c836f': {'at': 1796449124.9481103, 'decomposition_revision': 1, 'direction': 'finite_gap_orbits', 'path': ['root', 'problem:orbit_bounds', 'direction:finite_gap_orbits'], 'outcome': {'reward': 0.27499999999999997, 'reliability': 0.5, 'engineering_only': False, 'explanation_contribution': 0.5, 'mechanism_identification': 1.0, 'counterexample_significance': 0.0, 'unresolved_questions': [], 'followup_potential': 0.5, 'reason': 'Evidence-gated scientific value heuristic'}}}, 'completion': {'available': True, 'provisional_score': 0.0, 'reviewed_score': 0.0, 'criteria': [{'id': 'discriminate', 'complete_when': '有限几何轨迹与做功诊断排除或保留两种机制。', 'description': '分离径向做功与轴向加速磁偏转', 'weight': 0.3, 'provisional': 0.0, 'reviewed': 0.0, 'evidence_refs': [], 'finding': 'No current assessed evidence', 'remaining': ['有限几何轨迹与做功诊断排除或保留两种机制。']}, {'id': 'predict', 'complete_when': '给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。', 'description': '修正假设和独立预测', 'weight': 0.15, 'provisional': 0.0, 'reviewed': 0.0, 'evidence_refs': [], 'finding': 'No current assessed evidence', 'remaining': ['给出未用于拟合的能角、极性或时间预测及证伪条件并独立审查。']}, {'id': 'reproduce', 'complete_when': '有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。', 'description': '自洽复现径向MeV质子及源时空尺度', 'weight': 0.35, 'provisional': 0.0, 'reviewed': 0.0, 'evidence_refs': [], 'finding': 'No current assessed evidence', 'remaining': ['有限间隙、实验电流和CH2电磁反馈下受控复现能谱角分布。']}, {'id': 'rivals', 'complete_when': '中断电流、电子束、库仑爆炸有受控比较和明确有效域。', 'description': '尝试证伪竞争性径向机制', 'weight': 0.2, 'provisional': 0.0, 'reviewed': 0.0, 'evidence_refs': [], 'finding': 'No current assessed evidence', 'remaining': ['中断电流、电子束、库仑爆炸有受控比较和明确有效域。']}], 'research_support': {'main_proposition': '实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。', 'provisional': None, 'reviewed': None, 'authority': 'Separate evidence-strength ratings for support of the main proposition, its refutation and established goals of comparable scientific value'}, 'authority': 'Weighted coverage of fixed original-goal criteria; investigator estimates and independent review are separate; not a truth probability or an automatic stopping rule'}, 'goal_review': None, 'goal_review_history': [{'assessment': {'answer': '组合分支结论尚未回答原始问题。当前宏观分解revision 4的叶子为orbit_bounds、radial_rivals、axial_reachability、ledger_validity和experimental_bridge，其review_refs均为空；现有独立root裁决也明确保持整体未决，不能充作各叶子的完成覆盖。预赋能轨道出现106.525度转向的矛盾结果挑战无条件磁偏转排除，但属于条件模型且全扫描正则动量控制曾超标。反向冷启动见证加强了机制可辨识性结论，未建立实验场生成。PIC残差、静电源需求及保存子集时序不能跨分支拼接成实验解释，报告接受也不构成目标解决。', 'answered': False, 'coverage': {'axial_reachability': [], 'experimental_bridge': [], 'ledger_validity': [], 'orbit_bounds': [], 'radial_rivals': []}, 'criterion_scores': {'discriminate': {'completion': 0.4, 'evidence_refs': ['review_d04c77dd7df797146564429d', 'exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d'], 'finding': '独立审查支持给定场中径向MeV末态可完全由轴向电功与磁偏转形成，否定由末态方向唯一推断做功方向。', 'remaining': ['证明所需局域极性、场幅和输运几何的实验可达性，并在合格自洽演化中比较Wr与Wz。']}, 'predict': {'completion': 0.0, 'evidence_refs': [], 'finding': '尚无经独立物理检验、未用于调参的修正假设预测。', 'remaining': []}, 'reproduce': {'completion': 0.0, 'evidence_refs': [], 'finding': '尚无合格的实验约束下自洽能谱、角分布及源时空尺度复现。', 'remaining': []}, 'rivals': {'completion': 0.0, 'evidence_refs': [], 'finding': '条件源预算重叠；动态配对误差超过待归因响应，尚不能受控区分电流中断、电子束与库仑爆炸。', 'remaining': []}}, 'next_decomposition': ['在orbit_bounds下区分连续参数域的解析可达性与有限回流、实际损失几何的输运稳健性；在axial_reachability下独立保留场生成问题，避免把输运存在性当作实验可达性。', '在experimental_bridge下新增主文开放数据的约束提取，逐项区分实测值、诊断反演和未知量，并将关键几何未知量转化为可改变分类的测量要求。', 'ledger_validity保留完整残差与独立分量功门槛；radial_rivals保留耦合候选。由worker依据新结果自主重分解，保持原始复现、机制区分、竞争机制证伪和独立预测成功条件。'], 'research_support': None, 'unresolved_questions': ['实验中的局域Ez相对电流极性、路径积分和持续时间是否允许条件轴向见证？', '有限回流、锥形电极、轴孔及探测器接受度是否保留这些见证？', '何种合格自洽演化能在完整能量与电荷收支下产生径向MeV质子及其源时空尺度？', '电流中断、电子束集体场与电荷分离能否通过误差小于响应的干预区分？', '修正物理假设能否通过预先固定、未用于调参的独立预测检验？']}, 'at': 1796463746.3979268, 'decomposition_revision': 4, 'director_ref': 'director_46772cf38ad64f2fc25f66bc', 'evidence_sha256': '85d47bfe4068a102b780273b67d7df39138102dd8f458dbc24729f898289778b'}], 'goal_answered': False, 'authority': 'Search scores and transferred evidence are provisional; native claim reviews decide science', 'jump': {'config': {'enabled': True, 'contribution_threshold': 0.75, 'success_probability_threshold': 0.8}, 'recommended': None, 'experiments': []}}}
+
+Full console and rotated archives: tool_logs/bc6a5b7b0bf144d9bb218875f72c5568/

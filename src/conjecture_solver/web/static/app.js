@@ -16,6 +16,7 @@ const state = {
   recordTabChosen: false,
   showAllClaims: true,
   claimViewCampaign: null,
+  explorationViewCampaign: null,
   graphZoom: 1,
   graphPositions: new Map(),
   currentGraphLayout: null,
@@ -32,6 +33,9 @@ const state = {
   pollInFlight: false,
   snapshotRequest: 0,
   pollCount: 0,
+  nextSnapshotPoll: 0,
+  nextCampaignPoll: 0,
+  campaignsInFlight: false,
   toastTimer: null,
 };
 
@@ -101,6 +105,11 @@ function bindElements() {
 }
 
 function bindEvents() {
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    state.nextSnapshotPoll = state.nextCampaignPoll = 0;
+    void poll();
+  });
   document.getElementById("result-figures-link")?.addEventListener("click", () => {
     state.recordTabChosen = true;
     setTab("artifacts");
@@ -124,6 +133,7 @@ function bindEvents() {
   ui["zoom-in"].addEventListener("click", () => changeZoom(0.15));
   document.getElementById("view-exploration").onclick = () => {
     state.claimViewCampaign = null;
+    state.explorationViewCampaign = state.selectedCampaign;
     renderSnapshot(true);
   };
   document.getElementById("view-claims").onclick = () => {
@@ -176,6 +186,7 @@ async function initialize() {
     await SimjectureI18n.ready;
     const bootstrap = await api("/api/bootstrap");
     state.campaigns = bootstrap.campaigns || [];
+    state.nextCampaignPoll = Date.now() + 15000;
     state.controlToken = bootstrap.control_token;
     state.allowMutations = Boolean(bootstrap.allow_mutations);
     const requested = new URLSearchParams(window.location.search).get("campaign");
@@ -213,19 +224,27 @@ async function initialize() {
 }
 
 async function poll() {
-  if (state.pollInFlight || !state.selectedCampaign) return;
-  state.pollCount += 1;
-  await refreshSnapshot(false);
-  if (state.pollCount % 10 === 0) await refreshCampaigns();
+  if (document.hidden || !state.controlToken) return;
+  const now = Date.now(), pending = [];
+  if (!state.pollInFlight && state.selectedCampaign && now >= state.nextSnapshotPoll)
+    pending.push(refreshSnapshot(false));
+  if (!state.campaignsInFlight && now >= state.nextCampaignPoll)
+    pending.push(refreshCampaigns());
+  await Promise.all(pending);
 }
 
 async function refreshCampaigns() {
+  if (state.campaignsInFlight) return;
+  state.campaignsInFlight = true;
+  state.nextCampaignPoll = Date.now() + 15000;
   try {
     const payload = await api("/api/campaigns");
     state.campaigns = payload.campaigns || [];
     renderCampaignPicker();
   } catch (_) {
     // Snapshot polling owns the main connectivity indicator.
+  } finally {
+    state.campaignsInFlight = false;
   }
 }
 
@@ -240,11 +259,17 @@ async function refreshSnapshot(force) {
     );
     if (request !== state.snapshotRequest || campaign !== state.selectedCampaign) return;
     state.snapshot = payload;
+    // Finished studies remain refreshable, while live work keeps one-second polls.
+    state.nextSnapshotPoll = Date.now() + (
+      payload.snapshot.execution_status === "terminal" && !payload.snapshot.process_live
+        ? 30000 : 1000
+    );
     renderSnapshot(force);
     setSync("online", SimjectureI18n.message("ui.live"));
   } catch (error) {
     if (request !== state.snapshotRequest || campaign !== state.selectedCampaign) return;
     setSync("offline", SimjectureI18n.message("ui.retrying"));
+    state.nextSnapshotPoll = Date.now() + 3000;
     if (force) showToast(error.message, true);
   } finally {
     if (request === state.snapshotRequest) state.pollInFlight = false;
@@ -273,6 +298,7 @@ async function selectCampaign(token, { history: updateHistory = true } = {}) {
   state.selectedStage = null;
   state.selectedExecution = null;
   state.snapshot = null;
+  state.nextSnapshotPoll = 0;
   ui.dashboard.hidden = true;
   for (const id of ["pause-button", "resume-button", "cancel-button"]) ui[id].disabled = true;
   state.graphZoom = 1;
@@ -327,6 +353,13 @@ function renderSnapshot(force) {
   state.renderedCampaign = state.selectedCampaign;
 }
 
+async function saveExplorationStructure(structure) {
+  await api("/api/workspace/study-exploration-structure", {
+    method: "POST", body: {campaign: state.selectedCampaign, structure},
+  });
+  await refreshSnapshot(true);
+}
+
 function renderSnapshotContents(force) {
   const data = state.snapshot;
   const snapshot = data.snapshot;
@@ -334,23 +367,30 @@ function renderSnapshotContents(force) {
   ui.dashboard.hidden = false;
   renderStudyNavigation(data);
   const exploration = document.getElementById("monitor-exploration");
-  const showDirections = Boolean(data.exploration) && state.claimViewCampaign !== data.campaign;
+  const hasExploration = Boolean(data.exploration || Object.keys(data.explorations_by_claim || {}).length);
+  const showDirections = hasExploration && (data.exploration || state.explorationViewCampaign === data.campaign)
+    && state.claimViewCampaign !== data.campaign;
   exploration.hidden = !showDirections;
-  document.getElementById("exploration-switch").hidden = !data.exploration;
+  document.getElementById("exploration-switch").hidden = !hasExploration;
   document.getElementById("claim-research-grid").hidden = showDirections;
   document.getElementById("view-exploration").setAttribute("aria-pressed", String(showDirections));
   document.getElementById("view-claims").setAttribute("aria-pressed", String(!showDirections));
-  if (data.exploration) {
+  if (hasExploration) {
     const canGuide = state.allowMutations && data.engine?.remaining_seconds > 0
       && !["completed", "cancelled", "budget_exhausted"].includes(data.engine.status);
-    window.ExplorationTree.render(exploration, data.exploration, {
-      key: data.campaign, engine: data.engine,
+    const options = {
+      key: data.campaign, engine: data.engine, selectedClaim: state.selectedClaim,
+      onClaimSelect: selectClaim,
+      onStructureChange: state.allowMutations ? saveExplorationStructure : null,
       onGuide: canGuide ? node => {
         const url = new URL(document.getElementById("steer-study-link").href);
         url.searchParams.set("direction", node.id);
         location.assign(url);
       } : null,
-    });
+    };
+    if (data.explorations_by_claim) {
+      window.ExplorationTree.renderClaims(exploration, data.explorations_by_claim, options);
+    } else window.ExplorationTree.render(exploration, data.exploration, options);
   } else {
     exploration.replaceChildren();
   }
@@ -404,6 +444,7 @@ function renderSnapshotContents(force) {
     state.selectedClaim,
     state.selectedStage,
     data.claim_details[state.selectedClaim] || null,
+    data.explorations_by_claim?.[state.selectedClaim],
     data.claim_graph,
     data.commissioning,
   ]);
@@ -1282,8 +1323,11 @@ function selectClaim(claimId) {
   state.selectedClaim = claimId;
   state.selectedStage = null;
   state.inspectorSignature = null;
-  renderGraph(true);
-  renderInspector();
+  if (state.snapshot?.explorations_by_claim) renderSnapshotContents(true);
+  else {
+    renderGraph(true);
+    renderInspector();
+  }
 }
 
 function selectCommissioningStage(stageId) {
@@ -1306,6 +1350,11 @@ function commissioningStageById(stageId) {
 
 function renderInspector() {
   const container = ui["claim-inspector"];
+  const previousTree = container.querySelector(".claim-exploration-inspector");
+  container.claimTreeNodes ||= new Map();
+  if (previousTree?.dataset.selectedNode) {
+    container.claimTreeNodes.set(previousTree.dataset.treeKey, previousTree.dataset.selectedNode);
+  }
   clear(container);
   if (!state.snapshot) {
     container.append(window.SimjectureI18n.text(paragraph("panel-placeholder", ""), "monitor.selectClaim"));
@@ -1363,6 +1412,17 @@ function renderInspector() {
     metadata.append(owner);
   }
   container.append(metadata);
+
+  const claimTree = state.snapshot.explorations_by_claim?.[detail.id];
+  if (claimTree && !document.getElementById("claim-research-grid").hidden) {
+    const tree = element("section", "exploration-tree claim-exploration-inspector");
+    const key = state.snapshot.campaign + ":inspector:" + detail.id;
+    window.ExplorationTree.render(tree, claimTree, {
+      key, engine: state.snapshot.engine, selectedNode: container.claimTreeNodes.get(key),
+      onStructureChange: state.allowMutations ? saveExplorationStructure : null,
+    });
+    container.append(tree);
+  }
 
   if (supporting && node?.owner_id) {
     const target = state.snapshot.claim_details[node.owner_id];
@@ -1867,7 +1927,7 @@ function renderResearchTrace() {
       SimjectureI18n.live(() => SimjectureI18n.t("ui.instrument-family-any-of-scientific-qualification-is-reviewed-separa", {p0: rule.prefixes.join(SimjectureI18n.t("ui.or")), p1: (rule.satisfied ? SimjectureI18n.t("ui.matched-by", {p0: rule.matching_capabilities.join(", ")}) : SimjectureI18n.t("ui.no-matching-instrument-available"))}))));
   }
   if (engine.finalization?.reserve_seconds) {
-    const finish = engine.finalization, section = element("section", "research-director");
+    const finish = engine.finalization, section = element("section", "research-finalization");
     section.append(element("h3", null, SimjectureI18n.message("ui.report-finalization")),
       element("p", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.report", {p0: SimjectureI18n.label(finish.phase || "research"), p1: SimjectureI18n.label(finish.report_status || "not_started", (finish.report_status || "not_started").replaceAll("_", " "))}))),
       element("p", "field-help", SimjectureI18n.live(() => SimjectureI18n.t("ui.numerical-work-ends-by-is-reserved-for-writing-and-independent-repor", {p0: new Date(finish.compute_deadline * 1000).toLocaleTimeString(), p1: formatDuration(finish.reserve_seconds)}))));
@@ -2123,6 +2183,8 @@ function engineEventSummary(event) {
 
 function renderArtifacts() {
   const panel = ui["artifacts-panel"];
+  const expanded = new Map([...panel.querySelectorAll("details[data-group]")]
+    .map(node => [node.dataset.group, node.open]));
   clear(panel);
   if (!state.snapshot) return;
   const imagePriority = artifact => artifact.preview === "image"
@@ -2134,19 +2196,27 @@ function renderArtifacts() {
     return;
   }
   const groups = new Map();
-  const records = element("details", "artifact-records");
-  records.dataset.key = "artifact-records";
-  records.append(element("summary", null, SimjectureI18n.message("monitor.artifactRecords")));
-  for (const [key, title] of [["helper", "monitor.artifactHelpers"],
-      ["research", "monitor.artifactResearch"], ["record", "monitor.artifactRecords"]]) {
-    const entries = artifacts.filter(a => (a.category === "helper" ? "helper"
-      : a.category === "record" ? "record" : "research") === key);
-    if (!entries.length) continue;
-    const section = key === "record" ? records : element("section", "artifact-section");
-    if (key !== "record") section.append(element("h3", null, SimjectureI18n.message(title)));
+  const groupFor = artifact => artifact.research_group || {
+    id: artifact.category === "record" ? "study" : "unassigned", path: [],
+  };
+  for (const artifact of artifacts) {
+    const group = groupFor(artifact);
+    if (groups.has(group.id)) continue;
+    const section = element("details", "artifact-section artifact-direction");
+    section.dataset.group = group.id;
+    section.dataset.key = `artifact-group-${group.id}`;
+    section.open = expanded.has(group.id) ? expanded.get(group.id) : group.id !== "study";
+    const title = group.path?.map(node => node.label).join(" / ");
+    const label = title || SimjectureI18n.message(group.id === "study"
+      ? "monitor.artifactStudyGroup" : "monitor.artifactUnassignedGroup");
+    const summary = element("summary");
+    summary.append(element("strong", null, label));
+    summary.append(element("span", "artifact-group-count", String(
+      artifacts.filter(item => groupFor(item).id === group.id).length)));
+    section.append(summary);
     const grid = element("div", "artifact-grid");
     section.append(grid);
-    groups.set(key, grid);
+    groups.set(group.id, grid);
     panel.append(section);
   }
   for (const artifact of artifacts) {
@@ -2155,7 +2225,7 @@ function renderArtifacts() {
     if (artifact.preview === "image") {
       const image = element("img");
       image.src = artifactUrl(artifact.path);
-      image.alt = artifact.name;
+      image.alt = artifact.title || artifact.name;
       image.loading = "lazy";
       preview.append(image);
     } else if (artifact.preview_text) {
@@ -2166,13 +2236,14 @@ function renderArtifacts() {
       preview.append(element("span", null, artifact.name.split(".").pop().toUpperCase()));
     }
     const copy = element("div", "artifact-copy");
-    copy.append(element("strong", null, artifact.name));
+    copy.append(element("strong", null, artifact.title || artifact.name));
     const origin = artifact.category === "helper"
       ? (artifact.helper_status === "blocked" ? "monitor.artifactPartialHelper" : "monitor.artifactUnreviewedHelper")
       : artifact.category === "experiment" ? "monitor.artifactExperiment"
       : artifact.category === "record" ? "monitor.artifactRecord" : "monitor.artifactWorkFile";
     copy.append(element("small", "artifact-origin", SimjectureI18n.message(origin)));
     copy.append(element("small", "artifact-path", artifact.path));
+    if (artifact.experiment) copy.append(element("small", "artifact-experiment", artifact.experiment));
     const claimed = SimjectureI18n.live(() => artifact.claimed_by?.length ? SimjectureI18n.t("ui.evidence-for", {p0: artifact.claimed_by.join(", ")}) : "");
     const meta = element("small", artifact.claimed_by?.length ? "claim-links" : null);
     SimjectureI18n.bindText(meta, () => `${artifact.size_label}${claimed}`);
@@ -2183,7 +2254,7 @@ function renderArtifacts() {
     link.rel = "noopener";
     copy.append(link);
     card.append(preview, copy);
-    groups.get(artifact.category === "helper" ? "helper" : artifact.category === "record" ? "record" : "research").append(card);
+    groups.get(groupFor(artifact).id).append(card);
   }
 }
 
@@ -2271,6 +2342,7 @@ async function launchCampaign(event) {
     capability_directory: form.get("capability_directory") || null,
     hypothesis: form.get("hypothesis"),
     completion_policy: form.get("completion_policy") || "repair",
+    exploration_structure: form.get("exploration_structure") || "auto",
     instruction: form.get("instruction") || null,
     campaign_id: form.get("campaign_id") || null,
     max_wall_seconds: Number(form.get("max_wall_seconds")),

@@ -1,0 +1,212 @@
+succeeded
+X.
+  return MultiFabWrapper(mf_name="Efield_aux", idir=0, level=level)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.
+  return MultiFabWrapper(mf_name="Efield_aux", idir=1, level=level)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.
+  return MultiFabWrapper(mf_name="Efield_aux", idir=2, level=level)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.
+  return MultiFabWrapper(mf_name="Bfield_aux", idir=0, level=level)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.
+  return MultiFabWrapper(mf_name="Bfield_aux", idir=1, level=level)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The
+            recommended way of obtaining the MultiFabs is directly from the register.
+            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI
+            Simulation instance or the 'warpx' instance of pywarpx.WarpX.
+  return MultiFabWrapper(mf_name="Bfield_aux", idir=2, level=level)
+{
+  "boundary": "open",
+  "relative_residual": -0.02956081038102164,
+  "residual_j": -0.6274970603963688,
+  "initial_field_j": 21.227329437464565,
+  "final_native_field_j": 0.283477168674926,
+  "final_quadrature_field_j": 0.28347716848283516,
+  "quadrature_native_final_difference_j": -1.9209084323179582e-10,
+  "initial_components_j": {
+    "Ex": 0.0,
+    "Ey": 0.0,
+    "Ez": 0.0,
+    "Bx": 10.613664718732283,
+    "By": 10.613664718732283,
+    "Bz": 0.0
+  },
+  "final_components_j": {
+    "Ex": 0.0,
+    "Ey": 0.0,
+    "Ez": 0.1374341309255426,
+    "Bx": 0.07302151877864627,
+    "By": 0.07302151877864628,
+    "Bz": 0.0
+  },
+  "outward_poynting_j": 20.31635520839327,
+  "outward_poynting_faces_j": [
+    5.15432908288851,
+    4.96596225377401,
+    0.0,
+    5.163418539232,
+    5.03264533249875,
+    0.0
+  ],
+  "actual_end_ns": 0.0040000000000002004,
+  "actual_steps": 2000,
+  "wall_seconds": 3.5463911689585075,
+  "quadrature_history": [
+    {
+      "step": 1,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.0002694104541384542,
+        "Bx": 10.613518784793511,
+        "By": 10.61351878479351,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 2,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.0010793813973211921,
+        "Bx": 10.613075516447788,
+        "By": 10.613075516447788,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 10,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.027533088429084456,
+        "Bx": 10.597645873557653,
+        "By": 10.597645873557653,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 100,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 2.676788442826955,
+        "Bx": 8.912975033612135,
+        "By": 8.912975033612135,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 250,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 10.605363461714914,
+        "Bx": 4.28534767193873,
+        "By": 4.28534767193873,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 500,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 13.54020809656902,
+        "Bx": 1.6234948741820165,
+        "By": 1.6234948741820165,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 750,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 7.458844252287074,
+        "Bx": 3.822850278045051,
+        "By": 3.822850278045051,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1000,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 4.630906731195543,
+        "Bx": 3.0436687819463604,
+        "By": 3.04366878194636,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1250,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 1.7619549172338058,
+        "Bx": 1.104483863270023,
+        "By": 1.104483863270023,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1500,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.9470986036032085,
+        "Bx": 0.3099891499230341,
+        "By": 0.3099891499230342,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1750,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.6799615643538259,
+        "Bx": 0.23137692296387483,
+        "By": 0.2313769229638749,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 2000,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.1374341309255426,
+        "Bx": 0.07302151877864627,
+        "By": 0.07302151877864628,
+        "Bz": 0.0
+      }
+    }
+  ],
+  "headers": {
+    "field_energy.txt": "#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)",
+    "poynting.txt": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+  },
+  "qualification": "\u8bef\u5dee\u5b9a\u4f4d\u63a2\u7d22\uff1b\u4e0d\u4ee5\u7eaf\u573a\u6b8b\u5dee\u6263\u9664\u52a0\u8f7d\u6b8b\u5dee\uff1b\u95ed\u5408\u5468\u671f\u4ee3\u7406\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u7535\u6781\u3002",
+  "advice_refs": [
+    "f532df143f894dc192bff760cee1b94d",
+    "39f6d0f877464fa89615ccac36d28c09"
+  ],
+  "checks": {
+    "completed": true,
+    "finite": true
+  }
+}

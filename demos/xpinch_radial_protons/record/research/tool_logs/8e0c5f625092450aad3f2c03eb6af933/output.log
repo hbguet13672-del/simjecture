@@ -1,0 +1,3 @@
+assess_report (report='RESULTS.md', **kw)
+note (statement, **kw)
+explore (operation='tree', payload=None, **kw)

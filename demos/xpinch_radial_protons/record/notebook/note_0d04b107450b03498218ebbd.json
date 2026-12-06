@@ -1,0 +1,36 @@
+{
+  "id": "note_0d04b107450b03498218ebbd",
+  "created_at": 1796482310.5368738,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_66c29cf430cff670f88fbd70"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "max_fine_angle_error_deg": [
+      "voltage_controls.json",
+      "max_fine_angle_error_deg"
+    ],
+    "max_fine_position_error_um": [
+      "voltage_controls.json",
+      "max_fine_position_error_um"
+    ],
+    "max_fine_work_error": [
+      "voltage_controls.json",
+      "max_fine_work_error"
+    ],
+    "max_zero_energy_drift_mev": [
+      "voltage_controls.json",
+      "max_zero_energy_drift_mev"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_66c29cf430cff670f88fbd70": "1bb3b4a96787a8019d5370dff1a7b203effc28ac83af8e3a4bf8ae63083ae83b"
+  }
+}

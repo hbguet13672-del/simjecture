@@ -1,0 +1,58 @@
+{
+  "id": "exp_d244b2792f93dab621fd1306",
+  "created_at": 1796455065.6496158,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "audit_loaded_ledger.py",
+  "inputs": {
+    "audit_loaded_ledger.py": "e4cc4e8923ba1c5037ac4416081992471e7331283eb9e0463406e65db0ba8179",
+    "ledger_audit_inputs/diagnostic_result.json": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+    "ledger_audit_inputs/sample_coverage.json": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+    "ledger_audit_inputs/particle_work.json": "de83966467090180c347580ed6f0d5921bda30998b144d388e0bb5321dc73266",
+    "ledger_audit_inputs/raw/reduced/field_energy.txt": "2dc1912482197463eee026995ee8c92fba3b05af72fe6f634b5afc400dc71db5",
+    "ledger_audit_inputs/raw/reduced/particle_energy.txt": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+    "ledger_audit_inputs/raw/reduced/poynting.txt": "a87d40e916cbd344028f3ec8cf90274270c87bcb8dfe41e3444a32fa277c321d",
+    "ledger_audit_inputs/raw/fields/fields/openpmd_000000.h5": "fe28df1699f473243c9dc7d062c462d1d60de3b5ae23419b71cac5f115de740b",
+    "ledger_audit_inputs/raw/fields/fields/openpmd_002000.h5": "3a21e5ce2e2535939b727b6bd2325b570aa2e5decfaba3e3a3a55185871d6fa9"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "c69ea758c805ee5f2d206c6b3f7276ef829f0ae29f7fd71721f91b5fce649d98",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_591eaffee4504875ba412823",
+  "measured_wall_seconds": 0.3042043999885209,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "loaded_ledger_audit.json": {
+      "sha256": "d4e1fd9d33a83f819e6729ae28e7eb6c1caa08642f2945689bd035c286d23233",
+      "reported_values": {
+        "source_experiment": "exp_f96f105d9f0eed20b0f5f3ad",
+        "advice_ref": "493fad68d4274451b4cc4fbbd0da94c9",
+        "actual_end_ns": 0.0040000000000002004,
+        "actual_steps": 2000,
+        "finite": true,
+        "closure_residual_j": -0.564737161868397,
+        "hydrogen_gain_j": 0.09835727901303816,
+        "abs_residual_over_hydrogen_gain": 5.741691591463565,
+        "weighted_work_l1_relative_error": 0.010786310360909457,
+        "sample_estimated_delta_k_j": 0.09829588094196912,
+        "sample_estimated_work_error_j": -0.0003700817827234302,
+        "sample_weight_relative_error": 0.015636855726106846
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "772e9ffa60b274bd8b01920bee15c4491db5753fe73e0b81643859bf0a299229"
+}

@@ -1,0 +1,73 @@
+{
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.339073949891752,
+  "initial_particle_j": 0.11174451242718732,
+  "final_total_j": 8.44286887810648,
+  "absorbed_energy_j": 0.1578963029631696,
+  "absorbed_count": 62992,
+  "absorbed_by_species_face_j": [
+    [
+      0.03943812503894318,
+      0.03935722919213373,
+      0.0,
+      0.03945613536614485,
+      0.03960638453571118,
+      0.0
+    ],
+    [
+      3.557918197807759e-06,
+      3.5503379450576736e-06,
+      0.0,
+      3.543135363769111e-06,
+      3.541894307082069e-06,
+      0.0
+    ],
+    [
+      6.1489175483938104e-06,
+      6.0273411474825235e-06,
+      0.0,
+      6.078322733923398e-06,
+      5.9809629931271895e-06,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      14188,
+      14119,
+      0,
+      14188,
+      14145,
+      0
+    ],
+    [
+      1120,
+      1123,
+      0,
+      1121,
+      1120,
+      0
+    ],
+    [
+      471,
+      465,
+      0,
+      470,
+      462,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.968535705006602,
+  "energy_closure_error_j": -0.7697730638154994,
+  "energy_relative_residual": -0.03607340532316794,
+  "tracked_particles": 640,
+  "work_max_abs_error_mev": 0.026131765983424156,
+  "work_relative_l1_error": 0.026019998363730583,
+  "diagnostic_seconds": 206.93341928039445,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+}

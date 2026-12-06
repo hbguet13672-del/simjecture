@@ -1,0 +1,18 @@
+{
+  "id": "note_56c59393b8bc7bb4fc00935d",
+  "created_at": 1796462408.6469526,
+  "authority": "worker_note",
+  "statement": "采纳director_39dce7f06e00c5ffaf7095a0重规划。门控exp_9f5a7ac8fae76e85ed5b241e已测all_gates_pass=0，原420秒不重置。继承9B e24ba712a73a41bca8ab71950752d8c3的revise：独立核对残差/门限和周期/有限电极区别。下一步读取冻结门控并比较：真实表面通量诊断修复、现有轨迹的加速与弯转时序代理、原论文补充材料中的极性约束。只执行能改变下一研究决定的一项；最多6000秒规划周期，保留原截止及报告余量。图像复用已有数据，不重跑旧求解。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_9f5a7ac8fae76e85ed5b241e"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1800.0,
+  "evidence_bindings": {
+    "exp_9f5a7ac8fae76e85ed5b241e": "faaea42b3e98d35927bfb94b25d1fbfdd5b06595f3c2c47f2581af2bb1c8d564"
+  }
+}

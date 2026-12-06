@@ -1,0 +1,21 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_1656be719b654ca49f1d465e5e46c383", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": "return_controls.py", "max_bytes": 18000}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_1631074e2c8e45b2a3b9dca683c1a659", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": "axial_cold_start.py", "max_bytes": 9000}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_bf6e4a81924a4748bf325f93dc677f61", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": "return_inputs/return_summary.json", "max_bytes": 5000}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_7dbb0465849f449cb8251df8c53f8fdb", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": "prior_report_assessment.json", "max_bytes": 13000}

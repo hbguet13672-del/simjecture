@@ -1,0 +1,20 @@
+{
+  "id": "note_45023e1add00ea9f485e7880",
+  "created_at": 1796447861.390404,
+  "authority": "worker_note",
+  "statement": "\u72ec\u7acb\u6267\u884c32x32x80\u7f51\u683c\uff0c2fs/100\u6b65\u4e0e1fs/200\u6b65\uff1b\u56fa\u5b9a\u79cd\u5b50\u3001\u7269\u7406\u57df1x1x2.5mm\u3001\u521d\u6001\u53ca\u7269\u7406\u8f93\u51fa\u8282\u594f\u3002\u6838\u5bf9\u521d\u6001\u4e00\u81f4\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction xpinch_dt_control",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "consistent": "\u80fd\u91cf\u672b\u6001\u5dee<1%\u4e14\u901a\u91cf\u53ef\u6838\u67e5\u3002",
+    "sensitive": "\u672b\u6001\u5dee>=1%\u6216\u635f\u5931\u9879\u672a\u6062\u590d\u3002"
+  },
+  "estimated_seconds": 300.0,
+  "evidence_bindings": {}
+}

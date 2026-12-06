@@ -1,0 +1,59 @@
+{
+  "transport": "radial",
+  "refine": 1,
+  "actual_end_ps": 12.0,
+  "source_energy_j": 0.06481077254750037,
+  "final_charge_nc": -7.535030083224214,
+  "hydrogen_gain_j": 0.7438298341131333,
+  "closure_j": -0.7697730638154994,
+  "resolvable": false,
+  "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+  "initial_hydrogen_j": 0.0001066176874072436,
+  "final_hydrogen_j": 0.7439222585147268,
+  "absorbed_hydrogen_j": 1.4193285813716613e-05,
+  "work_weighted_l1_relative": 0.044537807284430866,
+  "sample_work_j": {
+    "wr_j": 0.7252054996591139,
+    "wphi_j": 0.004682669988008834,
+    "wz_j": 0.002884619067189524
+  },
+  "initial_total_including_source_j": 21.339073949891752,
+  "initial_total_before_source_j": 21.274263177344253,
+  "final_native_field_quadrature_note": "native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic",
+  "source_record": {
+    "mode": "radial",
+    "source_radius_um": 105.0,
+    "center_m": [
+      0.0,
+      0.0,
+      0.00125
+    ],
+    "selected_macro_n": 160,
+    "selected_electron_number": 4045170249780.3604,
+    "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+    "pre_electron_charge_c": -2.831267163821057e-05,
+    "external_charge_c": 0.0,
+    "electron_energy_before_j": 0.04677476879056374,
+    "electron_energy_after_j": 0.1115855413380641,
+    "external_energy_j": 0.06481077254750037,
+    "target_energy_j": 0.06481077254750037,
+    "external_momentum_kg_m_s": [
+      -6.758543130988495e-13,
+      9.228996253280525e-13,
+      8.569093104164512e-11
+    ],
+    "domain_axial_current_before_a": 259655.48861259752,
+    "domain_axial_current_after_a": 253647.8284955269,
+    "impulse_time_s": 0.0,
+    "source_current_note": "impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation",
+    "physical_variant": true
+  },
+  "source_history_rows": 61,
+  "limitations": [
+    "conditional periodic column, no experimental electrode/return-current mapping",
+    "electron Debye/skin scales unresolved",
+    "source impulse is an externally supplied physical variant",
+    "Maxwell source finite differences and time mismatch separately reported",
+    "no experimental MeV qualification"
+  ]
+}

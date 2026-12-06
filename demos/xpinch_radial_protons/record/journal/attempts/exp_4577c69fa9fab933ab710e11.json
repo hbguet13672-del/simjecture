@@ -1,0 +1,59 @@
+{
+  "id": "exp_4577c69fa9fab933ab710e11",
+  "created_at": 1796484183.2700858,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "audit_retained_corrections.py",
+  "inputs": {
+    "audit_retained_corrections.py": "987421ae0de0840cc552e3242618013091b2659fb2fdaae5301ac4f5750a783d",
+    "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+    "fixed_voltage_findings.json": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+    "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+    "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+    "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+    "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+    "shared_formula_control.json": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+    "finite_gap_gate.json": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+    "RESULTS.md": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "03d91d2a123bfebca26a2d2f89900ab912f1dd5da54f6186a479a2c1c59e7411",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_08f42c5c32a84303282630bb",
+  "measured_wall_seconds": 0.25352445896714926,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "retained_corrections.json": {
+      "sha256": "62600420014d6a3f0ad1559b02d73cc2b31e32073323d1f4fac3c228ab804350",
+      "reported_values": {
+        "global_plan": "global_5f6047e44c57ca94f10e13b5",
+        "plan": "note_42009b49b549436486167523",
+        "advice_ref": "3e3518e3e7db4f8c85fdfbdc61cc7852 revise",
+        "source_sha256.analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+        "source_sha256.fixed_voltage_findings.json": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+        "source_sha256.voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+        "source_sha256.voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+        "source_sha256.data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+        "source_sha256.constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+        "source_sha256.shared_formula_control.json": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+        "source_sha256.finite_gap_gate.json": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+        "source_sha256.RESULTS.md": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "70e06e38d39986aeb7309db2eeaadeeee365d8683ca825e042f38aac198e150b"
+}

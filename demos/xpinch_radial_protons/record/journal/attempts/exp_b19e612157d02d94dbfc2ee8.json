@@ -1,0 +1,46 @@
+{
+  "id": "exp_b19e612157d02d94dbfc2ee8",
+  "created_at": 1796460376.3638163,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "electrode_linearity_control.py",
+  "inputs": {
+    "electrode_linearity_control.py": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+    "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "5fabb104ebfa243d772b3dd0ba18968cea7c0d4add8f377546bbad07fbd112ff",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "measured_wall_seconds": 1.562411310034804,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "electrode_linearity.json": {
+      "sha256": "99aecda00ed49b45c164b44fb51f1e9ff04f897b62b9c84cb61743a8156ac846",
+      "reported_values": {
+        "zero_source_charge_max": 0.0,
+        "reverse_charge_relative": 0.0,
+        "center_quadrature_relative_voltage": 3.6307101414964315e-07,
+        "mean_value_relative_voltage": 6.092425767033691e-18,
+        "reference_voltage_ratio_panel_integrated": 0.9567077387829975,
+        "source_sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+        "scope": "Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence."
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "de58488dceb987cfb9cbd6afbef63b5ab4278f7f96b4a6458b05722a6bb84c45"
+}

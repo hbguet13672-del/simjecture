@@ -1,0 +1,52 @@
+{
+  "id": "exp_9ebf568561c8dfee8d11e8ed",
+  "created_at": 1796460251.7123642,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "analyze_electrode.py",
+  "inputs": {
+    "analyze_electrode.py": "0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+    "electrode_analysis_inputs/electrode_budget.json": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+    "electrode_analysis_inputs/electrode_control.json": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "fa1980560470e245edf0fae4d7cafd4c87ec5886a87905a8c992818df2e1af20",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "measured_wall_seconds": 1.2104892939678393,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "electrode_summary.json": {
+      "sha256": "01ea98505924a3034e20366b435ec4a299f58707d95a04928e4b9e6d13695e2a",
+      "reported_values": {
+        "max_geometry_shift": 0.10954064657976614,
+        "mesh_relative": 4.7734177233804687e-05,
+        "reference_voltage_ratio": 0.9567073914301486,
+        "reference_charge_nc": 40.297926792053616,
+        "sensitive_charge_nc": 43.29599579496389,
+        "sensitive_name": "source_low",
+        "control_relative": 0.00035534048408925045,
+        "control_mesh_relative": 0.0010199805550538121,
+        "boundary_rms_max": 0.00043374835904588674,
+        "boundary_max": 0.006167552524041995,
+        "complete_solver_wall_s": 31.492012073053047,
+        "qualification": "Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping."
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "e33cb7d8cc377c60d3c1d69360ad44c0ff553b71ce7da7a05299760555534a27"
+}

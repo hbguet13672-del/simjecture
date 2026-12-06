@@ -1,0 +1,181 @@
+{
+  "phase": "finished",
+  "report_status": "reviewed",
+  "trigger": "cutoff",
+  "budget_revision": 1,
+  "finished_at": 1796486181.0623882,
+  "error": null,
+  "updated_at": 1796486181.0624971,
+  "reused_report_review": null,
+  "assessment": {
+    "decision": "accepted",
+    "summary": "The strongest established result is a substantive constraint on mechanism identification: nearly radial MeV proton escape can be powered entirely by axial electric work within the declared prescribed-field model. Starting at 10 eV, case 1 reaches 2.998862 MeV at 99.453590°, with Wz=2.998852 MeV and Wr=0. Independent integration controls and review_d04c77dd7df797146564429d support this local interpretation. A second useful result excludes the retained 3 MV configurations from meeting the specified shot-3366 nominal 3.15 MeV incident-energy requirement under their stated field continuation: their maximum is 2.999628145 MeV, a deficit of at least 0.150371855 MeV. The report presents these findings without claiming experimental reproduction. Its corrected zero-Ez account matches the recorded first events, and its failed PIC comparison is accurately retained: the 1.498115088 J paired residual is 555 times the intervention response. Original paper text, selected execution receipts, source equations, numerical outputs, correction records and existing reviews were inspected. Figures were assessed through numerical sources and plotting provenance; PNGs, NPZ arrays and original spreadsheet binaries were not independently rendered or decoded because no format-aware tool was available. The report is an acceptable substantive closeout at the recorded compute ceiling. Acceptance changes no scientific claim verdict, method restriction, hold or experiment stage.",
+    "issues": [],
+    "knowledge_assessments": [],
+    "goal_assessment": {
+      "answered": false,
+      "research_support": {
+        "main_support": {
+          "statement": "1. Evidence supporting the ORIGINAL MAIN PROPOSITION (证明或支持主目标): experimentally constrained current disruption generates sufficient radial electric work to explain radial MeV protons, axial acceleration followed by magnetic bending is insufficient, and competing radial sources can be distinguished by controlled predictions.",
+          "support": 0.5,
+          "argument": "S=50/100. No established result supports this complete experimental proposition. The original paper's radial energetic emission, hard-x-ray correlation and gap formation motivate disruption but do not uniquely identify the field source. The electrostatic calculation gives conditional charge requirements, including approximately 40.29793 nC for a mean source-surface potential of 3.3 MV, rather than demonstrating charge formation or persistence. The executed PIC intervention fails its attribution criterion. Evidence adequacy is separately 15/100 because relevant observations and controlled local results exist, but the decisive experimental causal comparison is unqualified. This is insufficient decisive evidence, not substantial balanced support and opposition; wholly absent evidence would instead receive 50/50 with adequacy 0. These ratings are evidence-strength judgments, not calibrated truth probabilities. The stored proposition is a candidate; the original open research objective does not predetermine a radial-disruption winner.",
+          "evidence_refs": [
+            "exp_a4feb1b42ba4813520a733b3",
+            "exp_9f5a7ac8fae76e85ed5b241e",
+            "exp_9ebf568561c8dfee8d11e8ed",
+            "review_d04c77dd7df797146564429d"
+          ],
+          "scope": "The complete frozen experimental proposition, including self-consistent field generation, experimental applicability and source discrimination.",
+          "limitations": [
+            "The 3.0/3.3 MV orbit fields and electrostatic normalization are imposed conditions or inferred requirements, not independent local-voltage measurements.",
+            "The method reviews permit limited static or PIC diagnostic reporting; neither qualifies experimental acceleration or causal attribution."
+          ]
+        },
+        "main_refutation": {
+          "statement": "2. Evidence refuting that SAME MAIN PROPOSITION (证伪主目标).",
+          "support": 0.5,
+          "argument": "The complementary refutation rating is 100−S=50/100. The Er=0 witness contradicts the unrestricted inference that radial final motion necessarily requires radial electric work. The original scan records 28 qualifying reverse-polarity configurations and zero among 160 same-polarity configurations; selected finite-return envelopes retain 18 qualifying configurations. This challenges a direction-only dismissal of axial alternatives. It does not establish an experimentally admissible counterexample to the complete proposition, because the required local polarity, accelerating field and detector compatibility remain unverified. Conversely, the 3 MV energy deficit excludes those supply configurations under the stated continuation, not axial acceleration generally. The failed PIC comparison limits inference and supplies no physical refutation of a source mechanism.",
+          "evidence_refs": [
+            "exp_35f0f72c478f6347343b4c04",
+            "exp_d01b413d3cf6bc0069e4f12d",
+            "exp_f4f5ee67554740b0487d6171",
+            "exp_cc656b4c0e491fa4ac6f77f9",
+            "exp_43236f6950de680a79ff200b",
+            "exp_a4feb1b42ba4813520a733b3"
+          ],
+          "scope": "Refutation strength for exactly the experimental proposition in section 1, with narrower model-level counterexamples kept separate.",
+          "limitations": [
+            "Finite sampled zero counts do not exclude a continuous parameter domain; configuration counts are not emission probabilities.",
+            "Conical surfaces impose losses without conductor-consistent electric potentials, and the 5 mm exit is a detector proxy.",
+            "Missing histories, failed executions and unperformed tests are not physical counterexamples."
+          ]
+        },
+        "evidence_adequacy": 0.15,
+        "comparable_goals": [
+          {
+            "statement": "3. OTHER ESTABLISHED GOALS OF COMPARABLE SCIENTIFIC VALUE (证明或支持其他同等价值目标), result A: axial electric work plus magnetic bending can produce nearly radial MeV first escape in the declared prescribed-field model.",
+            "support": 0.95,
+            "argument": "Support=95/100, with local evidence adequacy approximately 90/100. Case 1 starts at 10 eV and reaches K=2.998862 MeV with Wz=2.998852 MeV, Wr=0 and angle 99.453590°. Across 60 selected original controls, first events agree; the finest Boris comparison has maximum angular difference 0.0021583° and position difference 0.0038297 μm. The existing independent scientific review accepts this local interpretation while retaining the root verdict. Finite-return and fixed-voltage extensions remain exploratory, with accepted scoped reports rather than new supported claim verdicts. In the latter, case 1 at imposed 3.3 MV reaches 3.298747205 MeV at 76.946778°, whereas cases 5 and 229 first leave through the upper aperture. These extensions reinforce the conditional distinction between energy supply and escape geometry.",
+            "evidence_refs": [
+              "exp_35f0f72c478f6347343b4c04",
+              "exp_d01b413d3cf6bc0069e4f12d",
+              "review_d04c77dd7df797146564429d",
+              "exp_f4f5ee67554740b0487d6171",
+              "exp_cc656b4c0e491fa4ac6f77f9",
+              "exp_66c29cf430cff670f88fbd70",
+              "report_faf2a0bb34dd093baf877766"
+            ],
+            "scope": "Numerical existence within prescribed static axial E, Er=0, an axisymmetric azimuthal B field, stated loss boundaries, a 5 mm radial proxy exit and at most 1 ns evolution.",
+            "limitations": [
+              "This is scoped numerical support, not a formal mathematical existence proof or experimental mechanism validation.",
+              "Integrator discrepancies measure numerical agreement within the model, not experimental uncertainty or PIC field accuracy.",
+              "Actual field formation, azimuthal anisotropy, detector acceptance, yield and source reconstruction are outside the established result."
+            ],
+            "comparable_value_reason": "It resolves a central mechanism-identification question in the original task: whether emission direction alone determines energy-transfer direction. The explicit counterexample invalidates that inference and prevents unsupported causal attribution, a substantive contribution comparable to the discrimination objective."
+          },
+          {
+            "statement": "Section 3, result B: the retained 3 MV configurations cannot meet shot 3366's specified nominal 3.15 MeV incident-energy requirement under continuation of their original Gaussian field and no additional positive work.",
+            "support": 0.95,
+            "argument": "Support=95/100 for the conditional accounting result, with local evidence adequacy approximately 90/100. Of 32 retained configurations, 24 qualify for this comparison: six column references and 18 closed-return configurations. Their maximum calculated energy including the stated remaining field work is 2.999628145064866 MeV, leaving at least 0.150371854935134 MeV. Separate Gaussian-tail quadrature supports the calculation; the maximum energy-ledger discrepancy is 1.9109×10⁻12 MeV. The original paper identifies 3.15 MeV as the inferred incident requirement for 10 μm Al plus 109 μm HD-V2, so subtracting those same losses again would be incorrect. report_a453726a7a5c5484d3dcd4d6 accepts this bounded report without approving a scientific claim.",
+            "evidence_refs": [
+              "exp_43236f6950de680a79ff200b",
+              "exp_e7863ee44ee3742822ca3fd2",
+              "report_a453726a7a5c5484d3dcd4d6"
+            ],
+            "scope": "The retained specified 3 MV configurations, the original static Gaussian continuation, no additional positive work, and shot 3366's stated nominal pre-stack requirement.",
+            "limitations": [
+              "Experimental threshold uncertainty and the physical applicability of the field continuation are unquantified; displayed numerical precision is not experimental precision.",
+              "The tiny quadrature and ledger differences are consistency checks, not certified total error bounds.",
+              "The result excludes neither other axial supply models nor higher imposed voltages, and sufficient energy alone does not establish detectability."
+            ],
+            "comparable_value_reason": "This supplies an independent necessary-condition exclusion for proposed explanations of the actual diagnostic signal. It prevents a kinematic witness from being mistaken for an experimental explanation and identifies the quantitative supply gap that any such explanation must address."
+          }
+        ],
+        "strongest_conclusion": "A controlled numerical counterexample establishes that final proton direction does not uniquely identify electric-work direction. The original 10 eV case reaches 2.998862 MeV at 99.453590° with Wz=2.998852 MeV and Wr=0. Selected finite-return envelopes retain 18 qualifying configurations; the exploratory fixed 3.3 MV case reaches 3.298747 MeV at 76.946778° after 0.234746490 ns, while its comparison cases leave through the upper aperture. Separately, the retained 3 MV configurations fail the specified nominal film-stack energy requirement under their declared continuation. The precise unresolved boundary is whether experimentally generated fields, conducting boundaries, circuit and plasma feedback, and transport to the actual detector permit either acceleration candidate to explain the measurements. Formal root status remains needs_revision/unresolved. These are scoped numerical findings, not mathematical proof of an experimental mechanism. Only the original falsification track operated: parallel_proof was disabled and no proof_exp_ results were recorded."
+      },
+      "criterion_scores": {
+        "reproduce": {
+          "completion": 0.0,
+          "evidence_refs": [
+            "exp_3ef75f42c31fe3f4f04eb306",
+            "exp_a4feb1b42ba4813520a733b3",
+            "exp_9f5a7ac8fae76e85ed5b241e",
+            "exp_f4f5ee67554740b0487d6171"
+          ],
+          "finding": "No qualified self-consistent reproduction of the experimental energy-angle distribution and equivalent source diagnostics exists. The approximately 210 μm diameter, 270 μm height and inferred duration below 1 ns are diagnostic observables; initialization dimensions and single-particle flight times do not reproduce them.",
+          "remaining": [
+            "Establish experimentally defensible conductor, reservoir, supply and return-current physics with hydrogen-carbon-electron feedback, or a supported reduction covering that domain.",
+            "Demonstrate consequential field, component-work and energetic-tail accuracy and compare matching detector and virtual-source observables."
+          ]
+        },
+        "discriminate": {
+          "completion": 0.4,
+          "evidence_refs": [
+            "exp_35f0f72c478f6347343b4c04",
+            "exp_d01b413d3cf6bc0069e4f12d",
+            "exp_f4f5ee67554740b0487d6171",
+            "exp_cc656b4c0e491fa4ac6f77f9",
+            "exp_43236f6950de680a79ff200b",
+            "exp_e7863ee44ee3742822ca3fd2"
+          ],
+          "finding": "Useful partial discrimination is established: an Er=0 trajectory with independently accumulated axial work reaches a nearly radial MeV first exit. Finite-return results preserve this possibility within selected envelopes. The conditional energy deficit also distinguishes transport existence from sufficient supply, but neither result selects the experimental mechanism.",
+          "remaining": [
+            "Constrain local field polarity, path-integrated work, duration and current closure under experimental conditions.",
+            "Determine electric-work components and magnetic deflection for the population reaching the actual detector."
+          ]
+        },
+        "rivals": {
+          "completion": 0.0,
+          "evidence_refs": [
+            "exp_a4feb1b42ba4813520a733b3",
+            "exp_3aea2456b564c149df5c7ccb",
+            "exp_089311f8237a6f601f390a9a",
+            "exp_bd19610b4d3ca14083c9c3e9"
+          ],
+          "finding": "The executed radial-minus-axial hydrogen response is −0.002699275706 J, but paired absolute complete residuals total 1.498115087966 J, approximately 2775 times the allowed 0.000539855141 J residual. Equal injected energy leaves different momentum and current. No experimentally scoped competing source is falsified.",
+          "remaining": [
+            "Resolve source-intervention responses above complete accounting and component-work uncertainty while controlling charge, energy, momentum and current."
+          ]
+        },
+        "predict": {
+          "completion": 0.0,
+          "evidence_refs": [
+            "exp_cc656b4c0e491fa4ac6f77f9",
+            "exp_66c29cf430cff670f88fbd70",
+            "exp_68a393d4294903ed87111701"
+          ],
+          "finding": "No revised experimental explanation has passed an independent physical prediction test at an unused condition. The imposed 3.3 MV comparison and agreement between integrators are conditional model results, not that prediction test.",
+          "remaining": [
+            "From a supported physical candidate, fix an unused-condition prediction and its rejection criterion, then test it without retuning."
+          ]
+        }
+      },
+      "answer": "The run answers a central inferential part of the original question: observed radial motion alone does not establish radial electric work. Against all seven current leaves: return_transport has paired first-event classifications and integration controls, including 18 qualifying closed-field configurations, but its analytic fields do not qualify a discretized electromagnetic solver or experimental transport. Axial_reachability lacks experimentally established local polarity, path work and duration. Radial_rivals fails response-level attribution and does not isolate charge loss from directed current. Ledger_validity fails its residual-versus-response criterion despite successful initial-energy reconciliation. Open_data_constraints records recovered contents and useful shot-specific inputs, while subsequent controls correctly withdraw the claimed discriminating constraint; inspection is not exhaustive. Diagnostic_energy substantially meets its stated conditional accounting criterion, with the 0.150371855 MeV nominal deficit and unspecified experimental threshold uncertainty disclosed. Detector_sufficiency lacks executed external transport, calibrated acceptance, yield and virtual-source reconstruction. None has its own current supported claim review; the two accepted scoped reports do not supply those verdicts. The inspected PIC source has axial periodicity and transverse absorption, whereas the orbit model has prescribed fields and loss surfaces. Together they do not satisfy the required finite-boundary, CH2-feedback, field-accuracy and detector-observable coverage, and no supported reduction establishes equivalence. The frozen record confirms exhausted experiment time, so an honest unanswered closeout is appropriate.",
+      "coverage": {
+        "return_transport": [],
+        "radial_rivals": [],
+        "axial_reachability": [],
+        "ledger_validity": [],
+        "open_data_constraints": [],
+        "diagnostic_energy": [],
+        "detector_sufficiency": []
+      },
+      "unresolved_questions": [
+        "Can the necessary local polarity, path-integrated work and field duration arise from experimentally admissible current closure and supply?",
+        "Do conductor-consistent fields and calibrated external transport preserve the conditional witnesses and reproduce the detector signal?",
+        "Can source-specific responses be resolved above accounting and component-work uncertainty while separating charge loss, directed momentum and current?",
+        "Can further consequential content in the recovered dataset constrain these mappings beyond the inspected subset?"
+      ],
+      "next_decomposition": [
+        "Separate experimental field accessibility from conditional transport: constrain polarity, path work, duration and return-current geometry before expanding prescribed-field scans.",
+        "Keep the established nominal energy exclusion separate from detector sufficiency; address coordinate registration, external fields, acceptance and equivalent virtual-source diagnostics as a distinct branch.",
+        "Make finite-gap field generation and response-level energy/work accuracy prerequisites for causal source comparisons; preserve failed receipts and complete residuals.",
+        "For a resourced continuation, obtain each consequential leaf's own independent claim review, then test a source-specific intervention and an unused-condition prediction without treating report acceptance as scientific completion."
+      ]
+    }
+  },
+  "report": "report_reviews/2c41a5f6696884a43b0e8eecae3255567a31f049f3937d38187ebee9ef3a3e39/RESULTS.md",
+  "packet": "report_reviews/2c41a5f6696884a43b0e8eecae3255567a31f049f3937d38187ebee9ef3a3e39/packet.json",
+  "report_sha256": "20b164f165f524bc912bd59320fa0f319b6bc932138e9eb8f6db85919fd3f829",
+  "packet_sha256": "2a328389ae74759735677c507bf8997163069c5806cb842dbf6ec89728896805"
+}

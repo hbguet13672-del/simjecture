@@ -373,7 +373,7 @@ def build_inventory(root, invocation, tracks, body):
             exclusions.append(dict(path=label, reason="Executable or installed runtime dependency",
                                    sha256=reference["sha256"]))
             return
-        if suffix in IMAGE_SUFFIXES:
+        if suffix in IMAGE_SUFFIXES or header.startswith((b"\x89PNG", b"\xff\xd8\xff", b"GIF8")):
             try:
                 from PIL import Image
 
@@ -433,7 +433,13 @@ def build_inventory(root, invocation, tracks, body):
             except Exception as error:
                 block(reference, label, "PDF could not be fully decoded: " + str(error)[:300])
             return
-        if suffix in {".npz", ".npy"}:
+        npz = False
+        if zipfile.is_zipfile(frozen):
+            with zipfile.ZipFile(frozen) as package:
+                npz = bool(package.namelist()) and all(
+                    name.endswith(".npy") for name in package.namelist()
+                )
+        if suffix in {".npz", ".npy"} or header.startswith(b"\x93NUMPY") or npz:
             try:
                 import numpy as np
 
@@ -451,7 +457,7 @@ def build_inventory(root, invocation, tracks, body):
                     return dict(dtype=str(array.dtype), shape=list(array.shape),
                                 values=values(array))
 
-                if suffix == ".npz":
+                if npz:
                     with np.load(frozen, allow_pickle=False) as arrays:
                         decoded = {key: field(arrays[key]) for key in arrays.files}
                 else:
@@ -480,7 +486,8 @@ def build_inventory(root, invocation, tracks, body):
             except (OSError, sqlite3.Error, ValueError) as error:
                 block(reference, label, "Database read failed: " + str(error)[:300])
             return
-        archive = suffix in {".gz", ".tgz", ".zip", ".tar"}
+        archive = (suffix in {".gz", ".tgz", ".zip", ".tar"}
+                   or header.startswith((b"PK\x03\x04", b"\x1f\x8b")))
         if archive:
             if depth >= 8:
                 block(reference, label, "Nested archive needs another reader; approval is blocked")
@@ -546,6 +553,15 @@ def build_inventory(root, invocation, tracks, body):
                 for _ in source:
                     pass
         except UnicodeError as error:
+            try:
+                from .scientific_data import selected_data
+
+                value, info = selected_data(frozen)
+                add(freeze_json(root, dict(original=reference, data=value, decoding=info)), label,
+                    original=reference)
+                return
+            except (ValueError, OSError, ImportError):
+                pass
             if suffix in {".log", ".stderr", ".stdout"}:
                 text = frozen.read_bytes().decode("utf-8", errors="backslashreplace")
                 add(freeze_json(root, dict(original=reference, text=text,

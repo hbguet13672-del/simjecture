@@ -1,0 +1,24 @@
+{
+  "id": "note_a4b9aa2594ba358037ae64f6",
+  "created_at": 1796461073.3950753,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_9ebf568561c8dfee8d11e8ed"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "boundary_max": [
+      "electrode_summary.json",
+      "boundary_max"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_9ebf568561c8dfee8d11e8ed": "9755b8f9a9ced669b17e6043b325b71b4d417bcddc4fe360a3b485d8c18e8da9"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "mode": "radial",
+  "source_radius_um": 105.0,
+  "center_m": [
+    0.0,
+    0.0,
+    0.00125
+  ],
+  "selected_macro_n": 160,
+  "selected_electron_number": 4045170249780.3604,
+  "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+  "pre_electron_charge_c": -2.831267163821057e-05,
+  "external_charge_c": 0.0,
+  "electron_energy_before_j": 0.04677476879056374,
+  "electron_energy_after_j": 0.1115855413380641,
+  "external_energy_j": 0.06481077254750037,
+  "target_energy_j": 0.06481077254750037,
+  "external_momentum_kg_m_s": [
+    -6.758543130988495e-13,
+    9.228996253280525e-13,
+    8.569093104164512e-11
+  ],
+  "domain_axial_current_before_a": 259655.48861259752,
+  "domain_axial_current_after_a": 253647.8284955269,
+  "impulse_time_s": 0.0,
+  "source_current_note": "impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation",
+  "physical_variant": true
+}

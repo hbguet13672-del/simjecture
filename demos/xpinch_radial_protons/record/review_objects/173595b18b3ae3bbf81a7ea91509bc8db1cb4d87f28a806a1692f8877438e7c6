@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"action\": \"schema\", \"inputs\": {\"action\": \"update_cycle\"}}", "name": "research_direction", "description": null}, "id": "call_f1b6d6160b0b47d8bbbfc5517ec4ba7d", "type": "function"}]}

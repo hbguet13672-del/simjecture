@@ -1,0 +1,128 @@
+{
+  "id": "exp_b19e612157d02d94dbfc2ee8",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796460376.3638163,
+  "timeout": 14560.87559723854,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "electrode_linearity_control.py",
+    "args": [],
+    "inputs": {
+      "electrode_linearity_control.py": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+      "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "electrode_linearity.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "zero_source_charge_max": [
+      "electrode_linearity.json",
+      "zero_source_charge_max"
+    ],
+    "reverse_charge_relative": [
+      "electrode_linearity.json",
+      "reverse_charge_relative"
+    ],
+    "mean_value_relative_voltage": [
+      "electrode_linearity.json",
+      "mean_value_relative_voltage"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 10000,
+    "temporary_bytes": 10000000,
+    "archive_bytes": 30000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "research_direction": "finite_electrode_source_budget",
+  "pid": 639740,
+  "worker_identity": {
+    "pid": 639740,
+    "starttime": "36084935",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_b19e612157d02d94dbfc2ee8"
+    ],
+    "launched_at": "2026-12-05T08:46:16.663196+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796460376.6633584,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"zero_source_charge_max\": 0.0, \"reverse_charge_relative\": 0.0, \"center_quadrature_relative_voltage\": 3.6307101414964315e-07, \"mean_value_relative_voltage\": 6.092425767033691e-18, \"reference_voltage_ratio_panel_integrated\": 0.9567077387829975, \"source_sha256\": \"aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09\", \"source_experiments\": [\"exp_f746809d1673b2a05684a66d\", \"exp_01bb0dc382f479be95871b57\"], \"scope\": \"Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence.\"}",
+    "stderr": "/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.\n  If increasing the limit yields no improvement it is advised to analyze \n  the integrand in order to determine the difficulties.  If the position of a \n  local difficulty can be determined (singularity, discontinuity) one will \n  probably gain from splitting up the interval and calling the integrator \n  on the subranges.  Perhaps a special-purpose integrator should be used.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected\n  in the extrapolation table.  It is assumed that the requested tolerance\n  cannot be achieved, and that the returned result (if full_output = 1) is \n  the best which can be obtained.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 15689,
+    "retained_workspace_bytes": 8134,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.562411310034804,
+    "workspace_bytes": 8134,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "electrode_bem.py": {
+      "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "bytes": 5701
+    },
+    "electrode_linearity.json": {
+      "sha256": "99aecda00ed49b45c164b44fb51f1e9ff04f897b62b9c84cb61743a8156ac846",
+      "bytes": 579
+    },
+    "electrode_linearity_control.py": {
+      "sha256": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+      "bytes": 1854
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796460378.2454305
+}

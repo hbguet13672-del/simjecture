@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_69e99fceb8ae454f9ab4b34f581adfa0", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom lab import lab\nimport inspect,json\nprint(inspect.signature(lab.wait));print(lab.wait('exp_9734b661f3dc67c629cc56a6'))\nPY", "timeout_seconds": 30}

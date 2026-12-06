@@ -1,0 +1,14 @@
+{
+  "id": "note_991e6c5770022fd2c044878b",
+  "created_at": 1796449662.2330627,
+  "authority": "worker_note",
+  "statement": "\u539f\u751fschema\u8bfb\u53d6\u4e4b\u524d\u8bef\u7528lab.explore(schema,{action:...})\uff0c\u8fd4\u56deEmpty extra\u5b57\u6bb5\u9519\u8bef\uff1b\u6539\u7528research_direction\u539f\u751fschema\u3002\u79d1\u5b66\u8ba1\u5212\u4e0e\u8bc1\u636e\u6807\u51c6\u4e0d\u53d8\u3002",
+  "kind": "implementation",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}

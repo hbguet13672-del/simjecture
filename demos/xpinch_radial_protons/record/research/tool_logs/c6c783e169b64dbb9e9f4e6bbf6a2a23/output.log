@@ -1,0 +1,25 @@
+exp_9ffac3ed223fd178b6dbf36d running {'wall_seconds': None, 'returncode': None, 'timed_out': None}
+exp_f402cacde1e9e0b97439e4c2 succeeded {'wall_seconds': 84.90278622496407, 'returncode': 0, 'timed_out': False}
+global_ack 1796451867.3451838
+workflow minimal
+{
+  "id": "note_634263866c292de5e2125aa3",
+  "created_at": 1796451866.57123,
+  "authority": "worker_note",
+  "statement": "承接9B 0f112e5a87504f5783c677c1adecdd84 revise及Director replan：先一次4ps同窗dt/2(1fs×4000步)，与exp_f402cacde1e9e0b97439e4c2配对，保留1%末态差标准及完整边界账本，检验能量和电功诊断；不将未解析横向空间误差视为机制。生成WINDOW_PLAN.md/window_budget.json，列150000步/6368秒基线及全周期。遵从优先全局计划，长窗前必须完成库存、边界及数值门控；门控失败则有界边界敏感性实验，不能以旧局部计划绕过。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f402cacde1e9e0b97439e4c2"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "时间误差": "同窗dt减半使结果明显改变，先修复",
+    "边界空间误差": "dt减半不足以修复，比较边界与网格，不赋予机制资格"
+  },
+  "estimated_seconds": 2400.0,
+  "evidence_bindings": {
+    "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74"
+  }
+}

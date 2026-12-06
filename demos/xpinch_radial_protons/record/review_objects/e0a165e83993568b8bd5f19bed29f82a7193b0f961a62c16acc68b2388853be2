@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_1bbcb6bb2d5a499680b1fc2f9d025295", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "warpx", "path": "references/time-integration.md", "offset": 0}

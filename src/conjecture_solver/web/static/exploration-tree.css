@@ -5,6 +5,21 @@
   border-radius: 0.65rem;
   overflow-wrap: anywhere;
 }
+.claim-exploration-choices { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.claim-exploration-choices button {
+  flex: 1 1 240px; min-width: 0; max-width: 100%; text-align: left;
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.45;
+}
+.claim-exploration-choices button[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--accent-soft, var(--soft));
+  color: var(--accent-strong, var(--accent));
+}
+.claim-choice-statement {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  line-clamp: 3; overflow: hidden;
+}
+.claim-exploration-choices + p { font-size: 13px; color: var(--muted); }
+.claim-exploration-inspector { min-width: 0; margin-block: 18px; }
 .exploration-tree h3, .exploration-tree h4, .exploration-tree h5 { margin: .4rem 0; }
 .exploration-switch, .exploration-heading {
   display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
@@ -12,6 +27,8 @@
 .exploration-switch { margin-block: .65rem; }
 .exploration-heading { justify-content: space-between; margin-bottom: .65rem; }
 .exploration-heading > span { color: var(--muted, #506361); font-size: .9rem; }
+.exploration-structure-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; max-width: 100%; font-size: .85rem; }
+.exploration-structure-choice select { max-width: 100%; font: inherit; }
 .exploration-canvas {
   --connector: var(--muted, #647873);
   overflow: auto; padding: .65rem .25rem; max-height: min(64vh, 42rem);

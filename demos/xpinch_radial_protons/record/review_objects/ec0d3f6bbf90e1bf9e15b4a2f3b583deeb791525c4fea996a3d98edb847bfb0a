@@ -1,0 +1,20 @@
+{
+  "id": "note_ec4c38bccfee89d73a3d858e",
+  "created_at": 1796456935.7903059,
+  "authority": "worker_note",
+  "statement": "32x32x80\u30012fs\u30016000\u6b65\u7684\u65e0\u6e90/\u5f84\u5411/\u8f74\u5411\u72ec\u7acb\u6f14\u5316\uff0c\u518d\u5bf9\u4e24\u5e72\u9884\u505a\u4e24\u500d\u7f51\u683c\u63a7\u5236\u3002\u8bb0\u5f55\u672b\u6001\u539f\u751f\u573a\u3001\u7c92\u5b50\u53caMaxwell\u5f84\u5411\u6e90\u9879\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction matched_electron_transport",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "resolvable": "\u54cd\u5e94\u53ef\u5206\u8fa8\u4e14\u901a\u8fc7\u6b8b\u5dee\u53ca\u7f51\u683c\u95e8\u63a7\uff0c\u6309\u51c0\u7535\u8377\u548cWr\u5173\u7cfb\u533a\u5206\u4e0b\u4e00\u63a7\u5236\u9009\u62e9\u3002",
+    "unidentified": "\u8026\u5408\u3001\u6b8b\u5dee\u6216\u7a7a\u95f4\u654f\u611f\u6027\u963b\u6b62\u5206\u8fa8\u3002"
+  },
+  "estimated_seconds": 8200.0,
+  "evidence_bindings": {}
+}

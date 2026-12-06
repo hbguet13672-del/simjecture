@@ -1,0 +1,46 @@
+matched_transport_direction.json:85:  "measurement_definitions": {
+matched_transport_direction.json:160:            "metric": "resolvable",
+matched_transport_direction.json:176:            "metric": "resolvable",
+field_source_direction.json:37:  "metrics": {
+field_source_direction.json:55:  "measurement_definitions": {
+field_source_direction.json:173:            "metric": "overlap_count",
+field_source_direction.json:177:            "metric": "control_max_relative",
+field_source_direction.json:193:            "metric": "overlap_count",
+field_source_direction.json:197:            "metric": "control_max_relative",
+xpinch_diagnostic.py
+lab.py
+summarize_field_source.py
+audit_axial_events.py
+compare_4ps.py
+xpinch_4ps_control.py
+reduced_energy_budget.py
+finite_gap_orbits.py
+WINDOW_PLAN.md
+build_boundary.py
+register_4ps.py
+repaired_hooks.py
+boundary_hooks.py
+compare_spatial.py
+audit_particle_sampling.py
+register_reachability.py
+field_source_control.py
+field_ledger.py
+compare_dt.py
+orbit_pz_audit.py
+field_source_bounds.py
+xpinch_dt_probe.py
+xpinch_3d_pilot.py
+summarize_axial.py
+diagnostic_hooks.py
+compare_boundary.py
+axial_boris_control.py
+orbit_boris_control.py
+audit_loaded_ledger.py
+register_directions.py
+register_dt.py
+build_diagnostic.py
+axial_cold_start.py
+xpinch_boundary.py
+RESEARCH_GUIDE.md
+FIELD_SOURCE_PLAN.md
+xpinch_repaired.py

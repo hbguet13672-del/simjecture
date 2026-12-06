@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_6da9ee1cabb44b15a283cebae59c3706", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "rg --files -g '*GUIDE*' -g '*lab*' -g '*hooks*' -g '*xpinch*' -g '*schema*' -g 'FIELD*' -g 'REPAIR*'", "timeout_seconds": 30}

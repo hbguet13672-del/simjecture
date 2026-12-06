@@ -355,7 +355,9 @@ def test_invalid_terminal_metadata_is_rejected_before_import(receipt):
         import_result(object(), {}, object(), receipt)
 
 
-def test_method_validation_requires_fetching_compact_remote_document(tmp_path, registry):
+def test_method_validation_retains_remote_references_until_compact_document_is_fetched(
+    tmp_path, registry,
+):
     service = new_service(tmp_path, registry)
     parent = produce(service)
     kwargs = dict(
@@ -367,9 +369,10 @@ def test_method_validation_requires_fetching_compact_remote_document(tmp_path, r
         rationale="synthetic example",
         validation_experiments=[parent["id"]],
     )
-    with pytest.raises(ValueError, match="fetch remote review documents"):
-        service.method(**kwargs)
-    assert not service._all("methods")
+    pending = service.method(**kwargs)
+    document = pending["evidence"][0]["documents"]["summary.json"]
+    assert document["available"] is False and document["inspected"] is False
+    assert pending["status"] == "queued" and not pending.get("verdict")
     service.fetch_remote(parent["id"], "summary.json")
     method = service.method(**kwargs)
     evidence = method["evidence"][0]

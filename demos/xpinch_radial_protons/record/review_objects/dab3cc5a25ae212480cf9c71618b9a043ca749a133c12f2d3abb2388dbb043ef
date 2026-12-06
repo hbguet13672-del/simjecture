@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"sed -n '1,145p' axial_cold_start.py\", \"timeout_seconds\": 20}", "name": "terminal", "description": null}, "id": "call_ca364b0009c44517a7e2877291043684", "type": "function"}]}

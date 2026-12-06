@@ -14,7 +14,9 @@ from conjecture_solver.research_supervisor import ResearchSupervisor
 
 
 def make(tmp_path, wall=3600):
-    service = ResearchService.create(tmp_path / "study", "A bounded hypothesis", wall_seconds=wall)
+    service = ResearchService.create(
+        tmp_path / "study", "A bounded hypothesis", wall_seconds=wall, workflow_policy="reviewed"
+    )
     instructions = tmp_path / "instructions"
     instructions.write_text("Preserve uncertainty; validate every scientific conclusion.")
     args = argparse.Namespace(
@@ -192,7 +194,7 @@ def test_pending_claim_review_takes_precedence_over_summary(tmp_path, monkeypatc
     assert len(journal_entries(s)) == 3
 
 
-def test_nonfinite_numeric_overflow_is_recorded_as_invalid_json(tmp_path):
+def test_nonfinite_numeric_overflow_is_exposed_without_rejecting_material(tmp_path):
     s, _ = make(tmp_path)
     record(s, "exp_a")
     w = s.root / "experiments/exp_a/workspace/result.json"
@@ -201,4 +203,5 @@ def test_nonfinite_numeric_overflow_is_recorded_as_invalid_json(tmp_path):
     r["artifacts"]["result.json"] = {"sha256": sha(w), "bytes": w.stat().st_size}
     put(s.root / "experiments/exp_a.json", r)
     sync_journal(s)
-    assert "Non-finite" in journal_entries(s)[0]["results"]["result.json"]["error"]
+    values = journal_entries(s)[0]["results"]["result.json"]["reported_values"]
+    assert values["metric.nonfinite"] == "inf"

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_696558aa77b540d080c9d663c1ab5d40", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom lab import lab\nimport json\nfrom pathlib import Path\nr=lab.progress('exp_f04b591f112ec50b67de697d') if False else lab.progress(experiment='exp_f04b591f112ec50b67de697d')\nPath('field_source_receipt.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps(r,ensure_ascii=False)[:9000])\nPY", "timeout_seconds": 30}

@@ -1,0 +1,20 @@
+lab.py:21:    def director_status(self): return self._call('director_status')
+lab.py:25:    def director_ack(self, decision, **kw):
+lab.py:26:        return self._call('director_ack', decision=decision, **kw)
+lab.py:45:    def report_assessment_status(self, identifier):
+lab.py:46:        return self._call('report_assessment_status', identifier=identifier)
+RESEARCH_GUIDE.md:8:Write calculation.py in this working directory; lab.run executes that file directly,
+RESEARCH_GUIDE.md:15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+RESEARCH_GUIDE.md:64:The director manages budget and strategy; source changes need no new human approval when
+RESEARCH_GUIDE.md:65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+RESEARCH_GUIDE.md:102:  A director with operator-delegated authority can increase these for future experiments;
+RESEARCH_GUIDE.md:173:  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+RESEARCH_GUIDE.md:180:  recent transport errors. Ask the director for registration_tuning when a measured
+RESEARCH_GUIDE.md:226:- A research director may stop named experiments and request a concrete replan during
+RESEARCH_GUIDE.md:227:  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+RESEARCH_GUIDE.md:230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+RESEARCH_GUIDE.md:231:  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+RESEARCH_GUIDE.md:257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+RESEARCH_GUIDE.md:261:- With the research director enabled, request actual assistance using
+RESEARCH_GUIDE.md:265:  This queues prompt director attention.
+RESEARCH_GUIDE.md:271:  The director can return advice or assign

@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "case_id": 1,
+      "kind": "column",
+      "return_radius_mm": 5.0,
+      "closure_length_mm": 5.0,
+      "geometry": "cone",
+      "event": "radial_boundary",
+      "end_ns": 0.23154484748472987,
+      "end_x_mm": 4.999999999999999,
+      "end_z_mm": 0.4199854505482812,
+      "angle_deg": 99.453590092688,
+      "energy_mev": 2.9988620047401353,
+      "wz_mev": 2.9988520047397254,
+      "wr_mev": 0.0,
+      "work_error": 1.6490512659098992e-12,
+      "nfev": 7871,
+      "success": true,
+      "survives": true
+    },
+    {
+      "case_id": 1,
+      "kind": "closed",
+      "return_radius_mm": 5.0,
+      "closure_length_mm": 5.0,
+      "geometry": "cone",
+      "event": "radial_boundary",
+      "end_ns": 0.24375128032817736,
+      "end_x_mm": 5.0,
+      "end_z_mm": 1.8748037953799277,
+      "angle_deg": 78.88830823652569,
+      "energy_mev": 2.998862004739663,
+      "wz_mev": 2.9988520047392764,
+      "wr_mev": 0.0,
+      "work_error": 1.6641502990448014e-12,
+      "nfev": 8138,
+      "success": true,
+      "survives": true
+    }
+  ],
+  "survivors": 1,
+  "cases": 2,
+  "max_work_error": 1.6641502990448014e-12,
+  "wall_seconds": 0.1678890929906629,
+  "review_trace": "14a3050214c54411acef8cf5e00fd790 revise",
+  "limitations": [
+    "Static prescribed B/E; not plasma feedback.",
+    "Return radii and closure lengths conditional unmeasured inputs; no angular probabilities.",
+    "Thin conical sheets and apertures are loss surfaces only; imposed Ez does not obey conductor boundary potentials.",
+    "r=5mm is a proxy exit, not experimental detector acceptance.",
+    "Smooth axial closure retains J divergence-free, not plasma force equilibrium or circuit dynamics."
+  ]
+}

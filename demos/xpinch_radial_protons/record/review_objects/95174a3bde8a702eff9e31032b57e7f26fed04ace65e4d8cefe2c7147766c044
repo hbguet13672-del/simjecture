@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_8040f41584504445a07cdb5c9a94f5c1", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "warpx", "path": "references/picmi-interface.md", "offset": 0}

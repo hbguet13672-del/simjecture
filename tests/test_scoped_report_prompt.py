@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from conjecture_solver.research_finalization import ResearchFinalization
+from conjecture_solver.research_report_requirements import REPORT_REVIEW_REQUIREMENTS
 from conjecture_solver.research_service import put
 from conjecture_solver.review_assets import read_asset
 from tests.test_goal_exploration import initialize, study
@@ -28,7 +29,8 @@ def test_scoped_report_prompt_preserves_scope_and_retrievable_packet(tmp_path, l
         SimpleNamespace(root=service.root), frozen, 60
     )
     assert "bounded findings for this decomposition node" in prompt
-    assert "Keep goal_assessment null or answered=false" in prompt
+    assert "cannot establish resolution of the original root goal" in prompt
+    assert REPORT_REVIEW_REQUIREMENTS in prompt
     assert "decision='accepted' or 'needs_revision'" in prompt
     assert '"enum": ["accepted", "needs_revision"]' in prompt
     view = json.loads(prompt.rsplit("\n", 1)[1])

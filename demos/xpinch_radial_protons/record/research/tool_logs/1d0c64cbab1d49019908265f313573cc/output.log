@@ -1,0 +1,13 @@
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+462:At synthesis use the existing deliver action and independent Director, then independent

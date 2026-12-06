@@ -1,0 +1,13 @@
+{"role": "tool", "tool_call_id": "call_544a4ae6412c43df9c47a0aeaf786985"}
+CONTENT:
+{
+  "checks": {
+    "completed": false,
+    "scientific_evidence_eligible": false
+  },
+  "advice_ref": "8b761606496a490f90c11cd559bdbfa0",
+  "plan_ref": "note_2b16b9f62835e3e59abbf73c",
+  "error": "Unexpected keyword argument for warpx: '['warpx_do_divb_cleaning']'",
+  "traceback": "Traceback (most recent call last):\n  File \"xpinch_3d_pilot.py\", line 19, in <module>\n    sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=100,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True,warpx_do_divb_cleaning=False)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/picmistandard/simulation.py\", line 74, in __init__\n    self.handle_init(kw)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/picmistandard/base.py\", line 78, in handle_init\n    raise TypeError(\"Unexpected keyword argument for %s: '%s'\"%(codename, list(codekw)))\nTypeError: Unexpected keyword argument for warpx: '['warpx_do_divb_cleaning']'\n",
+  "wall_seconds": 0.01402671099640429
+}

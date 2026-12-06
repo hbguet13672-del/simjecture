@@ -1,0 +1,104 @@
+rg: DIAGNOSTIC_REPAIR.md: No such file or directory (os error 2)
+register_dt.py:3:D=dict(id='xpinch_dt_control',parent='xpinch_3d_pilot',title='承接9B修订：同物理时窗dt/2与开放能量诊断',question='同初态和吸收边界下，2fs与1fs推进至0.2ps是否给出一致末态？',mechanism='三维Yee/Boris、真实质量CH2和260kA高斯载流初态；控制时间离散误差，不能消除空间未解析误差。',observable='真实步数时间、场粒子能量与Poynting通量、初末粒子数及损失账本。',test='独立执行32x32x80网格，2fs/100步与1fs/200步；固定种子、物理域1x1x2.5mm、初态及物理输出节奏。核对初态一致。',controls=['只在相同物理窗比较；CFL随dt改变','吸收边界须加入Poynting和粒子损失；未闭合不得称守恒','初末粒子数若完全相同且无注入可确认为无粒子损失；否则必须恢复刮除能量','Debye/skin未解析独立保留'],estimated_seconds=300,contribution_kind='numerical_control',bridge_to='xpinch_em',bridge_test='若短窗敏感或损失未闭合，先修复；若一致仅允许安排有空间控制的长窗。',subproblem='selfconsistent',hypothesis_ids=['h_disruption','h_axial'],scope_refs=['goal'],evidence_refs=['exp_9aab036146396183101be452'],evidence_context='承接9B ef6aed9177ff4f138fa324ce365b1604 revise，及note_4751ff0064a3bbc580930280。实际0.0002ns=2e-13s，1.928979s为墙钟。',metrics={'completed':['pilot_result.json','checks.completed'],'actual_end_ns':['pilot_result.json','actual_end_ns'],'evolve_seconds':['pilot_result.json','evolve_seconds']},measurement_definitions={'completed':{'unit':'1','definition':'实际完成步数与有限值检查，非物理资格'},'actual_end_ns':{'unit':'ns','definition':'实际reduced诊断末行物理时间'},'evolve_seconds':{'unit':'s','definition':'初始化和步进墙钟'}},outcomes={'consistent':dict(probability=.6,knowledge_value=.5,prediction='能量末态差<1%且通量可核查。',decision='继续更长窗并独立空间控制。'),'sensitive':dict(probability=.4,knowledge_value=.6,prediction='末态差>=1%或损失项未恢复。',decision='先修复诊断与精度，不能归因物理。')},distinctness='直接承接指定9B revise的同物理时窗独立dt配对。',goal_link='原始MeV复现及做功归因的时间误差控制。',decision_target='是否扩展当前实现的物理窗或先修复诊断。',discrimination_cycle=dict(target='selfconsistent',scope={'time_s':2e-13,'grid':'32x32x80','advice':'ef6aed9177ff4f138fa324ce365b1604'},steps=[dict(id='prepare',phase='preparation',seconds=100,purpose='参数化同源脚本及诊断'),dict(id='base',phase='execution',seconds=45,purpose='2fs独立回执'),dict(id='half',phase='control',seconds=55,purpose='1fs独立回执',independent=True),dict(id='compare',phase='analysis',seconds=70,purpose='核对初态能量及损失',depends_on=['base','half'])],omitted_phases={'review':'工程控制不裁决机制，方法独立审查随完整实验。'},reserve_seconds=30,exits=[dict(outcome='consistent',conditions=[dict(metric='energy_pair_difference',upper=.01),dict(metric='open_budget_closed',equals=True)],action='complete',requires_steps=['base','half','compare'],next_action='仅保留短窗dt，继续空间控制。'),dict(outcome='sensitive',conditions=[dict(metric='open_budget_closed',equals=False)],action='inconclusive',requires_steps=['base','half','compare'],next_action='恢复缺失损失，不能称能量闭合。')],inconclusive_action='保留失败回执和缺失项，不证伪物理。',cost_basis='原型6.19s/100步，配对计算预计30s内；预算含准备分析。'))
+RESEARCH_GUIDE.md:63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+RESEARCH_GUIDE.md:101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+RESEARCH_GUIDE.md:109:  asynchronous experiments can run in parallel when capacity permits. Jobs survive
+RESEARCH_GUIDE.md:189:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+RESEARCH_GUIDE.md:192:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+RESEARCH_GUIDE.md:194:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+RESEARCH_GUIDE.md:218:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+RESEARCH_GUIDE.md:220:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+RESEARCH_GUIDE.md:381:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+RESEARCH_GUIDE.md:433:to reflect once and update ACE/ExpeL. Do not repeat this for every grid point. When new
+RESEARCH_GUIDE.md:476:the host policy. Use the registered asynchronous execution and health observations.
+RESEARCH_GUIDE.md:481:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+cat: DIAGNOSTIC_REPAIR.md: No such file or directory
+# User-space diagnostics only: unmodified registered WarpX solver and initial state.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80]); spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1]); chosen=np.sort(hids)[::max(1,len(hids)//256)]
+for ident,x,u,w in zip(hids,hx,hu,hw):
+ if ident in chosen:
+  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}
+for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+ a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+ # trapezoidal integration of nodal axes, cell integral on cell-centered axes.
+ weights=np.ones(a0.shape)
+ for axis in range(3):
+  if a0.shape[axis]==cells[axis]+1:
+   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5
+ initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))
+initial_energy+=initial_particle_energy
+
+def before():
+ global saved,Eold,diag_time
+ t0=time.monotonic()
+ ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)
+ saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}
+ Eold=electric();diag_time+=time.monotonic()-t0
+
+def scrape():
+ global diag_time
+ t0=time.monotonic(); Enew=None
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc)
+  outside=np.any((x<lo)|(x>=hi),axis=1)
+  if np.any(outside):
+   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]
+   # Unique face assignment at corners: first violated dimension, then its side.
+   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])
+   for f in range(6):
+    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))
+  if isp!=1: continue
+  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]
+  if len(ids1)==0:continue
+  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);xm=.5*(x0+x1)
+  # Independent field integral. No kinetic increment enters the work estimate.
+  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))
+  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)
+  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius
+  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius
+  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)
+  kval=kinetic(u1,m)
+  for j,i in enumerate(ids1):
+   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1
+ diag_time+=time.monotonic()-t0
+callbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)
+
+def finalize_diagnostics():
+ global diagnostic_summary
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))

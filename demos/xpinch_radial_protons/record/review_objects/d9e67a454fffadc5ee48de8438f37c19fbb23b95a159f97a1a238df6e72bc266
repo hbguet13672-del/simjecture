@@ -1,0 +1,1 @@
+{"role": "tool", "content": "{\"ok\": false, \"fields\": [{\"field\": \"direction\", \"reason\": \"A conditional constraint must state which competing decisions differ\"}]}", "tool_call_id": "call_2a3fd3e3c36f42fb892b393724d042a2"}

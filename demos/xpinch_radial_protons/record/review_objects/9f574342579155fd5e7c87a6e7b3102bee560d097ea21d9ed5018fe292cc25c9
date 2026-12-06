@@ -1,0 +1,13 @@
+{
+  "at": 1796479200.5323105,
+  "article_id": 30860120,
+  "doi": "10.6084/m9.figshare.30860120.v1",
+  "public_inventory_count": 211,
+  "verified_downloads": 211,
+  "verified_bytes": 994579605,
+  "copied_additional_files": 77,
+  "md5_and_sha256_verified": true,
+  "download_manifest": "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json",
+  "source_route": "Windows native HTTPS; reverified in WSL",
+  "scope": "All 211 files in the observed public article inventory. Earlier partial-access receipts and unavailable-route records remain historical evidence."
+}

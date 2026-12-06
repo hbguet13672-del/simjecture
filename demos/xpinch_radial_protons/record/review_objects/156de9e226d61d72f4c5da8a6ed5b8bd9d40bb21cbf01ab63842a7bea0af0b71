@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"pwd\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_af95151cb96349afb59bd56cb293cc1e", "type": "function"}]}

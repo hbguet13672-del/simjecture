@@ -1,0 +1,10 @@
+{'id': 'note_3c2419df1905dc090997b511', 'created_at': 1796477211.2160463, 'authority': 'worker_note', 'statement': '承接已revise意见bcd90b75197049b4bb929a8520d914a0及global_e34489468672d406709bb3c7：首项登记为现有32配置只读核对及PNG后处理，分别报告pilot_survivors、survivors及控制覆盖；保留case229。原PIC配对不运行，18/24/32仅条件计数，实际局域极性场幅时间回流未知。使用原资料2400秒与图件范围评估1800秒累计规划，不重置。', 'kind': 'next_test', 'experiments': ['exp_f4f5ee67554740b0487d6171', 'exp_71179d2d3d826c2ca844fa78', 'exp_886dbf2538979be18578c752'], 'sources': [], 'claim': 'root', 'supersedes': None, 'alternatives': {}, 'estimated_seconds': 1800.0, 'evidence_bindings': {'exp_f4f5ee67554740b0487d6171': 'c68df36fa0bedddec23736d306a7787cbe1b26e074de4c9c6ceedd84e8be9eb7', 'exp_71179d2d3d826c2ca844fa78': 'dff6d1cbfa8b14c98ee1dd519d805cd5388da0a34a1f8f4c6eaf309d37e59968', 'exp_886dbf2538979be18578c752': '3695cd077133019d787eb6c56643dea8677bbf098906912a3bccbbea541d983d'}}
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 18, in analyze
+    return self._call('analyze', source=source, args=args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Use the active MCTS direction's immutable plan for every experiment

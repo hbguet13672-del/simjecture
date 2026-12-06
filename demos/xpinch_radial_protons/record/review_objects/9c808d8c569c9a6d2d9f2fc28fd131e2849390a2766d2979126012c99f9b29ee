@@ -1,0 +1,143 @@
+{
+  "id": "cr39_energy_necessity",
+  "parent": "root",
+  "title": "3366炮特定CR-39信号的必要供能检验",
+  "question": "既存3MV条件见证在原场剩余功上界内是否足够3.15MeV？",
+  "mechanism": "磁力不做功。论文145101-3指定10um Al及109um HD-V2对应膜前能量需求3.15MeV；与5mm出口能量和原高斯Ez尾场的净功上界比较。",
+  "observable": "Kexit、Wz、最小所需出口后额外净正功和原场剩余功上界，MeV。",
+  "test": "只重分析32条已保存有限回流记录，不新增轨道。用高斯累积分布求Ez延拓到任意z时的剩余净正功上界。首事件为损失则不能转作可探测轨道。",
+  "controls": [
+    "独立erf积分与gained核对",
+    "逐条能量10eV+Wz核对",
+    "3.15MeV已为膜前需求，不重复计同一膜损"
+  ],
+  "estimated_seconds": 2800,
+  "outcomes": {
+    "shortfall": {
+      "probability": 0.8,
+      "knowledge_value": 0.7,
+      "prediction": "所有合格见证能量上界低于3.15MeV。",
+      "decision": "优先约束额外正电功或更高轴向供能。"
+    },
+    "possible": {
+      "probability": 0.2,
+      "knowledge_value": 0.6,
+      "prediction": "至少一条合格见证能量上界达到3.15MeV。",
+      "decision": "保留必要能量兼容，优先接受度及场形成约束。"
+    }
+  },
+  "distinctness": "承接已revise建议b00c59217270491d8053e23876aa9967和Director指出的可独立检验必要条件，不重启来源周期。",
+  "goal_link": "为原xpinch_em探测高能群体提供必要供能边界。",
+  "decision_target": "下一步优先额外供能约束还是几何输运。",
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "后继自洽有限CH2必须满足此能量条件且记录径向轴向功和真实接受度。",
+  "subproblem": "diagnostic_energy",
+  "hypothesis_ids": [
+    "h_energy_shortfall",
+    "h_energy_possible"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_f4f5ee67554740b0487d6171",
+    "exp_71179d2d3d826c2ca844fa78",
+    "exp_d7c71b5f41d373c7d6c308eb",
+    "exp_990cdf121174b3599543b59e"
+  ],
+  "discrimination_test": {
+    "parameter": "合格首逃逸Kexit加原高斯尾场剩余净正功上界的最大值",
+    "threshold": "3.15MeV，限指定诊断，误差未给。",
+    "opposite_decisions": "低于则优先额外供能；达到则优先实际接受度及场形成。"
+  },
+  "measurement_definitions": {
+    "min_shortfall_mev": {
+      "unit": "MeV",
+      "definition": "合格轨道max(0,3.15-Kexit)的最小值。"
+    },
+    "max_extended_energy_mev": {
+      "unit": "MeV",
+      "definition": "合格轨道加原高斯尾场净功上界的最大能量。"
+    }
+  },
+  "metrics": {
+    "min_shortfall_mev": [
+      "energy_necessity.json",
+      "min_shortfall_mev"
+    ],
+    "max_extended_energy_mev": [
+      "energy_necessity.json",
+      "max_extended_energy_mev"
+    ]
+  },
+  "discrimination_cycle": {
+    "target": "diagnostic_energy",
+    "scope": {
+      "shot": 3366,
+      "threshold_mev": 3.15,
+      "new_orbits": false,
+      "rows": 32
+    },
+    "steps": [
+      {
+        "id": "prepare",
+        "phase": "preparation",
+        "seconds": 500,
+        "purpose": "宏观分解及来源"
+      },
+      {
+        "id": "execute",
+        "phase": "execution",
+        "seconds": 200,
+        "purpose": "必要条件计算"
+      },
+      {
+        "id": "control",
+        "phase": "control",
+        "seconds": 600,
+        "purpose": "独立积分与账本",
+        "independent": true
+      },
+      {
+        "id": "analysis",
+        "phase": "analysis",
+        "seconds": 500,
+        "purpose": "图件及解释"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 700,
+        "purpose": "独立评审"
+      }
+    ],
+    "reserve_seconds": 300,
+    "exits": [
+      {
+        "outcome": "shortfall",
+        "conditions": [
+          {
+            "metric": "max_extended_energy_mev",
+            "upper": 3.149999
+          }
+        ],
+        "action": "complete",
+        "next_action": "优先额外功或更高供能。"
+      },
+      {
+        "outcome": "possible",
+        "conditions": [
+          {
+            "metric": "max_extended_energy_mev",
+            "lower": 3.15
+          }
+        ],
+        "action": "complete",
+        "next_action": "优先实际接受度及场形成。"
+      }
+    ],
+    "inconclusive_action": "适用域不明保留未知，不重启轨道/PIC。",
+    "cost_basis": "2800秒完整周期，沿用已开始成本，不重置2400秒来源周期，保留900秒报告。"
+  }
+}

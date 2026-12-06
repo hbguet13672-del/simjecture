@@ -240,7 +240,7 @@ const showToast = (...args) => errors.push(args);
  state.selectedCampaign = 'new';
  const newer = refreshSnapshot(true);
  const request = pending.get('/api/snapshot?campaign=old');
- if (outcome === 'success') request.resolve({id:'old'});
+ if (outcome === 'success') request.resolve({id:'old',snapshot:{execution_status:'terminal'}});
  else request.reject(Error('Old request failed'));
  await old;
  assert.equal(state.pollInFlight,true, 'old completion must not unlock a newer poll');
@@ -248,7 +248,8 @@ const showToast = (...args) => errors.push(args);
  assert.deepEqual(rendered, []);
  assert.deepEqual(errors, []);
  assert.deepEqual(sync, []);
- pending.get('/api/snapshot?campaign=new').resolve({id:'new'});
+ pending.get('/api/snapshot?campaign=new').resolve({id:'new',
+   snapshot:{execution_status:'terminal',process_live:false}});
  await newer;
  assert.equal(state.pollInFlight,false);
  assert.equal(state.snapshot.id,'new');
@@ -368,7 +369,7 @@ const el = (tag,text,cls) => {
 };
 const bytes = value => `${value} B`;
 const crypto = require('node:crypto');
-const state = {readonly:false,projectRequest:0,
+const state = {readonly:false,projectRequest:0,settings:{research_version:'enhanced'},
  project:{id:'owner',studies:[{campaign:'parent'}]},researchAction:null};
 const location = {hash:'#project=owner&view=autonomous&study=parent'};
 let opened = [], modes = [], reloaded = 0, toasts = [];
@@ -383,6 +384,7 @@ const button = (dialog,text) => all(dialog).find(item =>
  item.tagName === 'button' && item.textContent === text);
 const submitEvent = dialog => ({preventDefault(){},submitter:button(dialog,'Prepare directly')});
 """
+ACTION_DOM += client_function("explorationAvailable")
 
 
 @pytest.mark.parametrize("interruption", ["hash", "project-request"])

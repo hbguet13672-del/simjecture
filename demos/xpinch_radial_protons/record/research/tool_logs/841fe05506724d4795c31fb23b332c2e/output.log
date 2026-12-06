@@ -1,0 +1,7 @@
+exp_3aea2456b564c149df5c7ccb running {'wall_seconds': None, 'returncode': None, 'timed_out': None}
+outputs ['diagnostic_result.json', 'transport_summary.json', 'transport_source_record.json', 'transport_history.json', 'native_final_fields.npz', 'particle_work.json', 'sample_coverage.json', 'diagnostic_repair_summary.json', 'boundary_audit.json', 'raw_outputs.tar.gz', 'requested_inputs', 'used_inputs']
+workspace /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3aea2456b564c149df5c7ccb/workspace
+exp_3ef75f42c31fe3f4f04eb306 succeeded {'wall_seconds': 344.60212858900195, 'returncode': 0, 'timed_out': False}
+outputs ['diagnostic_result.json', 'transport_summary.json', 'transport_source_record.json', 'transport_history.json', 'final_native_fields.npz', 'sample_coverage.json', 'particle_work.json', 'diagnostic_repair_summary.json', 'boundary_history.json', 'pilot_raw.tar.gz', 'used_inputs', 'requested_inputs']
+workspace /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3ef75f42c31fe3f4f04eb306/workspace
+time {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 17326.249321460724}

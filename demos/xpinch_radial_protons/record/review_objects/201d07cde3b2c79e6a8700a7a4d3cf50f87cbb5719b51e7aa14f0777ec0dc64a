@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg -n 'lab.analyze|assess_report|lab.review|update_cycle|director_ack' RESEARCH_GUIDE.md\", \"timeout_seconds\": 15}", "name": "terminal", "description": null}, "id": "call_29cbd5c49b62443c99a4416f86f9a47c", "type": "function"}]}

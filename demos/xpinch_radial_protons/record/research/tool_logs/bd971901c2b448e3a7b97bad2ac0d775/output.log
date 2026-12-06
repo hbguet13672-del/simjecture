@@ -1,0 +1,171 @@
+remaining 23682.887600898743 finalization {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 22782.88765978813}
+{
+  "id": "exp_9ffac3ed223fd178b6dbf36d",
+  "binding": {
+    "source": "xpinch_4ps_control.py",
+    "args": [
+      "--dt-fs",
+      "1",
+      "--steps",
+      "4000"
+    ],
+    "inputs": {
+      "xpinch_4ps_control.py": "b0d8a320d4d8e1841aaa53da6be316f08803c16ce415a12020d36ddf950d0997",
+      "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": "4ps-half-dt-review-75902-v1",
+  "source": "xpinch_4ps_control.py",
+  "finished_at": null,
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "created_at": 1796452107.6118612,
+  "status": "running",
+  "parent_experiment": null,
+  "started_at": 1796452108.054512,
+  "timeout": 22829.482743263245,
+  "requested_timeout": 600,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 117.52000000000001,
+      "resident_memory_bytes": 243032064
+    },
+    "elapsed_wall_seconds": 30.022029414016288,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 26687823,
+    "observed_at": 1796452138.1655352
+  },
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": "validation",
+  "plan": "note_2784c487ef777d727374c50c",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {},
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d.json"
+}
+{
+  "id": "exp_f402cacde1e9e0b97439e4c2",
+  "binding": {
+    "source": "xpinch_diagnostic.py",
+    "args": [
+      "--dt-fs",
+      "2",
+      "--steps",
+      "2000"
+    ],
+    "inputs": {
+      "xpinch_diagnostic.py": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629",
+      "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": "diagnostic-repair-first-evolution-active-plan",
+  "source": "xpinch_diagnostic.py",
+  "finished_at": 1796450894.9442105,
+  "execution": {
+    "wall_seconds": 84.90278622496407,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "error": null,
+  "created_at": 1796450809.5828176,
+  "status": "succeeded",
+  "parent_experiment": null,
+  "started_at": 1796450809.8806853,
+  "timeout": 24127.6574113369,
+  "requested_timeout": 600,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": null,
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": null,
+  "plan": "note_bab7452d557c05274046701e",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {
+    "diagnostic_result.json": "coordinator",
+    "diagnostic_repair_summary.json": "coordinator",
+    "particle_work.json": "coordinator",
+    "pilot_raw.tar.gz": "coordinator",
+    "used_inputs": "coordinator",
+    "requested_inputs": "coordinator"
+  },
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "diagnostic_repair_summary.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "used_inputs",
+    "requested_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f402cacde1e9e0b97439e4c2/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f402cacde1e9e0b97439e4c2.json"
+}
+storage {'temporary_root': '/home/lenovo/.local/state/simjecture/experiment-workspaces', 'members': ['/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205'], 'pool_lock': '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/storage-admission.lock'}

@@ -1,0 +1,18 @@
+paths
+RESULTS.md True 
+NEXT_DISCRIMINATOR.md True 
+FINITE_GAP_GATE.md True 
+finite_gap_gate.json True 
+analyze_orbit_timing.py True 
+verify_retained_timing.py True 
+orbit_timing.json True 
+timing_verification.json True 
+timing_inputs True dir
+['timing_inputs/axial_cold_start.py', 'timing_inputs/source_receipt.json', 'timing_inputs/axial_table.json', 'timing_inputs/axial_traces.npz']
+AXIAL_IMMUTABLE_REFERENCES.json True 
+RESEARCH_GUIDE.md True 
+delivery None
+handoff None
+assess_report None
+explore (operation='tree', payload=None, **kw)
+report 

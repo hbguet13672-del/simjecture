@@ -1,0 +1,3289 @@
+{
+  "cases": 32,
+  "dt_ns": [
+    2e-05,
+    1e-05,
+    5e-06
+  ],
+  "event_all_match": true,
+  "max_angle_error_deg": 0.0005427842057201815,
+  "max_position_error_um": 0.0018331686820471926,
+  "max_fine_work_error": 5.258521026026604e-09,
+  "max_dop_half_angle_error_deg": 1.751022118412493e-07,
+  "max_dop_half_position_error_um": 1.5426622479697614e-07,
+  "checks": [
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748472987,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 0.4199854505482812,
+        "angle_deg": 99.453590092688,
+        "energy_mev": 2.9988620047401353,
+        "wz_mev": 2.9988520047397254,
+        "wr_mev": 0.0,
+        "work_error": 1.6490512659098992e-12,
+        "nfev": 7871,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154487234531793,
+          "end_x_mm": 5.000000000000004,
+          "end_z_mm": 0.4199801002724106,
+          "angle_deg": 99.45364836270141,
+          "energy_mev": 2.9988618712368664,
+          "wz_mev": 2.9988516192285344,
+          "work_error": 8.400282987726844e-08,
+          "survives": true,
+          "end_u": [
+            0.0789290566546544,
+            -0.013142562327445545
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154486225536106,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 0.4199866242202841,
+          "angle_deg": 99.45357795515073,
+          "energy_mev": 2.998861971364791,
+          "wz_mev": 2.9988519083628358,
+          "work_error": 2.100071627708644e-08,
+          "survives": true,
+          "end_u": [
+            0.07892907412451775,
+            -0.013142465555725853
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154485064353605,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 0.41998558730363383,
+          "angle_deg": 99.45358872420574,
+          "energy_mev": 2.9988619963966516,
+          "wz_mev": 2.9988519806463563,
+          "work_error": 5.250195685609545e-09,
+          "survives": true,
+          "end_u": [
+            0.0789290719842589,
+            -0.013142480445815088
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748484877,
+        "end_x_mm": 5.0,
+        "end_z_mm": 0.41998545058058123,
+        "angle_deg": 99.4535900923453,
+        "energy_mev": 2.998862004739909,
+        "wz_mev": 2.9988520047397484,
+        "wr_mev": 0.0,
+        "work_error": 8.235634396669411e-13,
+        "nfev": 14705,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        5.8270013411743093e-05,
+        1.213753726858613e-05,
+        1.368482259067605e-06
+      ],
+      "position_errors_um": [
+        0.005350275870563692,
+        0.0011736720029187353,
+        0.00013675535265322836
+      ],
+      "dop_half_angle_error_deg": 3.427089723118115e-10,
+      "dop_half_position_error_um": 3.2300051534538516e-08,
+      "fine_work_error": 5.250195685609545e-09,
+      "fine_energy_error_mev": 8.343483681727548e-09
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748472987,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 0.4199854505482812,
+        "angle_deg": 99.453590092688,
+        "energy_mev": 2.9988620047401353,
+        "wz_mev": 2.9988520047397254,
+        "wr_mev": 0.0,
+        "work_error": 1.6490512659098992e-12,
+        "nfev": 7871,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154487234531793,
+          "end_x_mm": 5.000000000000004,
+          "end_z_mm": 0.4199801002724106,
+          "angle_deg": 99.45364836270141,
+          "energy_mev": 2.9988618712368664,
+          "wz_mev": 2.9988516192285344,
+          "work_error": 8.400282987726844e-08,
+          "survives": true,
+          "end_u": [
+            0.0789290566546544,
+            -0.013142562327445545
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154486225536106,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 0.4199866242202841,
+          "angle_deg": 99.45357795515073,
+          "energy_mev": 2.998861971364791,
+          "wz_mev": 2.9988519083628358,
+          "work_error": 2.100071627708644e-08,
+          "survives": true,
+          "end_u": [
+            0.07892907412451775,
+            -0.013142465555725853
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154485064353605,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 0.41998558730363383,
+          "angle_deg": 99.45358872420574,
+          "energy_mev": 2.9988619963966516,
+          "wz_mev": 2.9988519806463563,
+          "work_error": 5.250195685609545e-09,
+          "survives": true,
+          "end_u": [
+            0.0789290719842589,
+            -0.013142480445815088
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748484877,
+        "end_x_mm": 5.0,
+        "end_z_mm": 0.41998545058058123,
+        "angle_deg": 99.4535900923453,
+        "energy_mev": 2.998862004739909,
+        "wz_mev": 2.9988520047397484,
+        "wr_mev": 0.0,
+        "work_error": 8.235634396669411e-13,
+        "nfev": 14705,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        5.8270013411743093e-05,
+        1.213753726858613e-05,
+        1.368482259067605e-06
+      ],
+      "position_errors_um": [
+        0.005350275870563692,
+        0.0011736720029187353,
+        0.00013675535265322836
+      ],
+      "dop_half_angle_error_deg": 3.427089723118115e-10,
+      "dop_half_position_error_um": 3.2300051534538516e-08,
+      "fine_work_error": 5.250195685609545e-09,
+      "fine_energy_error_mev": 8.343483681727548e-09
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.27384916186363034,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.232599535891825,
+        "angle_deg": 65.41078468808621,
+        "energy_mev": 2.998862004739155,
+        "wz_mev": 2.998852004738756,
+        "wr_mev": 0.0,
+        "work_error": 1.6682211168017602e-12,
+        "nfev": 9155,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.273849201764471,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 3.2325995321287126,
+          "angle_deg": 65.41078756998681,
+          "energy_mev": 2.9988620104083212,
+          "wz_mev": 2.9988517580022886,
+          "work_error": 8.413537821994055e-08,
+          "survives": true,
+          "end_u": [
+            0.07275949620296221,
+            0.03329532908409987
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.27384917180211565,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 3.232599533304681,
+          "angle_deg": 65.41078542082796,
+          "energy_mev": 2.99886200615753,
+          "wz_mev": 2.998851943056216,
+          "work_error": 2.1033850069092825e-08,
+          "survives": true,
+          "end_u": [
+            0.07275949490240835,
+            0.03329533178966594
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.27384916431130285,
+          "end_x_mm": 5.0,
+          "end_z_mm": 3.2325995335918596,
+          "angle_deg": 65.41078488369068,
+          "energy_mev": 2.998862005094767,
+          "wz_mev": 2.9988519893196983,
+          "work_error": 5.2584690675890515e-09,
+          "survives": true,
+          "end_u": [
+            0.07275949457735766,
+            0.033295332465863525
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2738491618646724,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.2325995359384097,
+        "angle_deg": 65.41078468778441,
+        "energy_mev": 2.9988620047398498,
+        "wz_mev": 2.998852004739714,
+        "wr_mev": 0.0,
+        "work_error": 8.684164498617974e-13,
+        "nfev": 17117,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        2.8819005990499136e-06,
+        7.327417534952474e-07,
+        1.9560447128696978e-07
+      ],
+      "position_errors_um": [
+        3.76311248829156e-06,
+        2.5871442765896246e-06,
+        2.299965551344485e-06
+      ],
+      "dop_half_angle_error_deg": 3.0179592158674495e-10,
+      "dop_half_position_error_um": 4.658451402406172e-08,
+      "fine_work_error": 5.2584690675890515e-09,
+      "fine_energy_error_mev": 3.556119843040051e-10
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2524902231587458,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 2.5626971807352255,
+        "angle_deg": 67.91030058679168,
+        "energy_mev": 2.998862004739661,
+        "wz_mev": 2.998852004739275,
+        "wr_mev": 0.0,
+        "work_error": 1.6645943882546514e-12,
+        "nfev": 8531,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.25249027053176754,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.56269768974798,
+          "angle_deg": 67.91029768758717,
+          "energy_mev": 2.9988619851755787,
+          "wz_mev": 2.998851732849611,
+          "work_error": 8.410868238920936e-08,
+          "survives": true,
+          "end_u": [
+            0.07414230955580822,
+            0.030090548454633114
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2524902144306819,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 2.5626962424847735,
+          "angle_deg": 67.91030872514746,
+          "energy_mev": 2.9988619998495474,
+          "wz_mev": 2.9988519367680544,
+          "work_error": 2.102718458611245e-08,
+          "survives": true,
+          "end_u": [
+            0.07414231553418855,
+            0.030090534245463596
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2524902278425589,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.5626973018309225,
+          "angle_deg": 67.91029966239013,
+          "energy_mev": 2.9988620035178806,
+          "wz_mev": 2.998851987747666,
+          "work_error": 5.256789818256872e-09,
+          "survives": true,
+          "end_u": [
+            0.07414231082003807,
+            0.030090545991353978
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.25249022315909114,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 2.56269718075452,
+        "angle_deg": 67.91030058659385,
+        "energy_mev": 2.9988620047399275,
+        "wz_mev": 2.998852004739781,
+        "wr_mev": 0.0,
+        "work_error": 8.569441452740042e-13,
+        "nfev": 15830,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        2.899204503137298e-06,
+        8.13835578128419e-06,
+        9.24401547308662e-07
+      ],
+      "position_errors_um": [
+        0.00050901275461257,
+        0.000938250451998357,
+        0.00012109569702545286
+      ],
+      "dop_half_angle_error_deg": 1.978293084903271e-10,
+      "dop_half_position_error_um": 1.929434390035567e-08,
+      "fine_work_error": 5.256789818256872e-09,
+      "fine_energy_error_mev": 1.2217804545855415e-09
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2647803341752294,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 2.6317983172139243,
+        "angle_deg": 73.75821036735226,
+        "energy_mev": 2.998862004739147,
+        "wz_mev": 2.9988520047387555,
+        "wr_mev": 0.0,
+        "work_error": 1.6682951316700685e-12,
+        "nfev": 8924,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.264780376556207,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 2.6317984176249802,
+          "angle_deg": 73.75821170854456,
+          "energy_mev": 2.9988620104083505,
+          "wz_mev": 2.998851758002288,
+          "work_error": 8.413538621354633e-08,
+          "survives": true,
+          "end_u": [
+            0.07682233528549841,
+            0.022379723586539398
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2647803446488973,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.6317983356324324,
+          "angle_deg": 73.75821077065775,
+          "energy_mev": 2.9988620061576907,
+          "wz_mev": 2.9988519430562155,
+          "work_error": 2.103385302968756e-08,
+          "survives": true,
+          "end_u": [
+            0.07682233486462814,
+            0.022379724828174467
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2647803366716022,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.631798315113894,
+          "angle_deg": 73.75821053641451,
+          "energy_mev": 2.998862005095255,
+          "wz_mev": 2.998851989319699,
+          "work_error": 5.258519841788711e-09,
+          "survives": true,
+          "end_u": [
+            0.07682233475950274,
+            0.022379725138277778
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.26478033417527025,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.631798317217892,
+        "angle_deg": 73.7582103673172,
+        "energy_mev": 2.9988620047398573,
+        "wz_mev": 2.998852004739714,
+        "wr_mev": 0.0,
+        "work_error": 8.681944052568724e-13,
+        "nfev": 16562,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.3411923021067196e-06,
+        4.033054921137591e-07,
+        1.6906224686863425e-07
+      ],
+      "position_errors_um": [
+        0.00010041105591440695,
+        1.841850805206493e-05,
+        2.1000303718212365e-06
+      ],
+      "dop_half_angle_error_deg": 3.505817858240334e-11,
+      "dop_half_position_error_um": 3.967493100215997e-09,
+      "fine_work_error": 5.258519841788711e-09,
+      "fine_energy_error_mev": 3.5610758786219776e-10
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24375128032817736,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.8748037953799277,
+        "angle_deg": 78.88830823652569,
+        "energy_mev": 2.998862004739663,
+        "wz_mev": 2.9988520047392764,
+        "wr_mev": 0.0,
+        "work_error": 1.6641502990448014e-12,
+        "nfev": 8138,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24375132713452854,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 1.874804340663075,
+          "angle_deg": 78.88830492512322,
+          "energy_mev": 2.998861985175139,
+          "wz_mev": 2.9988517328492494,
+          "work_error": 8.410868386950672e-08,
+          "survives": true,
+          "end_u": [
+            0.0785157403870357,
+            0.015420819824010256
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2437512783134913,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.8748030631641026,
+          "angle_deg": 78.88831499185282,
+          "energy_mev": 2.9988619998494093,
+          "wz_mev": 2.998851936767965,
+          "work_error": 2.1027177332655356e-08,
+          "survives": true,
+          "end_u": [
+            0.0785157432888414,
+            0.015420806066774075
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2437512843200979,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.8748038970612173,
+          "angle_deg": 78.88830743884337,
+          "energy_mev": 2.998862003517685,
+          "wz_mev": 2.9988519877476376,
+          "work_error": 5.256798107922123e-09,
+          "survives": true,
+          "end_u": [
+            0.07851574130409249,
+            0.015420816426549251
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24375128032857876,
+        "end_x_mm": 4.9999999999999964,
+        "end_z_mm": 1.874803795406065,
+        "angle_deg": 78.8883082363116,
+        "energy_mev": 2.998862004739923,
+        "wz_mev": 2.998852004739778,
+        "wr_mev": 0.0,
+        "work_error": 8.571661898789292e-13,
+        "nfev": 15317,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        3.3114024660108043e-06,
+        6.7553271350107025e-06,
+        7.976823184208115e-07
+      ],
+      "position_errors_um": [
+        0.0005452831473018449,
+        0.0007322158250833155,
+        0.00010168128961041134
+      ],
+      "dop_half_angle_error_deg": 2.1408652628451819e-10,
+      "dop_half_position_error_um": 2.6137314776386533e-08,
+      "fine_work_error": 5.256798107922123e-09,
+      "fine_energy_error_mev": 1.221977630194715e-09
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.26309922212329667,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 2.485356314247917,
+        "angle_deg": 76.42605074770617,
+        "energy_mev": 2.998862004739159,
+        "wz_mev": 2.998852004738755,
+        "wr_mev": 0.0,
+        "work_error": 1.6684431614066852e-12,
+        "nfev": 8864,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2630992650371102,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.485356451034825,
+          "angle_deg": 76.42605119531707,
+          "energy_mev": 2.998862010408337,
+          "wz_mev": 2.9988517580022878,
+          "work_error": 8.413537407510792e-08,
+          "survives": true,
+          "end_u": [
+            0.0777807533054339,
+            0.018779713569877662
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.26309923271395336,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.4853563401472467,
+          "angle_deg": 76.42605096188957,
+          "energy_mev": 2.9988620061576685,
+          "wz_mev": 2.9988519430562146,
+          "work_error": 2.10338608752636e-08,
+          "survives": true,
+          "end_u": [
+            0.07778075317371164,
+            0.01877971387343186
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.26309922463268803,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.4853563124020646,
+          "angle_deg": 76.4260509038294,
+          "energy_mev": 2.998862005095261,
+          "wz_mev": 2.9988519893196988,
+          "work_error": 5.258521026026604e-09,
+          "survives": true,
+          "end_u": [
+            0.07778075314088169,
+            0.018779713948918454
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2630992221237159,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.4853563142749815,
+        "angle_deg": 76.42605074737169,
+        "energy_mev": 2.9988620047398435,
+        "wz_mev": 2.9988520047397147,
+        "wr_mev": 0.0,
+        "work_error": 8.68120390388564e-13,
+        "nfev": 16433,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        4.4761090123301983e-07,
+        2.1418340168111172e-07,
+        1.561232352287334e-07
+      ],
+      "position_errors_um": [
+        0.00013678690802265692,
+        2.5899329791911896e-05,
+        1.8458523598496868e-06
+      ],
+      "dop_half_angle_error_deg": 3.3448088743170956e-10,
+      "dop_half_position_error_um": 2.7064572819675898e-08,
+      "fine_work_error": 5.258521026026604e-09,
+      "fine_energy_error_mev": 3.561018147024697e-10
+    },
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24214337960338225,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.6582697823089088,
+        "angle_deg": 84.93093868230761,
+        "energy_mev": 2.9988620047396473,
+        "wz_mev": 2.998852004739279,
+        "wr_mev": 0.0,
+        "work_error": 1.6648164328595765e-12,
+        "nfev": 8105,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2421434260089885,
+          "end_x_mm": 5.0,
+          "end_z_mm": 1.6582703320293342,
+          "angle_deg": 84.93093506908326,
+          "energy_mev": 2.9988619851750946,
+          "wz_mev": 2.9988517328492015,
+          "work_error": 8.410869082690435e-08,
+          "survives": true,
+          "end_u": [
+            0.07970281987810036,
+            0.007069913439920706
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24214337893519897,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 1.6582690750925924,
+          "angle_deg": 84.93094558695003,
+          "energy_mev": 2.998861999849518,
+          "wz_mev": 2.9988519367679527,
+          "work_error": 2.102719154351007e-08,
+          "survives": true,
+          "end_u": [
+            0.07970282137125023,
+            0.0070698988260872
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24214338344125572,
+          "end_x_mm": 5.0,
+          "end_z_mm": 1.6582698812848629,
+          "angle_deg": 84.93093785864319,
+          "energy_mev": 2.9988620035179623,
+          "wz_mev": 2.9988519877476336,
+          "work_error": 5.2568061015279e-09,
+          "survives": true,
+          "end_u": [
+            0.0797028204664576,
+            0.007069909581085501
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 1,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24214337960375865,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.6582697823356178,
+        "angle_deg": 84.93093868206009,
+        "energy_mev": 2.998862004739923,
+        "wz_mev": 2.998852004739781,
+        "wr_mev": 0.0,
+        "work_error": 8.570921750106208e-13,
+        "nfev": 15176,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        3.613224350829114e-06,
+        6.904642418703588e-06,
+        8.236644220005473e-07
+      ],
+      "position_errors_um": [
+        0.0005497204254023558,
+        0.0007072163163979184,
+        9.89759540992452e-05
+      ],
+      "dop_half_angle_error_deg": 2.475246674293885e-10,
+      "dop_half_position_error_um": 2.670907939261724e-08,
+      "fine_work_error": 5.2568061015279e-09,
+      "fine_energy_error_mev": 1.2216849754054238e-09
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.25787003594956587,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.0119098375223559,
+        "angle_deg": 92.16426786053131,
+        "energy_mev": 2.999628145064866,
+        "wz_mev": 2.999618145064854,
+        "wr_mev": 0.0,
+        "work_error": 1.2259822786594061e-12,
+        "nfev": 8189,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.25787008475122586,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 1.011909986295389,
+          "angle_deg": 92.1642673771772,
+          "energy_mev": 2.9996271004502897,
+          "wz_mev": 2.9996170852137602,
+          "work_error": 5.084761944829097e-09,
+          "survives": true,
+          "end_u": [
+            0.07996890580809884,
+            -0.0030221503066957317
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2578700477831352,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 1.0119098531193815,
+          "angle_deg": 92.16426787313426,
+          "energy_mev": 2.9996278839104686,
+          "wz_mev": 2.9996178801014324,
+          "work_error": 1.27118848780583e-09,
+          "survives": true,
+          "end_u": [
+            0.07996891624197876,
+            -0.0030221513942146573
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.25787003908694756,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.0119098521550913,
+          "angle_deg": 92.16426779561438,
+          "energy_mev": 2.9996280797766577,
+          "wz_mev": 2.999618078824471,
+          "work_error": 3.177914228065977e-10,
+          "survives": true,
+          "end_u": [
+            0.0799689188610927,
+            -0.003022151384844454
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.2578700359495152,
+        "end_x_mm": 5.0000000000000036,
+        "end_z_mm": 1.0119098375212472,
+        "angle_deg": 92.16426786053489,
+        "energy_mev": 2.9996281450656253,
+        "wz_mev": 2.999618145065623,
+        "wr_mev": 0.0,
+        "work_error": 3.375077994860476e-14,
+        "nfev": 15752,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        4.833541140669695e-07,
+        1.2602953347595758e-08,
+        6.491693227417272e-08
+      ],
+      "position_errors_um": [
+        0.00014877303322613513,
+        1.559702567099929e-05,
+        1.4632735467756702e-05
+      ],
+      "dop_half_angle_error_deg": 3.581135388230905e-12,
+      "dop_half_position_error_um": 1.10867440468719e-09,
+      "fine_work_error": 3.177914228065977e-10,
+      "fine_energy_error_mev": 6.528820817308656e-08
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.25787003594956587,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.0119098375223559,
+        "angle_deg": 92.16426786053131,
+        "energy_mev": 2.999628145064866,
+        "wz_mev": 2.999618145064854,
+        "wr_mev": 0.0,
+        "work_error": 1.2259822786594061e-12,
+        "nfev": 8189,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.25787008475122586,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 1.011909986295389,
+          "angle_deg": 92.1642673771772,
+          "energy_mev": 2.9996271004502897,
+          "wz_mev": 2.9996170852137602,
+          "work_error": 5.084761944829097e-09,
+          "survives": true,
+          "end_u": [
+            0.07996890580809884,
+            -0.0030221503066957317
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2578700477831352,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 1.0119098531193815,
+          "angle_deg": 92.16426787313426,
+          "energy_mev": 2.9996278839104686,
+          "wz_mev": 2.9996178801014324,
+          "work_error": 1.27118848780583e-09,
+          "survives": true,
+          "end_u": [
+            0.07996891624197876,
+            -0.0030221513942146573
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.25787003908694756,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.0119098521550913,
+          "angle_deg": 92.16426779561438,
+          "energy_mev": 2.9996280797766577,
+          "wz_mev": 2.999618078824471,
+          "work_error": 3.177914228065977e-10,
+          "survives": true,
+          "end_u": [
+            0.0799689188610927,
+            -0.003022151384844454
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2578700359495152,
+        "end_x_mm": 5.0000000000000036,
+        "end_z_mm": 1.0119098375212472,
+        "angle_deg": 92.16426786053489,
+        "energy_mev": 2.9996281450656253,
+        "wz_mev": 2.999618145065623,
+        "wr_mev": 0.0,
+        "work_error": 3.375077994860476e-14,
+        "nfev": 15752,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        4.833541140669695e-07,
+        1.2602953347595758e-08,
+        6.491693227417272e-08
+      ],
+      "position_errors_um": [
+        0.00014877303322613513,
+        1.559702567099929e-05,
+        1.4632735467756702e-05
+      ],
+      "dop_half_angle_error_deg": 3.581135388230905e-12,
+      "dop_half_position_error_um": 1.10867440468719e-09,
+      "fine_work_error": 3.177914228065977e-10,
+      "fine_energy_error_mev": 6.528820817308656e-08
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2993633296655064,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 3.2349500293676865,
+        "angle_deg": 65.38549120617773,
+        "energy_mev": 2.9996281450631996,
+        "wz_mev": 2.9996181450631627,
+        "wr_mev": 0.0,
+        "work_error": 3.3834416749793186e-12,
+        "nfev": 9539,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2993633193527422,
+          "end_x_mm": 5.0000000000000036,
+          "end_z_mm": 3.2349487884545125,
+          "angle_deg": 65.38550352554542,
+          "energy_mev": 2.999628145535062,
+          "wz_mev": 2.999618122801165,
+          "work_error": 7.577982093683508e-09,
+          "survives": true,
+          "end_u": [
+            0.07275410271235691,
+            0.03333169755566075
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2993633265659674,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 3.2349496960816206,
+          "angle_deg": 65.38549445613458,
+          "energy_mev": 2.9996281451828564,
+          "wz_mev": 2.999618139499509,
+          "work_error": 1.8944972997777163e-09,
+          "survives": true,
+          "end_u": [
+            0.07275409743196751,
+            0.03333170907002589
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.29936332918371594,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 3.234949959121111,
+          "angle_deg": 65.38549192116642,
+          "energy_mev": 2.999628145094592,
+          "wz_mev": 2.999618143674087,
+          "work_error": 4.736374255761197e-10,
+          "survives": true,
+          "end_u": [
+            0.0727540959561825,
+            0.03333171228843356
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2993633296655749,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 3.2349500293775004,
+        "angle_deg": 65.38549120602435,
+        "energy_mev": 2.9996281450656053,
+        "wz_mev": 2.999618145065614,
+        "wr_mev": 0.0,
+        "work_error": 8.659739592076221e-14,
+        "nfev": 18296,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.2319367684199278e-05,
+        3.2499568476396234e-06,
+        7.149886869228794e-07
+      ],
+      "position_errors_um": [
+        0.001240913173994329,
+        0.0003332860658566972,
+        7.024657566745421e-05
+      ],
+      "dop_half_angle_error_deg": 1.5337775494117523e-10,
+      "dop_half_position_error_um": 9.813927448476534e-09,
+      "fine_work_error": 4.736374255761197e-10,
+      "fine_energy_error_mev": 3.1392222155091076e-11
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2796966017835538,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.741256333775308,
+        "angle_deg": 65.62925168558115,
+        "energy_mev": 2.999628145063487,
+        "wz_mev": 2.9996181450632693,
+        "wr_mev": 0.0,
+        "work_error": 2.4624746686185972e-12,
+        "nfev": 8969,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.27969665378683733,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 2.7412566882860676,
+          "angle_deg": 65.62925011663631,
+          "energy_mev": 2.999627331078298,
+          "wz_mev": 2.999617309423672,
+          "work_error": 7.221140574387164e-09,
+          "survives": true,
+          "end_u": [
+            0.07289523307944464,
+            0.033021883291046196
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.27969659984415074,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.7412557209464397,
+          "angle_deg": 65.62925668854125,
+          "energy_mev": 2.999627941568167,
+          "wz_mev": 2.9996179361545345,
+          "work_error": 1.805286142797513e-09,
+          "survives": true,
+          "end_u": [
+            0.07289524429682655,
+            0.03302187829556235
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.27969660613991343,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.74125640783612,
+          "angle_deg": 65.62925118874703,
+          "energy_mev": 2.9996280941911673,
+          "wz_mev": 2.999618092837898,
+          "work_error": 4.5132075854326104e-10,
+          "survives": true,
+          "end_u": [
+            0.07289524298451004,
+            0.033021886134169606
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.27969660178158356,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.7412563336765823,
+        "angle_deg": 65.62925168677515,
+        "energy_mev": 2.9996281450656106,
+        "wz_mev": 2.99961814506561,
+        "wr_mev": 0.0,
+        "work_error": 9.14823772291129e-14,
+        "nfev": 17087,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.568944838936659e-06,
+        5.002960094202535e-06,
+        4.968341187350234e-07
+      ],
+      "position_errors_um": [
+        0.00035451075941494997,
+        0.0006128288685403049,
+        7.406081170557854e-05
+      ],
+      "dop_half_angle_error_deg": 1.1939960131712724e-09,
+      "dop_half_position_error_um": 9.872591633097727e-08,
+      "fine_work_error": 4.5132075854326104e-10,
+      "fine_energy_error_mev": 5.087231969014283e-08
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2902860050313886,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.634265530277864,
+        "angle_deg": 73.726303441304,
+        "energy_mev": 2.9996281450632014,
+        "wz_mev": 2.9996181450631636,
+        "wr_mev": 0.0,
+        "work_error": 3.383515689847627e-12,
+        "nfev": 9224,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.29028600126600884,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.6342643304279827,
+          "angle_deg": 73.72631817327344,
+          "energy_mev": 2.9996281455350586,
+          "wz_mev": 2.999618122801164,
+          "work_error": 7.577985202307977e-09,
+          "survives": true,
+          "end_u": [
+            0.07681969231485777,
+            0.022425351637662107
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2902860021571387,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.634265124588236,
+          "angle_deg": 73.72630819774922,
+          "energy_mev": 2.9996281451829288,
+          "wz_mev": 2.9996181394995074,
+          "work_error": 1.894504701264547e-09,
+          "survives": true,
+          "end_u": [
+            0.07681968840595794,
+            0.022425365011092945
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.29028600523784603,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.6342654795325604,
+          "angle_deg": 73.72630411535485,
+          "energy_mev": 2.999628145094922,
+          "wz_mev": 2.9996181436740863,
+          "work_error": 4.7362647137561e-10,
+          "survives": true,
+          "end_u": [
+            0.07681968680699434,
+            0.022425370484260153
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2902860050317412,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.634265530302957,
+        "angle_deg": 73.72630344104242,
+        "energy_mev": 2.999628145065611,
+        "wz_mev": 2.9996181450656167,
+        "wr_mev": 0.0,
+        "work_error": 8.570921750106208e-14,
+        "nfev": 17729,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.4731969443460002e-05,
+        4.7564452216875e-06,
+        6.740508524671895e-07
+      ],
+      "position_errors_um": [
+        0.001199849881228232,
+        0.0004056896281134925,
+        5.0745303514787565e-05
+      ],
+      "dop_half_angle_error_deg": 2.615792027427233e-10,
+      "dop_half_position_error_um": 2.5093260802577788e-08,
+      "fine_work_error": 4.7362647137561e-10,
+      "fine_energy_error_mev": 3.172040408117027e-11
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2695421365740569,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 2.0294627415035706,
+        "angle_deg": 76.6691981760397,
+        "energy_mev": 2.999628145063626,
+        "wz_mev": 2.9996181450634336,
+        "wr_mev": 0.0,
+        "work_error": 2.4626967132235222e-12,
+        "nfev": 8573,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.26954218315249534,
+          "end_x_mm": 5.000000000000006,
+          "end_z_mm": 2.0294628673866066,
+          "angle_deg": 76.66919913127718,
+          "energy_mev": 2.999627330691877,
+          "wz_mev": 2.999617309037428,
+          "work_error": 7.22105279275335e-09,
+          "survives": true,
+          "end_u": [
+            0.07786969901539656,
+            0.018451822571747847
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.26954213576098,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.0294620855258465,
+          "angle_deg": 76.66920401636278,
+          "energy_mev": 2.9996279414714984,
+          "wz_mev": 2.999617936057964,
+          "work_error": 1.805268379229119e-09,
+          "survives": true,
+          "end_u": [
+            0.07786970852912174,
+            0.018451817814076288
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2695421405047616,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.02946280556782,
+          "angle_deg": 76.66919777819705,
+          "energy_mev": 2.9996280941671665,
+          "wz_mev": 2.9996180928137717,
+          "work_error": 4.5131276493748373e-10,
+          "survives": true,
+          "end_u": [
+            0.07786970850528804,
+            0.018451826762653358
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.26954213657407006,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 2.029462741508726,
+        "angle_deg": 76.66919817589294,
+        "energy_mev": 2.999628145065625,
+        "wz_mev": 2.999618145065605,
+        "wr_mev": 0.0,
+        "work_error": 9.14823772291129e-14,
+        "nfev": 16493,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        9.552374820032128e-07,
+        5.8403230838166564e-06,
+        3.9784265482012415e-07
+      ],
+      "position_errors_um": [
+        0.00012588303599514483,
+        0.0006559777241399445,
+        6.40642494609267e-05
+      ],
+      "dop_half_angle_error_deg": 1.467554966438911e-10,
+      "dop_half_position_error_um": 5.155431637149377e-09,
+      "fine_work_error": 4.5131276493748373e-10,
+      "fine_energy_error_mev": 5.089645949141186e-08
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.28860360165501175,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.4879912792660934,
+        "angle_deg": 76.38727590091801,
+        "energy_mev": 2.999628145063211,
+        "wz_mev": 2.9996181450631623,
+        "wr_mev": 0.0,
+        "work_error": 3.3832196303743936e-12,
+        "nfev": 9242,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2886035988159452,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 2.487990014694495,
+          "angle_deg": 76.3872937572583,
+          "energy_mev": 2.9996281455349965,
+          "wz_mev": 2.999618122801173,
+          "work_error": 7.577968622977474e-09,
+          "survives": true,
+          "end_u": [
+            0.07777798119202495,
+            0.01883473294514931
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.28860359880840725,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 2.487990835039503,
+          "angle_deg": 76.38728194042467,
+          "energy_mev": 2.999628145182968,
+          "wz_mev": 2.9996181394995083,
+          "work_error": 1.8945014446103414e-09,
+          "survives": true,
+          "end_u": [
+            0.07777797730292679,
+            0.018834748985179225
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.28860360195334134,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.4879912288446557,
+          "angle_deg": 76.38727666451393,
+          "energy_mev": 2.9996281450950617,
+          "wz_mev": 2.999618143674093,
+          "work_error": 4.736562253526699e-10,
+          "survives": true,
+          "end_u": [
+            0.07777797556744336,
+            0.018834756146855463
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.28860360165499455,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.4879912792713172,
+        "angle_deg": 76.38727590085053,
+        "energy_mev": 2.9996281450656137,
+        "wz_mev": 2.9996181450656163,
+        "wr_mev": 0.0,
+        "work_error": 8.556118776444539e-14,
+        "nfev": 17672,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.7856340292610184e-05,
+        6.039506658339633e-06,
+        7.635959207163978e-07
+      ],
+      "position_errors_um": [
+        0.0012645715985470929,
+        0.00044422659062348657,
+        5.042143769173891e-05
+      ],
+      "dop_half_angle_error_deg": 6.748734904249432e-11,
+      "dop_half_position_error_um": 5.2238213754662866e-09,
+      "fine_work_error": 4.736562253526699e-10,
+      "fine_energy_error_mev": 3.185052221965634e-11
+    },
+    {
+      "reference": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2675575343444897,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.8096417114547194,
+        "angle_deg": 82.64669555778934,
+        "energy_mev": 2.9996281450636544,
+        "wz_mev": 2.999618145063469,
+        "wr_mev": 0.0,
+        "work_error": 2.4629187578284473e-12,
+        "nfev": 8552,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2675575803211151,
+          "end_x_mm": 5.0000000000000036,
+          "end_z_mm": 1.8096417942441185,
+          "angle_deg": 82.64669735718171,
+          "energy_mev": 2.9996273306364767,
+          "wz_mev": 2.9996173089822262,
+          "work_error": 7.221047167623358e-09,
+          "survives": true,
+          "end_u": [
+            0.07936784497069706,
+            0.010242312510202196
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2675575341877969,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 1.8096410438694714,
+          "angle_deg": 82.64670211361583,
+          "energy_mev": 2.999627941457756,
+          "wz_mev": 2.9996179360441655,
+          "work_error": 1.8052663068128065e-09,
+          "survives": true,
+          "end_u": [
+            0.07936785391479509,
+            0.01024230696594273
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2675575381755491,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.8096417731210575,
+          "angle_deg": 82.6466951695532,
+          "energy_mev": 2.999628094163418,
+          "wz_mev": 2.9996180928103255,
+          "work_error": 4.5132283095957365e-10,
+          "survives": true,
+          "end_u": [
+            0.07936785469692155,
+            0.010242316846194144
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 2,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2675575343450757,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.8096417114939718,
+        "angle_deg": 82.64669555743626,
+        "energy_mev": 2.9996281450655986,
+        "wz_mev": 2.9996181450656065,
+        "wr_mev": 0.0,
+        "work_error": 9.177843670234627e-14,
+        "nfev": 16406,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        1.7993923648873533e-06,
+        6.5558264878973205e-06,
+        3.8823614545435703e-07
+      ],
+      "position_errors_um": [
+        8.278939911399172e-05,
+        0.0006675852479709476,
+        6.166633803594834e-05
+      ],
+      "dop_half_angle_error_deg": 3.53082896253909e-10,
+      "dop_half_position_error_um": 3.925237912483226e-08,
+      "fine_work_error": 4.5132283095957365e-10,
+      "fine_energy_error_mev": 5.0900236470141635e-08
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.23165267842941067,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 1.6665040793644281,
+        "angle_deg": 99.48635417808968,
+        "energy_mev": 2.9959603059040414,
+        "wz_mev": 2.9959503059037296,
+        "wr_mev": 0.0,
+        "work_error": 2.5254613215489976e-12,
+        "nfev": 8000,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23165273074948378,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 1.6665068142620583,
+          "angle_deg": 99.48632645732515,
+          "energy_mev": 2.9959601724685188,
+          "wz_mev": 2.9959499211901583,
+          "work_error": 8.375951784008369e-08,
+          "survives": true,
+          "end_u": [
+            0.07888329570683858,
+            -0.013181184744308076
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2316526842747736,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 1.6665026271580656,
+          "angle_deg": 99.4863699652006,
+          "energy_mev": 2.995960272546245,
+          "wz_mev": 2.995950209726421,
+          "work_error": 2.0940027785817012e-08,
+          "survives": true,
+          "end_u": [
+            0.07888328701722597,
+            -0.013181244865288233
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23165268217778784,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.6665043908516177,
+          "angle_deg": 99.4863509512811,
+          "energy_mev": 2.995960297565152,
+          "wz_mev": 2.9959502818604444,
+          "work_error": 5.234954691957228e-09,
+          "survives": true,
+          "end_u": [
+            0.07888329172138771,
+            -0.013181218742560067
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.23165267842939047,
+        "end_x_mm": 5.000000000000004,
+        "end_z_mm": 1.6665040793592591,
+        "angle_deg": 99.48635417814465,
+        "energy_mev": 2.99596030590411,
+        "wz_mev": 2.9959503059039325,
+        "wr_mev": 0.0,
+        "work_error": 7.981023249688709e-13,
+        "nfev": 14780,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        2.7720764535388298e-05,
+        1.578711091099194e-05,
+        3.226808587442065e-06
+      ],
+      "position_errors_um": [
+        0.00273489763014112,
+        0.001452206362495545,
+        0.00031148718959705946
+      ],
+      "dop_half_angle_error_deg": 5.496758603840135e-11,
+      "dop_half_position_error_um": 5.168977578965911e-09,
+      "fine_work_error": 5.234954691957228e-09,
+      "fine_energy_error_mev": 8.33888957885165e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23165267842941067,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 1.6665040793644281,
+        "angle_deg": 99.48635417808968,
+        "energy_mev": 2.9959603059040414,
+        "wz_mev": 2.9959503059037296,
+        "wr_mev": 0.0,
+        "work_error": 2.5254613215489976e-12,
+        "nfev": 8000,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23165273074948378,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 1.6665068142620583,
+          "angle_deg": 99.48632645732515,
+          "energy_mev": 2.9959601724685188,
+          "wz_mev": 2.9959499211901583,
+          "work_error": 8.375951784008369e-08,
+          "survives": true,
+          "end_u": [
+            0.07888329570683858,
+            -0.013181184744308076
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2316526842747736,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 1.6665026271580656,
+          "angle_deg": 99.4863699652006,
+          "energy_mev": 2.995960272546245,
+          "wz_mev": 2.995950209726421,
+          "work_error": 2.0940027785817012e-08,
+          "survives": true,
+          "end_u": [
+            0.07888328701722597,
+            -0.013181244865288233
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23165268217778784,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 1.6665043908516177,
+          "angle_deg": 99.4863509512811,
+          "energy_mev": 2.995960297565152,
+          "wz_mev": 2.9959502818604444,
+          "work_error": 5.234954691957228e-09,
+          "survives": true,
+          "end_u": [
+            0.07888329172138771,
+            -0.013181218742560067
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23165267842939047,
+        "end_x_mm": 5.000000000000004,
+        "end_z_mm": 1.6665040793592591,
+        "angle_deg": 99.48635417814465,
+        "energy_mev": 2.99596030590411,
+        "wz_mev": 2.9959503059039325,
+        "wr_mev": 0.0,
+        "work_error": 7.981023249688709e-13,
+        "nfev": 14780,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        2.7720764535388298e-05,
+        1.578711091099194e-05,
+        3.226808587442065e-06
+      ],
+      "position_errors_um": [
+        0.00273489763014112,
+        0.001452206362495545,
+        0.00031148718959705946
+      ],
+      "dop_half_angle_error_deg": 5.496758603840135e-11,
+      "dop_half_position_error_um": 5.168977578965911e-09,
+      "fine_work_error": 5.234954691957228e-09,
+      "fine_energy_error_mev": 8.33888957885165e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24346243763473527,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.411820642551647,
+        "angle_deg": 69.99016413915703,
+        "energy_mev": 2.9959603059041013,
+        "wz_mev": 2.9959503059037873,
+        "wr_mev": 0.0,
+        "work_error": 2.5249432174708395e-12,
+        "nfev": 8291,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2434626068131222,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 3.4118288287639014,
+          "angle_deg": 69.99008211713092,
+          "energy_mev": 2.9959601733060555,
+          "wz_mev": 2.9959499220264547,
+          "work_error": 8.375988673018735e-08,
+          "survives": true,
+          "end_u": [
+            0.07514904567592696,
+            0.02736674822890981
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2434624702740616,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 3.411822071833883,
+          "angle_deg": 69.9901498664659,
+          "energy_mev": 2.9959602727553665,
+          "wz_mev": 2.9959502099354998,
+          "work_error": 2.0939974347082096e-08,
+          "survives": true,
+          "end_u": [
+            0.07514907928491249,
+            0.02736665982391455
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24346243613766774,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 3.4118203825014044,
+          "angle_deg": 69.99016680491684,
+          "energy_mev": 2.995960297617739,
+          "wz_mev": 2.995950281912714,
+          "work_error": 5.235034628015001e-09,
+          "survives": true,
+          "end_u": [
+            0.07514908768767678,
+            0.02736663772119419
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2434624376344009,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.411820642531018,
+        "angle_deg": 69.99016413930701,
+        "energy_mev": 2.9959603059040876,
+        "wz_mev": 2.9959503059039205,
+        "wr_mev": 0.0,
+        "work_error": 7.975842208907125e-13,
+        "nfev": 15377,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        8.20220261061877e-05,
+        1.4272691132077853e-05,
+        2.6657598084511847e-06
+      ],
+      "position_errors_um": [
+        0.008186212254290837,
+        0.0014292822361205992,
+        0.00026005024267306
+      ],
+      "dop_half_angle_error_deg": 1.4998136066424195e-10,
+      "dop_half_position_error_um": 2.062927606516496e-08,
+      "fine_work_error": 5.235034628015001e-09,
+      "fine_energy_error_mev": 8.286362263021374e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23570682476363197,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.7891840553358027,
+        "angle_deg": 77.21824756992206,
+        "energy_mev": 2.9959603059041093,
+        "wz_mev": 2.9959503059037913,
+        "wr_mev": 0.0,
+        "work_error": 2.525535336417306e-12,
+        "nfev": 8105,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23570687043163888,
+          "end_x_mm": 5.000000000000004,
+          "end_z_mm": 2.7891843813247887,
+          "angle_deg": 77.21824514140152,
+          "energy_mev": 2.9959601726813823,
+          "wz_mev": 2.995949921402452,
+          "work_error": 8.375966202104716e-08,
+          "survives": true,
+          "end_u": [
+            0.07799514270366602,
+            0.017693944950916904
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23570682657627615,
+          "end_x_mm": 5.0,
+          "end_z_mm": 2.789183312410417,
+          "angle_deg": 77.21825554611844,
+          "energy_mev": 2.9959602725988446,
+          "wz_mev": 2.9959502097794974,
+          "work_error": 2.0939798783814467e-08,
+          "survives": true,
+          "end_u": [
+            0.0779951472194951,
+            0.017693931082789445
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23570682963149042,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.7891842487291685,
+          "angle_deg": 77.21824561632359,
+          "energy_mev": 2.995960297578621,
+          "wz_mev": 2.9959502818737076,
+          "work_error": 5.234992291510328e-09,
+          "survives": true,
+          "end_u": [
+            0.07799514447867396,
+            0.01769394467382411
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23570682476303811,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.789184055274118,
+        "angle_deg": 77.21824757095688,
+        "energy_mev": 2.995960305904094,
+        "wz_mev": 2.995950305903938,
+        "wr_mev": 0.0,
+        "work_error": 7.979542952322541e-13,
+        "nfev": 14939,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        2.428520531339018e-06,
+        7.976196386039192e-06,
+        1.9535984705498777e-06
+      ],
+      "position_errors_um": [
+        0.0003259889860274257,
+        0.0007429253856550133,
+        0.00019339336576607025
+      ],
+      "dop_half_angle_error_deg": 1.0348202295062947e-09,
+      "dop_half_position_error_um": 6.16848794265934e-08,
+      "fine_work_error": 5.234992291510328e-09,
+      "fine_energy_error_mev": 8.325488298766004e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24049922000464302,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.1931177884194897,
+        "angle_deg": 72.7860535499755,
+        "energy_mev": 2.9959603059042395,
+        "wz_mev": 2.995950305903928,
+        "wr_mev": 0.0,
+        "work_error": 2.5247951877342225e-12,
+        "nfev": 8264,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24049938766126852,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 3.1931268787854252,
+          "angle_deg": 72.78595408501414,
+          "energy_mev": 2.9959601733030934,
+          "wz_mev": 2.995949922023261,
+          "work_error": 8.375997525196983e-08,
+          "survives": true,
+          "end_u": [
+            0.0763944823187256,
+            0.023668566620619048
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24049925075348255,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 3.193119258841732,
+          "angle_deg": 72.78603751096163,
+          "energy_mev": 2.9959602727543633,
+          "wz_mev": 2.995950209934702,
+          "work_error": 2.0939923128793225e-08,
+          "survives": true,
+          "end_u": [
+            0.07639451805142158,
+            0.02366845577930248
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24049921652474865,
+          "end_x_mm": 5.0,
+          "end_z_mm": 3.1931173537320654,
+          "angle_deg": 72.78605836882242,
+          "energy_mev": 2.9959602976171626,
+          "wz_mev": 2.9959502819125037,
+          "work_error": 5.234894443854425e-09,
+          "survives": true,
+          "end_u": [
+            0.07639452698513777,
+            0.023668428067132968
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24049922000461763,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.1931177884172643,
+        "angle_deg": 72.78605355000217,
+        "energy_mev": 2.9959603059041284,
+        "wz_mev": 2.995950305903966,
+        "wr_mev": 0.0,
+        "work_error": 7.975102060224041e-13,
+        "nfev": 15191,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        9.946496136592486e-05,
+        1.603901387170481e-05,
+        4.81884691794221e-06
+      ],
+      "position_errors_um": [
+        0.009090365935549016,
+        0.0014704222421890734,
+        0.00043468742427776874
+      ],
+      "dop_half_angle_error_deg": 2.665956344571896e-11,
+      "dop_half_position_error_um": 2.2253310305586638e-09,
+      "fine_work_error": 5.234894443854425e-09,
+      "fine_energy_error_mev": 8.287076802560023e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.232132205738249,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.2515201929194184,
+        "angle_deg": 86.21751781924355,
+        "energy_mev": 2.9959603059041355,
+        "wz_mev": 2.995950305903817,
+        "wr_mev": 0.0,
+        "work_error": 2.524869202602531e-12,
+        "nfev": 7958,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2321322527318557,
+          "end_x_mm": 5.0000000000000036,
+          "end_z_mm": 2.2515208585919515,
+          "angle_deg": 86.21751103343689,
+          "energy_mev": 2.9959601726779375,
+          "wz_mev": 2.9959499213992467,
+          "work_error": 8.375958682194096e-08,
+          "survives": true,
+          "end_u": [
+            0.07980276829157015,
+            0.0052759971840310145
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23213220917176147,
+          "end_x_mm": 5.000000000000003,
+          "end_z_mm": 2.2515192167005975,
+          "angle_deg": 86.21752941511254,
+          "energy_mev": 2.9959602725982304,
+          "wz_mev": 2.9959502097786976,
+          "work_error": 2.093990151645168e-08,
+          "survives": true,
+          "end_u": [
+            0.07980277131711477,
+            0.005275971669767288
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23213221025449757,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.2515204518489984,
+          "angle_deg": 86.21751486622165,
+          "energy_mev": 2.995960297578212,
+          "wz_mev": 2.995950281873513,
+          "work_error": 5.234956616343804e-09,
+          "survives": true,
+          "end_u": [
+            0.07980277031062916,
+            0.00527599195579988
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23213220573835278,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 2.251520192933418,
+        "angle_deg": 86.21751781909514,
+        "energy_mev": 2.9959603059040854,
+        "wz_mev": 2.995950305903915,
+        "wr_mev": 0.0,
+        "work_error": 7.978802803639459e-13,
+        "nfev": 14669,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        6.785806661468996e-06,
+        1.1595868983249602e-05,
+        2.953021905227615e-06
+      ],
+      "position_errors_um": [
+        0.0006656725330955737,
+        0.0009762188208917166,
+        0.00025892957999928967
+      ],
+      "dop_half_angle_error_deg": 1.4841816664556973e-10,
+      "dop_half_position_error_um": 1.3999468279488047e-08,
+      "fine_work_error": 5.234956616343804e-09,
+      "fine_energy_error_mev": 8.325923506191657e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2400081130161077,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.1536075287029157,
+        "angle_deg": 73.32370976828334,
+        "energy_mev": 2.995960305904104,
+        "wz_mev": 2.9959503059037917,
+        "wr_mev": 0.0,
+        "work_error": 2.5250172323391476e-12,
+        "nfev": 8150,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24000828112834335,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 3.153616881246543,
+          "angle_deg": 73.32360518968599,
+          "energy_mev": 2.9959601733024304,
+          "wz_mev": 2.9959499220228065,
+          "work_error": 8.375988673018735e-08,
+          "survives": true,
+          "end_u": [
+            0.07661321628138945,
+            0.02295066590843031
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24000814359330383,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 3.1536090234835705,
+          "angle_deg": 73.3236931034417,
+          "energy_mev": 2.995960272754536,
+          "wz_mev": 2.9959502099345885,
+          "work_error": 2.094002304886544e-08,
+          "survives": true,
+          "end_u": [
+            0.07661325277007598,
+            0.022950548735805657
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.24000810920800136,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 3.1536070589173892,
+          "angle_deg": 73.32371508334076,
+          "energy_mev": 2.9959602976171755,
+          "wz_mev": 2.9959502819124855,
+          "work_error": 5.234921977385436e-09,
+          "survives": true,
+          "end_u": [
+            0.07661326189279952,
+            0.022950519440686528
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.24000811301646513,
+        "end_x_mm": 5.0,
+        "end_z_mm": 3.15360752872918,
+        "angle_deg": 73.32370976799614,
+        "energy_mev": 2.9959603059040623,
+        "wz_mev": 2.995950305903902,
+        "wr_mev": 0.0,
+        "work_error": 7.981023249688709e-13,
+        "nfev": 15041,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.00010457859734458452,
+        1.6664841638203143e-05,
+        5.315057421739766e-06
+      ],
+      "position_errors_um": [
+        0.009352543627105803,
+        0.0014947806548093467,
+        0.0004697855264801376
+      ],
+      "dop_half_angle_error_deg": 2.872013737942325e-10,
+      "dop_half_position_error_um": 2.6264324048952403e-08,
+      "fine_work_error": 5.234921977385436e-09,
+      "fine_energy_error_mev": 8.286928476763933e-09
+    },
+    {
+      "reference": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.2317449131067288,
+        "end_x_mm": 5.0000000000000036,
+        "end_z_mm": 2.0779354890290103,
+        "angle_deg": 91.08567615497081,
+        "energy_mev": 2.995960305904133,
+        "wz_mev": 2.9959503059038077,
+        "wr_mev": 0.0,
+        "work_error": 2.5254613215489976e-12,
+        "nfev": 7940,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23174495952808122,
+          "end_x_mm": 5.000000000000005,
+          "end_z_mm": 2.077936231792047,
+          "angle_deg": 91.0856674658109,
+          "energy_mev": 2.9959601726776857,
+          "wz_mev": 2.995949921398788,
+          "work_error": 8.375970554178973e-08,
+          "survives": true,
+          "end_u": [
+            0.07996262680020497,
+            -0.001515350947649022
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.2317449177963453,
+          "end_x_mm": 5.000000000000002,
+          "end_z_mm": 2.0779344393630814,
+          "angle_deg": 91.08569006007765,
+          "energy_mev": 2.9959602725981545,
+          "wz_mev": 2.9959502097785817,
+          "work_error": 2.0939918687901127e-08,
+          "survives": true,
+          "end_u": [
+            0.0799626275382003,
+            -0.0015153825057693578
+          ]
+        },
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23174491730276733,
+          "end_x_mm": 5.000000000000001,
+          "end_z_mm": 2.077935767148679,
+          "angle_deg": 91.08567259577443,
+          "energy_mev": 2.9959602975780633,
+          "wz_mev": 2.995950281873482,
+          "work_error": 5.234964906009054e-09,
+          "survives": true,
+          "end_u": [
+            0.07996262833398983,
+            -0.0015153581387208263
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 9,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23174491310655942,
+        "end_x_mm": 5.0,
+        "end_z_mm": 2.0779354889986013,
+        "angle_deg": 91.08567615536683,
+        "energy_mev": 2.995960305904075,
+        "wz_mev": 2.995950305903925,
+        "wr_mev": 0.0,
+        "work_error": 7.977322506273291e-13,
+        "nfev": 14735,
+        "success": true,
+        "survives": true
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        8.689159912478317e-06,
+        1.390510684018409e-05,
+        3.5591963865044818e-06
+      ],
+      "position_errors_um": [
+        0.000742763036853944,
+        0.0010496659288428134,
+        0.0002781196686285625
+      ],
+      "dop_half_angle_error_deg": 3.9601388834853424e-10,
+      "dop_half_position_error_um": 3.040900885201651e-08,
+      "fine_work_error": 5.234964906009054e-09,
+      "fine_energy_error_mev": 8.326069611541698e-09
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "upper_electrode",
+        "end_ns": 0.13057813348321018,
+        "end_x_mm": 0.07348472531950034,
+        "end_z_mm": 2.499999999999999,
+        "angle_deg": 33.64475176180148,
+        "energy_mev": 2.9988620047380117,
+        "wz_mev": 2.9988520047384783,
+        "wr_mev": 0.0,
+        "work_error": 3.959499395023158e-12,
+        "nfev": 7388,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_electrode",
+          "end_ns": 0.13057814659444025,
+          "end_x_mm": 0.0734750423486787,
+          "end_z_mm": 2.5000000000000004,
+          "angle_deg": 33.64822552630541,
+          "energy_mev": 2.998861703735958,
+          "wz_mev": 2.9988514525488252,
+          "work_error": 8.372905687300165e-08,
+          "survives": false,
+          "end_u": [
+            0.044336128447833745,
+            0.06660953599147225
+          ]
+        },
+        {
+          "event": "upper_electrode",
+          "end_ns": 0.13057813576446423,
+          "end_x_mm": 0.0734801326320888,
+          "end_z_mm": 2.500000000000002,
+          "angle_deg": 33.64643856595502,
+          "energy_mev": 2.9988619294896406,
+          "wz_mev": 2.9988518666928545,
+          "work_error": 2.0932279465313286e-08,
+          "survives": false,
+          "end_u": [
+            0.04433405265669234,
+            0.06661092124062881
+          ]
+        },
+        {
+          "event": "upper_electrode",
+          "end_ns": 0.13057813626282386,
+          "end_x_mm": 0.0734853597582717,
+          "end_z_mm": 2.500000000000001,
+          "angle_deg": 33.64449022152779,
+          "energy_mev": 2.998861985928777,
+          "wz_mev": 2.9988519702288623,
+          "work_error": 5.2333322860439085e-09,
+          "survives": false,
+          "end_u": [
+            0.04433178794283535,
+            0.06661242941052388
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "upper_electrode",
+        "end_ns": 0.13057813348296354,
+        "end_x_mm": 0.07348472516523412,
+        "end_z_mm": 2.5,
+        "angle_deg": 33.64475182049507,
+        "energy_mev": 2.9988620047386574,
+        "wz_mev": 2.9988520047393314,
+        "wr_mev": 0.0,
+        "work_error": 2.1933566074494593e-12,
+        "nfev": 11048,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.003473764503929999,
+        0.0016868041535431644,
+        0.0002615402736907413
+      ],
+      "position_errors_um": [
+        0.009682970821642267,
+        0.004592687411542062,
+        0.0006344387713519417
+      ],
+      "dop_half_angle_error_deg": 5.8693586879599025e-08,
+      "dop_half_position_error_um": 1.5426622479697614e-07,
+      "fine_work_error": 5.2333322860439085e-09,
+      "fine_energy_error_mev": 1.8809234614280967e-08
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.13057813348321018,
+        "end_x_mm": 0.07348472531950034,
+        "end_z_mm": 2.499999999999999,
+        "angle_deg": 33.64475176180148,
+        "energy_mev": 2.9988620047380117,
+        "wz_mev": 2.9988520047384783,
+        "wr_mev": 0.0,
+        "work_error": 3.959499395023158e-12,
+        "nfev": 7388,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.13057814659444025,
+          "end_x_mm": 0.0734750423486787,
+          "end_z_mm": 2.5000000000000004,
+          "angle_deg": 33.64822552630541,
+          "energy_mev": 2.998861703735958,
+          "wz_mev": 2.9988514525488252,
+          "work_error": 8.372905687300165e-08,
+          "survives": false,
+          "end_u": [
+            0.044336128447833745,
+            0.06660953599147225
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.13057813576446423,
+          "end_x_mm": 0.0734801326320888,
+          "end_z_mm": 2.500000000000002,
+          "angle_deg": 33.64643856595502,
+          "energy_mev": 2.9988619294896406,
+          "wz_mev": 2.9988518666928545,
+          "work_error": 2.0932279465313286e-08,
+          "survives": false,
+          "end_u": [
+            0.04433405265669234,
+            0.06661092124062881
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.13057813626282386,
+          "end_x_mm": 0.0734853597582717,
+          "end_z_mm": 2.500000000000001,
+          "angle_deg": 33.64449022152779,
+          "energy_mev": 2.998861985928777,
+          "wz_mev": 2.9988519702288623,
+          "work_error": 5.2333322860439085e-09,
+          "survives": false,
+          "end_u": [
+            0.04433178794283535,
+            0.06661242941052388
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.13057813348296354,
+        "end_x_mm": 0.07348472516523412,
+        "end_z_mm": 2.5,
+        "angle_deg": 33.64475182049507,
+        "energy_mev": 2.9988620047386574,
+        "wz_mev": 2.9988520047393314,
+        "wr_mev": 0.0,
+        "work_error": 2.1933566074494593e-12,
+        "nfev": 11048,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.003473764503929999,
+        0.0016868041535431644,
+        0.0002615402736907413
+      ],
+      "position_errors_um": [
+        0.009682970821642267,
+        0.004592687411542062,
+        0.0006344387713519417
+      ],
+      "dop_half_angle_error_deg": 5.8693586879599025e-08,
+      "dop_half_position_error_um": 1.5426622479697614e-07,
+      "fine_work_error": 5.2333322860439085e-09,
+      "fine_energy_error_mev": 1.8809234614280967e-08
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12378263915900108,
+        "end_x_mm": -0.24900706774593173,
+        "end_z_mm": 2.5000000000000004,
+        "angle_deg": 19.747429869175186,
+        "energy_mev": 2.9988620047376955,
+        "wz_mev": 2.9988520047385596,
+        "wr_mev": 0.0,
+        "work_error": 2.614057118914085e-12,
+        "nfev": 6899,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12378267416197541,
+          "end_x_mm": -0.24900651694440387,
+          "end_z_mm": 2.500000000000001,
+          "angle_deg": 19.747568558384327,
+          "energy_mev": 2.9988620104068584,
+          "wz_mev": 2.9988517580008214,
+          "work_error": 8.413537466722687e-08,
+          "survives": false,
+          "end_u": [
+            -0.0270354700341786,
+            0.07531006962256297
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1237826530527856,
+          "end_x_mm": -0.2490068545557755,
+          "end_z_mm": 2.5,
+          "angle_deg": 19.7475088576314,
+          "energy_mev": 2.9988620061572497,
+          "wz_mev": 2.9988519430558527,
+          "work_error": 2.1033852437568612e-08,
+          "survives": false,
+          "end_u": [
+            -0.02703539154379024,
+            0.07531009773935286
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1237826351107598,
+          "end_x_mm": -0.24900708275318312,
+          "end_z_mm": 2.500000000000001,
+          "angle_deg": 19.74736083307872,
+          "energy_mev": 2.9988620050945998,
+          "wz_mev": 2.998851989319608,
+          "work_error": 5.258461962161694e-09,
+          "survives": false,
+          "end_u": [
+            -0.027035196974073635,
+            0.07531016757209882
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12378263914185655,
+        "end_x_mm": -0.2490070676818624,
+        "end_z_mm": 2.4999999999999964,
+        "angle_deg": 19.747429694072974,
+        "energy_mev": 2.998862004739676,
+        "wz_mev": 2.998852004739713,
+        "wr_mev": 0.0,
+        "work_error": 1.8065549056700547e-12,
+        "nfev": 9758,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.00013868920914106297,
+        7.898845621312489e-05,
+        6.903609646613518e-05
+      ],
+      "position_errors_um": [
+        0.0005508015278599121,
+        0.00021319015622300874,
+        1.5007251386034433e-05
+      ],
+      "dop_half_angle_error_deg": 1.751022118412493e-07,
+      "dop_half_position_error_um": 6.406933329682167e-08,
+      "fine_work_error": 5.258461962161694e-09,
+      "fine_energy_error_mev": 3.5690428390466877e-10
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.127223278415013,
+        "end_x_mm": 0.11773490413392962,
+        "end_z_mm": 2.5,
+        "angle_deg": 18.058349167768895,
+        "energy_mev": 2.998862004736719,
+        "wz_mev": 2.998852004738265,
+        "wr_mev": 0.0,
+        "work_error": 3.2673123466035272e-12,
+        "nfev": 7697,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1272232244570609,
+          "end_x_mm": 0.1177496297169146,
+          "end_z_mm": 2.5000000000000044,
+          "angle_deg": 18.054255745133684,
+          "energy_mev": 2.998861928693408,
+          "wz_mev": 2.9988516765994673,
+          "work_error": 8.403131509145585e-08,
+          "survives": false,
+          "end_u": [
+            0.02479828266739563,
+            0.07607606869796121
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12722329125559234,
+          "end_x_mm": 0.1177345511651507,
+          "end_z_mm": 2.5000000000000018,
+          "angle_deg": 18.058452474447726,
+          "energy_mev": 2.9988619857289684,
+          "wz_mev": 2.998851922705509,
+          "work_error": 2.1007830290168766e-08,
+          "survives": false,
+          "end_u": [
+            0.024803855161472328,
+            0.07607425282499974
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12722328953831066,
+          "end_x_mm": 0.11773379759151438,
+          "end_z_mm": 2.5000000000000004,
+          "angle_deg": 18.058687556341624,
+          "energy_mev": 2.9988619999874304,
+          "wz_mev": 2.9988519842320285,
+          "work_error": 5.251944953007144e-09,
+          "survives": false,
+          "end_u": [
+            0.024804167349413327,
+            0.07607415123644654
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 2.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12722327841566863,
+        "end_x_mm": 0.11773490403101912,
+        "end_z_mm": 2.5,
+        "angle_deg": 18.058349195970475,
+        "energy_mev": 2.9988620047395114,
+        "wz_mev": 2.9988520047395943,
+        "wr_mev": 0.0,
+        "work_error": 1.2256862191861728e-12,
+        "nfev": 10850,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.004093422635211397,
+        0.00010330667883096112,
+        0.0003383885727288316
+      ],
+      "position_errors_um": [
+        0.01472558298498683,
+        0.0003529687789133318,
+        0.0011065424152384429
+      ],
+      "dop_half_angle_error_deg": 2.820157973815185e-08,
+      "dop_half_position_error_um": 1.0291049956645537e-07,
+      "fine_work_error": 5.251944953007144e-09,
+      "fine_energy_error_mev": 4.749288518013373e-09
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12378354171337161,
+        "end_x_mm": -0.24980334495751885,
+        "end_z_mm": 2.5,
+        "angle_deg": 19.45088440290569,
+        "energy_mev": 2.998862004737593,
+        "wz_mev": 2.998852004738559,
+        "wr_mev": 0.0,
+        "work_error": 2.7927290110104272e-12,
+        "nfev": 6602,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12378366256681733,
+          "end_x_mm": -0.24980041787359078,
+          "end_z_mm": 2.5000000000000053,
+          "angle_deg": 19.451998746137466,
+          "energy_mev": 2.9988620104068486,
+          "wz_mev": 2.9988517580007907,
+          "work_error": 8.41353776278216e-08,
+          "survives": false,
+          "end_u": [
+            -0.026646612501069,
+            0.07544853390717478
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12378351161423487,
+          "end_x_mm": -0.24980334535128368,
+          "end_z_mm": 2.5000000000000013,
+          "angle_deg": 19.45051443191944,
+          "energy_mev": 2.9988620061573203,
+          "wz_mev": 2.9988519430558433,
+          "work_error": 2.1033843851843887e-08,
+          "survives": false,
+          "end_u": [
+            -0.026644657890655406,
+            0.07544922413999372
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1237835427324938,
+          "end_x_mm": -0.24980322797542429,
+          "end_z_mm": 2.5000000000000004,
+          "angle_deg": 19.450886633997314,
+          "energy_mev": 2.9988620050948023,
+          "wz_mev": 2.998851989319608,
+          "work_error": 5.258488755544022e-09,
+          "survives": false,
+          "end_u": [
+            -0.02664514801497419,
+            0.07544905103727359
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12378354171316151,
+        "end_x_mm": -0.24980334498349077,
+        "end_z_mm": 2.499999999999997,
+        "angle_deg": 19.45088442593749,
+        "energy_mev": 2.99886200473938,
+        "wz_mev": 2.9988520047397147,
+        "wr_mev": 0.0,
+        "work_error": 2.5538090161110936e-12,
+        "nfev": 9821,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.0011143432317766155,
+        0.0003699709862488021,
+        2.2310916243384327e-06
+      ],
+      "position_errors_um": [
+        0.0029270839280726157,
+        3.93764826303078e-07,
+        0.00011698209456678654
+      ],
+      "dop_half_angle_error_deg": 2.3031798690453797e-08,
+      "dop_half_position_error_um": 2.5971919245880105e-08,
+      "fine_work_error": 5.258488755544022e-09,
+      "fine_energy_error_mev": 3.5720937319183577e-10
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12726496540279905,
+        "end_x_mm": 0.12031856862620902,
+        "end_z_mm": 2.5,
+        "angle_deg": 17.520730058395554,
+        "energy_mev": 2.9988620047363526,
+        "wz_mev": 2.9988520047382634,
+        "wr_mev": 0.0,
+        "work_error": 3.3256360628305024e-12,
+        "nfev": 7757,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12726511546362662,
+          "end_x_mm": 0.12030679812444355,
+          "end_z_mm": 2.5000000000000013,
+          "angle_deg": 17.524027257235655,
+          "energy_mev": 2.9988619271481625,
+          "wz_mev": 2.998851675060246,
+          "work_error": 8.402931802227916e-08,
+          "survives": false,
+          "end_u": [
+            0.02409320518691457,
+            0.0763022969005905
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12726498582995602,
+          "end_x_mm": 0.12031632565174388,
+          "end_z_mm": 2.500000000000001,
+          "angle_deg": 17.521324655805447,
+          "energy_mev": 2.9988619853426526,
+          "wz_mev": 2.998851922320701,
+          "work_error": 2.1007334982670045e-08,
+          "survives": false,
+          "end_u": [
+            0.024089606268797595,
+            0.07630343401670395
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1272649640873035,
+          "end_x_mm": 0.12031909531380482,
+          "end_z_mm": 2.5000000000000013,
+          "angle_deg": 17.520591781706113,
+          "energy_mev": 2.9988619998911137,
+          "wz_mev": 2.998851984135823,
+          "work_error": 5.251853914719125e-09,
+          "survives": false,
+          "end_u": [
+            0.024088630323087817,
+            0.07630374232758896
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12726496540267626,
+        "end_x_mm": 0.12031856849347565,
+        "end_z_mm": 2.5,
+        "angle_deg": 17.5207300745152,
+        "energy_mev": 2.998862004739371,
+        "wz_mev": 2.998852004739592,
+        "wr_mev": 0.0,
+        "work_error": 1.6973089600469393e-12,
+        "nfev": 10496,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.0032971988401016006,
+        0.000594597409893538,
+        0.000138276689440886
+      ],
+      "position_errors_um": [
+        0.011770501765470676,
+        0.0022429744651331074,
+        0.0005266875958004347
+      ],
+      "dop_half_angle_error_deg": 1.61196460624069e-08,
+      "dop_half_position_error_um": 1.3273336596508756e-07,
+      "fine_work_error": 5.251853914719125e-09,
+      "fine_energy_error_mev": 4.845238876782787e-09
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.1237835102998035,
+        "end_x_mm": -0.24990269952474758,
+        "end_z_mm": 2.5,
+        "angle_deg": 19.408022719268455,
+        "energy_mev": 2.998862004737536,
+        "wz_mev": 2.9988520047385587,
+        "wr_mev": 0.0,
+        "work_error": 2.8796224664044226e-12,
+        "nfev": 6719,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12378347471108744,
+          "end_x_mm": -0.24990222458838854,
+          "end_z_mm": 2.500000000000002,
+          "angle_deg": 19.4074150824203,
+          "energy_mev": 2.998862010406921,
+          "wz_mev": 2.9988517580007863,
+          "work_error": 8.413539050640868e-08,
+          "survives": false,
+          "end_u": [
+            -0.026587895542081547,
+            0.07546924563799312
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12378348401425522,
+          "end_x_mm": -0.2499022386804614,
+          "end_z_mm": 2.5000000000000004,
+          "angle_deg": 19.407681573506096,
+          "energy_mev": 2.998862006157326,
+          "wz_mev": 2.998851943055843,
+          "work_error": 2.103386028314465e-08,
+          "survives": false,
+          "end_u": [
+            -0.026588246541471166,
+            0.07546912191941176
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1237835105641913,
+          "end_x_mm": -0.24990267861939935,
+          "end_z_mm": 2.5,
+          "angle_deg": 19.408012728226335,
+          "energy_mev": 2.9988620050946384,
+          "wz_mev": 2.9988519893196064,
+          "work_error": 5.2584661069943195e-09,
+          "survives": false,
+          "end_u": [
+            -0.02658868272822646,
+            0.07546896823160072
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 2.5,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12378351030012995,
+        "end_x_mm": -0.2499026995161425,
+        "end_z_mm": 2.500000000000001,
+        "angle_deg": 19.408022723436325,
+        "energy_mev": 2.9988620047395655,
+        "wz_mev": 2.9988520047397165,
+        "wr_mev": 0.0,
+        "work_error": 1.3728277773831603e-12,
+        "nfev": 9659,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.0006076368481551242,
+        0.00034114576235921845,
+        9.991042119850135e-06
+      ],
+      "position_errors_um": [
+        0.00047493635904616305,
+        0.0004608442861764317,
+        2.090534823029344e-05
+      ],
+      "dop_half_angle_error_deg": 4.1678696049984865e-09,
+      "dop_half_position_error_um": 8.60508890952593e-09,
+      "fine_work_error": 5.2584661069943195e-09,
+      "fine_energy_error_mev": 3.571023476922619e-10
+    },
+    {
+      "reference": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.12727080690713333,
+        "end_x_mm": 0.12067765474838066,
+        "end_z_mm": 2.5,
+        "angle_deg": 17.444527820718307,
+        "energy_mev": 2.9988620047364543,
+        "wz_mev": 2.9988520047382643,
+        "wr_mev": 0.0,
+        "work_error": 3.538502824085299e-12,
+        "nfev": 7625,
+        "success": true,
+        "survives": false
+      },
+      "boris": [
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12727082865454464,
+          "end_x_mm": 0.12068219773765737,
+          "end_z_mm": 2.5000000000000036,
+          "angle_deg": 17.44357287023506,
+          "energy_mev": 2.9988619269257004,
+          "wz_mev": 2.998851674838627,
+          "work_error": 8.402904017046353e-08,
+          "survives": false,
+          "end_u": [
+            0.023986038244477977,
+            0.07633605319469536
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.12727085034655106,
+          "end_x_mm": 0.12067258264588841,
+          "end_z_mm": 2.5000000000000013,
+          "angle_deg": 17.445869128943134,
+          "energy_mev": 2.9988619852871494,
+          "wz_mev": 2.9988519222653025,
+          "work_error": 2.1007283764381175e-08,
+          "survives": false,
+          "end_u": [
+            0.02398909780000608,
+            0.07633509258231264
+          ]
+        },
+        {
+          "event": "upper_aperture",
+          "end_ns": 0.1272707942543659,
+          "end_x_mm": 0.1206794879170627,
+          "end_z_mm": 2.5000000000000013,
+          "angle_deg": 17.443985036512586,
+          "energy_mev": 2.9988619998772217,
+          "wz_mev": 2.998851984121974,
+          "work_error": 5.251824752861012e-09,
+          "survives": false,
+          "end_u": [
+            0.023986587671582738,
+            0.07633588157531979
+          ]
+        }
+      ],
+      "dop_half": {
+        "case_id": 229,
+        "kind": "closed",
+        "return_radius_mm": 10.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.1272708069070636,
+        "end_x_mm": 0.1206776546312447,
+        "end_z_mm": 2.5,
+        "angle_deg": 17.444527834116375,
+        "energy_mev": 2.9988620047392067,
+        "wz_mev": 2.9988520047395912,
+        "wr_mev": 0.0,
+        "work_error": 1.8740564655672642e-12,
+        "nfev": 10622,
+        "success": true,
+        "survives": false
+      },
+      "event_match": true,
+      "angle_errors_deg": [
+        0.0009549504832477851,
+        0.0013413082248270314,
+        0.0005427842057201815
+      ],
+      "position_errors_um": [
+        0.0045429892767123725,
+        0.005072102492245656,
+        0.0018331686820471926
+      ],
+      "dop_half_angle_error_deg": 1.3398068432479704e-08,
+      "dop_half_position_error_um": 1.171359537144312e-07,
+      "fine_work_error": 5.251824752861012e-09,
+      "fine_energy_error_mev": 4.859232571874372e-09
+    }
+  ],
+  "controls_pass": true,
+  "wall_seconds": 13.966882665990852,
+  "advice_ref": "ed94020a3f784070a91751d605b43641",
+  "limitations": [
+    "Prescribed static fields only; no plasma/circuit or detector qualification.",
+    "Independent integrators are numerical controls, not independent physical repetitions.",
+    "Work consistency is not a trajectory truncation error; no CFL condition.",
+    "Finite z-dependent B does not conserve canonical Pz."
+  ]
+}

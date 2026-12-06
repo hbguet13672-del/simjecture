@@ -1,0 +1,18 @@
+{
+  "status": "succeeded",
+  "execution": {
+    "wall_seconds": 84.90278622496407,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "error": null,
+  "execution_heartbeat": null,
+  "artifact_locations": {
+    "diagnostic_result.json": "coordinator",
+    "diagnostic_repair_summary.json": "coordinator",
+    "particle_work.json": "coordinator",
+    "pilot_raw.tar.gz": "coordinator",
+    "used_inputs": "coordinator",
+    "requested_inputs": "coordinator"
+  }
+}

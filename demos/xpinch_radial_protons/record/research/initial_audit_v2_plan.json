@@ -1,0 +1,18 @@
+{
+  "id": "note_1f637e936baa2c3a19812b89",
+  "created_at": 1796459273.8463607,
+  "authority": "worker_note",
+  "statement": "落实revise e05f0aa204444c348eaf4dfc062015fa；原始exp_d33feb8440ac42eb81845feb定量结果不变，更正其自然语言首行时间错误：reduced首行step=0/time=0为脉冲前，step=1为2fs；独立快照也是0时刻脉冲前，用户账本为脉冲后。不改变原场能、边界通量、完整残差和径向失败状态。将J残差和%样本功误差分图。只读相同数据，不推进求解器；计入原3000秒桥接。随后核对2018/2026供能与回流适用条件。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_d33feb8440ac42eb81845feb"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 60.0,
+  "evidence_bindings": {
+    "exp_d33feb8440ac42eb81845feb": "6644b7039a0fbeb70de609cc808b9dc87d10f244a3bc3acc7de8b2e92bb409ce"
+  }
+}

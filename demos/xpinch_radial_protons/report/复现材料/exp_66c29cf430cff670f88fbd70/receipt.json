@@ -1,0 +1,154 @@
+{
+  "id": "exp_66c29cf430cff670f88fbd70",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796482214.1591918,
+  "timeout": 3246.602823972702,
+  "requested_timeout": 150,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485461.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "fixed_voltage_controls.py",
+    "args": [],
+    "inputs": {
+      "fixed_voltage_controls.py": "6622019e54337bd2d2daf08e098fcb73f53037bc20c49aacf6c3d2fef1d8d11c",
+      "voltage_inputs/voltage_pair.json": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "voltage_boris.py": "b4bd9cad73729838951b554225bee3cd133f0a44336e4f70e46d104983ebcdd2",
+      "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "voltage_controls.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "controls_pass": [
+      "voltage_controls.json",
+      "controls_pass"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 200000,
+    "temporary_bytes": 1000000,
+    "archive_bytes": 1500000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_39e3d2716953aae290633a91",
+  "research_direction": "fixed_voltage_transport",
+  "pid": 705867,
+  "worker_identity": {
+    "pid": 705867,
+    "starttime": "38268715",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_66c29cf430cff670f88fbd70"
+    ],
+    "launched_at": "2026-12-05T14:50:14.454157+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796482214.4542682,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"dt_ns\": [2e-05, 1e-05, 5e-06], \"controls_pass\": true, \"zero_pass\": true, \"max_fine_angle_error_deg\": 0.00033462188889288313, \"max_fine_position_error_um\": 0.0015498389577262017, \"max_fine_work_error\": 6.993478537017002e-09, \"max_dop_half_angle_error_deg\": 1.61196460624069e-08, \"max_dop_half_position_error_um\": 1.3273336596508756e-07, \"max_zero_energy_drift_mev\": 2.6081838511854416e-17, \"wall_seconds\": 30.340424716006964, \"scope\": \"Exploratory numerical controls of prescribed static fields only. Boris has independent field evaluation and drift/rotate electric-work accumulation. u=p/(mp*c). Zero E has identical 10eV initial energy and unchanged nonzero B. No new initial-state scan or experimental field generation claim.\"}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 93589,
+    "retained_workspace_bytes": 64498,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 1,
+    "wall_seconds": 30.806203287967946,
+    "workspace_bytes": 64498,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "finite_return.py": {
+      "sha256": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "bytes": 6346
+    },
+    "fixed_voltage_controls.py": {
+      "sha256": "6622019e54337bd2d2daf08e098fcb73f53037bc20c49aacf6c3d2fef1d8d11c",
+      "bytes": 3549
+    },
+    "voltage_boris.py": {
+      "sha256": "b4bd9cad73729838951b554225bee3cd133f0a44336e4f70e46d104983ebcdd2",
+      "bytes": 3939
+    },
+    "voltage_controls.json": {
+      "sha256": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+      "bytes": 35407
+    },
+    "voltage_inputs/voltage_pair.json": {
+      "sha256": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "bytes": 10429
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796482245.2830029,
+  "simulation_assessment": {
+    "experiment": "exp_66c29cf430cff670f88fbd70",
+    "decision": "continue",
+    "health": "unknown",
+    "necessity": "necessary",
+    "rationale": "\u5305\u5185\u4ec5\u8fd0\u884c\u7ea66\u79d2\u3001\u4f20\u8f93\u8fde\u63a5\u6b63\u5e38\uff0c\u65e0\u53d6\u6d88\u8bf7\u6c42\uff1b\u5c1a\u65e0\u539f\u751f\u8fdb\u5ea6\u3001\u6709\u9650\u503c\u6216\u65e5\u5fd7\u5065\u5eb7\u89c2\u6d4b\uff0c\u4e0d\u80fd\u5224\u4e3a\u6545\u969c\u3002\u8be5\u5b9e\u9a8c\u627f\u62c5\u51bb\u7ed3\u7535\u538b\u6bd4\u8f83\u7684\u72ec\u7acb\u63a8\u8fdb\u3001\u6b65\u957f\u548c\u540cB\u96f6Ez\u63a7\u5236\uff0c\u5b8c\u6210\u7ed3\u679c\u662f\u89e3\u91ca\u914d\u5bf9\u5206\u7c7b\u6240\u5fc5\u9700\u3002\u4fdd\u6301\u8fd0\u884c\uff0c\u9075\u5b88\u4fdd\u62a4\u671f\u53cacompute_deadline\u3002",
+    "evidence_refs": [
+      "exp_66c29cf430cff670f88fbd70",
+      "note_39e3d2716953aae290633a91"
+    ],
+    "director_decision": "director_2428d2a6c9fcf0b748d2120b",
+    "reviewed_at": 1796482333.5207396,
+    "elapsed_seconds": 119.06646370887756,
+    "next_review_at": 1796483233.5207396,
+    "authority": "Operational necessity assessment; not scientific evidence"
+  }
+}

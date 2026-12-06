@@ -1,0 +1,85 @@
+RESEARCH_GUIDE.md:5:or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+RESEARCH_GUIDE.md:7:for independent review. A simple arithmetic claim needs proportionate evidence.
+RESEARCH_GUIDE.md:8:Write calculation.py in this working directory; lab.run executes that file directly,
+RESEARCH_GUIDE.md:13:call lab.review with its experiment ID and your argument, then end the turn.
+RESEARCH_GUIDE.md:14:The host handles reviewer transport and verdict schemas; do not implement them yourself.
+RESEARCH_GUIDE.md:15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+RESEARCH_GUIDE.md:17:and chronological relationships. Bounded checkpoint summaries are unreviewed memory.
+RESEARCH_GUIDE.md:64:The director manages budget and strategy; source changes need no new human approval when
+RESEARCH_GUIDE.md:65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+RESEARCH_GUIDE.md:77:Instrument-readiness approval covers only its reviewed scope, not the entire solver. A
+RESEARCH_GUIDE.md:102:  A director with operator-delegated authority can increase these for future experiments;
+RESEARCH_GUIDE.md:115:  or independent review. A cache failure does not change completed computation.
+RESEARCH_GUIDE.md:125:  needs a matching method review. Fetch relevant code/configuration dependencies for
+RESEARCH_GUIDE.md:136:  limitations=['scientific limitation text']). End the turn for independent review.
+RESEARCH_GUIDE.md:156:  run fresh evidence; never relabel old exploratory output or bypass review.
+RESEARCH_GUIDE.md:173:  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+RESEARCH_GUIDE.md:180:  recent transport errors. Ask the director for registration_tuning when a measured
+RESEARCH_GUIDE.md:184:  review_documents=['result.json']. Reviewers see compact documents and raw file hashes,
+RESEARCH_GUIDE.md:186:  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+RESEARCH_GUIDE.md:206:- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+RESEARCH_GUIDE.md:216:- A research director may stop named experiments and request a concrete replan during
+RESEARCH_GUIDE.md:217:  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+RESEARCH_GUIDE.md:220:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+RESEARCH_GUIDE.md:221:  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+RESEARCH_GUIDE.md:223:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+RESEARCH_GUIDE.md:224:  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+RESEARCH_GUIDE.md:228:  End this turn after submitting a review so the host can process it. Use
+RESEARCH_GUIDE.md:229:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+RESEARCH_GUIDE.md:230:  A requested review is not approval. You cannot approve or finalize your own study.
+RESEARCH_GUIDE.md:234:  This uses a separate independent report reviewer and never approves a claim or promotes
+RESEARCH_GUIDE.md:238:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+RESEARCH_GUIDE.md:248:  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+RESEARCH_GUIDE.md:251:- With the research director enabled, request actual assistance using
+RESEARCH_GUIDE.md:255:  This queues prompt director attention.
+RESEARCH_GUIDE.md:261:  The director can return advice or assign
+RESEARCH_GUIDE.md:270:  overwriting your files. Imported code/results remain unreviewed; apply the normal
+RESEARCH_GUIDE.md:279:  The host rejects empty intersections before execution; prose still needs review.
+RESEARCH_GUIDE.md:318:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+RESEARCH_GUIDE.md:322:needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+RESEARCH_GUIDE.md:329:result that changes the next human experiment is a legitimate bounded deliverable.
+RESEARCH_GUIDE.md:330:Before early delivery, compare the best available-data analysis, quantitative theoretical
+RESEARCH_GUIDE.md:335:decision. Otherwise deliver the current results, explain the main limitation and when to
+RESEARCH_GUIDE.md:336:revisit it. Request independent report assessment on the delivered tree.
+RESEARCH_GUIDE.md:337:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+RESEARCH_GUIDE.md:344:outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+RESEARCH_GUIDE.md:348:claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+RESEARCH_GUIDE.md:365:Budget the minimal complete comparison, including necessary controls, analysis and review;
+RESEARCH_GUIDE.md:367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+RESEARCH_GUIDE.md:369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+RESEARCH_GUIDE.md:382:The host displays provisional and independently reviewed scores separately; a score never
+RESEARCH_GUIDE.md:400:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+RESEARCH_GUIDE.md:402:freezes actual sources/results, and queues retrospective method review AFTER completion.
+RESEARCH_GUIDE.md:403:While awaiting that review, measurements are provisional; rejection withdraws eligibility,
+RESEARCH_GUIDE.md:404:approval permits ordinary independent scientific claim review. Do not run a repeat solely
+RESEARCH_GUIDE.md:431:claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+RESEARCH_GUIDE.md:452:At synthesis use the existing deliver action and independent Director, then independent
+RESEARCH_GUIDE.md:453:report review. The Director must supply goal_assessment on the original question. When
+RESEARCH_GUIDE.md:465:Simulation health-review policy (operator instruction): requested experiment timeouts are
+RESEARCH_GUIDE.md:471:A justified continuation may finish beyond this window and receives a later necessity review.
+RESEARCH_GUIDE.md:478:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+RESEARCH_GUIDE.md:480:Scientific decision support (advisory; never replaces independent review):
+RESEARCH_GUIDE.md:481:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+lab.py:4:    def _call(self, operation, /, **arguments):
+lab.py:12:    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+lab.py:13:    def search_literature(self, query, purpose, max_results=5):
+lab.py:16:    def analyze(self, source, args=(), **kw):
+lab.py:19:    def progress(self, **kw): return self._call('progress', **kw)
+lab.py:20:    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+lab.py:21:    def director_status(self): return self._call('director_status')
+lab.py:22:    def global_review_status(self): return self._call('global_review_status')
+lab.py:23:    def global_review_ack(self, decision, **kw):
+lab.py:24:        return self._call('global_review_ack', decision=decision, **kw)
+lab.py:25:    def director_ack(self, decision, **kw):
+lab.py:26:        return self._call('director_ack', decision=decision, **kw)
+lab.py:27:    def request_time(self, **kw): return self._call('request_time', **kw)
+lab.py:28:    def request_help(self, question, **kw):
+lab.py:30:    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+lab.py:31:    def import_helper_artifact(self, task, artifact, destination):
+lab.py:34:    def machines(self): return self._call('machines')
+lab.py:35:    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+lab.py:36:    def read_instrument(self, capability, **kw):
+lab.py:38:    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+lab.py:39:    def review(self, experiments, conclusion, **kw):
+lab.py:40:        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+lab.py:41:    def status(self, compact=True): return self._call('status', compact=compact)

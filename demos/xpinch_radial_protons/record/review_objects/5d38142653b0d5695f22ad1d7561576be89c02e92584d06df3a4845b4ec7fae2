@@ -1,0 +1,9 @@
+{"role": "tool", "tool_call_id": "call_564a6b0ad0e44d0aa5c9bc95c916060d"}
+CONTENT:
+Exit code: 0
+['analyze', 'assess_report', 'brief', 'cancel', 'commit', 'compare', 'director_ack', 'director_status', 'explore', 'fetch_remote', 'global_review_ack', 'global_review_status', 'help_status', 'import_helper_artifact', 'machines', 'method', 'note', 'notes', 'progress', 'read_instrument', 'register_capability', 'report_assessment_status', 'reproduce_anchor', 'request_help', 'request_time', 'review', 'review_status', 'run', 'search_literature', 'status', 'taste', 'wait', 'waiting_status']
+status (compact=True)
+note (statement, **kw)
+review (experiments, conclusion, **kw)
+
+Full console and rotated archives: tool_logs/4f22ca1b951b4630b0df451014355d0b/

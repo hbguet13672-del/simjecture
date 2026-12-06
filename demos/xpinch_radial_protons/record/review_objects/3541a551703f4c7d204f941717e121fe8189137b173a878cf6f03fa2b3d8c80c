@@ -1,0 +1,20 @@
+{
+  "plan": {
+    "id": "note_9e18ee163315f041101fb0ae",
+    "created_at": 1796485516.3320224,
+    "authority": "worker_note",
+    "statement": "响应director_ea25ea3d38c5b86622476383：最新操作员快照experiment_time=0，已进入protected finalization。计算截止前仅完成状态及既存评估读取，未执行新的26/95mm几何或磁冲量数值后处理；无detector_transport_bounds.json回执，不补跑轨道。保留该必要条件检验为未实施，立即综合现有61回执、纠错及两个限定报告评审，answered=false，提交当前完整报告评估。",
+    "kind": "next_test",
+    "experiments": [],
+    "sources": [],
+    "claim": "root",
+    "supersedes": null,
+    "alternatives": {},
+    "estimated_seconds": 1.0,
+    "evidence_bindings": {}
+  },
+  "compute_remaining_seconds": 0,
+  "detector_transport_test": "not_executed",
+  "reason": "experiment_time cutoff; no numerical receipt",
+  "answered": false
+}

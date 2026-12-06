@@ -1,0 +1,6 @@
+status keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+exp_39f094ed60ba585efc0646ce succeeded None None ['initial_energy_audit_v2.json', 'initial_energy_audit_v2.png']
+exp_8ba5065bcd75e21c1de97901 succeeded None None ['initial_definition_crosscheck.json', 'INITIAL_DEFINITION_CHECK.md']
+exp_d33feb8440ac42eb81845feb succeeded None None ['initial_energy_audit.json', 'initial_energy_audit.png']
+epoch 1796459794.6244476
+nodes type <class 'list'>

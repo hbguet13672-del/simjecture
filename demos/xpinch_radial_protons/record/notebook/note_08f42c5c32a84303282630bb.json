@@ -1,0 +1,20 @@
+{
+  "id": "note_08f42c5c32a84303282630bb",
+  "created_at": 1796484171.761306,
+  "authority": "worker_note",
+  "statement": "\u53ea\u8bfbaudit_retained_corrections.py\uff0c\u68c0\u67e5\u5df2\u6709NPZ/JSON\u4e0e\u5b9e\u73b0\u6587\u672c\uff0c\u4fee\u8ba2\u62a5\u544a\u4ea4\u72ec\u7acb\u8bc4\u4f30\uff1b\u4e0d\u8c03\u7528\u4efb\u4f55\u6c42\u89e3\u5668\u3001\u5c3e\u573a\u79ef\u5206\u6216\u5de5\u4f5c\u7c3f\u63d0\u53d6\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction retained_scope_correction",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "bounded": "\u5206\u914d\u6570\u503c\u65e0\u9700\u66f4\u6b63\uff0ccase229\u63d0\u524d\u79bb\u5f00\uff0c\u7269\u7406\u6865\u7f3a\u5931",
+    "inconsistent": "\u53d1\u73b0\u5b58\u50a8\u8bef\u5dee\u8d85\u8fc71e-8MeV"
+  },
+  "estimated_seconds": 500.0,
+  "evidence_bindings": {}
+}

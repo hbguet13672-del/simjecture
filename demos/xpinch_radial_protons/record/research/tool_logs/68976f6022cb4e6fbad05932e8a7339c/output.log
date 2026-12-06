@@ -1,0 +1,1553 @@
+Further distribution of this work must maintain attribution to
+the author(s) and the published article ’s title, journal citation,
+and DOI.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+Editors' Suggestion
+0031-9007=26=136(14)=145101(7) 145101-1 Published by the American Physical Society
+
+mechanisms in Z-pinch plasmas have so far been associated
+with the axial direction toward the cathode [15]. This Letter
+therefore reveals new aspects of the ion acceleration and
+demonstrates the potential of an X-pinch-driven proton
+source as a novel platform for the study of pulsed-power
+plasmas.
+Experimental setup —The ion emission from the CH 2
+fiber X pinches is studied on the XP (390–500 kA, 70 ns rise
+time, Cornell University [28]) and MAIZE (350 –490 kA,
+200 ns rise time, University of Michigan [29,30]) gener-
+ators. Since the fibers are nonconductive, most of the
+experiments are performed in a hybrid X-pinch configura-
+tion with a short A-K gap. The hybrid X pinch consists of
+solid conical electrodes with a cone angle of 60° and a 1-mm
+hole on the axis. The A-K gap between the cones varies
+from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+diameter, are loaded through the holes in the cones. Figure1
+shows the experimental setup and layout of the diagnostics
+used on MAIZE.
+Properties of the ion emission are measured by a suite of
+ion detectors, some of which were described in [27]:a n
+ion spectrometer based on an absorber method, an ion
+pinhole camera, an ion slit step-wedge camera, a radial
+ion-beam profile detector, and an ion deflectometry
+detector with a grid. In several shots, the protons from
+the X pinch are used to probe an exploding wire placed in
+the return-current post [see Fig. 1(a)]. The ion diagnostics
+use CR-39 detectors and GafChromic HD-V2 films. The
+time evolution of soft x-rays is monitored by filtered
+photoconducting detectors (PCDs). On MAIZE, a scin-
+tillator–photomultiplier tube detector (PMT), shielded by
+5 cm of lead, measures high-energy bremsstrahlung
+radiation ( > 0.5 MeV) and, if produced, neutrons [31].
+Neutron yields are detected by a Be-activation probe
+and bubble detector-personal neutron dosimeters [32].
+To observe X-pinch dynamics, a 12-frame visible self-
+emission imaging diagnostic and a 4-frame extreme
+ultraviolet (XUV) camera with 200 μm diameter pinholes,
+both with 5 ns exposure, are fielded.
+Experimental results —The hybrid X-pinch experiments
+on MAIZE and XP utilize CH2 fibers of different diameters.
+Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+Such a thin fiber disintegrates rapidly with a gap observed at
+the cathode shortly after 47 ns. Necking at both electrodes
+leads to a characteristic spherical-like expansion in the
+center of the A-K gap. Multiple implosions of the plasma
+generated from the fiber and the electrodes may occur. At
+about 67 ns, the implosion at the anode results in plasma
+ejection and another gap that occupies a large part of the
+interelectrode space. This event is typically accompanied by
+a nanosecond pulse of > 0.5 MeV photons, as shown in
+Fig. 3, which displays the waveforms of the current, soft
+x-ray, and hard x-ray emissions. During the hard x-ray
+emission, the current reaches 250 kA, i.e., more than half
+the 380 kA peak at 200 ns. The intensity of the hard x-rays
+on MAIZE and XP correlates closely with the proton energy
+observed at the radial ion detectors [33].
+Proton emission —Reproducible proton acceleration to
+energies > 1 MeV is achieved using CH 2 fibers with
+diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+and is observed on both the MAIZE and XP generators.
+The most energetic protons are recorded by CR-39 solid-
+state nuclear track detectors, which have the great
+Return
+urrentc
+rdo
+Exploding wire
+Anode
+Cathode
+Hybrid
+X pinch
+Current
+D-grid
+93-RC
+Bθ
+Proton deﬂectometry
+69 mm26 mm
+CR-39 93-RC
+Proton
+radiography
+CR-39
+Ion spectrometer
+comprises several exposures mutually shifted, likely by
+different magnetic field values. Multiple sources of MeV
+protons are also observed in the images obtained by the ion
+0 50 100 150 200
+0
+5
+10
+15
+>1.3 keV photons
+>0.5 MeV photons
+Current
+Time (ns)
+mμ 7.7 ,langis DCP
+)V(  raly
+m 
+mμ 6.7 
+and lA
+)V( dael fo 
+mc 5 ,egatlov
+T
+MP & rotallitnics 0100
+200
+300
+400
+)Ak( tnerruC
+FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+bremsstrahlung radiation ( > 0.5 MeV) from MAIZE shot no.
+3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+for variations in transit times from each detector to oscilloscopes.
+The time-of-flight of photons and the transit time of electrons in
+PMT are also taken into account.
+1.0 1.5 2.0 2.5 3.0
+4
+5
+6
+0
+ k)
+1( eulav yarg
+dimension (mm)
+horizontal
+vertical
+10 10 0
+protons
+20
+0
+10
+10
+20
+soft
+x-rays
+b)()a(
+c)(d ) (
+80 mμ
+100 mμ
+8 0.>
+MeV
+x (mm)
+z(mm)
+>3.2
+MeV
+4.5 mm
+25 mμ
+FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+by soft x-rays ( > 1 keV) on the HD-V2 film and by protons on
+CR-39. The values of > 0.8 MeV and > 3.2 MeV represent the
+proton energies needed to penetrate (i) 10 μm Al foil, and
+(ii) 10 μm Al foil together with one HD-V2 layer, respectively.
+The darkness of CR-39 is proportional to the number and
+visibility of proton tracks. (c) Horizontal and vertical profiles
+of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+microscope image recording proton tracks at the location marked
+by the green rectangle in part (b).
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-3
+
+pinhole camera and the ion slit-step wedge spectrometer
+[33]. These observations provide the key insights into the
+parameters of the ion source, which are essential for
+understanding the ion acceleration mechanism.
+Discussion—Ion acceleration in current-carrying plasma
+configurations has been studied since the 1950s [7,34],b u t
+the underlying mechanism remains unexplained [15].O u r
+hybrid X-pinch experiments reproduce several earlier
+observations while also providing new insight into the
+acceleration process.
+A key result from both MAIZE and XP is the proton
+acceleration to 3 MeV . This energy corresponds to an
+acceleration voltage ∼20 times higher than the MAIZE
+output voltage. The voltage multiplication may arise from
+rapid disruption of the conduction current, likely on a
+subnanosecond timescale [16]. Supporting this, a fast B-dot
+probe on MAIZE detects a sharp dI=dt dip during the hard
+x-ray pulse, with the fast Fourier transform showing a
+frequency spectrum extending to 1.5 GHz. Importantly, the
+current dip is only a response to rapid changes within the X
+pinch itself. This raises a critical question: what generates
+the impedance Z causing the current drop and driving the
+voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+discussion in [16]). From this perspective, it is worth
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+radial proton emission observed here, the X pinch itself
+could serve as a natural source for this technique.
+Proton radiography—Recently, proton radiography has
+proven to be a powerful diagnostic tool of high-energy-
+density laboratory plasmas [39], but its wider use in
+pulsed-power plasma research is limited by the scarcity
+of high-intensity lasers in conventional laboratories [40].
+The MAIZE and XP experiments show that hybrid X
+pinches can provide pointlike, nanosecond proton sources
+for radial radiography, even at modest currents. To test this
+capability, one return-current rod was replaced with an
+exploding wire test object to be imaged (see Fig. 1) [41].
+We note that the radial proton emission from the X pinch is
+not fully isotropic. Nevertheless, with optimal fiber diam-
+eters (30–40 μm), radiographs are obtained in roughly half
+of the shots [33]. As an example of this capability, Fig. 5
+shows a radiograph of a 25 μm Al wire on MAIZE. This
+point-projection radiograph, taken with > 1.3 MeV pro-
+tons at 73 ns, captures not only a wire core and an
+expanding corona, but also previously unobserved regions
+characterized by turbulent structures. These structures
+have not been resolved in exploding-wire experiments
+before and become accessible through this radiography
+platform. The radiograph demonstrates 100-μm spatial and
+nanosecond temporal resolution. Despite some nonuni-
+formity in proton fluence, the characteristic features of the
+exploding wire are easily identifiable, as they appear on
+both sides of the wire. Typical radiograph features include
+flared shadow images of the core, corona, and bolt head,
+where the flaring makes these objects appear wider at the
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-4
+
+bottom than at the top. As the protons traverse the local
+azimuthal magnetic field of the exploding wire Blocal,t h e y
+are deflected by v × Blocal with the x component vzBlocal;y.
+The flaring effect is due to the trajectories of the probing
+protons being more steeply vertical near the lower parts of
+the objects being imaged (cf. Fig. 1). From the flare angles
+[see the nearly vertical dashed lines in Fig. 5(c)], particle-
+tracking simulations of the radiograph reveal enclosed
+currents of 3 kA at the dense core, 28 kA at the edge of the
+expanding corona, and 51 kA through the bolt head [33].A
+more detailed analysis of this radiograph will be the
+subject of further publications. This example nonetheless
+demonstrates the applicability of the diagnostic platform.
+An even more versatile configuration would place the X
+pinch in the return-current post and the object of study in
+the center of the machine. However, this arrangement
+requires higher-energy protons to traverse the main load on
+axis and reach the detector on the opposite side [42].
+Conclusions—An X pinch has been researched as a point
+x-ray source for over 40 years. The experiments on MAIZE
+and XP significantly advance our understanding by dem-
+onstrating that the hybrid X pinch with CH2 fibers can also
+serve as a nanosecond, sub-mm source emitting proton
+beams in the radial direction. A critical requirement for
+reproducible MeV proton beam production is the use of low
+linear-mass fibers. Protons with energies up to 3 MeV are
+produced using 30 μmC H 2 fibers at peak currents of
+400 kA with rise times of 70 ns (XP) and 200 ns (MAIZE).
+The MAIZE results confirm that proton acceleration is not
+constrained to sub-100-nanosecond generators. These find-
+ings highlight the low-mass hybrid X pinch as a promising
+platform for investigating ion acceleration mechanisms and
+enabling proton radiography, which opens new diagnostic
+opportunities for studying pulsed-power-driven plasma
+physics, in particular the measurement of magnetic fields
+at a plasma periphery [43,44].
+Acknowledgments—The authors would like to thank
+Todd Blanchard, Daniel Hawkes, and Harry Wilhelm
+for their assistance with the experiments on XP; Josef
+Hana and Filip Sanetrnik for fiber manufacturing;
+Professor Simon Bland, Professor Bruce R. Kusse, Dr.
+Nikita Chaturvedi, Dr. George V . Dowhan for helpful
+discussions, and Dr. Anatoly Maksimchuk and Professor
+Karl Krushelnick for providing two nTOF detectors used
+in these experiments. The Czech team was supported by
+the Grant Agency of the Czech Republic (Grant No.
+23-04679S). The UM team was supported by the U.S.
+DOE Office of Science Early Career Research Program
+under Grant No. DE-SC0020239, and by the Center for
+Magnetic Acceleration, Compression, and Heating
+(MACH), part of the U.S. DOE-NNSA Stewardship
+Science Academic Alliances Program under Cooperative
+Agreement No. DE-NA0004148. The LPS team was
+supported by NNSA funding under the HEDLP Joint
+Program with DOE FES Grant No. DE-NA0004027.
+Data availability—The data that support the findings of
+this article are openly available at [45].
+[1] A. Bell, Turbulent amplification of magnetic field and
+diffusive shock acceleration of cosmic rays, Mon. Not. R.
+Astron. Soc. 353, 550 (2004) .
+[2] J. L. Burch et al., Electron-scale measurements of magnetic
+reconnection in space, Science 352, aaf2939 (2016) .
+[3] N. J. Fox, M. C. V elli, S. D. Bale, R. Decker, A. Driesman,
+R. A. Howard, J. C. Kasper, J. Kinnison, M. Kusterer, D.
+Lario, M. K. Lockwood, D. J. McComas, N. E. Raouafi, and
+A. Szabo, The solar probe plus mission: Humanity ’s first
+visit to our star, Space Sci. Rev. 204, 7 (2016) .
+[4] S. Mangles, C. Murphy, Z. Najmudin, A. Thomas, J. Collier,
+A. Dangor, E. Divall, P . Foster, J. Gallacher, C. Hooker, D.
+Jaroszynski, A. Langley, W. Mori, P . Norreys, F. Tsung, R.
+Viskup, B. Walton, and K. Krushelnick, Monoenergetic
+beams of relativistic electrons from intense laser-plasma
+interactions, Nature (London) 431, 535 (2004) .
+[5] V . Malka, J. Faure, Y . A. Gauduel, E. Lefebvre, A. Rousse,
+and K. T. Phuoc, Principles and applications of compact
+laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+[6] A. Macchi, M. Borghesi, and M. Passoni, Ion acceleration
+by superintense laser-plasma interaction, Rev. Mod. Phys.
+85, 751 (2013) .
+[7] O. Anderson, W. Baker, A. Stirling, J. Ise, and R. Pyle,
+Neutron production in linear deuterium pinches, Phys. Rev.
+110, 1375 (1958) .
+[8] S. A. Slutz, M. C. Herrmann, R. A. V esey, A. B. Sefkow,
+D. B. Sinars, D. C. Rovang, K. J. Peterson, and M. E.
+Cuneo, Pulsed-power-driven cylindrical liner implosions
+of laser preheated fuel magnetized with an axial field, Phys.
+Plasmas 17, 056303 (2010) .
+[9] M. R. Gomez et al., Performance scaling in magnetized liner
+inertial fusion experiments, Phys. Rev. Lett. 125, 155002
+(2020).
+Photo of
+25 m Al wireμ
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T18:01:28Z",
+    "timestamp": 1790877688603,
+    "version": "4.1.0"
+  },
+  "reference-count": 46,
+  "publisher": "American Physical Society (APS)",
+  "issue": "14",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            7
+          ]
+        ],
+        "date-time": "2026-04-07T00:00:00Z",
+        "timestamp": 1775520000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001824",
+      "name": "Grantová Agentura České Republiky",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "23-04679S"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "23-04679S"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001824",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-SC0020239"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-SC0020239"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004148"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004148"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000015",
+      "name": "U.S. Department of Energy",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DE-NA0004027"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DE-NA0004027"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000015",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006132",
+      "name": "Office of Science",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006132",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100006168",
+      "name": "National Nuclear Security Administration",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100006168",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "journals.aps.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Phys. Rev. Lett."
+  ],
+  "accepted": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ]
+  },
+  "abstract": "<jats:p>\n                    Ion acceleration in\n                    <a:math xmlns:a=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <a:mi>Z</a:mi>\n                    </a:math>\n                    -pinch plasmas is traditionally linked to the axial direction of current. Here, we report the radial emission of MeV protons from a low-mass, hydrogen-containing\n                    <c:math xmlns:c=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <c:mi>X</c:mi>\n                    </c:math>\n                    pinch. Proton energies up to 3 MeV are observed in a hybrid\n                    <e:math xmlns:e=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <e:mi>X</e:mi>\n                    </e:math>\n                    pinch with a\n                    <g:math xmlns:g=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <g:mrow>\n                        <g:mn>30</g:mn>\n                        <g:mtext> </g:mtext>\n                        <g:mtext> </g:mtext>\n                        <g:mi mathvariant=\"normal\">μ</g:mi>\n                        <g:mrow>\n                          <g:mi mathvariant=\"normal\">m</g:mi>\n                        </g:mrow>\n                      </g:mrow>\n                    </g:math>\n                    polyethylene fiber at a 400 kA peak current. The low-mass load, correlation of protons with hard x-rays, and timing of hard x-ray emission point to proton acceleration driven by current disruption following fiber disintegration. A new insight into the acceleration mechanism arises from the use of an interelectrode gap that is too short for magnetic fields to bend axially accelerated protons by\n                    <k:math xmlns:k=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <k:mi>π</k:mi>\n                      <k:mo>/</k:mo>\n                      <k:mn>2</k:mn>\n                    </k:math>\n                    radians; thus, the observed radial emission implies a substantial radial acceleration component. The radial emission also enables\n                    <m:math xmlns:m=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <m:mi>X</m:mi>\n                    </m:math>\n                    -pinch-driven proton radiography, the exceptional potential of which is demonstrated with exploding wires.\n                  </jats:p>",
+  "DOI": "10.1103/qdgp-tydj",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2026,
+        2,
+        27
+      ]
+    ],
+    "date-time": "2026-02-27T12:32:04Z",
+    "timestamp": 1772195524000
+  },
+  "update-policy": "https://doi.org/10.1103/crossmark-policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 1,
+  "title": [
+    "Observation of Radially Emitted Proton Beams from Low-Mass\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mi>X</mml:mi>\n                    </mml:math>\n                    -Pinch Plasmas"
+  ],
+  "prefix": "10.1103",
+  "volume": "136",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-0510-3653",
+      "authenticated-orcid": true,
+      "given": "D.",
+      "family": "Klir",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-8863-6270",
+      "authenticated-orcid": true,
+      "given": "V.",
+      "family": "Munzar",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-4703-6022",
+      "authenticated-orcid": true,
+      "given": "J.",
+      "family": "Novotny",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2002-2886",
+      "authenticated-orcid": true,
+      "given": "K.",
+      "family": "Rezac",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0038-9215",
+      "authenticated-orcid": true,
+      "given": "A. M.",
+      "family": "Bedel",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-1212-3142",
+      "authenticated-orcid": true,
+      "given": "N. G.",
+      "family": "Chalmers",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/05bnh6r87",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Cornell University"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3432-8069",
+      "authenticated-orcid": true,
+      "given": "J. M.",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8222-8038",
+      "authenticated-orcid": true,
+      "given": "J.",
+      "family": "Cikhardt",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-3636-2794",
+      "authenticated-orcid": true,
+      "given": "B.",
+      "family": "Cikhardtova",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9518-4284",
+      "authenticated-orcid": true,
+      "given": "N. M.",
+      "family": "Jordan",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0007-8202-3060",
+      "authenticated-orcid": true,
+      "given": "V.",
+      "family": "Juras",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1356-8765",
+      "authenticated-orcid": true,
+      "given": "P.",
+      "family": "Kubes",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "J.",
+      "family": "Malir",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/03kqpb082",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Czech Technical University in Prague"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-0108-6200",
+      "authenticated-orcid": true,
+      "given": "L. R.",
+      "family": "Tafoya",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-3698-2785",
+      "authenticated-orcid": true,
+      "given": "K.",
+      "family": "Turek",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/04jymbd90",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Nuclear Physics Institute, Academy of Sciences of Czech Republic"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-6618-0580",
+      "authenticated-orcid": true,
+      "given": "D. A.",
+      "family": "Hammer",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/05bnh6r87",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "Cornell University"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5022-9749",
+      "authenticated-orcid": true,
+      "given": "R. D.",
+      "family": "McBride",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00jmfr291",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "University of Michigan"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "16",
+  "published-online": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "qdgp-tydjCc1R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1111/j.1365-2966.2004.08097.x",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc2R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.aaf2939",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc3R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s11214-015-0211-6",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc4R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nature02939",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc5R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/nphys966",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc6R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.85.751",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc7R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRev.110.1375",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc8R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.3333505",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc9R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.125.155002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc10R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.122.135001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc11R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.91.025002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc12R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.118.085001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc13R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.132.155102",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc14R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.72.167",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc15R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/0741-3335/53/9/093001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc16R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1367-2630/aac545",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc17R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1367-2630/abbab5",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc18R1",
+      "first-page": "1060",
+      "type": "journal-article",
+      "volume": "8",
+      "author": "S. Zakharov",
+      "year": "1982",
+      "journal-title": "Pis’ma Zh. Tekh. Fiz.",
+      "ISSN": "https://id.crossref.org/issn/0320-0116",
+      "issn-type": "print"
+    },
+    {
+      "key": "qdgp-tydjCc18R2",
+      "first-page": "456",
+      "type": "journal-article",
+      "volume": "8",
+      "year": "1982",
+      "journal-title": "Sov. Tech. Phys. Lett."
+    },
+    {
+      "key": "qdgp-tydjCc19R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.3504226",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc20R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1351553",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc21R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.109.155002",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc22R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X15040054",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc23R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4964771",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc24R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1572489",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc25R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X08090109",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc26R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.349845",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc27R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1088/1361-6587/ad5104",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc28R1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "D. Kalantar, An experimental study of the dynamics of X-pinch and Z-pinch plasmas, Ph.D. thesis, Cornell University, 1993.",
+      "DOI": "10.1109/PLASMA.1993.593256",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc29R1",
+      "volume-title": "DENSE Z-PINCHES",
+      "author": "R. M. Gilgenbach",
+      "year": "2009",
+      "type": "conference-proceedings"
+    },
+    {
+      "key": "qdgp-tydjCc30R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2018.2870099",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc31R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2025.3565461",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc32R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S1350-4487(96)00156-4",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc33R1",
+      "unstructured": "See Supplemental Material at http://link.aps.org/supplemental/10.1103/qdgp-tydj for the following details: (i) the correlation between hard x-rays and proton emission; (ii) the dependence of maximum proton energy on fiber diameter; (iii) a table of proton-beam parameters for all hybrid X-pinch shots with thin polyethylene fibers; (iv) the blurring and shifting of images from the ion pinhole camera and the ion slit-step wedge spectrometer; (v) the simulation of the synthetic radiograph by charged-particle tracking code.",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc34R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/0891-3919(57)90054-2",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc35R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.324277",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc36R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1134/S1063780X1204006X",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc37R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/27.669633",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc38R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4961959",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc39R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/RevModPhys.95.045007",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc40R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4902982",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc41R1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "We note that exploding wires are some of the earliest plasma objects to be studied in a laboratory setting, dating back to at least 1774: E. Nairne, VII. Electrical experiments by Mr. Edward Nairne, of London, mathematical instrument-maker, made with a machine of his own workmanship, a description of which is prefixed. Philosophical Transactions of the Royal Society of London vol. 64, p. 79 (1774).",
+      "DOI": "10.1098/rstl.1774.0007",
+      "type": "other"
+    },
+    {
+      "key": "qdgp-tydjCc42R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1109/TPS.2018.2874207",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc43R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.122.045001",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc44R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevLett.130.205101",
+      "type": "journal-article"
+    },
+    {
+      "key": "qdgp-tydjCc45R1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.6084/m9.figshare.30860120",
+      "type": "dataset"
+    }
+  ],
+  "container-title": [
+    "Physical Review Letters"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://link.aps.org/article/10.1103/qdgp-tydj",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "http://harvest.aps.org/v2/journals/articles/10.1103/qdgp-tydj/fulltext",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        1
+      ]
+    ],
+    "date-time": "2026-10-01T17:16:14Z",
+    "timestamp": 1790874974000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://link.aps.org/doi/10.1103/qdgp-tydj"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "references-count": 46,
+  "journal-issue": {
+    "issue": "14",
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          4
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1103/qdgp-tydj",
+  "relation": {},
+  "ISSN": [
+    "0031-9007",
+    "1079-7114"
+  ],
+  "issn-type": [
+    {
+      "value": "0031-9007",
+      "type": "print"
+    },
+    {
+      "value": "1079-7114",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        7
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "2025-07-24",
+      "name": "date_received",
+      "label": "Date Received",
+      "group": {
+        "name": "publication_dates",
+        "label": "Publication dates"
+      }
+    },
+    {
+      "value": "Published by the American Physical Society. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright_statement",
+      "label": "Copyright statement",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    },
+    {
+      "value": "2026",
+      "name": "copyright_year",
+      "label": "Copyright year",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    },
+    {
+      "value": "https://creativecommons.org/licenses/by/4.0/",
+      "name": "creative_commons_license",
+      "label": "Creative Commons license",
+      "group": {
+        "name": "licenses",
+        "label": "Licenses"
+      }
+    },
+    {
+      "value": "©2026 The authors",
+      "name": "copyright_holder",
+      "label": "Copyright holder",
+      "group": {
+        "name": "copyright",
+        "label": "copyright"
+      }
+    }
+  ],
+  "article-number": "145101"
+}
+{
+  "schema_version": "0.1.0",
+  "id": "literature_search_558f26c3f33186c2",
+  "hypothesis_sha256": "c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef",
+  "query": "\"Coulomb explosion of hot spot\" Oreshkin 2016 092701",
+  "purpose": "\u6838\u5bf9\u539f\u8bba\u6587\u5019\u9009\u5e93\u4ed1\u7206\u70b8\u573a\u6e90\u7684\u5047\u8bbe\uff0c\u533a\u522b\u9759\u7535\u7535\u8377\u9700\u6c42\u4e0e\u5b9e\u9645\u81ea\u6d3d\u4f9b\u80fd\uff0c\u4e0d\u5c06\u9884\u7b97\u4ee3\u7406\u79f0\u4e3a\u673a\u5236\u9a8c\u8bc1\u3002",
+  "requested_results": 3,
+  "status": "completed",
+  "sources": [
+    {
+      "id": "openalex:W3000668731",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Thermal filamentation instabilities developing in imploding plasma liners",
+      "authors": [
+        "V. I. Oreshkin",
+        "Rina B. Baksht",
+        "Evgeny V. Oreshkin",
+        "Alexander G. Rousskikh",
+        "Alexander S. Zhigalin"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1088/1361-6587/ab6b01",
+      "url": "https://doi.org/10.1088/1361-6587/ab6b01",
+      "full_text_url": "https://iopscience.iop.org/article/10.1088/1361-6587/ab6b01/pdf",
+      "abstract": "Filamentation is a type of magnetohydrodynamic instability that may develop in a current-carrying plasma. It is supposed that filaments, individual current channels, are formed due to thermal instabilities. The growth of these instabilities is determined by the behavior of the electrical conductivity of the material depending on its thermodynamic parameters. If the conductivity increases with temperature, as is the case in a plasma, thermal instabilities should give rise to the formation of separate current channels. This paper presents an analysis of the development of thermal instabilities in imploding plasma liners performed in terms of small perturbation theory. The theoretical predictions are compared with the results of experiments conducted on the IMRI-5 facility at a current of amplitude up to 450 kA and rise time about 500 ns.",
+      "snippet": null,
+      "source_name": "Plasma Physics and Controlled Fusion",
+      "cited_by_count": 12,
+      "open_access": true,
+      "references": []
+    },
+    {
+      "id": "openalex:W4293067532",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Thermal instabilities in micropinches under turbulent heating conditions",
+      "authors": [
+        "V. I. Oreshkin",
+        "Anton P. Artyomov",
+        "Evgeny V. Oreshkin"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1088/1361-6587/ac8ace",
+      "url": "https://doi.org/10.1088/1361-6587/ac8ace",
+      "full_text_url": "https://iopscience.iop.org/article/10.1088/1361-6587/ac8ace/pdf",
+      "abstract": "Anomalous thermal (AT) instabilities occurring in micropinches are analyzed based on the theory of small perturbations. Instabilities of this type develop in a high-temperature plasma under turbulent heating conditions in the presence of an anomalous resistance resulting from the scattering of electrons by lower hybrid drift oscillations. When turbulent heating occurs in the plasma of a micropinch, its resistivity increases with decreasing density; this may lead to the formation of plasma layers normal to the current flow (stratification). For the AT instability, a dispersion relation taking into account the effect of the plasma self-radiation has been derived, and the characteristic instability growth rates and wavelengths have been determined. A comparison of the development pattern has been performed between AT and sausage-type magnetohydrodynamic instabilities. It has been shown that for any pinch material, there is a threshold current below which AT instabilities prevail over magnetohydrodynamic instabilities. For the metals considered (aluminum, titanium, copper, molybdenum, and tungsten), the threshold currents are hundreds of kiloamperes. The threshold current increases with atomic number: for tungsten, it is approximately 3.5 times higher than for aluminum. The conclusions drawn from the analysis based on the linear small perturbation theory are compared with the results of experiments in which the parameters of \u2018hot spots\u2019 formed in X pinches were determined.",
+      "snippet": null,
+      "source_name": "Plasma Physics and Controlled Fusion",
+      "cited_by_count": 2,
+      "open_access": true,
+      "references": []
+    },
+    {
+      "id": "openalex:W7170188402",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "A study of Coulomb explosion in a dense plasma focus hotspot using EPOCH particle-in-cell simulation code",
+      "authors": [
+        "C. C. Shih",
+        "Gregory Ngirmang",
+        "Kuan Tan",
+        "P. A. Kanojia",
+        "Paul C. K. Lee",
+        "R. S. Rawat"
+      ],
+      "publication_year": 2026,
+      "doi": "10.1038/s41598-026-63204-9",
+      "url": "https://doi.org/10.1038/s41598-026-63204-9",
+      "full_text_url": "https://www.nature.com/articles/s41598-026-63204-9_reference.pdf",
+      "abstract": "Hotspots \u2013 ultra-hot, ultra-dense microscopic regions within the pinch plasma column of a dense plasma focus (DPF) device \u2013 are environments of extreme conditions that make the DPF a fascinating and powerful source of radiation and particles. In this paper, we present a detailed particle-in-cell (PIC) simulation of the Coulomb explosion of a dense, fully ionised plasma region (hotspot) against a background of cold, fully ionised plasma. We model a two-dimensional (2D) circular deuterium plasma inspired by observations reported in DPF experiments. By introducing a temperature difference between hotspot electrons and other plasma species, our simulations successfully model Coulomb explosion dynamics at picoseconds resolution. Our analysis indicates that, although Coulomb explosion accounts for increase in ion kinetic energy, this mechanism alone does not fully account for the observed levels of energetic radiation and particles as is often suggested throughout literature. In addition, we identify a novel plasma feature triggered by the Coulomb explosion: the formation of a distinct ring sheath surrounding the dense hotspot. Short-lived instabilities, lasting less than 20 ps , are also observed during the early stages of the simulation. The results are validated through an extension to three-dimensional (3D) simulations, which show good agreement with our 2D model.",
+      "snippet": null,
+      "source_name": "Scientific Reports",
+      "cited_by_count": 0,
+      "open_access": true,
+      "references": []
+    }
+  ],
+  "provider_status": {
+    "openalex": "ok:3",
+    "crossref": "ok:3",
+    "duckduckgo_html": "error:ConnectError"
+  },
+  "errors": [
+    "duckduckgo_html: ConnectError: [Errno 101] Network is unreachable"
+  ],
+  "searched_at": "2026-12-05T07:27:51.222391Z",
+  "scientific_evidence_eligible": false
+}
+{
+  "klir2026.pdf": {
+    "sha256": "3ca7c274e13425770cb066b2786cc24f19fa60f1ad6007f9aed95e8d75337f0a",
+    "bytes": 2068746
+  },
+  "klir2026.txt": {
+    "sha256": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "bytes": 34751
+  },
+  "paper-metadata.json": {
+    "sha256": "6b423ad60d6949134ab384780d7578cdfed91b8e6f8e13dd79350beba99374bd",
+    "bytes": 28538
+  },
+  "AXIAL_FINDINGS.md": {
+    "sha256": "49b6426e2948ef794d4e53bdff62b72dd55ce32d215e29c6a8036bae13bfb423",
+    "bytes": 2891
+  },
+  "axial_cold_start.py": {
+    "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "bytes": 4828
+  },
+  "axial_boris_control.py": {
+    "sha256": "8529d68ea546da907477e67657e6aeb5583d61b4b8e401a106c581ac8bf3fe71",
+    "bytes": 6975
+  },
+  "exp_35f0f72c478f6347343b4c04": {
+    "receipt_sha256": "df4d575c36bc8315add41f26326e53acc60f5238300481048b8ec0606400ff04",
+    "binding": {
+      "source": "axial_cold_start.py",
+      "args": [],
+      "inputs": {
+        "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_f7a914dd7b55b23a3a75220b"
+  },
+  "exp_d01b413d3cf6bc0069e4f12d": {
+    "receipt_sha256": "8009a26fa6ab9e0b552ac25a74ed6fc238c9d6ca22cc24213b031903bafa5ecb",
+    "binding": {
+      "source": "axial_boris_control.py",
+      "args": [],
+      "inputs": {
+        "axial_boris_control.py": "8529d68ea546da907477e67657e6aeb5583d61b4b8e401a106c581ac8bf3fe71",
+        "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+        "cold_axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+        "cold_axial_result.json": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_f7a914dd7b55b23a3a75220b"
+  },
+  "exp_ffb1942f18a80230a14c836f": {
+    "receipt_sha256": "2319adac9107cc9136cb106af2b6c26ad59a9cde44f43b431933b7c1230acc68",
+    "binding": {
+      "source": "finite_gap_orbits.py",
+      "args": [],
+      "inputs": {
+        "finite_gap_orbits.py": "2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48"
+      },
+      "capability": null,
+      "runtime_sha256": null
+    },
+    "plan": "note_91e5c2f6a3c46507c3ec1829"
+  },
+  "AXIAL_IMMUTABLE_REFERENCES.json": {
+    "sha256": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f",
+    "bytes": 27883
+  }
+}

@@ -12,6 +12,7 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -627,33 +628,39 @@ def discover_recent_runs(
     roots: Iterable[str | Path] | None = None,
     *,
     limit: int = 20,
+    snapshot_loader: Callable[[Path], MVPRunSnapshot] | None = None,
+    snapshot_workers: int = 1,
 ) -> tuple[RecentRun, ...]:
     search_roots = [Path(item).expanduser() for item in roots] if roots else _default_run_roots()
-    found: dict[str, RecentRun] = {}
+    candidates: dict[str, Path] = {}
     for search_root in search_roots:
         if not search_root.is_dir():
             continue
         for manifest in _candidate_manifests(search_root):
             run_dir = manifest.parent
-            key = str(run_dir)
-            if key in found:
-                continue
-            try:
-                snapshot = load_run_snapshot(run_dir)
-            except (OSError, ValueError):
-                # A partial export or an invalid study must not prevent other
-                # campaigns from being discovered. Explicit loads and resumes
-                # still enforce the study's integrity checks.
-                continue
-            found[key] = RecentRun(
-                run_directory=snapshot.identity.run_directory,
-                campaign_id=snapshot.identity.campaign_id,
-                phase=snapshot.phase,
-                hypothesis=snapshot.identity.hypothesis,
-                modified_at=_latest_mtime(run_dir),
-            )
+            candidates.setdefault(str(run_dir), run_dir)
+
+    def inspect(run_dir):
+        try:
+            snapshot = (snapshot_loader or load_run_snapshot)(run_dir)
+        except (OSError, ValueError):
+            # Partial exports must not hide unrelated valid studies.
+            return None
+        return RecentRun(
+            run_directory=snapshot.identity.run_directory,
+            campaign_id=snapshot.identity.campaign_id,
+            phase=snapshot.phase,
+            hypothesis=snapshot.identity.hypothesis,
+            modified_at=_latest_mtime(run_dir),
+        )
+
+    if snapshot_workers > 1:
+        with ThreadPoolExecutor(max_workers=snapshot_workers) as workers:
+            found = list(workers.map(inspect, candidates.values()))
+    else:
+        found = list(map(inspect, candidates.values()))
     ordered = sorted(
-        found.values(),
+        (run for run in found if run is not None),
         key=lambda item: item.modified_at or datetime.fromtimestamp(0, UTC),
         reverse=True,
     )

@@ -1,0 +1,97 @@
+{
+  "id": "exp_f96f105d9f0eed20b0f5f3ad",
+  "created_at": 1796454719.6078882,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_repaired.py",
+  "inputs": {
+    "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+    "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--dt-fs",
+    "2",
+    "--steps",
+    "2000"
+  ],
+  "implementation": "dab80fc95eeff0161db1988889bce449df95e48514608faea9ea73c8f1b2ee72",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "measured_wall_seconds": 88.46674135199282,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+        "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+        "plan_ref": "xpinch_field_ledger",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.184246234013699,
+        "stepping_seconds": 83.46331609698245,
+        "evolve_seconds": 83.64756233099615
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "diagnostic_repair_summary.json": {
+      "sha256": "809b7c928a7112e77174abd6f7694d512efa18e19c230919367c1ba820e7ac7a",
+      "reported_values": {
+        "boundary_model": "axially periodic; transversely absorbing",
+        "initial_total_j": 21.274263177344253,
+        "initial_particle_j": 0.04693373987968696,
+        "final_total_j": 8.9591849910802,
+        "absorbed_energy_j": 0.12504823013734498,
+        "absorbed_count": 55983,
+        "poynting_out_j": 11.62529279425831,
+        "energy_closure_error_j": -0.564737161868397,
+        "energy_relative_residual": -0.02654555681485629,
+        "tracked_particles": 640,
+        "work_max_abs_error_mev": 0.000616885850722595,
+        "work_relative_l1_error": 0.005955066400752326
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "sample_coverage.json": {
+      "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+      "reported_values": {
+        "method": "fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum",
+        "population_n": 81920,
+        "sample_n": 640,
+        "population_weight": 44178449238029.81,
+        "estimated_population_weight": 44869261274968.02,
+        "effective_sample_n": 382.8371590127422,
+        "population_radius_um": 132.9615397825601,
+        "sample_radius_um": 131.3961985118785,
+        "population_z_um": 1250.0,
+        "sample_z_um": 1257.630895235236,
+        "radius_relative_difference": 0.011772887657900744
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "572e1f60d1ded658af67a1ae2f9a800d3e2d4c886f430de8b5f6ef4a3aee799b"
+}

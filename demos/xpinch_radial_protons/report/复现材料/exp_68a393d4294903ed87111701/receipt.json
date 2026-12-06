@@ -1,0 +1,160 @@
+{
+  "id": "exp_68a393d4294903ed87111701",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20",
+    "steer_58ee67193b8c4f17915a0c32e8dbe5a4",
+    "steer_5f04613ae2c54f54a54dfba311160ae2",
+    "steer_a8b5f1a8b90e413cb6023bb05fea25ff"
+  ],
+  "created_at": 1796482496.7524383,
+  "timeout": 3323.9965987205505,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796485821.0605636,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_a8bd85cfe1e5773a2766371c",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "analyze_fixed_voltage.py",
+    "args": [],
+    "inputs": {
+      "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+      "voltage_inputs/voltage_pair.json": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+      "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+      "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "fixed_voltage_findings.json",
+    "fixed_voltage_diagnostics.png",
+    "fixed_voltage_fields.png"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "qualifying_33_count": [
+      "fixed_voltage_findings.json",
+      "qualifying_33"
+    ],
+    "controls_pass_boolean": [
+      "fixed_voltage_findings.json",
+      "controls_pass"
+    ],
+    "max_work_residual_mev": [
+      "fixed_voltage_findings.json",
+      "max_work_residual_mev"
+    ],
+    "max_pointwise_magnetic_power_sum_w": [
+      "fixed_voltage_findings.json",
+      "max_pointwise_magnetic_power_sum_w"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_39e3d2716953aae290633a91",
+  "research_direction": "fixed_voltage_transport",
+  "pid": 706923,
+  "worker_identity": {
+    "pid": 706923,
+    "starttime": "38296974",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_68a393d4294903ed87111701"
+    ],
+    "launched_at": "2026-12-05T14:54:57.060683+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796482497.0608385,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"qualifying_33\": 1, \"controls_pass\": true, \"max_work_residual_mev\": 9.976908188491507e-12, \"max_pointwise_magnetic_power_sum_w\": 1.3877787807814457e-17}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 894304,
+    "retained_workspace_bytes": 648917,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.6606255620135926,
+    "workspace_bytes": 648917,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "analyze_fixed_voltage.py": {
+      "sha256": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+      "bytes": 6047
+    },
+    "axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "finite_return.py": {
+      "sha256": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+      "bytes": 6346
+    },
+    "fixed_voltage_diagnostics.png": {
+      "sha256": "87e4d491f59d81980ca3c346b450eef5deed069065526fc7b14dbc499f0d0274",
+      "bytes": 322860
+    },
+    "fixed_voltage_fields.png": {
+      "sha256": "fe4b2c2499f05f4493ffa581d556c37902d32b5a86ba48aad51b19705134c534",
+      "bytes": 74957
+    },
+    "fixed_voltage_findings.json": {
+      "sha256": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+      "bytes": 5713
+    },
+    "voltage_inputs/voltage_controls.json": {
+      "sha256": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+      "bytes": 35407
+    },
+    "voltage_inputs/voltage_pair.json": {
+      "sha256": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "bytes": 10429
+    },
+    "voltage_inputs/voltage_traces.npz": {
+      "sha256": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+      "bytes": 182330
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796482498.744804
+}

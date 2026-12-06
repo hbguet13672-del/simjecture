@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files -g '*SOURCE*' -g '*source*' -g '*schema*' -g '*taste*' -g '*PLAN*'\\n\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_d96d95512e6b439fa981b4d29893df3c", "type": "function"}]}

@@ -1,0 +1,24 @@
+{
+  "at": 1796486937.1258328,
+  "purpose": "Editorial rewrite under the updated report rules; no new simulations or independent model review.",
+  "original_report_sha256": "20b164f165f524bc912bd59320fa0f319b6bc932138e9eb8f6db85919fd3f829",
+  "original_export_files_unchanged": 173,
+  "original_archive_sha256": "3bc3fc1942ba44f0d95c18c2737bdf2ab08fb836644a1b3f725c085428372f22",
+  "original_native_frozen_report_unchanged": true,
+  "copied_original_files_verified": 173,
+  "rewritten_report_sha256": "66d832d2ad6013cefac8922d920ba55c7f8a86b9606c5341c846a5ec333c43d1",
+  "experiment_workspaces_copied": 9,
+  "linked_files_checked": 178,
+  "missing_links": [],
+  "numerical_source_checks": {
+    "case1_33_energy_mev": 3.29874720521366,
+    "case1_33_wz_mev": 3.2987372052134005,
+    "case1_33_angle_deg": 76.94677760278815,
+    "minimum_energy_deficit_mev": 0.15037185493513405,
+    "pic_residual_over_response": 555.0063243145288,
+    "pic_residual_gate": false
+  },
+  "current_requirements_sha256": "282c5d18ba5f05e16dd7aedffae44f745ae54f12136e24deaaa4ecb8cff1e778",
+  "canonical_requirements_sha256": "1a97ad0058fe77b0f7179835f09a62aa3a8c65e04a5d4bb420e4bd4c845dfb7e",
+  "requirements_copy_note": "Only the relative source-module link is adapted for the delivery directory."
+}

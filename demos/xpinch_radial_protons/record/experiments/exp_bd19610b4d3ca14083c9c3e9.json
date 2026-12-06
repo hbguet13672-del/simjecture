@@ -1,0 +1,130 @@
+{
+  "id": "exp_bd19610b4d3ca14083c9c3e9",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796456469.4118907,
+  "timeout": 18827.76869535446,
+  "requested_timeout": 30,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "summarize_field_source.py",
+    "args": [],
+    "inputs": {
+      "summarize_field_source.py": "ab9d02e8330c4623fa41d2f202bafa62ef8cdfc944eb7c05441bd662a10d13b0",
+      "source_data/field_source_bounds.json": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+      "source_data/field_source_control.json": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "field_source_summary.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "overlap_count": [
+      "field_source_summary.json",
+      "summary.overlap_count"
+    ],
+    "reference_charge_nc": [
+      "field_source_summary.json",
+      "reference.charge_nc"
+    ],
+    "reference_energy_j": [
+      "field_source_summary.json",
+      "reference.energy_j"
+    ],
+    "control_max_relative": [
+      "field_source_summary.json",
+      "control_max_relative"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_9d6b0d98d30c9d0c20de7f94",
+  "research_direction": "field_source_bounds",
+  "pid": 595265,
+  "worker_identity": {
+    "pid": 595265,
+    "starttime": "35694240",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_bd19610b4d3ca14083c9c3e9"
+    ],
+    "launched_at": "2026-12-05T07:41:09.769042+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796456469.7693238,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 3306746,
+    "retained_workspace_bytes": 1654796,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.2536802089889534,
+    "workspace_bytes": 1654796,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "field_source_summary.json": {
+      "sha256": "6dcd90e49b8b74116a9e79febd43da3e3dcaaba81c32e3e1b4e26d6579154704",
+      "bytes": 2846
+    },
+    "source_data/field_source_bounds.json": {
+      "sha256": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+      "bytes": 1648476
+    },
+    "source_data/field_source_control.json": {
+      "sha256": "e50a09aa4fb7b808734973d412ac6aa42db71565f6b0bdd331b84a7741e77ffc",
+      "bytes": 2331
+    },
+    "summarize_field_source.py": {
+      "sha256": "ab9d02e8330c4623fa41d2f202bafa62ef8cdfc944eb7c05441bd662a10d13b0",
+      "bytes": 1143
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796456470.048749
+}

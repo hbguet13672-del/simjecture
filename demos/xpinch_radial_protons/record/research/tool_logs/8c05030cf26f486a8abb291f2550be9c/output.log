@@ -1,0 +1,241 @@
+{
+  "id": "exp_3dbd0cf66e1151152a43014c",
+  "binding": {
+    "source": "xpinch_boundary.py",
+    "args": [
+      "--dt-fs",
+      "2",
+      "--steps",
+      "2000",
+      "--refine",
+      "1"
+    ],
+    "inputs": {
+      "xpinch_boundary.py": "5a68df095e16cdd01ae5a8068a5eca52387d9e141c108fc9b71274b98aa8a909",
+      "boundary_hooks.py": "d66838fa9e0fa3ed2194a0e96d7a5263a358c5cb89c78e57e228ee2f0a06a1d9"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": null,
+  "source": "xpinch_boundary.py",
+  "finished_at": null,
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "created_at": 1796452751.6342452,
+  "status": "running",
+  "parent_experiment": null,
+  "started_at": 1796452751.9994495,
+  "timeout": 22185.538628578186,
+  "requested_timeout": 7200,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 238.63,
+      "resident_memory_bytes": 244170752
+    },
+    "elapsed_wall_seconds": 60.02570110204397,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 27319668,
+    "observed_at": 1796452812.1012359
+  },
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": null,
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {},
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3dbd0cf66e1151152a43014c/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3dbd0cf66e1151152a43014c.json"
+}
+time 23018.999690771103
+total 12
+drwxr-xr-x  3 lenovo lenovo 4096 Dec  5 14:39 .
+drwxr-xr-x 19 lenovo lenovo 4096 Dec  5 14:40 ..
+-rw-r--r--  1 lenovo lenovo    0 Dec  5 14:39 worker.log
+drwxr-xr-x  2 lenovo lenovo 4096 Dec  5 14:39 workspace
+{
+  "id": "xpinch_boundary_gate",
+  "parent": "xpinch_em",
+  "title": "轴向周期与吸收端面的4ps自洽边界对照",
+  "question": "消除轴向净损失后场形成和质子电功是否改变？",
+  "mechanism": "固定CH2内部初态和260kA初始电流，仅将轴向场及粒子改为周期回路，横向保持吸收。周期回路只作端面耗尽敏感性代理，不代表实验电极。",
+  "observable": "六面能流、场形成、Wr/Wphi/Wz及完整能量账本。",
+  "test": "运行xpinch_boundary.py --dt-fs 2 --steps 2000，与exp_f402cacde1e9e0b97439e4c2比较；后按结果决定相关窗口的空间加密。",
+  "controls": [
+    "保持密度几何方程初态不变；边界物理变化明示",
+    "关闭不重做4ps时间控制；原冻结末态能量差阈值1%保持",
+    "完整能量账本含吸收动能及Poynting一次；检查周期轴向净损失",
+    "Wr/Wphi/Wz独立积分对比动能；空间和采样未收敛限制保留"
+  ],
+  "estimated_seconds": 2400,
+  "contribution_kind": "numerical_control",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "边界敏感则阻断未经限定长窗归因；稳定仍需空间控制。",
+  "decision_target": "是否继续全吸收长窗作为有条件的探索或先修复边界。",
+  "distinctness": "首个轴向周期场和粒子自洽对照，非时间步重复。",
+  "goal_link": "检验端面耗尽是否混淆实验机制供能判断。",
+  "subproblem": "selfconsistent",
+  "hypothesis_ids": [
+    "h_disruption",
+    "h_axial"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_9ffac3ed223fd178b6dbf36d",
+    "exp_8bdcc42b38e0eec400df36b5"
+  ],
+  "evidence_context": "明确承接9B e8ec38379bcc4373a4429b4ac89670fb revise及前次0bf8df05de1b49d2b86a349c2618165f修订。保留末态配对差与完整账本残差的区别，不采用无实验依据PEC+10%场。",
+  "measurement_definitions": {
+    "energy_relative_residual": {
+      "unit": "1",
+      "definition": "(末态总能+吸收动能+净Poynting流出-初态总能)/初态总能",
+      "uncertainty": "包含时空离散及采样误差，未建立收敛界；已有4ps配对仅限制时间步敏感性。"
+    },
+    "boundary_sensitive": {
+      "unit": "1",
+      "definition": "三分量电功L1相对差>0.1或主供能分量改变时为true；10%仅是分配阈值",
+      "uncertainty": "边界物理变化与未解析空间尺度均保留；非物理真值精度。"
+    }
+  },
+  "outcomes": {
+    "sensitive": {
+      "probability": 0.7,
+      "knowledge_value": 0.7,
+      "prediction": "电功差>10%或主分量改变",
+      "decision": "阻断未经限定长窗归因"
+    },
+    "stable": {
+      "probability": 0.3,
+      "knowledge_value": 0.5,
+      "prediction": "电功差<=10%且主分量不变",
+      "decision": "仅继续有空间检查的条件探索"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "selfconsistent",
+    "scope": {
+      "window_ns": 0.004,
+      "dt_fs": 2,
+      "boundary": "axial_periodic_transverse_absorbing"
+    },
+    "steps": [
+      {
+        "id": "implement",
+        "phase": "preparation",
+        "seconds": 200,
+        "purpose": "周期跨面展开和账本"
+      },
+      {
+        "id": "periodic",
+        "phase": "execution",
+        "seconds": 200,
+        "purpose": "独立4ps回执"
+      },
+      {
+        "id": "spatial",
+        "phase": "control",
+        "seconds": 1300,
+        "independent": true,
+        "purpose": "相关形成窗口二倍空间及采样敏感性"
+      },
+      {
+        "id": "compare",
+        "phase": "analysis",
+        "seconds": 300,
+        "purpose": "配对账本及电功比较"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 300,
+        "purpose": "独立限定审查"
+      }
+    ],
+    "reserve_seconds": 100,
+    "exits": [
+      {
+        "outcome": "sensitive",
+        "conditions": [
+          {
+            "metric": "boundary_sensitive",
+            "equals": true
+          }
+        ],
+        "requires_steps": [
+          "periodic",
+          "compare"
+        ],
+        "action": "deprioritize",
+        "next_action": "阻断全吸收未经限定归因并保留空间检查"
+      },
+      {
+        "outcome": "stable",
+        "conditions": [
+          {
+            "metric": "boundary_sensitive",
+            "equals": false
+          }
+        ],
+        "requires_steps": [
+          "periodic",
+          "spatial",
+          "compare"
+        ],
+        "action": "continue",
+        "next_action": "有边界限制探索"
+      }
+    ],
+    "inconclusive_action": "保留误差与未识别，不证伪物理",
+    "cost_basis": "粗网格2000步实测84.90s，加密预算为规划不作为杀进程计时器。"
+  },
+  "metrics": {
+    "energy_relative_residual": [
+      "diagnostic_result.json",
+      "energy_relative_residual"
+    ],
+    "boundary_sensitive": [
+      "boundary_comparison.json",
+      "boundary_sensitive"
+    ]
+  }
+}

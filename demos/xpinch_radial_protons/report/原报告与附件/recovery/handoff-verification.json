@@ -1,0 +1,11 @@
+{
+  "checked_at": 1796480045,
+  "full_archive_advisory_id": "steer_5f04613ae2c54f54a54dfba311160ae2",
+  "full_archive_delivered_at": 1796479711.0328903,
+  "reader_advisory_id": "steer_a8b5f1a8b90e413cb6023bb05fea25ff",
+  "reader_advisory_delivered_at": 1796479711.0328906,
+  "successful_registered_audit": "exp_14db772b885bb52da18d2316",
+  "full_inventory_count": 211,
+  "full_verified_bytes": 994579605,
+  "direct_attempt_status": "Unconsumed; this CLI worker lacks a steering directory. Native campaign advisories delivered at the next turn, and full-manifest reads plus successful audit are recorded."
+}

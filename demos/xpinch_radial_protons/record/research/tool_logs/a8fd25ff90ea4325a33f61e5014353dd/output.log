@@ -1,0 +1,9 @@
+RESEARCH_BRIEF.md
+tool_logs
+paper-metadata.json
+RESEARCH_GUIDE.md
+klir2026.pdf
+lab.py
+INPUT_SOURCES.json
+klir2026.txt
+{'id': 'note_282e44b0bf50fa8e2eb845ee', 'created_at': 1796447202.3079646, 'authority': 'worker_note', 'statement': '自洽原型将尝试CPU三维PIC有限间隙，先测实际覆盖/接口和吞吐。全轨迹禁止凭估计判不可行；2D slab将只作条件机制对照。', 'kind': 'next_test', 'experiments': [], 'sources': [], 'claim': 'root', 'supersedes': None, 'alternatives': {}, 'estimated_seconds': 300.0, 'evidence_bindings': {}}

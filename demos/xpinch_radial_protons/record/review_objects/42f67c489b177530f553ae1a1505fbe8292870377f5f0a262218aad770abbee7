@@ -1,0 +1,20 @@
+{"role": "tool", "tool_call_id": "call_155524d21ee64f45a7fb5926876ae390"}
+CONTENT:
+Exit code: 1
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 53, in note
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 2 validation errors for ResearchNote
+source_files
+  Extra inputs are not permitted [type=extra_forbidden, input_value=['xpinch_boundary.py', 'b...oundary_direction.json'], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+evidence_refs
+  Extra inputs are not permitted [type=extra_forbidden, input_value=['exp_3dbd0cf66e1151152a4...2a97257012090ddaf3cad5'], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+Full console and rotated archives: tool_logs/deaacf0cbf6b4d50905585f834583ce1/

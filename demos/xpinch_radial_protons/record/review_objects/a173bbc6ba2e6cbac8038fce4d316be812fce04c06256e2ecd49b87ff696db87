@@ -1,0 +1,986 @@
+{
+  "parent_experiment": "exp_14db772b885bb52da18d2316",
+  "plan": "note_94c6ae5edd9adb2e5096f384",
+  "advice_ref": "b44fcac307a6432888b44d6370d0ae8a",
+  "stage": "exploration",
+  "source_inventory": {
+    "observed_version": "30860120.v1",
+    "files": 211,
+    "verified_bytes_prior_receipt": 994579605,
+    "byte_integrity_scope": "all211 in parent; no rehash of unselected large files here",
+    "parsed_scope": "3 XLSX books and9 numeric tables in parent; selected cells of2 XLSX, one XLS sheet,2 scope text files,4 raw/export files,probe header and label records in this control; other images/binaries not fully interpreted"
+  },
+  "selected_sources": [
+    {
+      "id": 60402968,
+      "name": "3366and3369-table-UM-2024-November-Xpinch.xlsx",
+      "sha256": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60402971,
+      "name": "delays-UM-2024-Oct_V2.xlsx",
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60402980,
+      "name": "nTOF-UM-2024-Oct.xls",
+      "sha256": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403034,
+      "name": "scopes.txt",
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403298,
+      "name": "scopes.txt",
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403058,
+      "name": "shot.scopes",
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403325,
+      "name": "shot.scopes",
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403046,
+      "name": "shot.notes",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403307,
+      "name": "shot.notes",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403073,
+      "name": "shot.math",
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403295,
+      "name": "shot.math",
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403070,
+      "name": "3526.csv",
+      "sha256": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60402974,
+      "name": "03369-output_dIdt.csv",
+      "sha256": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403007,
+      "name": "03369_000_001_Anode_Rog_1.txt",
+      "sha256": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403220,
+      "name": "03366-output_dIdt.csv",
+      "sha256": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403247,
+      "name": "03366_000_001_Anode_Rog_1.txt",
+      "sha256": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "matches_full_manifest": true
+    },
+    {
+      "id": 60403529,
+      "name": "Ion detector designation.txt",
+      "sha256": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd",
+      "matches_full_manifest": true
+    }
+  ],
+  "cell_checks": [
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "B4",
+      "formula": null,
+      "cached_value": 3366,
+      "literal_value": 3366,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "E3",
+      "formula": null,
+      "cached_value": "mm",
+      "literal_value": "mm",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "E4",
+      "formula": "=4.85/18.3*10.2",
+      "cached_value": 2.7032786885245894,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "F4",
+      "formula": null,
+      "cached_value": "CH2+R25umAl",
+      "literal_value": "CH2+R25umAl",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "G4",
+      "formula": null,
+      "cached_value": 30,
+      "literal_value": 30,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "J3",
+      "formula": null,
+      "cached_value": "kV",
+      "literal_value": "kV",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "J4",
+      "formula": null,
+      "cached_value": 70,
+      "literal_value": 70,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "K3",
+      "formula": null,
+      "cached_value": "kA",
+      "literal_value": "kA",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "K4",
+      "formula": null,
+      "cached_value": 384,
+      "literal_value": 384,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "M3",
+      "formula": null,
+      "cached_value": "ns",
+      "literal_value": "ns",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "M4",
+      "formula": null,
+      "cached_value": 80,
+      "literal_value": 80,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "S4",
+      "formula": null,
+      "cached_value": "M2-66, distance 113 mm",
+      "literal_value": "M2-66, distance 113 mm",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "T4",
+      "formula": null,
+      "cached_value": "E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder",
+      "literal_value": "E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "AG4",
+      "formula": null,
+      "cached_value": "W66, smaller tilted, Slit 300 um, magnification 149:90",
+      "literal_value": "W66, smaller tilted, Slit 300 um, magnification 149:90",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "AJ4",
+      "formula": null,
+      "cached_value": "Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz",
+      "literal_value": "Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "B5",
+      "formula": null,
+      "cached_value": 3069,
+      "literal_value": 3069,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "E5",
+      "formula": "=4.85/18.3*10.4",
+      "cached_value": 2.7562841530054643,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402968,
+      "sheet": "List1",
+      "cell": "T5",
+      "formula": null,
+      "cached_value": "E1-69+RCF, 95 mm distance, 20 um Al, grid A-2",
+      "literal_value": "E1-69+RCF, 95 mm distance, 20 um Al, grid A-2",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "E3",
+      "formula": null,
+      "cached_value": "(m)",
+      "literal_value": "(m)",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "F3",
+      "formula": null,
+      "cached_value": "ns",
+      "literal_value": "ns",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I3",
+      "formula": null,
+      "cached_value": "(ns)",
+      "literal_value": "(ns)",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D4",
+      "formula": null,
+      "cached_value": "dI/dt 1",
+      "literal_value": "dI/dt 1",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "F4",
+      "formula": "=(196/2)-(2.22*5)+(0.18*5)",
+      "cached_value": 87.80000000000001,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I4",
+      "formula": "=SUM(F4:H4)",
+      "cached_value": 87.80000000000001,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D8",
+      "formula": null,
+      "cached_value": "dI/dt 2",
+      "literal_value": "dI/dt 2",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I8",
+      "formula": "=SUM(F8:H8)",
+      "cached_value": 89.35000000000001,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D12",
+      "formula": null,
+      "cached_value": "dI/dt 3",
+      "literal_value": "dI/dt 3",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I12",
+      "formula": "=SUM(F12:H12)",
+      "cached_value": 90.85000000000001,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": false,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D9",
+      "formula": null,
+      "cached_value": "NTOF A1",
+      "literal_value": "NTOF A1",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "E9",
+      "formula": null,
+      "cached_value": 1.3,
+      "literal_value": 1.3,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "H9",
+      "formula": null,
+      "cached_value": 22.5,
+      "literal_value": 22.5,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I9",
+      "formula": "=SUM(F9:H9)+E9/0.3",
+      "cached_value": 97.83333333333333,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D10",
+      "formula": null,
+      "cached_value": "NTOF B1",
+      "literal_value": "NTOF B1",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "E10",
+      "formula": null,
+      "cached_value": 0.65,
+      "literal_value": 0.65,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "H10",
+      "formula": null,
+      "cached_value": 22.5,
+      "literal_value": 22.5,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I10",
+      "formula": "=SUM(F10:H10)+E10/0.3",
+      "cached_value": 100.66666666666667,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "D16",
+      "formula": null,
+      "cached_value": "HXR (NTOF A)",
+      "literal_value": "HXR (NTOF A)",
+      "agrees_with_preserved_ooxml": true,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    },
+    {
+      "file_id": 60402971,
+      "sheet": "3362",
+      "cell": "I16",
+      "formula": "=SUM(F16:H16)",
+      "cached_value": 75.33333333333333,
+      "literal_value": null,
+      "agrees_with_preserved_ooxml": false,
+      "uncertainty": "not supplied in inspected cell; cache precision is not experimental accuracy"
+    }
+  ],
+  "cell_mismatches": 2,
+  "mismatch_locations": [
+    [
+      60402971,
+      "I12"
+    ],
+    [
+      60402971,
+      "I16"
+    ]
+  ],
+  "image_ratio_checks": [
+    {
+      "shot_label": 3366,
+      "cell": "E4",
+      "formula": "=4.85/18.3*10.2",
+      "recomputed_mm": 2.7032786885245894,
+      "cached_mm": 2.7032786885245894,
+      "cache_difference_mm": 0.0,
+      "kind": "image-ratio derived setup; pixel/length uncertainty not supplied"
+    },
+    {
+      "shot_label": 3069,
+      "cell": "E5",
+      "formula": "=4.85/18.3*10.4",
+      "recomputed_mm": 2.7562841530054643,
+      "cached_mm": 2.7562841530054643,
+      "cache_difference_mm": 0.0,
+      "kind": "image-ratio derived setup; pixel/length uncertainty not supplied"
+    }
+  ],
+  "xls_shot_cells": [
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S2",
+      "row_label": "Shot",
+      "value": 3362.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S5",
+      "row_label": "Distance [m]",
+      "value": 1.3,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S6",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S8",
+      "row_label": "PMT delay [ns]",
+      "value": 22.3,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S9",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 4.5x5 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S13",
+      "row_label": "Shielding",
+      "value": "12mm infront, 4mm around, 4 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S16",
+      "row_label": "Distance [m]",
+      "value": 0.65,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S17",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S19",
+      "row_label": "PMT delay [ns]",
+      "value": 21.5,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S20",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 5.0x5.0 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S24",
+      "row_label": "Shielding",
+      "value": "50mm infront, 4mm around, 56mm below, 2 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3362,
+      "cell": "S28",
+      "row_label": "Note 2",
+      "value": "weak signals - no dI/dt dip",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W2",
+      "row_label": "Shot",
+      "value": 3366.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W5",
+      "row_label": "Distance [m]",
+      "value": 1.3,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W6",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W8",
+      "row_label": "PMT delay [ns]",
+      "value": 21.5,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W9",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 4.5x5 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W13",
+      "row_label": "Shielding",
+      "value": "12mm infront, 4mm around, 4 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W16",
+      "row_label": "Distance [m]",
+      "value": 0.65,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W17",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W19",
+      "row_label": "PMT delay [ns]",
+      "value": 21.5,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W20",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 5.0x5.0 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W24",
+      "row_label": "Shielding",
+      "value": "50mm infront, 4mm around, 56mm below, 2 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3366,
+      "cell": "W28",
+      "row_label": "Note 2",
+      "value": "",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z2",
+      "row_label": "Shot",
+      "value": 3369.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z5",
+      "row_label": "Distance [m]",
+      "value": 1.3,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z6",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z8",
+      "row_label": "PMT delay [ns]",
+      "value": 21.5,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z9",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 4.5x5 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z13",
+      "row_label": "Shielding",
+      "value": "12mm infront, 4mm around, 4 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z16",
+      "row_label": "Distance [m]",
+      "value": 0.65,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z17",
+      "row_label": "angel [°]",
+      "value": 90.0,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z19",
+      "row_label": "PMT delay [ns]",
+      "value": 21.5,
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z20",
+      "row_label": "Scintilator",
+      "value": "BC-408 Æ 5.0x5.0 cm",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z24",
+      "row_label": "Shielding",
+      "value": "50mm infront, 4mm around, 56mm below, 2 back",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    },
+    {
+      "file_id": 60402980,
+      "sheet": "nToF & countrers",
+      "shot": 3369,
+      "cell": "Z28",
+      "row_label": "Note 2",
+      "value": "",
+      "uncertainty": "not supplied; binary XLS read as stored values, formulas not extracted"
+    }
+  ],
+  "scope_metadata_lines": {
+    "60403034": [
+      "Anode_Rog_1: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.6E-8\tTerminator: 5E+1",
+      "NTOFA: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.3E-8\tTerminator: 5E+1",
+      "NTOFB1: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.1E-8\tTerminator: 5E+1",
+      "pcd_C: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1"
+    ],
+    "60403298": [
+      "Anode_Rog_1: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.6E-8\tTerminator: 5E+1",
+      "NTOFA: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.3E-8\tTerminator: 5E+1",
+      "NTOFB1: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.1E-8\tTerminator: 5E+1",
+      "pcd_C: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1"
+    ]
+  },
+  "raw_export_checks": [
+    {
+      "shot_by_filename": "3369",
+      "raw_id": 60403007,
+      "export_id": 60402974,
+      "rows": 10000,
+      "offset_ns": 401.79999999999995,
+      "offset_residual_ns": 4.547473508864641e-13,
+      "normalization_residual": 4.976525822542044e-07,
+      "physical_zero": "not recovered from numerical offset alone",
+      "signed_current_or_local_ez_calibration": false
+    },
+    {
+      "shot_by_filename": "3366",
+      "raw_id": 60403247,
+      "export_id": 60403220,
+      "rows": 10000,
+      "offset_ns": 400.79999999999995,
+      "offset_residual_ns": 4.547473508864641e-13,
+      "normalization_residual": 3.7222336513043075e-06,
+      "physical_zero": "not recovered from numerical offset alone",
+      "signed_current_or_local_ez_calibration": false
+    }
+  ],
+  "identity_conflicts": [
+    {
+      "source": "60402968 List1 B5",
+      "literal": 3069,
+      "filename_context": "3366and3369; row detector names end69",
+      "decision": "do not silently change3069 to3369"
+    },
+    {
+      "source": "60402971",
+      "sheet_name": "3362",
+      "decision": "do not transfer delays to3366/3369 without confirmation"
+    },
+    {
+      "source": "60403070",
+      "filename": "3526.csv",
+      "decision": "standalone probe shot not reassigned"
+    }
+  ],
+  "prior_discriminating_constraint": true,
+  "discriminating_constraint": false,
+  "supersession_reason": "The prior True has no explicit calibrated measurement-to-local-field or detector mapping. Sampling/normalization and setup availability do not satisfy the frozen discriminatory-constraint definition. Parent receipt remains unchanged.",
+  "routes": [
+    {
+      "route": "same_shot_timing",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/M3/M4",
+          "value": "3366 / ns / 80; HXR entry",
+          "uncertainty": "not supplied in cell"
+        },
+        {
+          "source": "60402971 sheet 3362 F4/I4",
+          "value": "87.8 ns delay cache and formula",
+          "uncertainty": "not supplied; applicability to 3366/3369 unresolved"
+        },
+        {
+          "source": "60402980 W2/W8; Z2/Z8",
+          "value": "shot3366/3369 NTOF-A PMT delay 21.5 ns",
+          "uncertainty": "not supplied; distinct from H9=22.5 ns in sheet3362"
+        },
+        {
+          "source": "60403298 Anode_Rog_1",
+          "value": "86 ns cable delay; attenuation31.6",
+          "uncertainty": "not supplied; distinct metadata conventions need reconciliation"
+        }
+      ],
+      "needed": [
+        "Verified per-shot common emission/field time origin and delay uncertainty/impulse response",
+        "Measurement-to-local-Ez relation giving relative polarity, path integral and duration",
+        "Relationship between HXR episode / remote dI/dt and the actual accelerating local field"
+      ],
+      "decision_if_present": "Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.",
+      "current_decision": "No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost"
+    },
+    {
+      "route": "detector_acceptance",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/T4",
+          "value": "3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder",
+          "uncertainty": "not supplied"
+        },
+        {
+          "source": "klir2026.txt Fig1/Fig4",
+          "value": "source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV",
+          "uncertainty": "no full response/registration covariance"
+        },
+        {
+          "source": "60403619 / 60403766 (prior metadata audit)",
+          "value": "original CR39/RCF images available; scanner metadata alone not object-to-model registration",
+          "uncertainty": "no inferred calibration"
+        }
+      ],
+      "needed": [
+        "Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty",
+        "Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty",
+        "Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference"
+      ],
+      "decision_if_present": "Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.",
+      "current_decision": "No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost"
+    }
+  ],
+  "downstream_physical_comparison_launched": false,
+  "planning_exit": "blocked",
+  "mechanism_verdict": "unresolved; source reading neither falsifies axial work nor establishes radial field formation",
+  "elapsed_s": 0.05798245302867144
+}

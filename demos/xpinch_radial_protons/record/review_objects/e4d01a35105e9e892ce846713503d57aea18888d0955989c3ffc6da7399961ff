@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_b930c0257d6147e0ba798687324426c3", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "measure", "inputs": {"experiment": "exp_f4f5ee67554740b0487d6171", "metrics": {"survivors": ["return_summary.json", "survivors"], "max_work_error": ["return_summary.json", "max_work_error"], "wall_seconds": ["return_summary.json", "wall_seconds"]}}}

@@ -1,0 +1,269 @@
+{
+  "id": "exp_089311f8237a6f601f390a9a",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796457858.461131,
+  "timeout": 17078.545174121857,
+  "requested_timeout": 7200,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "xpinch_transport.py",
+    "args": [
+      "--transport",
+      "axial",
+      "--dt-fs",
+      "2",
+      "--steps",
+      "6000",
+      "--refine",
+      "1"
+    ],
+    "inputs": {
+      "xpinch_transport.py": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+      "transport_source.py": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+      "transport_hooks.py": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "diagnostic_result.json",
+    "transport_summary.json",
+    "transport_source_record.json",
+    "transport_history.json",
+    "final_native_fields.npz",
+    "particle_work.json",
+    "sample_coverage.json",
+    "diagnostic_repair_summary.json",
+    "boundary_history.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": "matched-axial-12ps-output-names-corrected",
+  "storage_forecast": {
+    "raw_bytes": 50000000,
+    "temporary_bytes": 80000000,
+    "archive_bytes": 30000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "research_direction": "matched_electron_transport",
+  "measurements": {
+    "closure_j": [
+      "transport_summary.json",
+      "closure_j"
+    ],
+    "final_charge_nc": [
+      "transport_summary.json",
+      "final_charge_nc"
+    ],
+    "hydrogen_gain_j": [
+      "transport_summary.json",
+      "hydrogen_gain_j"
+    ],
+    "resolvable": [
+      "transport_summary.json",
+      "resolvable"
+    ],
+    "source_energy_j": [
+      "transport_summary.json",
+      "source_energy_j"
+    ]
+  },
+  "pid": 616494,
+  "worker_identity": {
+    "pid": 616494,
+    "starttime": "35833145",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_089311f8237a6f601f390a9a"
+    ],
+    "launched_at": "2026-12-05T08:04:18.992055+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796457858.9922156,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 2e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (3,3,3)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 1\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (2,2,2)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 324.3 ... 324.3 ... 324.3\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nwarpx_py_particlescraper                                                6000      137.7      137.7      137.7  42.45%\nwarpx_py_beforestep                                                     6000      57.92      57.92      57.92  17.86%\nPhysicalParticleContainer::PushP()                                     36000      43.57      43.57      43.57  13.44%\nPhysicalParticleContainer::Evolve::GatherAndPush                      182423      25.78      25.78      25.78   7.95%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition             182423      14.76      14.76      14.76   4.55%\nFilter::ApplyStencil(MultiFab)                                         18003      6.845      6.845      6.845   2.11%\nWarpXParticleContainer::ApplyBoundaryConditions()                      18000      5.217      5.217      5.217   1.61%\nRedistribute_partition                                                 18003      4.959      4.959      4.959   1.53%\nMultiReducedDiags::ComputeDiags()                                       6001      3.934      3.934      3.934   1.21%\nwarpx_py_afterstep                                                      6000      3.666      3.666      3.666   1.13%\nPhysicalParticleContainer::Evolve()                                    18000      2.868      2.868      2.868   0.88%\nWarpX::EvolveB()                                                       12000      2.412      2.412      2.412   0.74%\nWarpXParticleContainer::DepositCurrent::Accumulate                    182423      2.067      2.067      2.067   0.64%\nFillBoundary_nowait()                                                 126039      1.701      1.701      1.701   0.52%\nWarpX::Evolve::step                                                     6000      1.216      1.216      1.216   0.37%\nWarpX::EvolveE()                                                        6000     0.7582     0.7582     0.7582   0.23%\nFabArray::setVal()                                                     18039      0.592      0.592      0.592   0.18%\nParticleContainer::Redistribute_impl()                                 18003     0.5487     0.5487     0.5487   0.17%\nWarpX::SyncCurrent()                                                    6000     0.1878     0.1878     0.1878   0.06%\nWarpX::OneStep_nosub()                                                  6000     0.1499     0.1499     0.1499   0.05%\nParticleCopyPlan::build                                                18003    0.07699    0.07699    0.07699   0.02%\nMultiFab::Copy()                                                       90036    0.04119    0.04119    0.04119   0.01%\nFillBoundary_nowait(Vector)                                            24012    0.04113    0.04113    0.04113   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                    18000    0.01826    0.01826    0.01826   0.01%\nFabArray<FAB>::SumBoundary()                                           18000    0.01679    0.01679    0.01679   0.01%\nablastr::utils::communication::SumBoundary                             18000    0.01587    0.01587    0.01587   0.00%\nWarpX::OneStep()                                                        6000    0.01566    0.01566    0.01566   0.00%\nWarpX::Evolve()                                                            1   0.004782   0.004782   0.004782   0.00%\nREG::WarpX::Evolve()                                                       1  2.949e-06  2.949e-06  2.949e-06   0.00%\nOther                                                                 660544      2.112      2.112      2.112   0.65%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1        319        319        319  98.37%\nWarpX::Evolve()                                                            1        319        319        319  98.37%\nWarpX::Evolve::step                                                     6000        319        319        319  98.37%\nwarpx_py_particlescraper                                                6000      137.7      137.7      137.7  42.45%\nWarpX::OneStep()                                                        6000      58.05      58.05      58.05  17.90%\nWarpX::OneStep_nosub()                                                  6000      58.04      58.04      58.04  17.90%\nwarpx_py_beforestep                                                     6000      57.92      57.92      57.92  17.86%\nPhysicalParticleContainer::Evolve()                                    18000      45.47      45.47      45.47  14.02%\nPhysicalParticleContainer::PushP()                                     36000      43.57      43.57      43.57  13.44%\nPhysicalParticleContainer::Evolve::GatherAndPush                      182423      25.78      25.78      25.78   7.95%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition             182423      14.76      14.76      14.76   4.55%\nWarpX::SyncCurrent()                                                    6000      8.346      8.346      8.346   2.57%\nFilter::ApplyStencil(MultiFab)                                         18003      6.845      6.845      6.845   2.11%\nParticleContainer::Redistribute_impl()                                 18003      6.707      6.707      6.707   2.07%\nWarpXParticleContainer::ApplyBoundaryConditions()                      18000      5.217      5.217      5.217   1.61%\nRedistribute_partition                                                 18003      4.959      4.959      4.959   1.53%\nMultiReducedDiags::ComputeDiags()                                       6001      3.934      3.934      3.934   1.21%\nwarpx_py_afterstep                                                      6000      3.666      3.666      3.666   1.13%\nWarpX::EvolveB()                                                       12000      2.412      2.412      2.412   0.74%\nWarpXParticleContainer::DepositCurrent::Accumulate                    182423      2.067      2.067      2.067   0.64%\nFillBoundary_nowait()                                                 126039      1.804      1.804      1.804   0.56%\nablastr::utils::communication::SumBoundary                             18000     0.9601     0.9601     0.9601   0.30%\nFabArray<FAB>::SumBoundary()                                           18000     0.9442     0.9442     0.9442   0.29%\nFabArray<FAB>::SumBoundary_nowait()                                    18000     0.9205     0.9205     0.9205   0.28%\nWarpX::EvolveE()                                                        6000     0.7582     0.7582     0.7582   0.23%\nFillBoundary_nowait(Vector)                                            24012     0.7055     0.7055     0.7055   0.22%\nFabArray::setVal()                                                     18039      0.592      0.592      0.592   0.18%\nParticleCopyPlan::build                                                18003     0.4146     0.4146     0.4146   0.13%\nMultiFab::Copy()                                                       90036     0.4008     0.4008     0.4008   0.12%\nOther                                                                 660544      3.214      3.214      3.214   0.99%\n---------------------------------------------------------------------------------------------------------------------\n\n\n\nBEGIN REGION WarpX::Evolve()\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nwarpx_py_particlescraper                                                6000      137.7      137.7      137.7  42.45%\nwarpx_py_beforestep                                                     6000      57.92      57.92      57.92  17.86%\nPhysicalParticleContainer::PushP()                                     36000      43.57      43.57      43.57  13.44%\nPhysicalParticleContainer::Evolve::GatherAndPush                      182423      25.78      25.78      25.78   7.95%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition             182423      14.76      14.76      14.76   4.55%\nFilter::ApplyStencil(MultiFab)                                         18002      6.845      6.845      6.845   2.11%\nWarpXParticleContainer::ApplyBoundaryConditions()                      18000      5.217      5.217      5.217   1.61%\nRedistribute_partition                                                 18000      4.956      4.956      4.956   1.53%\nMultiReducedDiags::ComputeDiags()                                       6000      3.933      3.933      3.933   1.21%\nwarpx_py_afterstep                                                      6000      3.666      3.666      3.666   1.13%\nPhysicalParticleContainer::Evolve()                                    18000      2.868      2.868      2.868   0.88%\nWarpX::EvolveB()                                                       12000      2.412      2.412      2.412   0.74%\nWarpXParticleContainer::DepositCurrent::Accumulate                    182423      2.067      2.067      2.067   0.64%\nFillBoundary_nowait()                                                 126027      1.701      1.701      1.701   0.52%\nWarpX::Evolve::step                                                     6000      1.216      1.216      1.216   0.37%\nWarpX::EvolveE()                                                        6000     0.7582     0.7582     0.7582   0.23%\nFabArray::setVal()                                                     18013     0.5894     0.5894     0.5894   0.18%\nParticleContainer::Redistribute_impl()                                 18000     0.5483     0.5483     0.5483   0.17%\nWarpX::SyncCurrent()                                                    6000     0.1878     0.1878     0.1878   0.06%\nWarpX::OneStep_nosub()                                                  6000     0.1499     0.1499     0.1499   0.05%\nParticleCopyPlan::build                                                18000    0.07697    0.07697    0.07697   0.02%\nFillBoundary_nowait(Vector)                                            24008    0.04113    0.04113    0.04113   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                    18000    0.01826    0.01826    0.01826   0.01%\nFabArray<FAB>::SumBoundary()                                           18000    0.01679    0.01679    0.01679   0.01%\nablastr::utils::communication::SumBoundary                             18000    0.01587    0.01587    0.01587   0.00%\nWarpX::OneStep()                                                        6000    0.01566    0.01566    0.01566   0.00%\nWarpX::Evolve()                                                            1   0.004782   0.004782   0.004782   0.00%\nREG::WarpX::Evolve()                                                       1  2.949e-06  2.949e-06  2.949e-06   0.00%\nOther                                                                 750319      2.037      2.037      2.037   0.63%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1        319        319        319  98.37%\nWarpX::Evolve()                                                            1        319        319        319  98.37%\nWarpX::Evolve::step                                                     6000        319        319        319  98.37%\nwarpx_py_particlescraper                                                6000      137.7      137.7      137.7  42.45%\nWarpX::OneStep()                                                        6000      58.05      58.05      58.05  17.90%\nWarpX::OneStep_nosub()                                                  6000      58.04      58.04      58.04  17.90%\nwarpx_py_beforestep                                                     6000      57.92      57.92      57.92  17.86%\nPhysicalParticleContainer::Evolve()                                    18000      45.47      45.47      45.47  14.02%\nPhysicalParticleContainer::PushP()                                     36000      43.57      43.57      43.57  13.44%\nPhysicalParticleContainer::Evolve::GatherAndPush                      182423      25.78      25.78      25.78   7.95%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition             182423      14.76      14.76      14.76   4.55%\nWarpX::SyncCurrent()                                                    6000      8.346      8.346      8.346   2.57%\nFilter::ApplyStencil(MultiFab)                                         18002      6.845      6.845      6.845   2.11%\nParticleContainer::Redistribute_impl()                                 18000      6.704      6.704      6.704   2.07%\nWarpXParticleContainer::ApplyBoundaryConditions()                      18000      5.217      5.217      5.217   1.61%\nRedistribute_partition                                                 18000      4.956      4.956      4.956   1.53%\nMultiReducedDiags::ComputeDiags()                                       6000      3.933      3.933      3.933   1.21%\nwarpx_py_afterstep                                                      6000      3.666      3.666      3.666   1.13%\nWarpX::EvolveB()                                                       12000      2.412      2.412      2.412   0.74%\nWarpXParticleContainer::DepositCurrent::Accumulate                    182423      2.067      2.067      2.067   0.64%\nFillBoundary_nowait()                                                 126027      1.804      1.804      1.804   0.56%\nablastr::utils::communication::SumBoundary                             18000     0.9601     0.9601     0.9601   0.30%\nFabArray<FAB>::SumBoundary()                                           18000     0.9442     0.9442     0.9442   0.29%\nFabArray<FAB>::SumBoundary_nowait()                                    18000     0.9205     0.9205     0.9205   0.28%\nWarpX::EvolveE()                                                        6000     0.7582     0.7582     0.7582   0.23%\nFillBoundary_nowait(Vector)                                            24008     0.7053     0.7053     0.7053   0.22%\nFabArray::setVal()                                                     18013     0.5894     0.5894     0.5894   0.18%\nParticleCopyPlan::build                                                18000     0.4146     0.4146     0.4146   0.13%\nOther                                                                 750319       3.13       3.13       3.13   0.97%\n---------------------------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n------------------------------------------------------------------------------\nName                             Nalloc  Nfree    AvgMem    MaxMem  CurrentMem\n------------------------------------------------------------------------------\nThe_Pinned_Arena::Initialize()        1      1     0   B  8192 KiB       0   B\nParticleContainer::addParticles    1920   1920  1251   B  5520 KiB       0   B\nUnprofiled                          126     68    14 KiB    14 KiB      14 KiB\nWarpX::InitData()                    12      6  1535   B  1536   B    1536   B\n------------------------------------------------------------------------------\n\nCpu Memory Usage:\n-------------------------------------------------------------------------------------------\nName                                         Nalloc   Nfree    AvgMem    MaxMem  CurrentMem\n-------------------------------------------------------------------------------------------\nWarpX::InitData()                                48       0    21 MiB    21 MiB      21 MiB\nPhysicalParticleContainer::AddPlasma()          960      56    16 MiB    16 MiB      15 MiB\nDiagnostics::FilterComputePackFlush()            66      54   824 KiB  3431 KiB     825 KiB\nParticleContainer::BuildRedistributeMask          9       0  2327 KiB  2331 KiB    2331 KiB\nPhysicalParticleContainer::Evolve()              36       0  1656 KiB  1659 KiB    1659 KiB\nWarpX::SyncCurrent()                          54000   54000    26 KiB  1170 KiB       0   B\nParticleContainer::ReserveForRedistribute()      56       0   295 KiB  1022 KiB    1022 KiB\nFillBoundary_nowait()                        108000  108000  1177   B   487 KiB       0   B\nFilter::ApplyStencil(MultiFab)               180033  180033  3646   B   293 KiB       0   B\namrex::packBuffer                             10116   10116     3   B    17 KiB       0   B\n-------------------------------------------------------------------------------------------\n\nAMReX (26.07) finalized",
+    "stderr": "<string>:3: UserWarning: ParticleContainerWrapper(\"electrons\") is deprecated. Use sim.particles.get(\"electrons\") instead.\n<string>:5: UserWarning: ParticleContainerWrapper(\"electrons\") is deprecated. Use sim.particles.get(\"electrons\") instead.\n<string>:5: UserWarning: ParticleContainerWrapper(\"hydrogen\") is deprecated. Use sim.particles.get(\"hydrogen\") instead.\n<string>:5: UserWarning: ParticleContainerWrapper(\"carbon\") is deprecated. Use sim.particles.get(\"carbon\") instead.\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:288: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:292: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:296: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=2, level=level)",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 80803293,
+    "retained_workspace_bytes": 80779336,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 10,
+    "wall_seconds": 324.71622983703855,
+    "workspace_bytes": 80779336,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "boundary_history.json": {
+      "sha256": "97df2473ed61d8206886753654cfc458325225f2285e3273f5f02e192ee4ab75",
+      "bytes": 35726
+    },
+    "diagnostic_repair_summary.json": {
+      "sha256": "f6526f12954a161abd329cc5db768fc2a3f879a35d2636cbe3378433c4935de7",
+      "bytes": 1996
+    },
+    "diagnostic_result.json": {
+      "sha256": "3a8c98f57ff8d1f03a119d16f31c90288e13c10110ef6002e576d465afcefae1",
+      "bytes": 5038
+    },
+    "final_native_fields.npz": {
+      "sha256": "b3c57d93e82c0e7d8c8a8c4a31e66ea0033cf68085567033806af3451297aeae",
+      "bytes": 3901484
+    },
+    "particle_work.json": {
+      "sha256": "a6d74b2767f5906b759f6d962a2660ef975f0fc1da4635f01b340dade88e03b5",
+      "bytes": 282247
+    },
+    "pilot_raw.tar.gz": {
+      "sha256": "cea58c0e53ac27ccee1da300e686608e8cf7389aa1397085933a2526946fc2f7",
+      "bytes": 23151455
+    },
+    "raw/fields/fields/openpmd_000000.h5": {
+      "sha256": "2b8cc7975d88e263e26de22e5c85e8012a2b735959515900d4278c55aedf5116",
+      "bytes": 7260438
+    },
+    "raw/fields/fields/openpmd_006000.h5": {
+      "sha256": "1897b261809627c1a931c0c585f28af6a7df4f030434a27046f9267dac6197fc",
+      "bytes": 7260438
+    },
+    "raw/fields/fields/paraview.pmd": {
+      "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+      "bytes": 16
+    },
+    "raw/particles/particles/openpmd_000000.h5": {
+      "sha256": "f5d0cbfe63931f3198fd73f3c8e8fe2181d2cfd7ea1f122f12044bb5c5317044",
+      "bytes": 18947567
+    },
+    "raw/particles/particles/openpmd_006000.h5": {
+      "sha256": "17e2a741dee04743bbf068c742d25c4426885389b0b196786e75eaff2ca1c14f",
+      "bytes": 14753263
+    },
+    "raw/particles/particles/paraview.pmd": {
+      "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+      "bytes": 16
+    },
+    "raw/reduced/field_energy.txt": {
+      "sha256": "858048b9089a2e7a856ca1481619d5a1cc368e2001cfd0b3c091c78666bf1bdb",
+      "bytes": 533044
+    },
+    "raw/reduced/number.txt": {
+      "sha256": "c3c2f8e77faef65949a2de1498b0b8911a620146dcacfec3dcdc176b784b7f35",
+      "bytes": 1163298
+    },
+    "raw/reduced/particle_energy.txt": {
+      "sha256": "8927d8c26b540d61c014d785ff36883235a428c067303845b7c3003c622bd0ea",
+      "bytes": 1163238
+    },
+    "raw/reduced/poynting.txt": {
+      "sha256": "9064732b33f82689a3ac8b71ed3c2268760d4f366978e925808d684a7cce518b",
+      "bytes": 1679551
+    },
+    "requested_inputs": {
+      "sha256": "594cdae96ad7467407191275fd6374d710d380dc3d8e645dafc86742506e84cd",
+      "bytes": 4424
+    },
+    "sample_coverage.json": {
+      "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+      "bytes": 5077
+    },
+    "transport_history.json": {
+      "sha256": "6c9909dc8cae205baab393d7c8a0c9929eaa6ec3074ca0961d5aaa7f37b4422e",
+      "bytes": 595869
+    },
+    "transport_hooks.py": {
+      "sha256": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a",
+      "bytes": 14524
+    },
+    "transport_source.py": {
+      "sha256": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+      "bytes": 2852
+    },
+    "transport_source_record.json": {
+      "sha256": "2c1eb3c78a499c97185e6b6bb2b86f6dbbda51c30ded4c77eca0ced7bd8a28e7",
+      "bytes": 1000
+    },
+    "transport_summary.json": {
+      "sha256": "efa25c9f26d69ace03e86a974e0e996438dd81de3f463d2163209c2d00d7a120",
+      "bytes": 2344
+    },
+    "used_inputs": {
+      "sha256": "2611cbd4800d292b80d0b78654c163d886e94619904978d4a7c33bcb259a7bb3",
+      "bytes": 7850
+    },
+    "xpinch_transport.py": {
+      "sha256": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+      "bytes": 6581
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796458183.9131699,
+  "simulation_assessment": {
+    "experiment": "exp_089311f8237a6f601f390a9a",
+    "decision": "continue",
+    "health": "unknown",
+    "necessity": "necessary",
+    "rationale": "\u4e3b\u673a\u89c2\u6d4b\u52302\u4e2a\u8fdb\u7a0b\u5b58\u6d3b\u3001\u7d2f\u8ba1CPU\u7ea6595\u79d2\u3001\u5e38\u9a7b\u5185\u5b58\u7ea6243 MB\uff0c\u652f\u6301\u4f5c\u4e1a\u4ecd\u6709\u6267\u884c\u6d3b\u52a8\uff1b\u7f3a\u5c11\u539f\u751f\u6b65\u8fdb\u3001\u6709\u9650\u503c\u548c\u65e5\u5fd7\u5065\u5eb7\u4fe1\u606f\uff0c\u6570\u503c\u5065\u5eb7\u4ecd\u672a\u77e5\u3002\u5b8c\u6210\u8be5\u5e72\u9884\u8f68\u8ff9\u662f\u5f53\u524d\u7b49\u4f9b\u80fd\u8f93\u8fd0\u65b9\u5411\u6bd4\u8f83\u7684\u5fc5\u8981\u7ec4\u6210\u90e8\u5206\u3002\u4f5c\u4e1a\u7ea6\u8fd0\u884c170\u79d2\uff0c\u5904\u4e8e\u4fdd\u62a4\u671f\uff0c\u7f3a\u5c11\u9065\u6d4b\u6216\u5148\u524d\u4f5c\u4e1a\u5931\u8d25\u5747\u4e0d\u8db3\u4ee5\u505c\u6b62\u5f53\u524d\u4f5c\u4e1a\u3002",
+    "evidence_refs": [
+      "active_experiments[0].simulation_review",
+      "active_experiments[0].telemetry",
+      "exploration.nodes",
+      "evidence_changes.experiments"
+    ],
+    "director_decision": "director_dfaf15883cca1de426e18693",
+    "reviewed_at": 1796458141.5247316,
+    "elapsed_seconds": 282.43793043104233,
+    "next_review_at": 1796459041.5247316,
+    "authority": "Operational necessity assessment; not scientific evidence"
+  }
+}

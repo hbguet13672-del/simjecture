@@ -1,0 +1,478 @@
+Exit code: 0
+Waveforms/Original/data', '60403352': 'MAIZE/Shot3366/Waveforms/Original/data', '60403349': 'MAIZE/Shot3366/Waveforms/Original/data', '60403355': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403358': 'MAIZE/Shot3366/Waveforms/Original/data', '60403361': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403367': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403373': 'MAIZE/Shot3366/Waveforms/Original/data', '60403370': 'MAIZE/Shot3366/Waveforms/Original/data', '60403364': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403376': 'MAIZE/Shot3366/Waveforms/Original/data', '60403382': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403385': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403388': 'MAIZE/Shot3366/Waveforms/Original/data', '60403394': 'MAIZE/Shot3366/Waveforms/Original/data/BeProbe', '60403391': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403397': 'MAIZE/Shot3366/Waveforms/Original/data/BeProbe', '60403403': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403406': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403409': 'MAIZE/Shot3369/Photo/Diagnostics/BeforeShot', '60403412': 'MAIZE/Shot3369/IonDetectors/CR-39', '60403427': 'MAIZE/Shot3366/Photo/Load', '60403430': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403433': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403436': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403445': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403451': 'MAIZE/Shot3366/FFC_images', '60403439': 'MAIZE/Shot3366/FFC_images', '60403442': 'MAIZE/Shot3366/FFC_images', '60403454': 'MAIZE/Shot3366/FFC_images', '60403457': 'MAIZE/Shot3366/FFC_images', '60403463': 'MAIZE/Shot3366/FFC_images', '60403448': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403460': 'MAIZE/Shot3366/FFC_images', '60403472': 'MAIZE/Shot3366/FFC_images', '60403466': 'MAIZE/Shot3366/FFC_images', '60403469': 'MAIZE/Shot3366/FFC_images', '60403478': 'MAIZE/Shot3366/FFC_images', '60403481': 'XP/Shot9591/Waveforms/Original', '60403490': 'XP/Shot9591', '60403475': 'MAIZE/Shot3366/Waveforms/Original/data/Bdot', '60403484': 'MAIZE/Shot3366/FFC_images', '60403493': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403499': 'XP/Shot9591/Waveforms/Original', '60403502': 'XP/Shot9591/Waveforms/Original', '60403496': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403487': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403508': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403517': 'XP/Shot9591/Waveforms/Original', '60403505': 'XP/Shot9591/Waveforms/Original', '60403514': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403511': 'XP/Shot9591/Waveforms/Original', '60403526': 'XP/Shot9591/Waveforms/Original', '60403520': 'XP/Shot9591/Waveforms/Original', '60403523': 'XP/Shot9591/Waveforms/Original', '60403529': '', '60403532': 'MAIZE/Shot3366/Photo/Diagnostics/BeforeShot', '60403535': 'MAIZE/Shot3366/IonDetectors/CR-39/Microscope', '60403538': 'XP/Shot9591/Photo/load', '60403553': 'XP/Shot9591/IonDetectors/CR-39', '60403550': 'XP/Shot9591/Photo/load', '60403547': 'XP/Shot9591/IonDetectors/CR-39', '60403541': 'MAIZE/Shot3369/XUV_images', '60403544': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403562': 'XP/Shot9591/Photo/diagnostics', '60403559': 'XP/Shot9591/Photo/diagnostics', '60403568': 'XP/Shot9591/IonDetectors/CR-39', '60403556': 'XP/Shot9591/IonDetectors/CR-39', '60403565': 'XP/Shot9591/Photo/load', '60403571': 'MAIZE/Shot3366/Photo/Diagnostics/AfterShot', '60403607': 'MAIZE/Shot3369/IonDetectors/CR-39', '60403616': 'MAIZE/Shot3369/IonDetectors/HD-V2', '60403610': 'MAIZE/Shot3366/XUV_images', '60403613': 'MAIZE/Shot3369/IonDetectors/HD-V2', '60403619': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403622': 'MAIZE/Shot3369/IonDetectors/HD-V2', '60403679': 'MAIZE/Shot3369/IonDetectors/HD-V2', '60403682': 'XP/Shot9591/IonDetectors/HD-V2', '60403685': 'XP/Shot9591/IonDetectors/CR-39', '60403691': 'MAIZE/Shot3366/IonDetectors/HD-V2', '60403688': 'MAIZE/Shot3369/FFC_images', '60403751': 'MAIZE/Shot3366/IonDetectors/HD-V2', '60403766': 'MAIZE/Shot3366/IonDetectors/HD-V2', '60403769': 'MAIZE/Shot3369/IonDetectors/CR-39', '60403772': 'XP/Shot9591/IonDetectors/HD-V2', '60403775': 'MAIZE/Shot3366/FFC_images', '60403778': 'MAIZE/Shot3366/IonDetectors/HD-V2', '60403781': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403784': 'XP/Shot9591/IonDetectors/HD-V2', '60403787': 'MAIZE/Shot3366/IonDetectors/CR-39', '60403790': 'XP/Shot9591/IonDetectors/CR-39', '60403793': 'XP/Shot9591/IonDetectors/HD-V2', '60403796': 'MAIZE/Shot3369/IonDetectors/CR-39', '60403802': 'XP/Shot9591/HXR_Radiography'}
+index sample [{'id': 60402968, 'name': '3366and3369-table-UM-2024-November-Xpinch.xlsx', 'size': 15565, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402968', 'supplied_md5': 'acebeeff90a46a210fe8f475e0accce3', 'computed_md5': 'acebeeff90a46a210fe8f475e0accce3', 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}, {'id': 60402971, 'name': 'delays-UM-2024-Oct_V2.xlsx', 'size': 13657, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402971', 'supplied_md5': 'd0be71f589c5987290cffd074c958ea4', 'computed_md5': 'd0be71f589c5987290cffd074c958ea4', 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}]
+manifest sample [{'id': 60402968, 'name': '3366and3369-table-UM-2024-November-Xpinch.xlsx', 'url': 'https://ndownloader.figshare.com/files/60402968', 'expected_bytes': 15565, 'expected_md5': 'acebeeff90a46a210fe8f475e0accce3', 'local_path': 'data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx', 'status': 'verified', 'retrieved_at': 1796478618, 'http_status': 200, 'bytes': 15565, 'md5': 'acebeeff90a46a210fe8f475e0accce3', 'sha256': 'fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7'}]
+
+FILE figshare_30860120/data/60403529/Ion detector designation.txt 
+ Ion detector designation:
+E: Ion dEflectometry
+M: Ion spectroMeter based on step-range filters
+A: Ion beam profile detector for measuring Anisotropy
+W: Slit step-Wedge camera
+R: Proton Radiography
+P: Ion Pinhole camera 
+
+FILE figshare_30860120/data/60403529/receipt.json 
+ {"id":60403529,"name":"Ion detector designation.txt","url":"https://ndownloader.figshare.com/files/60403529","expected_bytes":225,"expected_md5":"8cb15a6d36fa2803a8ea884984d741aa","local_path":"data/60403529/Ion detector designation.txt","status":"verified","retrieved_at":1796478665,"http_status":200,"bytes":225,"md5":"8cb15a6d36fa2803a8ea884984d741aa","sha256":"f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd"}
+
+
+FILE figshare_30860120/data/60403034/receipt.json 
+ {"id":60403034,"name":"scopes.txt","url":"https://ndownloader.figshare.com/files/60403034","expected_bytes":1644,"expected_md5":"65decd032dc7ff06e4d233f808f8a812","local_path":"data/60403034/scopes.txt","status":"verified","retrieved_at":1796478622,"http_status":200,"bytes":1644,"md5":"65decd032dc7ff06e4d233f808f8a812","sha256":"0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c"}
+
+
+FILE figshare_30860120/data/60403034/scopes.txt 
+ tds-3054b-1
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_1: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.6E-8	Terminator: 5E+1
+Bdot: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 1.055E-7	Terminator: 5E+1
+FC_Mon: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 1.045E-7	Terminator: 5E+1
+XUV_Mon: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.7E-8	Terminator: 5E+1
+--------------------------
+tds-3054b-2
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_2: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.763E-8	Terminator: 5E+1
+NTOFA: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.3E-8	Terminator: 5E+1
+NTOFB1: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.1E-8	Terminator: 5E+1
+NTOFB2: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.7E-8	Terminator: 5E+1
+--------------------------
+tds-3054b-3
+Cable Delay: 0E+0	Internal Delay: 8.5E-7s
+Channels:
+Anode_Rog_3: Enabled	Line Atten: 3.16E+1	External Atten: 1E+0	Total Atten: 3.16E+1	Cable Delay: 8.925E-8	Terminator: 5E+1
+pcd_A: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.95E-8	Terminator: 5E+1
+pcd_B: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 9.55E-8	Terminator: 5E+1
+pcd_C: Enabled	Line Atten: 2E+0	External Atten: 1E+0	Total Atten: 2E+0	Cable Delay: 8.95E-8	Terminator: 5E+1
+--------------------------
+
+
+FILE figshare_30860120/data/60403058/receipt.json 
+ {"id":60403058,"name":"shot.scopes","url":"https://ndownloader.figshare.com/files/60403058","expected_bytes":2703,"expected_md5":"d3cca4697fcfe58b32134ae4c507fb10","local_path":"data/60403058/shot.scopes","status":"verified","retrieved_at":1796478622,"http_status":200,"bytes":2703,"md5":"d3cca4697fcfe58b32134ae4c507fb10","sha256":"7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af"}
+
+
+FILE figshare_30860120/data/60403058/shot.scopes 
+ daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&tek.tds-3054-8&GPIB0::8::INSTR&3&0&1E-7&8.04E-7&0&1&2&-0.39&0&4&0.5&1&1&Channel 1&2&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2&1&1&1&1&0&0&0&0.5&1&1&Channel 4&1.98&1&1&1&1&0&0&0&tek.tds-3054-9&GPIB0::9::INSTR&3&0&1E-7&8E-7&0&1&2&-0.48&0&4&0.5&1&1&Channel 1&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 4&-2.5&1&0&1&1&0&0&0&tek.tds-3054b-1&GPIB0::1::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_1&0&1&1&31.6&1&50&8.6E-8&0&2&1&1&Bdot&-3&1&1&2&1&50&1.055E-7&0&2&1&1&FC_Mon&-2&1&1&2&1&50&1.045E-7&0&0.5&1&1&XUV_Mon&-1&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-2&GPIB0::2::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_2&0&1&1&31.6&1&50&8.763E-8&0&2&1&1&NTOFA&-2&1&1&2&1&50&9.3E-8&0&5&1&1&NTOFB1&1&1&1&2&1&50&9.1E-8&0&5&1&1&NTOFB2&0&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-3&GPIB0::3::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_3&0&1&1&31.6&1&50&8.925E-8&0&5&1&1&pcd_A&0&1&1&2&1&50&8.95E-8&0&5&1&1&pcd_B&0&1&1&2&1&50&9.55E-8&0&5&1&1&pcd_C&0&1&1&2&1&50&8.95E-8&0&tek.tds-3054b-4&GPIB0::4::INSTR&3&0&0.001&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_4&0&1&1&31.6&1&50&9.0884E-8&0&5&1&1&Mag_CVR&0&1&1&1&1&50&8.65E-8&0&10&1&1&Unused&0&1&0&10&1&50&9.65E-8&0&2&1&1&PT55&-1&1&1&2&1&50&9E-8&0&tek.tds-3054b-5&GPIB0::5::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_5&0&1&1&31.6&1&50&9.25E-8&0&10&1&1&PI_Pearson&0&1&1&2&1&50&0&0&2&1&1&PI_Northstar&0&1&1&2&1&50&0&0&0.5&1&1&Spec_Mon&0&1&0&2&1&50&0&0&tek.tds-3054b-6&GPIB0::6::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_6&0&1&1&31.6&1&50&9.75E-8&0&5&1&1&Bolo_Voltage&2&1&1&2&1&50&9.7E-8&0&1&1&1&Bolo_Current&0&1&1&2&1&50&1.085E-7&0&2&1&1&Unused&2&1&0&2&1&50&0&0&tek.tds-3012b-1&GPIB0::7::INSTR&0&0&1E-6&4E-6&0&1&1&0.8&1&2&10&1&1&BoloHV&0&1&1&1&1&0&-6E-8&0&1&1&1&BoloCurrent&0&1&1&10&1&50&1.03E-7&0&tek.tds-2014b-1&USB0::0x0699::0x0368::C034894::INSTR&2&0&4E-7&2.5E-6&0&0&2&1.4&1&4&5000&1&1&ltd-ddot-small&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-ddot-large&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-rdiv-15k&0&
+
+FILE figshare_30860120/data/60403055/receipt.json 
+ {"id":60403055,"name":"shot.triggers","url":"https://ndownloader.figshare.com/files/60403055","expected_bytes":408,"expected_md5":"77fea23b46f77987d71df22c9baf5c97","local_path":"data/60403055/shot.triggers","status":"verified","retrieved_at":1796478622,"http_status":200,"bytes":408,"md5":"77fea23b46f77987d71df22c9baf5c97","sha256":"9b4229c1931b42ffef9d388e413fe31fc26c500b4424e9074c84e2cf2e1afd76"}
+
+
+FILE figshare_30860120/data/60403055/shot.triggers 
+          ltd-trig-PT55?0d���>������@           ltd-trig-scopes?0f��Bj>������@           Q switch?0"L��J>������@          laser amplifier        >������@           Streak Sweep?0Q��P�>������@           Streak Gate?0c�RU�>!.�&֕@            Spec 750 Gate?0p����9>������@           PT55-trig-mon?0d���>������@        @               BNC8   COM12  @      
+
+FILE figshare_30860120/data/60403220/03366-output_dIdt.csv 
+  -550.8, -0.0167027
+ -550.6, -0.00765055
+ -550.4, -0.0137826
+ -550.2, -0.00578172
+ -550, 0.0148339
+ -549.8, -0.00274486
+ -549.6, -0.015009
+ -549.4, -0.0146587
+ -549.2, -0.0154179
+ -549, -0.00163523
+ -548.8, 0.000175222
+ -548.6, -0.00759209
+ -548.4, -0.000233604
+ -548.2, 0
+ -548, 0.00852658
+ -547.8, 0.0297261
+ -547.6, -0.00315369
+ -547.4, 0.00052559
+ -547.2, 0.00747533
+ -547, -0.00052559
+ -546.8, -0.00700812
+ -546.6, 5.83823e-05
+ -546.4, 0.00181045
+ -546.2, 0.00554811
+ -546, -0.0185131
+ -545.8, -0.0131987
+ -545.6, 0.00397127
+ -545.4, 0.00601532
+ -545.2, 0.000583972
+ -545, 0.00788415
+ -544.8, -0.00473046
+ -544.6, -0.0152426
+ -544.4, -0.00268648
+ -544.2, -0.00356244
+ -544, -0.0217835
+ -543.8, 0.00239442
+ -543.6, 0.00975298
+ -543.4, 0.0046137
+ -543.2, -0.0216083
+ -543, 0.00870173
+ -542.8, -0.000467208
+ -542.6, -0.000408826
+ -542.4, -0.0308941
+ -542.2, -0.0149507
+ -542, -0.0149507
+ -541.8, 0.00677451
+ -541.6, 0.00747533
+ -541.4, 0.000467208
+ -541.2, -0.00741694
+ -541, -0.00140162
+ -540.8, 0.00759209
+ -540.6, -0.00560649
+ -540.4, -0.00817614
+ -540.2, -0.00146001
+ -540, 0.00292001
+ -539.8, -0.0257548
+ -539.6, -0.0245284
+ -539.4, -0.0122058
+ -539.2, 0.010337
+ -539, 0.011797
+ -538.8, 0.000233604
+ -538.6, 0.00181045
+ -538.4, -0.0105122
+ -538.2, -0.0127898
+ -538, 0.00881857
+ -537.8, -0.0210827
+ -537.6, 0.00443847
+ -537.4, -0.0112714
+ -537.2, -0.00823452
+ -537, -0.0148339
+ -536.8, 0.00443847
+ -536.6, 0.0228932
+ -536.4, -0.000233604
+ -536.2, -0.00741694
+ -536, -0.022426
+ -535.8, -0.00735856
+ -535.6, -0.00712496
+ -535.4, 0.0148339
+ -535.2, -0.0151843
+ -535, -0.00671613
+ -534.8, -0.00052559
+ -534.6, -0.0161187
+ -534.4, -0.0219588
+ -534.2, 0.00052559
+ -534, -0.00835136
+ -533.8, -0.0068329
+ -533.6, 0.00128486
+ -533.4, -0.00245288
+ -533.2, -0.013841
+ -533, 0.000467208
+ -532.8, -0.00840974
+ -532.6, 0.00280325
+ -532.4, -0.00747533
+ -532.2, -0.0300765
+ -532, -0.0103954
+ -531.8, 0.00782577
+ -531.6, 0.0197396
+ -531.4, -0.00531451
+ -531.2, -0.0195643
+ -531, -0.0272149
+ -530.8, -0.0012264
+ -530.6, 0.00870173
+ -530.4, 0.00519767
+ -530.2, -0.000350443
+ -530, -0.000817651
+ -529.8, -0.0220172
+ -529.6, -0.023302
+ -529.4, 0.0183963
+ -529.2, -0.00420487
+ -529, -0.0226596
+ -528.8, -0.
+
+FILE figshare_30860120/data/60403220/receipt.json 
+ {"id":60403220,"name":"03366-output_dIdt.csv","url":"https://ndownloader.figshare.com/files/60403220","expected_bytes":195234,"expected_md5":"3f28b0b4399c5c2e27c5a5ee6c72e0d8","local_path":"data/60403220/03366-output_dIdt.csv","status":"verified","retrieved_at":1796478640,"http_status":200,"bytes":195234,"md5":"3f28b0b4399c5c2e27c5a5ee6c72e0d8","sha256":"94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b"}
+
+
+FILE figshare_30860120/data/60402974/03369-output_dIdt.csv 
+  -551.8, -0.00704225
+ -551.6, -0.00645536
+ -551.4, 0.00052815
+ -551.2, 0.000821634
+ -551, -0.00393194
+ -550.8, -0.00187793
+ -550.6, 0.00997649
+ -550.4, -0.0248826
+ -550.2, -0.00399061
+ -550, -0.0109742
+ -549.8, -0.0138498
+ -549.6, 0.00404928
+ -549.4, 0.0166667
+ -549.2, 0.00299298
+ -549, -0.0216549
+ -548.8, 0.00052815
+ -548.6, -0.0166667
+ -548.4, -0.00569247
+ -548.2, -0.000410817
+ -548, -0.0230047
+ -547.8, -0.0081573
+ -547.6, -0.00704225
+ -547.4, -0.0144367
+ -547.2, -0.0157864
+ -547, -0.00223008
+ -546.8, 0.000762892
+ -546.6, -0.00352113
+ -546.4, 0.0159038
+ -546.2, -0.0144953
+ -546, -0.0195422
+ -545.8, -0.0105047
+ -545.6, 0.00463617
+ -545.4, 0.00158453
+ -545.2, 0.00874411
+ -545, 0.014554
+ -544.8, -0.00428402
+ -544.6, -0.0065141
+ -544.4, -0.0189554
+ -544.2, -0.0143779
+ -544, 0.00598595
+ -543.8, 0.0028169
+ -543.6, -0.00399061
+ -543.4, 0.0155516
+ -543.2, -0.0196009
+ -543, -0.00228875
+ -542.8, -0.00798122
+ -542.6, 0.0143192
+ -542.4, -0.00522299
+ -542.2, -0.007277
+ -542, -0.0235328
+ -541.8, 0.00721833
+ -541.6, -0.00733566
+ -541.4, 0.000469484
+ -541.2, -5.86667e-05
+ -541, -0.00909626
+ -540.8, -0.0146127
+ -540.6, 0.00035215
+ -540.4, -0.0155516
+ -540.2, -0.0131455
+ -540, -0.00809863
+ -539.8, -0.0130282
+ -539.6, 0.00980049
+ -539.4, 0.00516432
+ -539.2, 0.000293408
+ -539, 0.0108568
+ -538.8, 0.0028169
+ -538.6, -0.0135564
+ -538.4, 0.0105047
+ -538.2, 0.00534039
+ -538, -0.00170186
+ -537.8, -0.00616195
+ -537.6, -0.000762892
+ -537.4, -0.00674885
+ -537.2, 0.009507
+ -537, 0.0159038
+ -536.8, 0.0143779
+ -536.6, -0.00181927
+ -536.4, -0.0153169
+ -536.2, -0.0156104
+ -536, -0.0225939
+ -535.8, -0.0140258
+ -535.6, -0.0150235
+ -535.4, -0.0224765
+ -535.2, -0.0075704
+ -535, -0.0150821
+ -534.8, 0.00692492
+ -534.6, 0.000234742
+ -534.4, 0.00674885
+ -534.2, 0.0008803
+ -534, -0.0146713
+ -533.8, -0.00833337
+ -533.6, -0.00269957
+ -533.4, 0.0169014
+ -533.2, -0.017723
+ -533, -0.0102113
+ -532.8, -0.011561
+ -532.6, -0.00545773
+ -532.4, 0.0330399
+ -532.2, -0.0065141
+ -532, 0.000938967
+ -531.8, -0.00639669
+ -531.6, -0.015845
+ -531.4, -0.0214202
+ -531.2, -0.0172536
+ -531, -0.00780515
+ -530.8, -0.0081573
+ -530.6, -0.000645559
+ -530.4, -0.000176075
+ -530.2, 0.000938967
+ -530, -0.0147887
+ -529.8, -0.
+
+FILE figshare_30860120/data/60402974/receipt.json 
+ {"id":60402974,"name":"03369-output_dIdt.csv","url":"https://ndownloader.figshare.com/files/60402974","expected_bytes":194842,"expected_md5":"c85ec2280a2d393ba79019606fd28fb4","local_path":"data/60402974/03369-output_dIdt.csv","status":"verified","retrieved_at":1796478618,"http_status":200,"bytes":194842,"md5":"c85ec2280a2d393ba79019606fd28fb4","sha256":"00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0"}
+
+
+FILE figshare_30860120/data/60403502/receipt.json 
+ {"id":60403502,"name":"09591_devC_Bdot.txt","url":"https://ndownloader.figshare.com/files/60403502","expected_bytes":686375,"expected_md5":"7e673bc86adf2c907f5b52c97a4c01ba","local_path":"data/60403502/09591_devC_Bdot.txt","status":"verified","retrieved_at":1796478663,"http_status":200,"bytes":686375,"md5":"7e673bc86adf2c907f5b52c97a4c01ba","sha256":"13e0c4281e556855c9800e081e805469f616fe431b8bfc214f36db1ff9070dd6"}
+
+
+FILE figshare_30860120/data/60403502/09591_devC_Bdot.txt 
+ -6.610113E-7	-4.793863E+12
+-6.609713E-7	-5.091330E+12
+-6.609313E-7	-4.796277E+12
+-6.608913E-7	-5.087107E+12
+-6.608513E-7	-4.805328E+12
+-6.608113E-7	-5.047284E+12
+-6.607712E-7	-4.921780E+12
+-6.607313E-7	-4.645432E+12
+-6.606913E-7	-4.935055E+12
+-6.606513E-7	-4.640605E+12
+-6.606113E-7	-4.936865E+12
+-6.605713E-7	-4.640001E+12
+-6.605313E-7	-4.936261E+12
+-6.604912E-7	-4.642415E+12
+-6.604513E-7	-4.927814E+12
+-6.604113E-7	-4.681031E+12
+-6.603713E-7	-4.813775E+12
+-6.603313E-7	-5.079866E+12
+-6.602913E-7	-4.805328E+12
+-6.602513E-7	-5.074436E+12
+-6.602112E-7	-4.844547E+12
+-6.601713E-7	-4.957380E+12
+-6.601313E-7	-5.249416E+12
+-6.600913E-7	-5.090124E+12
+-6.600513E-7	-4.984532E+12
+-6.600113E-7	-5.126930E+12
+-6.599713E-7	-5.385780E+12
+-6.599312E-7	-5.116672E+12
+-6.598913E-7	-5.382764E+12
+-6.598513E-7	-5.152875E+12
+-6.598113E-7	-5.268724E+12
+-6.597713E-7	-5.552917E+12
+-6.597313E-7	-5.256657E+12
+-6.596913E-7	-5.557141E+12
+-6.596512E-7	-5.254847E+12
+-6.596113E-7	-5.557141E+12
+-6.595713E-7	-5.255450E+12
+-6.595313E-7	-5.555934E+12
+-6.594913E-7	-5.258467E+12
+-6.594513E-7	-5.551107E+12
+-6.594113E-7	-5.268724E+12
+-6.593712E-7	-5.509474E+12
+-6.593313E-7	-5.387591E+12
+-6.592913E-7	-5.103398E+12
+-6.592513E-7	-5.256657E+12
+-6.592113E-7	-5.366472E+12
+-6.591713E-7	-5.221057E+12
+-6.591313E-7	-4.963414E+12
+-6.590912E-7	-5.234935E+12
+-6.590513E-7	-4.957983E+12
+-6.590113E-7	-5.237349E+12
+-6.589713E-7	-4.957380E+12
+-6.589313E-7	-5.236142E+12
+-6.588913E-7	-4.961603E+12
+-6.588513E-7	-5.225281E+12
+-6.588112E-7	-5.004444E+12
+-6.587713E-7	-5.101588E+12
+-6.587313E-7	-5.288636E+12
+-6.586913E-7	-5.286223E+12
+-6.586513E-7	-5.529989E+12
+-6.586113E-7	-5.313375E+12
+-6.585713E-7	-5.412933E+12
+-6.585312E-7	-5.594550E+12
+-6.584913E-7	-5.598774E+12
+-6.584513E-7	-5.835903E+12
+-6.584113E-7	-5.623513E+12
+-6.583713E-7	-5.726087E+12
+-6.583313E-7	-6.022348E+12
+-6.582913E-7	-5.868485E+12
+-6.582512E-7	-5.717640E+12
+-6.582113E-7	-6.020537E+12
+-6.581713E-7	-5.719450E+12
+-6.581313E-7	-6.019331E+12
+-6.580913E-7	-5.720054E+12
+-6.580513E-7	-6.018727E+12
+-6.580113E-7	-5.721260E+12
+-6.579712E-7	-6.017521E+12
+-6.579313E-7	-5.722467E+12
+-6.578913E-7	-6.015710E+12
+-6.578513E-7	-5.724881E+12
+-6.578113E-7	-6.011487E+12
+-6.577713E-7	-5.735138E+12
+-6.5
+
+FILE figshare_30860120/data/60403505/receipt.json 
+ {"id":60403505,"name":"09591_devB_ISC.txt","url":"https://ndownloader.figshare.com/files/60403505","expected_bytes":402700,"expected_md5":"ec4d35a1aaa474b036e13d129786f108","local_path":"data/60403505/09591_devB_ISC.txt","status":"verified","retrieved_at":1796478663,"http_status":200,"bytes":402700,"md5":"ec4d35a1aaa474b036e13d129786f108","sha256":"f7ad65b917b1f1a5573239674472d0c8d59770a42abc003af7b8e1360a3842bc"}
+
+
+FILE figshare_30860120/data/60403505/09591_devB_ISC.txt 
+ -1.519134E-5	-5427.300450
+-1.518734E-5	-9217.386750
+-1.518334E-5	-5994.524250
+-1.517934E-5	-6561.748050
+-1.517534E-5	-9836.176350
+-1.517134E-5	-7670.412750
+-1.516734E-5	-11228.452950
+-1.516334E-5	-9500.998650
+-1.515934E-5	-15534.197250
+-1.515534E-5	-11640.979350
+-1.515134E-5	-12001.939950
+-1.514734E-5	-17313.217350
+-1.514334E-5	-11305.801650
+-1.513934E-5	-4808.510850
+-1.513534E-5	-8856.426150
+-1.513134E-5	-14167.703550
+-1.512734E-5	-13316.867850
+-1.512334E-5	-2075.523450
+-1.511934E-5	-14038.789050
+-1.511534E-5	-9346.301250
+-1.511134E-5	-10351.834350
+-1.510734E-5	-12079.288650
+-1.510334E-5	-8392.333950
+-1.509934E-5	-10480.748850
+-1.509534E-5	-12723.861150
+-1.509134E-5	-9500.998650
+-1.508734E-5	-13084.821750
+-1.508334E-5	-11434.716150
+-1.507934E-5	-18035.138550
+-1.507534E-5	-12156.637350
+-1.507134E-5	-8624.380050
+-1.506734E-5	-17055.388350
+-1.506334E-5	-4473.333150
+-1.505934E-5	-6613.313850
+-1.505534E-5	-2101.306350
+-1.505134E-5	-12981.690150
+-1.504734E-5	-12208.203150
+-1.504334E-5	-14090.354850
+-1.503934E-5	-15327.934050
+-1.503534E-5	-13445.782350
+-1.503134E-5	-17055.388350
+-1.502734E-5	-14116.137750
+-1.502334E-5	-7799.327250
+-1.501934E-5	-10248.702750
+-1.501534E-5	-14399.749650
+-1.501134E-5	-9500.998650
+-1.500734E-5	-5530.432050
+-1.500334E-5	-14193.486450
+-1.499934E-5	-4421.767350
+-1.499534E-5	-10841.709450
+-1.499134E-5	-11460.499050
+-1.498734E-5	-7902.458850
+-1.498334E-5	-10094.005350
+-1.497934E-5	-6329.701950
+-1.497534E-5	-9011.123550
+-1.497134E-5	-10841.709450
+-1.496734E-5	-12852.775650
+-1.496334E-5	-5246.820150
+-1.495934E-5	-9629.913150
+-1.495534E-5	-5349.951750
+-1.495134E-5	-13342.650750
+-1.494734E-5	-9681.478950
+-1.494334E-5	-8108.722050
+-1.493934E-5	-8340.768150
+-1.493534E-5	-7670.412750
+-1.493134E-5	-8856.426150
+-1.492734E-5	-18267.184650
+-1.492334E-5	-14451.315450
+-1.491934E-5	-7696.195650
+-1.491534E-5	-8237.636550
+-1.491134E-5	-16771.776450
+-1.490734E-5	-11847.242550
+-1.490334E-5	-3854.543550
+-1.489934E-5	-14219.269350
+-1.489534E-5	-2101.306350
+-1.489134E-5	-15353.716950
+-1.488734E-5	-18396.099150
+-1.488334E-5	-13368.433650
+-1.487934E-5	-13806.742950
+-1.487534E-5	-5994.524250
+-1.487134E-5	-14554.447050
+-1.486734E-5	-16359.250050
+-1.486334E-5	-2488.049850
+-1.485934E-5	-
+xlsx deps [('openpyxl', False), ('xlrd', False), ('pandas', True)]
+
+Full console and rotated archives: tool_logs/8daee36e216140bb87004e7136cc99f7/

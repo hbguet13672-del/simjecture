@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/register_return.py", line 8, in <module>
+    r=lab.explore('propose',payload={'directions':[d]})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for Propose
+directions.0
+  Value error, Define units and uncertainty for a declared metric [type=value_error, input_value={'id': 'finite_return_wit...报告900s保留。'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/value_error

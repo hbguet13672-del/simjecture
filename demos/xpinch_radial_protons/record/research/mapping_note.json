@@ -1,0 +1,20 @@
+{
+  "id": "note_635e0e1122d4a7f7e47aacfb",
+  "created_at": 1796453701.0020561,
+  "authority": "worker_note",
+  "statement": "承接9B 39f6d0f877464fa89615ccac36d28c09的revise：已生成EXPERIMENT_INPUT_MAP.md及FROZEN_THRESHOLDS.md，映射原文行号和模型限制。当前exp_eb13a686e6136938ba7fd760保持运行，对应xpinch_boundary_gate spatial，2fs×2000步，64×64×160，终时0.004ns。保留边界敏感出口和大残差阻断质子归因，不重复相同边界对照；compare_spatial.py比较加权统计而不跨网格匹配身份。",
+  "kind": "observation",
+  "experiments": [
+    "exp_3dbd0cf66e1151152a43014c",
+    "exp_fa2a97257012090ddaf3cad5"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3dbd0cf66e1151152a43014c": "54b3c29c9a3ed06e17f8a35d1bc6988b3f2c964f57ec629314bb4dab0ba8694d",
+    "exp_fa2a97257012090ddaf3cad5": "f07ff21b718a1217bbccd5f3d963e2bd2d62bb2ffe95ca5552dbaf20473c2f35"
+  }
+}

@@ -1,0 +1,69 @@
+{"id": "field_source_bounds", "parent": "root", "title": "电荷分离与电子束场源的有界需求比较", "question": "同一参考几何、库存和供能域下，场源必要条件能否改变下一项自洽干预变量？", "mechanism": "正电子亏损向外电功正，裸负电子束自身场向外功负；束驱动正尾场可与电荷分离重叠。球/柱与有效屏蔽为声明条件，3.3MV是需求而非测量。", "observable": "Q、U、径向电势、库存比例、中和时间与候选重叠域。", "test": "执行FIELD_SOURCE_PLAN.md的条件源需求参数域；独立回执核对零源、真空解析、反号倍增、Green积分和柱场积分。", "controls": ["固定几何/初态库存/供能域，禁止输出调参。", "独立程序及回执的零源、真空、反号倍增、球壳Green与柱场积分。", "32/64/128点及屏蔽几何敏感性，数值相对误差<1e-3。", "不删Maxwell分量；代理不替代粒子电功和能角。"], "estimated_seconds": 5100, "contribution_kind": "constraint", "bridge_to": "xpinch_em", "bridge_test": "按源需求和响应时间选择电荷补充与定向流匹配干预；自洽比较记录Wr/Wphi/Wz、首逃逸能角、磁偏转、完整源账本。", "decision_target": "选择下一应操纵源变量，重叠时保留两候选，不作实验归因。", "distinctness": "首次来源约束的径向候选源预算比较，不重跑轨道或账本资格。", "goal_link": "选择竞争机制的自洽受控干预。", "subproblem": "radial_rivals", "hypothesis_ids": ["h_coulomb", "h_beam", "h_unidentified"], "scope_refs": ["goal"], "evidence_refs": ["exp_f96f105d9f0eed20b0f5f3ad", "exp_d244b2792f93dab621fd1306", "review_d04c77dd7df797146564429d"], "evidence_context": "首项实验明确承接已revise意见b203969822f74e6bb8aec9460f8261d6与director_695f1fa03bb7518a22d3ff03。范围审查已完成，预算已核销；残差为氢增能5.74倍，归因阻断。源/阈值引用见field_source_references.json及AXIAL_IMMUTABLE_REFERENCES.json。", "metrics": {"reference_charge_nc": ["field_source_bounds.json", "reference.charge_nc"], "reference_energy_j": ["field_source_bounds.json", "reference.energy_j"], "overlap_count": ["field_source_bounds.json", "summary.overlap_count"], "control_max_relative": ["field_source_control.json", "control_max_relative"]}, "measurement_definitions": {"reference_charge_nc": {"unit": "nC", "definition": "R=105um真空均匀球表面3.3MV所需正电荷。", "uncertainty": "条件几何/屏蔽和未测库存敏感性单列；解析及独立积分相对误差须<1e-3，参数域计数不是概率。"}, "reference_energy_j": {"unit": "J", "definition": "同球储能3QV/5。", "uncertainty": "条件几何/屏蔽和未测库存敏感性单列；解析及独立积分相对误差须<1e-3，参数域计数不是概率。"}, "overlap_count": {"unit": "1", "definition": "声明域中正电荷库存及束尾场电荷与能量必要条件同时通过的组合数。", "uncertainty": "条件几何/屏蔽和未测库存敏感性单列；解析及独立积分相对误差须<1e-3，参数域计数不是概率。"}, "control_max_relative": {"unit": "1", "definition": "独立解析/球壳Green/柱场积分最大相对差。", "uncertainty": "条件几何/屏蔽和未测库存敏感性单列；解析及独立积分相对误差须<1e-3，参数域计数不是概率。"}}, "predictions": [{"mechanism": "h_coulomb", "observable": "向外静电功", "expected": "正电荷正功；电荷反号功反号，能量不变。", "conditions": "静态球/柱及声明屏蔽", "numerical_controls": ["零源", "反号倍增", "独立积分"], "discriminator": "补充电荷改变净亏损。"}, {"mechanism": "h_beam", "observable": "裸束与正尾场电势", "expected": "负束向外静电功负；正尾场可与电荷分离需求重叠。", "conditions": "同轴近似及声明束流/效率", "numerical_controls": ["柱场积分", "零源"], "discriminator": "裸束符号不足以否定集体机制，须改变定向流并核算电荷。"}], "outcomes": {"overlap": {"probability": 0.65, "knowledge_value": 0.7, "prediction": "候选必要条件域重叠。", "decision": "选择电荷补充/定向流配对并保留候选。"}, "conditional_exclusion": {"probability": 0.2, "knowledge_value": 0.7, "prediction": "指定库存或束能需求域失败。", "decision": "仅限制声明域，在下一实验改变临界源量。"}, "inconclusive": {"probability": 0.15, "knowledge_value": 0.4, "prediction": "控制失败或参数未知使选择不稳定。", "decision": "优先测净电荷及回流，不归因。"}}, "discrimination_cycle": {"target": "radial_rivals", "scope": {"reference_radius_um": 105, "reference_voltage_mv": 3.3, "reference_length_um": 270, "kind": "conditional_source_requirements"}, "steps": [{"id": "prepare", "phase": "preparation", "seconds": 1100, "purpose": "来源与冻结预测", "independent": false}, {"id": "bounds", "phase": "execution", "seconds": 1000, "purpose": "需求域和时间", "independent": false}, {"id": "limits", "phase": "control", "seconds": 1000, "purpose": "独立控制", "independent": true}, {"id": "interpret", "phase": "analysis", "seconds": 800, "purpose": "重叠与下一源变量", "independent": false}, {"id": "review", "phase": "review", "seconds": 700, "purpose": "独立范围审查", "independent": false}], "reserve_seconds": 500, "exits": [{"outcome": "overlap", "conditions": [{"metric": "overlap_count", "lower": 1}, {"metric": "control_max_relative", "upper": 0.001}], "action": "pursue", "requires_steps": ["bounds", "limits", "interpret"], "next_action": "按实际响应时间与完整成本选择配对Maxwell源干预。"}, {"outcome": "conditional_exclusion", "conditions": [{"metric": "overlap_count", "equals": 0}, {"metric": "control_max_relative", "upper": 0.001}], "action": "pursue", "requires_steps": ["bounds", "limits", "interpret"], "next_action": "检查失败条件，限制该域而非整个机制。"}], "inconclusive_action": "保留未知输入，关闭代理分配，不把数值失败当物理否定。", "cost_basis": "Director完整5100秒规划，实际回执核销，不自动续期；固定截止与900秒报告余量。"}, "discrimination_test": {"parameter": "同一几何库存下的正电荷需求、束尾场必要电荷/能量及中和时间", "threshold": "独立控制相对误差<1e-3；若overlap_count>=1保留双源配对，否则找出失败域；库存亏损>1或束能<U只排除声明域。", "opposite_decisions": "需求域重叠时操纵电子补充并配对改变定向流；需求域不重叠时优先操纵失败候选的临界电荷/供能变量。"}}
+d to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+  This queues prompt director attention.
+  Set feedback_requirement='required' when you need the returned result before
+  finalizing, or 'advisory' for optional assistance. This declaration is frozen
+  with the request before dispatch; omitting it leaves legacy need unspecified.
+  Use lab.wait to wait for required feedback; the declaration alone does not park you.
+  It does not block independent work or grant scientific approval or permissions.
+  The director can return advice or assign
+  multiple temporary workers with separate workspaces. They inherit your frozen
+  context and attached files, and return explicit artifacts and checks. You may
+  continue independent work, or call lab.wait('Await the requested help',
+  help_requests=[h['id']]) and end the turn. lab.help_status(h['id']) returns the
+  helper results, failures and unresolved issues. A resolved request means a response
+  is available, not that the original problem or scientific claim is solved.
+  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+  'patch.py', 'candidate_patch.py') verifies its recorded hash and copies it without
+  overwriting your files. Imported code/results remain unreviewed; apply the normal
+  execution, method and scientific checks. Helpers never approve claims.
+- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+  cases=[['case1'],['case2']], acceptance='predeclared quantitative decision rule',
+  inputs=[], capability=None, parent='root', rationale='smallest justified change and why').
+  parent may be an earlier commit_ID, preserving a branching hypothesis tree. Explain
+  each changed assumption, scope or bound; retain and account for parent counterexamples.
+  For conjunctive numeric rules, supply numerical_bounds=[{'metric':'case1.rate',
+  'lower':0.02, 'upper':0.03}]. Repeated metric names mean AND; use case-qualified names.
+  The host rejects empty intersections before execution; prose still needs review.
+  Then run each exact planned command with
+  commitment='commit_ID'. Review those fresh experiments with claim='commit_ID'.
+  The commitment must precede the evidence; a range fitted to existing observations
+  and tested on those same observations is not a useful validated repair.
+Distinguish implementation repairs from scientific hypothesis changes in your notes.
+A commissioning test must exercise the actual numerical evolution, not just a separate
+analytic operator. Report conservation residuals, floor/source corrections, convergence,
+and realized initial/boundary parameters. A self-written passed flag is not validation.
+Host STUDY_LEDGER.md/research_report.json track receipts; keep your scientific RESULTS.md
+consistent with them and cite experiment IDs for numerical claims. Native temporary runs
+are exploratory; reproduce relied-upon findings as recorded experiments.
+No instrument-claim hierarchy or prospective contract approval is required for ordinary
+calculations. You remain responsible for phys

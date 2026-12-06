@@ -1,0 +1,93 @@
+{
+  "schema_version": "0.1.0",
+  "id": "literature_search_47a10d8255ace72b",
+  "hypothesis_sha256": "c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef",
+  "query": "\"Energetic electron and ion beam generation in plasma opening switches\"",
+  "purpose": "\u6838\u5bf9\u7535\u5b50\u675f\u96c6\u4f53\u52a0\u901f\u5019\u9009\uff0c\u660e\u786e\u8d1f\u7535\u5b50\u675f\u81ea\u8eab\u9759\u7535\u573a\u548c\u6b63\u7535\u8377\u5c3e\u573a\u7684\u533a\u522b\uff0c\u8bbe\u8ba1\u53ef\u8ffd\u6eaf\u6e90\u5e72\u9884\u3002",
+  "requested_results": 3,
+  "status": "completed",
+  "sources": [
+    {
+      "id": "openalex:W2142015596",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Energetic electron and ion beam generation in plasma opening switches",
+      "authors": [
+        "Ya. E. Krasik",
+        "A. Weingarten"
+      ],
+      "publication_year": 1998,
+      "doi": "10.1109/27.669633",
+      "url": "https://doi.org/10.1109/27.669633",
+      "full_text_url": null,
+      "abstract": "In this paper, we present measurements of ion and electron flows in a nanosecond plasma opening switch (NPOS) and a microsecond plasma opening switch (MPOS), performed using charge collectors. In both experiments, an electron flow toward the anode, followed by an ion flow, were observed to propagate downstream toward the load side of the plasma during the plasma opening switch (POS) conduction. In the MPOS, ion acceleration was observed to propagate axially through the entire plasma. These results are in satisfactory agreement with the predictions of the electron magnetohydrodynamics (EHMD) theory and the results of fluid and particle-in-cell (PIC) code simulations. At the beginning of the POS opening, a high-current density (/spl ap/2 kA/cm/sup 2/) short-duration (10-30 ns) axial ion flow downstream toward the load was observed in both experiments, with an electron beam in front of it. These ions are accelerated at the load side of the plasma and are accompanied by comoving electrons. In the NPOS, the ion energy reaches 1.35 MeV, whereas in the MPOS, the ion energy does not exceed 100 keV. We suggest that in the NPOS the dominant mechanism for the axial ion acceleration is collective acceleration by the space charge of the electron beam, while in the MPOS, axial ion acceleration is probably governed by the Hall field in the current carrying plasma.",
+      "snippet": null,
+      "source_name": "IEEE Transactions on Plasma Science",
+      "cited_by_count": 18,
+      "open_access": false,
+      "references": []
+    },
+    {
+      "id": "openalex:W2921174156",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Experiments Designed to Study the Non-Linear Transition of High-Power Microwaves through Plasmas and Gases",
+      "authors": [
+        "Ya. E. Krasik",
+        "John G. Leopold",
+        "Guy Shafir",
+        "Yang Cao",
+        "Yu. P. Bliokh",
+        "Vladislav Vladimirovich Rostov",
+        "Valery A. Godyak",
+        "Meytal Siman-Tov",
+        "Raanan Gad",
+        "Amnon Fisher",
+        "Vladimir A. Bernshtam",
+        "Svetlana Gleizer",
+        "Denis B. Zolotukhin",
+        "Yakov Z. Slutsker"
+      ],
+      "publication_year": 2019,
+      "doi": "10.3390/plasma2010006",
+      "url": "https://doi.org/10.3390/plasma2010006",
+      "full_text_url": "https://www.mdpi.com/2571-6182/2/1/6/pdf?version=1552036194",
+      "abstract": "The interaction of powerful sub-picosecond timescale lasers with neutral gas and plasmas has stimulated enormous interest because of the potential to accelerate particles to extremely large energies by the intense wakefields formed and without being limited by high accelerating gradients as in conventional accelerator cells. The interaction of extremely high-power electromagnetic waves with plasmas is though, of general interest and also to plasma heating and wake-field formation. The study of this subject has become more accessible with the availability of sub-nanosecond timescale GigaWatt (GW) power scale microwave sources. The interaction of such high-power microwaves (HPM) with under-dense plasmas is a scale down of the picosecond laser\u2014dense plasma interaction situation. We present a review of a unique experiment in which such interactions are being studied, some of our results so far including results of our numerical modeling. Such experiments have not been performed before, self-channeling of HPM through gas and plasma and extremely fast plasma electron heating to keV energies have already been observed, wakefields resulting from the transition of HPM through plasma are next and more is expected to be revealed.",
+      "snippet": null,
+      "source_name": "Plasma",
+      "cited_by_count": 5,
+      "open_access": true,
+      "references": []
+    },
+    {
+      "id": "crossref:10.1109/ppc.1993.514083",
+      "kind": "paper",
+      "provider": "crossref",
+      "title": "OBSERVATION OF INTENSE ELECTRON BEAM GENERATION FROM PLASMA CLOSING/OPENING SWITCHES",
+      "authors": [
+        "Shengyi Liu",
+        "R.A. Dougal"
+      ],
+      "publication_year": null,
+      "doi": "10.1109/ppc.1993.514083",
+      "url": "https://doi.org/10.1109/ppc.1993.514083",
+      "full_text_url": null,
+      "abstract": null,
+      "snippet": null,
+      "source_name": "Ninth IEEE International Pulsed Power Conference",
+      "cited_by_count": 0,
+      "open_access": null,
+      "references": []
+    }
+  ],
+  "provider_status": {
+    "openalex": "ok:2",
+    "crossref": "ok:3",
+    "duckduckgo_html": "error:ConnectError"
+  },
+  "errors": [
+    "duckduckgo_html: ConnectError: [Errno 101] Network is unreachable"
+  ],
+  "searched_at": "2026-12-05T07:27:51.207056Z",
+  "scientific_evidence_eligible": false
+}

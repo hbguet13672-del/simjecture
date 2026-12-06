@@ -1,0 +1,7 @@
+Ion detector designation:
+E: Ion dEflectometry
+M: Ion spectroMeter based on step-range filters
+A: Ion beam profile detector for measuring Anisotropy
+W: Slit step-Wedge camera
+R: Proton Radiography
+P: Ion Pinhole camera 

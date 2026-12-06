@@ -1,0 +1,21 @@
+{
+  "id": "note_91e5c2f6a3c46507c3ec1829",
+  "created_at": 1796448455.8801293,
+  "authority": "worker_note",
+  "statement": "DOP853\u626b\u63cfI=210,260,300,330kA\uff0ca=15,30,75,150um\uff0cK=0.5,1,3,3.3MeV\uff0cL=1.5,2.5,3.3mm\u3001\u521d\u59cb\u534a\u5f84\u548c\u76f8\u5bf9\u6781\u6027\u3002\u4e3b\u53c2\u6570300kA\u300130um\u30013MeV\u30012.5mm\u3002\u72ec\u7acbBoris\u4e0e\u6b65\u957f\u51cf\u534a\u56de\u6267\u590d\u6838\u4e3b\u53c2\u6570\u3001\u53cd\u4f8b\u53ca\u9608\u503c\uff1b\u96f6\u573a\u548c\u6052\u5b9aB\u57fa\u51c6\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction finite_gap_orbits",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "excluded": "\u4e3b\u53c2\u6570\u6700\u5927\u504f\u8f6c<90deg\u4e14\u63a7\u5236\u5408\u683c\u3002",
+    "inconclusive": "\u63a7\u5236\u4e0d\u8db3\u6216\u4ec5\u8f6c\u5411\u65e0\u9003\u9038\u3002",
+    "loophole": "\u4e3b\u53c2\u6570\u6216\u90bb\u57df\u5b58\u5728\u53d7\u63a7\u8fd1\u5f84\u5411\u9003\u9038\u3002"
+  },
+  "estimated_seconds": 1500.0,
+  "evidence_bindings": {}
+}

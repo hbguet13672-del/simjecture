@@ -254,11 +254,11 @@ def test_comparison_preserves_null_missing_and_failure_without_fake_zero(tmp_pat
     assert "best" not in x
 
 
-def test_comparison_rejects_mutated_results_and_nonfinite_values(tmp_path):
+def test_comparison_exposes_nonfinite_values_and_rejects_mutated_results(tmp_path):
     s = service(tmp_path)
     r = receipt(s, payload={"metric": float("nan")})
     x = s.compare([r["id"]], {"value": ["result.json", "metric"]})
-    assert x["rows"][0]["metrics"]["value"]["status"] == "unavailable"
+    assert x["rows"][0]["metrics"]["value"]["value"] == {"nonfinite": "nan"}
     (s.root / "experiments" / r["id"] / "workspace/result.json").write_text('{"metric":0}')
     with pytest.raises(ValueError, match="changed"):
         s.compare([r["id"]], {"value": ["result.json", "metric"]})

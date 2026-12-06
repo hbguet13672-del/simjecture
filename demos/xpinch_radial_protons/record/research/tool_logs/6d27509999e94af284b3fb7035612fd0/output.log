@@ -1,0 +1,7 @@
+verification keys ['source_experiment', 'parent_analysis', 'source_sha256', 'source_identity_pass', 'all_saved_checked', 'selected_table_ids', 'selected_saved_ids', 'missing_selected_ids', 'all_saved_valid', 'selected_min_delay_lower_ps', 'max_endpoint_k_error_mev', 'max_independent_work_error_mev', 'max_endpoint_angle_error_deg', 'max_endpoint_position_error_um', 'max_endpoint_time_error_ps', 'separated_for_saved_subset', 'ensemble_separation_unknown', 'rows', 'limitations']
+max_endpoint_error_mev None
+max_endpoint_angle_error_deg 7.554759662298238e-08
+max_endpoint_position_error_um 1.837754948267874e-07
+max_endpoint_time_error_ps 8.054854561123648e-10
+saved_delay_lower_ps None
+note_c73fe11d89def640be64338e

@@ -1,0 +1,52 @@
+{
+  "id": "exp_cc656b4c0e491fa4ac6f77f9",
+  "created_at": 1796482161.09127,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "fixed_voltage_pair.py",
+  "inputs": {
+    "fixed_voltage_pair.py": "202efa98cb27ec0e401ca28d37f3fb45934b87e0f64cec1d633b744d061c33a0",
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+    "return_inputs/return_traces.npz": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "9e8da2e3bb48c59b0c9b4fd58c1dcd72edacff01116585a3407c6a53da5e017b",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_39e3d2716953aae290633a91",
+  "measured_wall_seconds": 0.7060523899854161,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "voltage_pair.json": {
+      "sha256": "e426cbc0397eadb6baeef88736f8bad6adb03ffe3bd8b549eb3150b144020db4",
+      "reported_values": {
+        "qualifying_33": 1,
+        "wall_seconds": 0.25267695100046694,
+        "reference_threshold_mev": 3.15,
+        "threshold_reference": "Shot3366 upstream of stated Al and HD-V2 stack; no duplicate subtraction. Experimental uncertainty not supplied.",
+        "advice_ref": "f0cf3832b5dd43568a1c8a586a7376fb revise",
+        "scope": "Conditional prescribed-field transport only; conical surfaces terminate trajectories. Ez does not obey conducting-cone boundary potentials. Actual return current, local field generation and circuit dynamics unresolved. Axis crossings retained; no initial-state scan.",
+        "input_sha256.timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+        "input_sha256.return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+        "input_sha256.return_inputs/return_traces.npz": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "e7348c2d92ad0b91606381e6d14369d13bcc8b7294db0916353c127daffad64d"
+}

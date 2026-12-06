@@ -1,0 +1,21 @@
+15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+43:- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+111:  This study's artifact policy is 'remote'. With 'remote',
+112:  completion imports the terminal receipt and artifact index without downloading files.
+113:  Keep bulk data on its worker; lab.fetch_remote(experiment='exp_ID',path='result.json')
+123:  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+163:  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+185:  not binary contents. Under the remote policy, explicitly fetch those compact documents
+208:  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+209:  You can inspect results with native tools but must not modify those recorded artifacts.
+223:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+263:  context and attached files, and return explicit artifacts and checks. You may
+268:  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+318:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+356:original-goal test. Use progress(..., estimate_rate=True, cost_context=..., scaling_argument=...)
+367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+381:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+419:test of the original quantity. A useful conditional result need not settle the root.
+432:After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+433:to reflect once and update ACE/ExpeL. Do not repeat this for every grid point. When new

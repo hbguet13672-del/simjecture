@@ -1,0 +1,368 @@
+STATUS KEYS ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+FILES ['initial_audit_v2_plan.json', 'audit_loaded_ledger.py', 'transport_audit_inputs', 'audit_finite_gap_gate.py', 'audit_cycle_closed.json', 'ledger_audit_inputs', 'audit_start_status.json', 'orbit_pz_audit.py', 'transport_pair_audit.json', 'after_audit_tool_error_status.json', 'sampling_audit.json', 'transport_baseline_audit.json', 'initial_audit_proposed.json', 'audit_transport_batch.py', 'transport_axial_audit.json', 'transport_radial_audit.json', 'audit_particle_sampling.py', 'initial_audit_direction.json', 'initial_audit_selected.json', 'audit_transport.py', 'loaded_ledger_audit.json', 'audit_batch_receipt.json', 'audit_initial_energy_v2.py', 'audit_initial_energy.py', 'resume_after_initial_audit.json', 'audit_axial_events.py', 'audit_transport_cases.py']
+REVIEWS ['integrate_return_report.py', 'resume_report.json', 'final_report_submission.json', 'previous_report_assessment.json']
+DIRECTOR None
+60403070 3526.csv "Record Length",25000,"Points",-6.00000008e-008,   -1.334375
+"Sample Interval",1.60000002e-011,s,-5.99840008e-008,  -0.8921874
+"Trigger Point",3750,"Samples",-5.99680008e-008,  -0.8359375
+"Trigger Time",9.9195838e-012,s,-5.99520008e-008,    -1.25625
+"B dot probe",,,-5.99360008e-008,   -1.690625
+"Horizontial Offset",-6.00000008e-008,s,-5.99200008e-008,   -1.534375
+,,,-5.99040008e-008,  -0.6171875
+,,,-5.98880008e-008,   0.5484375
+,,,-5.98720008e-008,         1.2
+,,,-5.98560008e-008,   0.8999999
+,,,-5.98400008e-008, -0.08749999
+,,,-5.98240008e-008,   -1.103125
+,,,-5.98080008e-008,   -1.578125
+,,,-5.97920008e-008,   -1.428125
+,,,-5.97760008e-008,  -0.9343749
+,,,-5.97600008e-008,   -0.428125
+,,,-5.97440008e-008,  -0.0421875
+,,,-5.97280008e-008,   0.2796875
+,,,-5.97120008e-008,         0.6
+,,,-5.96960008e-008,   0.8640624
+,,,-5.96800008e-008,   0.9031249
+,,,-5.96640008e-008,         0.6
+,,,-5.96480008e-008,   0.0328125
+,,,-5.96320008e-008,   -0.546875
+,,,-5.96160008e-008,  -0.8921874
+,,,-5.96000008e-008,  -0.9437499
+,,,-5.95840008e-008,  -0.8499999
+,,,-5.95680008e-008,  -0.7921875
+,,,-5.95520008e-008,   -0.790625
+,,,-5.95360008e-008,  -0.6984375
+,,,-5.95200008e-008,     -0.3375
+,,,-5.95040008e-008,    0.253125
+,,,-5.94880008e-008,    0.759375
+,,,-5.94720008e-008,         0.8
+,,,-5.94560008e-008,   0.1953125
+,,,-5.94400008e-008,  -0.8468749
+,,,-5.94240008e-008,   -1.890625
+,,,-5.94080
+60403505 09591_devB_ISC.txt -1.519134E-5	-5427.300450
+-1.518734E-5	-9217.386750
+-1.518334E-5	-5994.524250
+-1.517934E-5	-6561.748050
+-1.517534E-5	-9836.176350
+-1.517134E-5	-7670.412750
+-1.516734E-5	-11228.452950
+-1.516334E-5	-9500.998650
+-1.515934E-5	-15534.197250
+-1.515534E-5	-11640.979350
+-1.515134E-5	-12001.939950
+-1.514734E-5	-17313.217350
+-1.514334E-5	-11305.801650
+-1.513934E-5	-4808.510850
+-1.513534E-5	-8856.426150
+-1.513134E-5	-14167.703550
+-1.512734E-5	-13316.867850
+-1.512334E-5	-2075.523450
+-1.511934E-5	-14038.789050
+-1.511534E-5	-9346.301250
+-1.511134E-5	-10351.834350
+-1.510734E-5	-12079.288650
+-1.510334E-5	-8392.333950
+-1.509934E-5	-10480.748850
+-1.509534E-5	-12723.861150
+-1.509134E-5	-9500.998650
+-1.508734E-5	-13084.821750
+-1.508334E-5	-11434.716150
+-1.507934E-5	-18035.138550
+-1.507534E-5	-12156.637350
+-1.507134E-5	-8624.380050
+-1.506734E-5	-17055.388350
+-1.506334E-5	-4473.333150
+-1.505934E-5	-6613.313850
+-1.505534E-5	-2101.306350
+-1.505134E-5	-12981.690150
+-1.504734E-5	-12208.203150
+-1.504334E-5	-14090.354850
+-1.503934E-5	-15327.934050
+-1.503534E-5	-13445.782350
+-1.503134E-5	-17055.388350
+-1.502734E-5	-14116.137750
+-1.502334E-5	-7799.327250
+-1.501934E-5	-10248.702750
+-1.501534E-5	-14399.749650
+-1.501134E-5	-9500.998650
+-1.500734E-5	-5530.432050
+-1.500334E-5	-14193.486450
+-1.499934E-5	-4421.767350
+-1.499534E-5	-10841.709450
+-1.499134E-5	-11460.499050
+-1.498734E-5	-7902.458850
+-1.498334E-5	-1009
+60403499 09591_devB_PFL.txt -1.517691E-5	-3069.633057
+-1.517291E-5	-2419.593115
+-1.516891E-5	1167.664339
+-1.516491E-5	2949.255290
+-1.516091E-5	-2299.215348
+-1.515691E-5	3791.899658
+-1.515291E-5	1480.646533
+-1.514891E-5	686.153272
+-1.514491E-5	-5693.868376
+-1.514091E-5	541.699951
+-1.513691E-5	-806.531038
+-1.513291E-5	-3936.352979
+-1.512891E-5	4441.939600
+-1.512491E-5	-926.908805
+-1.512091E-5	2034.384261
+-1.511691E-5	-1649.175407
+-1.511291E-5	806.531038
+-1.510891E-5	-6801.343832
+-1.510491E-5	-1119.513232
+-1.510091E-5	1889.930941
+-1.509691E-5	2780.726416
+-1.509291E-5	-1360.268766
+-1.508891E-5	-5814.246143
+-1.508491E-5	5477.188396
+-1.508091E-5	-4899.375114
+-1.507691E-5	2395.517562
+-1.507291E-5	12.037777
+-1.506891E-5	-1889.930941
+-1.506491E-5	8944.068083
+-1.506091E-5	-3478.917464
+-1.505691E-5	-8438.481462
+-1.505291E-5	-3382.615251
+-1.504891E-5	-373.171077
+-1.504491E-5	-5188.281755
+-1.504091E-5	3912.277425
+-1.503691E-5	5043.828435
+-1.503291E-5	-397.246631
+-1.502891E-5	-3815.975212
+-1.502491E-5	-204.642204
+-1.502091E-5	-8607.010336
+-1.501691E-5	-4658.619580
+-1.501291E-5	-7258.779346
+-1.500891E-5	-228.717757
+-1.500491E-5	-5091.979541
+-1.500091E-5	276.868864
+-1.499691E-5	-2901.104183
+-1.499291E-5	-2275.139795
+-1.498891E-5	-4080.806299
+-1.498491E-5	204.642204
+-1.498091E-5	2828.877523
+-1.497691E-5	-8607.010336
+-1.497291E-5	2901.104183
+-1.496891E-5	-2178.837582
+-1.496491E-5	156.491097
+-1.496091E-5	4104.881852
+-1.4956
+60403502 09591_devC_Bdot.txt -6.610113E-7	-4.793863E+12
+-6.609713E-7	-5.091330E+12
+-6.609313E-7	-4.796277E+12
+-6.608913E-7	-5.087107E+12
+-6.608513E-7	-4.805328E+12
+-6.608113E-7	-5.047284E+12
+-6.607712E-7	-4.921780E+12
+-6.607313E-7	-4.645432E+12
+-6.606913E-7	-4.935055E+12
+-6.606513E-7	-4.640605E+12
+-6.606113E-7	-4.936865E+12
+-6.605713E-7	-4.640001E+12
+-6.605313E-7	-4.936261E+12
+-6.604912E-7	-4.642415E+12
+-6.604513E-7	-4.927814E+12
+-6.604113E-7	-4.681031E+12
+-6.603713E-7	-4.813775E+12
+-6.603313E-7	-5.079866E+12
+-6.602913E-7	-4.805328E+12
+-6.602513E-7	-5.074436E+12
+-6.602112E-7	-4.844547E+12
+-6.601713E-7	-4.957380E+12
+-6.601313E-7	-5.249416E+12
+-6.600913E-7	-5.090124E+12
+-6.600513E-7	-4.984532E+12
+-6.600113E-7	-5.126930E+12
+-6.599713E-7	-5.385780E+12
+-6.599312E-7	-5.116672E+12
+-6.598913E-7	-5.382764E+12
+-6.598513E-7	-5.152875E+12
+-6.598113E-7	-5.268724E+12
+-6.597713E-7	-5.552917E+12
+-6.597313E-7	-5.256657E+12
+-6.596913E-7	-5.557141E+12
+-6.596512E-7	-5.254847E+12
+-6.596113E-7	-5.557141E+12
+-6.595713E-7	-5.255450E+12
+-6.595313E-7	-5.555934E+12
+-6.594913E-7	-5.258467E+12
+-6.594513E-7	-5.551107E+12
+-6.594113E-7	-5.268724E+12
+-6.593712E-7	-5.509474E+12
+-6.593313E-7	-5.387591E+12
+-6.592913E-7	-5.103398E+12
+-6.592513E-7	-5.256657E+12
+-6.592113E-7	-5.366472E+12
+-6.591713E-7	-5.221057E+12
+-6.591313E-7	-4.963414E+12
+-6.590912E-7	-5.234935E+12
+-6.590513E-7	-4.957983E+12
+-6.590113E-7	-5.237349E+12
+-6.589713E-7	-4.957380E
+SOURCE AUDIT
+audit_loaded_ledger.py import json
+from pathlib import Path
+import numpy as np
+import h5py
+p=Path('ledger_audit_inputs')
+r=json.loads((p/'diagnostic_result.json').read_text());s=json.loads((p/'sample_coverage.json').read_text());w=json.loads((p/'particle_work.json').read_text())
+fe=np.loadtxt(p/'raw/reduced/field_energy.txt');pe=np.loadtxt(p/'raw/reduced/particle_energy.txt');pf=np.loadtxt(p/'raw/reduced/poynting.txt')
+weights=np.array([v['statistical_weight'] for v in w]);dk=np.array([v['final_k_j']-v['initial_k_j'] for v in w]);works=np.array([[v[k] for k in ['wr_j','wphi_j','wz_j']] for v in w]);err=works.sum(axis=1)-dk
+field_export=[]
+for step in [0,2000]:
+ with h5py.File(p/f'raw/fields/fields/openpmd_{step:06d}.h5') as h:
+  group=h[f'data/{step}/fields'];e=sum(np.sum(group['E'][k][...]**2) for k in 'xyz')*0.5*8.8541878128e-12*(3.125e-5)**3;b=sum(np.sum(group['B'][k][...]**2) for k in 'xyz')*0.5/1.25663706212e-6*(3.125e-5)**3
+  native=float(fe[0 if step==0 else -1,2]);field_export.append({'step':step,'ex
+audit_finite_gap_gate.py """Read-only retained-implementation gate; no field solve and no new physical evidence."""
+import json, hashlib, math
+from pathlib import Path
+review='1806394a67f245e0bf898213f6c8a033'
+files=['xpinch_transport.py','transport_source.py','transport_hooks.py','xpinch_repaired.py','xpinch_diagnostic.py','EXPERIMENT_INPUT_MAP.md','transport_pair_audit.json','finite_gap_gate_plan.json']
+source={}
+for n in files:
+ p=Path(n); text=p.read_text(); source[n]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'lines':len(text.splitlines())}
+def cite(n,token):
+ lines=Path(n).read_text().splitlines()
+ return [{'file':n,'line':i,'text':v.strip()} for i,v in enumerate(lines,1) if token in v]
+a=json.loads(Path('transport_pair_audit.json').read_text())
+gates=[
+ {'name':'finite_conducting_electrodes_reservoir_return','pass':False,'reason':'Submitted driver explicitly uses periodic axial fields/particles and absorbing transverse boundaries. No conducting cones, holes, reservoir or driven return path is 
+orbit_pz_audit.py """Same-orbit canonical reconstruction; implements revised advice 9225ba4c9358469cba0a4f751de57318.
+No new physical scan, no retrospective certification of unrefined rows.
+"""
+import json, math
+from pathlib import Path
+import numpy as np
+from finite_gap_orbits import integrate, Q,M,C,MU
+s=json.loads(Path('scan_result.json').read_text()); table=json.loads(Path('scan_table.json').read_text()); b=json.loads(Path('boris_checked.json').read_text())
+rows=[]
+for p in s['controls']:
+ row,(t,y)=integrate(p,rtol=2e-13)
+ a=p['a_um']*1e-6; bc=MU*p['I_kA']*1e3*p['sign']/(2*math.pi)
+ r=np.abs(y[0])*1e-3; r0=p['a_um']*1e-6*p['r_over_a']
+ def az(r):return -bc*np.where(r<=a,r*r/(2*a*a),.5+np.log(np.maximum(r,a)/a))
+ g=1+p['K_MeV']*1e6*Q/(M*C*C);p0=M*C*math.sqrt((g-1)*(g+1))
+ uz_from_pz=1+Q*(az(r0)-az(r))/p0
+ angle=np.degrees(np.arctan2(np.abs(y[2]),y[3])); reconstructed=np.degrees(np.arccos(np.clip(uz_from_pz,-1,1)))
+ rows.append(dict(case_id=p['case_id'],sign=p['sign'],event=row['event'],exit_angle_de
+audit_transport_batch.py import subprocess,json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+cases={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+a={}
+for c,e in cases.items():
+ subprocess.run(['python','audit_transport_cases.py','--case',c,'--experiment',e,'--status','exploration; failed artifact declaration' if c=='radial' else 'exploration'],check=True)
+ a[c]=json.loads(Path('transport_'+c+'_audit.json').read_text())
+r=a['radial'];z=a['axial'];delta=r['hydrogen_gain_j']-z['hydrogen_gain_j'];res=abs(r['closure_j'])+abs(z['closure_j']);s={c:json.loads((Path('transport_audit_inputs')/c/'transport_source_record.json').read_text()) for c in cases}
+source_rel=abs(s['radial']['external_energy_j']-s['axial']['external_energy_j'])/abs(s['radial']['external_energy_j'])
+out={'source_experiments':cases,'cases':a,'radial_minus_axial_h_gain_j':delta,'paired_abs_residual_sum_j'
+audit_particle_sampling.py """Audit stored population and work samples without advancing PIC.
+Provenance: revised advice 39f6d0f877464fa89615ccac36d28c09;
+next-test note_466bc66551087e44cc7ca388. All energies use openPMD SI.
+"""
+import json,sys,io,tarfile
+from pathlib import Path
+import numpy as np
+import h5py
+C=299792458.; QE=1.602176634e-19
+
+def stats(x,w):
+    i=np.argsort(x);xx=x[i];ww=w[i]
+    return {'mean':float(np.dot(x,w)/w.sum()),'quantiles_10_50_90_99':np.interp([.1,.5,.9,.99],(np.cumsum(ww)-.5*ww)/ww.sum(),xx).tolist()}
+def load(p):
+    records=json.loads((p/'particle_work.json').read_text())
+    ids=np.array([r['idcpu'] for r in records],dtype=np.uint64)
+    out={'tracked_count':len(records),'checkpoints':{}}
+    with tarfile.open(p/'pilot_raw.tar.gz') as t:
+        for step in [0,2000]:
+            name=next(n for n in t.getnames() if n.endswith('particles/openpmd_%06d.h5'%step))
+            with h5py.File(io.BytesIO(t.extractfile(name).read()),'r') as f:
+                g=next(iter(f['data'].value
+audit_transport.py import json, hashlib
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+p=Path('transport_audit_inputs/baseline')
+def read(n):return json.loads((p/n).read_text())
+r=read('diagnostic_repair_summary.json'); s=read('sample_coverage.json'); rec=read('particle_work.json'); hist=read('transport_history.json'); src=read('transport_source_record.json')
+fe=np.loadtxt(p/'reduced/field_energy.txt');pe=np.loadtxt(p/'reduced/particle_energy.txt');pf=np.loadtxt(p/'reduced/poynting.txt')
+wt=np.array([x['statistical_weight'] for x in rec]); dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);wc=np.array([[x[k] for k in ['wr_j','wphi_j','wz_j']] for x in rec]);err=wc.sum(1)-dk
+absorbed=np.array(r['absorbed_by_species_face_j']);closure=float(fe[-1,2]+pe[-1,2]+absorbed.sum()+pf[-1,8:14].sum()-r['initial_total_j'])
+gain=float(pe[-1,4]+absorbed[1].sum()-hist[0]['species']['hydrogen']['domain_kinetic_j'])
+z=np.load(p/'final_native_fiel
+audit_initial_energy_v2.py """Preserved-data audit. Advice 82eabed7b3814db0a8f4fa4643ab9f98 (revise).
+No solver advancement or ledger corrections. Units read from openPMD metadata.
+"""
+from pathlib import Path
+import json, h5py, numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+C=299792458.
+refs={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+results={}
+for case,exp in refs.items():
+ root=Path('transport_audit_inputs')/case
+ hist=json.loads((root/'transport_history.json').read_text()); source=json.loads((root/'transport_source_record.json').read_text()); ledger=json.loads((root/'diagnostic_repair_summary.json').read_text()); summary=json.loads((root/'transport_summary.json').read_text())
+ species={}
+ with h5py.File(root/'initial_particles.h5') as f:
+  it=list(f['data'])[0];g=f['data'][it];time=float(g.attrs['time'])*float(g.attrs['timeUnitSI'])
+  for name in ['electrons','hydrogen','carbon']:
+   sp=g['par
+audit_initial_energy.py """Preserved-data audit. Advice 82eabed7b3814db0a8f4fa4643ab9f98 (revise).
+No solver advancement or ledger corrections. Units read from openPMD metadata.
+"""
+from pathlib import Path
+import json, h5py, numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+C=299792458.
+refs={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+results={}
+for case,exp in refs.items():
+ root=Path('transport_audit_inputs')/case
+ hist=json.loads((root/'transport_history.json').read_text()); source=json.loads((root/'transport_source_record.json').read_text()); ledger=json.loads((root/'diagnostic_repair_summary.json').read_text()); summary=json.loads((root/'transport_summary.json').read_text())
+ species={}
+ with h5py.File(root/'initial_particles.h5') as f:
+  it=list(f['data'])[0];g=f['data'][it];time=float(g.attrs['time'])*float(g.attrs['timeUnitSI'])
+  for name in ['electrons','hydrogen','carbon']:
+   sp=g['par
+audit_axial_events.py """Receipt-bound postprocessing; advice f46424145a3d44c69643839492d253e4 revise.
+No integration or changed thresholds. Audit all 28 existing Boris witnesses.
+"""
+import json, hashlib, math
+from pathlib import Path
+import numpy as np
+b=json.loads(Path('axial_boris_checked.json').read_text())
+s=json.loads(Path('cold_axial_table.json').read_text())
+rows=[]
+for x in b['controls']:
+ p=x['parameters']; q=x['boris'][-1]
+ if p['event']!='radial_boundary' or p['end_energy_mev']<1 or not 60<=p['exit_angle_deg']<=120:continue
+ ux,uz=q['end_u']; g=math.sqrt(1+ux*ux+uz*uz)
+ rows.append(dict(case_id=x['case_id'],relative_polarity=p['sign'],event=q['event'],x_mm=q['end_x_mm'],ux=ux,x_dot_u_mm=q['end_x_mm']*ux,radial_velocity_m_s=math.copysign(1,q['end_x_mm'])*299792458*ux/g,end_energy_mev=q['end_energy_mev'],axial_work_mev=q['axial_work_mev'],radial_work_mev=0.,work_error=q['work_error']))
+assert len(rows)==28
+assert all(q['event']=='radial_boundary' and q['x_dot_u_mm']>0 for q in rows)
+r=dict(advice
+audit_transport_cases.py import json, hashlib
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import argparse
+ap=argparse.ArgumentParser();ap.add_argument('--case',default='baseline');ap.add_argument('--experiment',default='exp_3ef75f42c31fe3f4f04eb306');ap.add_argument('--status',default='exploration');args=ap.parse_args()
+p=Path('transport_audit_inputs')/args.case
+def read(n):return json.loads((p/n).read_text())
+r=read('diagnostic_repair_summary.json'); s=read('sample_coverage.json'); rec=read('particle_work.json'); hist=read('transport_history.json'); src=read('transport_source_record.json')
+fe=np.loadtxt(p/'reduced/field_energy.txt');pe=np.loadtxt(p/'reduced/particle_energy.txt');pf=np.loadtxt(p/'reduced/poynting.txt')
+wt=np.array([x['statistical_weight'] for x in rec]); dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);wc=np.array([[x[k] for k in ['wr_j','wphi_j','wz_j']] for x in rec]);err=wc.sum(1)-dk
+absorbed=np.array(r['abso

@@ -1,0 +1,45 @@
+{"role": "tool", "tool_call_id": "call_1caf5217cb494095aaf45f299f216021"}
+CONTENT:
+Exit code: 0
+{
+  "reference": {
+    "charge_c": 3.855332442126871e-08,
+    "energy_j": 0.07633558235411204,
+    "surface_factor": 1.0,
+    "energy_coefficient": 0.6,
+    "radius_um": 105,
+    "voltage_mv": 3.3,
+    "charge_nc": 38.55332442126871,
+    "minimum_electron_count": 240630924225.9784,
+    "initial_fiber_mass_kg": 1.75e-09,
+    "minimum_ne_m3": 4.962436158255364e+22,
+    "surface_field_gv_per_m": 31.428571428571427,
+    "final_speed_crossing_lower_bound_ps": 4.187012685647064,
+    "rest_to_2r_ps": 9.592251849155343,
+    "energy_at_2r_mev": 1.65,
+    "replenishment_at_260ka_ps": 0.14828201700487967,
+    "conditional_ne1e24_te100": {
+      "source_row": 25,
+      "ne_m3": 1e+24,
+      "te_ev": 100,
+      "deficit_fraction": 0.04962436158255365,
+      "modeled_mass_fraction_of_initial_fiber": 8.110624441030295e-06,
+      "inverse_omega_pe_ps": 0.017725907118046634,
+      "thermal_transit_ps": 17.703682099656522,
+      "unimpeded_replenishment_ps": 1.1713785624745838,
+      "inventory_pass": true
+    }
+  },
+  "summary": {
+    "source_count": 108,
+    "inventory_count": 2268,
+    "overlap_count": 2864,
+    "overlap_source_count": 101,
+    "bare_negative_beam_outward_work_sign": -1,
+    "zero_source_charge_c": 0.0,
+    "zero_source_energy_j": 0.0
+  },
+  "size_bytes": 1648476
+}
+
+Full console and rotated archives: tool_logs/8561214726b94b229105bec691705424/

@@ -191,9 +191,9 @@ def model_for(
                     request_id=self.usage_request_id,
                     generation_id=generation_id,
                     attempt=attempt + 1,
-                    reason="context_recovery" if recovered_context else (
-                        "completion_check" if attempt else "generation"
-                    ),
+                    reason="context_recovery"
+                    if recovered_context
+                    else ("completion_check" if attempt else "generation"),
                     model=self.model_id,
                     sdk_max_retries=1,
                 )
@@ -214,7 +214,9 @@ def model_for(
 
                     if (
                         getattr(self, "context_page_root", None) is not None
-                        and not recovered_context and attempt < 3 and context_size_error(error)
+                        and not recovered_context
+                        and attempt < 3
+                        and context_size_error(error)
                     ):
                         count = page_tool_observations(
                             self.context_page_root, self.last_tool_context, self.context_pages
@@ -646,11 +648,10 @@ def agent_tools(
 
         hypothesis = (
             json.loads((root.parent / "research.json").read_text())["hypothesis"]
-            if scientific_source else ""
+            if scientific_source
+            else ""
         )
-        result = record_search(
-            root, query, purpose, hypothesis=hypothesis, max_results=max_results
-        )
+        result = record_search(root, query, purpose, hypothesis=hypothesis, max_results=max_results)
         if scientific_workflow is not None:
             from .scientific_workflow import bind_search_receipt
 
@@ -711,8 +712,11 @@ def agent_tools(
 
     tools = [read_file, write_file, terminal, search_literature, fetch_page, read_skill]
     if scientific_workflow is not None:
+
         @tool
-        def independent_scientific_ideas(question: str, success_criteria: str, files: list[str]) -> str:
+        def independent_scientific_ideas(
+            question: str, success_criteria: str, files: list[str]
+        ) -> str:
             """Request full-context and raw-observation ideation through the existing Director.
 
             Args:
@@ -723,10 +727,16 @@ def agent_tools(
             for name in files:
                 scientific_workflow.observe_source(root / name)
             scientific_workflow.before_help()
-            return json.dumps(scientific_workflow.service.request_help(
-                question, success_criteria=success_criteria, files=files,
-                independent_ideas=True, feedback_requirement="advisory",
-            ), ensure_ascii=False)
+            return json.dumps(
+                scientific_workflow.service.request_help(
+                    question,
+                    success_criteria=success_criteria,
+                    files=files,
+                    independent_ideas=True,
+                    feedback_requirement="advisory",
+                ),
+                ensure_ascii=False,
+            )
 
         tools.append(independent_scientific_ideas)
     research_dir = root.resolve()
@@ -811,17 +821,25 @@ def agent_tools(
                     raise ValueError("Provide experiment and metrics for this measurement")
                 return json.dumps(lab.measure(inputs["experiment"], inputs["metrics"]))
             if action == "schema" and inputs == {"action": "measure"}:
-                return json.dumps({
-                    "type": "object", "additionalProperties": False,
-                    "required": ["experiment", "metrics"],
-                    "properties": {
-                        "experiment": {"type": "string", "pattern": "^exp_[a-z0-9_-]+$"},
-                        "metrics": {"type": "object", "additionalProperties": {
-                            "type": "array", "items": {"type": "string"},
-                            "minItems": 2, "maxItems": 2,
-                        }},
-                    },
-                })
+                return json.dumps(
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["experiment", "metrics"],
+                        "properties": {
+                            "experiment": {"type": "string", "pattern": "^exp_[a-z0-9_-]+$"},
+                            "metrics": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "array",
+                                    "items": {"type": "string"},
+                                    "minItems": 2,
+                                    "maxItems": 2,
+                                },
+                            },
+                        },
+                    }
+                )
             if action == "schema" and inputs == {"action": "prepare"}:
                 from .scientific_contracts import PrepareDecision
 
@@ -830,12 +848,17 @@ def agent_tools(
                 if scientific_workflow is None:
                     raise ValueError("Structured scientific planning requires an active Harness")
                 prepared = scientific_workflow.before_action(action, inputs)
-                return json.dumps(dict(
-                    selection_pending=True, portfolio=prepared,
-                    next=(
-                        "Choose an existing eligible direction and call select; then run its plan."
+                return json.dumps(
+                    dict(
+                        selection_pending=True,
+                        portfolio=prepared,
+                        next=(
+                            'Choose an existing eligible direction and call select; then '
+                            'run its plan.'
+                        ),
                     ),
-                ), ensure_ascii=False)
+                    ensure_ascii=False,
+                )
             if action == "schema" and set(inputs) == {"action"}:
                 schema = lab.explore("schema")["actions"]
                 if inputs["action"] not in schema:
@@ -848,7 +871,7 @@ def agent_tools(
 
         @tool
         def run_direction_probe(
-            direction: str,
+            direction: str | None,
             source: str,
             args: list[str],
             outputs: list[str],
@@ -859,11 +882,12 @@ def agent_tools(
             stage: str = "evidence",
             method: str | None = None,
             storage_forecast: dict | None = None,
+            title: str | None = None,
         ) -> str:
-            """Run an existing study program under the active direction. Returns a native receipt.
+            """Run a study program directly or under a selected direction; retain its receipt.
 
             Args:
-                direction: The selected direction ID from the tree.
+                direction: Selected direction ID, or null for a standalone experiment.
                 source: Study-relative program file name.
                 args: Program arguments, as strings.
                 outputs: Result files that the program will write.
@@ -877,32 +901,43 @@ def agent_tools(
                     and archive_bytes.
                 measurements: Additional named measurements, mapped to [output, JSON field].
                     Metrics registered on the direction are included automatically.
+                title: Short scientific action and target for the exploration tree, in the
+                    question's language; avoid filenames, IDs and claimed results.
             """
-            tree = lab.explore("tree")
-            if tree["active"] != direction or not tree["plan"]:
-                raise ValueError("Select this direction before running its test")
-            node = next(node for node in tree["nodes"] if node["id"] == direction)
-            claim = node["claim_id"]
+            plan, claim = None, None
+            if direction is not None:
+                tree = lab.explore("tree")
+                if tree["active"] != direction or not tree["plan"]:
+                    raise ValueError("Select this direction before running its test")
+                node = next(node for node in tree["nodes"] if node["id"] == direction)
+                plan, claim = tree["plan"], node["claim_id"]
             result = lab.run(
                 source,
                 args=args,
                 inputs=inputs or [],
                 outputs=outputs,
                 timeout=timeout,
-                plan=tree["plan"],
+                plan=plan,
                 commitment=claim if claim != "root" else None,
                 measurements=measurements,
                 capability=capability,
                 stage=stage,
                 method=method,
                 storage_forecast=storage_forecast,
+                title=title,
             )
             return json.dumps(result, ensure_ascii=False)
 
         @tool
         def analyze_research_data(
-            source: str, inputs: list[str], outputs: list[str], measurements: dict,
-            direction: str | None = None, args: list[str] | None = None, timeout: float = 120,
+            source: str,
+            inputs: list[str],
+            outputs: list[str],
+            measurements: dict,
+            direction: str | None = None,
+            args: list[str] | None = None,
+            timeout: float = 120,
+            title: str | None = None,
         ) -> str:
             """Execute Python postprocessing and retain its values for the tree and report.
 
@@ -914,6 +949,7 @@ def agent_tools(
                 direction: Selected direction ID, or omit for preliminary standalone analysis.
                 args: Command-line arguments.
                 timeout: Wall seconds allowed for execution.
+                title: Short description of the analysis action and target for the tree.
             """
             plan = None
             if direction is not None:
@@ -922,14 +958,106 @@ def agent_tools(
                     raise ValueError("Select this direction before attaching its diagnostic")
                 plan = tree["plan"]
             result = lab.analyze(
-                source, args=args or [], inputs=inputs, outputs=outputs, measurements=measurements,
-                plan=plan, timeout=timeout,
+                source,
+                args=args or [],
+                inputs=inputs,
+                outputs=outputs,
+                measurements=measurements,
+                plan=plan,
+                timeout=timeout,
+                title=title,
             )
             return json.dumps(result, ensure_ascii=False)
 
+        @tool
+        def read_research_data(
+            experiment: str,
+            output: str,
+            selector: str = "",
+            offset: int = 0,
+            max_bytes: int = 16384,
+            format: str = "",
+            encoding: str = "",
+            dtype: str = "",
+            shape: list[int] | None = None,
+            member: str = "",
+        ) -> str:
+            """Read hash-bound scientific data without repackaging it into a result JSON.
+
+            Args:
+                experiment: Recorded experiment ID.
+                output: Declared output filename, with any suffix.
+                selector: Dotted keys, quoted keys, JSON Pointer, array index, or empty for root.
+                offset: Byte offset into the selected decoded representation.
+                max_bytes: Delivery page size; use next_offset for continuation.
+                format: Optional text/json/jsonl/csv/tsv/whitespace/yaml/raw override.
+                encoding: Optional text encoding; UTF-8/BOM and GB18030 are detected.
+                dtype: Explicit NumPy dtype for raw binary arrays.
+                shape: Optional dimensions for raw binary arrays.
+                member: Optional ZIP archive member name; GZIP is decoded automatically.
+            """
+            return json.dumps(
+                lab.read_data(
+                    experiment,
+                    output,
+                    selector,
+                    offset=offset,
+                    max_bytes=max_bytes,
+                    format=format or None,
+                    encoding=encoding or None,
+                    dtype=dtype or None,
+                    shape=shape,
+                    member=member or None,
+                ),
+                ensure_ascii=False,
+            )
+
         tools.extend(
-            (propose_research_direction, research_direction, run_direction_probe, analyze_research_data)
+            (
+                propose_research_direction,
+                research_direction,
+                run_direction_probe,
+                analyze_research_data,
+                read_research_data,
+            )
         )
+
+    if (
+        project is None
+        and workspace is None
+        and root.name == "research"
+        and (root.parent / "research.json").is_file()
+    ):
+        from .research_service import Lab
+
+        diagram_lab = Lab(root.parent)
+
+        @tool
+        def record_exploration_map(
+            nodes: list[dict] | None = None,
+            mode: str | None = None,
+            claim: str = "root",
+            rationale: str | None = None,
+        ) -> str:
+            """Read or organize a claim's exploration map without scheduling experiments.
+
+            Args:
+                nodes: Research steps with id, parent, title, kind (step/subproblem),
+                    experiments (recorded IDs) and optional summary. Omit to read the current map.
+                mode: brief for a few research steps, macro for a tree with subproblem parents.
+                    In auto mode decide from the task; respect the operator's explicit choice.
+                claim: root for the original question, or the target commitment ID.
+                rationale: Why this structure fits the scientific work.
+            """
+            return json.dumps(
+                diagram_lab.exploration_map(nodes, mode=mode, claim=claim, rationale=rationale),
+                ensure_ascii=False,
+            )
+
+        from .research_diagrams import DiagramNode
+
+        record_exploration_map.inputs["nodes"]["items"] = DiagramNode.model_json_schema()
+        tools.append(record_exploration_map)
     if project is not None and workspace is not None:
 
         @tool
@@ -1477,11 +1605,16 @@ def run_agent(
     deadline = time.time() + wall_seconds if wall_seconds is not None else float("inf")
     exploring = not judge and _exploring_worker(root, project, workspace)
     study_worker = not judge and session_dir is not None and project is None and workspace is None
-    native_tools = study_worker or exploring or (judge and review_root is not None) or (
-        not judge
-        and (
-            "deepseek" in (model or config["model"]).lower()
-            or urlparse(config["base_url"]).hostname == "api.deepseek.com"
+    native_tools = (
+        study_worker
+        or exploring
+        or (judge and review_root is not None)
+        or (
+            not judge
+            and (
+                "deepseek" in (model or config["model"]).lower()
+                or urlparse(config["base_url"]).hostname == "api.deepseek.com"
+            )
         )
     )
     llm = model_for(
@@ -1500,7 +1633,9 @@ def run_agent(
             if review_root is None or required_reading_sha256 is None:
                 raise ValueError("Full reading requires a recorded manifest and review root")
             reading_gate = ReadingGate(
-                review_root, Path(required_reading_manifest).parent, required_reading_sha256,
+                review_root,
+                Path(required_reading_manifest).parent,
+                required_reading_sha256,
             )
         if review_root is not None:
             from smolagents import tool
@@ -1509,15 +1644,30 @@ def run_agent(
 
             @tool
             def read_review_asset(
-                sha256: str, json_path: str = "", offset: int = 0, max_bytes: int = 16384
+                sha256: str,
+                json_path: str = "",
+                offset: int = 0,
+                max_bytes: int = 16384,
+                format: str = "",
+                encoding: str = "",
+                dtype: str = "",
+                shape: list[int] | None = None,
+                page: int = 0,
+                member: str = "",
             ) -> str:
                 """Read a complete recorded review object through verified byte pages.
 
                 Args:
                     sha256: SHA256 from the supplied source or packet reference.
-                    json_path: Optional object.keys or array[0] selection in a JSON object.
+                    json_path: Optional literal data selector, including Unicode or ["a.b"].
                     offset: Byte offset into the complete file or selected JSON encoding.
                     max_bytes: Page size from 1 to 65536; next_offset reaches further pages.
+                    format: Optional text/json/csv/tsv/yaml/raw, or pdf_image for a rendered page.
+                    encoding: Optional text encoding override.
+                    dtype: Explicit dtype for raw binary arrays.
+                    shape: Optional dimensions for raw binary arrays.
+                    page: Zero-based PDF page index with pdf_image.
+                    member: Optional ZIP archive member name; GZIP is decoded automatically.
                 """
                 return json.dumps(
                     read_asset(
@@ -1526,11 +1676,18 @@ def run_agent(
                         json_path=json_path or None,
                         offset=offset,
                         max_bytes=max_bytes,
+                        format=format or None,
+                        encoding=encoding or None,
+                        dtype=dtype or None,
+                        shape=shape,
+                        page=page,
+                        member=member or None,
                     )
                 )
 
             review_tools = [read_review_asset]
             if reading_gate is not None:
+
                 @tool
                 def read_required_material(max_bytes: int = 32768) -> str:
                     """Read the next mandatory source page or original image, in inventory order.
@@ -1579,14 +1736,19 @@ def run_agent(
                     return json.dumps(reading_gate.notes(records))
 
                 review_tools += [
-                    read_required_material, review_reading_status, review_material_note,
-                    read_required_material_batch, review_material_notes,
+                    read_required_material,
+                    review_reading_status,
+                    review_material_note,
+                    read_required_material_batch,
+                    review_material_notes,
                 ]
         review_tool_functions = {item.name: item for item in review_tools}
         from .review_sessions import ReviewSession
 
         review_session = ReviewSession(
-            review_root, turn_dir, config | {"model": model or config["model"]},
+            review_root,
+            turn_dir,
+            config | {"model": model or config["model"]},
         )
         reading_config = config | {"model": model or config["model"]}
 
@@ -1599,16 +1761,19 @@ def run_agent(
             {
                 "role": "user",
                 "content": prompt
-                + ("\nFor a large mandatory inventory, use read_required_material_batch "
-                   "with max_bytes=524288 and max_sources=64 to receive multiple sources or "
-                   "consecutive pages per request; its combined budget spans multiple verified "
-                   "65536-byte pages. Reduce the combined budget if provider context recovery "
-                   "requires it, rather than limiting every request to one legacy page. "
-                   "After complete "
-                   "delivery use review_material_notes with a separate finding and relevance for "
-                   "each source. Batch reads and notes preserve all full-reading gates; partial "
-                   "sources still need their remaining bytes. Images must be delivered visually."
-                   if reading_gate is not None else "")
+                + (
+                    "\nFor a large mandatory inventory, use read_required_material_batch "
+                    "with max_bytes=524288 and max_sources=64 to receive multiple sources or "
+                    "consecutive pages per request; its combined budget spans multiple verified "
+                    "65536-byte pages. Reduce the combined budget if provider context recovery "
+                    "requires it, rather than limiting every request to one legacy page. "
+                    "After complete "
+                    "delivery use review_material_notes with a separate finding and relevance for "
+                    "each source. Batch reads and notes preserve all full-reading gates; partial "
+                    "sources still need their remaining bytes. Images must be delivered visually."
+                    if reading_gate is not None
+                    else ""
+                )
                 + "\nReturn the requested verdict JSON concisely; omit any preamble.",
             }
         ]
@@ -1618,14 +1783,23 @@ def run_agent(
 
             streaming = use_streaming(reading_gate)
             if streaming:
-                memory = FullReader(reading_gate,llm,reading_config,deadline,emit).run()
-                messages.append(dict(role="user",content=(
-                    "MANDATORY FULL READING IS COMPLETE. The independent reader has delivered "
-                    "and interpreted every frozen source with hash and byte-coverage checks. "
-                    "Use its bounded memory below, inspect exact sources as needed, and now return "
-                    "the requested global assessment. Do not repeat the completed full reading.\n"
-                    +json.dumps(memory,ensure_ascii=False)
-                )))
+                memory = FullReader(reading_gate, llm, reading_config, deadline, emit).run()
+                messages.append(
+                    dict(
+                        role="user",
+                        content=(
+                            'MANDATORY FULL READING IS COMPLETE. The independent reader '
+                            'has delivered '
+                            'and interpreted every frozen source with hash and '
+                            'byte-coverage checks. '
+                            'Use its bounded memory below, inspect exact sources as '
+                            'needed, and now return '
+                            'the requested global assessment. Do not repeat the completed '
+                            'full reading.\n'
+                            + json.dumps(memory, ensure_ascii=False)
+                        ),
+                    )
+                )
         if review_session.messages and not streaming:
             # The frozen packet and provider route match. Refresh only the current
             # instructions/time allowance and retain the independent reader's work.
@@ -1711,27 +1885,44 @@ def run_agent(
                         result = review_tool_functions[call.function.name](**arguments)
                         emit("review_read", tool=call.function.name, arguments=arguments)
                         page = json.loads(result)
-                        if reading_gate is not None and page.get("view") == "image":
+                        if page.get("view") == "image":
                             import base64
                             import io
 
                             from PIL import Image
 
-                            entry = reading_gate.entries[page["sha256"]]
-                            source = Path(review_root) / entry["reference"]["path"]
-                            if hashlib.sha256(source.read_bytes()).hexdigest() != page["sha256"]:
+                            reference = page.get("image_reference") or dict(
+                                path="review_objects/" + page["sha256"], sha256=page["sha256"]
+                            )
+                            source = Path(review_root) / reference["path"]
+                            actual = hashlib.sha256(source.read_bytes()).hexdigest()
+                            if actual != reference["sha256"]:
                                 raise ValueError("Frozen review image identity changed")
                             with Image.open(source) as picture:
                                 buffer = io.BytesIO()
                                 picture.convert("RGB").save(buffer, format="PNG")
-                            url = "data:image/png;base64," + base64.b64encode(
-                                buffer.getvalue()
-                            ).decode()
-                            image_messages.append(dict(role="user", content=[
-                                dict(type="text", text="Required original image " + page["sha256"]),
-                                dict(type="image_url", image_url=dict(url=url)),
-                            ]))
-                            pending_images.append(page["sha256"])
+                            url = (
+                                "data:image/png;base64,"
+                                + base64.b64encode(buffer.getvalue()).decode()
+                            )
+                            image_messages.append(
+                                dict(
+                                    role="user",
+                                    content=[
+                                        dict(
+                                            type="text",
+                                            text="Review source image " + page["sha256"],
+                                        ),
+                                        dict(type="image_url", image_url=dict(url=url)),
+                                    ],
+                                )
+                            )
+                            if (
+                                reading_gate is not None
+                                and page["sha256"] in reading_gate.entries
+                                and reading_gate.entries[page["sha256"]]["mode"] == "image"
+                            ):
+                                pending_images.append(page["sha256"])
                     except (ValueError, TypeError, KeyError, OSError) as error:
                         result = json.dumps(dict(error=str(error)))
                     messages.append(dict(role="tool", tool_call_id=call.id, content=result))
@@ -1745,18 +1936,66 @@ def run_agent(
             if response.content and response.content.strip() and finish != "length":
                 if reading_gate is not None and not reading_gate.status()["complete"]:
                     emit("review_reading_incomplete", **reading_gate.status())
-                    messages.extend([
-                        dict(role="assistant", content=response.content),
-                        dict(role="user", content=(
-                            "No decision is accepted before ALL materials have been read and "
-                            "interpreted. Continue with read_required_material and "
-                            "review_material_note. Current coverage: "
-                            + json.dumps(reading_gate.status())
-                        )),
-                    ])
+                    messages.extend(
+                        [
+                            dict(role="assistant", content=response.content),
+                            dict(
+                                role="user",
+                                content=(
+                                    'No decision is accepted before ALL materials have '
+                                    'been read and '
+                                    "interpreted. Continue with read_required_material and "
+                                    "review_material_note. Current coverage: "
+                                    + json.dumps(reading_gate.status())
+                                ),
+                            ),
+                        ]
+                    )
                     save_review_context(messages)
                     if reading_gate.status()["blocked_count"]:
                         reading_gate.require_complete()
+                    continue
+                from .agent_supervisor import parse_judge_text
+
+                try:
+                    verdict = parse_judge_text(response.content)
+                    if prompt.startswith(
+                        "You are the fixed independent GLOBAL GOAL REVIEWER of this campaign."
+                    ):
+                        from .global_goal_review import GlobalObservation, GlobalVerdict
+
+                        report_only = "\nOPERATOR OVERRIDE FOR THIS RUN: REPORT ONLY." in prompt
+                        verdict_model = GlobalObservation if report_only else GlobalVerdict
+                        verdict_model.model_validate(verdict)
+                except ValueError as error:
+                    emit("review_format_error", attempt=attempt + 1, error=str(error))
+                    attempt += 1
+                    if attempt >= 2:
+                        raise ValueError(
+                            "Independent reviewer returned invalid JSON after two bounded attempts"
+                        ) from error
+                    messages.extend(
+                        [
+                            dict(role="assistant", content=response.content),
+                            dict(
+                                role="user",
+                                content=(
+                                    "FORMAT RECOVERY: The host could not validate your verdict: "
+                                    + str(error)[:1500]
+                                    + "\n"
+                                    "Return exactly one complete verdict JSON object. "
+                                    'Omit progress/status objects, preambles and trailing '
+                                    'text. Preserve '
+                                    'the scientific findings and evidence above; choose a '
+                                    'consistent '
+                                    'decision and supply every field required by the '
+                                    'requested schema. '
+                                    "Do not invent evidence or weaken the scientific criteria."
+                                ),
+                            ),
+                        ]
+                    )
+                    save_review_context(messages)
                     continue
                 return response.content
             attempt += 1
@@ -1777,7 +2016,9 @@ def run_agent(
     if study_worker or exploring:
         from .scientific_workflow import ScientificWorkflow
 
-        workflow = ScientificWorkflow.native(root, config, model, deadline, emit, study_turn=study_turn)
+        workflow = ScientificWorkflow.native(
+            root, config, model, deadline, emit, study_turn=study_turn
+        )
         llm.scientific_workflow = workflow
         if workflow is not None:
             workflow.task = prompt
@@ -1817,8 +2058,15 @@ def run_agent(
             )
 
     available_tools = agent_tools(
-        root, deadline, project, workspace, turn_dir=turn_dir, swarm_dir=swarm_dir,
-        swarm_member=swarm_member, swarm_role=swarm_role, scientific_workflow=workflow,
+        root,
+        deadline,
+        project,
+        workspace,
+        turn_dir=turn_dir,
+        swarm_dir=swarm_dir,
+        swarm_member=swarm_member,
+        swarm_role=swarm_role,
+        scientific_workflow=workflow,
     )
     if getattr(llm, "local_advisor", None) and llm.local_advisor.mode == "active":
         from .local_advisor import review_tool
@@ -1833,13 +2081,28 @@ def run_agent(
 
             Args:
                 action: schema, inputs, contribution, conditions, state, settle,
-                    strategy, or sources.
+                    strategy, sources, modules, oed, or use_memory.
                 inputs: Fields from schema. Knowledge cites actual completed experiments.
             """
             if action == "schema":
                 from .scientific_contracts import schema
 
                 return json.dumps(schema())
+            if action == "modules":
+                from .scientific_state import module_status
+
+                return json.dumps(module_status(workflow.service), ensure_ascii=False)
+            if action == "oed":
+                if inputs.get("action") == "schema":
+                    return json.dumps(workflow.service.taste("extension_schema", {"module": "oed"}))
+                return json.dumps(
+                    workflow._extension("oed", inputs["action"], inputs["inputs"]),
+                    ensure_ascii=False,
+                )
+            if action == "use_memory":
+                return json.dumps(
+                    workflow._extension("value_feedback", "use", inputs), ensure_ascii=False
+                )
             if action == "settle":
                 workflow.settle()
                 return json.dumps(workflow._state())
@@ -1930,7 +2193,8 @@ def run_agent(
         steps = list(agent.memory.steps)
         # smolagents invokes callbacks before appending the completed ActionStep.
         if (
-            pending_step is not None and hasattr(pending_step, "tool_calls")
+            pending_step is not None
+            and hasattr(pending_step, "tool_calls")
             and not any(step is pending_step for step in steps)
         ):
             steps.append(pending_step)
@@ -1956,33 +2220,45 @@ def run_agent(
                 else llm.reasoning_records
             ),
             reasoning_messages=(
-                previous_reasoning_messages if preserve_previous
-                else {} if session_dir is not None else llm.reasoning_messages
+                previous_reasoning_messages
+                if preserve_previous
+                else {}
+                if session_dir is not None
+                else llm.reasoning_messages
             ),
             checkpoint={
                 "saved_at": time.time(),
                 "completed_tool_calls": sum(
                     len(getattr(step, "tool_calls", None) or [])
-                    for step in steps if getattr(step, "observations", None)
+                    for step in steps
+                    if getattr(step, "observations", None)
                 ),
             },
         )
 
     with contextlib.redirect_stdout(sys.stderr):
         # Tool/step events use the original stream while library chatter stays out of JSONL.
+        agent_started = False
         try:
+            if workflow is not None and hasattr(workflow, "resume_pending"):
+                workflow.resume_pending()
+            agent_started = True
             result = agent.run(prompt)
         except ProviderRequestFailure as error:
             transport_failed = True
             raise error.cause from None
         finally:
-            checkpoint_session()
+            if agent_started:
+                checkpoint_session()
+            if workflow is not None and hasattr(workflow, "queue_settlements"):
+                workflow.queue_settlements()
             if workflow is not None and not transport_failed and time.time() < deadline:
                 try:
                     workflow.settle()
                 except (ValueError, OSError, TimeoutError) as error:
                     workflow.service.taste_error("automatic_scientific_memory", error)
-            checkpoint_session()
+            if agent_started:
+                checkpoint_session()
         if result.state != "success":
             return (
                 "This turn reached its action limit. Work so far is saved; "
@@ -2243,6 +2519,7 @@ def main(argv=None):
         workspace = Workspace(args.workspace)
     turn_dir = args.turn_dir or (args.prompt_file.parent if workspace and args.project else None)
     clean_completion = False
+    previous_signals = {}
     try:
 
         def expired(signum, *_):
@@ -2261,11 +2538,10 @@ def main(argv=None):
         def on_steer_interrupt(*_):
             STEER_INTERRUPT.set()
 
-        signal.signal(signal.SIGALRM, expired)
-        signal.signal(signal.SIGTERM, expired)
-        signal.signal(signal.SIGINT, expired)
+        for signum in (signal.SIGALRM, signal.SIGTERM, signal.SIGINT):
+            previous_signals[signum] = signal.signal(signum, expired)
         if hasattr(signal, "SIGUSR1"):
-            signal.signal(signal.SIGUSR1, on_steer_interrupt)
+            previous_signals[signal.SIGUSR1] = signal.signal(signal.SIGUSR1, on_steer_interrupt)
         if args.wall_seconds is not None:
             signal.alarm(max(1, int(args.wall_seconds)))
         if config.get("backend", "builtin") != "builtin":
@@ -2320,6 +2596,8 @@ def main(argv=None):
         return 124
     finally:
         signal.alarm(0)
+        for signum, handler in previous_signals.items():
+            signal.signal(signum, handler)
         for pid in ACTIVE_COMMANDS.copy():
             with contextlib.suppress(ProcessLookupError):
                 os.killpg(pid, signal.SIGKILL)

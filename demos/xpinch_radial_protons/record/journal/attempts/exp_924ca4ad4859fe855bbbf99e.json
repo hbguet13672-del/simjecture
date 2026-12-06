@@ -1,0 +1,45 @@
+{
+  "id": "exp_924ca4ad4859fe855bbbf99e",
+  "created_at": 1796464353.3265617,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "finite_return.py",
+  "inputs": {
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_direction.json": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797",
+    "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "analytic"
+  ],
+  "implementation": "acd076abac2b19e910a14d24671f14693b6044ab242ea526467d0430423221bd",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_efc8b1f3e65c485c6fe54b20",
+  "measured_wall_seconds": 0.5074286419549026,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "column_reachability.json": {
+      "sha256": "643fc22fa600cca555670c2340c64c467a8a31188f1b6981df0e8669fd9f795d",
+      "reported_values": {
+        "wall_seconds": 0.004005505004897714
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "b9b273eb3b0e705abb7226482b62a948e5247478b14c08ac63b586d9d1425479"
+}

@@ -114,7 +114,7 @@ def test_defaults_legacy_resume_and_direct_cli_options(tmp_path, monkeypatch):
         "max_experiment_bytes": 4 * 1024**3,
         "max_total_bytes": 8 * 1024**3,
     }
-    assert "finalization_policy" not in s.manifest
+    assert s.manifest["finalization_policy"]["reserve_seconds"] == 60
     launch_path = s.root / "study-launch.json"
     launch = json.loads(launch_path.read_text())
     for key in ("max_experiment_bytes", "max_total_bytes", "report_reserve_seconds"):

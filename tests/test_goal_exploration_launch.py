@@ -10,13 +10,15 @@ from conjecture_solver.study_launch import materialize_native, resume_native
 from tests.test_artifact_policy_launch import request
 
 
-def test_new_enhanced_exploration_is_the_goal_constrained_improvement_by_default(
+def test_explicit_reviewed_exploration_retains_the_goal_constrained_planning_contract(
     tmp_path, monkeypatch
 ):
     monkeypatch.setattr(
         "conjecture_solver.execution.require_execution_backend", lambda _: {"available": True}
     )
-    plan = materialize_native(request(tmp_path, completion_policy="explore"))
+    plan = materialize_native(request(
+        tmp_path, completion_policy="explore", workflow_policy="reviewed"
+    ))
     service = ResearchService(plan.output_directory)
     assert service.manifest["free_exploration"]["hypothesis_scope"]
     assert service.manifest["free_exploration"]["goal_execution_policy"] == "linked"
@@ -29,7 +31,9 @@ def test_new_enhanced_exploration_is_the_goal_constrained_improvement_by_default
     path = plan.argv[plan.argv.index("--free-exploration-config") + 1]
     assert json.loads(Path(path).read_text()) == service.manifest["free_exploration"]
     assert resume_native(service.root).request.free_exploration == plan.request.free_exploration
-    inherited = materialize_native(request(tmp_path, completion_policy="explore"), resume=True)
+    inherited = materialize_native(
+        request(tmp_path, completion_policy="explore", workflow_policy="reviewed"), resume=True
+    )
     assert inherited.request.free_exploration == plan.request.free_exploration
     parser = argparse.ArgumentParser()
     configure_parser(parser)
@@ -67,7 +71,10 @@ def test_goal_exploration_cannot_disable_independent_scientific_director(tmp_pat
         "conjecture_solver.execution.require_execution_backend", lambda _: {"available": True}
     )
     with pytest.raises(ValueError, match="independent Director"):
-        materialize_native(request(tmp_path, completion_policy="explore", director_enabled=False))
+        materialize_native(request(
+            tmp_path, completion_policy="explore", director_enabled=False,
+            workflow_policy="reviewed",
+        ))
 
 
 def test_explicit_legacy_goal_policy_is_preserved_for_new_launch_and_resume(tmp_path, monkeypatch):

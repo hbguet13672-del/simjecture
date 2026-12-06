@@ -1,0 +1,11 @@
+{
+  "source": "Publisher PDF and Crossref metadata",
+  "doi": "10.1103/qdgp-tydj",
+  "url": "https://doi.org/10.1103/qdgp-tydj",
+  "files": {
+    "klir2026.pdf": "3ca7c274e13425770cb066b2786cc24f19fa60f1ad6007f9aed95e8d75337f0a",
+    "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "paper-metadata.json": "6b423ad60d6949134ab384780d7578cdfed91b8e6f8e13dd79350beba99374bd"
+  },
+  "text_note": "Plain text extracted from the supplied publisher PDF. Refer to the PDF for equations and figures."
+}

@@ -1,0 +1,8 @@
+recover_figshare_api.py
+PIL True
+numpy True
+matplotlib True
+pandas True
+xlrd False
+remaining at snapshot 7203.514318227768
+budget {'supported': True, 'operating_limits': {'worker_action_limit': None, 'worker_checkpoint_seconds': None, 'review_seconds': None, 'helper_workers': None}, 'can_extend': True, 'deadline': 1796486361.0605636, 'compute_deadline': 1796485461.0605636, 'remaining_seconds': 7203.396193742752, 'total_seconds': 39323.5188639164, 'original_deadline': 1796475837.5416996, 'revision': 1, 'extensions': [{'id': 'extension_bf50fcda650a4e69a1371952d848fd07', 'operation': 'reopen_in_place', 'request_key': 'exclude-quota-outage-20261205-v1', 'created_at': 1796476408.0585861, 'actor': 'operator:user-explicit-interruption-compensation', 'reason': '用户要求恢复原8小时单轨研究并扣除额度中断。按事件和进程身份核对的额度中断9437.463279秒，加原预算未使用515.538699秒，恢复剩余有效预算9953.001977秒；保留900秒报告余量。', 'additional_seconds': 9953.001977443695, 'previous_deadline': 1796475837.5416996, 'new_deadline': 1796486361.0605636, 'request_id': None, 'previous_status': 'completed', 'archive': {'research.json': {'path': 'operator_resumptions/extension_bf50fcda650a4e69a13719

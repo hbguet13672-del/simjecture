@@ -1,0 +1,84 @@
+{
+  "id": "exp_8ba5065bcd75e21c1de97901",
+  "status": "queued",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796459538.344187,
+  "timeout": 15759.197511911392,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "crosscheck_initial_definitions.py",
+    "args": [],
+    "inputs": {
+      "crosscheck_initial_definitions.py": "16d9f177a93253170d2387c35e0f3ae433567144e5e361981a27274d2f439598",
+      "definition_inputs/initial_energy_audit_v2.json": "4f85c5a34c4ba8980e1b1381331f8cb6bb18a3fd070e72560e920cc6e0abf281",
+      "definition_crosscheck_plan.json": "062e9116980d86ab533d7d8a8d8ab4d275fc99181aea3b1e996667cfe603d7ee",
+      "definition_inputs/4ps/particle_energy.txt": "c97bd666c0a6b4a684a67ad32a75bd9eef1cb767bf6096b1dc3012a354eff02d",
+      "definition_inputs/4ps/result.json": "397e8507028a4121af547379a75846d884c2ac363304bf35813f865c7841ba38",
+      "definition_inputs/4ps/solver_driver.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "definition_inputs/4ps/ledger.json": "809b7c928a7112e77174abd6f7694d512efa18e19c230919367c1ba820e7ac7a",
+      "definition_inputs/4ps/used_inputs": "9e663ec4d12c2134fe89840f7a91ba2cf96f1d841628daee5e83e78223e9ce3a",
+      "definition_inputs/4ps/initial_particles.h5": "061de6b3617fc8e8235e570d300c315f5af283084e9d8f2a63b4b61d9850c520",
+      "transport_audit_inputs/baseline/initial_particles.h5": "493cc611a311c5cbac0ffa5dd9a98f349c6ea9a221c61b86e60f0b3ba8d1f150",
+      "transport_audit_inputs/baseline/diagnostic_repair_summary.json": "2dbff98c8b69a088299a47930fdb3e85705019d06c2a6ae4ba0cc454f50a698a",
+      "transport_audit_inputs/baseline/reduced/particle_energy.txt": "616ceed33e865f3407be7d53c8b1b0c6cc271aeced0806f08bfc1d96a24b6755",
+      "transport_audit_inputs/radial/initial_particles.h5": "8f513150ab6543b0337630d5816a5a471930bce2454be0f87a59448df2a5bf9d",
+      "transport_audit_inputs/radial/diagnostic_repair_summary.json": "d4be90477c3c84a7248bc24bcd1497c0fc783fd67ee68f0e5f1b677b476db26c",
+      "transport_audit_inputs/radial/reduced/particle_energy.txt": "8f5cbd422ed96ac894eee549b98d9d0f40ff685ff273eba5967acc976beb60ed",
+      "transport_audit_inputs/axial/initial_particles.h5": "f5d0cbfe63931f3198fd73f3c8e8fe2181d2cfd7ea1f122f12044bb5c5317044",
+      "transport_audit_inputs/axial/diagnostic_repair_summary.json": "f6526f12954a161abd329cc5db768fc2a3f879a35d2636cbe3378433c4935de7",
+      "transport_audit_inputs/axial/reduced/particle_energy.txt": "8927d8c26b540d61c014d785ff36883235a428c067303845b7c3003c622bd0ea"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "initial_definition_crosscheck.json",
+    "INITIAL_DEFINITION_CHECK.md"
+  ],
+  "commitment": null,
+  "key": "definitions-c3415863-crosscheck-bound-active-plan",
+  "measurements": {
+    "definition_checks_pass": [
+      "initial_definition_crosscheck.json",
+      "all_definition_checks_pass"
+    ],
+    "max_species_t0_difference_j": [
+      "initial_definition_crosscheck.json",
+      "max_species_t0_difference_j"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": "exp_39f094ed60ba585efc0646ce",
+  "purpose": "diagnostic",
+  "plan": "note_79c48af8dd530b00c78a020d",
+  "research_direction": "preserved_initial_energy_audit",
+  "pid": 635849,
+  "worker_identity": {
+    "pid": 635849,
+    "starttime": "36001133",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_8ba5065bcd75e21c1de97901"
+    ],
+    "launched_at": "2026-12-05T08:32:18.347792+00:00",
+    "run_directory": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "report_db2bb4bbbaa636a465ccbfe5",
+  "status": "queued",
+  "created_at": 1796475135.7787983,
+  "reason": "提交预算截止的稳定完整快照，已纳入finite_return_witness新增32条代表、18条件计数及独立数值控制，保留PIC门控失败与原root needs_revision/unresolved。按三个互补证据部分组织，保留探索/独立审查区分、实际回执及既有图，并明确新增PNG后处理准入拒绝。请独立评估有界结论、原命题未决状态及实验局域场/回流缺口；不请求证据晋级或目标完成。",
+  "target": null,
+  "report": "report_reviews/db2bb4bbbaa636a465ccbfe5cb5d26fa039d345d3c5434bc9770663b0616ffc3/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/db2bb4bbbaa636a465ccbfe5cb5d26fa039d345d3c5434bc9770663b0616ffc3/packet.json",
+  "report_sha256": "d22430a563a99051963b05b8a12f52887355c9bacfe3b78cdd9225c539721596",
+  "packet_sha256": "a0ba3405d14a2322db64e70867f68c8205313deeac88782ed35dd74a66b3d7f3",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true
+}

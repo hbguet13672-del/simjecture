@@ -1,0 +1,32 @@
+{
+  "id": "note_ff2c78d0ec4a692071e094d3",
+  "created_at": 1796449726.3962939,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_59d1cdc5dba2d6f12f0fc139"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "parallel_mev_radial": [
+      "axial_summary.json",
+      "parallel_mev_radial"
+    ],
+    "reverse_mev_radial": [
+      "axial_summary.json",
+      "reverse_mev_radial"
+    ],
+    "work_error": [
+      "axial_summary.json",
+      "work_error"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_59d1cdc5dba2d6f12f0fc139": "a4c215acd0711cd302167eb35fac64b4de8a367d21cedd289f1bd1ae74a2c0b9"
+  }
+}

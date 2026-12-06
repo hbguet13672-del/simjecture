@@ -1,0 +1,3 @@
+method (**kw)
+note (statement, **kw)
+wait (reason, **kw)

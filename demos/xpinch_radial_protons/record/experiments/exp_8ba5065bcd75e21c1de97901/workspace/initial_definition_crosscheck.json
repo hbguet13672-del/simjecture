@@ -1,0 +1,518 @@
+{
+  "advice_ref": "c3415863368349cfbcc8ea0b6d96100b",
+  "plan": "note_9f67e31bb0518f4aa9ba9c66",
+  "parent_experiment": "exp_39f094ed60ba585efc0646ce",
+  "stage": "exploration",
+  "cases": {
+    "baseline": {
+      "snapshot_time_s": 0.0,
+      "reduced_first_step": 0,
+      "reduced_first_time_s": 0.0,
+      "reduced_second_time_s": 2e-15,
+      "actual_last_step": 6000,
+      "actual_last_time_ps": 11.999999999999101,
+      "species": {
+        "electrons": {
+          "mass_kg": 9.1093837139e-31,
+          "expected_mass_kg": 9.1093837139e-31,
+          "charge_c": -1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 176713796952119.25,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.046774768790563734,
+          "reduced_t0_species_kinetic_j": 0.0467747687905637,
+          "snapshot_minus_reduced_t0_j": 3.469446951953614e-17,
+          "snapshot_minus_user_history_t0_j": -6.938893903907228e-18,
+          "checks_pass": true
+        },
+        "hydrogen": {
+          "mass_kg": 1.67262192595e-27,
+          "expected_mass_kg": 1.67262192595e-27,
+          "charge_c": 1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 44178449238029.81,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.00010661768740724358,
+          "reduced_t0_species_kinetic_j": 0.000106617687407244,
+          "snapshot_minus_reduced_t0_j": -4.2012834183813297e-19,
+          "snapshot_minus_user_history_t0_j": 2.710505431213761e-20,
+          "checks_pass": true
+        },
+        "carbon": {
+          "mass_kg": 1.9926468827039998e-26,
+          "expected_mass_kg": 1.9926468827039998e-26,
+          "charge_c": 9.613059803999999e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 22089224619014.906,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 5.2353401715973506e-05,
+          "reduced_t0_species_kinetic_j": 5.23534017159735e-05,
+          "snapshot_minus_reduced_t0_j": 6.776263578034403e-21,
+          "snapshot_minus_user_history_t0_j": 0.0,
+          "checks_pass": true
+        }
+      },
+      "original_complete_residual_j": -0.7017028464372785,
+      "initial_particle_j_preserved": 0.04693373987968696,
+      "missing": [
+        "No synchronized surface-current or substep Maxwell history added by this check."
+      ]
+    },
+    "radial": {
+      "snapshot_time_s": 0.0,
+      "reduced_first_step": 0,
+      "reduced_first_time_s": 0.0,
+      "reduced_second_time_s": 2e-15,
+      "actual_last_step": 6000,
+      "actual_last_time_ps": 11.999999999999101,
+      "species": {
+        "electrons": {
+          "mass_kg": 9.1093837139e-31,
+          "expected_mass_kg": 9.1093837139e-31,
+          "charge_c": -1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 176713796952119.25,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.046774768790563734,
+          "reduced_t0_species_kinetic_j": 0.0467747687905637,
+          "snapshot_minus_reduced_t0_j": 3.469446951953614e-17,
+          "snapshot_minus_user_history_t0_j": -0.06481077254750037,
+          "checks_pass": true
+        },
+        "hydrogen": {
+          "mass_kg": 1.67262192595e-27,
+          "expected_mass_kg": 1.67262192595e-27,
+          "charge_c": 1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 44178449238029.81,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.00010661768740724358,
+          "reduced_t0_species_kinetic_j": 0.000106617687407244,
+          "snapshot_minus_reduced_t0_j": -4.2012834183813297e-19,
+          "snapshot_minus_user_history_t0_j": 2.710505431213761e-20,
+          "checks_pass": true
+        },
+        "carbon": {
+          "mass_kg": 1.9926468827039998e-26,
+          "expected_mass_kg": 1.9926468827039998e-26,
+          "charge_c": 9.613059803999999e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 22089224619014.906,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 5.2353401715973506e-05,
+          "reduced_t0_species_kinetic_j": 5.23534017159735e-05,
+          "snapshot_minus_reduced_t0_j": 6.776263578034403e-21,
+          "snapshot_minus_user_history_t0_j": 0.0,
+          "checks_pass": true
+        }
+      },
+      "original_complete_residual_j": -0.7697730638154994,
+      "initial_particle_j_preserved": 0.11174451242718732,
+      "missing": [
+        "No synchronized surface-current or substep Maxwell history added by this check."
+      ]
+    },
+    "axial": {
+      "snapshot_time_s": 0.0,
+      "reduced_first_step": 0,
+      "reduced_first_time_s": 0.0,
+      "reduced_second_time_s": 2e-15,
+      "actual_last_step": 6000,
+      "actual_last_time_ps": 11.999999999999101,
+      "species": {
+        "electrons": {
+          "mass_kg": 9.1093837139e-31,
+          "expected_mass_kg": 9.1093837139e-31,
+          "charge_c": -1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 176713796952119.25,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.046774768790563734,
+          "reduced_t0_species_kinetic_j": 0.0467747687905637,
+          "snapshot_minus_reduced_t0_j": 3.469446951953614e-17,
+          "snapshot_minus_user_history_t0_j": -0.06481077254750037,
+          "checks_pass": true
+        },
+        "hydrogen": {
+          "mass_kg": 1.67262192595e-27,
+          "expected_mass_kg": 1.67262192595e-27,
+          "charge_c": 1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 44178449238029.81,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.00010661768740724358,
+          "reduced_t0_species_kinetic_j": 0.000106617687407244,
+          "snapshot_minus_reduced_t0_j": -4.2012834183813297e-19,
+          "snapshot_minus_user_history_t0_j": 2.710505431213761e-20,
+          "checks_pass": true
+        },
+        "carbon": {
+          "mass_kg": 1.9926468827039998e-26,
+          "expected_mass_kg": 1.9926468827039998e-26,
+          "charge_c": 9.613059803999999e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 22089224619014.906,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 5.2353401715973506e-05,
+          "reduced_t0_species_kinetic_j": 5.23534017159735e-05,
+          "snapshot_minus_reduced_t0_j": 6.776263578034403e-21,
+          "snapshot_minus_user_history_t0_j": 0.0,
+          "checks_pass": true
+        }
+      },
+      "original_complete_residual_j": -0.7283420241508658,
+      "initial_particle_j_preserved": 0.11174451242718732,
+      "missing": [
+        "No synchronized surface-current or substep Maxwell history added by this check."
+      ]
+    },
+    "4ps": {
+      "snapshot_time_s": 0.0,
+      "reduced_first_step": 0,
+      "reduced_first_time_s": 0.0,
+      "reduced_second_time_s": 2e-15,
+      "actual_last_step": 2000,
+      "actual_last_time_ps": 4.0000000000002,
+      "species": {
+        "electrons": {
+          "mass_kg": 9.1093837139e-31,
+          "expected_mass_kg": 9.1093837139e-31,
+          "charge_c": -1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 176713796952119.25,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.046774768790563734,
+          "reduced_t0_species_kinetic_j": 0.0467747687905637,
+          "snapshot_minus_reduced_t0_j": 3.469446951953614e-17,
+          "snapshot_minus_user_history_t0_j": null,
+          "checks_pass": true
+        },
+        "hydrogen": {
+          "mass_kg": 1.67262192595e-27,
+          "expected_mass_kg": 1.67262192595e-27,
+          "charge_c": 1.602176634e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 44178449238029.81,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 0.00010661768740724358,
+          "reduced_t0_species_kinetic_j": 0.000106617687407244,
+          "snapshot_minus_reduced_t0_j": -4.2012834183813297e-19,
+          "snapshot_minus_user_history_t0_j": null,
+          "checks_pass": true
+        },
+        "carbon": {
+          "mass_kg": 1.9926468827039998e-26,
+          "expected_mass_kg": 1.9926468827039998e-26,
+          "charge_c": 9.613059803999999e-19,
+          "momentum_unit_dimension_L_M_T_I_theta_N_J": [
+            1.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "momentum_macro_weighted": 0,
+          "momentum_component_unit_si": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "weight_unit_dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "weight_unit_si": 1.0,
+          "physical_population": 22089224619014.906,
+          "macro_population": 81920,
+          "snapshot_kinetic_j": 5.2353401715973506e-05,
+          "reduced_t0_species_kinetic_j": 5.23534017159735e-05,
+          "snapshot_minus_reduced_t0_j": 6.776263578034403e-21,
+          "snapshot_minus_user_history_t0_j": null,
+          "checks_pass": true
+        }
+      },
+      "original_complete_residual_j": -0.564737161868397,
+      "initial_particle_j_preserved": 0.04693373987968696,
+      "missing": [
+        "No synchronized surface-current or substep Maxwell history added by this check."
+      ]
+    }
+  },
+  "all_definition_checks_pass": true,
+  "max_species_t0_difference_j": 3.469446951953614e-17,
+  "demonstrated_ledger_correction_j": 0.0,
+  "paired_response_change_j": 0.0,
+  "solver_advanced": false,
+  "conclusion": "No species, SI-unit, weighting or true-t0 mismatch identified. Initial reduced diagnostics and stored snapshots are pre-impulse; user-space impulse records remain separately accounted for. 4 ps coverage is checked separately from the 12 ps transport cases. Complete residuals remain unchanged. Close initial-energy audit; proceed to experimental finite-gap/polarity/return/supply mapping within existing allocation. This does not validate kinetic scales or dynamics."
+}

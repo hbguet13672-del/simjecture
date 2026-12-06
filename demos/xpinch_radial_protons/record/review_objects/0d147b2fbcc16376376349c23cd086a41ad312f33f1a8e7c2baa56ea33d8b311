@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_b091fe2c13d945918912e6cd3e57af6c", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "sed -n '140,160p;225,265p;330,355p' RESEARCH_GUIDE.md", "timeout_seconds": 20}

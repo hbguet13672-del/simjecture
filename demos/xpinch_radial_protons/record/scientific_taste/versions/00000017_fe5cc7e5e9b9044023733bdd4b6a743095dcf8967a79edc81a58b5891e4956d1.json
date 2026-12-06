@@ -1,0 +1,299 @@
+{
+  "revision": 17,
+  "issues": {
+    "numerical_validity": {
+      "issue_id": "numerical_validity",
+      "question": "\u81ea\u6d3d\u52a0\u901f\u5f52\u56e0\u662f\u5426\u901a\u8fc7\u65f6\u95f4\u3001\u7a7a\u95f4\u3001\u7c92\u5b50\u7edf\u8ba1\u548c\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u63a7\u5236\uff1f",
+      "claim_id": "root",
+      "priority": "P0",
+      "status": "open",
+      "related_hypotheses": [],
+      "evidence_refs": [],
+      "evidence_gap": "\u7f3a\u5c11\u53ef\u68c0\u67e5\u7684\u539f\u8bba\u6587\u7ea6\u675f\u63d0\u53d6\u53ca\u5176\u4e0e\u6a21\u62df\u8f93\u5165\u7684\u5bf9\u5e94\u5173\u7cfb\uff0c\u5c24\u5176\u662f\u8f74\u5411\u7535\u52bf\u5e45\u503c\u4e0e\u7a7a\u95f4\u5206\u5e03\u3001\u76f8\u5bf9\u6781\u6027\u3001\u771f\u5b9e\u7535\u6781\u51e0\u4f55\u548c\u8fd4\u56de\u7535\u6d41\uff1b\u5f53\u524d\u7ed9\u5b9a\u573a\u89c1\u8bc1\u5c1a\u672a\u5efa\u7acb\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6027\u3002; \u63d0\u4ea4\u7684\u4e24\u4e2a\u5b9e\u9a8c\u5747\u4e3a\u7ed9\u5b9a\u9759\u6001\u573a\u4e2d\u7684\u6d4b\u8bd5\u7c92\u5b50\u8ba1\u7b97\uff0c\u6ca1\u6709\u81ea\u6d3d\u7b49\u79bb\u5b50\u4f53\u6f14\u5316\u3001CH2\u7ec4\u5206\u53cd\u9988\u3001\u7535\u78c1\u80fd\u91cf\u95ed\u5408\u6216\u76f8\u5e94\u6c42\u89e3\u5668\u7684\u6f14\u5316\u4e0e\u8fb9\u754c\u8d44\u683c\u9a8c\u8bc1\uff0c\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u5df2\u5728\u5b9e\u9a8c\u7ea6\u675f\u4e0b\u590d\u73b0\u80fd\u8c31\u3001\u89d2\u5206\u5e03\u53ca\u6e90\u65f6\u7a7a\u5c3a\u5ea6\u3002; \u6ca1\u6709\u63d0\u4ea4\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u5e93\u4ed1\u7206\u70b8\u4e4b\u95f4\u7684\u53d7\u63a7\u6bd4\u8f83\uff0c\u4e5f\u6ca1\u6709\u652f\u6301\u4fee\u6b63\u7269\u7406\u5047\u8bf4\u53ca\u72ec\u7acb\u9884\u6d4b\u7684\u8bc1\u636e\u3002\u6b64\u5904\u662f\u6574\u4f53\u547d\u9898\u7684\u652f\u6301\u7f3a\u53e3\uff0c\u5e76\u975e\u63a5\u53d7\u4e00\u4e2a\u5145\u5206\u7269\u7406\u53cd\u4f8b\u7684\u5148\u51b3\u6761\u4ef6\u3002; AXIAL_FINDINGS.md\u3001\u6240\u5f15\u65e2\u5f80\u5ba1\u67e5\u53ca\u51bb\u7ed3\u9608\u503c\u7f3a\u5c11\u53ef\u8bfb\u53d6\u7684\u5b8c\u6574\u5f15\u7528\uff1b\u73b0\u6709\u7ed3\u679c\u53ef\u9a8c\u8bc1\u5177\u4f53\u6570\u503c\u548c\u5c40\u90e8\u6536\u655b\uff0c\u4e0d\u80fd\u9a8c\u8bc1\u9608\u503c\u7684\u539f\u59cb\u5b9a\u4e49\u4e0e\u627f\u8bfa\u65f6\u70b9\u3002\u6cbf\u7a0b\u52bf\u80fd\u6b8b\u5dee\u4e5f\u6ca1\u6709\u72ec\u7acb\u51bb\u7ed3\u7684\u9a8c\u6536\u754c\u9650\u3002",
+      "resolution_criteria": [
+        "\u76f8\u540c\u7269\u7406\u7a97dt/2\u72ec\u7acb\u56de\u6267\u6bd4\u8f83",
+        "\u7a7a\u95f4\u548c\u7c92\u5b50\u7edf\u8ba1\u63a7\u5236",
+        "\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u53ca\u505a\u529f\u8bef\u5dee\u53ef\u6838\u67e5"
+      ],
+      "dependencies": [],
+      "candidate_plans": [],
+      "review_refs": [
+        "review_d04c77dd7df797146564429d"
+      ],
+      "revision_history": [
+        {
+          "revision": 1,
+          "at": 1796447722.2717566,
+          "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+          "before": null
+        },
+        {
+          "revision": 7,
+          "at": 1796450004.75202,
+          "previous_status": "open",
+          "reason": "New reviews receipt: review_d04c77dd7df797146564429d; inspect before judgment"
+        }
+      ]
+    },
+    "radial_attribution": {
+      "issue_id": "radial_attribution",
+      "question": "\u5f84\u5411\u9003\u9038\u662f\u5426\u7531\u5f84\u5411\u7535\u573a\u505a\u529f\u4ea7\u751f\uff0c\u8f74\u5411\u52a0\u901f\u78c1\u504f\u8f6c\u5728\u54ea\u4e9b\u6761\u4ef6\u5b58\u6d3b\uff1f",
+      "claim_id": "root",
+      "priority": "P0",
+      "status": "open",
+      "related_hypotheses": [],
+      "evidence_refs": [],
+      "evidence_gap": "\u7f3a\u5c11\u53ef\u68c0\u67e5\u7684\u539f\u8bba\u6587\u7ea6\u675f\u63d0\u53d6\u53ca\u5176\u4e0e\u6a21\u62df\u8f93\u5165\u7684\u5bf9\u5e94\u5173\u7cfb\uff0c\u5c24\u5176\u662f\u8f74\u5411\u7535\u52bf\u5e45\u503c\u4e0e\u7a7a\u95f4\u5206\u5e03\u3001\u76f8\u5bf9\u6781\u6027\u3001\u771f\u5b9e\u7535\u6781\u51e0\u4f55\u548c\u8fd4\u56de\u7535\u6d41\uff1b\u5f53\u524d\u7ed9\u5b9a\u573a\u89c1\u8bc1\u5c1a\u672a\u5efa\u7acb\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6027\u3002; \u63d0\u4ea4\u7684\u4e24\u4e2a\u5b9e\u9a8c\u5747\u4e3a\u7ed9\u5b9a\u9759\u6001\u573a\u4e2d\u7684\u6d4b\u8bd5\u7c92\u5b50\u8ba1\u7b97\uff0c\u6ca1\u6709\u81ea\u6d3d\u7b49\u79bb\u5b50\u4f53\u6f14\u5316\u3001CH2\u7ec4\u5206\u53cd\u9988\u3001\u7535\u78c1\u80fd\u91cf\u95ed\u5408\u6216\u76f8\u5e94\u6c42\u89e3\u5668\u7684\u6f14\u5316\u4e0e\u8fb9\u754c\u8d44\u683c\u9a8c\u8bc1\uff0c\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u5df2\u5728\u5b9e\u9a8c\u7ea6\u675f\u4e0b\u590d\u73b0\u80fd\u8c31\u3001\u89d2\u5206\u5e03\u53ca\u6e90\u65f6\u7a7a\u5c3a\u5ea6\u3002; \u6ca1\u6709\u63d0\u4ea4\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u5e93\u4ed1\u7206\u70b8\u4e4b\u95f4\u7684\u53d7\u63a7\u6bd4\u8f83\uff0c\u4e5f\u6ca1\u6709\u652f\u6301\u4fee\u6b63\u7269\u7406\u5047\u8bf4\u53ca\u72ec\u7acb\u9884\u6d4b\u7684\u8bc1\u636e\u3002\u6b64\u5904\u662f\u6574\u4f53\u547d\u9898\u7684\u652f\u6301\u7f3a\u53e3\uff0c\u5e76\u975e\u63a5\u53d7\u4e00\u4e2a\u5145\u5206\u7269\u7406\u53cd\u4f8b\u7684\u5148\u51b3\u6761\u4ef6\u3002; AXIAL_FINDINGS.md\u3001\u6240\u5f15\u65e2\u5f80\u5ba1\u67e5\u53ca\u51bb\u7ed3\u9608\u503c\u7f3a\u5c11\u53ef\u8bfb\u53d6\u7684\u5b8c\u6574\u5f15\u7528\uff1b\u73b0\u6709\u7ed3\u679c\u53ef\u9a8c\u8bc1\u5177\u4f53\u6570\u503c\u548c\u5c40\u90e8\u6536\u655b\uff0c\u4e0d\u80fd\u9a8c\u8bc1\u9608\u503c\u7684\u539f\u59cb\u5b9a\u4e49\u4e0e\u627f\u8bfa\u65f6\u70b9\u3002\u6cbf\u7a0b\u52bf\u80fd\u6b8b\u5dee\u4e5f\u6ca1\u6709\u72ec\u7acb\u51bb\u7ed3\u7684\u9a8c\u6536\u754c\u9650\u3002",
+      "resolution_criteria": [
+        "\u5b9e\u9a8c\u7535\u6d41/\u51e0\u4f55\u4e0b\u53d7\u63a7\u8f68\u8ff9\u4e0e\u4e0d\u53d8\u91cf\u68c0\u67e5",
+        "\u5f84\u5411\u4e0e\u8f74\u5411\u505a\u529f\u548c\u9003\u9038\u80fd\u89d2\u5206\u5e03"
+      ],
+      "dependencies": [],
+      "candidate_plans": [],
+      "review_refs": [
+        "review_d04c77dd7df797146564429d"
+      ],
+      "revision_history": [
+        {
+          "revision": 2,
+          "at": 1796447722.9790516,
+          "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+          "before": null
+        },
+        {
+          "revision": 7,
+          "at": 1796450004.7520244,
+          "previous_status": "open",
+          "reason": "New reviews receipt: review_d04c77dd7df797146564429d; inspect before judgment"
+        }
+      ]
+    },
+    "field_origin": {
+      "issue_id": "field_origin",
+      "question": "\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u7535\u8377\u5206\u79bb\u7684\u5f84\u5411\u52a0\u901f\u80fd\u5426\u533a\u5206\uff1f",
+      "claim_id": "root",
+      "priority": "P0",
+      "status": "open",
+      "related_hypotheses": [],
+      "evidence_refs": [],
+      "evidence_gap": "\u7f3a\u5c11\u53ef\u68c0\u67e5\u7684\u539f\u8bba\u6587\u7ea6\u675f\u63d0\u53d6\u53ca\u5176\u4e0e\u6a21\u62df\u8f93\u5165\u7684\u5bf9\u5e94\u5173\u7cfb\uff0c\u5c24\u5176\u662f\u8f74\u5411\u7535\u52bf\u5e45\u503c\u4e0e\u7a7a\u95f4\u5206\u5e03\u3001\u76f8\u5bf9\u6781\u6027\u3001\u771f\u5b9e\u7535\u6781\u51e0\u4f55\u548c\u8fd4\u56de\u7535\u6d41\uff1b\u5f53\u524d\u7ed9\u5b9a\u573a\u89c1\u8bc1\u5c1a\u672a\u5efa\u7acb\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6027\u3002; \u63d0\u4ea4\u7684\u4e24\u4e2a\u5b9e\u9a8c\u5747\u4e3a\u7ed9\u5b9a\u9759\u6001\u573a\u4e2d\u7684\u6d4b\u8bd5\u7c92\u5b50\u8ba1\u7b97\uff0c\u6ca1\u6709\u81ea\u6d3d\u7b49\u79bb\u5b50\u4f53\u6f14\u5316\u3001CH2\u7ec4\u5206\u53cd\u9988\u3001\u7535\u78c1\u80fd\u91cf\u95ed\u5408\u6216\u76f8\u5e94\u6c42\u89e3\u5668\u7684\u6f14\u5316\u4e0e\u8fb9\u754c\u8d44\u683c\u9a8c\u8bc1\uff0c\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u5df2\u5728\u5b9e\u9a8c\u7ea6\u675f\u4e0b\u590d\u73b0\u80fd\u8c31\u3001\u89d2\u5206\u5e03\u53ca\u6e90\u65f6\u7a7a\u5c3a\u5ea6\u3002; \u6ca1\u6709\u63d0\u4ea4\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u5e93\u4ed1\u7206\u70b8\u4e4b\u95f4\u7684\u53d7\u63a7\u6bd4\u8f83\uff0c\u4e5f\u6ca1\u6709\u652f\u6301\u4fee\u6b63\u7269\u7406\u5047\u8bf4\u53ca\u72ec\u7acb\u9884\u6d4b\u7684\u8bc1\u636e\u3002\u6b64\u5904\u662f\u6574\u4f53\u547d\u9898\u7684\u652f\u6301\u7f3a\u53e3\uff0c\u5e76\u975e\u63a5\u53d7\u4e00\u4e2a\u5145\u5206\u7269\u7406\u53cd\u4f8b\u7684\u5148\u51b3\u6761\u4ef6\u3002; AXIAL_FINDINGS.md\u3001\u6240\u5f15\u65e2\u5f80\u5ba1\u67e5\u53ca\u51bb\u7ed3\u9608\u503c\u7f3a\u5c11\u53ef\u8bfb\u53d6\u7684\u5b8c\u6574\u5f15\u7528\uff1b\u73b0\u6709\u7ed3\u679c\u53ef\u9a8c\u8bc1\u5177\u4f53\u6570\u503c\u548c\u5c40\u90e8\u6536\u655b\uff0c\u4e0d\u80fd\u9a8c\u8bc1\u9608\u503c\u7684\u539f\u59cb\u5b9a\u4e49\u4e0e\u627f\u8bfa\u65f6\u70b9\u3002\u6cbf\u7a0b\u52bf\u80fd\u6b8b\u5dee\u4e5f\u6ca1\u6709\u72ec\u7acb\u51bb\u7ed3\u7684\u9a8c\u6536\u754c\u9650\u3002",
+      "resolution_criteria": [
+        "\u53d7\u63a7\u5bf9\u7167\u4e0e\u72ec\u7acb\u53ef\u8bc1\u4f2a\u9884\u6d4b",
+        "\u660e\u786e\u53c2\u6570\u57df\u53ca\u4e0d\u786e\u5b9a\u6027"
+      ],
+      "dependencies": [],
+      "candidate_plans": [],
+      "review_refs": [
+        "review_d04c77dd7df797146564429d"
+      ],
+      "revision_history": [
+        {
+          "revision": 3,
+          "at": 1796447723.652501,
+          "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+          "before": null
+        },
+        {
+          "revision": 7,
+          "at": 1796450004.7520266,
+          "previous_status": "open",
+          "reason": "New reviews receipt: review_d04c77dd7df797146564429d; inspect before judgment"
+        }
+      ]
+    },
+    "experiment_reproduction": {
+      "issue_id": "experiment_reproduction",
+      "question": "\u80fd\u5426\u81ea\u6d3d\u590d\u73b0\u5b9e\u9a8cMeV\u5f84\u5411\u53d1\u5c04\u3001\u7ea6200um\u6e90\u53ca<1ns\u8109\u5bbd\uff1f",
+      "claim_id": "root",
+      "priority": "P0",
+      "status": "open",
+      "related_hypotheses": [],
+      "evidence_refs": [],
+      "evidence_gap": "\u7f3a\u5c11\u53ef\u68c0\u67e5\u7684\u539f\u8bba\u6587\u7ea6\u675f\u63d0\u53d6\u53ca\u5176\u4e0e\u6a21\u62df\u8f93\u5165\u7684\u5bf9\u5e94\u5173\u7cfb\uff0c\u5c24\u5176\u662f\u8f74\u5411\u7535\u52bf\u5e45\u503c\u4e0e\u7a7a\u95f4\u5206\u5e03\u3001\u76f8\u5bf9\u6781\u6027\u3001\u771f\u5b9e\u7535\u6781\u51e0\u4f55\u548c\u8fd4\u56de\u7535\u6d41\uff1b\u5f53\u524d\u7ed9\u5b9a\u573a\u89c1\u8bc1\u5c1a\u672a\u5efa\u7acb\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6027\u3002; \u63d0\u4ea4\u7684\u4e24\u4e2a\u5b9e\u9a8c\u5747\u4e3a\u7ed9\u5b9a\u9759\u6001\u573a\u4e2d\u7684\u6d4b\u8bd5\u7c92\u5b50\u8ba1\u7b97\uff0c\u6ca1\u6709\u81ea\u6d3d\u7b49\u79bb\u5b50\u4f53\u6f14\u5316\u3001CH2\u7ec4\u5206\u53cd\u9988\u3001\u7535\u78c1\u80fd\u91cf\u95ed\u5408\u6216\u76f8\u5e94\u6c42\u89e3\u5668\u7684\u6f14\u5316\u4e0e\u8fb9\u754c\u8d44\u683c\u9a8c\u8bc1\uff0c\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u5df2\u5728\u5b9e\u9a8c\u7ea6\u675f\u4e0b\u590d\u73b0\u80fd\u8c31\u3001\u89d2\u5206\u5e03\u53ca\u6e90\u65f6\u7a7a\u5c3a\u5ea6\u3002; \u6ca1\u6709\u63d0\u4ea4\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u5e93\u4ed1\u7206\u70b8\u4e4b\u95f4\u7684\u53d7\u63a7\u6bd4\u8f83\uff0c\u4e5f\u6ca1\u6709\u652f\u6301\u4fee\u6b63\u7269\u7406\u5047\u8bf4\u53ca\u72ec\u7acb\u9884\u6d4b\u7684\u8bc1\u636e\u3002\u6b64\u5904\u662f\u6574\u4f53\u547d\u9898\u7684\u652f\u6301\u7f3a\u53e3\uff0c\u5e76\u975e\u63a5\u53d7\u4e00\u4e2a\u5145\u5206\u7269\u7406\u53cd\u4f8b\u7684\u5148\u51b3\u6761\u4ef6\u3002; AXIAL_FINDINGS.md\u3001\u6240\u5f15\u65e2\u5f80\u5ba1\u67e5\u53ca\u51bb\u7ed3\u9608\u503c\u7f3a\u5c11\u53ef\u8bfb\u53d6\u7684\u5b8c\u6574\u5f15\u7528\uff1b\u73b0\u6709\u7ed3\u679c\u53ef\u9a8c\u8bc1\u5177\u4f53\u6570\u503c\u548c\u5c40\u90e8\u6536\u655b\uff0c\u4e0d\u80fd\u9a8c\u8bc1\u9608\u503c\u7684\u539f\u59cb\u5b9a\u4e49\u4e0e\u627f\u8bfa\u65f6\u70b9\u3002\u6cbf\u7a0b\u52bf\u80fd\u6b8b\u5dee\u4e5f\u6ca1\u6709\u72ec\u7acb\u51bb\u7ed3\u7684\u9a8c\u6536\u754c\u9650\u3002",
+      "resolution_criteria": [
+        "\u6709\u9650\u95f4\u9699CH2\u4e0e\u7535\u78c1\u53cd\u9988",
+        "\u53d7\u63a7\u80fd\u89d2\u548c\u65f6\u7a7a\u5c3a\u5ea6\u5e76\u7ecf\u72ec\u7acb\u5ba1\u67e5"
+      ],
+      "dependencies": [],
+      "candidate_plans": [],
+      "review_refs": [
+        "review_d04c77dd7df797146564429d"
+      ],
+      "revision_history": [
+        {
+          "revision": 4,
+          "at": 1796447724.4010053,
+          "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+          "before": null
+        },
+        {
+          "revision": 7,
+          "at": 1796450004.752028,
+          "previous_status": "open",
+          "reason": "New reviews receipt: review_d04c77dd7df797146564429d; inspect before judgment"
+        }
+      ]
+    }
+  },
+  "mechanisms": {},
+  "searches": {},
+  "feedback": {},
+  "observed": {
+    "experiments/exp_3fe80e32115cf0f43708c27f": "5d1ef8010325ffd387f8e9167f45f716c37fb99d94f0a269b63e2bf6770307db",
+    "experiments/exp_4b20c8c23d01dff6fc3afbc7": "823096c01c2ea37659b8f0357353d607b08c0a482eb45c26da2a11e9bce440ea",
+    "experiments/exp_4fd46429047ad483cf77f37a": "58fb4653b51da706ce13b2f20ec97ab4ca2f9ff20c69d292d16255af47ae72bc",
+    "experiments/exp_6bf2b2365bfe84693a621600": "76ed50ed1aeb95a7f8e74009e4d0eaa6bd43e45d22da8a29384fc2a94a7bd7ed",
+    "experiments/exp_9aab036146396183101be452": "d416ef0cb2afa09bda3d63da060bd5480de782855d8da0ac0b3f85bf5c83e8a3",
+    "experiments/exp_a40b97ab6a53c08708096aa8": "345bb2e2e949022ba037494fea00bb92a85cf61c1780d453ec21dd3e89a97bf8",
+    "experiments/exp_0bb914ef0999de2ae185ab44": "ec127adf191e01c01de605f801331f8c0f73e00a2633c30518463a15ed467b4a",
+    "experiments/exp_35f0f72c478f6347343b4c04": "66fa8be13d5a7325e748a375217ddfc8efa47353d29c1a21825d7ab2c71b8029",
+    "experiments/exp_59d1cdc5dba2d6f12f0fc139": "112c98c9d010a9ea8bad1c23b3102ea8d542d4cdc031484c2cd83b741e5c0fda",
+    "experiments/exp_ac3c69ff133505366a092b61": "704d12b36390b38b06b59be6810d466449355d7f9b85e788453977ce80c4187d",
+    "experiments/exp_d01b413d3cf6bc0069e4f12d": "ebfa540281d3c0bc0424944f43bb8227d411ad90b9a1ed50d98f527c6ae44cdb",
+    "experiments/exp_ffb1942f18a80230a14c836f": "65310b9f9cac26fba600935cbf946dd63d1ed0cd387f287e044c88e471bc492a",
+    "reviews/review_d04c77dd7df797146564429d": "46587647f6e8bd3f5852ca9aac30ea4f9c0b8277d8b009904e16bf883e890e65",
+    "experiments/exp_d50337cc3b94ff124fe861e0": "ebda465d5e3809b4b7fb4466a964ef69b697f08016d8f50ed9adb8013d9b92d2",
+    "experiments/exp_f402cacde1e9e0b97439e4c2": "1dd66aba827342d89376a2409cae5db0dfacd9151ca930e03702b50765289492",
+    "experiments/exp_0c73c24d856879ea8ff5d853": "72fc9eddecd2ba49b542cbc3c52bb2369f42ed2ab6aed05faf909bbf1e2f19d0",
+    "experiments/exp_3dbd0cf66e1151152a43014c": "f4e9badf87c4c00c6f4b51044214e80f963f50364aa31e95e47c4fb05e87e27b",
+    "experiments/exp_8bdcc42b38e0eec400df36b5": "229c65ef58c1a206271484035ab47a92c524f373f729ce25c7be8dba5820d080",
+    "experiments/exp_8c4a81eb3395e3f551f23a2a": "f6fb1eafb5fdf60357f3757e39413430294d550cc8061a6e25a02fb8ff8abcd3",
+    "experiments/exp_9ffac3ed223fd178b6dbf36d": "b60fbd05f5584c2590bdfd6e906312091a8c2aae7f5dc6e718391b9644c4af5c",
+    "experiments/exp_eb13a686e6136938ba7fd760": "e27c49f05113361392dcbb4661b544ed1b4e3ac46750cbfe6a018abf8d6890c5",
+    "experiments/exp_fa2a97257012090ddaf3cad5": "ee3903c4af58b5607432d8585b91d99b38f8be8f7d06dab1a0415751acb76049",
+    "experiments/exp_03b3dc88db99f322daac60fe": "8e6932a45e0c2ae3eda9e24f60a26330678b1c3383b5e9aa889ad1ac59d0881f",
+    "experiments/exp_9734b661f3dc67c629cc56a6": "3bf2f3c157341eb34dd60c20027c0c297ea671af9b83bd533543738ec0a6f3b2",
+    "experiments/exp_aed4df4ce709b911e0129312": "2dc61f3194c7cfbfd877dd4df1fa4b69fb380505986501a34bde9d11fedccdd8",
+    "experiments/exp_d244b2792f93dab621fd1306": "772e9ffa60b274bd8b01920bee15c4491db5753fe73e0b81643859bf0a299229",
+    "experiments/exp_f96f105d9f0eed20b0f5f3ad": "572e1f60d1ded658af67a1ae2f9a800d3e2d4c886f430de8b5f6ef4a3aee799b",
+    "methods/method_a04321536eb0a252b7f75860": "9c17d576b45ecf994c8c0cb36a89e8c8d088f0e717b9359051a78095f09f3f2f",
+    "experiments/exp_4b0723f0f2840a88f6f94514": "6fa4c430c1c687042fe2dfbd2baa4519a9d97fa1778d506052f85147505dd02a",
+    "experiments/exp_bd19610b4d3ca14083c9c3e9": "0a8de3e938717583c08ea08031c1756410279ae2f1424abfd9876cc793c30ff3",
+    "experiments/exp_f04b591f112ec50b67de697d": "5689f4fa74e634452f1d4d66a68365b5593aa634da770171646e9168f9238037",
+    "experiments/exp_3ef75f42c31fe3f4f04eb306": "d2c946646ff60c5db9bb99ef3f91aaa547ee7f5837a15f448c16508546871bbc",
+    "experiments/exp_3aea2456b564c149df5c7ccb": "30dcc45f7cf43ea790510800af974823eb2ac1280c854d8c12eba051d21feb1f",
+    "experiments/exp_089311f8237a6f601f390a9a": "7b37477d34afa33589b84ae61dbce1b18bbe8a5a2ed9a1228173d72f2bcec93a",
+    "experiments/exp_93ef26e0f7b2291b496c594a": "4a6457a0ec84e94e4a0ee25ee859b5d327de8b0c851c6e2d436fb12554fa2b87",
+    "experiments/exp_a4feb1b42ba4813520a733b3": "99163512b8349ad00bcabf9af84b0b6ee100950dccaa66402c7772b4a7758e7a"
+  },
+  "requests": {
+    "resume-issue-numerical_validity": {
+      "signature": "29f903848755a1611c0f0d38ff0027065b21918adde24cb144596b955cd3f431",
+      "result": {
+        "issue_id": "numerical_validity",
+        "question": "\u81ea\u6d3d\u52a0\u901f\u5f52\u56e0\u662f\u5426\u901a\u8fc7\u65f6\u95f4\u3001\u7a7a\u95f4\u3001\u7c92\u5b50\u7edf\u8ba1\u548c\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u63a7\u5236\uff1f",
+        "claim_id": "root",
+        "priority": "P0",
+        "status": "open",
+        "related_hypotheses": [],
+        "evidence_refs": [],
+        "evidence_gap": "\u539f\u578b\u53ea\u5b8c\u62100.2ps\uff0c\u5c1a\u65e0\u8fb9\u754c\u635f\u5931\u95ed\u5408\u4e14Debye/skin\u672a\u89e3\u6790\u3002",
+        "resolution_criteria": [
+          "\u76f8\u540c\u7269\u7406\u7a97dt/2\u72ec\u7acb\u56de\u6267\u6bd4\u8f83",
+          "\u7a7a\u95f4\u548c\u7c92\u5b50\u7edf\u8ba1\u63a7\u5236",
+          "\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u53ca\u505a\u529f\u8bef\u5dee\u53ef\u6838\u67e5"
+        ],
+        "dependencies": [],
+        "candidate_plans": [],
+        "review_refs": [],
+        "revision_history": [
+          {
+            "revision": 1,
+            "at": 1796447722.2717566,
+            "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+            "before": null
+          }
+        ],
+        "revision": 1
+      }
+    },
+    "resume-issue-radial_attribution": {
+      "signature": "1374434fb24e53bf7d5f897532298c3559d0d378ad74aef76591a36c0ce239c7",
+      "result": {
+        "issue_id": "radial_attribution",
+        "question": "\u5f84\u5411\u9003\u9038\u662f\u5426\u7531\u5f84\u5411\u7535\u573a\u505a\u529f\u4ea7\u751f\uff0c\u8f74\u5411\u52a0\u901f\u78c1\u504f\u8f6c\u5728\u54ea\u4e9b\u6761\u4ef6\u5b58\u6d3b\uff1f",
+        "claim_id": "root",
+        "priority": "P0",
+        "status": "open",
+        "related_hypotheses": [],
+        "evidence_refs": [],
+        "evidence_gap": "\u5c1a\u65e0\u6709\u9650\u95f4\u9699\u53d7\u63a7\u8f68\u8ff9\u6216\u505a\u529f\u5206\u89e3\u3002",
+        "resolution_criteria": [
+          "\u5b9e\u9a8c\u7535\u6d41/\u51e0\u4f55\u4e0b\u53d7\u63a7\u8f68\u8ff9\u4e0e\u4e0d\u53d8\u91cf\u68c0\u67e5",
+          "\u5f84\u5411\u4e0e\u8f74\u5411\u505a\u529f\u548c\u9003\u9038\u80fd\u89d2\u5206\u5e03"
+        ],
+        "dependencies": [],
+        "candidate_plans": [],
+        "review_refs": [],
+        "revision_history": [
+          {
+            "revision": 2,
+            "at": 1796447722.9790516,
+            "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+            "before": null
+          }
+        ],
+        "revision": 2
+      }
+    },
+    "resume-issue-field_origin": {
+      "signature": "771dec5fb71d8ada5b2ee407fdf0007240518c70ae7945b0e5e03b6d03ecc21b",
+      "result": {
+        "issue_id": "field_origin",
+        "question": "\u7535\u6d41\u4e2d\u65ad\u3001\u7535\u5b50\u675f\u548c\u7535\u8377\u5206\u79bb\u7684\u5f84\u5411\u52a0\u901f\u80fd\u5426\u533a\u5206\uff1f",
+        "claim_id": "root",
+        "priority": "P0",
+        "status": "open",
+        "related_hypotheses": [],
+        "evidence_refs": [],
+        "evidence_gap": "\u5c40\u90e8\u77ac\u6001\u573a\u548c\u521d\u6001\u4e0d\u53ef\u8bc6\u522b\u3002",
+        "resolution_criteria": [
+          "\u53d7\u63a7\u5bf9\u7167\u4e0e\u72ec\u7acb\u53ef\u8bc1\u4f2a\u9884\u6d4b",
+          "\u660e\u786e\u53c2\u6570\u57df\u53ca\u4e0d\u786e\u5b9a\u6027"
+        ],
+        "dependencies": [],
+        "candidate_plans": [],
+        "review_refs": [],
+        "revision_history": [
+          {
+            "revision": 3,
+            "at": 1796447723.652501,
+            "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+            "before": null
+          }
+        ],
+        "revision": 3
+      }
+    },
+    "resume-issue-experiment_reproduction": {
+      "signature": "133d404b376a55c969ca3bf6566556058287f3496c8297328468355f6bed2874",
+      "result": {
+        "issue_id": "experiment_reproduction",
+        "question": "\u80fd\u5426\u81ea\u6d3d\u590d\u73b0\u5b9e\u9a8cMeV\u5f84\u5411\u53d1\u5c04\u3001\u7ea6200um\u6e90\u53ca<1ns\u8109\u5bbd\uff1f",
+        "claim_id": "root",
+        "priority": "P0",
+        "status": "open",
+        "related_hypotheses": [],
+        "evidence_refs": [],
+        "evidence_gap": "\u5c1a\u65e0\u6709\u6548\u5b8c\u6574\u8f68\u8ff9\u3002",
+        "resolution_criteria": [
+          "\u6709\u9650\u95f4\u9699CH2\u4e0e\u7535\u78c1\u53cd\u9988",
+          "\u53d7\u63a7\u80fd\u89d2\u548c\u65f6\u7a7a\u5c3a\u5ea6\u5e76\u7ecf\u72ec\u7acb\u5ba1\u67e5"
+        ],
+        "dependencies": [],
+        "candidate_plans": [],
+        "review_refs": [],
+        "revision_history": [
+          {
+            "revision": 4,
+            "at": 1796447724.4010053,
+            "reason": "\u843d\u5b9e\u539f\u59cb\u76ee\u6807\uff1b\u9996\u4e2a\u6570\u503c\u63a7\u5236\u627f\u63a59B ef6aed9177ff4f138fa324ce365b1604 revise\u3002",
+            "before": null
+          }
+        ],
+        "revision": 4
+      }
+    }
+  },
+  "previous": "00000016_81019ed1f5558d43852a32a361accbc096a5184adba1cc78b2064a4614f61553.json"
+}

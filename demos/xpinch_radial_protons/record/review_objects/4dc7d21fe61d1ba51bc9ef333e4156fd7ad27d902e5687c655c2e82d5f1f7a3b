@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"name\": \"warpx\", \"path\": \"references/picmi-interface.md\", \"offset\": 0}", "name": "read_skill", "description": null}, "id": "call_8040f41584504445a07cdb5c9a94f5c1", "type": "function"}]}

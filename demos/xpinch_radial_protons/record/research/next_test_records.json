@@ -1,0 +1,391 @@
+{
+  "total": 19,
+  "offset": 0,
+  "notes": [
+    {
+      "id": "note_ffd078bc344d0ff20222c985",
+      "created_at": 1796455649.181244,
+      "authority": "worker_note",
+      "statement": "响应director_695f1fa03bb7518a22d3ff03，关闭原4200秒修复与1200秒子周期，保留残差阻断，不重新起算。承接已revise意见b203969822f74e6bb8aec9460f8261d6：先从原论文提取电流、极性、源尺度、电极和返回电流约束，执行固定几何和供能基准下的有界场源需求比较，分别计算电荷分离正电势、负电子束直接场及正电荷尾场所需源预算、中和时间。零源/解析极限/独立数值控制，保留重叠域；此代理仅选择下一Maxwell源干预变量，不提供MeV归因。原始目标和单轨不变。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_f96f105d9f0eed20b0f5f3ad",
+        "exp_d244b2792f93dab621fd1306"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 5100.0,
+      "evidence_bindings": {
+        "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13",
+        "exp_d244b2792f93dab621fd1306": "3bc4be975b3e69e740102ef8ceeb217c2b7dd6d5dbfee29572a0976e6499db40"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_1c529428d786d190e7b5983f",
+      "created_at": 1796455359.848159,
+      "authority": "worker_note",
+      "statement": "承接已revise意见b203969822f74e6bb8aec9460f8261d6及director_273888e8f0ec162f67f5d103：加载轨迹与后处理已完成，残差−0.564737161868397 J为氢增能5.74169159倍，阻断机制归因。REPAIR_DECISION.md、WINDOW_PLAN.md、window_budget.json已核销原4200秒及1200秒子周期，未重新起算。先请求4ps诊断范围独立方法审查；不将记账改善称作数值修复，不扣纯场残差。后继实验需固定几何与共同初态/供能基准，显式记账电荷补充或电子定向流干预引入的电荷、电流及能量，保留完整Maxwell反馈，测Wr/Wphi/Wz、终态能角及偏转；优先判定下一自洽实验应操纵的源变量。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_f96f105d9f0eed20b0f5f3ad",
+        "exp_d244b2792f93dab621fd1306",
+        "exp_03b3dc88db99f322daac60fe",
+        "exp_aed4df4ce709b911e0129312"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 600.0,
+      "evidence_bindings": {
+        "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13",
+        "exp_d244b2792f93dab621fd1306": "3bc4be975b3e69e740102ef8ceeb217c2b7dd6d5dbfee29572a0976e6499db40",
+        "exp_03b3dc88db99f322daac60fe": "e139274209904dcca3c4c7c855ae00b4237db74225f36e40f0f9ec1204c9184a",
+        "exp_aed4df4ce709b911e0129312": "be05a6ff76f1c127f54a23bc0d0deabbe8ce8f239ad17a5127f663188337c951"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_9196b006cd00d80482358ef3",
+      "created_at": 1796455057.3041651,
+      "authority": "worker_note",
+      "statement": "按493fad68d4274451b4cc4fbbd0da94c9修订执行audit_loaded_ledger.py：读取exp_f96f105d9f0eed20b0f5f3ad冻结的逐面通量、完整加载账本、带权Wr/Wphi/Wz与ΔK及样本覆盖。导出场已单元中心插值，不能把平方积分当原生Yee能量；差异不作电极功，不扣纯场残差。沿用4200秒总修复规划及1200秒子周期，按实际核销。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_f96f105d9f0eed20b0f5f3ad"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 600.0,
+      "evidence_bindings": {
+        "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_591eaffee4504875ba412823",
+      "created_at": 1796454363.0490808,
+      "authority": "worker_note",
+      "statement": "独立4ps纯场边界配对；固定种子随机无放回抽样替代排序ID等距抽样，验证加权初态覆盖；再执行4ps加载重叠演化。若纯场结果不能定位误差，保留不确定性，不扩大未资格化演化。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_field_ledger",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "large": "至少一个纯场相对残差绝对值超过0.001。",
+        "small": "纯场相对残差绝对值不超过0.001。"
+      },
+      "estimated_seconds": 1200.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_cff429f8ec13dc18f66fc7b0",
+      "created_at": 1796454340.8110385,
+      "authority": "worker_note",
+      "statement": "承接director_d68d3ae6336ef8e7def9864f及9B f532df143f894dc192bff760cee1b94d/39f6d0f877464fa89615ccac36d28c09修订：xpinch_field_ledger独立纯场边界配对定位误差；固定随机样本验证初态代表性，4ps加载重叠检查三分量独立电功和DeltaK及绝对账本。计入已有4200s修复额度，不重新起算；不以真空残差校正加载残差，不删Er；长窗全周期重新预算。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 1200.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_466bc66551087e44cc7ca388",
+      "created_at": 1796453857.8794289,
+      "authority": "worker_note",
+      "statement": "承接revise建议39f6d0f877464fa89615ccac36d28c09及完成细化exp_eb13a686e6136938ba7fd760、分析exp_8c4a81eb3395e3f551f23a2a：残差/质子增能5.53356与3.51271阻断归因；跟踪样本权重相差约2100倍，不能将电功主分量变化直接归因网格。首先以已保存初末全粒子检查点做代表性审计，检验ID步进选样的空间/权重偏差并与全体能谱比较；无需重复推进或边界对照。随后选择场边界账本隔离或选样修复，完整周期仍须满足原截止。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_eb13a686e6136938ba7fd760",
+        "exp_8c4a81eb3395e3f551f23a2a"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 180.0,
+      "evidence_bindings": {
+        "exp_eb13a686e6136938ba7fd760": "88bab712e2a3135e0149387b5e8ea1371baea666c457428b4954a95556f2bf5b",
+        "exp_8c4a81eb3395e3f551f23a2a": "4cf314750982c55c7a5ecdae82cfce66fa2b889ef0bf7b2c12e5299320e6146e"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_b8cb2c559487ab68bdb563ac",
+      "created_at": 1796453157.9040928,
+      "authority": "worker_note",
+      "statement": "执行审查48e6348d4dc34ce0b60e0543a104da93的revise保留项：exp_eb13a686e6136938ba7fd760已启动64×64×160、2fs×2000步同窗空间与采样耦合控制。源xpinch_boundary.py、boundary_hooks.py，依据exp_3dbd0cf66e1151152a43014c及exp_fa2a97257012090ddaf3cad5。保留密度、CH2真实质量及Maxwell方程，不删除Er。边界已敏感，后续完成能量及三分量电功比较。前一note附加source_files/evidence_refs不受API支持，现将身份记入正文。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_2a89c6178d9387befec7fda2",
+      "created_at": 1796452734.0492098,
+      "authority": "worker_note",
+      "statement": "运行xpinch_boundary.py --dt-fs 2 --steps 2000，与exp_f402cacde1e9e0b97439e4c2比较；后按结果决定相关窗口的空间加密。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_boundary_gate",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "sensitive": "电功差>10%或主分量改变",
+        "stable": "电功差<=10%且主分量不变"
+      },
+      "estimated_seconds": 2400.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_23cf6fc2918502783ed3c00c",
+      "created_at": 1796452628.3855433,
+      "authority": "worker_note",
+      "statement": "承接9B e8ec38379bcc4373a4429b4ac89670fb revise与0bf8df05de1b49d2b86a349c2618165f：关闭4ps时间控制。轴向周期场/粒子回路与既有全吸收4ps基线作同初态边界对照；只诊断端面耗尽，不宣称周期回路代表实验电极。记录全部六面能流、粒子损失、场和电流历史、Wr/Wphi/Wz，敏感则阻断未经限定长窗归因。先4ps后决定空间加密与长窗。保持原初态、密度及方程。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_f402cacde1e9e0b97439e4c2",
+        "exp_9ffac3ed223fd178b6dbf36d",
+        "exp_8bdcc42b38e0eec400df36b5"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "PEC加10%输入场": "无实验和供能依据，不采用",
+        "轴向周期回路": "消除轴向净粒子流失的条件边界对照，几何改变显式保留",
+        "空间细化": "边界比较后在相关场形成窗执行"
+      },
+      "estimated_seconds": 2400.0,
+      "evidence_bindings": {
+        "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74",
+        "exp_9ffac3ed223fd178b6dbf36d": "1b4d26ef629a3c646db9f825dfd952f9b975ea2fc1d2bf1510387c5a3754817a",
+        "exp_8bdcc42b38e0eec400df36b5": "dee4274234bcbb58b9ecea796bca2144cf1c502cbab9589eab83e48ccc160148"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_2784c487ef777d727374c50c",
+      "created_at": 1796451933.69729,
+      "authority": "worker_note",
+      "statement": "xpinch_diagnostic.py与diagnostic_hooks.py独立1fs×4000步，对比exp_f402cacde1e9e0b97439e4c2的2fs×2000步；物理窗均4ps。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_4ps_control",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "consistent": "同窗末态能量差<1%且账本可恢复。",
+        "sensitive": "末态差>=1%或电功诊断明显敏感。"
+      },
+      "estimated_seconds": 400.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_634263866c292de5e2125aa3",
+      "created_at": 1796451866.57123,
+      "authority": "worker_note",
+      "statement": "承接9B 0f112e5a87504f5783c677c1adecdd84 revise及Director replan：先一次4ps同窗dt/2(1fs×4000步)，与exp_f402cacde1e9e0b97439e4c2配对，保留1%末态差标准及完整边界账本，检验能量和电功诊断；不将未解析横向空间误差视为机制。生成WINDOW_PLAN.md/window_budget.json，列150000步/6368秒基线及全周期。遵从优先全局计划，长窗前必须完成库存、边界及数值门控；门控失败则有界边界敏感性实验，不能以旧局部计划绕过。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_f402cacde1e9e0b97439e4c2"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "时间误差": "同窗dt减半使结果明显改变，先修复",
+        "边界空间误差": "dt减半不足以修复，比较边界与网格，不赋予机制资格"
+      },
+      "estimated_seconds": 2400.0,
+      "evidence_bindings": {
+        "exp_f402cacde1e9e0b97439e4c2": "5208d036d7789faba2710394b2419834de346568ae3fb2b4642ebd59ae1fcc74"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_aec9147f46395804a4dc7125",
+      "created_at": 1796450722.0569818,
+      "authority": "worker_note",
+      "statement": "响应director_5ba8a780c2410a044a93f6bd：立即在用户Python诊断层保留原始CH2初态、Yee/Boris、ne=1e24和矩形吸收边界，新增六面实际吸收粒子动能累计、FieldPoyntingFlux边界通量及稳定ID的Wr/Wphi/Wz。先运行存在真实出界的短演化并冻结残差/吞吐/体积，不据工程成功声明机制；若接口报错记录具体错误后最小修复。暂按修复1200s、全窗/比较10000s、控制5800s、分析1200s、审查1800s、余量2000s；实测更新，保留900s报告。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_bab7452d557c05274046701e",
+      "created_at": 1796450285.819226,
+      "authority": "worker_note",
+      "statement": "先实测三维有限间隙短原型吞吐，再比较连续载流、局部载流能力下降和电子束状态。平面电极为几何初级模型，完整归因须检查锥形与轴孔影响。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_em",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "axial": "径向逃逸主要由轴向电场供能。",
+        "radial": "MeV径向逃逸主要由径向电场做功供能。",
+        "unresolved": "初态或数值限制支配结果。"
+      },
+      "estimated_seconds": 12000.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_f7a914dd7b55b23a3a75220b",
+      "created_at": 1796449264.3653293,
+      "authority": "worker_note",
+      "statement": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction axial_cold_start",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "neither": "无受控MeV径向首逃逸。",
+        "parallel": "同向存在受控径向MeV逃逸。",
+        "reverse": "仅反向存活。"
+      },
+      "estimated_seconds": 1200.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_91e5c2f6a3c46507c3ec1829",
+      "created_at": 1796448455.8801293,
+      "authority": "worker_note",
+      "statement": "DOP853扫描I=210,260,300,330kA，a=15,30,75,150um，K=0.5,1,3,3.3MeV，L=1.5,2.5,3.3mm、初始半径和相对极性。主参数300kA、30um、3MeV、2.5mm。独立Boris与步长减半回执复核主参数、反例及阈值；零场和恒定B基准。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction finite_gap_orbits",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "excluded": "主参数最大偏转<90deg且控制合格。",
+        "inconclusive": "控制不足或仅转向无逃逸。",
+        "loophole": "主参数或邻域存在受控近径向逃逸。"
+      },
+      "estimated_seconds": 1500.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_45023e1add00ea9f485e7880",
+      "created_at": 1796447861.390404,
+      "authority": "worker_note",
+      "statement": "独立执行32x32x80网格，2fs/100步与1fs/200步；固定种子、物理域1x1x2.5mm、初态及物理输出节奏。核对初态一致。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_dt_control",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "consistent": "能量末态差<1%且通量可核查。",
+        "sensitive": "末态差>=1%或损失项未恢复。"
+      },
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_4751ff0064a3bbc580930280",
+      "created_at": 1796447701.369704,
+      "authority": "worker_note",
+      "statement": "承接9B审阅ef6aed9177ff4f138fa324ce365b1604(revise)：相同初态/边界/物理窗2e-13s执行dt=2fs和1fs独立回执对照。检查开放系统能量与损失；未闭合不得称能量守恒或机制证据。保持Yee与Boris，空间未解析Debye/skin的限制独立保留。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_9aab036146396183101be452"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {
+        "exp_9aab036146396183101be452": "300a69dba049e492ed205ecb9dde8c82b229dca07911a3cc0f9e92f8a351073b"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_2b16b9f62835e3e59abbf73c",
+      "created_at": 1796447359.699364,
+      "authority": "worker_note",
+      "statement": "32×32×80三维网格覆盖1×1×2.5mm，a=0.15mm、峰值ne=1e24/m3，260kA电流；dt=2fs演化100步。保持原始质量比，端部吸收粒子，径向辐射边界，初始E=0；输出原始诊断。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_3d_pilot",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "blocked": "维数、接口或成本阻断。",
+        "runnable": "三维运行和诊断完成。"
+      },
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_282e44b0bf50fa8e2eb845ee",
+      "created_at": 1796447202.3079646,
+      "authority": "worker_note",
+      "statement": "自洽原型将尝试CPU三维PIC有限间隙，先测实际覆盖/接口和吞吐。全轨迹禁止凭估计判不可行；2D slab将只作条件机制对照。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    }
+  ]
+}

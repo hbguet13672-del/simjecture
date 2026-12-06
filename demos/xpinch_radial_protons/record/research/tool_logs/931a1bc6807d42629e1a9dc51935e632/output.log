@@ -1,0 +1,5 @@
+remaining 15158.56181049347
+active finite_electrode_source_budget
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AttributeError: 'list' object has no attribute 'get'

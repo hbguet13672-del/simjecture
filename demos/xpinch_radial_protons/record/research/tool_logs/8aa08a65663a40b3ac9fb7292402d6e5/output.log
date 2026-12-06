@@ -1,0 +1,599 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+transport_resume_latest.json:22:    "last_error": "Cited evidence changed during global review",
+transport_resume_latest.json:28:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_resume_latest.json:35:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_resume_latest.json:132:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_resume_latest.json:168:      "next_actions": "Keep root active and proof disabled. Preserve the existing conditional trajectory conclusions and the prior unresolved independent verdict. First execute the boundary, inventory, and numerical-sensitivity gate; the missing bridge is whether experimentally admissible plasma dynamics generate the fields required for the observed emission. Advance to the paired self-consistent comparison only on a configuration that can address that bridge within the measured budget. Then challenge field sources and test a withheld prediction if the earlier results warrant it. Submit the affected PIC material with its new boundary and numerical evidence for independent review before granting physical mechanism credit. Preserve an insufficient outcome if the bridge remains unclosed; neither startup success nor the prescribed-field witnesses justify completion of the original goal.",
+transport_resume_latest.json:208:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_resume_latest.json:254:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_resume_latest.json:261:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_resume_latest.json:267:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_resume_latest.json:274:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_resume_latest.json:280:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_resume_latest.json:287:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_resume_latest.json:293:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_resume_latest.json:300:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_resume_latest.json:323:          "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_resume_latest.json:473:      "error": null,
+transport_resume_latest.json:553:      "error": null,
+transport_resume_latest.json:641:      "error": null,
+transport_resume_latest.json:714:      "error": null,
+transport_resume_latest.json:777:      "error": null,
+transport_resume_latest.json:859:      "error": null,
+transport_resume_latest.json:971:      "error": null,
+transport_resume_latest.json:1059:      "error": null,
+transport_resume_latest.json:1177:      "error": null,
+transport_resume_latest.json:1246:      "error": null,
+transport_resume_latest.json:1320:      "error": null,
+transport_resume_latest.json:1390:      "error": null,
+transport_resume_latest.json:1472:      "error": null,
+transport_resume_latest.json:1540:      "error": null,
+transport_resume_latest.json:1619:      "error": null,
+transport_resume_latest.json:1698:      "error": null,
+transport_resume_latest.json:1775:      "error": null,
+transport_resume_latest.json:1841:      "error": null,
+transport_resume_latest.json:1922:      "error": null,
+transport_resume_latest.json:2018:      "error": null,
+transport_resume_latest.json:2097:      "error": null,
+transport_resume_latest.json:2167:      "error": null,
+transport_resume_latest.json:2238:      "error": null,
+transport_resume_latest.json:2304:      "error": null,
+transport_resume_latest.json:2379:      "error": null,
+transport_resume_latest.json:2444:      "error": null,
+transport_resume_latest.json:2515:      "error": null,
+transport_resume_latest.json:2599:      "error": null,
+transport_resume_latest.json:2668:      "error": null,
+transport_resume_latest.json:2753:      "error": null,
+transport_resume_latest.json:2842:      "error": null,
+transport_resume_latest.json:2905:      "error": null,
+transport_resume_latest.json:3063:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_resume_latest.json:3094:          "The inspected work estimator independently integrates electric work and compares its sum with kinetic-energy change. Fixed spatial strata, deterministic hash selection and inverse-inclusion weights are implemented. The audit reports weighted L1 error 1.079%, estimated population-weight difference 1.564% and effective sample size about 383 from 640 tracked protons. Agreement of summed work does not independently validate each cylindrical component or rare energetic tails.",
+transport_resume_latest.json:3161:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_resume_latest.json:4989:        "cost_basis_error": null,
+transport_resume_latest.json:5053:        "cost_basis_error": null,
+transport_resume_latest.json:5120:        "cost_basis_error": null,
+transport_resume_latest.json:5186:        "cost_basis_error": null,
+transport_resume_latest.json:5251:        "cost_basis_error": null,
+transport_resume_latest.json:5327:        "cost_basis_error": null,
+transport_resume_latest.json:5400:        "cost_basis_error": null,
+transport_resume_latest.json:5467:        "cost_basis_error": null,
+transport_resume_latest.json:5536:        "cost_basis_error": null,
+transport_resume_latest.json:5608:        "cost_basis_error": null,
+transport_resume_latest.json:6747:                  "metric": "work_error",
+transport_resume_latest.json:6781:                  "metric": "work_error",
+transport_resume_latest.json:6851:          "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7"
+transport_resume_latest.json:6885:          "work_error": {
+transport_resume_latest.json:6902:          "work_error": [
+transport_resume_latest.json:6904:            "work_error"
+transport_resume_latest.json:6964:            "measurement_errors": {},
+transport_resume_latest.json:6968:              "work_error": 4.04209998805527e-12
+transport_resume_latest.json:6989:            "measurement_errors": {},
+transport_resume_latest.json:6995:              "work_error": 4.04209998805527e-12,
+transport_resume_latest.json:6996:              "work_error_dimensionless": 4.04209998805527e-12
+transport_resume_latest.json:7015:            "measurement_errors": {},
+transport_resume_latest.json:7018:              "max_angle_error_deg": 0.0021582634548380497,
+transport_resume_latest.json:7019:              "max_fine_potential_error": 1.1300067537985588e-06,
+transport_resume_latest.json:7020:              "max_fine_work_error": 5.258231627891519e-09,
+transport_resume_latest.json:7021:              "max_position_error_um": 0.0038297033207769504
+transport_resume_latest.json:7322:            "measurement_errors": {},
+transport_resume_latest.json:7346:            "measurement_errors": {},
+transport_resume_latest.json:7369:            "measurement_errors": {
+transport_resume_latest.json:7379:            "reason_code": "evidence_check_error",
+transport_resume_latest.json:7422:                  "metric": "energy_error",
+transport_resume_latest.json:7429:                  "metric": "canonical_error",
+transport_resume_latest.json:7456:                  "metric": "energy_error",
+transport_resume_latest.json:7463:                  "metric": "canonical_error",
+transport_resume_latest.json:7556:          "canonical_error": {
+transport_resume_latest.json:7562:          "energy_error": {
+transport_resume_latest.json:7583:          "canonical_error": [
+transport_resume_latest.json:7585:            "canonical_error"
+transport_resume_latest.json:7587:          "energy_error": [
+transport_resume_latest.json:7589:            "energy_error"
+transport_resume_latest.json:7686:            "measurement_errors": {},
+transport_resume_latest.json:7688:              "boris_angle_error": 0.015321869996132165,
+transport_resume_latest.json:7690:              "boris_position_error_um": 0.04376945213405148
+transport_resume_latest.json:7709:            "measurement_errors": {},
+transport_resume_latest.json:7712:              "pz_angle_reconstruction_error_deg": 1.8126253331452423e-05,
+transport_resume_latest.json:7714:              "selected_canonical_error": 8.626677150402884e-11
+transport_resume_latest.json:7732:            "measurement_errors": {},
+transport_resume_latest.json:7734:              "canonical_error": 3.628026483681879e-07,
+transport_resume_latest.json:7735:              "energy_error": 2.2046278136400588e-09,
+transport_resume_latest.json:8031:            "measurement_errors": {},
+transport_resume_latest.json:8266:            "measurement_errors": {},
+transport_resume_latest.json:8285:            "measurement_errors": {},
+transport_resume_latest.json:8303:            "measurement_errors": {},
+transport_resume_latest.json:8473:          "work_relative_l1_error": {
+transport_resume_latest.json:8502:          "work_relative_l1_error": [
+transport_resume_latest.json:8504:            "work_relative_l1_error"
+transport_resume_latest.json:8556:            "measurement_errors": {},
+transport_resume_latest.json:8583:            "measurement_errors": {},
+transport_resume_latest.json:8588:              "work_relative_l1_error": 0.0024290748596085807
+transport_resume_latest.json:8815:            "measurement_errors": {},
+transport_resume_latest.json:8836:            "measurement_errors": {},
+transport_resume_latest.json:8860:            "measurement_errors": {},
+transport_resume_latest.json:8882:            "measurement_errors": {},
+transport_resume_latest.json:8908:            "measurement_errors": {},
+transport_resume_latest.json:9168:            "measurement_errors": {},
+transport_resume_latest.json:9190:            "measurement_errors": {},
+transport_resume_latest.json:9215:            "measurement_errors": {},
+transport_resume_latest.json:9490:            "measurement_errors": {},
+transport_resume_latest.json:9493:              "full_scan_work_error": 4.04209998805527e-12,
+transport_resume_latest.json:9513:            "measurement_errors": {},
+transport_resume_latest.json:9519:              "work_relative_l1_error": 0.002466958931305915
+transport_resume_latest.json:9759:            "measurement_errors": {},
+transport_resume_latest.json:9783:            "measurement_errors": {},
+transport_resume_latest.json:9801:            "measurement_errors": {},
+transport_resume_latest.json:9825:            "measurement_errors": {},
+transport_resume_latest.json:9830:              "weighted_work_l1_error": 0.010786310360909457
+transport_resume_latest.json:9848:            "measurement_errors": {},
+transport_resume_latest.json:9853:              "work_l1_relative_error": 0.005955066400752326
+transport_latest_receipts.json:22:    "last_error": "Cited evidence changed during global review",
+transport_latest_receipts.json:28:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_latest_receipts.json:35:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_latest_receipts.json:132:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_latest_receipts.json:168:      "next_actions": "Keep root active and proof disabled. Preserve the existing conditional trajectory conclusions and the prior unresolved independent verdict. First execute the boundary, inventory, and numerical-sensitivity gate; the missing bridge is whether experimentally admissible plasma dynamics generate the fields required for the observed emission. Advance to the paired self-consistent comparison only on a configuration that can address that bridge within the measured budget. Then challenge field sources and test a withheld prediction if the earlier results warrant it. Submit the affected PIC material with its new boundary and numerical evidence for independent review before granting physical mechanism credit. Preserve an insufficient outcome if the bridge remains unclosed; neither startup success nor the prescribed-field witnesses justify completion of the original goal.",
+transport_latest_receipts.json:208:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_latest_receipts.json:254:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_latest_receipts.json:261:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_latest_receipts.json:267:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_latest_receipts.json:274:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_latest_receipts.json:280:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_latest_receipts.json:287:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_latest_receipts.json:293:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_latest_receipts.json:300:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_latest_receipts.json:323:          "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_latest_receipts.json:473:      "error": null,
+transport_latest_receipts.json:553:      "error": null,
+transport_latest_receipts.json:641:      "error": null,
+transport_latest_receipts.json:714:      "error": null,
+transport_latest_receipts.json:777:      "error": null,
+transport_latest_receipts.json:859:      "error": null,
+transport_latest_receipts.json:971:      "error": null,
+transport_latest_receipts.json:1059:      "error": null,
+transport_latest_receipts.json:1177:      "error": null,
+transport_latest_receipts.json:1246:      "error": null,
+transport_latest_receipts.json:1320:      "error": null,
+transport_latest_receipts.json:1390:      "error": null,
+transport_latest_receipts.json:1472:      "error": null,
+transport_latest_receipts.json:1540:      "error": null,
+transport_latest_receipts.json:1619:      "error": null,
+transport_latest_receipts.json:1698:      "error": null,
+transport_latest_receipts.json:1775:      "error": null,
+transport_latest_receipts.json:1841:      "error": null,
+transport_latest_receipts.json:1922:      "error": null,
+transport_latest_receipts.json:2018:      "error": null,
+transport_latest_receipts.json:2097:      "error": null,
+transport_latest_receipts.json:2167:      "error": null,
+transport_latest_receipts.json:2238:      "error": null,
+transport_latest_receipts.json:2304:      "error": null,
+transport_latest_receipts.json:2379:      "error": null,
+transport_latest_receipts.json:2444:      "error": null,
+transport_latest_receipts.json:2515:      "error": null,
+transport_latest_receipts.json:2599:      "error": null,
+transport_latest_receipts.json:2668:      "error": null,
+transport_latest_receipts.json:2753:      "error": null,
+transport_latest_receipts.json:2842:      "error": null,
+transport_latest_receipts.json:2905:      "error": null,
+transport_latest_receipts.json:3063:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_latest_receipts.json:3094:          "The inspected work estimator independently integrates electric work and compares its sum with kinetic-energy change. Fixed spatial strata, deterministic hash selection and inverse-inclusion weights are implemented. The audit reports weighted L1 error 1.079%, estimated population-weight difference 1.564% and effective sample size about 383 from 640 tracked protons. Agreement of summed work does not independently validate each cylindrical component or rare energetic tails.",
+transport_latest_receipts.json:3161:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_latest_receipts.json:4989:        "cost_basis_error": null,
+transport_latest_receipts.json:5053:        "cost_basis_error": null,
+transport_latest_receipts.json:5120:        "cost_basis_error": null,
+transport_latest_receipts.json:5186:        "cost_basis_error": null,
+transport_latest_receipts.json:5251:        "cost_basis_error": null,
+transport_latest_receipts.json:5327:        "cost_basis_error": null,
+transport_latest_receipts.json:5400:        "cost_basis_error": null,
+transport_latest_receipts.json:5467:        "cost_basis_error": null,
+transport_latest_receipts.json:5536:        "cost_basis_error": null,
+transport_latest_receipts.json:5608:        "cost_basis_error": null,
+transport_latest_receipts.json:6747:                  "metric": "work_error",
+transport_latest_receipts.json:6781:                  "metric": "work_error",
+transport_latest_receipts.json:6851:          "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7"
+transport_latest_receipts.json:6885:          "work_error": {
+transport_latest_receipts.json:6902:          "work_error": [
+transport_latest_receipts.json:6904:            "work_error"
+transport_latest_receipts.json:6964:            "measurement_errors": {},
+transport_latest_receipts.json:6968:              "work_error": 4.04209998805527e-12
+transport_latest_receipts.json:6989:            "measurement_errors": {},
+transport_latest_receipts.json:6995:              "work_error": 4.04209998805527e-12,
+transport_latest_receipts.json:6996:              "work_error_dimensionless": 4.04209998805527e-12
+transport_latest_receipts.json:7015:            "measurement_errors": {},
+transport_latest_receipts.json:7018:              "max_angle_error_deg": 0.0021582634548380497,
+transport_latest_receipts.json:7019:              "max_fine_potential_error": 1.1300067537985588e-06,
+transport_latest_receipts.json:7020:              "max_fine_work_error": 5.258231627891519e-09,
+transport_latest_receipts.json:7021:              "max_position_error_um": 0.0038297033207769504
+transport_latest_receipts.json:7322:            "measurement_errors": {},
+transport_latest_receipts.json:7346:            "measurement_errors": {},
+transport_latest_receipts.json:7369:            "measurement_errors": {
+transport_latest_receipts.json:7379:            "reason_code": "evidence_check_error",
+transport_latest_receipts.json:7422:                  "metric": "energy_error",
+transport_latest_receipts.json:7429:                  "metric": "canonical_error",
+transport_latest_receipts.json:7456:                  "metric": "energy_error",
+transport_latest_receipts.json:7463:                  "metric": "canonical_error",
+transport_latest_receipts.json:7556:          "canonical_error": {
+transport_latest_receipts.json:7562:          "energy_error": {
+transport_latest_receipts.json:7583:          "canonical_error": [
+transport_latest_receipts.json:7585:            "canonical_error"
+transport_latest_receipts.json:7587:          "energy_error": [
+transport_latest_receipts.json:7589:            "energy_error"
+transport_latest_receipts.json:7686:            "measurement_errors": {},
+transport_latest_receipts.json:7688:              "boris_angle_error": 0.015321869996132165,
+transport_latest_receipts.json:7690:              "boris_position_error_um": 0.04376945213405148
+transport_latest_receipts.json:7709:            "measurement_errors": {},
+transport_latest_receipts.json:7712:              "pz_angle_reconstruction_error_deg": 1.8126253331452423e-05,
+transport_latest_receipts.json:7714:              "selected_canonical_error": 8.626677150402884e-11
+transport_latest_receipts.json:7732:            "measurement_errors": {},
+transport_latest_receipts.json:7734:              "canonical_error": 3.628026483681879e-07,
+transport_latest_receipts.json:7735:              "energy_error": 2.2046278136400588e-09,
+transport_latest_receipts.json:8031:            "measurement_errors": {},
+transport_latest_receipts.json:8266:            "measurement_errors": {},
+transport_latest_receipts.json:8285:            "measurement_errors": {},
+transport_latest_receipts.json:8303:            "measurement_errors": {},
+transport_latest_receipts.json:8473:          "work_relative_l1_error": {
+transport_latest_receipts.json:8502:          "work_relative_l1_error": [
+transport_latest_receipts.json:8504:            "work_relative_l1_error"
+transport_latest_receipts.json:8556:            "measurement_errors": {},
+transport_latest_receipts.json:8583:            "measurement_errors": {},
+transport_latest_receipts.json:8588:              "work_relative_l1_error": 0.0024290748596085807
+transport_latest_receipts.json:8815:            "measurement_errors": {},
+transport_latest_receipts.json:8836:            "measurement_errors": {},
+transport_latest_receipts.json:8860:            "measurement_errors": {},
+transport_latest_receipts.json:8882:            "measurement_errors": {},
+transport_latest_receipts.json:8908:            "measurement_errors": {},
+transport_latest_receipts.json:9168:            "measurement_errors": {},
+transport_latest_receipts.json:9190:            "measurement_errors": {},
+transport_latest_receipts.json:9215:            "measurement_errors": {},
+transport_latest_receipts.json:9490:            "measurement_errors": {},
+transport_latest_receipts.json:9493:              "full_scan_work_error": 4.04209998805527e-12,
+transport_latest_receipts.json:9513:            "measurement_errors": {},
+transport_latest_receipts.json:9519:              "work_relative_l1_error": 0.002466958931305915
+transport_latest_receipts.json:9759:            "measurement_errors": {},
+transport_latest_receipts.json:9783:            "measurement_errors": {},
+transport_latest_receipts.json:9801:            "measurement_errors": {},
+transport_latest_receipts.json:9825:            "measurement_errors": {},
+transport_latest_receipts.json:9830:              "weighted_work_l1_error": 0.010786310360909457
+transport_latest_receipts.json:9848:            "measurement_errors": {},
+transport_latest_receipts.json:9853:              "work_l1_relative_error": 0.005955066400752326
+transport_decision_resume.json:22:    "last_error": "Cited evidence changed during global review",
+transport_decision_resume.json:28:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_decision_resume.json:35:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_decision_resume.json:132:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_decision_resume.json:168:      "next_actions": "Keep root active and proof disabled. Preserve the existing conditional trajectory conclusions and the prior unresolved independent verdict. First execute the boundary, inventory, and numerical-sensitivity gate; the missing bridge is whether experimentally admissible plasma dynamics generate the fields required for the observed emission. Advance to the paired self-consistent comparison only on a configuration that can address that bridge within the measured budget. Then challenge field sources and test a withheld prediction if the earlier results warrant it. Submit the affected PIC material with its new boundary and numerical evidence for independent review before granting physical mechanism credit. Preserve an insufficient outcome if the bridge remains unclosed; neither startup success nor the prescribed-field witnesses justify completion of the original goal.",
+transport_decision_resume.json:208:              "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_decision_resume.json:254:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_decision_resume.json:261:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_decision_resume.json:267:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_decision_resume.json:274:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_decision_resume.json:280:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_decision_resume.json:287:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_decision_resume.json:293:          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+transport_decision_resume.json:300:          "The summary and outward-event audit reuse the original trajectories and Boris outputs; they are not independent physical repetitions. The prior independent review correctly leaves the experimental proposition unresolved [root:exp_59d1cdc5dba2d6f12f0fc139; root:exp_d50337cc3b94ff124fe861e0; root:review_d04c77dd7df797146564429d]."
+transport_decision_resume.json:323:          "decision_rule": "Proceed to experimental mechanism evidence only if a defensible boundary and inventory mapping exists and the boundary/numerical variations do not change the relevant mechanism classification or ability to reach the MeV range. Judge energy-ledger error against the energy transfer being attributed, as well as total stored energy. If the field is set by the absorbing boundary or the conclusion changes with resolution, repair that specific issue before a long evidence run. If an affordable qualified configuration cannot be obtained, report the self-consistent bridge as unresolved and retain the conditional orbit result; do not interpret computational failure as physical exclusion.",
+transport_decision_resume.json:473:      "error": null,
+transport_decision_resume.json:553:      "error": null,
+transport_decision_resume.json:641:      "error": null,
+transport_decision_resume.json:714:      "error": null,
+transport_decision_resume.json:777:      "error": null,
+transport_decision_resume.json:859:      "error": null,
+transport_decision_resume.json:971:      "error": null,
+transport_decision_resume.json:1059:      "error": null,
+transport_decision_resume.json:1177:      "error": null,
+transport_decision_resume.json:1246:      "error": null,
+transport_decision_resume.json:1320:      "error": null,
+transport_decision_resume.json:1390:      "error": null,
+transport_decision_resume.json:1472:      "error": null,
+transport_decision_resume.json:1540:      "error": null,
+transport_decision_resume.json:1619:      "error": null,
+transport_decision_resume.json:1698:      "error": null,
+transport_decision_resume.json:1775:      "error": null,
+transport_decision_resume.json:1841:      "error": null,
+transport_decision_resume.json:1922:      "error": null,
+transport_decision_resume.json:2018:      "error": null,
+transport_decision_resume.json:2097:      "error": null,
+transport_decision_resume.json:2167:      "error": null,
+transport_decision_resume.json:2238:      "error": null,
+transport_decision_resume.json:2304:      "error": null,
+transport_decision_resume.json:2379:      "error": null,
+transport_decision_resume.json:2444:      "error": null,
+transport_decision_resume.json:2515:      "error": null,
+transport_decision_resume.json:2599:      "error": null,
+transport_decision_resume.json:2668:      "error": null,
+transport_decision_resume.json:2753:      "error": null,
+transport_decision_resume.json:2842:      "error": null,
+transport_decision_resume.json:2905:      "error": null,
+transport_decision_resume.json:3063:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_decision_resume.json:3094:          "The inspected work estimator independently integrates electric work and compares its sum with kinetic-energy change. Fixed spatial strata, deterministic hash selection and inverse-inclusion weights are implemented. The audit reports weighted L1 error 1.079%, estimated population-weight difference 1.564% and effective sample size about 383 from 640 tracked protons. Agreement of summed work does not independently validate each cylindrical component or rare energetic tails.",
+transport_decision_resume.json:3161:          "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+transport_decision_resume.json:4989:        "cost_basis_error": null,
+transport_decision_resume.json:5053:        "cost_basis_error": null,
+transport_decision_resume.json:5120:        "cost_basis_error": null,
+transport_decision_resume.json:5186:        "cost_basis_error": null,
+transport_decision_resume.json:5251:        "cost_basis_error": null,
+transport_decision_resume.json:5327:        "cost_basis_error": null,
+transport_decision_resume.json:5400:        "cost_basis_error": null,
+transport_decision_resume.json:5467:        "cost_basis_error": null,
+transport_decision_resume.json:5536:        "cost_basis_error": null,
+transport_decision_resume.json:5608:        "cost_basis_error": null,
+transport_decision_resume.json:6747:                  "metric": "work_error",
+transport_decision_resume.json:6781:                  "metric": "work_error",
+transport_decision_resume.json:6851:          "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7"
+transport_decision_resume.json:6885:          "work_error": {
+transport_decision_resume.json:6902:          "work_error": [
+transport_decision_resume.json:6904:            "work_error"
+transport_decision_resume.json:6964:            "measurement_errors": {},
+transport_decision_resume.json:6968:              "work_error": 4.04209998805527e-12
+transport_decision_resume.json:6989:            "measurement_errors": {},
+transport_decision_resume.json:6995:              "work_error": 4.04209998805527e-12,
+transport_decision_resume.json:6996:              "work_error_dimensionless": 4.04209998805527e-12
+transport_decision_resume.json:7015:            "measurement_errors": {},
+transport_decision_resume.json:7018:              "max_angle_error_deg": 0.0021582634548380497,
+transport_decision_resume.json:7019:              "max_fine_potential_error": 1.1300067537985588e-06,
+transport_decision_resume.json:7020:              "max_fine_work_error": 5.258231627891519e-09,
+transport_decision_resume.json:7021:              "max_position_error_um": 0.0038297033207769504
+transport_decision_resume.json:7322:            "measurement_errors": {},
+transport_decision_resume.json:7346:            "measurement_errors": {},
+transport_decision_resume.json:7369:            "measurement_errors": {
+transport_decision_resume.json:7379:            "reason_code": "evidence_check_error",
+transport_decision_resume.json:7422:                  "metric": "energy_error",
+transport_decision_resume.json:7429:                  "metric": "canonical_error",
+transport_decision_resume.json:7456:                  "metric": "energy_error",
+transport_decision_resume.json:7463:                  "metric": "canonical_error",
+transport_decision_resume.json:7556:          "canonical_error": {
+transport_decision_resume.json:7562:          "energy_error": {
+transport_decision_resume.json:7583:          "canonical_error": [
+transport_decision_resume.json:7585:            "canonical_error"
+transport_decision_resume.json:7587:          "energy_error": [
+transport_decision_resume.json:7589:            "energy_error"
+transport_decision_resume.json:7686:            "measurement_errors": {},
+transport_decision_resume.json:7688:              "boris_angle_error": 0.015321869996132165,
+transport_decision_resume.json:7690:              "boris_position_error_um": 0.04376945213405148
+transport_decision_resume.json:7709:            "measurement_errors": {},
+transport_decision_resume.json:7712:              "pz_angle_reconstruction_error_deg": 1.8126253331452423e-05,
+transport_decision_resume.json:7714:              "selected_canonical_error": 8.626677150402884e-11
+transport_decision_resume.json:7732:            "measurement_errors": {},
+transport_decision_resume.json:7734:              "canonical_error": 3.628026483681879e-07,
+transport_decision_resume.json:7735:              "energy_error": 2.2046278136400588e-09,
+transport_decision_resume.json:8031:            "measurement_errors": {},
+transport_decision_resume.json:8266:            "measurement_errors": {},
+transport_decision_resume.json:8285:            "measurement_errors": {},
+transport_decision_resume.json:8303:            "measurement_errors": {},
+transport_decision_resume.json:8473:          "work_relative_l1_error": {
+transport_decision_resume.json:8502:          "work_relative_l1_error": [
+transport_decision_resume.json:8504:            "work_relative_l1_error"
+transport_decision_resume.json:8556:            "measurement_errors": {},
+transport_decision_resume.json:8583:            "measurement_errors": {},
+transport_decision_resume.json:8588:              "work_relative_l1_error": 0.0024290748596085807
+transport_decision_resume.json:8815:            "measurement_errors": {},
+transport_decision_resume.json:8836:            "measurement_errors": {},
+transport_decision_resume.json:8860:            "measurement_errors": {},
+transport_decision_resume.json:8882:            "measurement_errors": {},
+transport_decision_resume.json:8908:            "measurement_errors": {},
+transport_decision_resume.json:9168:            "measurement_errors": {},
+transport_decision_resume.json:9190:            "measurement_errors": {},
+transport_decision_resume.json:9215:            "measurement_errors": {},
+transport_decision_resume.json:9490:            "measurement_errors": {},
+transport_decision_resume.json:9493:              "full_scan_work_error": 4.04209998805527e-12,
+transport_decision_resume.json:9513:            "measurement_errors": {},
+transport_decision_resume.json:9519:              "work_relative_l1_error": 0.002466958931305915
+transport_decision_resume.json:9759:            "measurement_errors": {},
+transport_decision_resume.json:9783:            "measurement_errors": {},
+transport_decision_resume.json:9801:            "measurement_errors": {},
+transport_decision_resume.json:9825:            "measurement_errors": {},
+transport_decision_resume.json:9830:              "weighted_work_l1_error": 0.010786310360909457
+transport_decision_resume.json:9848:            "measurement_errors": {},
+transport_decision_resume.json:9853:              "work_l1_relative_error": 0.005955066400752326
+# Source intervention variant; same WarpX solver; momentum source recorded separately.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1])
+# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.
+# Simple random sampling without replacement within strata; record HT inclusion weights.
+radii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb
+priority=hids.astype(np.uint64)^np.uint64(271828)
+with np.errstate(over='ignore'):
+ priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)
+selected=[];inclusion={};stratum_rows=[]
+for st in np.unique(strata):
+ inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())
+ for j in ii:inclusion[int(hids[j])]=k/n
+ stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})
+selected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])
+sample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}
+sample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)
+Path('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))
+for ident,x,u,w in zip(hids,hx,hu,hw):
+ if ident in chosen:
+  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}
+for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+ a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+ # trapezoidal integration of nodal axes, cell integral on cell-centered axes.
+ weights=np.ones(a0.shape)
+ for axis in range(3):
+  if a0.shape[axis]==cells[axis]+1:
+   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5
+ initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))
+initial_energy+=initial_particle_energy
+
+def before():
+ global saved,Eold,diag_time
+ t0=time.monotonic()
+ ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)
+ saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}
+ Eold=electric();diag_time+=time.monotonic()-t0
+
+def scrape():
+ global diag_time
+ t0=time.monotonic(); Enew=None
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc)
+  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)
+  if np.any(outside):
+   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]
+   # Unique face assignment at corners: first violated dimension, then its side.
+   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])
+   for f in range(6):
+    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))
+  if isp!=1: continue
+  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]
+  if len(ids1)==0:continue
+  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()
+  # Unwrap a possible periodic crossing before midpoint work integration.
+  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])
+  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])
+  # Independent field integral. No kinetic increment enters the work estimate.
+  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))
+  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)
+  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius
+  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius
+  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)
+  kval=kinetic(u1,m)
+  for j,i in enumerate(ids1):
+   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1
+ diag_time+=time.monotonic()-t0
+callbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)
+
+def finalize_diagnostics():
+ global diagnostic_summary
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))
+
+# All raw fields used below are taken from the self-consistent solver.
+history=[]
+boundary_step=0
+def sample_boundary():
+ global boundary_step
+ boundary_step+=1
+ if boundary_step%100: return
+ row={'step':boundary_step}
+ for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+  row[component+'_max_abs']=float(np.max(np.abs(arr)))
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)
+  charge=[-e,e,6*e][isp]
+  row[names[isp]+'_number']=float(w.sum())
+  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))
+  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.
+ history.append(row)
+ Path('boundary_history.json').write_text(json.dumps(history))
+callbacks.installafterstep(sample_boundary)
+
+# Source-specific diagnostics; reference sphere is a model volume, not experimental virtual source.
+source_history=[]
+charges=[-e,e,6*e]
+center=np.array([0.,0.,1.25e-3]); ref_radius=105e-6
+# Fixed diagnostic points, identical physical coordinates on both meshes.
+angles=np.arange(8)*2*np.pi/8
+probe_x=np.array([[rr*np.cos(th),rr*np.sin(th),zz] for rr in [52.5e-6,105e-6,157.5e-6] for zz in [1.1975e-3,1.25e-3,1.3025e-3] for th in angles])
+probe_r=np.hypot(probe_x[:,0],probe_x[:,1])
+last_probe=None
+last_probe_time=None
+initial_h_j=float(sum(kinetic(read_pc(pcs[1])[2],masses[1])*read_pc(pcs[1])[3]))
+def transport_sample(initial=False):
+ global last_probe,last_probe_time
+ step=0 if initial else boundary_step
+ if (not initial) and step%100: return
+ row={'step':step,'time_s':step*dt,'species':{}}
+ totalq=0.
+ for isp,(pc,m,q) in enumerate(zip(pcs,masses,charges)):
+  ids,x,u,w=read_pc(pc);v=u/np.sqrt(1+np.sum(u*u,axis=1)[:,None]/c**2)
+  sphere=np.sum((x-center)**2,axis=1)<ref_radius**2
+  rr=np.hypot(x[:,0],x[:,1]);vr=np.divide(x[:,0]*v[:,0]+x[:,1]*v[:,1],rr,out=np.zeros_like(rr),where=rr>0)
+  qs=float(np.sum(q*w[sphere]));totalq+=qs
+  row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}
+ row['sphere_net_charge_nc']=totalq*1e9
+ efield=electric();ep=gather(efield,probe_x)
+ # Cartesian curl-B on each native Yee component; differentiate at its own stagger,
+ # then interpolate to fixed probes. This is a diagnostic estimate, not a solver change.
+ bs=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Bx','By','Bz']]
+ curl=np.stack([gather([np.gradient(bs[2],spacing[1],axis=1)],probe_x)[:,0]-gather([np.gradient(bs[1],spacing[2],axis=2)],probe_x)[:,0],gather([np.gradient(bs[0],spacing[2],axis=2)],probe_x)[:,0]-gather([np.gradient(bs[2],spacing[0],axis=0)],probe_x)[:,0],gather([np.gradient(bs[1],spacing[0],axis=0)],probe_x)[:,0]-gather([np.gradient(bs[0],spacing[1],axis=1)],probe_x)[:,0]],axis=1)
+ js=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Jx','Jy','Jz']]
+ jp=gather(js,probe_x)
+ radial=lambda a:(a[:,0]*probe_x[:,0]+a[:,1]*probe_x[:,1])/probe_r
+ er=radial(ep);cb=radial(c*c*curl);jc=radial(-jp/eps)
+ row.update(er_probe_v_m=er.tolist(),curl_b_radial_v_m_s=cb.tolist(),minus_j_radial_v_m_s=jc.tolist())
+ if last_probe is not None:
+  dedt=(er-last_probe)/(step*dt-last_probe_time)
+  row['finite_difference_d_er_v_m_s']=dedt.tolist()
+  row['maxwell_source_mismatch_rms_v_m_s']=float(np.sqrt(np.mean((dedt-cb-jc)**2)))
+  row['maxwell_source_scale_rms_v_m_s']=float(np.sqrt(np.mean(cb**2+jc**2)))
+ last_probe=er.copy();last_probe_time=step*dt
+ source_history.append(row)
+transport_sample(initial=True)
+callbacks.installafterstep(transport_sample)
+original_finalize=finalize_diagnostics
+def finalize_diagnostics():
+ original_finalize()
+ # Retain final native staggered arrays to permit independent volume quadrature.
+ np.savez_compressed('final_native_fields.npz',**{k:np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Ex','Ey','Ez','Bx','By','Bz']},cells=cells,spacing=spacing)
+ Path('transport_history.json').write_text(json.dumps(source_history,indent=2))
+ ids,x,u,w=read_pc(pcs[1]);hfinal=float(np.sum(kinetic(u,masses[1])*w))
+ gain=hfinal+float(absorbed[1].sum())-initial_h_j
+ rec=json.loads(Path('particle_work.json').read_text());weights=np.array([x['statistical_weight'] for x in rec]);dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);we=np.array([x['work_error_j'] for x in rec])
+ summary={'transport':args.transport,'refine':args.refine,'actual_end_ps':float(source_history[-1]['time_s']*1e12),'source_energy_j':source_record['external_energy_j'],'final_charge_nc':source_history[-1]['sphere_net_charge_nc'],'hydrogen_gain_j':gain,'closure_j':diagnostic_summary['energy_closure_error_j'],'resolvable':False,'resolvable_scope':'single trajectory cannot establish matched response or refinement','initial_hydrogen_j':initial_h_j,'final_hydrogen_j':hfinal,'absorbed_hydrogen_j':float(absorbed[1].sum()),'work_weighted_l1_relative':float(np.sum(weights*np.abs(we))/max(np.sum(weights*np.abs(dk)),1e-99)),'sample_work_j':{k:float(sum(v['statistical_weight']*v[k] for v in rec)) for k in ['wr_j','wphi_j','wz_j']},'initial_total_including_source_j':initial_energy,'initial_total_before_source_j':initial_energy-source_record['external_energy_j'],'final_native_field_quadrature_note':'native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic','source_record':source_record,'source_history_rows':len(source_history),'limitations':['conditional periodic column, no experimental electrode/return-current mapping','electron Debye/skin scales unresolved','source impulse is an externally supplied physical variant','Maxwell source finite differences and time mismatch separately reported','no experimental MeV qualification']}
+ Path('transport_summary.json').write_text(json.dumps(summary,indent=2))
+# Frozen conditional momentum-source intervention; no edit of Maxwell fields.
+from hashlib import sha256
+pc_source=particle_containers.ParticleContainerWrapper('electrons')
+components={k:pc_source.get_particle_real_arrays(k,0) for k in ['x','y','z','ux','uy','uz','w']}
+qbefore=0.;kbefore=0.;kafter=0.;selected_weight=0.;selected_n=0; impulse=np.zeros(3);current_before=0.;current_after=0.;id_hash=sha256()
+for tile in range(len(components['x'])):
+ x0=np.stack([components[k][tile] for k in ['x','y','z']],axis=1)
+ u0=np.stack([components[k][tile] for k in ['ux','uy','uz']],axis=1)
+ w0=np.asarray(components['w'][tile]);g0=np.sqrt(1+np.sum(u0*u0,axis=1)/c**2)
+ mask=np.sum((x0-np.array([0.,0.,1.25e-3]))**2,axis=1)<(105e-6)**2
+ id_hash.update(np.ascontiguousarray(x0[mask]).tobytes());id_hash.update(np.ascontiguousarray(w0[mask]).tobytes())
+ selected_weight+=float(w0[mask].sum());selected_n+=int(mask.sum());qbefore+=float(-e*w0.sum())
+ kbefore+=float(np.sum(w0*me*c*c*(np.sum(u0*u0,axis=1)/c**2)/(g0+1)))
+ current_before+=float(np.sum(-e*w0*u0[:,2]/g0)/2.5e-3)
+ u1=u0.copy()
+ if args.transport!='none':
+  g1=g0[mask]+100e3*e/(me*c*c);speed_u=c*np.sqrt(g1*g1-1)
+  if args.transport=='radial':
+   r0=np.hypot(x0[mask,0],x0[mask,1]);unit=np.zeros((len(r0),3));unit[:,0]=np.divide(x0[mask,0],r0,out=np.ones_like(r0),where=r0>0);unit[:,1]=np.divide(x0[mask,1],r0,out=np.zeros_like(r0),where=r0>0)
+  else:
+   unit=np.zeros((int(mask.sum()),3));unit[:,2]=-1.
+  u1[mask]=speed_u[:,None]*unit
+  for j,k in enumerate(['ux','uy','uz']):components[k][tile][:]=u1[:,j]
+ gg=np.sqrt(1+np.sum(u1*u1,axis=1)/c**2)
+ kafter+=float(np.sum(w0*me*c*c*(np.sum(u1*u1,axis=1)/c**2)/(gg+1)))
+ impulse+=np.sum(w0[:,None]*me*(u1-u0),axis=0)
+ current_after+=float(np.sum(-e*w0*u1[:,2]/gg)/2.5e-3)
+source_record={'mode':args.transport,'source_radius_um':105.,'center_m':[0.,0.,1.25e-3],'selected_macro_n':selected_n,'selected_electron_number':selected_weight,'selected_position_weight_sha256':id_hash.hexdigest(),'pre_electron_charge_c':qbefore,'external_charge_c':0.,'electron_energy_before_j':kbefore,'electron_energy_after_j':kafter,'external_energy_j':kafter-kbefore,'target_energy_j':(0. if args.transport=='none' else selected_weight*100e3*e),'external_momentum_kg_m_s':impulse.tolist(),'domain_axial_current_before_a':current_before,'domain_axial_current_after_a':current_after,'impulse_time_s':0.,'source_current_note':'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation','physical_variant':True}
+Path('transport_source_record.json').write_text(json.dumps(source_record,indent=2))
+assert selected_n>0,'source sphere contains no macroparticles'
+assert abs(source_record['external_energy_j']-source_record['target_energy_j'])<max(1e-12,abs(source_record['target_energy_j'])*1e-10)

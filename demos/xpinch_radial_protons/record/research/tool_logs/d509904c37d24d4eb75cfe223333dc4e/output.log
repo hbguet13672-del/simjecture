@@ -1,0 +1,34 @@
+now 1796460260.1964042
+{'id': 'exp_9ebf568561c8dfee8d11e8ed', 'status': 'succeeded', 'error': None, 'execution': {'isolation_backend': 'process-cooperative', 'returncode': 0, 'stdout': '{"max_geometry_shift": 0.10954064657976614, "mesh_relative": 4.7734177233804687e-05, "reference_voltage_ratio": 0.9567073914301486, "reference_charge_nc": 40.297926792053616, "sensitive_charge_nc": 43.29599579496389, "sensitive_name": "source_low", "control_relative": 0.00035534048408925045, "control_mesh_relative": 0.0010199805550538121, "boundary_rms_max": 0.00043374835904588674, "boundary_max": 0.006167552524041995, "complete_solver_wall_s": 31.492012073053047, "source_experiments": ["exp_f746809d1673b2a05684a66d", "exp_01bb0dc382f479be95871b57"], "qualification": "Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.", "review_basis": "03e752a12c2440dab83c037521612c98 revise", "decision": "Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification."}', 'stderr': '', 'timed_out': False, 'cancelled': False, 'workspace_exceeded': False, 'temporary_root': '/home/lenovo/.local/state/simjecture/experiment-workspaces', 'peak_workspace_bytes': 870783, 'retained_workspace_bytes': 542585, 'partial_outputs': {}, 'omitted_output_count': 0, 'output_collection_errors': [], 'stdout_truncated': False, 'stderr_truncated': False, 'heartbeat_count': 0, 'wall_seconds': 1.2104892939678393, 'workspace_bytes': 542585, 'executor_sha256': '3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975', 'simulation_policy': {'mode': 'health_review', 'review_after_seconds': 7200, 'review_interval_seconds': 900}, 'driver_timeout_policy_sha256': 'fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc', 'resource_limits': {'max_file_bytes': 4294967296, 'max_workspace_bytes': 4294967296, 'max_memory_bytes': 4294967296}}}
+files
+source_selection_status.json
+status_before_scope_review.json
+review_linked_status.json
+current_transport_status.json
+scope_status.json
+transport_current_status.json
+transport_resume_status.json
+resume_actual_status.json
+live_status_transport.json
+audit_start_status.json
+continuation_status.json
+after_audit_tool_error_status.json
+resume_global_status.json
+field_source_status.json
+transport_handoff_status.json
+current_lab_status.json
+boundary_run_status.json
+transport_launch_status.json
+scope_director_status.json
+source_bound_status.json
+electrode_status.json
+resume_status.json
+transport_review_continuation_status.json
+bridge_actual_status.json
+source_closeout_status.json
+current_status.json
+live_status.json
+resume_evidence_status.json
+transport_latest_status.json
+latest_status.json
+resume_full_status.json

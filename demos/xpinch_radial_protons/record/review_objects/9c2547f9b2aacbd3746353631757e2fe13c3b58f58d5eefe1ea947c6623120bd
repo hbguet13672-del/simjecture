@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_5808966ed8dd42ed8b4505439140a6fe", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "warpx", "path": "examples/minimal_smoke.py", "offset": 0}

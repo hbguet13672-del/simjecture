@@ -24,14 +24,15 @@ packet; changing them requires a new study.
 
 The generated `research/lab.py` offers a small evidence API. Optional
 [research memory and comparison helpers](research-memory.md) keep observations,
-interpretations and attempts traceable. Instrument-backed studies also use
-[methods review](minimal-oversight.md). Core operations include:
+interpretations and attempts traceable. Prior [methods review](minimal-oversight.md)
+is available when explicitly required. Core operations include:
 
 ```python
 from lab import lab
 
 experiment = lab.run("calculation.py", args=["--n", "128"],
-                     inputs=["helper.py"], outputs=["result.json"], key="case-128")
+                     inputs=["helper.py"], outputs=["result.json"], key="case-128",
+                     title="Check numerical convergence at 128 grid points")
 state = lab.status()  # Compact receipts; compact=False includes full metadata.
 # After the experiment reports succeeded:
 request = lab.review([experiment["id"]], "The finite result supports ...",
@@ -41,6 +42,76 @@ request = lab.review([experiment["id"]], "The finite result supports ...",
                                 "outcome": "Every declared case passed"})
 review = lab.review_status(request["id"])
 ```
+
+Give `lab.run` and `lab.analyze` a short `title` describing the scientific action
+and its target or key condition, in the question's language (up to 240 characters).
+For example, use “Compare periods at 10° and 60°” or “Check timestep convergence”.
+The exploration tree uses this title; program paths and retry keys remain in its
+execution details. Titles describe intended work, without asserting a result.
+The first receipt retains its title. Titles do not affect execution identity:
+retrying with a different title returns the same receipt and does not rename it.
+Older receipts use their linked test plan when available, otherwise a neutral
+experiment type and chronological number. No historical receipt is rewritten.
+
+The agent chooses the exploration structure in **Auto** mode. Sustained research
+with distinct subquestions can retain the original macro tree (as in X-pinch);
+a simple investigation can use a brief map of research steps. The study preparation
+form and each study's exploration panel offer **Auto**, **Macro exploration tree**
+and **Brief exploration map**. A manual choice takes priority over the agent's
+choice and reaches its next research turn. Changing it does not restart a study.
+The CLI equivalent for a new study is `--exploration-structure auto|macro|brief`.
+
+Read the current preference and claim-specific map with `lab.exploration_map()`.
+Record a lightweight diagram with descriptive titles and actual receipt IDs:
+
+```python
+lab.exploration_map(
+    mode="brief", claim="root", rationale="One comparison and its numerical controls",
+    nodes=[
+        {"id": "compare", "title": "Compare periods at 10° and 60°",
+         "experiments": [experiment["id"]]},
+        {"id": "control", "parent": "compare", "title": "Check timestep convergence",
+         "experiments": [control["id"]]},
+    ],
+)
+```
+
+Several receipts can belong to one step; planned steps can have none. Use
+`mode="macro"` and `kind="subproblem"` parents for macro decomposition, or retain
+the existing `lab.explore` macro tree. A repaired claim uses its commitment ID.
+Maps retain revision history and cannot attach another claim's experiments.
+The native tool is `record_exploration_map`. Diagram updates do not schedule
+experiments or decide scientific verdicts.
+
+## Science-first execution
+
+New enhanced studies use `workflow_policy="science_first"` in the browser, CLI and
+`ResearchService.create`. Run simulations and analyses directly: no planning tree,
+portfolio, subjective score, frozen direction plan or method approval is required
+before an ordinary run. The worker chooses controls to resolve a specific scientific
+uncertainty. Source/input snapshots, actual outputs, resource limits, explicit operator
+requirements and prospective commitments still apply.
+
+For exploration, write `RESULTS.md` and call `lab.assess_report(...)`. This records
+delivery automatically and uses one independent reviewer for the scientific argument
+and its report. It needs no separate Director handoff approval or approved claim for
+each tree leaf. The reviewer can use the same result across several relevant questions,
+and can accept useful bounded findings with an unresolved original question before the
+budget expires. Acceptance never invents a formal claim verdict or promotes evidence
+stages. Formal claim review remains available through `lab.review`.
+
+Automatic Harness decisions, local-adviser calls, journal model summaries, periodic
+Director reviews and the parallel proof campaign are off in this path. The Director
+responds to requested help, concrete execution trouble and long-job health reviews.
+Global periodic goal review is opt-in. The default reporting reserve is 10% for studies
+of at least ten minutes, with a five-minute ceiling; an explicit reserve takes precedence.
+The remaining time is available for simulation and reasoning. A revised scientific record
+invalidates the earlier report review; a tree-only edit does not.
+
+Saved studies without this policy keep their historical reviewed workflow. For a new
+study that explicitly needs the older planning gates, choose `--workflow-policy reviewed`
+or the corresponding launch/API field. Finished reports and frozen comparison runtimes
+are never rewritten by this default change.
 
 `run` returns immediately. You may keep working while jobs execute, or end the model turn; the host then waits for a recorded job to finish before resuming the agent. The service snapshots source and declared local inputs,
 records their hashes and arguments, and runs the experiment inside Simjecture's
@@ -287,3 +358,18 @@ workers. Transient provider failures retry with backoff until the original deadl
 authentication, permission and exhausted-quota failures pause with evidence intact; ordinary agent exit and inconclusive review do not establish completion.
 Provider usage is shown when the backend supplies completed-turn counters, with
 resumed cumulative counts deduplicated by native thread. Missing usage is not zero.
+
+## Scientific reports and audit records
+
+All enhanced report paths use [the shared report requirements](report-requirements.md):
+upstream v0.8's writing and acceptance rules plus three additions concerning a direct
+answer and causal scope, reproducible decisive results, and concise citations with
+material operator assistance disclosed. Writers and reviewers import those rules from
+`research_report_requirements.py`; final drafting does not inherit planning instructions.
+
+The reviewer returns the upstream fields `decision`, `summary` and `issues`.
+Goal scores, coverage maps, support percentages and per-leaf claim approvals are not
+report prerequisites. Older optional annotations remain readable. Honest bounded
+findings may be accepted while the original hypothesis is unresolved. Report acceptance
+does not change claim verdicts or evidence stages. Existing receipts and ledgers supply
+full provenance; an additional audit document is optional.

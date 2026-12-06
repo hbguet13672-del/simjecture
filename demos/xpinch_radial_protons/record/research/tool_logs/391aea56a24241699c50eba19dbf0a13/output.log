@@ -1,0 +1,14 @@
+--- RESULTS.md (before)
++++ RESULTS.md (after)
+@@ -55,7 +55,9 @@
+ 
+ 最细Boris控制相对DOP853的最大角差0.000334621889°、位置差0.001549838958 μm；max_fine_work_error=6.993478537e−9按源码是以3 MeV归一的无量纲功一致性误差。独立累计的最大|K−K0−Wz|=9.976908188e−12 MeV，逐点磁功率分量之和最大绝对值1.387778781e−17 W。这些支持同模型数值分类，不是实验误差界或PIC场精度。
+ 
+-![固定三例的实际轨迹、动能、独立Wz及数值控制；探索性，坐标mm、时间ns、能量MeV，截止首次事件](fixed_voltage_diagnostics.png)
++![固定三例的实际轨迹、动能、独立Wz及数值控制；探索性，轨迹坐标mm，时间面板及Boris时间步长横轴单位均为ps，能量MeV、功一致性残差eV、角度差deg，截止首次事件](fixed_voltage_diagnostics.png)
++
++图中时间与Boris步长均按 analyze_fixed_voltage.py 将ns乘以1000后绘制为ps；例如case1在3.3 MV下的首次逃逸时间0.234746490 ns对应234.746490 ps。上方结果表继续使用ns。
+ 
+ ![指定静态场切面；探索性，y=0，坐标及场单位见图；不是实验场重建](fixed_voltage_fields.png)
+ 
+

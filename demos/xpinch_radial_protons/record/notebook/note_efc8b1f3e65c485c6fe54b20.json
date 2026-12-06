@@ -1,0 +1,21 @@
+{
+  "id": "note_efc8b1f3e65c485c6fe54b20",
+  "created_at": 1796464291.7545967,
+  "authority": "worker_note",
+  "statement": "\u53ea\u7528case1/2/9\u53ca229\uff0c\u67f1\u573a\u914d\u5bf9\u56de\u6d41\u534a\u5f842/5/10mm\u3001\u95ed\u5408\u957f\u5ea62.5/5mm\uff1bL=2.5mm\u3001\u9525\u534a\u89d230deg\u3001\u5b54\u534a\u5f840.5mm\u3001r=5mm\u4ee3\u7406\u51fa\u53e3\uff0c\u6700\u591a32\u6761\u3002\u539f3MV Ez\u4e0d\u8c03\u53c2\u3002\u5148\u89e3\u6790E=0\u53ef\u8fbe\u6027\uff0c\u518d\u6709\u9650\u56de\u6d41\u914d\u5bf9\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction finite_return_witness",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "lost": "\u6240\u6d4b\u4ee3\u8868\u5747\u5931\u53bbMeV\u8fd1\u5f84\u5411\u9996\u9003\u9038\u3002",
+    "mixed": "\u5305\u7edc\u8de8\u5206\u7c7b\u6216\u63a7\u5236\u4e0d\u7a33\u5b9a\u3002",
+    "survives": "\u95ed\u5408\u5305\u7edc\u81f3\u5c11\u4e00\u6761\u53d7\u63a7MeV\u8fd1\u5f84\u5411\u9996\u9003\u9038\u3002"
+  },
+  "estimated_seconds": 7200.0,
+  "evidence_bindings": {}
+}

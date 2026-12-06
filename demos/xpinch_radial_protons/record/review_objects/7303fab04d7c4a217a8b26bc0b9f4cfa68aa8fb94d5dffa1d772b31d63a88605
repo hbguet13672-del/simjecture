@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_cda391c4a01d4cc18b5e2af22ae00397", "type": "function"}
+{"description": null, "name": "analyze_research_data"}
+ARGUMENTS:
+{"source": "summarize_axial.py", "inputs": ["cold_axial_table.json", "cold_axial_result.json", "axial_boris_checked.json"], "outputs": ["axial_summary.json", "axial_summary.png"], "measurements": {"parallel_mev_radial_count": ["axial_summary.json", "parallel_mev_radial"], "reverse_mev_radial_count": ["axial_summary.json", "reverse_mev_radial"], "work_error_dimensionless": ["axial_summary.json", "work_error"]}, "direction": "axial_cold_start", "timeout": 60}

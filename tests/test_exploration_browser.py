@@ -95,6 +95,7 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     page.locator("#free-hypothesis-scope").fill("Periodic diffusion\nUniform damping")
     page.locator("#free-excluded").fill("Unknown calibration drift")
     page.locator("#free-max-experiments").fill("9")
+    page.locator("#brief-exploration-structure").select_option("macro")
     expect(page.locator("#free-goal-linked")).to_be_checked()
     expect(page.locator('label[for="free-pilot-seconds"]')).to_have_text("单次可行性试跑上限（秒）")
     page.locator("#free-pilot-seconds").fill("45")
@@ -113,6 +114,7 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
         page.locator("#start-prepared-study").click()
     assert len(captured) == 1
     assert captured[0].completion_policy == "explore"
+    assert captured[0].exploration_structure == "macro"
     assert captured[0].hypothesis == fields["question"]
     assert captured[0].free_exploration.max_experiments == 9
     assert captured[0].free_exploration.goal_execution_policy == "linked"
@@ -123,7 +125,8 @@ def test_new_exploration_in_workspace_saves_and_freezes_direction(site, ui):
     assert captured[0].free_exploration.jump.contribution_threshold == 0.78
     assert captured[0].free_exploration.jump.success_probability_threshold == 0.85
     assert captured[0].free_exploration.hypothesis_scope == {
-        "scope_1": "Periodic diffusion", "scope_2": "Uniform damping",
+        "scope_1": "Periodic diffusion",
+        "scope_2": "Uniform damping",
     }
     assert captured[0].free_exploration.excluded == ["Unknown calibration drift"]
     assert fields["constraints"] in captured[0].instruction
@@ -168,10 +171,15 @@ def test_completed_unresolved_study_shows_actual_report_and_clear_chinese_status
         '<text x="5" y="25">0.249 mm</text></svg>'
     )
     (study.root / "supervisor").mkdir(exist_ok=True)
-    put(study.root / "supervisor/state.json", {
-        "status": "completed", "activity": "Finished - hypothesis unresolved",
-        "round": 2, "deadline": time.time() + 60,
-    })
+    put(
+        study.root / "supervisor/state.json",
+        {
+            "status": "completed",
+            "activity": "Finished - hypothesis unresolved",
+            "round": 2,
+            "deadline": time.time() + 60,
+        },
+    )
     put(study.root / "research_report.json", {"original_disposition": "unresolved"})
     page.goto(f"{base}/monitor?campaign={token}&lang=zh-CN")
     expect(page.locator("#study-result")).to_be_visible()
@@ -291,12 +299,22 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
         validation_conditions=["Measure a new wave number independently"],
     )
     invoke(
-        study, "deliver", **handoff(), theory_candidate=candidate,
-        continuation_assessment={"tests": [{
-            "direction": "initial", "test": "Measure amplitude decay at a second wave number.",
-            "blocker": "The independent second wave-number measurement is unavailable.",
-            "reconsider_when": "A second independently calibrated wave-number trace arrives.",
-        }]},
+        study,
+        "deliver",
+        **handoff(),
+        theory_candidate=candidate,
+        continuation_assessment={
+            "tests": [
+                {
+                    "direction": "initial",
+                    "test": "Measure amplitude decay at a second wave number.",
+                    "blocker": "The independent second wave-number measurement is unavailable.",
+                    "reconsider_when": (
+                        "A second independently calibrated wave-number trace arrives."
+                    ),
+                }
+            ]
+        },
     )
     page.goto(f"{base}/monitor?campaign={token}")
     tree = page.locator("#monitor-exploration")
@@ -305,14 +323,16 @@ def test_tree_grows_and_projects_intervention_observation_and_theory(site, ui, s
     expect(result.locator("output")).to_contain_text("0.72589")
     expect(result).to_contain_text("result.json → amplitude")
     expect(result).to_contain_text("Candidate · prediction awaits independent testing")
-    expect(tree.locator(".exploration-outcome")).to_contain_text("Review of this exploration handoff")
+    expect(tree.locator(".exploration-outcome")).to_contain_text(
+        "Review of this exploration handoff"
+    )
     evidence = result.locator(".exploration-delivery-evidence")
     expect(evidence).not_to_have_attribute("open", "")
     evidence.locator("summary").click()
     result.get_by_role("button", name=eid).click()
     expect(tree.locator('[data-inspector-node="initial"]')).to_be_visible()
     page.evaluate("SimjectureI18n.setLanguage('zh-CN')")
-    expect(tree.locator("h3")).to_have_text("探索树")
+    expect(tree.locator("h3")).to_have_text("简要探索图")
     expect(result).to_contain_text("实测记录")
     branch = tree.locator('[data-inspector-node="initial"]')
     expect(branch).to_contain_text("与研究目标的关系")
@@ -412,21 +432,39 @@ def test_exploration_refresh_preserves_reader_controls(site, ui, study, view):
     page, expect = ui
     token = app.registry.register(study.root)
     mechanisms = [
-        "Density transport", "Velocity shear", "Thermal diffusion", "Magnetic induction",
-        "Vorticity cascade", "Pressure balance", "Energy dissipation", "Particle escape",
+        "Density transport",
+        "Velocity shear",
+        "Thermal diffusion",
+        "Magnetic induction",
+        "Vorticity cascade",
+        "Pressure balance",
+        "Energy dissipation",
+        "Particle escape",
     ]
-    invoke(study, "propose", directions=[
-        direction(f"branch_{i}", mechanism=mechanism, observable=mechanism,
-                  test=f"Measure {mechanism}")
-        for i, mechanism in enumerate(mechanisms)
-    ])
+    invoke(
+        study,
+        "propose",
+        directions=[
+            direction(
+                f"branch_{i}",
+                mechanism=mechanism,
+                observable=mechanism,
+                test=f"Measure {mechanism}",
+            )
+            for i, mechanism in enumerate(mechanisms)
+        ],
+    )
     if view == "workspace":
         path = app.workspace.directory(project) / "project.json"
         record = load(path)
-        record["studies"] = [dict(
-            campaign=token, campaign_id="diffusion",
-            question=study.manifest["hypothesis"], path=str(study.root),
-        )]
+        record["studies"] = [
+            dict(
+                campaign=token,
+                campaign_id="diffusion",
+                question=study.manifest["hypothesis"],
+                path=str(study.root),
+            )
+        ]
         put(path, record)
         url = f"{base}/workspace#project={project}&view=autonomous&study={token}"
         selector = "#study-runs .exploration-tree"
@@ -446,23 +484,36 @@ def test_exploration_refresh_preserves_reader_controls(site, ui, study, view):
     assert all(value > 0 for value in position)
 
     # Real new data arrives through polling, including replacement of study cards.
-    invoke(study, "propose", directions=[
-        direction("late_branch", mechanism="Wave dispersion", observable="Frequency spectrum",
-                  test="Fit the dispersion relation"),
-    ])
+    invoke(
+        study,
+        "propose",
+        directions=[
+            direction(
+                "late_branch",
+                mechanism="Wave dispersion",
+                observable="Frequency spectrum",
+                test="Fit the dispersion relation",
+            ),
+        ],
+    )
     expect(tree.locator(".exploration-heading")).to_contain_text(
-        "Registered directions 9", timeout=15000,
+        "Registered directions 9",
+        timeout=15000,
     )
     assert tree.evaluate("""e => ({
-        selected: e.dataset.selectedNode,
+        selected: e.dataset.selectedNode ||
+            e.querySelector('.exploration-tree')?.dataset.selectedNode,
         directionOpen: e.querySelector('[data-inspector-node="branch_0"]').open,
         eventsOpen: e.querySelector('.exploration-events').open,
         position: [e.querySelector('.exploration-canvas').scrollLeft,
                    e.querySelector('.exploration-canvas').scrollTop],
         newDirectionOpen: e.querySelector('[data-inspector-node="late_branch"]').open,
     })""") == dict(
-        selected="branch_0", directionOpen=False, eventsOpen=True,
-        position=position, newDirectionOpen=True,
+        selected="branch_0",
+        directionOpen=False,
+        eventsOpen=True,
+        position=position,
+        newDirectionOpen=True,
     )
 
 
@@ -491,13 +542,13 @@ def test_monitor_refresh_preserves_lists_logs_and_review_expansion(site, ui, stu
         }));
         renderSnapshot(true);
         document.querySelector('.review-detail > summary').click();
-        document.querySelector('.artifact-records > summary').click();
+        document.querySelector('[data-group="study"] > summary').click();
         const selectors = ['#execution-list', '#research-trace',
                            '#artifacts-panel', '.console-output'];
         for (const selector of selectors) document.querySelector(selector).scrollTop = 160;
         const read = () => ({
             reviewOpen: document.querySelector('.review-detail').open,
-            recordsOpen: document.querySelector('.artifact-records').open,
+            recordsOpen: document.querySelector('[data-group="study"]').open,
             scroll: selectors.map(s => document.querySelector(s).scrollTop),
         });
         const before = read();
@@ -660,11 +711,14 @@ def test_handoff_display_preserves_cutoff_worker_and_legacy_provenance(
         for key in ("handoff_request", "handoff_review_mode", "handoff_review_history"):
             historic.pop(key, None)
         historic["delivery"].pop("handoff_source", None)
+        snapshot["explorations_by_claim"]["root"] = historic
         page.route("**/api/snapshot?*", lambda request: request.fulfill(json=snapshot))
 
     page.goto(f"{base}/monitor?campaign={token}&lang=en")
     host = page.locator("#monitor-exploration")
-    expect(host.locator(".exploration-node-card")).to_have_count(2 if route == "compute_cutoff" else 1)
+    expect(host.locator(".exploration-node-card")).to_have_count(
+        2 if route == "compute_cutoff" else 1
+    )
     expect(host.locator(".exploration-delivery")).to_contain_text(handoff()["summary"])
     panel = host.locator(".exploration-handoff-decision")
     if route == "legacy":
@@ -686,30 +740,36 @@ def test_terminal_tree_keeps_report_claim_and_future_tests_distinct(site, ui, st
     tree = page.locator("#monitor-exploration")
     expect(tree.locator(".exploration-node-card")).to_have_count(2)
     page.evaluate("""() => {
-        const snap = state.snapshot, tree = snap.exploration;
+        const snap = state.snapshot, tree = snap.explorations_by_claim.root;
         const run = snap.engine;
         Object.assign(run, {
             status: 'budget_exhausted', original_disposition: 'unresolved',
             finalization: {phase: 'finished', report_status: 'unreviewed'},
             report_assessments: [
                 {source_report: 'research/RESULTS.md', status: 'resolved',
-                 current_report_unchanged: false, resolved_at: 5, assessment: {decision: 'needs_revision'}},
+                 current_report_unchanged: false, resolved_at: 5,
+                 assessment: {decision: 'needs_revision'}},
                 {source_report: 'research/RESULTS.md', status: 'resolved',
-                 current_report_unchanged: true, resolved_at: 4, assessment: {decision: 'accepted'}}],
+                 current_report_unchanged: true, resolved_at: 4,
+                 assessment: {decision: 'accepted'}}],
             director_decisions: [
-                {created_at: 3, rationale: 'The required paired data are missing.', next_action: 'Match the diagnostics.'},
+                {created_at: 3, rationale: 'The required paired data are missing.',
+                 next_action: 'Match the diagnostics.'},
                 {created_at: 1, rationale: 'Older reasoning', next_action: 'Old action.'}]
         });
         tree.active = 'scale';
         tree.nodes.find(n => n.id === 'scale').status = 'closed';
         tree.delivery = {status: 'intermediate_evidence', summary: 'A conditional result.',
             report_review: {status:'pending'}, open_questions:['Would both trajectories match?'],
-            continuation_assessment: {tests:[{test:'Run the paired models.', blocker:'Drive history is unavailable.',
+            continuation_assessment: {tests:[{test:'Run the paired models.',
+                                              blocker:'Drive history is unavailable.',
                                               reconsider_when:'After drive measurements.'}]}};
-        tree.review_feedback = [{review:'review_example', evidence_gaps:['Early measurements missing.'],
+        tree.review_feedback = [{review:'review_example',
+                                 evidence_gaps:['Early measurements missing.'],
                                  next_test:'Measure the early drive.'}];
         tree.selections = [{direction:'scale', reason:'Measure the inertial scale.'}];
-        tree.reflections = [{direction:'scale', finding:'The scopes differ.', next_question:'What happens earlier?'}];
+        tree.reflections = [{direction:'scale', finding:'The scopes differ.',
+                             next_question:'What happens earlier?'}];
         renderSnapshot(true);
     }""")
     outcome = tree.locator(".exploration-outcome")
@@ -730,11 +790,20 @@ def test_terminal_tree_keeps_report_claim_and_future_tests_distinct(site, ui, st
     expect(outcome.locator("details")).to_contain_text("Early measurements missing.")
     page.evaluate("SimjectureI18n.setLanguage('en')")
     facts = outcome.locator("dl")
-    expect(facts.locator("dt", has_text="Current research report").locator("+ dd")).to_have_text("Report independently accepted")
-    expect(facts.locator("dt", has_text="Original claim").locator("+ dd")).to_have_text("Unresolved")
-    expect(facts.locator("dt", has_text="this exploration handoff").locator("+ dd")).to_have_text("Pending")
-    expect(facts.locator("dt", has_text="Reserved report closeout").locator("+ dd")).to_have_text("unreviewed")
-    page.evaluate("""() => { state.snapshot.engine.report_assessments[1].current_report_unchanged = false;
+    expect(facts.locator("dt", has_text="Current research report").locator("+ dd")).to_have_text(
+        "Report independently accepted"
+    )
+    expect(facts.locator("dt", has_text="Original claim").locator("+ dd")).to_have_text(
+        "Unresolved"
+    )
+    expect(facts.locator("dt", has_text="this exploration handoff").locator("+ dd")).to_have_text(
+        "Pending"
+    )
+    expect(facts.locator("dt", has_text="Reserved report closeout").locator("+ dd")).to_have_text(
+        "unreviewed"
+    )
+    page.evaluate("""() => {
+        state.snapshot.engine.report_assessments[1].current_report_unchanged = false;
                              renderSnapshot(true); }""")
     expect(facts).not_to_contain_text("Current research report")
     expect(tree.locator(".exploration-node-card")).to_have_count(2)

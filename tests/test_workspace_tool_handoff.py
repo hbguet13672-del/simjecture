@@ -164,12 +164,14 @@ def test_redrafted_tool_reaches_frozen_execution_contract(handoff, monkeypatch, 
     (service.work / "calculate.py").write_text("print('ordinary Python')\n")
     binding = service._binding("calculate.py", (), (), None)
     service.check_method(binding, None, "evidence")
-    with pytest.raises(ValueError, match="Submit lab.method"):
-        service.check_method(service._binding("calculate.py", (), (), "flash-fixture"),
-                             None, "evidence")
+    instrument_binding = service._binding("calculate.py", (), (), "flash-fixture")
+    assert instrument_binding["capability"] == "flash-fixture"
+    service.check_method(instrument_binding, None, "evidence")
     service.freeze_requirements({"require_method_review": True})
     with pytest.raises(ValueError, match="Submit lab.method"):
         service.check_method(binding, None, "evidence")
+    with pytest.raises(ValueError, match="Submit lab.method"):
+        service.check_method(instrument_binding, None, "evidence")
 
 
 def test_unknown_instrument_does_not_replace_saved_selection(handoff):

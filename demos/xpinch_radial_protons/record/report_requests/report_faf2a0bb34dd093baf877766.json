@@ -1,0 +1,23 @@
+{
+  "id": "report_faf2a0bb34dd093baf877766",
+  "status": "resolved",
+  "created_at": 1796484493.5137122,
+  "reason": "\u9650\u5b9a\u8303\u56f4\uff1a\u6838\u5b9a\u56fa\u5b9acase1/5/229\u57283.0/3.3MV\u6307\u5b9a\u9759\u6001\u573a\u4e2d\u7684\u9996\u4e8b\u4ef6\u3001\u8f74\u5411/\u5f84\u5411\u7535\u529f\u548c\u72ec\u7acb\u63a8\u8fdb\u63a7\u5236\uff1b\u91cd\u70b9\u68c0\u67e5\u7ea0\u9519exp_4577c69fa9fab933ab710e11\u5bf9case229\u96f6Ez\u4e0b\u8f74\u5b54\u9996\u4e8b\u4ef6\u3001\u6807\u7b7e\u91cd\u590d\u3001\u6b63\u786e\u03b3\u5206\u914d\u5f0f\u7684\u66f4\u6b63\u3002\u4fdd\u7559controls_pass\uff0c\u5206\u91cf\u52a8\u80fd\u4e0d\u7b49\u4e8e\u5206\u91cf\u7535\u529f\uff1b\u4e0d\u8bf7\u6c42\u5b9e\u9a8c\u590d\u73b0\u3001\u573a\u53ef\u8fbe\u6027\u6216\u79d1\u5b66holds\u89e3\u9664\u3002\u6765\u6e90\u4e3b\u56de\u6267exp_cc656b4c0e491fa4ac6f77f9\u3001exp_66c29cf430cff670f88fbd70\u3001exp_68a393d4294903ed87111701\u3002",
+  "target": "return_transport",
+  "report": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/packet.json",
+  "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "packet_sha256": "86872be68d28bfae8b05651bad09529dbba34de346baa8c3c9ef8c120c0ed20a",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "assessment": {
+    "decision": "accepted",
+    "summary": "Accepted only as the bounded return_transport report. SHA256-verified report, execution receipts, source code, numerical outputs and correction records support its account of completed exploratory calculations. The original comparison contains 32 rows, including 24 closed-field configurations; 18 qualifying near-radial MeV first exits come from cases 1, 2 and 9 across six envelopes. These are configuration counts, not probabilities. In the fixed three-case comparison, case 1 at imposed 3.3 MV reaches 3.298747 MeV at 76.946778 degrees and 0.234746490 ns; cases 5 and 229 first leave through the upper aperture at both voltages. Independent field evaluation, Boris step refinement and DOP853 step halving preserve the reported classifications. The corrected zero-Ez account matches the records: cases 1 and 5 reach the 1 ns timeout, while case 229 exits through the lower aperture at approximately 0.186396642 ns. The report also correctly distinguishes kinetic-energy partitions from integrated electric work. Nonblocking limitations remain explicit: fields and return envelopes are prescribed, conical surfaces impose losses without conductor-consistent potentials, and experimental field generation, plasma/circuit feedback, detector transport and yield remain unresolved. Continuous analytic-field controls do not establish PIC field accuracy; the nominal diagnostic energy threshold has unspecified experimental uncertainty. PNGs and NPZ arrays were not independently decoded in this assessment. Prioritizing local reverse-Ez formation is a conditional research recommendation. Acceptance neither promotes evidence stages nor approves a scientific claim or answers the original root goal.",
+    "issues": [],
+    "knowledge_assessments": [],
+    "goal_assessment": null
+  },
+  "resolved_at": 1796484868.5538352
+}

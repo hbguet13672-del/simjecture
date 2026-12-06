@@ -1,0 +1,37 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+241:- For a scientific report, including an inconclusive assessment of exploratory or failed
+244:  This uses a separate independent report reviewer and never approves a claim or promotes
+249:  retrospective commitment merely to assess existing results. A scoped report assessment
+257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+343:Use the existing Director assessment for that decision; add no separate approval cycle.
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+353:further work. Submit it to independent report assessment. Preserve unresolved and failed
+462:At synthesis use the existing deliver action and independent Director, then independent
+463:report review. The Director must supply goal_assessment on the original question. When
+473:Finish numerical work before compute_deadline; the remaining wall time is reserved for a current RESULTS.md and independent report assessment. This does not change the hypothesis or scientific acceptance rules.
+480:explicitly choose continue or stop. Crossing this threshold requests assessment, never a kill.
+RESULTS.md True
+constraint_control.json True
+shared_formula_control.json True
+data_audit.json True
+check_recovered_constraints.py True
+verify_shared_formulas.py True
+constraint_routes.png True
+recovered_data_audit.png True
+shot_source_units.csv True
+constraint_cells.csv True
+return_findings.json True
+orbit_timing.json True
+timing_verification.json True
+EXPERIMENT_INPUT_MAP.md True
+FINITE_GAP_GATE.md True
+klir2026.txt True
+figshare_30860120/DOWNLOAD_MANIFEST_FULL.json True
+status (compact=True)
+assess_report (report='RESULTS.md', **kw)
+explore (operation='tree', payload=None, **kw)

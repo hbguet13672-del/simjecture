@@ -1,0 +1,24 @@
+{
+  "status": "running",
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 1589.04,
+      "resident_memory_bytes": 732073984
+    },
+    "elapsed_wall_seconds": 540.4455735009979,
+    "stdout_bytes": 1926,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 210102485,
+    "observed_at": 1796453646.830393
+  },
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace"
+}
+analyses [('exp_fa2a97257012090ddaf3cad5', 'compare_boundary.py')]

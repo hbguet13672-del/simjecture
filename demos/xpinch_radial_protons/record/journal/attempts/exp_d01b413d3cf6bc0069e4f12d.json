@@ -1,0 +1,62 @@
+{
+  "id": "exp_d01b413d3cf6bc0069e4f12d",
+  "created_at": 1796449481.067719,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "evidence",
+  "source": "axial_boris_control.py",
+  "inputs": {
+    "axial_boris_control.py": "8529d68ea546da907477e67657e6aeb5583d61b4b8e401a106c581ac8bf3fe71",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "cold_axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "cold_axial_result.json": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "3059cbf4647cb97c003cc221e9ffcc942b829acc9b205b7a3956e3ad8f98d5f6",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_f7a914dd7b55b23a3a75220b",
+  "measured_wall_seconds": 48.396324575005565,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "axial_boris_progress.json": {
+      "sha256": "0a71b9d34e5a0cada1ef0f35ab155abd4bd75ab53ce71f7282e2a8cfaba19741",
+      "reported_values": {
+        "completed_dt_ns": 5e-06,
+        "cases": 60,
+        "wall_seconds": 11.922709250007756
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "axial_boris_result.json": {
+      "sha256": "23f1e7350bb32405fb5248e73adc39bd48540a17e47110ea392d8f4953649f68",
+      "reported_values": {
+        "completed": true,
+        "cases": 60,
+        "witnesses": 28,
+        "event_all_match": true,
+        "max_angle_error_deg": 0.0021582634548380497,
+        "max_half_angle_error_deg": 0.003433030630063172,
+        "max_position_error_um": 0.0038297033207769504,
+        "max_energy_error_mev": 3.3535974441889493e-07,
+        "max_momentum_error_u": 3.0140986217970835e-06,
+        "max_fine_work_error": 5.258231627891519e-09,
+        "max_fine_potential_error": 1.1300067537985588e-06,
+        "zero_b_potential_error": 1.233679824963474e-12
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "ebfa540281d3c0bc0424944f43bb8227d411ad90b9a1ed50d98f527c6ae44cdb"
+}

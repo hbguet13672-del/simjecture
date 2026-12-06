@@ -4,6 +4,17 @@ This project follows semantic versioning. Dates use ISO 8601.
 
 ## Unreleased
 
+- Make exploration structure an agent decision, with persistent operator choices
+  for automatic selection, a macro research tree or a brief exploration map.
+- Give standalone experiments scientific display titles without changing retry
+  identity, and scope research maps and evidence to their actual claims.
+- Add content-aware scientific data reading, retained figures, review context
+  recovery and cached monitor projections with source-based invalidation.
+- Retain official examples and add an audited X-pinch study excerpt, its macro
+  tree, all execution receipts, report and explicit bulk-data omission ledger.
+- Repair incomplete-receipt monitoring, invalid PDF fallback, signal-handler
+  restoration and portable WSL startup; keep report review and claim acceptance
+  separate in the science-first workflow.
 - Add independent hourly global goal reviews across the main and proof tracks,
   with operator controls, durable restructuring, evidence holds and resource
   reassignment. A report-only mode records assessments without changing research.

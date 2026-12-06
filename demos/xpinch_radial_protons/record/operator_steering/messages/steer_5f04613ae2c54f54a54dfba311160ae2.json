@@ -1,0 +1,9 @@
+{
+  "id": "steer_5f04613ae2c54f54a54dfba311160ae2",
+  "created_at": 1796479200.5335531,
+  "author": "operator",
+  "kind": "advisory",
+  "message": "Operational source-access recovery update: the complete observed public inventory of Figshare article 30860120 version 1 (DOI 10.6084/m9.figshare.30860120.v1) is now local at research/figshare_30860120/. All 211 files, 994579605 bytes, were checked against public sizes and MD5 and locally computed SHA256, including the 77 larger original files absent from the earlier 134-file handoff. Full manifest: research/figshare_30860120/DOWNLOAD_MANIFEST_FULL.json; receipt: research/figshare_30860120/ACCESS_RECOVERY_FULL.json. File IDs separate duplicate names. The earlier DOWNLOAD_MANIFEST.json and ACCESS_RECOVERY.json describe the historical 134-file partial recovery and remain unchanged. The WSL HTTP403 records also remain historical route failures; Windows native HTTPS succeeded. This is access recovery, not a scientific conclusion or a change to the frozen scientific objective. Continue the existing study and make source/diagnostic judgments from the actual files.",
+  "request_key": "figshare-access-recovered-20261205-211",
+  "scope": "Planning guidance, not evidence or a retrospective contract change. Use the operator budget control for more time, or a continuation phase for new requirements or a hypothesis."
+}

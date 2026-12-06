@@ -1,0 +1,74 @@
+Exit code: 0
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+
+FILE REPAIR_DECISION.md
+# 诊断修复决定（执行中）
+
+承接 director_d68d3ae6336ef8e7def9864f 与 director_3a73d607e85923b2adffc2c9；沿用既有4200秒修复规划额度，不重新起算。后继方向 xpinch_field_ledger、计划 note_591eaffee4504875ba412823，关联修订意见 f532df143f894dc192bff760cee1b94d、39f6d0f877464fa89615ccac36d28c09。
+
+已查明缺陷：旧排序ID等距选样与初始空间位置相关；粗细样本加权半径495.61/79.17 μm，而总体约132.96/132.94 μm。该样本电功差不能独立证明空间敏感性。完整加载账本残差/质子增能仍为5.533558/3.512707；0.201254 J只是两个残差的差，不是径向供能差。
+
+修复只修改用户诊断，不修改已登记WarpX求解器、Maxwell方程、物种、初始场或加载状态。repaired_hooks.py 使用初始半径五层与轴向四层的空间分层，各层按固定种子SplitMix64优先级选取至多32个粒子。记录层内入样概率、原始权重、Horvitz–Thompson统计权重、有效样本数以及总体/样本半径和轴向均值。固定哈希并不消除所有样本不确定性；样本不能资格化稀疏高能尾部。
+
+Wr、Wphi、Wz均由独立场插值与速度积分给出，保留其和对ΔK的比较，不把ΔK回填为任一分量。现有场插值时间对齐仍为待验证假设。
+
+field_ledger.py 执行同初始B、同网格与2 fs步长的无粒子Maxwell边界配对：横向吸收/轴向周期，以及全周期。记录原生场能、独立网格体积积分与逐面累计Poynting通量。全周期改变外边界拼接，作为离散控制，不代表实验电极。纯场残差仅定位误差，禁止扣除加载残差。
+
+首次纯场尝试 exp_9734b661f3dc67c629cc56a6 在初始化阶段失败：未显式声明粒子边界，使PICMI把 absorbing_silver_mueller 传入粒子边界枚举。没有演化结果。已显式设置粒子边界；修订后横向吸收对照 exp_03b3dc88db99f322daac60fe 已提交，尚待读取完成回执。
+
+下一步：完成纯场配对并独立记录回执；运行 xpinch_repaired.py 的4 ps加载重叠，核查覆盖、电功误差及绝对能量残差，再更新WINDOW_PLAN.md/window_budget.json并提交范围限定的方法审查。只有完整成本（轨迹、连续载流控制、数值控制、解释、审查）能在1796474937.5416996前完成才推进0.3 ns；否则执行径向场源的有界判别代理。保留900秒报告余量。当前无物理机制新结论。
+
+
+FILE WINDOW_PLAN.md
+# 有界长窗方案与门控
+
+承接审查 75902e94a5634681bdaa0b7fc6ab464c；时间配对回执：exp_f402cacde1e9e0b97439e4c2, exp_9ffac3ed223fd178b6dbf36d。
+
+2 fs、0.3 ns需要150000步。基线2000步端到端84.903秒，单轨迹线性外推6367.7秒，两条12735.4秒。包括准备600秒、控制3000秒、分析1000秒、独立审查1400秒、机动1900秒，完整周期20635.4秒。所有执行受compute_deadline=1796474937.5416996及7200秒健康审查约束；另外保留900秒报告余量。规划额度不是停止计时器。
+
+基线实测raw=49728869 bytes，压缩档=22396023 bytes。预测单实验峰值raw 250 MB、临时250 MB、归档150 MB（包含同时存在的副本）；4 GiB单实验及40 GiB总限额不变。稀疏场输出，保留稳定身份、粒子吸收能、Wr/Wphi/Wz及场粒子边界账本。
+
+4 ps配对末态相对差=0.00031044449，冻结门限1%；初态相对差=0，真实终时差=5.0306981e-17 ns。详细分量与所有失败保留于pair_4ps.json。
+
+只有时间配对不足以启动具有物理归因资格的长窗。全局门控优先：先核对CH2质量库存与电流回路，比较有补充的边界与全吸收边界，并在关键时间段进行空间控制。全吸收模型中产生的场仅属条件探索；不得将边界耗尽当作实验电流中断。若门控未通过，先执行有界边界敏感性测试而非未经资格的0.3 ns机制归因。
+
+
+FILE window_budget.json
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 84.90278622496407,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6367.708966872306,
+  "pair_baseline_seconds": 12735.417933744611,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 12735.417933744611,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "条件性线性成本外推；没有实验复现或方法通过的含义。",
+  "full_cycle_seconds": 20635.41793374461
+}
+
+
+STATUS {"remaining_seconds": 21144.59659409523, "active_direction": null, "pending_replan": null}
+{"id": "exp_03b3dc88db99f322daac60fe", "status": "succeeded", "source": "field_ledger.py", "execution": {"wall_seconds": 3.9801639200304635, "returncode": 0, "timed_out": false}}
+{"id": "exp_9734b661f3dc67c629cc56a6", "status": "failed", "source": "field_ledger.py", "execution": {"wall_seconds": 0.3548876519780606, "returncode": 1, "timed_out": false, "workspace_exceeded": false, "peak_workspace_bytes": 10057, "retained_workspace_bytes": 5981, "partial_outputs": ["requested_inputs"], "omitted_output_count": 0}}
+{"id": "exp_aed4df4ce709b911e0129312", "status": "succeeded", "source": "field_ledger.py", "execution": {"wall_seconds": 4.884417674969882, "returncode": 0, "timed_out": false}}
+
+Full console and rotated archives: tool_logs/be8a8a42cd794954b652ca414993a03e/

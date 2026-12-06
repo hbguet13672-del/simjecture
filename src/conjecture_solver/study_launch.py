@@ -28,6 +28,8 @@ from .study_status import read, supervisor_directory
 
 class NativeStudyRequest(MVPLaunchRequest):
     workflow_version: Literal["original", "enhanced"] = "enhanced"
+    workflow_policy: Literal["science_first", "reviewed"] = "science_first"
+    exploration_structure: Literal["auto", "macro", "brief"] = "auto"
     capability_directory: str | None = "auto"
     execution_backend: Literal["bubblewrap", "proot-cooperative", "process-cooperative"] = (
         "bubblewrap"
@@ -50,7 +52,7 @@ class NativeStudyRequest(MVPLaunchRequest):
         None
     )
     director_enabled: bool = Field(default=True, strict=True)
-    global_goal_review: ReviewConfig = Field(default_factory=ReviewConfig)
+    global_goal_review: ReviewConfig = Field(default_factory=lambda: ReviewConfig(enabled=False))
     attention_config: str | None = None
     scientific_taste: TasteConfig | None = None
     free_exploration: FreeExplorationConfig | None = None
@@ -58,7 +60,7 @@ class NativeStudyRequest(MVPLaunchRequest):
     agent_executable: str | None = None
     machine_registry: str | None = None
     machine_ids: list[str] = []
-    method_review_scope: Literal["study", "used_instruments"] = "study"
+    method_review_scope: Literal["study", "used_instruments"] = "used_instruments"
     artifact_policy: Literal["remote", "eager"] | None = None
 
     max_experiment_bytes: int | None = Field(default=None, strict=True, gt=0, le=sys.maxsize)
@@ -71,7 +73,7 @@ class NativeStudyRequest(MVPLaunchRequest):
     def validate_initial_budgets(self):
         if self.free_exploration is not None and (
             self.completion_policy != "explore" or self.workflow_version != "enhanced"
-            or not self.director_enabled
+            or (not self.director_enabled and self.workflow_policy == "reviewed")
         ):
             raise ValueError(
                 "Free exploration uses the enhanced explore workflow and independent Director"
@@ -103,14 +105,16 @@ def materialize_native(request, *, resume=False):
     record = root / "study-launch.json"
     existing = read(record)
     if request.completion_policy == "explore" and not resume and request.free_exploration is None:
-        if not request.director_enabled:
+        if not request.director_enabled and request.workflow_policy == "reviewed":
             raise ValueError("Free exploration requires the independent Director")
         request = request.model_copy(update={
-            "free_exploration": FreeExplorationConfig(hypothesis_scope={
-                "goal": request.hypothesis[:2400]
-            })
+            "free_exploration": FreeExplorationConfig(
+                hypothesis_scope={"goal": request.hypothesis[:2400]},
+                initial_breadth=1 if request.workflow_policy == "science_first" else 2,
+            )
         })
-    if not resume and not existing and request.free_exploration is not None:
+    reviewed_defaults = not resume and not existing and request.workflow_policy == "reviewed"
+    if reviewed_defaults and request.free_exploration is not None:
         exploration = request.free_exploration
         if "goal_execution_policy" not in exploration.model_fields_set:
             request = request.model_copy(
@@ -120,19 +124,19 @@ def materialize_native(request, *, resume=False):
                     )
                 }
             )
-    if not resume and not existing and request.free_exploration is not None:
+    if reviewed_defaults and request.free_exploration is not None:
         exploration = request.free_exploration
         if "allocation_policy" not in exploration.model_fields_set:
             request = request.model_copy(update={"free_exploration": exploration.model_copy(
                 update={"allocation_policy": "discrimination_cycle"}
             )})
-    if not resume and not existing and request.free_exploration is not None:
+    if reviewed_defaults and request.free_exploration is not None:
         exploration = request.free_exploration
         if "goal_scoring" not in exploration.model_fields_set:
             request = request.model_copy(
                 update={"free_exploration": exploration.model_copy(update={"goal_scoring": True})}
             )
-    if not resume and not existing and request.free_exploration is not None:
+    if reviewed_defaults and request.free_exploration is not None:
         exploration = request.free_exploration
         if "jump" not in exploration.model_fields_set:
             from .scientific_contracts import JumpConfig
@@ -144,7 +148,7 @@ def materialize_native(request, *, resume=False):
                     )
                 }
             )
-    if not resume and not existing and request.free_exploration is not None:
+    if reviewed_defaults and request.free_exploration is not None:
         exploration = request.free_exploration
         if (
             "parallel_proof" not in exploration.model_fields_set
@@ -227,6 +231,14 @@ def materialize_native(request, *, resume=False):
     if saved_request:
         # Omitted optional fields inherit the saved launch contract on resume.
         if resume:
+            if "workflow_policy" not in request.model_fields_set:
+                request = request.model_copy(update={
+                    "workflow_policy": saved_request.get("workflow_policy", "reviewed")
+                })
+            if "exploration_structure" not in request.model_fields_set:
+                request = request.model_copy(update={
+                    "exploration_structure": saved_request.get("exploration_structure", "auto")
+                })
             if "global_goal_review" not in request.model_fields_set:
                 request = request.model_copy(update={
                     "global_goal_review": ReviewConfig.model_validate(
@@ -263,6 +275,12 @@ def materialize_native(request, *, resume=False):
             saved_request = saved_request | {"director_enabled": False}
         if "allow_solver_development" not in saved_request:
             saved_request = saved_request | {"allow_solver_development": None}
+        saved_request = saved_request | {
+            "workflow_policy": saved_request.get("workflow_policy", "reviewed"),
+            "global_goal_review": saved_request.get(
+                "global_goal_review", ReviewConfig().model_dump()
+            ),
+        }
         saved_request = NativeStudyRequest.model_validate(saved_request).model_dump(mode="json")
     if existing and saved_request != request.model_dump(mode="json"):
         raise ValueError("Existing study launch contract differs")
@@ -312,6 +330,8 @@ def materialize_native(request, *, resume=False):
             else None,
             free_exploration=request.free_exploration.model_dump(mode="json")
             if request.free_exploration is not None else None,
+            workflow_policy=request.workflow_policy,
+            exploration_structure=request.exploration_structure,
         )
         service.freeze_protocol(protocol)
     from .simulation_policy import enable_health_review
@@ -386,6 +406,8 @@ def materialize_native(request, *, resume=False):
         if value:
             argv += ["--" + name.replace("_", "-"), value]
     argv += ["--completion-policy", request.completion_policy]
+    argv += ["--workflow-policy", request.workflow_policy]
+    argv += ["--exploration-structure", request.exploration_structure]
     if request.provider_config:
         argv += ["--provider-config", request.provider_config]
     if request.reasoning_effort:
@@ -456,6 +478,10 @@ def resume_native(root):
         saved = saved | {"director_enabled": False}
     if "allow_solver_development" not in saved:
         saved = saved | {"allow_solver_development": None}
+    saved = saved | {
+        "workflow_policy": saved.get("workflow_policy", "reviewed"),
+        "global_goal_review": saved.get("global_goal_review", ReviewConfig().model_dump()),
+    }
     return materialize_native(NativeStudyRequest.model_validate(saved), resume=True)
 
 

@@ -161,6 +161,8 @@ extend-exclude = [
   "demos/flash_warpx_kinetic_patch/fresh_v070_record",
   "demos/flash_warpx_kinetic_patch/continuation_record",
   "demos/flash_warpx_kinetic_patch/record",
+  "demos/xpinch_radial_protons/record",
+  "demos/xpinch_radial_protons/report",
 ]
 
 [tool.ruff.lint]

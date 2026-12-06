@@ -1,0 +1,83 @@
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "source_experiments": [
+    "exp_f402cacde1e9e0b97439e4c2",
+    "exp_9ffac3ed223fd178b6dbf36d"
+  ],
+  "cases": {
+    "exp_f402cacde1e9e0b97439e4c2": {
+      "initial_total_j": 21.274263177344253,
+      "final_total_j": 8.590543274779419,
+      "absorbed_energy_j": 0.5955976759949365,
+      "poynting_out_j": 11.745834933625632,
+      "energy_closure_error_j": -0.3422872929442633,
+      "energy_relative_residual": -0.016089266645379175,
+      "work_relative_l1_error": 0.002466958931305915,
+      "work_max_abs_error_mev": 0.0015069657213894138,
+      "actual_end_ns": 0.0040000000000002004,
+      "actual_steps": 2000,
+      "stepping_seconds": 80.37445502495393,
+      "diagnostic_seconds": 46.90793508494971,
+      "output_archive_bytes": 22396023
+    },
+    "exp_9ffac3ed223fd178b6dbf36d": {
+      "initial_total_j": 21.274263177344253,
+      "final_total_j": 8.59321016157571,
+      "absorbed_energy_j": 0.5956094753508329,
+      "poynting_out_j": 11.79330488463169,
+      "energy_closure_error_j": -0.29213865578601883,
+      "energy_relative_residual": -0.013732022272673963,
+      "work_relative_l1_error": 0.0024290748596085807,
+      "work_max_abs_error_mev": 0.0015032993277236612,
+      "actual_end_ns": 0.00400000000000015,
+      "actual_steps": 4000,
+      "stepping_seconds": 184.90916072099935,
+      "diagnostic_seconds": 106.70079212728888,
+      "output_archive_bytes": 22861033
+    }
+  },
+  "energy_pair_difference": 0.00031044448656940174,
+  "initial_relative_difference": 0.0,
+  "end_time_difference_ns": 5.0306980803327406e-17,
+  "ledger_available": true,
+  "reconstructed_residuals_j": [
+    -0.3422872929442633,
+    -0.29213865578601883
+  ],
+  "tracked_common_ids": 256,
+  "work_component_comparison": {
+    "wr_j": {
+      "weighted_absolute_difference_j": 1.509501687703256e-10,
+      "baseline_weighted_absolute_sum_j": 5.015457080994911e-08,
+      "relative_l1_difference": 0.0030096991427226365
+    },
+    "wphi_j": {
+      "weighted_absolute_difference_j": 3.338130030314489e-12,
+      "baseline_weighted_absolute_sum_j": 3.3693023420146233e-10,
+      "relative_l1_difference": 0.009907481405537814
+    },
+    "wz_j": {
+      "weighted_absolute_difference_j": 1.0143766455249966e-10,
+      "baseline_weighted_absolute_sum_j": 8.135000471301408e-08,
+      "relative_l1_difference": 0.0012469288097812737
+    },
+    "final_k_j": {
+      "weighted_absolute_difference_j": 1.9225138612273842e-10,
+      "baseline_weighted_absolute_sum_j": 1.3210970046416702e-07,
+      "relative_l1_difference": 0.0014552404967028444
+    },
+    "work_error_j": {
+      "weighted_absolute_difference_j": 1.6342264291035014e-11,
+      "baseline_weighted_absolute_sum_j": 3.7892065664645704e-10,
+      "relative_l1_difference": 0.04312845975637263
+    }
+  },
+  "frozen_energy_threshold": 0.01,
+  "passes_pair_threshold": true,
+  "decision": "close_local_timestep_control",
+  "limitations": [
+    "4 ps同窗时间一致性不等于空间收敛或物理资格。",
+    "全吸收边界和初始库存尚未映射实验。",
+    "能量残差已含Poynting流出，不能重复扣除。"
+  ]
+}

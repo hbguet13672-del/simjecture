@@ -1,0 +1,10 @@
+{'enabled': True, 'interval_seconds': 3600, 'interventions_enabled': True, 'require_full_read': False, 'role': 'global_goal_reviewer', 'scope': 'entire_campaign', 'authority_rank': 'highest_experiment_design', 'reading': None, 'policy_revision': 1, 'next_review_at': 1796454237.5416996, 'last_slot': 1, 'skipped_slots': 0, 'pending': {'directory': '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/supervisor/global-review-00001-f0f0f201', 'slot': 1, 'policy_revision': 1, 'started_at': 1796450638.5087402, 'status': 'running'}, 'last_error': None, 'last_review_at': None, 'latest': None, 'latest_observation': None, 'evidence_holds': {}, 'active_control': {}, 'active_plan': {}, 'managed_by_parent': False, 'authority': 'Global experimental strategy; not independent scientific approval'}
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 12, in run
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Use the active MCTS direction's immutable plan for every experiment

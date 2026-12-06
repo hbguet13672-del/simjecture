@@ -1,0 +1,1 @@
+按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。

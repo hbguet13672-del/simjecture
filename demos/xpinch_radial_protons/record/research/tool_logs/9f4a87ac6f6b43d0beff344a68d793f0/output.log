@@ -1,0 +1,187 @@
+notes_reference.json
+orbit_boris_control.py
+axial_launch_note.json
+resume_tree.json
+review_linked_status.json
+build_transport.py
+audit_loaded_ledger.py
+RESEARCH_BRIEF.md
+register_directions.py
+initial_audit_v2_plan.json
+status_before_scope_review.json
+live_global.json
+axial_direction.json
+transport_decision_resume.json
+field_source_proposed.json
+transport_latest_receipts.json
+DIAGNOSTIC_REPAIR.md
+transport_resume_latest.json
+transport_checkpoint.json
+explore_schema.json
+matched_transport_proposed.json
+spatial_inputs/coarse/particle_work.json
+spatial_inputs/coarse/diagnostic_result.json
+spatial_inputs/provenance.json
+spatial_inputs/fine/particle_work.json
+spatial_inputs/fine/diagnostic_result.json
+source_selection_status.json
+transport_source.py
+spatial_next_test_note.json
+dt_comparison.json
+transport_advice_trace.json
+source_intervention_note.json
+audit_transport_cases.py
+axial_completion_check.json
+xpinch_diagnostic.py
+continuation_plan_note.json
+summarize_field_source.py
+axial_summary.json
+literature/4653f2939709e25cf7f83fdf98d5c12321677f02a252fc8be1329af01b5ca7c5.json
+transport_current_state.json
+FIELD_SOURCE_RESULTS.md
+compare_boundary.py
+axial_selected.json
+definition_crosscheck_plan.json
+transport_current_status.json
+xpinch_3d_pilot.py
+summarize_axial.py
+diagnostic_hooks.py
+control_4ps_receipt.json
+initial_energy_v2_receipt.json
+xpinch_boundary.py
+FIELD_SOURCE_PLAN.md
+bridge_current_tree.json
+current_global_review.json
+axial_current_receipt_v2.json
+TRANSPORT_PLAN.md
+live_status_transport.json
+field_source_bounds.py
+resume_actual_status.json
+axial_current_receipt.json
+xpinch_transport.py
+crosscheck_initial_definitions.py
+xpinch_dt_probe.py
+lab.py
+axial_launch_receipt.json
+scope_director_status.json
+transport_resumed_evidence.json
+FIELD_SOURCE_IMMUTABLE_REFERENCES.json
+transport_launch_status.json
+transport_axial_audit.json
+audit_transport_batch.py
+field_ledger.py
+cold_axial_result.json
+current_tree.json
+initial_audit_proposed.json
+direction_4ps.json
+transport_baseline_audit.json
+boundary_run_status.json
+current_lab_status.json
+sampling_audit.json
+transport_handoff_status.json
+field_source_status.json
+resume_global_status.json
+taste_current_schema.json
+compare_dt.py
+after_audit_tool_error_status.json
+matched_transport_selected.json
+global_current.json
+notes_for_budget.json
+explore_schema_current.json
+transport_pair_audit.json
+orbit_pz_audit.py
+continuation_status.json
+bridge_replan_ack.json
+FROZEN_THRESHOLDS.md
+scan_result.json
+audit_start_status.json
+audit_initial_energy_v2.py
+axial_boris_checked.json
+source_intervention_taste_state.json
+window_budget.json
+field_source_selection.json
+initial_definition_crosscheck_receipt.json
+audit_batch_receipt.json
+boundary_hooks.py
+taste_schema_source.json
+loaded_ledger_audit.json
+next_test_records.json
+audit_transport.py
+INPUT_SOURCES.json
+"""Preserved-data audit. Advice 82eabed7b3814db0a8f4fa4643ab9f98 (revise).
+No solver advancement or ledger corrections. Units read from openPMD metadata.
+"""
+from pathlib import Path
+import json, h5py, numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+C=299792458.
+refs={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+results={}
+for case,exp in refs.items():
+ root=Path('transport_audit_inputs')/case
+ hist=json.loads((root/'transport_history.json').read_text()); source=json.loads((root/'transport_source_record.json').read_text()); ledger=json.loads((root/'diagnostic_repair_summary.json').read_text()); summary=json.loads((root/'transport_summary.json').read_text())
+ species={}
+ with h5py.File(root/'initial_particles.h5') as f:
+  it=list(f['data'])[0];g=f['data'][it];time=float(g.attrs['time'])*float(g.attrs['timeUnitSI'])
+  for name in ['electrons','hydrogen','carbon']:
+   sp=g['particles'][name]; mass=float(sp['mass'].attrs['value'])*float(sp['mass'].attrs['unitSI'])
+   p=np.stack([sp['momentum'][a][:]*float(sp['momentum'][a].attrs['unitSI']) for a in ['x','y','z']],axis=1)
+   w=sp['weighting'][:]*float(sp['weighting'].attrs['unitSI'])
+   p2=np.sum((p/(mass*C))**2,axis=1);ke=mass*C*C*p2/(np.sqrt(1+p2)+1)
+   total=float(np.sum(w*ke));history=hist[0]['species'][name]['domain_kinetic_j']
+   species[name]={'snapshot_kinetic_j':total,'history_initial_j':history,'snapshot_minus_history_j':total-history,'macro_n':len(w),'physical_n':float(w.sum()),'mass_kg':mass}
+ pe=np.atleast_2d(np.loadtxt(root/'reduced/particle_energy.txt'))
+ header=(root/'reduced/particle_energy.txt').read_text().splitlines()[0]
+ total=sum(v['snapshot_kinetic_j'] for v in species.values()); post=ledger['initial_particle_j']
+ # Snapshot is written by initialize_warpx before the user-space momentum impulse.
+ electron_delta=hist[0]['species']['electrons']['domain_kinetic_j']-species['electrons']['snapshot_kinetic_j']
+ results[case]={'source_experiment':exp,'source_stage':'exploration','source_execution':'failed: artifact declaration' if case=='radial' else 'succeeded','snapshot_time_s':time,'actual_covered_ps':summary['actual_end_ps'],'species':species,'snapshot_total_kinetic_j':total,'post_impulse_total_from_history_j':sum(hist[0]['species'][n]['domain_kinetic_j'] for n in species),'recorded_initial_particle_j':post,'external_impulse_j':source['external_energy_j'],'snapshot_plus_impulse_minus_initial_j':total+source['external_energy_j']-post,'electron_delta_minus_impulse_j':electron_delta-source['external_energy_j'],'first_reduced_step':int(pe[0,0]),'first_reduced_time_s':float(pe[0,1]),'second_reduced_step':int(pe[1,0]),'second_reduced_time_s':float(pe[1,1]),'first_reduced_minus_snapshot_j':float(pe[0,2]-total),'first_reduced_total_kinetic_j':float(pe[0,2]),'first_reduced_minus_initial_j':float(pe[0,2]-post),'reduced_header':header,'original_complete_residual_j':ledger['energy_closure_error_j'],'weighted_sample_work_l1_relative':summary['work_weighted_l1_relative'],'initial_fields_j_preserved':ledger['initial_total_j']-post,'final_total_j_preserved':ledger['final_total_j'],'absorbed_energy_j_preserved':ledger['absorbed_energy_j'],'poynting_out_j_preserved':ledger['poynting_out_j']}
+maxerr=max(abs(x['snapshot_plus_impulse_minus_initial_j']) for x in results.values())
+out={'advice_ref':'82eabed7b3814db0a8f4fa4643ab9f98','plan':'note_79c48af8dd530b00c78a020d','revision_ref':'e05f0aa204444c348eaf4dfc062015fa','cases':results,'max_initial_accounting_difference_j':maxerr,'demonstrated_ledger_correction':False,'field_and_boundary_terms_changed':False,'conclusion':'Initial snapshots precede the electron-only impulse. Adding recorded impulse energy recovers initial particle energy. The first reduced row is explicitly step=0, time=0 and is pre-impulse; the step=1 row is at 2 fs and is not t=0. The user-space initial ledger is post-impulse. These distinct states explain the difference without a ledger correction. No demonstrated correction to the complete residual. Sample work error is separate from system conservation.'}
+Path('initial_energy_audit_v2.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+fig,ax=plt.subplots(1,3,figsize=(12,4),constrained_layout=True)
+labels=list(refs)
+x=np.arange(3)
+ax[0].bar(x-.2,[results[k]['snapshot_total_kinetic_j'] for k in labels],width=.4,label='Stored t=0 before impulse')
+ax[0].bar(x+.2,[results[k]['recorded_initial_particle_j'] for k in labels],width=.4,label='Recorded after impulse')
+ax[0].set(xticks=x,xticklabels=labels,ylabel='All-species kinetic energy (J)',title='Impulse timing reconciled');ax[0].legend(fontsize=8)
+ax[1].bar(x,[abs(results[k]['original_complete_residual_j']) for k in labels]);ax[1].set(xticks=x,xticklabels=labels,title='Complete system residual (unchanged)',ylabel='Absolute residual (J)')
+ax[2].bar(x,[100*results[k]['weighted_sample_work_l1_relative'] for k in labels]);ax[2].set(xticks=x,xticklabels=labels,title='Sampled particle work diagnostic',ylabel='Weighted L1 error (%)')
+fig.suptitle('12 ps periodic CH2 | exploration | full domain integral\nBaseline exp_3ef75f42; radial exp_3aea2456 (artifact failure); axial exp_089311f8',fontsize=10)
+fig.savefig('initial_energy_audit_v2.png',dpi=140)
+{
+  "source": "Publisher PDF and Crossref metadata",
+  "doi": "10.1103/qdgp-tydj",
+  "url": "https://doi.org/10.1103/qdgp-tydj",
+  "files": {
+    "klir2026.pdf": "3ca7c274e13425770cb066b2786cc24f19fa60f1ad6007f9aed95e8d75337f0a",
+    "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26",
+    "paper-metadata.json": "6b423ad60d6949134ab384780d7578cdfed91b8e6f8e13dd79350beba99374bd"
+  },
+  "text_note": "Plain text extracted from the supplied publisher PDF. Refer to the PDF for equations and figures."
+}
+import subprocess,json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+cases={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+a={}
+for c,e in cases.items():
+ subprocess.run(['python','audit_transport_cases.py','--case',c,'--experiment',e,'--status','exploration; failed artifact declaration' if c=='radial' else 'exploration'],check=True)
+ a[c]=json.loads(Path('transport_'+c+'_audit.json').read_text())
+r=a['radial'];z=a['axial'];delta=r['hydrogen_gain_j']-z['hydrogen_gain_j'];res=abs(r['closure_j'])+abs(z['closure_j']);s={c:json.loads((Path('transport_audit_inputs')/c/'transport_source_record.json').read_text()) for c in cases}
+source_rel=abs(s['radial']['external_energy_j']-s['axial']['external_energy_j'])/abs(s['radial']['external_energy_j'])
+out={'source_experiments':cases,'cases':a,'radial_minus_axial_h_gain_j':delta,'paired_abs_residual_sum_j':res,'paired_residual_over_response':res/abs(delta),'required_max_residual_j':.2*abs(delta),'energy_matching_relative':source_rel,'same_selected_position_weight':s['radial']['selected_position_weight_sha256']==s['axial']['selected_position_weight_sha256'],'same_selected_population':s['radial']['selected_macro_n']==s['axial']['selected_macro_n'],'supplied_per_selected_electron_ev':{c:s[c]['external_energy_j']/s[c]['selected_electron_number']/1.602176634e-19 for c in ['radial','axial']},'source_energy_gate':source_rel<1e-10,'work_l1_gate':max(r['work_weighted_l1_relative'],z['work_weighted_l1_relative'])<.05,'residual_gate':res<.2*abs(delta),'spatial_gate':'not executed; unchanged periodic comparison is unidentified before refinement','original_residuals_preserved':True,'vacuum_subtraction':False,'surface_charge_flux_recoverable':False,'synchronized_Maxwell_source_balance_recoverable':False,'conclusion':'Conditional transport response remains unidentified. Native final quadrature agreement does not repair the complete residual. No experimental mechanism credit.'}
+Path('transport_pair_audit.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+fig,ax=plt.subplots(1,3,figsize=(12,4),constrained_layout=True)
+for c,e in cases.items():
+ h=json.loads((Path('transport_audit_inputs')/c/'transport_history.json').read_text());ax[0].plot([x['time_s']*1e12 for x in h],[x['sphere_net_charge_nc'] for x in h],label=c)
+ax[0].set(xlabel='t (ps)',ylabel='Net sphere charge (nC)',title='R=105 um, center z=1250 um');ax[0].legend()
+ax[1].bar(cases.keys(),[a[c]['hydrogen_gain_j'] for c in cases]);ax[1].set(ylabel='Hydrogen gain (J)',title='Total H kinetic increase plus losses')
+ax[2].bar(['radial |R|','axial |R|','|H difference|','0.2|difference|'],[abs(r['closure_j']),abs(z['closure_j']),abs(delta),.2*abs(delta)]);ax[2].set(yscale='log',ylabel='Energy (J)',title='Frozen attribution gate fails');ax[2].tick_params(axis='x',rotation=30)
+fig.suptitle('12 ps conditional periodic CH2 | exploration\nBaseline exp_3ef75f42; radial exp_3aea2456 (artifact failure); axial exp_089311f8')
+fig.savefig('transport_comparison.png',dpi=140)

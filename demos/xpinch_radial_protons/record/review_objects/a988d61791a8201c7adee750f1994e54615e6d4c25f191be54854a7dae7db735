@@ -1,0 +1,5 @@
+{"role": "tool", "tool_call_id": "call_969f6682faf14cd287ef4f224aa08406"}
+CONTENT:
+Tool call or batch interrupted before its result was recorded. Inspect current state before retrying; success is unverified.
+Recorded error: Error executing tool 'research_direction' with arguments {'action': 'update_cycle', 'inputs': {'direction': 'axial_cold_start', 'completed_steps': {'implement': ['exp_35f0f72c478f6347343b4c04'], 'scan': ['exp_35f0f72c478f6347343b4c04'], 'boris': ['exp_d01b413d3cf6bc0069e4f12d'], 'analyze': ['exp_59d1cdc5dba2d6f12f0fc139'], 'review': ['review_d04c77dd7df797146564429d']}, 'evidence_refs': ['exp_35f0f72c478f6347343b4c04', 'exp_d01b413d3cf6bc0069e4f12d', 'exp_59d1cdc5dba2d6f12f0fc139', 'review_d04c77dd7df797146564429d'], 'reason': '补齐既有回执绑定的局部规划退出：反向28条、同向0条，误差通过已冻结门限；独立审查仅认可给定场局部存在性。停止重复扫描，后续资源用于自洽场形成与电功诊断。'}}: ValueError: Cycle completion requires current same-direction receipts or reviews
+Please try again or use another tool

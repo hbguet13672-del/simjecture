@@ -1,0 +1,36 @@
+{
+  "id": "note_5e2b110fadfab1a4dde9686e",
+  "created_at": 1796458727.0782208,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_a4feb1b42ba4813520a733b3"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "hydrogen_response_j": [
+      "transport_pair_audit.json",
+      "radial_minus_axial_h_gain_j"
+    ],
+    "paired_residual_j": [
+      "transport_pair_audit.json",
+      "paired_abs_residual_sum_j"
+    ],
+    "residual_threshold_j": [
+      "transport_pair_audit.json",
+      "required_max_residual_j"
+    ],
+    "source_energy_matching_relative": [
+      "transport_pair_audit.json",
+      "energy_matching_relative"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_a4feb1b42ba4813520a733b3": "b081317e7691903aff9b32952efecd9d10933cea31c1618fc97962579b62be23"
+  }
+}

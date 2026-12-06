@@ -1,0 +1,24 @@
+{
+  "id": "note_03984b1c34261c76951f2aaa",
+  "created_at": 1796478181.3135624,
+  "authority": "worker_note",
+  "statement": "执行director_9806d917c54fd1c1806acd54的replan，追溯revise 76912abeb801470683851a03b6d2e6dd与bcd90b75197049b4bb929a8520d914a0。exp_d1d3481882bdd1f76bb68df8已完成，不重跑：整合三张PNG与JSON、32行逐配置控制及case229；冻结紧凑来源并提交仅给定场输运范围独立审查。随后使用Figshare API articles/30860120与versions端点替代既往APS补充403路径，保存时间、响应和哈希，成功才下载清单中的内容。保持1800秒后处理审查和2400秒资料累计额度，不重置，保留900秒报告余量。动态有限间隙资格失败仍有效，不删Ez、不启动PIC或同类扫描。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_d1d3481882bdd1f76bb68df8",
+    "exp_f4f5ee67554740b0487d6171",
+    "exp_71179d2d3d826c2ca844fa78",
+    "exp_886dbf2538979be18578c752"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1500.0,
+  "evidence_bindings": {
+    "exp_d1d3481882bdd1f76bb68df8": "a8f0b2fcb50104e2811d387f86f1c52ba0c22886bd3190826ebec592d62694d6",
+    "exp_f4f5ee67554740b0487d6171": "c68df36fa0bedddec23736d306a7787cbe1b26e074de4c9c6ceedd84e8be9eb7",
+    "exp_71179d2d3d826c2ca844fa78": "dff6d1cbfa8b14c98ee1dd519d805cd5388da0a34a1f8f4c6eaf309d37e59968",
+    "exp_886dbf2538979be18578c752": "3695cd077133019d787eb6c56643dea8677bbf098906912a3bccbbea541d983d"
+  }
+}

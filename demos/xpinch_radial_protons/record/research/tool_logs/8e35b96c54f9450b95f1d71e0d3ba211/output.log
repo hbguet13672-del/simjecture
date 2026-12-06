@@ -1,0 +1,11 @@
+comparison_exists False
+dt_inputs/exp_6bf2b2365bfe84693a621600/pilot_result.json
+dt_inputs/exp_a40b97ab6a53c08708096aa8/pilot_result.json
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/field_energy.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/particle_energy.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/poynting.txt
+dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/number.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/field_energy.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/particle_energy.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/poynting.txt
+dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/number.txt

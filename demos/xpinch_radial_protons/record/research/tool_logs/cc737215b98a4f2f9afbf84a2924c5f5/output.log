@@ -1,0 +1,26 @@
+{
+  "cases": 32,
+  "dt_ns": [
+    2e-05,
+    1e-05,
+    5e-06
+  ],
+  "event_all_match": true,
+  "max_angle_error_deg": 0.0005427842057201815,
+  "max_position_error_um": 0.0018331686820471926,
+  "max_fine_work_error": 5.258521026026604e-09,
+  "max_dop_half_angle_error_deg": 1.751022118412493e-07,
+  "max_dop_half_position_error_um": 1.5426622479697614e-07,
+  "controls_pass": true,
+  "wall_seconds": 13.966882665990852,
+  "advice_ref": "ed94020a3f784070a91751d605b43641",
+  "limitations": [
+    "Prescribed static fields only; no plasma/circuit or detector qualification.",
+    "Independent integrators are numerical controls, not independent physical repetitions.",
+    "Work consistency is not a trajectory truncation error; no CFL condition.",
+    "Finite z-dependent B does not conserve canonical Pz."
+  ]
+}
+{"id": "report_5cf1ca11c2f79505064e98fa", "status": "failed", "created_at": 1796463586.981695, "reason": "承接已revise的9B意见14a3050214c54411acef8cf5e00fd790和已登记交接handoff_bd8eb267ce2c0ea388031281。请独立评估原目标未决的有界报告，特别核对两项成功回执exp_0deb5e55e360859f26dae706与exp_d0834a2e69c4b768a907cf53、10条保存轨迹控制、3条可测与25条缺历史、延迟区间下界15.41737111156963ps对原>10ps规划阈值的支持，以及独立Wz历史和动能阈值的区别。60度不是磁偏转起点，小给定场功残差不能赋予PIC资格。保留原1800秒累计周期、失败回执和独立科学审查权限；不请求原目标完成或探索性证据晋级。", "target": null, "report": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/RESULTS.md", "source_report": "research/RESULTS.md", "packet": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/packet.json", "report_sha256": "733f65535407107f66c84f2eef97cb892b3d5dc23c46b1abf43070b1313ec2ae", "packet_sha256": "f5a3d091e8cba3ed3d8b5a8a00f1fa3e01bac77eac32fdde5f1ca7531889c46e", "authority": "Report review only; never scientific claim acceptance", "current_report_unchanged": true, "attempts": 1, "error": "The research tree changed during goal synthesis", "resolved_at": 1796463932.8120325}
+analysis_receipt_example
+{"plan": "note_4882f6e179a30cba3bb8b9b4", "parent_experiment": null, "purpose": "diagnostic", "execution": {"wall_seconds": 0.856347257969901, "returncode": 0, "timed_out": false}}

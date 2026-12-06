@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files -g '*GUIDE*' -g '*lab*' -g '*hooks*' -g '*xpinch*' -g '*schema*' -g 'FIELD*' -g 'REPAIR*'\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_6da9ee1cabb44b15a283cebae59c3706", "type": "function"}]}

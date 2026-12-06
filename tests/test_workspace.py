@@ -117,7 +117,13 @@ def provider():
                         {"answer": "The calculation and editable study brief are ready."},
                     )
             elif "terminal" in tools:
-                if len(calls) == 0:
+                if len(calls) == 0 and "PROTECTED FINALIZATION PHASE" in plain:
+                    name, args = "terminal", {
+                        "command": "printf 'The recorded h=2 case gives y1=-1 and falsifies "
+                        "universal positivity. Numerical scope: this finite Euler step.\\n' "
+                        "> RESULTS.md",
+                    }
+                elif len(calls) == 0:
                     command = (
                         "python - <<'PY'\nfrom pathlib import Path\nfrom lab import lab\n"
                         "import json, time\n"
@@ -139,7 +145,13 @@ def provider():
                         {"answer": "Evidence recorded. Ready for independent review."},
                     )
             else:
-                if "independent scientific reviewer" in context:
+                if "only required assessment fields" in plain:
+                    content = json.dumps(dict(
+                        decision="accepted", summary="The finite Euler counterexample is recorded.",
+                        issues=[],
+                    ))
+                elif ("independent scientific reviewer" in context
+                      or "Independently adjudicate target_claim.statement" in plain):
                     content = json.dumps(
                         dict(
                             claim_id="root",
@@ -369,7 +381,11 @@ def test_autonomous_api_reuses_supervisor_and_accepts_negative_result(tmp_path, 
         app2 = SimjectureWebApplication(runs_root=tmp_path, scan_roots=(tmp_path,))
         assert app2.registry.resolve(launched["campaign"]) == root
         judges = [
-            r for r in requests if "independent scientific reviewer" in json.dumps(r["messages"])
+            r for r in requests
+            if any(phrase in json.dumps(r["messages"]) for phrase in (
+                "independent scientific reviewer",
+                "Independently adjudicate target_claim.statement",
+            ))
         ]
         assert judges and all(
             {t["function"]["name"] for t in r.get("tools", [])} <= {"read_review_asset"}
@@ -510,6 +526,9 @@ def test_detected_cli_uses_existing_transport_and_persists_brief(
         assert result["brief"] == brief | {
             "capability_directory": selected,
             "allow_solver_development": True,
+            "exploration_structure": "auto",
+            "global_goal_review": dict(enabled=False, interval_seconds=3600,
+                                       interventions_enabled=True, require_full_read=False),
         }
         assert (Path(result["files_directory"]) / "cli-result.txt").is_file()
         argv = load(Path(result["files_directory"]) / "cli-argv.json")

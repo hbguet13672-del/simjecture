@@ -1,0 +1,23 @@
+{
+  "id": "report_faf2a0bb34dd093baf877766",
+  "status": "resolved",
+  "created_at": 1796484493.5137122,
+  "reason": "限定范围：核定固定case1/5/229在3.0/3.3MV指定静态场中的首事件、轴向/径向电功和独立推进控制；重点检查纠错exp_4577c69fa9fab933ab710e11对case229零Ez下轴孔首事件、标签重复、正确γ分配式的更正。保留controls_pass，分量动能不等于分量电功；不请求实验复现、场可达性或科学holds解除。来源主回执exp_cc656b4c0e491fa4ac6f77f9、exp_66c29cf430cff670f88fbd70、exp_68a393d4294903ed87111701。",
+  "target": "return_transport",
+  "report": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/packet.json",
+  "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "packet_sha256": "86872be68d28bfae8b05651bad09529dbba34de346baa8c3c9ef8c120c0ed20a",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "assessment": {
+    "decision": "accepted",
+    "summary": "Accepted only as the bounded return_transport report. SHA256-verified report, execution receipts, source code, numerical outputs and correction records support its account of completed exploratory calculations. The original comparison contains 32 rows, including 24 closed-field configurations; 18 qualifying near-radial MeV first exits come from cases 1, 2 and 9 across six envelopes. These are configuration counts, not probabilities. In the fixed three-case comparison, case 1 at imposed 3.3 MV reaches 3.298747 MeV at 76.946778 degrees and 0.234746490 ns; cases 5 and 229 first leave through the upper aperture at both voltages. Independent field evaluation, Boris step refinement and DOP853 step halving preserve the reported classifications. The corrected zero-Ez account matches the records: cases 1 and 5 reach the 1 ns timeout, while case 229 exits through the lower aperture at approximately 0.186396642 ns. The report also correctly distinguishes kinetic-energy partitions from integrated electric work. Nonblocking limitations remain explicit: fields and return envelopes are prescribed, conical surfaces impose losses without conductor-consistent potentials, and experimental field generation, plasma/circuit feedback, detector transport and yield remain unresolved. Continuous analytic-field controls do not establish PIC field accuracy; the nominal diagnostic energy threshold has unspecified experimental uncertainty. PNGs and NPZ arrays were not independently decoded in this assessment. Prioritizing local reverse-Ez formation is a conditional research recommendation. Acceptance neither promotes evidence stages nor approves a scientific claim or answers the original root goal.",
+    "issues": [],
+    "knowledge_assessments": [],
+    "goal_assessment": null
+  },
+  "resolved_at": 1796484868.5538352
+}

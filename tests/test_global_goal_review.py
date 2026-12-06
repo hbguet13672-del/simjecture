@@ -27,6 +27,7 @@ def sup(tmp_path):
         "Determine whether transport explains the measured trajectory.",
         wall_seconds=14400,
         execution_backend="process-cooperative",
+        workflow_policy="reviewed",
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text("Resolve the original question using actual recorded observations.")
@@ -476,8 +477,53 @@ def test_stale_structure_rejected_before_any_action(sup, monkeypatch):
     assert "stale" in sup.service.global_review_status()["last_error"]
 
 
+@pytest.mark.parametrize("changed_source", ["structure", "evidence"])
+def test_stale_global_review_retries_fresh_packet_with_bounded_attempts(
+    sup, monkeypatch, changed_source,
+):
+    clock = [origin(sup) + 3600]
+    monkeypatch.setattr("conjecture_solver.global_review_supervision.time.time", lambda: clock[0])
+    changes = [0]
+    response = verdict()
+    observation = sup.service.work / "observation.txt"
+    if changed_source == "evidence":
+        observation.write_text("Original measured response")
+        response["goal_assessment"][0]["evidence_refs"] = ["root:file:observation.txt"]
+
+    def change_structure():
+        changes[0] += 1
+        if changed_source == "structure":
+            put(review.folder(sup.service) / "active-plan.json", dict(id=f"plan-{changes[0]}"))
+        else:
+            observation.write_text(f"New measured response {changes[0]}")
+
+    calls = fake_reviewer(sup, monkeypatch, response, during=change_structure)
+    for attempt in range(3):
+        assert not sup.global_review_tick(now=clock[0], background=False)
+        state = review.read(review.folder(sup.service) / "state.json")
+        assert not sup.service._all("director")
+        if changed_source == "evidence":
+            assert state["last_error"] == "Cited evidence changed during global review"
+        assert not sup.global_review_tick(now=clock[0] + 1, background=False)
+        if attempt < 2:
+            assert state["stale_retry"]["attempt"] == attempt + 1
+        else:
+            assert "stale_retry" not in state
+        clock[0] += 31
+    assert len(calls) == 3
+    assert not sup.global_review_tick(now=clock[0] + 60, background=False)
+    # A fresh hour still runs on the original clock and can complete normally.
+    successful = fake_reviewer(sup, monkeypatch, verdict())
+    clock[0] = origin(sup) + 7200
+    assert sup.global_review_tick(now=clock[0], background=False)
+    assert len(successful) == 1
+    assert sup.service.global_review_status()["next_review_at"] == origin(sup) + 10800
+
+
 def test_old_director_cannot_override_new_global_plan(sup):
+    put(review.folder(sup.service) / "active-plan.json", dict(id="current-global-plan"))
     packet = sup.director_packet()
+    assert packet["snapshot"]["global_plan_id"] == "current-global-plan"
     directory = sup.directory / "director-stale"
     directory.mkdir()
     put(review.folder(sup.service) / "active-plan.json", dict(id="new-global-plan"))
@@ -485,14 +531,41 @@ def test_old_director_cannot_override_new_global_plan(sup):
     assert sup.service._all("director") == []
 
 
+def test_current_director_can_finish_after_global_plan(sup):
+    from conjecture_solver.research_director import DirectorVerdict
+
+    put(review.folder(sup.service) / "active-plan.json", dict(id="current-global-plan"))
+    packet = sup.director_packet()
+    directory = sup.directory / "director-current"
+    directory.mkdir()
+    result = DirectorVerdict.model_validate(dict(
+        decision="continue",
+        rationale="The current plan still requires the next recorded test.",
+        scientific_feasibility="limited",
+        budget_feasibility="feasible",
+        wake_worker=True,
+        next_action="Execute the current plan with its declared numerical controls.",
+    )).model_dump()
+    (directory / "response.json").write_text(
+        json.dumps(dict(
+            type="item.completed", item=dict(type="agent_message", text=json.dumps(result))
+        ))
+        + "\n" + json.dumps(dict(type="turn.completed", usage={})) + "\n"
+    )
+    assert sup.finish_director(directory, packet, "current-signature", 0)
+    assert len(sup.service._all("director")) == 1
+    assert sup.state["director_wake_worker"]
+    assert sup.state.get("last_director_error") is None
+
+
 def test_no_false_completion_and_launch_disable():
     with pytest.raises(ValueError, match="gaps"):
         GlobalVerdict.model_validate(verdict("goal_evidence_sufficient"))
     launch = dict(hypothesis="Goal", model="test", campaign_id="test", output_directory="/tmp/test")
-    assert NativeStudyRequest(**launch).global_goal_review.enabled
+    assert not NativeStudyRequest(**launch).global_goal_review.enabled
     assert not NativeStudyRequest(**launch).global_goal_review.require_full_read
-    request = NativeStudyRequest(**launch, global_goal_review=dict(enabled=False))
-    assert not request.global_goal_review.enabled
+    request = NativeStudyRequest(**launch, global_goal_review=dict(enabled=True))
+    assert request.global_goal_review.enabled
     original = verdict()
     malformed = deepcopy(original)
     malformed["scientific_correctness"] = dict(status="error_found", findings=[])
@@ -676,6 +749,7 @@ def test_native_launch_resume_keeps_operator_off_setting(tmp_path):
         capability_directory=None,
         execution_backend="process-cooperative",
         max_wall_seconds=7200,
+        global_goal_review={"enabled": True},
     )
     result = materialize_native(request)
     s = ResearchService(result.output_directory)

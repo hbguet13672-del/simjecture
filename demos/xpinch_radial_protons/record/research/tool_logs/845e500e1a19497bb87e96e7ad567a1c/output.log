@@ -1,0 +1,99 @@
+{"id": "exp_4577c69fa9fab933ab710e11", "binding": {"source": "audit_retained_corrections.py", "args": [], "inputs": {"audit_retained_corrections.py": "987421ae0de0840cc552e3242618013091b2659fb2fdaae5301ac4f5750a783d", "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa", "fixed_voltage_findings.json": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363", "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1", "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b", "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff", "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87", "shared_formula_control.json": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f", "finite_gap_gate.json": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb", "RESULTS.md": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978"}, "capability": null, "runtime_sha256": null}, "key": null, "source": "audit_retained_corrections.py", "finished_at": 1796484183.8143024, "execution": {"wall_seconds": 0.25352445896714926, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796484183.2700858, "status": "succeeded", "parent_experiment": null, "started_at": 1796484183.5283995, "timeout": 1637.5280439853668, "requested_timeout": 20, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": "diagnostic", "plan": "note_08f42c5c32a84303282630bb", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"retained_corrections.json": "coordinator", "RETAINED_CORRECTIONS.md": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": null, "commitment": null, "outputs": ["retained_corrections.json", "RETAINED_CORRECTIONS.md"], "stage": "exploration", "method": null, "scientific_status": "unreviewed", "review_ids": [], "output_findings": [], "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_4577c69fa9fab933ab710e11/workspace", "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_4577c69fa9fab933ab710e11.json"}
+OUTPUT # 保留输出纠错审计
+
+原始证据不改写；本表及JSON给出更正与supersession。独立评估前不解除hold。
+
+|原断言|已检来源|更正|信用影响|
+|---|---|---|---|
+|K_i=p_i v_i/(gamma+1)|analyze_fixed_voltage.py and fixed_voltage_findings.json; exp_68a393d4294903ed87111701|K_i=mc^2 u_i^2/(gamma+1)=gamma p_i v_i/(gamma+1), since p_i=mc u_i and v_i=c u_i/gamma|仅注释有误；所存数值与正确实现相符，无需更正。可加分量是坐标分配约定，不是分量电功。|
+|全部同B零Ez控制在1ns未首逃逸|voltage_inputs/voltage_controls.json zero_e_checks; exp_66c29cf430cff670f88fbd70|case1/5在1ns超时；case229在0.186396642231ns(DOP853)、0.186396642380ns(Boris)经下轴孔。每例只支持截至实际停止时的约10eV及零电功。|撤回全体1ns域内存活叙述；controls_pass=true保留，能量守恒/首事件一致不等于边界存活。|
+|discriminating_constraint=true|data_audit.json exp_14db772b885bb52da18d2316 -> constraint_control.json exp_d7c71b5f41d373c7d6c308eb -> shared_formula_control.json exp_990cdf121174b3599543b59e|后继明确supersede为false。已查内容未建立有标定局域场映射或实际诊断配准。共享公式读取修复不提供物理时序误差。|撤回机制判别信用；211文件完整性核验与已查子集物理解释范围分开，炮号/标定/延迟适用性冲突保留。|
+|将径向中断胜出及轴向不足称原始问题，或把缺乏支持当反驳|RESULTS.md及global_5f6047e44c57ca94f10e13b5|原始目标是检验竞争解释、自洽复现和独立预测；存储main_proposition仅为待检验候选。|四项原始目标仍insufficient；对候选的中性支持/反驳分值不构成物理裁决。|
+
+正确动能分配：$K_i=mc^2u_i^2/(\gamma+1)=\gamma p_iv_i/(\gamma+1)$。$K=\sum_iK_i$为坐标分配约定；方向电功仍须$q\int E_i v_i dt$。
+
+|case|原电压标签MV|DOP首事件|t/ns|K/MeV|Wz,Wr/MeV|Boris首事件|t/ns|K/MeV|Wz/MeV|
+|---|---|---|---|---|---|---|---|---|---|
+|1|3.0|timeout|1|1.0000000000000016e-05|0.0,0.0|timeout|1|9.999999999973919e-06|0.0|
+|1|3.3|timeout|1|1.0000000000000016e-05|0.0,0.0|timeout|1|9.999999999973919e-06|0.0|
+|5|3.0|timeout|1|9.9999999999998941e-06|0.0,0.0|timeout|1|9.9999999999990792e-06|0.0|
+|5|3.3|timeout|1|9.9999999999998941e-06|0.0,0.0|timeout|1|9.9999999999990792e-06|0.0|
+|229|3.0|lower_aperture|0.186396642231233|9.9999999999999585e-06|0.0,0.0|lower_aperture|0.186396642379798|9.9999999999922776e-06|0.0|
+|229|3.3|lower_aperture|0.186396642231233|9.9999999999999585e-06|0.0,0.0|lower_aperture|0.186396642379798|9.9999999999922776e-06|0.0|
+
+Boris Wr未独立存储；Er=0是模型定义。两个原电压标签在去Ez后对应相同控制设置，不是独立物理重复。
+所存分配数值最大差 8.8818e-16 MeV；全时序分量和最大残差 1.3323e-15 MeV。仅代数/存储复核，不增加物理时长。
+
+3.3MV case1保留K=3.298747205MeV、Wz=3.298737205MeV、Wr=0、76.946778°、0.234746490ns条件见证。连续解析场无PIC网格；轴对称u_phi=0缺失方位模；锥面是损失面而非已求解的真实导体边界。数值误差不等于实验误差。
+
+3MV在原高斯尾场延拓下仍缺至少0.150371855MeV；3.15MeV仅为3366指定膜层的入射必要能量。3.3MV是指定输入，不能作为独立预测。
+
+已有finite_gap_gate及两条来源路线均未提供合格自生场与探测桥。PIC完整残差/干预耦合限制保留；资料字节恢复不证实局域物理映射。原四项目标均insufficient，优先实际供能、局域极性/路径功/持续时间及真实回流和探测映射的新约束。
+
+本审计仅属既有综合分配，不重置原2800秒累计周期、已关闭分配或独立review状态，保持900秒报告余量。
+
+HEAD # X-pinch径向MeV质子的机制判别：8小时单轨有界报告
+
+**最强结论：径向MeV终态不能单凭方向识别电场做功方向。给定场见证中，质子由约2.998852 MeV轴向电功供能、在Er=0时以99.453590°出射；既有独立审查支持这一有条件的局部结论。新增有限闭合回流与锥面损失模型仍记录18条条件性近径向逃逸，但尚未获独立科学裁决。原始目标——在实验约束下自洽复现Klir等的观测、排除竞争场源并验证修正假说——仍未解决。** 实验范围内的传统轴向供能解释未被证伪；电流中断径向供能尚未被确立为原因。
+
+自洽电子输运配对的氢增能差−0.002699275706 J，而两例完整能量残差绝对值之和1.498115087966 J，未达到冻结的0.000539855141 J归因门限。因此当前最有根据的判断是保留轴向供能磁偏转与径向电场供能两种解释；电流中断、电子逸失及电子束集体场的来源归因仍未分开。
+
+最重要的新边界是**局域Ez相对电流的极性、沿质子路径的积分和持续时间，以及实际回流位置是否允许这些见证**。目前施加的3.0/3.3 MV静态轴向场没有实验可达性依据。固定三例中，3.3 MV下case1以3.298747 MeV、76.946778°在0.234746 ns近径向首逃逸；其余两例先经轴孔离开，详见供能比较表。新的同步局域电磁场与回流测量，或者具有可追溯外供能、CH2反馈、有限导体和合格分量功诊断的自洽计算，才会改变该判断。本阶段先核验保存轨迹和公开资料，随后完成预先固定三例的3.0/3.3 MV比较及独立数值控制；proof轨始终关闭。
+
+## 实验目标、输入和独立审查范围
+
+原目标保持不变：以传统轴向电场主导假设为起点，在实验约束下自洽复现径向发射，区分电功方向及磁偏转，挑战径向场竞争来源，并检验未用于调参的预测。8小时单轨，proof关闭；按主机补偿中断后的当前执行窗口，计算截止1796485461.0605636，研究截止1796486361.0605636，保留900秒报告余量。旧快照中的预算耗尽判断不适用于当前窗口；已有子周期与科学门控不重置。局部时序分析保持原1800秒累计周期，不重置任何退出分配。
+
+实验来源：Klir等，Phys. Rev. Lett. **136**, 145101 (2026)，DOI [10.1103/qdgp-tydj](https://doi.org/10.1103/qdgp-tydj)。原始[PDF](klir2026.pdf)、[全文](klir2026.txt)、[书目信息](paper-metadata.json)、[输入映射](EXPERIMENT_INPUT_MAP.md)及INPUT_SOURCES.json保留。论文报告最高约3.3 MeV、近径向发射，推断高能虚源约210 μm直径、270 μm高、发射持续时间<1 ns；这些诊断量不能由初始化球半径或首次计算边界时间代替。电极为60°锥及直径1 mm轴孔；参考间隙2.5 mm，总电流约240–300 kA。瞬态局域Ez、电荷亏损、ne、Te、局域CH2质量分数、储库供能和返回电流分配没有足以唯一确定本次计算的测量。
+
+独立科学审查review_d04c77dd7df797146564429d接受给定场内局部见证，整体root仍needs_revision/unresolved。其认可不涵盖实验场可达性、PIC精度或新增时序。有限电极静电方法的独立准许仅限指定真空电荷源的平均源面电势和几何需求诊断。全局策略global_102a7ac0524fa4b78b4481b7保持对相关PIC证据的归因限制；本报告没有恢复其科学资格。方法检查、探索输出核验和独立科学接受是不同权限。独立裁决完整副本见[final_claim_review.json](final_claim_review.json)。原始阈值文本的可读取性在该裁决中仍被列为缺口；后补引用不追溯修改其裁决。独立报告report_7ff25b24380f9651fb0e6b46随后接受有限回流的有界报告及数值控制叙述，未批准新科学主张或提升探索阶段，未独立解码PNG/NPZ。最新全局计划global_a8bd85cfe1e5773a2766371c的科学限制继续有效；其早于成功审计/后继公式控制的失败状态描述由本报告按实际回执更新，非撤销科学限制。
+
+## 条件轴向供能见证及本轮时序判别
+
+原计算exp_35f0f72c478f6347343b4c04从10 eV质子出发，在指定静态3 MV轴向电势和柱电流环向磁场中推进；Er=0，平面吸收端面z=0、2.5 mm，径向首边界r=5 mm。相对极性sign=+表示I与Ez同向，sign=−表示反向。扫描反向160条有28条MeV近径向首逃逸，同向160条为0；计数不代表概率，同向零计数不排除连续参数域。反向28条末态能量2.99596–2.99963 MeV、角77.815–99.486°，边界时间0.22805–0.39719 ns。反向局域电势是否在实验形成仍未知。完整条件和控制见[AXIAL_FINDINGS.md](AXIAL_FINDINGS.md)，阈值原件见AXIAL_IMMUTABLE_REFERENCES.json。
+
+case 1：末态2.998862 MeV、99.453590°，独立积分轴向电功2.998852 MeV。Boris控制exp_d01b413d3cf6bc0069e4f12d在60个选例中首事件一致；最细步长最大角差0.0021583°、位置差0.0038297 μm。最坏沿程势能误差随0.02/0.01/0.005 ps步长约54.2267/13.5603/3.39002 eV，不能用很小末态误差遮蔽；原计划未冻结该项独立阈值。这是同物理模型的独立推进实现，非独立实验重复。既有zero_e对照实际上同时令电流为零，只检验自由飞行；uniform_b仅覆盖低能、小回旋角，均不能冒充相同几何和相同电流的零轴向电压配对。
+
+本轮方向retained_orbit_timing，冻结计划note_4882f6e179a30cba3bb8b9b4；承接已revise的9B意见14a3050214c54411acef8cf5e00fd790及Director director_d9c37c84273679f44e60211a。只读保存数据，不重新积分。分析exp_0deb5e55e360859f26dae706和核对exp_d0834a2e69c4b768a907cf53分别耗时1.00886、0.85635秒；这是程序运行成本，不能代表含准备和审查的完整周期成本。
+
+冻结指标为Δt=t60−t90：t90是首次达到90%末态动能的时刻，t60是首次达到相对+z轴60°的时刻。Δt>10 ps、事件括区间<1 ps、末态K差<1e−6 MeV为局部规划分离出口；Δt≤0为重叠；0–10 ps、未跨阈值或分辨率不足保持未决。此次使用相邻保存点区间传播：若t60∈[a,b]、t90∈[c,d]，则Δt∈[a−d,b−c]，不只比较点估计。
+
+|case|t90区间(ps)|t60区间(ps)|Δt区间(ps)|首事件及解释|
+|---|---:|---:|---:|---|
+|1|12.72469–12.75477|28.17214–28.42214|15.41737–15.69744|径向边界；保存子集分离|
+|2|43.96752–44.08319|60.66478–60.91478|16.58159–16.94726|径向边界；保存子集分离|
+|9|12.71062–12.73977|28.36307–28.61307|15.62330–15.90245|径向边界；保存子集分离|
+|5|12.72292–12.75297|未达到|未定义|同向对照先撞上电极；不能赋成零延迟|
+
+全部10条保存轨迹ID为0、1、2、4、5、9、213、229、230、238；均核对原表末态、时间严格递增及有限值。依据原表K≥1 MeV、首事件radial_boundary、60°≤末角≤120°选择28条；只有1、2、9保存历史。缺失ID为10、17、25、33、41、49、161、162、169、170、177、178、185、193、194、201、209、210、217、225、241、242、257、258、273。不从已保存成功例估计整个集合的时序，更不估计发生概率。
+
+源身份核对通过：axial_cold_start.py SHA256 a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb；axial_table.json SHA256 3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153；axial_traces.npz SHA256 5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61。实际回执、冻结来源和逐例核对保存在timing_inputs/及[timing_verification.json](timing_verification.json)。
+
+全部保存轨迹的最大端点K差3.97993e−12 MeV、角差7.55476e−8°、位置差1.83775e−7 μm、时间差8.05485e−10 ps。最大阈值事件保存点跨度0.25 ps。源状态实际保存独立积分的Wz(t)，并非用ΔK构造；独立重算K后最大|K−K0−Wz|为4.86722e−13 MeV。原模型Wr=0。小残差只检查这一给定场数据的功一致性，不是PIC或实验场精度。
+
+**60°是登记的转向代理，不是磁偏转起点；t90是动能阈值，不是独立电功事件。** Wz历史虽存在，两者仍不能互相替代。保存点括区间以未漏掉点间短暂阈值越过为条件，不是连续根的认证区间、积分误差界或实验测时不确定度。故可以保留保存子集的规划分离判断，不能声称严格先加速完毕才开始磁偏转。
+
+![给定场轨迹、实际能量和角度历史及事件区间；探索性原始保存数据](orbit_timing.png)
+
+图来源exp_0deb5e55e360859f26dae706，原始轨迹exp_35f0f72c478f6347343b4c04。坐标和时间为保存的实际值，静态3 MV给定场、平面损失模型；未对应实验虚源或探测器接受度。
+
+![独立保存轴向电功历史与动能差核对，实际时间ps、功MeV](retained_work_history.png)
+
+图来源exp_d0834a2e69c4b768a907cf53；工作状态Wz独立积分。未保存的历史没有补造。对后续设计的作用是要求覆盖供能、转向和逃逸的不同阶段：这些条件见证的t90约12.7–44.1 ps、t60约28.2–60.9 ps、径向边界约231.5–257.9 ps。12 ps无法覆盖这些见证的完整过程；该时间要求不能直接外推为实验中断时间。
+
+## 新增有限回流与锥面输运：条件性存在结果
+
+方向finite_return_witness，冻结计划note_efc8b1f3e65c485c6fe54b20；本轮按director_88ba22de40c9eb5ca4862783收尾。继承14a3050214c54411acef8cf5e00fd790及bcd90b75197049b4bb929a8520d914a0的revise范围。主回执exp_f4f5ee67554740b0487d6171、独立推进控制exp_71179d2d3d826c2ca844fa78和解析极限控制exp_886dbf2538979be18578c752均为**explo
+MATCHES
+13 实验来源：Klir等，Phys. Rev. Lett. **136**, 145101 (2026)，DOI [10.1103/qdgp-tydj](https://doi.org/10.1103/qdgp-tydj)。原始[PDF](klir2026.pdf)、[全文](klir2026.txt)、[书目信息](paper-metadata.json)、[输入映射](EXPERIMENT_INPUT_MAP.md)及INPUT_SOURCES.json保留。论文报告最高约3.3 MeV、近径向发射，推断高能虚源约210 μm直径、270 μm高、发射持续时间<1 ns；这些诊断量不能由初始化球半径或首次计算边界时间代替。电极为60°锥及直径1 mm轴孔；参考间隙2.5 mm，总电流约240–300 kA。瞬态局域Ez、电荷亏损、ne、Te、局域CH2质量分数、储库供能和返回电流分配没有足以唯一确定本次计算的测量。
+174 原审计exp_4890ee4e3de87d759af9fff7在逗号CSV误用空白分隔时失败，仅保存单元格提取；exp_b642334205466f5f6662fa8e也失败，保留其实际部分输出，均不能当完整成功。修正后的成功回执没有覆盖这些失败记录。exp_14db772b885bb52da18d2316中的discriminating_constraint=true曾把“设置可用”过度解释为“判别约束成立”；**后继实际控制将其改判为false**，原JSON不改写，科学解释以后继控制为准。
+185 |60402971 sheet3362 I12、I16|3362，共享公式总延迟|90.85000000000001 ns；75.33333333333333 ns|两处原始XML为空共享节点，不是缺公式或实验时间误差|
+236 Boris使用独立场计算及三档步长，并与DOP853减半比较：首事件和分类一致，最细步长最大角差0.000334622°、位置差0.00154984 μm、功误差/3 MeV为6.99348e−9；DOP853减半最大角差1.61196e−8°、位置差1.32733e−7 μm。同一非零B、相同10 eV初态的零Ez控制在1 ns均保持10 eV、未到首出口，最大总能漂移2.60818e−17 MeV。它修补的是旧自由飞行控制的覆盖缺口，只验证静态磁力不供能。端到端独立功账本最大|K−K0−Wz|=9.97691e−12 MeV；逐点磁功率分量和最大绝对值1.38778e−17 W。这些控制支持给定场数值分类；不是实验误差界，更不能修补PIC系统能量残差。
+266 相同几何的零轴向电压配对列为未来合格场形成比较的必要控制：其场、电流、边界和供能一致性必须另行核定。静态B且E=0时磁力不做功只能验证推进/能量规则，不能由此推断实验局域极性、场可达性或某种机制的存在。资料周期本身没有新增轨道；后继fixed_voltage_transport已完成同一非零B、10 eV初态下的零Ez轨道控制，见下节。它不等于有限导体及外供能自洽控制。
+278 宏观分解已更新至revision 7（post_voltage_decomposition.json），保留原始主命题和四项成功标准；必要供能、条件输运、局域场形成及充分探测映射分别设定判据，不跨分支拼接为复现。report_87950606bffac508a5b52417对旧报告判needs_revision，要求当前树覆盖和剩余可行性；该要求由本节及上述新计算回应。各叶子的own supported claim review仍为空，root审查的局部认可、方法诊断准许和范围报告接受都不能替代叶子的科学完成。
+289 |open_data_constraints|211文件完整性核验，选定表格/波形/元数据内容控制；exp_14db772b885bb52da18d2316、exp_d7c71b5f41d373c7d6c308eb、exp_990cdf121174b3599543b59e|无支持裁决；后继discriminating_constraint=false只限定已查子集，不能推断全库不存在所需信息。可定位的新标定、配准或局域场映射即可重开|
+311 ## 1. 证明或支持主目标：原始主命题的支持证据
+313 **同一原始主命题**为：“实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。”本报告对它的支持评级S=50/100；相应反驳评级为100−S=50/100。证据充分度单列为15/100。这是有界证据评价，不是校准后的真值概率；50并不表示已完成一半验证。
+319 ## 2. 证伪主目标：对同一原始主命题的反驳证据
+321 **反驳评级50/100，与上一节严格互补；证据充分度仍为15/100。** 给定场条件中的Er=0见证，是对“径向末态必然要求径向电功”这一不受限推断的可信反例。它不充分反驳上节包含“实验约束下”的原始主命题，因为3 MV及相对反向极性没有建立实验可实现性。case1实际Wz=2.998852 MeV而Wr=0的存在性证据来自exp_35f0f72c478f6347343b4c04和exp_d01b413d3cf6bc0069e4f12d；独立审查明确接受其局部意义，整体root裁决仍为needs_revision/unresolved。
+329 **实质结果：在声明的静态给定场和有限吸收间隙内，轴向电功与磁偏转能够产生近径向MeV首次逃逸；径向终态本身不唯一确定电功方向。支持评级95/100。** 该95/100评分由旧报告评估report_db2bb4bbbaa636a465ccbfe5记录，局部接受理由见review_d04c77dd7df797146564429d：case1为明确存在见证，Er=0、约3 MV指定轴向电势、2.5 mm间隙、5 mm径向代理边界及最多1 ns时间窗；独立Boris、三档步长、洛伦兹力符号和电功一致性检查支持该见证。原始主回执exp_35f0f72c478f6347343b4c04及控制exp_d01b413d3cf6bc0069e4f12d可追溯。这里的独立认可限于审查所读源码和JSON；审查未检查NPZ，不能将文件哈希替代内容检查。

@@ -1,0 +1,154 @@
+{
+  "id": "exp_8c4a81eb3395e3f551f23a2a",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796453831.767288,
+  "timeout": 21465.39927840233,
+  "requested_timeout": 120,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "compare_spatial.py",
+    "args": [
+      "spatial_inputs/coarse",
+      "spatial_inputs/fine"
+    ],
+    "inputs": {
+      "compare_spatial.py": "4697a559edcfec8008e18a1ac46451163bca1ee57e1d0cd1d79ef6c527b8682a",
+      "spatial_inputs/coarse/diagnostic_result.json": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+      "spatial_inputs/coarse/particle_work.json": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+      "spatial_inputs/coarse/pilot_raw.tar.gz": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333",
+      "spatial_inputs/fine/diagnostic_result.json": "601fd49f1b9c682952056afb93ae126e183a53cc7a6f3b9fdd69d6f7a8873dbf",
+      "spatial_inputs/fine/particle_work.json": "8fdf176738d57d496db3eecb7d4ae662b3dc396bfd65dcc62853e055d41ad461",
+      "spatial_inputs/fine/pilot_raw.tar.gz": "69df27c318fb45ad2b6fc61a41573e1b1d6e3bbcd43d5e64e973f73091fb962b",
+      "spatial_inputs/provenance.json": "112c3b94ed4621bec4aaa09a418324f79439db2f59e1a9599f8dd068105de183"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "spatial_comparison.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "residual_difference_j": [
+      "spatial_comparison.json",
+      "energy_residual_difference_j"
+    ],
+    "coarse_residual_over_hydrogen_gain": [
+      "spatial_comparison.json",
+      "coarse.residual_over_hydrogen_gain"
+    ],
+    "fine_residual_over_hydrogen_gain": [
+      "spatial_comparison.json",
+      "fine.residual_over_hydrogen_gain"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": "exp_eb13a686e6136938ba7fd760",
+  "purpose": "diagnostic",
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "research_direction": "xpinch_boundary_gate",
+  "pid": 563976,
+  "worker_identity": {
+    "pid": 563976,
+    "starttime": "35430476",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_8c4a81eb3395e3f551f23a2a"
+    ],
+    "launched_at": "2026-12-05T06:57:12.137477+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796453832.1376035,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"review_ref\": \"39f6d0f877464fa89615ccac36d28c09\", \"energy_residual_difference_j\": 0.20125402179439789}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 397557337,
+    "retained_workspace_bytes": 198782199,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 4.682964068022557,
+    "workspace_bytes": 198782199,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "compare_spatial.py": {
+      "sha256": "4697a559edcfec8008e18a1ac46451163bca1ee57e1d0cd1d79ef6c527b8682a",
+      "bytes": 4395
+    },
+    "spatial_comparison.json": {
+      "sha256": "866072c0f91a77ac6308d936766444015c3ae12aecd7f6eb3128aaed95995b29",
+      "bytes": 7061
+    },
+    "spatial_inputs/coarse/diagnostic_result.json": {
+      "sha256": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+      "bytes": 4882
+    },
+    "spatial_inputs/coarse/particle_work.json": {
+      "sha256": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+      "bytes": 89177
+    },
+    "spatial_inputs/coarse/pilot_raw.tar.gz": {
+      "sha256": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333",
+      "bytes": 22407481
+    },
+    "spatial_inputs/fine/diagnostic_result.json": {
+      "sha256": "601fd49f1b9c682952056afb93ae126e183a53cc7a6f3b9fdd69d6f7a8873dbf",
+      "bytes": 4889
+    },
+    "spatial_inputs/fine/particle_work.json": {
+      "sha256": "8fdf176738d57d496db3eecb7d4ae662b3dc396bfd65dcc62853e055d41ad461",
+      "bytes": 89183
+    },
+    "spatial_inputs/fine/pilot_raw.tar.gz": {
+      "sha256": "69df27c318fb45ad2b6fc61a41573e1b1d6e3bbcd43d5e64e973f73091fb962b",
+      "bytes": 176174056
+    },
+    "spatial_inputs/provenance.json": {
+      "sha256": "112c3b94ed4621bec4aaa09a418324f79439db2f59e1a9599f8dd068105de183",
+      "bytes": 1075
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796453837.2487361
+}

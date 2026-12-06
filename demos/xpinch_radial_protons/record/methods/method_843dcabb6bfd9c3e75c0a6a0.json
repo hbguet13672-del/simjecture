@@ -1,0 +1,787 @@
+{
+  "id": "method_843dcabb6bfd9c3e75c0a6a0",
+  "status": "resolved",
+  "created_at": 1796461560.6343565,
+  "binding": {
+    "source": "electrode_bem.py",
+    "inputs": {
+      "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "sources": {
+    "electrode_bem.py": "import os\nos.environ['OPENBLAS_NUM_THREADS']='1'\nimport numpy as np\nfrom scipy.special import ellipk\nfrom scipy.integrate import quad\nfrom numpy.polynomial.legendre import leggauss\nimport json,sys,time\nfrom pathlib import Path\n# Lengths in mm; potential in k_e Q / mm. Constant charge density on annular panels.\ndef panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):\n    # Cosine spacing resolves edges. Conductors are explicitly thin annular sheets.\n    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2\n    a=edges[:-1];b=edges[1:];r=(a+b)/2\n    slope=(1/np.tan(np.pi/6)) if cone else 0.\n    if single:return a,b,r,np.zeros(n),np.zeros(n)\n    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]\ndef kernel(r,z,rp,zp):\n    den=(r+rp)**2+(z-zp)**2\n    m=4*r*rp/den\n    return 2/np.pi*ellipk(np.minimum(m,1-1e-15))/np.sqrt(den)\ndef matrix(rt,zt,p,ng=24):\n    a,b,r,z,s=p;x,w=leggauss(ng)\n    rp=(a[:,None]+b[:,None])/2+(b-a)[:,None]*x/2\n    zp=z[:,None]+s[:,None]*(rp-r[:,None])\n    weights=w[None,:]*rp/(a+b)[:,None]\n    out=np.zeros((len(rt),len(r)))\n    for j in range(ng):out+=kernel(rt[:,None],zt[:,None],rp[None,:,j],zp[None,:,j])*weights[None,:,j]\n    return out\n\ndef solve(p,zsource=0.,R=.105,details=False):\n    a,b,r,z,s=p;A=matrix(r,z,p)\n    # Integrate self panels with independent adaptive logarithmic quadrature.\n    for j in range(len(r)):\n        def f(t):\n            rp=r[j]+t\n            return float(kernel(r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))\n        h=(b[j]-a[j])/2\n        A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n    src=1/np.sqrt(r*r+(z-zsource)**2)\n    q=np.linalg.solve(A,-src)\n    v=float(np.sum(q/np.sqrt(r*r+(z-zsource)**2)))\n    ratio=1+R*v\n    # Noncollocation residual on both quarter points, relative to source potential there.\n    rt=np.r_[a+.25*(b-a),a+.75*(b-a)]\n    zt=np.r_[z+s*(rt[:len(r)]-r),z+s*(rt[len(r):]-r)]\n    src_test=1/np.sqrt(rt*rt+(zt-zsource)**2)\n    residual=(matrix(rt,zt,p,48)@q+src_test)/src_test\n    out={'voltage_ratio':ratio,'required_charge_nc':38.55332442126871/ratio,'induced_center_per_mm':v,'boundary_relative_rms':float(np.sqrt(np.mean(residual**2))),'boundary_relative_max':float(np.max(abs(residual))),'linear_residual':float(np.linalg.norm(A@q+src)/np.linalg.norm(src)),'induced_total_charge_per_source':float(q.sum()),'panels':len(r),'energy_isolated_j':.07633558235411204,'induced_energy_j':.5*38.55332442126871e-9*3.3e6*(ratio-1)}\n    if details:\n        theta=np.linspace(0,np.pi,181);rr=R*np.sin(theta);zz=zsource+R*np.cos(theta)\n        vv=1+R*(matrix(rr,zz,p,48)@q)\n        out['surface_theta_deg']=np.rad2deg(theta).tolist();out['surface_voltage_ratio']=vv.tolist()\n        out['geometry']={'r_mm':r.tolist(),'z_mm':z.tolist(),'charge_per_source':q.tolist()}\n    return out\n\nt0=time.monotonic();mode=sys.argv[1]\nif mode=='control':\n    cases=[]\n    # Point source height h above a grounded plane: induced potential at source = -1/(2h).\n    h=.105\n    for mult in [10,30,100]:\n        for n in [64,128,256]:\n            r=solve(panels(n,outer=h*mult,hole=0,cone=False,single=True),zsource=h)\n            r.update({'radius_over_height':mult,'n':n,'analytic_induced_per_mm':-1/(2*h),'relative_error':abs(r['induced_center_per_mm']+1/(2*h))/(1/(2*h))});cases.append(r)\n    final=cases[-1];out={'cases':cases,'control_relative':final['relative_error'],'mesh_relative':abs(cases[-1]['induced_center_per_mm']/cases[-2]['induced_center_per_mm']-1),'elapsed_s':time.monotonic()-t0,'scope':'\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002'}\n    Path('electrode_control.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelif mode=='main':\n    cases=[]\n    configs=[('reference',2.5,.5,5.,True,.5),('flat_hole',2.5,.5,5.,False,.5),('flat_nohole',2.5,0.,5.,False,.5),('gap21',2.1,.5,5.,True,.5),('gap28',2.8,.5,5.,True,.5),('source_low',2.5,.5,5.,True,.1),('source_high',2.5,.5,5.,True,.9),('outer25',2.5,.5,2.5,True,.5),('outer10',2.5,.5,10.,True,.5)]\n    for name,gap,hole,outer,cone,f in configs:\n        p=panels(128,outer,hole,gap,cone);r=solve(p,zsource=gap*(f-.5),details=True)\n        r.update({'name':name,'gap_mm':gap,'hole_radius_mm':hole,'outer_radius_mm':outer,'cone':cone,'source_fraction':f});cases.append(r)\n    sensitive=max(cases,key=lambda c:abs(c['voltage_ratio']-1));checks=[]\n    for c in [cases[0],sensitive]:\n        for n in [64,256]:\n            r=solve(panels(n,c['outer_radius_mm'],c['hole_radius_mm'],c['gap_mm'],c['cone']),zsource=c['gap_mm']*(c['source_fraction']-.5));r.update({'name':c['name'],'n_per_sheet':n});checks.append(r)\n    mesh=max(abs(checks[1]['required_charge_nc']/cases[0]['required_charge_nc']-1),abs(checks[3]['required_charge_nc']/sensitive['required_charge_nc']-1))\n    out={'reference':cases[0],'cases':cases,'refinement':checks,'max_geometry_shift':max(abs(c['voltage_ratio']-1) for c in cases),'mesh_relative':mesh,'elapsed_s':time.monotonic()-t0,'scope':'\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff1b\u7b49\u52bf\u8584\u9525\u9762\u5bfc\u4f53\uff0c\u672a\u542b\u7535\u6781\u80cc\u9762\u4e0e\u9a71\u52a8\u7535\u538b\uff1b\u65e0\u7535\u5b50\u4e2d\u548c/\u7535\u6d41\u56de\u8def\u53ca\u8d28\u5b50\u8f68\u8ff9\uff1b\u4e0d\u6388\u4e88\u52a8\u6001\u673a\u5236\u8d44\u683c\u3002','review_basis':'03e752a12c2440dab83c037521612c98 revise','energy_convention':'\u6307\u5b9a\u56fa\u5b9a\u7403\u6e90\uff1aU=3QV0/5 + Q*Vind(center)/2\uff1b\u8bf1\u5bfc\u80fd\u5305\u62ec\u5bfc\u4f53\u54cd\u5e94\uff0c\u4e0d\u662f\u52a8\u6001\u52a0\u901f\u80fd\u91cf\u8d26\u672c\u3002'}\n    Path('electrode_budget.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelse:raise ValueError(mode)\nprint(json.dumps({'mode':mode,'elapsed_s':out['elapsed_s'],'metric':out.get('max_geometry_shift',out.get('control_relative'))}))\n",
+    "EXPERIMENT_INPUT_MAP.md": "# \u5b9e\u9a8c\u7ea6\u675f\u5230\u8ba1\u7b97\u8f93\u5165\u7684\u6620\u5c04\n\n\u9002\u7528\u6587\u732e\uff1aKlir\u7b49\uff0cPhys. Rev. Lett. 136,145101(2026)\uff0cDOI 10.1103/qdgp-tydj\u3002\u539fPDF\u3001\u6587\u672c\u53caCrossref\u4fe1\u606f\u7684SHA256\u89c1INPUT_SOURCES.json\u3002\u672c\u6587\u884c\u53f7\u9488\u5bf9klir2026.txt\uff1bPDF\u9875\u7801145101-1\u81f37\u3002\u4e0b\u5217\u63a8\u65ad\u4e0d\u662f\u65b0\u589e\u5b9e\u9a8c\u6d4b\u91cf\u3002\n\n|\u8f93\u5165\u6216\u89c2\u6d4b|\u539f\u6587\u4f4d\u7f6e|\u5b9e\u9a8c\u7ea6\u675f\u53ca\u8bc1\u636e\u7c7b\u578b|\u65e7\u8ba1\u7b97\u4f7f\u7528\u503c\u6216\u7f3a\u53e3|\u4e0b\u4e00\u68c0\u9a8c\u51b3\u5b9a|\n|---|---|---|---|---|\n|\u9525\u7535\u6781\u548c\u8f74\u5b54|145101-2\uff0cExperimental setup\uff1b\u6587\u672c88\u2013100|\u88c5\u7f6e\u63cf\u8ff0\uff1a\u9525\u89d260\u00b0\uff0c\u8f74\u5b54\u76f4\u5f841 mm\uff1bA-K\u95f4\u96991.5\u20133.3 mm|PIC 1\u00d71\u00d72.5 mm\u7b1b\u5361\u5c14\u76d2\uff0c\u65e0\u5b9e\u4f53\u9525\uff1b\u8f74\u5411\u5468\u671f\u6a21\u578b\u65e0\u7535\u6781\u635f\u5931|\u51e0\u4f55\u4e0d\u80fd\u7531\u5468\u671f\u7aef\u9762\u66ff\u4ee3\u3002\u6709\u9650\u5bfc\u4f53\u4ee3\u7406\u91c7\u7528\u534a\u89d230\u00b0\u5e76\u663e\u5f0f\u8bf4\u660e\u89e3\u91ca\uff1b\u7535\u6781\u5916\u534a\u5f84\u672a\u77e5\uff0c\u987b\u654f\u611f\u6027\u63a7\u5236\u3002|\n|\u53ef\u91cd\u590d\u9ad8\u80fd\u72b6\u6001|145101-2\uff0c139\u2013144|CH2\u76f4\u5f84\u226440\u03bcm\uff1bMAIZE 2.1\u20132.8 mm\u3001XP 2.0\u20132.5 mm\uff1b\u6700\u9ad83.3 MeV\u5bf9\u5e9430\u03bcm\u7ea4\u7ef4|\u53c2\u8003\u95f4\u96992.5 mm\u53ef\u4e0e\u4e24\u88c5\u7f6e\u8303\u56f4\u76f8\u4ea4\uff1b\u4e0d\u80fd\u4ee5\u8c03\u8282\u5c40\u57df\u72b6\u6001\u62df\u54083.3 MeV|\u56fa\u5b9a\u53c2\u80032.5 mm\uff1b2.1\u30012.8 mm\u53ea\u53ef\u4f5c\u4e3a\u672a\u62df\u5408\u6761\u4ef6\u6216\u58f0\u660e\u51e0\u4f55\u53d8\u5316\uff0c\u4e0d\u5192\u5145\u72ec\u7acb\u5b9e\u9a8c\u9a8c\u8bc1\u3002|\n|\u7535\u6d41|145101-3\u81f34\uff1b\u56fe3\u548c\u8d28\u5b50\u98de\u884c\u65f6\u95f4\u6bb5|\u56fe3\u786cX\u5c04\u7ebf\u65f6\u7ea6250 kA\uff1b\u53d1\u5c04\u65f6\u7535\u6d41\u7531\u65f6\u5e8f\u63a8\u65ad\uff0c\u975e\u5c40\u90e8\u7535\u6d41\u5256\u9762\u6d4b\u91cf|260 kA\u9ad8\u65af\u7535\u6d41\uff0ca=150\u03bcm\uff1b\u8f68\u9053300 kA\u3001a=30\u03bcm\u4e3a\u8bba\u6587\u8ba8\u8bba\u5047\u8bbe|\u4fdd\u7559\u603b\u7535\u6d41\u6765\u6e90\uff1b\u5c40\u57df\u8f7d\u6d41\u534a\u5f84\u3001\u5f84\u5411\u5206\u91cf\u53ca\u56de\u6d41\u8def\u5f84\u672a\u6d4b\u3002|\n|\u76f8\u5bf9\u6781\u6027|145101-4 Discussion\uff1b402\u2013430|\u4f20\u7edf\u6b63\u79bb\u5b50\u5411\u9634\u6781\uff1b\u539f\u6587\u8ba8\u8bba\u5e38\u89c4\u7535\u6d41\u53ca\u5f84\u5411\u7535\u6d41\u4e2d\u65ad|\u9759\u6001\u8f68\u9053sign=+\u4e3aI\u4e0eEz\u540c\u5411\uff0csign=\u2212\u4e3a\u53cd\u5411\uff1b28\u6761\u5f84\u5411\u89c1\u8bc1\u53ea\u5728\u53cd\u5411\u5b50\u96c6|\u6ca1\u6709\u77ac\u6001\u53cd\u5411\u5c40\u57dfEz\u7684\u6d4b\u91cf\uff1b\u8be5\u89c1\u8bc1\u4e0d\u80fd\u76f4\u63a5\u53cd\u9a73\u5b9e\u9a8c\u6761\u4ef6\u4e0b\u4f20\u7edf\u673a\u5236\u3002|\n|\u8fd4\u56de\u7535\u6d41|145101-2\u56fe1\u3001\u6587\u672c107\u2013108\uff1b145101-5 Radiography|\u5b58\u5728return-current posts\uff1b\u4e2a\u522bpost\u66ff\u6362\u4e3a\u5f85\u8bca\u65ad\u7206\u70b8\u4e1d|PIC\u65e0\u56de\u6d41\u6746/\u7535\u6781/\u9a71\u52a8\u56de\u8def\uff1b\u7ed9\u5b9aB\u91c7\u7528\u65e0\u9650\u67f1\u59161/r|\u56de\u6d41\u51e0\u4f55\u3001\u963b\u6297\u3001\u5206\u914d\u53ca\u65f6\u5e8f\u4e0d\u8db3\u4ee5\u552f\u4e00\u91cd\u5efa\uff1b\u5b64\u7acb\u67f1\u91ca\u653e\u521d\u59cb\u78c1\u80fd\u4e0d\u7b49\u4e8e\u5b9e\u9a8c\u4e2d\u65ad\u3002|\n|\u5c40\u57df\u5bc6\u5ea6\u3001\u6e29\u5ea6\u3001\u7535\u79bb\u6001|\u5168\u6587setup/results\u672a\u7ed9\u52a0\u901f\u77ac\u95f4ne\u3001Te\u53caCH2\u5c40\u57df\u8d28\u91cf\u5206\u6570|\u672a\u77e5\uff0c\u53d1\u5149\u6210\u50cf\u4e0d\u8db3\u4ee5\u786e\u5b9a\u5c40\u57df\u7535\u5b50\u5e93\u5b58\u53ca\u7535\u8377\u4e8f\u635f|ne=1e24 m\u22123\u3001Te=100 eV\u3001Ti=10 eV\uff0cH+\u3001C6+\u3001\u4e2d\u6027\u9ad8\u65af\u67f1\u4e3a\u6761\u4ef6\u521d\u6001|\u4e0d\u80fd\u5f53\u6d4b\u91cf\u3002Debye\u22480.0743\u03bcm\u3001skin\u22485.31\u03bcm\u4e0e31.25\u03bcm\u7f51\u683c\u4e4b\u5dee\u4ecd\u963b\u65ad\u573a\u7cbe\u5ea6\u5224\u65ad\u3002|\n|\u539f\u59cb\u7ebf\u8d28\u91cf|145101-4\uff1b388\u2013391|30\u03bcm CH2\u7ea4\u7ef47\u03bcg/cm=7e\u22127 kg/m\uff0c\u539f\u59cb\u5e93\u5b58|\u65e7\u9ad8\u65af\u67f1\u22482.1e\u221210 kg/m\uff0c\u53ea\u7ea6\u539f\u59cb\u7ebf\u8d28\u91cf3e\u22124|\u987b\u8bf4\u660e\u53d1\u5c04\u533a\u4fdd\u7559\u8d28\u91cf\u3001\u788e\u88c2\u53ca\u7535\u6781\u7b49\u79bb\u5b50\u4f53\u8d21\u732e\uff0c\u4e0d\u80fd\u5f53\u5168\u7ea4\u7ef4\u590d\u73b0\u3002|\n|\u5c40\u57df\u8f74\u5411\u7535\u52bf|145101-4\uff1b366\u2013384|3 MeV\u79bb\u5b50\u80fd\u91cf\u5bf9\u5e94\u7ea63 MV\u52a0\u901f\u7535\u538b\uff0c\u662f\u63a8\u65ad\uff1bV\u2248\u2212L dI/dt\u22483MV\u4e3a\u5019\u9009\u89e3\u91ca\uff1b\u8fdc\u7aefB-dot\u67091.5GHz\u9891\u8c31|\u9759\u6001\u8f68\u9053\u76f4\u63a5\u6307\u5b9a3MV\u53ca\u5256\u9762\uff1b\u6ca1\u6709\u5b9e\u9a8c\u5c40\u57dfEz(z,r,t)\u6216\u53cd\u5411\u7535\u52bf|\u7ea63MV\u4e0d\u662f\u72ec\u7acb\u6d4b\u5f97\u7684\u5c40\u57df\u8fb9\u754c\u7535\u538b\uff0c\u4e0d\u80fd\u7528\u5b83\u4f5c\u4e3a\u5f85\u89e3\u91ca\u80fd\u8c31\u7684\u72ec\u7acb\u8f93\u5165\u8bc1\u660e\u673a\u5236\u3002|\n|\u5916\u90e8\u4f9b\u80fd|\u540c\u4e0a\uff1b2018\u5f15\u7528Klir\u7b49NJP20,053064\u7b2c4\u8282\uff0cliterature/4653...txt 323\u2013460|\u7535\u611f\u50a8\u80fd\u91ca\u653e\u53ca\u95f4\u9699\u4e8c\u6781\u7ba1\u5047\u8bf4\uff1b2018\u662f\u4e0d\u540cGIT-12\u88c5\u7f6e\u3001\u6c18\u7b49\u79bb\u5b50\u4f53\u548c30MV\uff0c\u4e0d\u80fd\u8fc1\u79fb\u4e3a2026\u5c40\u90e8\u7535\u8def\u6d4b\u91cf|\u65e7PIC\u521d\u59cb\u573a\u80fd\u7ea621.22J\uff0c\u5916\u52a0100keV/\u7535\u5b50\u51b2\u91cf\u7ea60.06481J\uff1b\u5b8c\u6574\u6b8b\u5dee\u672a\u95ed\u5408|\u4ec5\u6309\u5b9e\u9645\u521d\u6001\u4e0e\u5916\u90e8\u51b2\u91cf\u8bb0\u8d26\uff1b\u7f3aL\u3001\u56de\u8def\u7535\u538b\u53ca\u4f9b\u80fd\u65f6\u5e8f\u65f6\u4fdd\u7559\u6761\u4ef6\u57df\u3002|\n|\u6e90\u7a7a\u95f4/\u65f6\u95f4|145101-3\uff0cdeflectometry\u4e0eTOF\u6bb5|\u9ad8\u80fd\u865a\u6e90\u7ea6210\u03bcm\u76f4\u5f84\u3001270\u03bcm\u9ad8\u3001\u8109\u5bbd<1ns\uff0c\u4e3a\u8bca\u65ad\u63a8\u65ad|R=105\u03bcm\u7403\u3001a=150\u03bcm\u9ad8\u65af\u534a\u5f84\u4ee5\u53ca12ps\u8986\u76d6\u5206\u522b\u4e3a\u9009\u62e9\u7684\u53c2\u8003\u57df\uff0c\u4e0d\u662f\u540c\u7b49\u6e90\u8bca\u65ad|\u6bd4\u8f83\u5fc5\u987b\u4f7f\u7528\u63a2\u6d4b\u5668\u63a5\u53d7\u5ea6\u3001\u865a\u6e90\u91cd\u5efa\u548c\u53d1\u5c04\u6301\u7eed\u65f6\u95f4\uff0c\u4e0d\u80fd\u4ee5\u521d\u59cb\u51e0\u4f55\u6216\u9996\u8fb9\u754c\u65f6\u95f4\u4ee3\u66ff\u3002|\n\n## \u5f53\u524d\u6bd4\u8f83\u9009\u62e9\u4e0e\u9002\u7528\u8303\u56f4\n\n\u672c\u6620\u5c04\u627f\u63a5review_d04c77dd7df797146564429d\u53ca\u5df2revise\u768403e752a12c2440dab83c037521612c98\uff1a\u4fdd\u7559\u663e\u5f0f\u7535\u529f\u3001\u5b8c\u6574\u80fd\u91cf\u9884\u7b97\u548c\u5339\u914d\u7269\u7406\u7a97\uff1b\u4e0d\u91cd\u590d\u65e7dt\u6216\u8fb9\u754c\u8d44\u683c\uff0c\u4e0d\u81ea\u52a8\u964d\u4e3a1D\u3002preserved_initial_energy_audit\u7684\u539f\u9608\u503c1e\u22126J\u5df2\u7531exp_39f094ed60ba585efc0646ce\u76842.77556e\u221217J\u8fbe\u5230\u3002exp_8ba5065bcd75e21c1de97901\u9010\u7269\u79cdt=0\u6838\u5bf9\u5dee3.46945e\u221217J\uff1b\u672a\u627e\u5230\u521d\u59cb\u80fd\u6f0f\u8bb0\u3002\u539f\u59cbt=0 reduced\u9996\u884c\u4e3a\u8109\u51b2\u524d\uff0c2fs\u884c\u4e0d\u80fd\u66ff\u4ee3t=0\u3002\u5b8c\u6574\u7cfb\u7edf\u6b8b\u5dee\u4fdd\u6301\u3002API\u62d2\u7edd\u540c\u65b9\u5411\u6b65\u9aa4\u5b8c\u7ed3\u7ed1\u5b9a\u540e\uff0c\u4ee5inconclusive\u5173\u95ed\u5206\u914d\uff0c\u4e0d\u80fd\u628a\u89c4\u5212\u72b6\u6001\u5f53\u79d1\u5b66\u63a5\u53d7\u3002\n\n\u4e09\u4e2a\u53ef\u884c\u8def\u7ebf\u7684\u6bd4\u8f83\uff1a\n\n1. \u6709\u9650\u95f4\u9699\u52a0\u8f7dPIC\uff1a\u4e0e\u539f\u76ee\u6807\u6700\u63a5\u8fd1\uff0c\u4f46\u5728\u65e7\u7f51\u683c\u4e0a\u66f4\u6362\u7535\u6781\u4e0d\u80fd\u89e3\u51b3\u7535\u5b50\u5c3a\u5ea6\u548c\u5b8c\u6574\u6b8b\u5dee\uff1b\u5c40\u90e8\u7535\u8def/\u5e93\u5b58\u672a\u77e5\u3002\u77ed\u542f\u52a8\u4e0d\u8db3\u4ee5\u56de\u7b54\u573a\u751f\u6210\u3002\u4ecd\u4fdd\u7559\u4e3a\u540e\u7eed\u76f4\u63a5\u68c0\u9a8c\uff0c\u4e0d\u80fd\u8ba4\u5b9a\u7269\u7406\u4e0d\u53ef\u884c\u3002\n2. \u5177\u4f53\u7f3a\u9677\u4fee\u590d\uff1a\u521d\u59cb\u80fd\u548c\u672b\u6001\u539f\u751f/reduced\u80fd\u5df2\u7ecf\u6838\u5bf9\uff0c\u5c1a\u672a\u5b9a\u4f4d\u80fd\u89e3\u91ca\u5b8c\u6574\u52a0\u8f7d\u6b8b\u5dee\u7684\u5177\u4f53\u7f3a\u9677\uff1b\u5f53\u524d\u65e0\u4f9d\u636e\u76f2\u6539\u540e\u7aef\u3002\n3. \u6709\u9650\u7535\u6781\u9759\u7535\u6e90\u9700\u6c42\uff1a\u7528\u5df2\u62a5\u544a\u51e0\u4f55\u68c0\u9a8c\u6b64\u524d\u5b64\u7acb\u7403Q\u9700\u6c42\u7684\u9002\u7528\u6027\uff0c\u53ef\u80fd\u6539\u53d8\u4e0b\u4e00\u6b65\u662f\u4f18\u5148\u7ea6\u675f\u6e90\u7535\u8377\u8fd8\u662f\u8fb9\u754c/\u4f4d\u7f6e\u3002\u91c7\u7528\u8f74\u5bf9\u79f0\u5bfc\u4f53\u8fb9\u754c\u5143\u53ca\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\u3002\u5b83\u662f\u51bb\u7ed3\u6b63\u7535\u8377\u5206\u5e03\u7684\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff0c\u4e0d\u6a21\u62df\u4e2d\u65ad\u3001\u7535\u5b50\u8865\u5145\u3001\u7c92\u5b50\u7535\u529f\u6216\u5b9e\u9a8c\u590d\u73b0\uff1b\u65e0\u53ef\u5f52\u56e0\u7684\u52a8\u6001\u589e\u80fd\uff0c\u4e0d\u65b0\u589e\u673a\u5236\u8d44\u683c\u3002\n\n\u9009\u62e93\u4f5c\u4e3a\u6709\u754c\u6e90\u6bd4\u8f83\uff0c\u8ba1\u5165\u539f3000\u79d2\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\u4e24\u7535\u6781\u7b49\u52bf\u63a5\u5730\u662f\u53ea\u8ba1\u7b97\u8bf1\u5bfc\u52bf\u4fee\u6b63\u7684\u6761\u4ef6\uff0c\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u4e24\u7aef\u7535\u538b\u76f8\u7b49\uff1b\u771f\u5b9e\u9a71\u52a8\u573a\u987b\u5355\u72ec\u53e0\u52a0\u5e76\u88ab\u6d4b\u91cf\u3002\u6e90\u51c0\u7535\u837738.5533nC\u7531\u5b64\u7acbR=105\u03bcm\u3001\u8868\u97623.3MV\u9700\u6c42\u6307\u5b9a\uff0c\u4e0d\u662f\u5b9e\u9a8c\u6d4b\u91cf\u3002\u7403\u5f62\u6e90\u3001\u7535\u6781\u534a\u89d2\u89e3\u91ca\u3001\u5916\u5f84\u548c\u6e90\u4f4d\u7f6e\u5168\u90e8\u663e\u5f0f\u654f\u611f\u6027\u63a7\u5236\u3002\u82e5\u53d8\u5316\u8d85\u8fc710%\u4e14\u6570\u503c\u8bef\u5dee\u22641%\uff0c\u4f18\u5148\u4fdd\u7559\u6709\u9650\u51e0\u4f55\u9884\u7b97\uff1b\u82e5\u4f4e\u4e8e10%\uff0c\u4ec5\u652f\u6301\u6240\u6d4b\u9759\u7535\u57df\u7684\u5c40\u90e8\u8fd1\u4f3c\uff1b\u8bef\u5dee\u8d85\u6807\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\n",
+    "electrode_direction.json": "{\n  \"id\": \"finite_electrode_source_budget\",\n  \"title\": \"\u6709\u9650\u9525\u7535\u6781\u4e0e\u8f74\u5b54\u5bf9\u5c40\u57df\u7535\u8377\u6e90\u9700\u6c42\u7684\u6761\u4ef6\u68c0\u9a8c\",\n  \"question\": \"\u8bba\u6587\u51e0\u4f55\u662f\u5426\u4f7f105um\u6307\u5b9a\u7403\u6e90\u7684\u5e73\u5747\u7535\u52bf\u76f8\u5bf9\u5b64\u7acb\u7403\u6539\u53d8\u8d85\u8fc710%\uff1f\",\n  \"mechanism\": \"\u8f74\u5bf9\u79f0\u9759\u7535\u8fb9\u754c\u5143\u6c42\u7b49\u52bf\u5bfc\u4f53\u8bf1\u5bfc\u7535\u8377\uff1b\u7403\u5916\u52bf\u7b49\u540c\u4e2d\u5fc3\u70b9\u6e90\uff0c\u8bf1\u5bfc\u52bf\u5728\u7403\u5185\u8c03\u548c\uff0c\u5176\u7403\u9762\u5747\u503c\u7b49\u4e8e\u4e2d\u5fc3\u503c\u3002\u51bb\u7ed3\u6e90\u4e0e\u7b49\u52bf\u6761\u4ef6\uff0c\u4ec5\u68c0\u9a8c\u9759\u7535\u9700\u6c42\uff0c\u4e0d\u80fd\u89e3\u91ca\u7535\u8377\u5f62\u6210\u548c\u52a8\u6001\u7535\u529f\u3002\",\n  \"observable\": \"\u5e73\u5747\u7535\u52bf\u6bd4\u3001\u4fee\u6b63\u9700\u6c42\u7535\u8377nC\u3001\u9762\u677f\u7ec6\u5316\u5dee\u3001\u50cf\u7535\u8377\u89e3\u6790\u5dee\u53ca\u5bfc\u4f53\u9762\u6b8b\u5dee\u3002\",\n  \"test\": \"R=105um\uff0cgap=2.5mm\uff0c\u5b54\u534a\u5f840.5mm\uff0c\u5916\u5f84\u53c2\u65705mm\uff0c\u9525\u534a\u89d230deg\uff1b\u6bd4\u8f83\u6709\u5b54\u5e73\u9762\u3001\u9525\u53ca\u5b64\u7acb\u7403\u3002\u53d8\u95f4\u96992.1/2.8mm\u3001z/L=.1/.5/.9\u53ca\u5916\u534a\u5f842.5/10mm\u300264/128/256\u9762\u677f\u52a0\u5bc6\uff0c\u72ec\u7acb\u56de\u6267\u4ee5\u5927\u5706\u76d8\u903c\u8fd1\u63a5\u5730\u5e73\u9762\u7684\u50cf\u7535\u8377\u89e3\u6790\u89e3\u3002\",\n  \"controls\": [\n    \"\u72ec\u7acb\u56de\u6267\u5bf9\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u89e3\u6790\u89e3\uff0c\u6700\u7ec8\u8bef\u5dee<1%\u3002\",\n    \"\u9762\u677f\u52a0\u5bc6\u540e\u4fee\u6b63\u9700\u6c42\u7535\u8377\u5dee<1%\uff1b\u5bfc\u4f53\u9762\u975e\u914d\u70b9\u6b8b\u5dee\u5355\u5217\u3002\",\n    \"\u96f6\u6e90\u4e0e\u7535\u8377\u53cd\u53f7\uff1b\u4fdd\u6301\u539f\u52a8\u6001\u5b8c\u6574\u6b8b\u5dee\uff0c\u4e0d\u6263\u771f\u7a7a\u6b8b\u5dee\u3002\"\n  ],\n  \"estimated_seconds\": 1100,\n  \"contribution_kind\": \"constraint\",\n  \"bridge_to\": \"xpinch_em\",\n  \"bridge_test\": \"\u53d8\u5316>10%\u5219\u540e\u7eed\u6709\u9650\u51e0\u4f55\u6e90\u9884\u7b97\u4fdd\u7559\u7535\u6781\u548c\u4f4d\u7f6e\uff1b\u226410%\u4ec5\u5141\u8bb8\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\u539f\u52a8\u6001\u6865\u63a5\u4fdd\u6301\u672a\u51b3\u3002\",\n  \"decision_target\": \"\u51b3\u5b9a\u4e0b\u4e00\u6e90\u9884\u7b97\u4f7f\u7528\u5b64\u7acb\u7403\u8fd1\u4f3c\u8fd8\u662f\u4f18\u5148\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u4e0e\u6e90\u4f4d\u7f6e\u3002\",\n  \"discrimination_test\": {\n    \"parameter\": \"max_geometry_shift\",\n    \"threshold\": \"10%\u51e0\u4f55\u7535\u52bf\u53d8\u5316\uff1b\u7f51\u683c\u53ca\u50cf\u7535\u8377\u8bef\u5dee\u5404\u22641%\u3002\",\n    \"opposite_decisions\": \"\u8d85\u8fc710%\u5219\u6709\u9650\u5bfc\u4f53\u548c\u6e90\u4f4d\u7f6e\u5fc5\u987b\u8fdb\u5165\u4e0b\u4e00\u9700\u6c42\u9884\u7b97\uff1b\u4f4e\u4e8e10%\u4ec5\u5728\u6240\u6d4b\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n  },\n  \"distinctness\": \"\u9996\u6b21\u6709\u9650\u9525\u7535\u6781\u548c\u8f74\u5b54\u9759\u7535\u6e90\u9700\u6c42\u6bd4\u8f83\uff0c\u4e0d\u91cd\u590ddt\u6216\u65e7PIC\u8fb9\u754c\u63a7\u5236\u3002\",\n  \"goal_link\": \"\u7ea6\u675f\u539f\u547d\u9898\u81ea\u6d3d\u673a\u5236\u6bd4\u8f83\u7684\u573a\u6e90\u8f93\u5165\u3002\",\n  \"subproblem\": \"experimental_bridge\",\n  \"hypothesis_ids\": [\n    \"h_bridge_local\",\n    \"h_bridge_boundary\"\n  ],\n  \"scope_refs\": [\n    \"goal\"\n  ],\n  \"evidence_context\": \"\u9996\u9879\u540e\u7ee7\u660e\u786e\u8ffd\u6eaf\u5df2revise\u768403e752a12c2440dab83c037521612c98\u3002\u521d\u59cb\u80fd\u5ba1\u8ba1\u65e0\u7f3a\u9677\uff0c\u5b8c\u6574\u6b8b\u5dee\u4ecd\u963b\u65ad\u5f52\u56e0\u3002EXPERIMENT_INPUT_MAP.md\u533a\u5206\u6d4b\u91cf\u3001\u63a8\u65ad\u4e0e\u672a\u77e5\uff1b\u4e0d\u81ea\u52a81D\uff0c\u4e0d\u91cd\u590d\u65e7\u8d44\u683c\u3002\u5b8c\u65741100s\u8ba1\u5165\u539f3000s\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\",\n  \"evidence_refs\": [\n    \"exp_39f094ed60ba585efc0646ce\",\n    \"exp_8ba5065bcd75e21c1de97901\",\n    \"exp_bd19610b4d3ca14083c9c3e9\",\n    \"review_d04c77dd7df797146564429d\"\n  ],\n  \"metrics\": {\n    \"reference_voltage_ratio\": [\n      \"electrode_budget.json\",\n      \"reference.voltage_ratio\"\n    ],\n    \"max_geometry_shift\": [\n      \"electrode_budget.json\",\n      \"max_geometry_shift\"\n    ],\n    \"mesh_relative\": [\n      \"electrode_budget.json\",\n      \"mesh_relative\"\n    ]\n  },\n  \"measurement_definitions\": {\n    \"reference_voltage_ratio\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u4e24\u7b49\u52bf\u63a5\u5730\u9525\u7535\u6781\u4e2d\uff0c\u6307\u5b9a\u6b63\u7403\u7684\u5e73\u5747\u6e90\u9762\u7535\u52bf\u9664\u4ee5\u5b64\u7acb\u7403\u52bf\u3002\"\n    },\n    \"max_geometry_shift\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u51bb\u7ed3\u6761\u4ef6\u57df\u5185max abs(Vmean/Visolated-1)\u3002\"\n    },\n    \"mesh_relative\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u548c\u6700\u654f\u611f\u51e0\u4f55\u4e0b\u4e24\u6863\u52a0\u5bc6\u9700\u6c42\u7535\u8377\u76f8\u5bf9\u5dee\u6700\u5927\u503c\u3002\"\n    }\n  },\n  \"outcomes\": {\n    \"local\": {\n      \"probability\": 0.45,\n      \"knowledge_value\": 0.5,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u5168\u90e8\u51e0\u4f55\u53d8\u5316\u226410%\u3002\",\n      \"decision\": \"\u4ec5\u58f0\u660e\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n    },\n    \"boundary\": {\n      \"probability\": 0.4,\n      \"knowledge_value\": 0.65,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u81f3\u5c11\u4e00\u9879\u53d8\u5316>10%\u3002\",\n      \"decision\": \"\u4e0b\u4e00\u6e90\u9884\u7b97\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u3002\"\n    },\n    \"unresolved\": {\n      \"probability\": 0.15,\n      \"knowledge_value\": 0.35,\n      \"prediction\": \"\u63a7\u5236\u4e0d\u8db3\u3002\",\n      \"decision\": \"\u4e0d\u6388\u4e88\u4ee3\u7406\u673a\u5236\u8d44\u683c\u3002\"\n    }\n  },\n  \"discrimination_cycle\": {\n    \"target\": \"experimental_bridge\",\n    \"scope\": {\n      \"kind\": \"conditional_electrostatic_geometry\",\n      \"radius_um\": 105,\n      \"gap_mm\": 2.5,\n      \"source_fitted\": false\n    },\n    \"steps\": [\n      {\n        \"id\": \"mapping\",\n        \"phase\": \"preparation\",\n        \"seconds\": 150,\n        \"purpose\": \"\u56fa\u5b9a\u6765\u6e90\u4e0e\u6761\u4ef6\u57df\u3002\"\n      },\n      {\n        \"id\": \"bem\",\n        \"phase\": \"execution\",\n        \"seconds\": 200,\n        \"purpose\": \"\u5bfc\u4f53\u6e90\u9700\u6c42\u6bd4\u8f83\u3002\"\n      },\n      {\n        \"id\": \"image\",\n        \"phase\": \"control\",\n        \"seconds\": 150,\n        \"independent\": true,\n        \"purpose\": \"\u72ec\u7acb\u89e3\u6790\u50cf\u7535\u8377\u63a7\u5236\u3002\"\n      },\n      {\n        \"id\": \"interpret\",\n        \"phase\": \"analysis\",\n        \"seconds\": 200,\n        \"purpose\": \"\u8bef\u5dee\u3001\u56fe\u53ca\u8303\u56f4\u89e3\u91ca\u3002\"\n      },\n      {\n        \"id\": \"review\",\n        \"phase\": \"review\",\n        \"seconds\": 300,\n        \"purpose\": \"\u72ec\u7acb\u8303\u56f4\u5ba1\u67e5\u3002\"\n      }\n    ],\n    \"reserve_seconds\": 100,\n    \"cost_basis\": \"\u5c0f\u578b\u8f74\u5bf9\u79f0\u9759\u7535\u95ee\u9898\uff0c\u5b8c\u65741100s\u8ba1\u5165\u539f\u6865\u63a5\uff0c\u4e0d\u91cd\u7f6e\u9884\u7b97\uff1b\u4e0d\u63a8\u8fdbPIC\u3002\",\n    \"exits\": [\n      {\n        \"outcome\": \"local\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"upper\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u4ec5\u4fdd\u7559\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u6e90\u8fd1\u4f3c\u3002\"\n      },\n      {\n        \"outcome\": \"boundary\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"lower\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u7eb3\u5165\u4e0b\u4e00\u9884\u7b97\u3002\"\n      }\n    ],\n    \"inconclusive_action\": \"\u8bef\u5dee\u4e0d\u5408\u683c\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\"\n  }\n}"
+  },
+  "source_references": {
+    "electrode_bem.py": {
+      "path": "review_objects/aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "bytes": 5701,
+      "read_only": true,
+      "included_inline": true
+    },
+    "EXPERIMENT_INPUT_MAP.md": {
+      "path": "review_objects/d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "bytes": 5826,
+      "read_only": true,
+      "included_inline": true
+    },
+    "electrode_direction.json": {
+      "path": "review_objects/6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+      "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+      "bytes": 6140,
+      "read_only": true,
+      "included_inline": true
+    }
+  },
+  "remote_inputs": {},
+  "solver_development": {
+    "policy": {
+      "allowed": true,
+      "source": "operator_launch_setting",
+      "preserve_reference": true,
+      "qualification": "source_bound_methods_review"
+    },
+    "registration": null
+  },
+  "scope": "instrument",
+  "model": "\u8f74\u5bf9\u79f0\u771f\u7a7a\u9759\u7535\u8fb9\u754c\u5143\uff1a\u6307\u5b9a\u7403\u5bf9\u79f0\u6b63\u7535\u8377\u3001\u63a5\u5730\u96f6\u539a\u5ea6\u73af\u9525\u9762\uff1b\u9759\u6001\u9700\u6c42\u8bca\u65ad\u3002",
+  "geometry": "\u6e90\u534a\u5f84105um\uff1b\u95f4\u96992.5mm\u3001\u5b54\u534a\u5f840.5mm\u3001\u5916\u534a\u5f845mm\u3001\u534a\u9525\u89d230deg\uff1b\u51bb\u7ed3\u53d8\u4f53\u89c1electrode_direction.json\u3002",
+  "observable": "\u5e73\u5747\u6e90\u9762\u7535\u52bf\u6bd4\u3001\u6307\u5b9a3.3MV\u9700\u6c42\u7535\u8377\u3001\u975e\u914d\u70b9\u6b8b\u5dee\uff1b\u539f10%\u89c4\u5212\u9608\u503c\u53ca\u7f51\u683c/\u50cf\u7535\u8377\u54041%\u4fdd\u6301\u3002",
+  "validation": "\u539f\u6c42\u89e3exp_f746809d1673b2a05684a66d\uff0c\u7d27\u51d1\u5206\u6790exp_9ebf568561c8dfee8d11e8ed\uff0c\u72ec\u7acb\u6267\u884c\u50cf\u7535\u8377exp_01bb0dc382f479be95871b57\u53ca\u96f6\u6e90\u53cd\u53f7\u8c03\u548c\u5747\u503cexp_b19e612157d02d94dbfc2ee8\u3002ELECTRODE_FINDINGS.md\u89e3\u91ca\u53c2\u8003\u4e2d\u5fc3\u53d8\u53164.32926%\u4e0e\u6700\u5927\u57df\u53d8\u531610.95406%\u7684\u533a\u522b\u3001\u975e\u914d\u70b9\u6700\u5927\u6b8b\u5dee0.00616755\u4e0e\u8c03\u548c\u5747\u503c6.09e-18\u7684\u4e0d\u540c\u610f\u4e49\u3002",
+  "rationale": "\u660e\u786e\u7ee7\u627f\u5df2revise\u76841806394a67f245e0bf898213f6c8a033\u53caDirector\u6709\u754c\u6536\u5c3e\u3002\u4f7f\u7528\u539f\u6c42\u89e3\u5b8c\u5168\u76f8\u540c\u6e90\u7801\u548c\u539f\u4e24\u4e2a\u8f93\u5165\u7ed1\u5b9a\uff0c\u4e0d\u4e3a\u5ba1\u67e5\u91cd\u8dd1\u6216\u6269\u5c55\u51e0\u4f55\u3002\u4ec5\u8bf7\u6c42\u5df2\u5b9e\u73b0\u9759\u7535\u8bca\u65ad\u8303\u56f4\u5ba1\u67e5\u3002",
+  "evidence": [
+    {
+      "record": {
+        "id": "exp_f746809d1673b2a05684a66d",
+        "status": "succeeded",
+        "operator_guidance_ids": [
+          "steer_a578c3bd4c374438a1dc37a7f96ade20"
+        ],
+        "created_at": 1796460113.4556222,
+        "timeout": 14823.713260412216,
+        "requested_timeout": 200,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_98c21db4969d0382a7770dba",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "electrode_bem.py",
+          "args": [
+            "main"
+          ],
+          "inputs": {
+            "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+            "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+            "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+          },
+          "capability": null,
+          "runtime_sha256": null
+        },
+        "outputs": [
+          "electrode_budget.json"
+        ],
+        "commitment": null,
+        "key": null,
+        "storage_forecast": {
+          "raw_bytes": 2000000,
+          "temporary_bytes": 30000000,
+          "archive_bytes": 3000000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": null,
+        "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+        "research_direction": "finite_electrode_source_budget",
+        "measurements": {
+          "max_geometry_shift": [
+            "electrode_budget.json",
+            "max_geometry_shift"
+          ],
+          "mesh_relative": [
+            "electrode_budget.json",
+            "mesh_relative"
+          ],
+          "reference_voltage_ratio": [
+            "electrode_budget.json",
+            "reference.voltage_ratio"
+          ]
+        },
+        "pid": 637842,
+        "worker_identity": {
+          "pid": 637842,
+          "starttime": "36058645",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_f746809d1673b2a05684a66d"
+          ],
+          "launched_at": "2026-12-05T08:41:53.825943+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796460113.8260705,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "{\"mode\": \"main\", \"elapsed_s\": 22.284729377017356, \"metric\": 0.10954064657976614}",
+          "stderr": "/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-v5s0sm5g/work/electrode_bem.py:38: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.\n  If increasing the limit yields no improvement it is advised to analyze \n  the integrand in order to determine the difficulties.  If the position of a \n  local difficulty can be determined (singularity, discontinuity) one will \n  probably gain from splitting up the interval and calling the integrator \n  on the subranges.  Perhaps a special-purpose integrator should be used.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-v5s0sm5g/work/electrode_bem.py:38: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-v5s0sm5g/work/electrode_bem.py:38: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected\n  in the extrapolation table.  It is assumed that the requested tolerance\n  cannot be achieved, and that the returned result (if full_output = 1) is \n  the best which can be obtained.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 354416,
+          "retained_workspace_bytes": 336749,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 22.93338744295761,
+          "workspace_bytes": 336749,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "EXPERIMENT_INPUT_MAP.md": {
+            "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+            "bytes": 5826
+          },
+          "electrode_bem.py": {
+            "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+            "bytes": 5701
+          },
+          "electrode_budget.json": {
+            "sha256": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+            "bytes": 319082
+          },
+          "electrode_direction.json": {
+            "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+            "bytes": 6140
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796460136.7789125,
+        "receipt_reference": {
+          "path": "experiments/exp_f746809d1673b2a05684a66d.json",
+          "sha256": "c406e2b45a703f9c7d282af39922ba25675445f785dca3a2e5af8cddf095c0b9"
+        }
+      },
+      "documents": {
+        "electrode_budget.json": {
+          "reference": {
+            "path": "review_objects/5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+            "sha256": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+            "bytes": 319082,
+            "read_only": true
+          },
+          "inspected": false,
+          "note": "Retrieve relevant ranges; not inspected inline"
+        }
+      },
+      "sources": {
+        "electrode_bem.py": "import os\nos.environ['OPENBLAS_NUM_THREADS']='1'\nimport numpy as np\nfrom scipy.special import ellipk\nfrom scipy.integrate import quad\nfrom numpy.polynomial.legendre import leggauss\nimport json,sys,time\nfrom pathlib import Path\n# Lengths in mm; potential in k_e Q / mm. Constant charge density on annular panels.\ndef panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):\n    # Cosine spacing resolves edges. Conductors are explicitly thin annular sheets.\n    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2\n    a=edges[:-1];b=edges[1:];r=(a+b)/2\n    slope=(1/np.tan(np.pi/6)) if cone else 0.\n    if single:return a,b,r,np.zeros(n),np.zeros(n)\n    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]\ndef kernel(r,z,rp,zp):\n    den=(r+rp)**2+(z-zp)**2\n    m=4*r*rp/den\n    return 2/np.pi*ellipk(np.minimum(m,1-1e-15))/np.sqrt(den)\ndef matrix(rt,zt,p,ng=24):\n    a,b,r,z,s=p;x,w=leggauss(ng)\n    rp=(a[:,None]+b[:,None])/2+(b-a)[:,None]*x/2\n    zp=z[:,None]+s[:,None]*(rp-r[:,None])\n    weights=w[None,:]*rp/(a+b)[:,None]\n    out=np.zeros((len(rt),len(r)))\n    for j in range(ng):out+=kernel(rt[:,None],zt[:,None],rp[None,:,j],zp[None,:,j])*weights[None,:,j]\n    return out\n\ndef solve(p,zsource=0.,R=.105,details=False):\n    a,b,r,z,s=p;A=matrix(r,z,p)\n    # Integrate self panels with independent adaptive logarithmic quadrature.\n    for j in range(len(r)):\n        def f(t):\n            rp=r[j]+t\n            return float(kernel(r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))\n        h=(b[j]-a[j])/2\n        A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n    src=1/np.sqrt(r*r+(z-zsource)**2)\n    q=np.linalg.solve(A,-src)\n    v=float(np.sum(q/np.sqrt(r*r+(z-zsource)**2)))\n    ratio=1+R*v\n    # Noncollocation residual on both quarter points, relative to source potential there.\n    rt=np.r_[a+.25*(b-a),a+.75*(b-a)]\n    zt=np.r_[z+s*(rt[:len(r)]-r),z+s*(rt[len(r):]-r)]\n    src_test=1/np.sqrt(rt*rt+(zt-zsource)**2)\n    residual=(matrix(rt,zt,p,48)@q+src_test)/src_test\n    out={'voltage_ratio':ratio,'required_charge_nc':38.55332442126871/ratio,'induced_center_per_mm':v,'boundary_relative_rms':float(np.sqrt(np.mean(residual**2))),'boundary_relative_max':float(np.max(abs(residual))),'linear_residual':float(np.linalg.norm(A@q+src)/np.linalg.norm(src)),'induced_total_charge_per_source':float(q.sum()),'panels':len(r),'energy_isolated_j':.07633558235411204,'induced_energy_j':.5*38.55332442126871e-9*3.3e6*(ratio-1)}\n    if details:\n        theta=np.linspace(0,np.pi,181);rr=R*np.sin(theta);zz=zsource+R*np.cos(theta)\n        vv=1+R*(matrix(rr,zz,p,48)@q)\n        out['surface_theta_deg']=np.rad2deg(theta).tolist();out['surface_voltage_ratio']=vv.tolist()\n        out['geometry']={'r_mm':r.tolist(),'z_mm':z.tolist(),'charge_per_source':q.tolist()}\n    return out\n\nt0=time.monotonic();mode=sys.argv[1]\nif mode=='control':\n    cases=[]\n    # Point source height h above a grounded plane: induced potential at source = -1/(2h).\n    h=.105\n    for mult in [10,30,100]:\n        for n in [64,128,256]:\n            r=solve(panels(n,outer=h*mult,hole=0,cone=False,single=True),zsource=h)\n            r.update({'radius_over_height':mult,'n':n,'analytic_induced_per_mm':-1/(2*h),'relative_error':abs(r['induced_center_per_mm']+1/(2*h))/(1/(2*h))});cases.append(r)\n    final=cases[-1];out={'cases':cases,'control_relative':final['relative_error'],'mesh_relative':abs(cases[-1]['induced_center_per_mm']/cases[-2]['induced_center_per_mm']-1),'elapsed_s':time.monotonic()-t0,'scope':'\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002'}\n    Path('electrode_control.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelif mode=='main':\n    cases=[]\n    configs=[('reference',2.5,.5,5.,True,.5),('flat_hole',2.5,.5,5.,False,.5),('flat_nohole',2.5,0.,5.,False,.5),('gap21',2.1,.5,5.,True,.5),('gap28',2.8,.5,5.,True,.5),('source_low',2.5,.5,5.,True,.1),('source_high',2.5,.5,5.,True,.9),('outer25',2.5,.5,2.5,True,.5),('outer10',2.5,.5,10.,True,.5)]\n    for name,gap,hole,outer,cone,f in configs:\n        p=panels(128,outer,hole,gap,cone);r=solve(p,zsource=gap*(f-.5),details=True)\n        r.update({'name':name,'gap_mm':gap,'hole_radius_mm':hole,'outer_radius_mm':outer,'cone':cone,'source_fraction':f});cases.append(r)\n    sensitive=max(cases,key=lambda c:abs(c['voltage_ratio']-1));checks=[]\n    for c in [cases[0],sensitive]:\n        for n in [64,256]:\n            r=solve(panels(n,c['outer_radius_mm'],c['hole_radius_mm'],c['gap_mm'],c['cone']),zsource=c['gap_mm']*(c['source_fraction']-.5));r.update({'name':c['name'],'n_per_sheet':n});checks.append(r)\n    mesh=max(abs(checks[1]['required_charge_nc']/cases[0]['required_charge_nc']-1),abs(checks[3]['required_charge_nc']/sensitive['required_charge_nc']-1))\n    out={'reference':cases[0],'cases':cases,'refinement':checks,'max_geometry_shift':max(abs(c['voltage_ratio']-1) for c in cases),'mesh_relative':mesh,'elapsed_s':time.monotonic()-t0,'scope':'\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff1b\u7b49\u52bf\u8584\u9525\u9762\u5bfc\u4f53\uff0c\u672a\u542b\u7535\u6781\u80cc\u9762\u4e0e\u9a71\u52a8\u7535\u538b\uff1b\u65e0\u7535\u5b50\u4e2d\u548c/\u7535\u6d41\u56de\u8def\u53ca\u8d28\u5b50\u8f68\u8ff9\uff1b\u4e0d\u6388\u4e88\u52a8\u6001\u673a\u5236\u8d44\u683c\u3002','review_basis':'03e752a12c2440dab83c037521612c98 revise','energy_convention':'\u6307\u5b9a\u56fa\u5b9a\u7403\u6e90\uff1aU=3QV0/5 + Q*Vind(center)/2\uff1b\u8bf1\u5bfc\u80fd\u5305\u62ec\u5bfc\u4f53\u54cd\u5e94\uff0c\u4e0d\u662f\u52a8\u6001\u52a0\u901f\u80fd\u91cf\u8d26\u672c\u3002'}\n    Path('electrode_budget.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelse:raise ValueError(mode)\nprint(json.dumps({'mode':mode,'elapsed_s':out['elapsed_s'],'metric':out.get('max_geometry_shift',out.get('control_relative'))}))\n",
+        "EXPERIMENT_INPUT_MAP.md": "# \u5b9e\u9a8c\u7ea6\u675f\u5230\u8ba1\u7b97\u8f93\u5165\u7684\u6620\u5c04\n\n\u9002\u7528\u6587\u732e\uff1aKlir\u7b49\uff0cPhys. Rev. Lett. 136,145101(2026)\uff0cDOI 10.1103/qdgp-tydj\u3002\u539fPDF\u3001\u6587\u672c\u53caCrossref\u4fe1\u606f\u7684SHA256\u89c1INPUT_SOURCES.json\u3002\u672c\u6587\u884c\u53f7\u9488\u5bf9klir2026.txt\uff1bPDF\u9875\u7801145101-1\u81f37\u3002\u4e0b\u5217\u63a8\u65ad\u4e0d\u662f\u65b0\u589e\u5b9e\u9a8c\u6d4b\u91cf\u3002\n\n|\u8f93\u5165\u6216\u89c2\u6d4b|\u539f\u6587\u4f4d\u7f6e|\u5b9e\u9a8c\u7ea6\u675f\u53ca\u8bc1\u636e\u7c7b\u578b|\u65e7\u8ba1\u7b97\u4f7f\u7528\u503c\u6216\u7f3a\u53e3|\u4e0b\u4e00\u68c0\u9a8c\u51b3\u5b9a|\n|---|---|---|---|---|\n|\u9525\u7535\u6781\u548c\u8f74\u5b54|145101-2\uff0cExperimental setup\uff1b\u6587\u672c88\u2013100|\u88c5\u7f6e\u63cf\u8ff0\uff1a\u9525\u89d260\u00b0\uff0c\u8f74\u5b54\u76f4\u5f841 mm\uff1bA-K\u95f4\u96991.5\u20133.3 mm|PIC 1\u00d71\u00d72.5 mm\u7b1b\u5361\u5c14\u76d2\uff0c\u65e0\u5b9e\u4f53\u9525\uff1b\u8f74\u5411\u5468\u671f\u6a21\u578b\u65e0\u7535\u6781\u635f\u5931|\u51e0\u4f55\u4e0d\u80fd\u7531\u5468\u671f\u7aef\u9762\u66ff\u4ee3\u3002\u6709\u9650\u5bfc\u4f53\u4ee3\u7406\u91c7\u7528\u534a\u89d230\u00b0\u5e76\u663e\u5f0f\u8bf4\u660e\u89e3\u91ca\uff1b\u7535\u6781\u5916\u534a\u5f84\u672a\u77e5\uff0c\u987b\u654f\u611f\u6027\u63a7\u5236\u3002|\n|\u53ef\u91cd\u590d\u9ad8\u80fd\u72b6\u6001|145101-2\uff0c139\u2013144|CH2\u76f4\u5f84\u226440\u03bcm\uff1bMAIZE 2.1\u20132.8 mm\u3001XP 2.0\u20132.5 mm\uff1b\u6700\u9ad83.3 MeV\u5bf9\u5e9430\u03bcm\u7ea4\u7ef4|\u53c2\u8003\u95f4\u96992.5 mm\u53ef\u4e0e\u4e24\u88c5\u7f6e\u8303\u56f4\u76f8\u4ea4\uff1b\u4e0d\u80fd\u4ee5\u8c03\u8282\u5c40\u57df\u72b6\u6001\u62df\u54083.3 MeV|\u56fa\u5b9a\u53c2\u80032.5 mm\uff1b2.1\u30012.8 mm\u53ea\u53ef\u4f5c\u4e3a\u672a\u62df\u5408\u6761\u4ef6\u6216\u58f0\u660e\u51e0\u4f55\u53d8\u5316\uff0c\u4e0d\u5192\u5145\u72ec\u7acb\u5b9e\u9a8c\u9a8c\u8bc1\u3002|\n|\u7535\u6d41|145101-3\u81f34\uff1b\u56fe3\u548c\u8d28\u5b50\u98de\u884c\u65f6\u95f4\u6bb5|\u56fe3\u786cX\u5c04\u7ebf\u65f6\u7ea6250 kA\uff1b\u53d1\u5c04\u65f6\u7535\u6d41\u7531\u65f6\u5e8f\u63a8\u65ad\uff0c\u975e\u5c40\u90e8\u7535\u6d41\u5256\u9762\u6d4b\u91cf|260 kA\u9ad8\u65af\u7535\u6d41\uff0ca=150\u03bcm\uff1b\u8f68\u9053300 kA\u3001a=30\u03bcm\u4e3a\u8bba\u6587\u8ba8\u8bba\u5047\u8bbe|\u4fdd\u7559\u603b\u7535\u6d41\u6765\u6e90\uff1b\u5c40\u57df\u8f7d\u6d41\u534a\u5f84\u3001\u5f84\u5411\u5206\u91cf\u53ca\u56de\u6d41\u8def\u5f84\u672a\u6d4b\u3002|\n|\u76f8\u5bf9\u6781\u6027|145101-4 Discussion\uff1b402\u2013430|\u4f20\u7edf\u6b63\u79bb\u5b50\u5411\u9634\u6781\uff1b\u539f\u6587\u8ba8\u8bba\u5e38\u89c4\u7535\u6d41\u53ca\u5f84\u5411\u7535\u6d41\u4e2d\u65ad|\u9759\u6001\u8f68\u9053sign=+\u4e3aI\u4e0eEz\u540c\u5411\uff0csign=\u2212\u4e3a\u53cd\u5411\uff1b28\u6761\u5f84\u5411\u89c1\u8bc1\u53ea\u5728\u53cd\u5411\u5b50\u96c6|\u6ca1\u6709\u77ac\u6001\u53cd\u5411\u5c40\u57dfEz\u7684\u6d4b\u91cf\uff1b\u8be5\u89c1\u8bc1\u4e0d\u80fd\u76f4\u63a5\u53cd\u9a73\u5b9e\u9a8c\u6761\u4ef6\u4e0b\u4f20\u7edf\u673a\u5236\u3002|\n|\u8fd4\u56de\u7535\u6d41|145101-2\u56fe1\u3001\u6587\u672c107\u2013108\uff1b145101-5 Radiography|\u5b58\u5728return-current posts\uff1b\u4e2a\u522bpost\u66ff\u6362\u4e3a\u5f85\u8bca\u65ad\u7206\u70b8\u4e1d|PIC\u65e0\u56de\u6d41\u6746/\u7535\u6781/\u9a71\u52a8\u56de\u8def\uff1b\u7ed9\u5b9aB\u91c7\u7528\u65e0\u9650\u67f1\u59161/r|\u56de\u6d41\u51e0\u4f55\u3001\u963b\u6297\u3001\u5206\u914d\u53ca\u65f6\u5e8f\u4e0d\u8db3\u4ee5\u552f\u4e00\u91cd\u5efa\uff1b\u5b64\u7acb\u67f1\u91ca\u653e\u521d\u59cb\u78c1\u80fd\u4e0d\u7b49\u4e8e\u5b9e\u9a8c\u4e2d\u65ad\u3002|\n|\u5c40\u57df\u5bc6\u5ea6\u3001\u6e29\u5ea6\u3001\u7535\u79bb\u6001|\u5168\u6587setup/results\u672a\u7ed9\u52a0\u901f\u77ac\u95f4ne\u3001Te\u53caCH2\u5c40\u57df\u8d28\u91cf\u5206\u6570|\u672a\u77e5\uff0c\u53d1\u5149\u6210\u50cf\u4e0d\u8db3\u4ee5\u786e\u5b9a\u5c40\u57df\u7535\u5b50\u5e93\u5b58\u53ca\u7535\u8377\u4e8f\u635f|ne=1e24 m\u22123\u3001Te=100 eV\u3001Ti=10 eV\uff0cH+\u3001C6+\u3001\u4e2d\u6027\u9ad8\u65af\u67f1\u4e3a\u6761\u4ef6\u521d\u6001|\u4e0d\u80fd\u5f53\u6d4b\u91cf\u3002Debye\u22480.0743\u03bcm\u3001skin\u22485.31\u03bcm\u4e0e31.25\u03bcm\u7f51\u683c\u4e4b\u5dee\u4ecd\u963b\u65ad\u573a\u7cbe\u5ea6\u5224\u65ad\u3002|\n|\u539f\u59cb\u7ebf\u8d28\u91cf|145101-4\uff1b388\u2013391|30\u03bcm CH2\u7ea4\u7ef47\u03bcg/cm=7e\u22127 kg/m\uff0c\u539f\u59cb\u5e93\u5b58|\u65e7\u9ad8\u65af\u67f1\u22482.1e\u221210 kg/m\uff0c\u53ea\u7ea6\u539f\u59cb\u7ebf\u8d28\u91cf3e\u22124|\u987b\u8bf4\u660e\u53d1\u5c04\u533a\u4fdd\u7559\u8d28\u91cf\u3001\u788e\u88c2\u53ca\u7535\u6781\u7b49\u79bb\u5b50\u4f53\u8d21\u732e\uff0c\u4e0d\u80fd\u5f53\u5168\u7ea4\u7ef4\u590d\u73b0\u3002|\n|\u5c40\u57df\u8f74\u5411\u7535\u52bf|145101-4\uff1b366\u2013384|3 MeV\u79bb\u5b50\u80fd\u91cf\u5bf9\u5e94\u7ea63 MV\u52a0\u901f\u7535\u538b\uff0c\u662f\u63a8\u65ad\uff1bV\u2248\u2212L dI/dt\u22483MV\u4e3a\u5019\u9009\u89e3\u91ca\uff1b\u8fdc\u7aefB-dot\u67091.5GHz\u9891\u8c31|\u9759\u6001\u8f68\u9053\u76f4\u63a5\u6307\u5b9a3MV\u53ca\u5256\u9762\uff1b\u6ca1\u6709\u5b9e\u9a8c\u5c40\u57dfEz(z,r,t)\u6216\u53cd\u5411\u7535\u52bf|\u7ea63MV\u4e0d\u662f\u72ec\u7acb\u6d4b\u5f97\u7684\u5c40\u57df\u8fb9\u754c\u7535\u538b\uff0c\u4e0d\u80fd\u7528\u5b83\u4f5c\u4e3a\u5f85\u89e3\u91ca\u80fd\u8c31\u7684\u72ec\u7acb\u8f93\u5165\u8bc1\u660e\u673a\u5236\u3002|\n|\u5916\u90e8\u4f9b\u80fd|\u540c\u4e0a\uff1b2018\u5f15\u7528Klir\u7b49NJP20,053064\u7b2c4\u8282\uff0cliterature/4653...txt 323\u2013460|\u7535\u611f\u50a8\u80fd\u91ca\u653e\u53ca\u95f4\u9699\u4e8c\u6781\u7ba1\u5047\u8bf4\uff1b2018\u662f\u4e0d\u540cGIT-12\u88c5\u7f6e\u3001\u6c18\u7b49\u79bb\u5b50\u4f53\u548c30MV\uff0c\u4e0d\u80fd\u8fc1\u79fb\u4e3a2026\u5c40\u90e8\u7535\u8def\u6d4b\u91cf|\u65e7PIC\u521d\u59cb\u573a\u80fd\u7ea621.22J\uff0c\u5916\u52a0100keV/\u7535\u5b50\u51b2\u91cf\u7ea60.06481J\uff1b\u5b8c\u6574\u6b8b\u5dee\u672a\u95ed\u5408|\u4ec5\u6309\u5b9e\u9645\u521d\u6001\u4e0e\u5916\u90e8\u51b2\u91cf\u8bb0\u8d26\uff1b\u7f3aL\u3001\u56de\u8def\u7535\u538b\u53ca\u4f9b\u80fd\u65f6\u5e8f\u65f6\u4fdd\u7559\u6761\u4ef6\u57df\u3002|\n|\u6e90\u7a7a\u95f4/\u65f6\u95f4|145101-3\uff0cdeflectometry\u4e0eTOF\u6bb5|\u9ad8\u80fd\u865a\u6e90\u7ea6210\u03bcm\u76f4\u5f84\u3001270\u03bcm\u9ad8\u3001\u8109\u5bbd<1ns\uff0c\u4e3a\u8bca\u65ad\u63a8\u65ad|R=105\u03bcm\u7403\u3001a=150\u03bcm\u9ad8\u65af\u534a\u5f84\u4ee5\u53ca12ps\u8986\u76d6\u5206\u522b\u4e3a\u9009\u62e9\u7684\u53c2\u8003\u57df\uff0c\u4e0d\u662f\u540c\u7b49\u6e90\u8bca\u65ad|\u6bd4\u8f83\u5fc5\u987b\u4f7f\u7528\u63a2\u6d4b\u5668\u63a5\u53d7\u5ea6\u3001\u865a\u6e90\u91cd\u5efa\u548c\u53d1\u5c04\u6301\u7eed\u65f6\u95f4\uff0c\u4e0d\u80fd\u4ee5\u521d\u59cb\u51e0\u4f55\u6216\u9996\u8fb9\u754c\u65f6\u95f4\u4ee3\u66ff\u3002|\n\n## \u5f53\u524d\u6bd4\u8f83\u9009\u62e9\u4e0e\u9002\u7528\u8303\u56f4\n\n\u672c\u6620\u5c04\u627f\u63a5review_d04c77dd7df797146564429d\u53ca\u5df2revise\u768403e752a12c2440dab83c037521612c98\uff1a\u4fdd\u7559\u663e\u5f0f\u7535\u529f\u3001\u5b8c\u6574\u80fd\u91cf\u9884\u7b97\u548c\u5339\u914d\u7269\u7406\u7a97\uff1b\u4e0d\u91cd\u590d\u65e7dt\u6216\u8fb9\u754c\u8d44\u683c\uff0c\u4e0d\u81ea\u52a8\u964d\u4e3a1D\u3002preserved_initial_energy_audit\u7684\u539f\u9608\u503c1e\u22126J\u5df2\u7531exp_39f094ed60ba585efc0646ce\u76842.77556e\u221217J\u8fbe\u5230\u3002exp_8ba5065bcd75e21c1de97901\u9010\u7269\u79cdt=0\u6838\u5bf9\u5dee3.46945e\u221217J\uff1b\u672a\u627e\u5230\u521d\u59cb\u80fd\u6f0f\u8bb0\u3002\u539f\u59cbt=0 reduced\u9996\u884c\u4e3a\u8109\u51b2\u524d\uff0c2fs\u884c\u4e0d\u80fd\u66ff\u4ee3t=0\u3002\u5b8c\u6574\u7cfb\u7edf\u6b8b\u5dee\u4fdd\u6301\u3002API\u62d2\u7edd\u540c\u65b9\u5411\u6b65\u9aa4\u5b8c\u7ed3\u7ed1\u5b9a\u540e\uff0c\u4ee5inconclusive\u5173\u95ed\u5206\u914d\uff0c\u4e0d\u80fd\u628a\u89c4\u5212\u72b6\u6001\u5f53\u79d1\u5b66\u63a5\u53d7\u3002\n\n\u4e09\u4e2a\u53ef\u884c\u8def\u7ebf\u7684\u6bd4\u8f83\uff1a\n\n1. \u6709\u9650\u95f4\u9699\u52a0\u8f7dPIC\uff1a\u4e0e\u539f\u76ee\u6807\u6700\u63a5\u8fd1\uff0c\u4f46\u5728\u65e7\u7f51\u683c\u4e0a\u66f4\u6362\u7535\u6781\u4e0d\u80fd\u89e3\u51b3\u7535\u5b50\u5c3a\u5ea6\u548c\u5b8c\u6574\u6b8b\u5dee\uff1b\u5c40\u90e8\u7535\u8def/\u5e93\u5b58\u672a\u77e5\u3002\u77ed\u542f\u52a8\u4e0d\u8db3\u4ee5\u56de\u7b54\u573a\u751f\u6210\u3002\u4ecd\u4fdd\u7559\u4e3a\u540e\u7eed\u76f4\u63a5\u68c0\u9a8c\uff0c\u4e0d\u80fd\u8ba4\u5b9a\u7269\u7406\u4e0d\u53ef\u884c\u3002\n2. \u5177\u4f53\u7f3a\u9677\u4fee\u590d\uff1a\u521d\u59cb\u80fd\u548c\u672b\u6001\u539f\u751f/reduced\u80fd\u5df2\u7ecf\u6838\u5bf9\uff0c\u5c1a\u672a\u5b9a\u4f4d\u80fd\u89e3\u91ca\u5b8c\u6574\u52a0\u8f7d\u6b8b\u5dee\u7684\u5177\u4f53\u7f3a\u9677\uff1b\u5f53\u524d\u65e0\u4f9d\u636e\u76f2\u6539\u540e\u7aef\u3002\n3. \u6709\u9650\u7535\u6781\u9759\u7535\u6e90\u9700\u6c42\uff1a\u7528\u5df2\u62a5\u544a\u51e0\u4f55\u68c0\u9a8c\u6b64\u524d\u5b64\u7acb\u7403Q\u9700\u6c42\u7684\u9002\u7528\u6027\uff0c\u53ef\u80fd\u6539\u53d8\u4e0b\u4e00\u6b65\u662f\u4f18\u5148\u7ea6\u675f\u6e90\u7535\u8377\u8fd8\u662f\u8fb9\u754c/\u4f4d\u7f6e\u3002\u91c7\u7528\u8f74\u5bf9\u79f0\u5bfc\u4f53\u8fb9\u754c\u5143\u53ca\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\u3002\u5b83\u662f\u51bb\u7ed3\u6b63\u7535\u8377\u5206\u5e03\u7684\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff0c\u4e0d\u6a21\u62df\u4e2d\u65ad\u3001\u7535\u5b50\u8865\u5145\u3001\u7c92\u5b50\u7535\u529f\u6216\u5b9e\u9a8c\u590d\u73b0\uff1b\u65e0\u53ef\u5f52\u56e0\u7684\u52a8\u6001\u589e\u80fd\uff0c\u4e0d\u65b0\u589e\u673a\u5236\u8d44\u683c\u3002\n\n\u9009\u62e93\u4f5c\u4e3a\u6709\u754c\u6e90\u6bd4\u8f83\uff0c\u8ba1\u5165\u539f3000\u79d2\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\u4e24\u7535\u6781\u7b49\u52bf\u63a5\u5730\u662f\u53ea\u8ba1\u7b97\u8bf1\u5bfc\u52bf\u4fee\u6b63\u7684\u6761\u4ef6\uff0c\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u4e24\u7aef\u7535\u538b\u76f8\u7b49\uff1b\u771f\u5b9e\u9a71\u52a8\u573a\u987b\u5355\u72ec\u53e0\u52a0\u5e76\u88ab\u6d4b\u91cf\u3002\u6e90\u51c0\u7535\u837738.5533nC\u7531\u5b64\u7acbR=105\u03bcm\u3001\u8868\u97623.3MV\u9700\u6c42\u6307\u5b9a\uff0c\u4e0d\u662f\u5b9e\u9a8c\u6d4b\u91cf\u3002\u7403\u5f62\u6e90\u3001\u7535\u6781\u534a\u89d2\u89e3\u91ca\u3001\u5916\u5f84\u548c\u6e90\u4f4d\u7f6e\u5168\u90e8\u663e\u5f0f\u654f\u611f\u6027\u63a7\u5236\u3002\u82e5\u53d8\u5316\u8d85\u8fc710%\u4e14\u6570\u503c\u8bef\u5dee\u22641%\uff0c\u4f18\u5148\u4fdd\u7559\u6709\u9650\u51e0\u4f55\u9884\u7b97\uff1b\u82e5\u4f4e\u4e8e10%\uff0c\u4ec5\u652f\u6301\u6240\u6d4b\u9759\u7535\u57df\u7684\u5c40\u90e8\u8fd1\u4f3c\uff1b\u8bef\u5dee\u8d85\u6807\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\n",
+        "electrode_direction.json": "{\n  \"id\": \"finite_electrode_source_budget\",\n  \"title\": \"\u6709\u9650\u9525\u7535\u6781\u4e0e\u8f74\u5b54\u5bf9\u5c40\u57df\u7535\u8377\u6e90\u9700\u6c42\u7684\u6761\u4ef6\u68c0\u9a8c\",\n  \"question\": \"\u8bba\u6587\u51e0\u4f55\u662f\u5426\u4f7f105um\u6307\u5b9a\u7403\u6e90\u7684\u5e73\u5747\u7535\u52bf\u76f8\u5bf9\u5b64\u7acb\u7403\u6539\u53d8\u8d85\u8fc710%\uff1f\",\n  \"mechanism\": \"\u8f74\u5bf9\u79f0\u9759\u7535\u8fb9\u754c\u5143\u6c42\u7b49\u52bf\u5bfc\u4f53\u8bf1\u5bfc\u7535\u8377\uff1b\u7403\u5916\u52bf\u7b49\u540c\u4e2d\u5fc3\u70b9\u6e90\uff0c\u8bf1\u5bfc\u52bf\u5728\u7403\u5185\u8c03\u548c\uff0c\u5176\u7403\u9762\u5747\u503c\u7b49\u4e8e\u4e2d\u5fc3\u503c\u3002\u51bb\u7ed3\u6e90\u4e0e\u7b49\u52bf\u6761\u4ef6\uff0c\u4ec5\u68c0\u9a8c\u9759\u7535\u9700\u6c42\uff0c\u4e0d\u80fd\u89e3\u91ca\u7535\u8377\u5f62\u6210\u548c\u52a8\u6001\u7535\u529f\u3002\",\n  \"observable\": \"\u5e73\u5747\u7535\u52bf\u6bd4\u3001\u4fee\u6b63\u9700\u6c42\u7535\u8377nC\u3001\u9762\u677f\u7ec6\u5316\u5dee\u3001\u50cf\u7535\u8377\u89e3\u6790\u5dee\u53ca\u5bfc\u4f53\u9762\u6b8b\u5dee\u3002\",\n  \"test\": \"R=105um\uff0cgap=2.5mm\uff0c\u5b54\u534a\u5f840.5mm\uff0c\u5916\u5f84\u53c2\u65705mm\uff0c\u9525\u534a\u89d230deg\uff1b\u6bd4\u8f83\u6709\u5b54\u5e73\u9762\u3001\u9525\u53ca\u5b64\u7acb\u7403\u3002\u53d8\u95f4\u96992.1/2.8mm\u3001z/L=.1/.5/.9\u53ca\u5916\u534a\u5f842.5/10mm\u300264/128/256\u9762\u677f\u52a0\u5bc6\uff0c\u72ec\u7acb\u56de\u6267\u4ee5\u5927\u5706\u76d8\u903c\u8fd1\u63a5\u5730\u5e73\u9762\u7684\u50cf\u7535\u8377\u89e3\u6790\u89e3\u3002\",\n  \"controls\": [\n    \"\u72ec\u7acb\u56de\u6267\u5bf9\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u89e3\u6790\u89e3\uff0c\u6700\u7ec8\u8bef\u5dee<1%\u3002\",\n    \"\u9762\u677f\u52a0\u5bc6\u540e\u4fee\u6b63\u9700\u6c42\u7535\u8377\u5dee<1%\uff1b\u5bfc\u4f53\u9762\u975e\u914d\u70b9\u6b8b\u5dee\u5355\u5217\u3002\",\n    \"\u96f6\u6e90\u4e0e\u7535\u8377\u53cd\u53f7\uff1b\u4fdd\u6301\u539f\u52a8\u6001\u5b8c\u6574\u6b8b\u5dee\uff0c\u4e0d\u6263\u771f\u7a7a\u6b8b\u5dee\u3002\"\n  ],\n  \"estimated_seconds\": 1100,\n  \"contribution_kind\": \"constraint\",\n  \"bridge_to\": \"xpinch_em\",\n  \"bridge_test\": \"\u53d8\u5316>10%\u5219\u540e\u7eed\u6709\u9650\u51e0\u4f55\u6e90\u9884\u7b97\u4fdd\u7559\u7535\u6781\u548c\u4f4d\u7f6e\uff1b\u226410%\u4ec5\u5141\u8bb8\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\u539f\u52a8\u6001\u6865\u63a5\u4fdd\u6301\u672a\u51b3\u3002\",\n  \"decision_target\": \"\u51b3\u5b9a\u4e0b\u4e00\u6e90\u9884\u7b97\u4f7f\u7528\u5b64\u7acb\u7403\u8fd1\u4f3c\u8fd8\u662f\u4f18\u5148\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u4e0e\u6e90\u4f4d\u7f6e\u3002\",\n  \"discrimination_test\": {\n    \"parameter\": \"max_geometry_shift\",\n    \"threshold\": \"10%\u51e0\u4f55\u7535\u52bf\u53d8\u5316\uff1b\u7f51\u683c\u53ca\u50cf\u7535\u8377\u8bef\u5dee\u5404\u22641%\u3002\",\n    \"opposite_decisions\": \"\u8d85\u8fc710%\u5219\u6709\u9650\u5bfc\u4f53\u548c\u6e90\u4f4d\u7f6e\u5fc5\u987b\u8fdb\u5165\u4e0b\u4e00\u9700\u6c42\u9884\u7b97\uff1b\u4f4e\u4e8e10%\u4ec5\u5728\u6240\u6d4b\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n  },\n  \"distinctness\": \"\u9996\u6b21\u6709\u9650\u9525\u7535\u6781\u548c\u8f74\u5b54\u9759\u7535\u6e90\u9700\u6c42\u6bd4\u8f83\uff0c\u4e0d\u91cd\u590ddt\u6216\u65e7PIC\u8fb9\u754c\u63a7\u5236\u3002\",\n  \"goal_link\": \"\u7ea6\u675f\u539f\u547d\u9898\u81ea\u6d3d\u673a\u5236\u6bd4\u8f83\u7684\u573a\u6e90\u8f93\u5165\u3002\",\n  \"subproblem\": \"experimental_bridge\",\n  \"hypothesis_ids\": [\n    \"h_bridge_local\",\n    \"h_bridge_boundary\"\n  ],\n  \"scope_refs\": [\n    \"goal\"\n  ],\n  \"evidence_context\": \"\u9996\u9879\u540e\u7ee7\u660e\u786e\u8ffd\u6eaf\u5df2revise\u768403e752a12c2440dab83c037521612c98\u3002\u521d\u59cb\u80fd\u5ba1\u8ba1\u65e0\u7f3a\u9677\uff0c\u5b8c\u6574\u6b8b\u5dee\u4ecd\u963b\u65ad\u5f52\u56e0\u3002EXPERIMENT_INPUT_MAP.md\u533a\u5206\u6d4b\u91cf\u3001\u63a8\u65ad\u4e0e\u672a\u77e5\uff1b\u4e0d\u81ea\u52a81D\uff0c\u4e0d\u91cd\u590d\u65e7\u8d44\u683c\u3002\u5b8c\u65741100s\u8ba1\u5165\u539f3000s\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\",\n  \"evidence_refs\": [\n    \"exp_39f094ed60ba585efc0646ce\",\n    \"exp_8ba5065bcd75e21c1de97901\",\n    \"exp_bd19610b4d3ca14083c9c3e9\",\n    \"review_d04c77dd7df797146564429d\"\n  ],\n  \"metrics\": {\n    \"reference_voltage_ratio\": [\n      \"electrode_budget.json\",\n      \"reference.voltage_ratio\"\n    ],\n    \"max_geometry_shift\": [\n      \"electrode_budget.json\",\n      \"max_geometry_shift\"\n    ],\n    \"mesh_relative\": [\n      \"electrode_budget.json\",\n      \"mesh_relative\"\n    ]\n  },\n  \"measurement_definitions\": {\n    \"reference_voltage_ratio\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u4e24\u7b49\u52bf\u63a5\u5730\u9525\u7535\u6781\u4e2d\uff0c\u6307\u5b9a\u6b63\u7403\u7684\u5e73\u5747\u6e90\u9762\u7535\u52bf\u9664\u4ee5\u5b64\u7acb\u7403\u52bf\u3002\"\n    },\n    \"max_geometry_shift\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u51bb\u7ed3\u6761\u4ef6\u57df\u5185max abs(Vmean/Visolated-1)\u3002\"\n    },\n    \"mesh_relative\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u548c\u6700\u654f\u611f\u51e0\u4f55\u4e0b\u4e24\u6863\u52a0\u5bc6\u9700\u6c42\u7535\u8377\u76f8\u5bf9\u5dee\u6700\u5927\u503c\u3002\"\n    }\n  },\n  \"outcomes\": {\n    \"local\": {\n      \"probability\": 0.45,\n      \"knowledge_value\": 0.5,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u5168\u90e8\u51e0\u4f55\u53d8\u5316\u226410%\u3002\",\n      \"decision\": \"\u4ec5\u58f0\u660e\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n    },\n    \"boundary\": {\n      \"probability\": 0.4,\n      \"knowledge_value\": 0.65,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u81f3\u5c11\u4e00\u9879\u53d8\u5316>10%\u3002\",\n      \"decision\": \"\u4e0b\u4e00\u6e90\u9884\u7b97\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u3002\"\n    },\n    \"unresolved\": {\n      \"probability\": 0.15,\n      \"knowledge_value\": 0.35,\n      \"prediction\": \"\u63a7\u5236\u4e0d\u8db3\u3002\",\n      \"decision\": \"\u4e0d\u6388\u4e88\u4ee3\u7406\u673a\u5236\u8d44\u683c\u3002\"\n    }\n  },\n  \"discrimination_cycle\": {\n    \"target\": \"experimental_bridge\",\n    \"scope\": {\n      \"kind\": \"conditional_electrostatic_geometry\",\n      \"radius_um\": 105,\n      \"gap_mm\": 2.5,\n      \"source_fitted\": false\n    },\n    \"steps\": [\n      {\n        \"id\": \"mapping\",\n        \"phase\": \"preparation\",\n        \"seconds\": 150,\n        \"purpose\": \"\u56fa\u5b9a\u6765\u6e90\u4e0e\u6761\u4ef6\u57df\u3002\"\n      },\n      {\n        \"id\": \"bem\",\n        \"phase\": \"execution\",\n        \"seconds\": 200,\n        \"purpose\": \"\u5bfc\u4f53\u6e90\u9700\u6c42\u6bd4\u8f83\u3002\"\n      },\n      {\n        \"id\": \"image\",\n        \"phase\": \"control\",\n        \"seconds\": 150,\n        \"independent\": true,\n        \"purpose\": \"\u72ec\u7acb\u89e3\u6790\u50cf\u7535\u8377\u63a7\u5236\u3002\"\n      },\n      {\n        \"id\": \"interpret\",\n        \"phase\": \"analysis\",\n        \"seconds\": 200,\n        \"purpose\": \"\u8bef\u5dee\u3001\u56fe\u53ca\u8303\u56f4\u89e3\u91ca\u3002\"\n      },\n      {\n        \"id\": \"review\",\n        \"phase\": \"review\",\n        \"seconds\": 300,\n        \"purpose\": \"\u72ec\u7acb\u8303\u56f4\u5ba1\u67e5\u3002\"\n      }\n    ],\n    \"reserve_seconds\": 100,\n    \"cost_basis\": \"\u5c0f\u578b\u8f74\u5bf9\u79f0\u9759\u7535\u95ee\u9898\uff0c\u5b8c\u65741100s\u8ba1\u5165\u539f\u6865\u63a5\uff0c\u4e0d\u91cd\u7f6e\u9884\u7b97\uff1b\u4e0d\u63a8\u8fdbPIC\u3002\",\n    \"exits\": [\n      {\n        \"outcome\": \"local\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"upper\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u4ec5\u4fdd\u7559\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u6e90\u8fd1\u4f3c\u3002\"\n      },\n      {\n        \"outcome\": \"boundary\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"lower\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u7eb3\u5165\u4e0b\u4e00\u9884\u7b97\u3002\"\n      }\n    ],\n    \"inconclusive_action\": \"\u8bef\u5dee\u4e0d\u5408\u683c\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\"\n  }\n}"
+      },
+      "source_references": {
+        "electrode_bem.py": {
+          "path": "review_objects/aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "bytes": 5701,
+          "read_only": true,
+          "included_inline": true
+        },
+        "EXPERIMENT_INPUT_MAP.md": {
+          "path": "review_objects/d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+          "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+          "bytes": 5826,
+          "read_only": true,
+          "included_inline": true
+        },
+        "electrode_direction.json": {
+          "path": "review_objects/6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+          "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+          "bytes": 6140,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {},
+      "output_findings": []
+    },
+    {
+      "record": {
+        "id": "exp_9ebf568561c8dfee8d11e8ed",
+        "status": "succeeded",
+        "operator_guidance_ids": [
+          "steer_a578c3bd4c374438a1dc37a7f96ade20"
+        ],
+        "created_at": 1796460251.7123642,
+        "timeout": 15045.428574085236,
+        "requested_timeout": 60,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796475297.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_98c21db4969d0382a7770dba",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "analyze_electrode.py",
+          "args": [],
+          "inputs": {
+            "analyze_electrode.py": "0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+            "electrode_analysis_inputs/electrode_budget.json": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+            "electrode_analysis_inputs/electrode_control.json": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee"
+          },
+          "capability": null,
+          "runtime_sha256": null
+        },
+        "outputs": [
+          "electrode_summary.json",
+          "electrode_comparison.png"
+        ],
+        "commitment": null,
+        "key": null,
+        "measurements": {
+          "max_geometry_shift": [
+            "electrode_summary.json",
+            "max_geometry_shift"
+          ],
+          "mesh_relative": [
+            "electrode_summary.json",
+            "mesh_relative"
+          ],
+          "control_relative": [
+            "electrode_summary.json",
+            "control_relative"
+          ],
+          "reference_voltage_ratio": [
+            "electrode_summary.json",
+            "reference_voltage_ratio"
+          ]
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": "diagnostic",
+        "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+        "research_direction": "finite_electrode_source_budget",
+        "pid": 638458,
+        "worker_identity": {
+          "pid": 638458,
+          "starttime": "36072470",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_9ebf568561c8dfee8d11e8ed"
+          ],
+          "launched_at": "2026-12-05T08:44:12.110118+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796460252.110251,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "{\"max_geometry_shift\": 0.10954064657976614, \"mesh_relative\": 4.7734177233804687e-05, \"reference_voltage_ratio\": 0.9567073914301486, \"reference_charge_nc\": 40.297926792053616, \"sensitive_charge_nc\": 43.29599579496389, \"sensitive_name\": \"source_low\", \"control_relative\": 0.00035534048408925045, \"control_mesh_relative\": 0.0010199805550538121, \"boundary_rms_max\": 0.00043374835904588674, \"boundary_max\": 0.006167552524041995, \"complete_solver_wall_s\": 31.492012073053047, \"source_experiments\": [\"exp_f746809d1673b2a05684a66d\", \"exp_01bb0dc382f479be95871b57\"], \"qualification\": \"Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.\", \"review_basis\": \"03e752a12c2440dab83c037521612c98 revise\", \"decision\": \"Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification.\"}",
+          "stderr": "",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 870783,
+          "retained_workspace_bytes": 542585,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 1.2104892939678393,
+          "workspace_bytes": 542585,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "analyze_electrode.py": {
+            "sha256": "0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+            "bytes": 3135
+          },
+          "electrode_analysis_inputs/electrode_budget.json": {
+            "sha256": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+            "bytes": 319082
+          },
+          "electrode_analysis_inputs/electrode_control.json": {
+            "sha256": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee",
+            "bytes": 5981
+          },
+          "electrode_comparison.png": {
+            "sha256": "0a95095eec2e83a8572cff3bd7735e0ecf556dd037a734e8dd04caebfb10b0a5",
+            "bytes": 213299
+          },
+          "electrode_summary.json": {
+            "sha256": "01ea98505924a3034e20366b435ec4a299f58707d95a04928e4b9e6d13695e2a",
+            "bytes": 1088
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796460253.3419833,
+        "receipt_reference": {
+          "path": "experiments/exp_9ebf568561c8dfee8d11e8ed.json",
+          "sha256": "f6d3431a9c90d076d6425e79cdb6b2308a0b18fcc778ed4e1535ebe02ec3a13e"
+        }
+      },
+      "documents": {
+        "electrode_summary.json": "{\n  \"max_geometry_shift\": 0.10954064657976614,\n  \"mesh_relative\": 4.7734177233804687e-05,\n  \"reference_voltage_ratio\": 0.9567073914301486,\n  \"reference_charge_nc\": 40.297926792053616,\n  \"sensitive_charge_nc\": 43.29599579496389,\n  \"sensitive_name\": \"source_low\",\n  \"control_relative\": 0.00035534048408925045,\n  \"control_mesh_relative\": 0.0010199805550538121,\n  \"boundary_rms_max\": 0.00043374835904588674,\n  \"boundary_max\": 0.006167552524041995,\n  \"complete_solver_wall_s\": 31.492012073053047,\n  \"source_experiments\": [\n    \"exp_f746809d1673b2a05684a66d\",\n    \"exp_01bb0dc382f479be95871b57\"\n  ],\n  \"qualification\": \"Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.\",\n  \"review_basis\": \"03e752a12c2440dab83c037521612c98 revise\",\n  \"decision\": \"Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification.\"\n}"
+      },
+      "sources": {
+        "analyze_electrode.py": "import json\nfrom pathlib import Path\nimport numpy as np\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nb=json.loads(Path('electrode_analysis_inputs/electrode_budget.json').read_text());c=json.loads(Path('electrode_analysis_inputs/electrode_control.json').read_text())\nr=b['reference'];sens=max(b['cases'],key=lambda x:abs(x['voltage_ratio']-1))\nout={k:b[k] for k in ['max_geometry_shift','mesh_relative']}\nout.update(reference_voltage_ratio=r['voltage_ratio'],reference_charge_nc=r['required_charge_nc'],sensitive_charge_nc=sens['required_charge_nc'],sensitive_name=sens['name'],control_relative=c['control_relative'],control_mesh_relative=c['mesh_relative'],boundary_rms_max=max(x['boundary_relative_rms'] for x in b['cases']),boundary_max=max(x['boundary_relative_max'] for x in b['cases']),complete_solver_wall_s=b['elapsed_s']+c['elapsed_s'],source_experiments=['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57'],qualification='Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.',review_basis='03e752a12c2440dab83c037521612c98 revise',decision='Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification.')\nPath('electrode_summary.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nfig,axs=plt.subplots(2,2,figsize=(10,7),constrained_layout=True)\nax=axs[0,0]\nfor sign in [-1,1]:\n g=r['geometry']; ax.plot(np.array(g['r_mm'])[np.array(g['z_mm'])*sign>0],np.array(g['z_mm'])[np.array(g['z_mm'])*sign>0],color='black')\nt=np.linspace(0,2*np.pi,200);ax.plot(.105*np.cos(t),.105*np.sin(t),label='R=105 um source');ax.set(xlabel='r (mm)',ylabel='z from gap centre (mm)',title='Grounded thin cone surfaces; gap 2.5 mm',xlim=(-.2,2),ylim=(-4,4));ax.legend(fontsize=7)\nax=axs[0,1];ax.barh([x['name'] for x in b['cases']],[100*(1-x['voltage_ratio']) for x in b['cases']]);ax.axvline(10,color='red',ls='--');ax.set(xlabel='Reduction in mean surface potential (%)',title='Fixed charge; isolated sphere reference')\nax=axs[1,0]\nfor x in [r,sens]:ax.plot(x['surface_theta_deg'],x['surface_voltage_ratio'],label=x['name'])\nax.set(xlabel='Source polar angle to +z (deg)',ylabel='Potential / isolated sphere potential',title='Sphere surface; static conditional solution');ax.legend()\nax=axs[1,1]\nfor mult in [10,30,100]:\n cc=[x for x in c['cases'] if x['radius_over_height']==mult];ax.loglog([x['n'] for x in cc],[x['relative_error'] for x in cc],'o-',label=f'disk radius / height = {mult}')\nax.axhline(.01,color='red',ls='--');ax.set(xlabel='Panels per conductor',ylabel='Relative image-potential error',title='Separate receipt: grounded-plane image control');ax.legend(fontsize=7)\nfig.suptitle('EXPLORATION | exp_f746809 / exp_01bb0dc\\nElectrostatic snapshot, no time evolution; integration warnings retained')\nfig.savefig('electrode_comparison.png',dpi=150);plt.close(fig)\nprint(json.dumps(out,ensure_ascii=False))\n",
+        "electrode_analysis_inputs/electrode_control.json": "{\n  \"cases\": [\n    {\n      \"voltage_ratio\": 0.499947578403392,\n      \"required_charge_nc\": 77.11473379747275,\n      \"induced_center_per_mm\": -4.7624040152057905,\n      \"boundary_relative_rms\": 0.00035246967962736036,\n      \"boundary_relative_max\": 0.001217539501081174,\n      \"linear_residual\": 2.2358277308027797e-16,\n      \"induced_total_charge_per_source\": -0.9365435437011878,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03180982734180086,\n      \"radius_over_height\": 10,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00010484319321601099\n    },\n    {\n      \"voltage_ratio\": 0.5001430601898019,\n      \"required_charge_nc\": 77.08459336942096,\n      \"induced_center_per_mm\": -4.7605422839066485,\n      \"boundary_relative_rms\": 0.00012708350541490492,\n      \"boundary_relative_max\": 0.0004224352442028004,\n      \"linear_residual\": 2.7112057040777838e-16,\n      \"induced_total_charge_per_source\": -0.936547357018597,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03179739216179651,\n      \"radius_over_height\": 10,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00028612037960381367\n    },\n    {\n      \"voltage_ratio\": 0.5001928965047169,\n      \"required_charge_nc\": 77.07691310827153,\n      \"induced_center_per_mm\": -4.76006765233603,\n      \"boundary_relative_rms\": 5.5695867841083496e-05,\n      \"boundary_relative_max\": 0.0001667147721015341,\n      \"linear_residual\": 2.6024691886850905e-16,\n      \"induced_total_charge_per_source\": -0.9365485412419357,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03179422192502866,\n      \"radius_over_height\": 10,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.0003857930094337103\n    },\n    {\n      \"voltage_ratio\": 0.49920125189749365,\n      \"required_charge_nc\": 77.2300235120109,\n      \"induced_center_per_mm\": -4.769511886690537,\n      \"boundary_relative_rms\": 0.0007480051780562635,\n      \"boundary_relative_max\": 0.0032561434648892937,\n      \"linear_residual\": 3.1658175772111385e-16,\n      \"induced_total_charge_per_source\": -0.9787885464790694,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03185730339884591,\n      \"radius_over_height\": 30,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.0015974962050126962\n    },\n    {\n      \"voltage_ratio\": 0.4997990065558525,\n      \"required_charge_nc\": 77.13765716931329,\n      \"induced_center_per_mm\": -4.763818985182357,\n      \"boundary_relative_rms\": 0.0002227761520524334,\n      \"boundary_relative_max\": 0.0010154953239996545,\n      \"linear_residual\": 2.1515061921492875e-16,\n      \"induced_total_charge_per_source\": -0.9787870525537106,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.031819278440553656,\n      \"radius_over_height\": 30,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00040198688829491404\n    },\n    {\n      \"voltage_ratio\": 0.49995478983257624,\n      \"required_charge_nc\": 77.11362148201313,\n      \"induced_center_per_mm\": -4.762335334927846,\n      \"boundary_relative_rms\": 8.266989447560894e-05,\n      \"boundary_relative_max\": 0.00035852602910917554,\n      \"linear_residual\": 3.187830510441379e-16,\n      \"induced_total_charge_per_source\": -0.9787871027023999,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.031809368601262204,\n      \"radius_over_height\": 30,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 9.042033484759848e-05\n    },\n    {\n      \"voltage_ratio\": 0.497450637764559,\n      \"required_charge_nc\": 77.50180921371302,\n      \"induced_center_per_mm\": -4.786184402242295,\n      \"boundary_relative_rms\": 0.00181739863062333,\n      \"boundary_relative_max\": 0.009978092751610726,\n      \"linear_residual\": 1.7581710220735358e-16,\n      \"induced_total_charge_per_source\": -0.9936406013741086,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03196866518994166,\n      \"radius_over_height\": 100,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.005098724470881963\n    },\n    {\n      \"voltage_ratio\": 0.4993116373639249,\n      \"required_charge_nc\": 77.21294986194964,\n      \"induced_center_per_mm\": -4.768460596534049,\n      \"boundary_relative_rms\": 0.00047772691198258324,\n      \"boundary_relative_max\": 0.0028523674516144374,\n      \"linear_residual\": 3.3160911189793114e-16,\n      \"induced_total_charge_per_source\": -0.9936347532085936,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03185028144979302,\n      \"radius_over_height\": 100,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.001376725272150292\n    },\n    {\n      \"voltage_ratio\": 0.4998223297579554,\n      \"required_charge_nc\": 77.13405769593886,\n      \"induced_center_per_mm\": -4.763596859448044,\n      \"boundary_relative_rms\": 0.0001451557599108186,\n      \"boundary_relative_max\": 0.0008924556750121898,\n      \"linear_residual\": 2.9116465482023244e-16,\n      \"induced_total_charge_per_source\": -0.9936340846541917,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03181779478204125,\n      \"radius_over_height\": 100,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00035534048408925045\n    }\n  ],\n  \"control_relative\": 0.00035534048408925045,\n  \"mesh_relative\": 0.0010199805550538121,\n  \"elapsed_s\": 9.20728269603569,\n  \"scope\": \"\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002\"\n}"
+      },
+      "source_references": {
+        "analyze_electrode.py": {
+          "path": "review_objects/0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+          "sha256": "0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+          "bytes": 3135,
+          "read_only": true,
+          "included_inline": true
+        },
+        "electrode_analysis_inputs/electrode_budget.json": {
+          "path": "review_objects/5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+          "sha256": "5453f1ccb1bdcaf5022945d65ef101e84f871ea2c57dc57ea0974db0ee66ffe2",
+          "bytes": 319082,
+          "read_only": true,
+          "included_inline": false
+        },
+        "electrode_analysis_inputs/electrode_control.json": {
+          "path": "review_objects/7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee",
+          "sha256": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee",
+          "bytes": 5981,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {
+        "electrode_comparison.png": {
+          "sha256": "0a95095eec2e83a8572cff3bd7735e0ecf556dd037a734e8dd04caebfb10b0a5",
+          "bytes": 213299
+        }
+      },
+      "output_findings": []
+    },
+    {
+      "record": {
+        "id": "exp_01bb0dc382f479be95871b57",
+        "status": "succeeded",
+        "operator_guidance_ids": [
+          "steer_a578c3bd4c374438a1dc37a7f96ade20"
+        ],
+        "created_at": 1796460162.4617543,
+        "timeout": 14774.7561814785,
+        "requested_timeout": 180,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_98c21db4969d0382a7770dba",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "electrode_bem.py",
+          "args": [
+            "control"
+          ],
+          "inputs": {
+            "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+            "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+            "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+          },
+          "capability": null,
+          "runtime_sha256": null
+        },
+        "outputs": [
+          "electrode_control.json"
+        ],
+        "commitment": null,
+        "key": "electrode-image-independent-control",
+        "measurements": {
+          "control_relative": [
+            "electrode_control.json",
+            "control_relative"
+          ],
+          "control_mesh_relative": [
+            "electrode_control.json",
+            "mesh_relative"
+          ]
+        },
+        "storage_forecast": {
+          "raw_bytes": 200000,
+          "temporary_bytes": 30000000,
+          "archive_bytes": 400000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": "exp_f746809d1673b2a05684a66d",
+        "purpose": "validation",
+        "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+        "research_direction": "finite_electrode_source_budget",
+        "pid": 637967,
+        "worker_identity": {
+          "pid": 637967,
+          "starttime": "36063545",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_01bb0dc382f479be95871b57"
+          ],
+          "launched_at": "2026-12-05T08:42:42.781655+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796460162.781783,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "{\"mode\": \"control\", \"elapsed_s\": 9.20728269603569, \"metric\": 0.00035534048408925045}",
+          "stderr": "/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected\n  in the extrapolation table.  It is assumed that the requested tolerance\n  cannot be achieved, and that the returned result (if full_output = 1) is \n  the best which can be obtained.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.\n  If increasing the limit yields no improvement it is advised to analyze \n  the integrand in order to determine the difficulties.  If the position of a \n  local difficulty can be determined (singularity, discontinuity) one will \n  probably gain from splitting up the interval and calling the integrator \n  on the subranges.  Perhaps a special-purpose integrator should be used.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 41315,
+          "retained_workspace_bytes": 23648,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 9.714535077975597,
+          "workspace_bytes": 23648,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "EXPERIMENT_INPUT_MAP.md": {
+            "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+            "bytes": 5826
+          },
+          "electrode_bem.py": {
+            "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+            "bytes": 5701
+          },
+          "electrode_control.json": {
+            "sha256": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee",
+            "bytes": 5981
+          },
+          "electrode_direction.json": {
+            "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+            "bytes": 6140
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796460172.5169356,
+        "receipt_reference": {
+          "path": "experiments/exp_01bb0dc382f479be95871b57.json",
+          "sha256": "04bdde0fcb5355d5c22eef5ed2b133b08a5a12da76a3d74507c7d8d044a04455"
+        }
+      },
+      "documents": {
+        "electrode_control.json": "{\n  \"cases\": [\n    {\n      \"voltage_ratio\": 0.499947578403392,\n      \"required_charge_nc\": 77.11473379747275,\n      \"induced_center_per_mm\": -4.7624040152057905,\n      \"boundary_relative_rms\": 0.00035246967962736036,\n      \"boundary_relative_max\": 0.001217539501081174,\n      \"linear_residual\": 2.2358277308027797e-16,\n      \"induced_total_charge_per_source\": -0.9365435437011878,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03180982734180086,\n      \"radius_over_height\": 10,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00010484319321601099\n    },\n    {\n      \"voltage_ratio\": 0.5001430601898019,\n      \"required_charge_nc\": 77.08459336942096,\n      \"induced_center_per_mm\": -4.7605422839066485,\n      \"boundary_relative_rms\": 0.00012708350541490492,\n      \"boundary_relative_max\": 0.0004224352442028004,\n      \"linear_residual\": 2.7112057040777838e-16,\n      \"induced_total_charge_per_source\": -0.936547357018597,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03179739216179651,\n      \"radius_over_height\": 10,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00028612037960381367\n    },\n    {\n      \"voltage_ratio\": 0.5001928965047169,\n      \"required_charge_nc\": 77.07691310827153,\n      \"induced_center_per_mm\": -4.76006765233603,\n      \"boundary_relative_rms\": 5.5695867841083496e-05,\n      \"boundary_relative_max\": 0.0001667147721015341,\n      \"linear_residual\": 2.6024691886850905e-16,\n      \"induced_total_charge_per_source\": -0.9365485412419357,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03179422192502866,\n      \"radius_over_height\": 10,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.0003857930094337103\n    },\n    {\n      \"voltage_ratio\": 0.49920125189749365,\n      \"required_charge_nc\": 77.2300235120109,\n      \"induced_center_per_mm\": -4.769511886690537,\n      \"boundary_relative_rms\": 0.0007480051780562635,\n      \"boundary_relative_max\": 0.0032561434648892937,\n      \"linear_residual\": 3.1658175772111385e-16,\n      \"induced_total_charge_per_source\": -0.9787885464790694,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03185730339884591,\n      \"radius_over_height\": 30,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.0015974962050126962\n    },\n    {\n      \"voltage_ratio\": 0.4997990065558525,\n      \"required_charge_nc\": 77.13765716931329,\n      \"induced_center_per_mm\": -4.763818985182357,\n      \"boundary_relative_rms\": 0.0002227761520524334,\n      \"boundary_relative_max\": 0.0010154953239996545,\n      \"linear_residual\": 2.1515061921492875e-16,\n      \"induced_total_charge_per_source\": -0.9787870525537106,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.031819278440553656,\n      \"radius_over_height\": 30,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00040198688829491404\n    },\n    {\n      \"voltage_ratio\": 0.49995478983257624,\n      \"required_charge_nc\": 77.11362148201313,\n      \"induced_center_per_mm\": -4.762335334927846,\n      \"boundary_relative_rms\": 8.266989447560894e-05,\n      \"boundary_relative_max\": 0.00035852602910917554,\n      \"linear_residual\": 3.187830510441379e-16,\n      \"induced_total_charge_per_source\": -0.9787871027023999,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.031809368601262204,\n      \"radius_over_height\": 30,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 9.042033484759848e-05\n    },\n    {\n      \"voltage_ratio\": 0.497450637764559,\n      \"required_charge_nc\": 77.50180921371302,\n      \"induced_center_per_mm\": -4.786184402242295,\n      \"boundary_relative_rms\": 0.00181739863062333,\n      \"boundary_relative_max\": 0.009978092751610726,\n      \"linear_residual\": 1.7581710220735358e-16,\n      \"induced_total_charge_per_source\": -0.9936406013741086,\n      \"panels\": 64,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03196866518994166,\n      \"radius_over_height\": 100,\n      \"n\": 64,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.005098724470881963\n    },\n    {\n      \"voltage_ratio\": 0.4993116373639249,\n      \"required_charge_nc\": 77.21294986194964,\n      \"induced_center_per_mm\": -4.768460596534049,\n      \"boundary_relative_rms\": 0.00047772691198258324,\n      \"boundary_relative_max\": 0.0028523674516144374,\n      \"linear_residual\": 3.3160911189793114e-16,\n      \"induced_total_charge_per_source\": -0.9936347532085936,\n      \"panels\": 128,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03185028144979302,\n      \"radius_over_height\": 100,\n      \"n\": 128,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.001376725272150292\n    },\n    {\n      \"voltage_ratio\": 0.4998223297579554,\n      \"required_charge_nc\": 77.13405769593886,\n      \"induced_center_per_mm\": -4.763596859448044,\n      \"boundary_relative_rms\": 0.0001451557599108186,\n      \"boundary_relative_max\": 0.0008924556750121898,\n      \"linear_residual\": 2.9116465482023244e-16,\n      \"induced_total_charge_per_source\": -0.9936340846541917,\n      \"panels\": 256,\n      \"energy_isolated_j\": 0.07633558235411204,\n      \"induced_energy_j\": -0.03181779478204125,\n      \"radius_over_height\": 100,\n      \"n\": 256,\n      \"analytic_induced_per_mm\": -4.761904761904762,\n      \"relative_error\": 0.00035534048408925045\n    }\n  ],\n  \"control_relative\": 0.00035534048408925045,\n  \"mesh_relative\": 0.0010199805550538121,\n  \"elapsed_s\": 9.20728269603569,\n  \"scope\": \"\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002\"\n}"
+      },
+      "sources": {
+        "electrode_bem.py": "import os\nos.environ['OPENBLAS_NUM_THREADS']='1'\nimport numpy as np\nfrom scipy.special import ellipk\nfrom scipy.integrate import quad\nfrom numpy.polynomial.legendre import leggauss\nimport json,sys,time\nfrom pathlib import Path\n# Lengths in mm; potential in k_e Q / mm. Constant charge density on annular panels.\ndef panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):\n    # Cosine spacing resolves edges. Conductors are explicitly thin annular sheets.\n    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2\n    a=edges[:-1];b=edges[1:];r=(a+b)/2\n    slope=(1/np.tan(np.pi/6)) if cone else 0.\n    if single:return a,b,r,np.zeros(n),np.zeros(n)\n    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]\ndef kernel(r,z,rp,zp):\n    den=(r+rp)**2+(z-zp)**2\n    m=4*r*rp/den\n    return 2/np.pi*ellipk(np.minimum(m,1-1e-15))/np.sqrt(den)\ndef matrix(rt,zt,p,ng=24):\n    a,b,r,z,s=p;x,w=leggauss(ng)\n    rp=(a[:,None]+b[:,None])/2+(b-a)[:,None]*x/2\n    zp=z[:,None]+s[:,None]*(rp-r[:,None])\n    weights=w[None,:]*rp/(a+b)[:,None]\n    out=np.zeros((len(rt),len(r)))\n    for j in range(ng):out+=kernel(rt[:,None],zt[:,None],rp[None,:,j],zp[None,:,j])*weights[None,:,j]\n    return out\n\ndef solve(p,zsource=0.,R=.105,details=False):\n    a,b,r,z,s=p;A=matrix(r,z,p)\n    # Integrate self panels with independent adaptive logarithmic quadrature.\n    for j in range(len(r)):\n        def f(t):\n            rp=r[j]+t\n            return float(kernel(r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))\n        h=(b[j]-a[j])/2\n        A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n    src=1/np.sqrt(r*r+(z-zsource)**2)\n    q=np.linalg.solve(A,-src)\n    v=float(np.sum(q/np.sqrt(r*r+(z-zsource)**2)))\n    ratio=1+R*v\n    # Noncollocation residual on both quarter points, relative to source potential there.\n    rt=np.r_[a+.25*(b-a),a+.75*(b-a)]\n    zt=np.r_[z+s*(rt[:len(r)]-r),z+s*(rt[len(r):]-r)]\n    src_test=1/np.sqrt(rt*rt+(zt-zsource)**2)\n    residual=(matrix(rt,zt,p,48)@q+src_test)/src_test\n    out={'voltage_ratio':ratio,'required_charge_nc':38.55332442126871/ratio,'induced_center_per_mm':v,'boundary_relative_rms':float(np.sqrt(np.mean(residual**2))),'boundary_relative_max':float(np.max(abs(residual))),'linear_residual':float(np.linalg.norm(A@q+src)/np.linalg.norm(src)),'induced_total_charge_per_source':float(q.sum()),'panels':len(r),'energy_isolated_j':.07633558235411204,'induced_energy_j':.5*38.55332442126871e-9*3.3e6*(ratio-1)}\n    if details:\n        theta=np.linspace(0,np.pi,181);rr=R*np.sin(theta);zz=zsource+R*np.cos(theta)\n        vv=1+R*(matrix(rr,zz,p,48)@q)\n        out['surface_theta_deg']=np.rad2deg(theta).tolist();out['surface_voltage_ratio']=vv.tolist()\n        out['geometry']={'r_mm':r.tolist(),'z_mm':z.tolist(),'charge_per_source':q.tolist()}\n    return out\n\nt0=time.monotonic();mode=sys.argv[1]\nif mode=='control':\n    cases=[]\n    # Point source height h above a grounded plane: induced potential at source = -1/(2h).\n    h=.105\n    for mult in [10,30,100]:\n        for n in [64,128,256]:\n            r=solve(panels(n,outer=h*mult,hole=0,cone=False,single=True),zsource=h)\n            r.update({'radius_over_height':mult,'n':n,'analytic_induced_per_mm':-1/(2*h),'relative_error':abs(r['induced_center_per_mm']+1/(2*h))/(1/(2*h))});cases.append(r)\n    final=cases[-1];out={'cases':cases,'control_relative':final['relative_error'],'mesh_relative':abs(cases[-1]['induced_center_per_mm']/cases[-2]['induced_center_per_mm']-1),'elapsed_s':time.monotonic()-t0,'scope':'\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002'}\n    Path('electrode_control.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelif mode=='main':\n    cases=[]\n    configs=[('reference',2.5,.5,5.,True,.5),('flat_hole',2.5,.5,5.,False,.5),('flat_nohole',2.5,0.,5.,False,.5),('gap21',2.1,.5,5.,True,.5),('gap28',2.8,.5,5.,True,.5),('source_low',2.5,.5,5.,True,.1),('source_high',2.5,.5,5.,True,.9),('outer25',2.5,.5,2.5,True,.5),('outer10',2.5,.5,10.,True,.5)]\n    for name,gap,hole,outer,cone,f in configs:\n        p=panels(128,outer,hole,gap,cone);r=solve(p,zsource=gap*(f-.5),details=True)\n        r.update({'name':name,'gap_mm':gap,'hole_radius_mm':hole,'outer_radius_mm':outer,'cone':cone,'source_fraction':f});cases.append(r)\n    sensitive=max(cases,key=lambda c:abs(c['voltage_ratio']-1));checks=[]\n    for c in [cases[0],sensitive]:\n        for n in [64,256]:\n            r=solve(panels(n,c['outer_radius_mm'],c['hole_radius_mm'],c['gap_mm'],c['cone']),zsource=c['gap_mm']*(c['source_fraction']-.5));r.update({'name':c['name'],'n_per_sheet':n});checks.append(r)\n    mesh=max(abs(checks[1]['required_charge_nc']/cases[0]['required_charge_nc']-1),abs(checks[3]['required_charge_nc']/sensitive['required_charge_nc']-1))\n    out={'reference':cases[0],'cases':cases,'refinement':checks,'max_geometry_shift':max(abs(c['voltage_ratio']-1) for c in cases),'mesh_relative':mesh,'elapsed_s':time.monotonic()-t0,'scope':'\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff1b\u7b49\u52bf\u8584\u9525\u9762\u5bfc\u4f53\uff0c\u672a\u542b\u7535\u6781\u80cc\u9762\u4e0e\u9a71\u52a8\u7535\u538b\uff1b\u65e0\u7535\u5b50\u4e2d\u548c/\u7535\u6d41\u56de\u8def\u53ca\u8d28\u5b50\u8f68\u8ff9\uff1b\u4e0d\u6388\u4e88\u52a8\u6001\u673a\u5236\u8d44\u683c\u3002','review_basis':'03e752a12c2440dab83c037521612c98 revise','energy_convention':'\u6307\u5b9a\u56fa\u5b9a\u7403\u6e90\uff1aU=3QV0/5 + Q*Vind(center)/2\uff1b\u8bf1\u5bfc\u80fd\u5305\u62ec\u5bfc\u4f53\u54cd\u5e94\uff0c\u4e0d\u662f\u52a8\u6001\u52a0\u901f\u80fd\u91cf\u8d26\u672c\u3002'}\n    Path('electrode_budget.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelse:raise ValueError(mode)\nprint(json.dumps({'mode':mode,'elapsed_s':out['elapsed_s'],'metric':out.get('max_geometry_shift',out.get('control_relative'))}))\n",
+        "EXPERIMENT_INPUT_MAP.md": "# \u5b9e\u9a8c\u7ea6\u675f\u5230\u8ba1\u7b97\u8f93\u5165\u7684\u6620\u5c04\n\n\u9002\u7528\u6587\u732e\uff1aKlir\u7b49\uff0cPhys. Rev. Lett. 136,145101(2026)\uff0cDOI 10.1103/qdgp-tydj\u3002\u539fPDF\u3001\u6587\u672c\u53caCrossref\u4fe1\u606f\u7684SHA256\u89c1INPUT_SOURCES.json\u3002\u672c\u6587\u884c\u53f7\u9488\u5bf9klir2026.txt\uff1bPDF\u9875\u7801145101-1\u81f37\u3002\u4e0b\u5217\u63a8\u65ad\u4e0d\u662f\u65b0\u589e\u5b9e\u9a8c\u6d4b\u91cf\u3002\n\n|\u8f93\u5165\u6216\u89c2\u6d4b|\u539f\u6587\u4f4d\u7f6e|\u5b9e\u9a8c\u7ea6\u675f\u53ca\u8bc1\u636e\u7c7b\u578b|\u65e7\u8ba1\u7b97\u4f7f\u7528\u503c\u6216\u7f3a\u53e3|\u4e0b\u4e00\u68c0\u9a8c\u51b3\u5b9a|\n|---|---|---|---|---|\n|\u9525\u7535\u6781\u548c\u8f74\u5b54|145101-2\uff0cExperimental setup\uff1b\u6587\u672c88\u2013100|\u88c5\u7f6e\u63cf\u8ff0\uff1a\u9525\u89d260\u00b0\uff0c\u8f74\u5b54\u76f4\u5f841 mm\uff1bA-K\u95f4\u96991.5\u20133.3 mm|PIC 1\u00d71\u00d72.5 mm\u7b1b\u5361\u5c14\u76d2\uff0c\u65e0\u5b9e\u4f53\u9525\uff1b\u8f74\u5411\u5468\u671f\u6a21\u578b\u65e0\u7535\u6781\u635f\u5931|\u51e0\u4f55\u4e0d\u80fd\u7531\u5468\u671f\u7aef\u9762\u66ff\u4ee3\u3002\u6709\u9650\u5bfc\u4f53\u4ee3\u7406\u91c7\u7528\u534a\u89d230\u00b0\u5e76\u663e\u5f0f\u8bf4\u660e\u89e3\u91ca\uff1b\u7535\u6781\u5916\u534a\u5f84\u672a\u77e5\uff0c\u987b\u654f\u611f\u6027\u63a7\u5236\u3002|\n|\u53ef\u91cd\u590d\u9ad8\u80fd\u72b6\u6001|145101-2\uff0c139\u2013144|CH2\u76f4\u5f84\u226440\u03bcm\uff1bMAIZE 2.1\u20132.8 mm\u3001XP 2.0\u20132.5 mm\uff1b\u6700\u9ad83.3 MeV\u5bf9\u5e9430\u03bcm\u7ea4\u7ef4|\u53c2\u8003\u95f4\u96992.5 mm\u53ef\u4e0e\u4e24\u88c5\u7f6e\u8303\u56f4\u76f8\u4ea4\uff1b\u4e0d\u80fd\u4ee5\u8c03\u8282\u5c40\u57df\u72b6\u6001\u62df\u54083.3 MeV|\u56fa\u5b9a\u53c2\u80032.5 mm\uff1b2.1\u30012.8 mm\u53ea\u53ef\u4f5c\u4e3a\u672a\u62df\u5408\u6761\u4ef6\u6216\u58f0\u660e\u51e0\u4f55\u53d8\u5316\uff0c\u4e0d\u5192\u5145\u72ec\u7acb\u5b9e\u9a8c\u9a8c\u8bc1\u3002|\n|\u7535\u6d41|145101-3\u81f34\uff1b\u56fe3\u548c\u8d28\u5b50\u98de\u884c\u65f6\u95f4\u6bb5|\u56fe3\u786cX\u5c04\u7ebf\u65f6\u7ea6250 kA\uff1b\u53d1\u5c04\u65f6\u7535\u6d41\u7531\u65f6\u5e8f\u63a8\u65ad\uff0c\u975e\u5c40\u90e8\u7535\u6d41\u5256\u9762\u6d4b\u91cf|260 kA\u9ad8\u65af\u7535\u6d41\uff0ca=150\u03bcm\uff1b\u8f68\u9053300 kA\u3001a=30\u03bcm\u4e3a\u8bba\u6587\u8ba8\u8bba\u5047\u8bbe|\u4fdd\u7559\u603b\u7535\u6d41\u6765\u6e90\uff1b\u5c40\u57df\u8f7d\u6d41\u534a\u5f84\u3001\u5f84\u5411\u5206\u91cf\u53ca\u56de\u6d41\u8def\u5f84\u672a\u6d4b\u3002|\n|\u76f8\u5bf9\u6781\u6027|145101-4 Discussion\uff1b402\u2013430|\u4f20\u7edf\u6b63\u79bb\u5b50\u5411\u9634\u6781\uff1b\u539f\u6587\u8ba8\u8bba\u5e38\u89c4\u7535\u6d41\u53ca\u5f84\u5411\u7535\u6d41\u4e2d\u65ad|\u9759\u6001\u8f68\u9053sign=+\u4e3aI\u4e0eEz\u540c\u5411\uff0csign=\u2212\u4e3a\u53cd\u5411\uff1b28\u6761\u5f84\u5411\u89c1\u8bc1\u53ea\u5728\u53cd\u5411\u5b50\u96c6|\u6ca1\u6709\u77ac\u6001\u53cd\u5411\u5c40\u57dfEz\u7684\u6d4b\u91cf\uff1b\u8be5\u89c1\u8bc1\u4e0d\u80fd\u76f4\u63a5\u53cd\u9a73\u5b9e\u9a8c\u6761\u4ef6\u4e0b\u4f20\u7edf\u673a\u5236\u3002|\n|\u8fd4\u56de\u7535\u6d41|145101-2\u56fe1\u3001\u6587\u672c107\u2013108\uff1b145101-5 Radiography|\u5b58\u5728return-current posts\uff1b\u4e2a\u522bpost\u66ff\u6362\u4e3a\u5f85\u8bca\u65ad\u7206\u70b8\u4e1d|PIC\u65e0\u56de\u6d41\u6746/\u7535\u6781/\u9a71\u52a8\u56de\u8def\uff1b\u7ed9\u5b9aB\u91c7\u7528\u65e0\u9650\u67f1\u59161/r|\u56de\u6d41\u51e0\u4f55\u3001\u963b\u6297\u3001\u5206\u914d\u53ca\u65f6\u5e8f\u4e0d\u8db3\u4ee5\u552f\u4e00\u91cd\u5efa\uff1b\u5b64\u7acb\u67f1\u91ca\u653e\u521d\u59cb\u78c1\u80fd\u4e0d\u7b49\u4e8e\u5b9e\u9a8c\u4e2d\u65ad\u3002|\n|\u5c40\u57df\u5bc6\u5ea6\u3001\u6e29\u5ea6\u3001\u7535\u79bb\u6001|\u5168\u6587setup/results\u672a\u7ed9\u52a0\u901f\u77ac\u95f4ne\u3001Te\u53caCH2\u5c40\u57df\u8d28\u91cf\u5206\u6570|\u672a\u77e5\uff0c\u53d1\u5149\u6210\u50cf\u4e0d\u8db3\u4ee5\u786e\u5b9a\u5c40\u57df\u7535\u5b50\u5e93\u5b58\u53ca\u7535\u8377\u4e8f\u635f|ne=1e24 m\u22123\u3001Te=100 eV\u3001Ti=10 eV\uff0cH+\u3001C6+\u3001\u4e2d\u6027\u9ad8\u65af\u67f1\u4e3a\u6761\u4ef6\u521d\u6001|\u4e0d\u80fd\u5f53\u6d4b\u91cf\u3002Debye\u22480.0743\u03bcm\u3001skin\u22485.31\u03bcm\u4e0e31.25\u03bcm\u7f51\u683c\u4e4b\u5dee\u4ecd\u963b\u65ad\u573a\u7cbe\u5ea6\u5224\u65ad\u3002|\n|\u539f\u59cb\u7ebf\u8d28\u91cf|145101-4\uff1b388\u2013391|30\u03bcm CH2\u7ea4\u7ef47\u03bcg/cm=7e\u22127 kg/m\uff0c\u539f\u59cb\u5e93\u5b58|\u65e7\u9ad8\u65af\u67f1\u22482.1e\u221210 kg/m\uff0c\u53ea\u7ea6\u539f\u59cb\u7ebf\u8d28\u91cf3e\u22124|\u987b\u8bf4\u660e\u53d1\u5c04\u533a\u4fdd\u7559\u8d28\u91cf\u3001\u788e\u88c2\u53ca\u7535\u6781\u7b49\u79bb\u5b50\u4f53\u8d21\u732e\uff0c\u4e0d\u80fd\u5f53\u5168\u7ea4\u7ef4\u590d\u73b0\u3002|\n|\u5c40\u57df\u8f74\u5411\u7535\u52bf|145101-4\uff1b366\u2013384|3 MeV\u79bb\u5b50\u80fd\u91cf\u5bf9\u5e94\u7ea63 MV\u52a0\u901f\u7535\u538b\uff0c\u662f\u63a8\u65ad\uff1bV\u2248\u2212L dI/dt\u22483MV\u4e3a\u5019\u9009\u89e3\u91ca\uff1b\u8fdc\u7aefB-dot\u67091.5GHz\u9891\u8c31|\u9759\u6001\u8f68\u9053\u76f4\u63a5\u6307\u5b9a3MV\u53ca\u5256\u9762\uff1b\u6ca1\u6709\u5b9e\u9a8c\u5c40\u57dfEz(z,r,t)\u6216\u53cd\u5411\u7535\u52bf|\u7ea63MV\u4e0d\u662f\u72ec\u7acb\u6d4b\u5f97\u7684\u5c40\u57df\u8fb9\u754c\u7535\u538b\uff0c\u4e0d\u80fd\u7528\u5b83\u4f5c\u4e3a\u5f85\u89e3\u91ca\u80fd\u8c31\u7684\u72ec\u7acb\u8f93\u5165\u8bc1\u660e\u673a\u5236\u3002|\n|\u5916\u90e8\u4f9b\u80fd|\u540c\u4e0a\uff1b2018\u5f15\u7528Klir\u7b49NJP20,053064\u7b2c4\u8282\uff0cliterature/4653...txt 323\u2013460|\u7535\u611f\u50a8\u80fd\u91ca\u653e\u53ca\u95f4\u9699\u4e8c\u6781\u7ba1\u5047\u8bf4\uff1b2018\u662f\u4e0d\u540cGIT-12\u88c5\u7f6e\u3001\u6c18\u7b49\u79bb\u5b50\u4f53\u548c30MV\uff0c\u4e0d\u80fd\u8fc1\u79fb\u4e3a2026\u5c40\u90e8\u7535\u8def\u6d4b\u91cf|\u65e7PIC\u521d\u59cb\u573a\u80fd\u7ea621.22J\uff0c\u5916\u52a0100keV/\u7535\u5b50\u51b2\u91cf\u7ea60.06481J\uff1b\u5b8c\u6574\u6b8b\u5dee\u672a\u95ed\u5408|\u4ec5\u6309\u5b9e\u9645\u521d\u6001\u4e0e\u5916\u90e8\u51b2\u91cf\u8bb0\u8d26\uff1b\u7f3aL\u3001\u56de\u8def\u7535\u538b\u53ca\u4f9b\u80fd\u65f6\u5e8f\u65f6\u4fdd\u7559\u6761\u4ef6\u57df\u3002|\n|\u6e90\u7a7a\u95f4/\u65f6\u95f4|145101-3\uff0cdeflectometry\u4e0eTOF\u6bb5|\u9ad8\u80fd\u865a\u6e90\u7ea6210\u03bcm\u76f4\u5f84\u3001270\u03bcm\u9ad8\u3001\u8109\u5bbd<1ns\uff0c\u4e3a\u8bca\u65ad\u63a8\u65ad|R=105\u03bcm\u7403\u3001a=150\u03bcm\u9ad8\u65af\u534a\u5f84\u4ee5\u53ca12ps\u8986\u76d6\u5206\u522b\u4e3a\u9009\u62e9\u7684\u53c2\u8003\u57df\uff0c\u4e0d\u662f\u540c\u7b49\u6e90\u8bca\u65ad|\u6bd4\u8f83\u5fc5\u987b\u4f7f\u7528\u63a2\u6d4b\u5668\u63a5\u53d7\u5ea6\u3001\u865a\u6e90\u91cd\u5efa\u548c\u53d1\u5c04\u6301\u7eed\u65f6\u95f4\uff0c\u4e0d\u80fd\u4ee5\u521d\u59cb\u51e0\u4f55\u6216\u9996\u8fb9\u754c\u65f6\u95f4\u4ee3\u66ff\u3002|\n\n## \u5f53\u524d\u6bd4\u8f83\u9009\u62e9\u4e0e\u9002\u7528\u8303\u56f4\n\n\u672c\u6620\u5c04\u627f\u63a5review_d04c77dd7df797146564429d\u53ca\u5df2revise\u768403e752a12c2440dab83c037521612c98\uff1a\u4fdd\u7559\u663e\u5f0f\u7535\u529f\u3001\u5b8c\u6574\u80fd\u91cf\u9884\u7b97\u548c\u5339\u914d\u7269\u7406\u7a97\uff1b\u4e0d\u91cd\u590d\u65e7dt\u6216\u8fb9\u754c\u8d44\u683c\uff0c\u4e0d\u81ea\u52a8\u964d\u4e3a1D\u3002preserved_initial_energy_audit\u7684\u539f\u9608\u503c1e\u22126J\u5df2\u7531exp_39f094ed60ba585efc0646ce\u76842.77556e\u221217J\u8fbe\u5230\u3002exp_8ba5065bcd75e21c1de97901\u9010\u7269\u79cdt=0\u6838\u5bf9\u5dee3.46945e\u221217J\uff1b\u672a\u627e\u5230\u521d\u59cb\u80fd\u6f0f\u8bb0\u3002\u539f\u59cbt=0 reduced\u9996\u884c\u4e3a\u8109\u51b2\u524d\uff0c2fs\u884c\u4e0d\u80fd\u66ff\u4ee3t=0\u3002\u5b8c\u6574\u7cfb\u7edf\u6b8b\u5dee\u4fdd\u6301\u3002API\u62d2\u7edd\u540c\u65b9\u5411\u6b65\u9aa4\u5b8c\u7ed3\u7ed1\u5b9a\u540e\uff0c\u4ee5inconclusive\u5173\u95ed\u5206\u914d\uff0c\u4e0d\u80fd\u628a\u89c4\u5212\u72b6\u6001\u5f53\u79d1\u5b66\u63a5\u53d7\u3002\n\n\u4e09\u4e2a\u53ef\u884c\u8def\u7ebf\u7684\u6bd4\u8f83\uff1a\n\n1. \u6709\u9650\u95f4\u9699\u52a0\u8f7dPIC\uff1a\u4e0e\u539f\u76ee\u6807\u6700\u63a5\u8fd1\uff0c\u4f46\u5728\u65e7\u7f51\u683c\u4e0a\u66f4\u6362\u7535\u6781\u4e0d\u80fd\u89e3\u51b3\u7535\u5b50\u5c3a\u5ea6\u548c\u5b8c\u6574\u6b8b\u5dee\uff1b\u5c40\u90e8\u7535\u8def/\u5e93\u5b58\u672a\u77e5\u3002\u77ed\u542f\u52a8\u4e0d\u8db3\u4ee5\u56de\u7b54\u573a\u751f\u6210\u3002\u4ecd\u4fdd\u7559\u4e3a\u540e\u7eed\u76f4\u63a5\u68c0\u9a8c\uff0c\u4e0d\u80fd\u8ba4\u5b9a\u7269\u7406\u4e0d\u53ef\u884c\u3002\n2. \u5177\u4f53\u7f3a\u9677\u4fee\u590d\uff1a\u521d\u59cb\u80fd\u548c\u672b\u6001\u539f\u751f/reduced\u80fd\u5df2\u7ecf\u6838\u5bf9\uff0c\u5c1a\u672a\u5b9a\u4f4d\u80fd\u89e3\u91ca\u5b8c\u6574\u52a0\u8f7d\u6b8b\u5dee\u7684\u5177\u4f53\u7f3a\u9677\uff1b\u5f53\u524d\u65e0\u4f9d\u636e\u76f2\u6539\u540e\u7aef\u3002\n3. \u6709\u9650\u7535\u6781\u9759\u7535\u6e90\u9700\u6c42\uff1a\u7528\u5df2\u62a5\u544a\u51e0\u4f55\u68c0\u9a8c\u6b64\u524d\u5b64\u7acb\u7403Q\u9700\u6c42\u7684\u9002\u7528\u6027\uff0c\u53ef\u80fd\u6539\u53d8\u4e0b\u4e00\u6b65\u662f\u4f18\u5148\u7ea6\u675f\u6e90\u7535\u8377\u8fd8\u662f\u8fb9\u754c/\u4f4d\u7f6e\u3002\u91c7\u7528\u8f74\u5bf9\u79f0\u5bfc\u4f53\u8fb9\u754c\u5143\u53ca\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\u3002\u5b83\u662f\u51bb\u7ed3\u6b63\u7535\u8377\u5206\u5e03\u7684\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff0c\u4e0d\u6a21\u62df\u4e2d\u65ad\u3001\u7535\u5b50\u8865\u5145\u3001\u7c92\u5b50\u7535\u529f\u6216\u5b9e\u9a8c\u590d\u73b0\uff1b\u65e0\u53ef\u5f52\u56e0\u7684\u52a8\u6001\u589e\u80fd\uff0c\u4e0d\u65b0\u589e\u673a\u5236\u8d44\u683c\u3002\n\n\u9009\u62e93\u4f5c\u4e3a\u6709\u754c\u6e90\u6bd4\u8f83\uff0c\u8ba1\u5165\u539f3000\u79d2\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\u4e24\u7535\u6781\u7b49\u52bf\u63a5\u5730\u662f\u53ea\u8ba1\u7b97\u8bf1\u5bfc\u52bf\u4fee\u6b63\u7684\u6761\u4ef6\uff0c\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u4e24\u7aef\u7535\u538b\u76f8\u7b49\uff1b\u771f\u5b9e\u9a71\u52a8\u573a\u987b\u5355\u72ec\u53e0\u52a0\u5e76\u88ab\u6d4b\u91cf\u3002\u6e90\u51c0\u7535\u837738.5533nC\u7531\u5b64\u7acbR=105\u03bcm\u3001\u8868\u97623.3MV\u9700\u6c42\u6307\u5b9a\uff0c\u4e0d\u662f\u5b9e\u9a8c\u6d4b\u91cf\u3002\u7403\u5f62\u6e90\u3001\u7535\u6781\u534a\u89d2\u89e3\u91ca\u3001\u5916\u5f84\u548c\u6e90\u4f4d\u7f6e\u5168\u90e8\u663e\u5f0f\u654f\u611f\u6027\u63a7\u5236\u3002\u82e5\u53d8\u5316\u8d85\u8fc710%\u4e14\u6570\u503c\u8bef\u5dee\u22641%\uff0c\u4f18\u5148\u4fdd\u7559\u6709\u9650\u51e0\u4f55\u9884\u7b97\uff1b\u82e5\u4f4e\u4e8e10%\uff0c\u4ec5\u652f\u6301\u6240\u6d4b\u9759\u7535\u57df\u7684\u5c40\u90e8\u8fd1\u4f3c\uff1b\u8bef\u5dee\u8d85\u6807\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\n",
+        "electrode_direction.json": "{\n  \"id\": \"finite_electrode_source_budget\",\n  \"title\": \"\u6709\u9650\u9525\u7535\u6781\u4e0e\u8f74\u5b54\u5bf9\u5c40\u57df\u7535\u8377\u6e90\u9700\u6c42\u7684\u6761\u4ef6\u68c0\u9a8c\",\n  \"question\": \"\u8bba\u6587\u51e0\u4f55\u662f\u5426\u4f7f105um\u6307\u5b9a\u7403\u6e90\u7684\u5e73\u5747\u7535\u52bf\u76f8\u5bf9\u5b64\u7acb\u7403\u6539\u53d8\u8d85\u8fc710%\uff1f\",\n  \"mechanism\": \"\u8f74\u5bf9\u79f0\u9759\u7535\u8fb9\u754c\u5143\u6c42\u7b49\u52bf\u5bfc\u4f53\u8bf1\u5bfc\u7535\u8377\uff1b\u7403\u5916\u52bf\u7b49\u540c\u4e2d\u5fc3\u70b9\u6e90\uff0c\u8bf1\u5bfc\u52bf\u5728\u7403\u5185\u8c03\u548c\uff0c\u5176\u7403\u9762\u5747\u503c\u7b49\u4e8e\u4e2d\u5fc3\u503c\u3002\u51bb\u7ed3\u6e90\u4e0e\u7b49\u52bf\u6761\u4ef6\uff0c\u4ec5\u68c0\u9a8c\u9759\u7535\u9700\u6c42\uff0c\u4e0d\u80fd\u89e3\u91ca\u7535\u8377\u5f62\u6210\u548c\u52a8\u6001\u7535\u529f\u3002\",\n  \"observable\": \"\u5e73\u5747\u7535\u52bf\u6bd4\u3001\u4fee\u6b63\u9700\u6c42\u7535\u8377nC\u3001\u9762\u677f\u7ec6\u5316\u5dee\u3001\u50cf\u7535\u8377\u89e3\u6790\u5dee\u53ca\u5bfc\u4f53\u9762\u6b8b\u5dee\u3002\",\n  \"test\": \"R=105um\uff0cgap=2.5mm\uff0c\u5b54\u534a\u5f840.5mm\uff0c\u5916\u5f84\u53c2\u65705mm\uff0c\u9525\u534a\u89d230deg\uff1b\u6bd4\u8f83\u6709\u5b54\u5e73\u9762\u3001\u9525\u53ca\u5b64\u7acb\u7403\u3002\u53d8\u95f4\u96992.1/2.8mm\u3001z/L=.1/.5/.9\u53ca\u5916\u534a\u5f842.5/10mm\u300264/128/256\u9762\u677f\u52a0\u5bc6\uff0c\u72ec\u7acb\u56de\u6267\u4ee5\u5927\u5706\u76d8\u903c\u8fd1\u63a5\u5730\u5e73\u9762\u7684\u50cf\u7535\u8377\u89e3\u6790\u89e3\u3002\",\n  \"controls\": [\n    \"\u72ec\u7acb\u56de\u6267\u5bf9\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u89e3\u6790\u89e3\uff0c\u6700\u7ec8\u8bef\u5dee<1%\u3002\",\n    \"\u9762\u677f\u52a0\u5bc6\u540e\u4fee\u6b63\u9700\u6c42\u7535\u8377\u5dee<1%\uff1b\u5bfc\u4f53\u9762\u975e\u914d\u70b9\u6b8b\u5dee\u5355\u5217\u3002\",\n    \"\u96f6\u6e90\u4e0e\u7535\u8377\u53cd\u53f7\uff1b\u4fdd\u6301\u539f\u52a8\u6001\u5b8c\u6574\u6b8b\u5dee\uff0c\u4e0d\u6263\u771f\u7a7a\u6b8b\u5dee\u3002\"\n  ],\n  \"estimated_seconds\": 1100,\n  \"contribution_kind\": \"constraint\",\n  \"bridge_to\": \"xpinch_em\",\n  \"bridge_test\": \"\u53d8\u5316>10%\u5219\u540e\u7eed\u6709\u9650\u51e0\u4f55\u6e90\u9884\u7b97\u4fdd\u7559\u7535\u6781\u548c\u4f4d\u7f6e\uff1b\u226410%\u4ec5\u5141\u8bb8\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\u539f\u52a8\u6001\u6865\u63a5\u4fdd\u6301\u672a\u51b3\u3002\",\n  \"decision_target\": \"\u51b3\u5b9a\u4e0b\u4e00\u6e90\u9884\u7b97\u4f7f\u7528\u5b64\u7acb\u7403\u8fd1\u4f3c\u8fd8\u662f\u4f18\u5148\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u4e0e\u6e90\u4f4d\u7f6e\u3002\",\n  \"discrimination_test\": {\n    \"parameter\": \"max_geometry_shift\",\n    \"threshold\": \"10%\u51e0\u4f55\u7535\u52bf\u53d8\u5316\uff1b\u7f51\u683c\u53ca\u50cf\u7535\u8377\u8bef\u5dee\u5404\u22641%\u3002\",\n    \"opposite_decisions\": \"\u8d85\u8fc710%\u5219\u6709\u9650\u5bfc\u4f53\u548c\u6e90\u4f4d\u7f6e\u5fc5\u987b\u8fdb\u5165\u4e0b\u4e00\u9700\u6c42\u9884\u7b97\uff1b\u4f4e\u4e8e10%\u4ec5\u5728\u6240\u6d4b\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n  },\n  \"distinctness\": \"\u9996\u6b21\u6709\u9650\u9525\u7535\u6781\u548c\u8f74\u5b54\u9759\u7535\u6e90\u9700\u6c42\u6bd4\u8f83\uff0c\u4e0d\u91cd\u590ddt\u6216\u65e7PIC\u8fb9\u754c\u63a7\u5236\u3002\",\n  \"goal_link\": \"\u7ea6\u675f\u539f\u547d\u9898\u81ea\u6d3d\u673a\u5236\u6bd4\u8f83\u7684\u573a\u6e90\u8f93\u5165\u3002\",\n  \"subproblem\": \"experimental_bridge\",\n  \"hypothesis_ids\": [\n    \"h_bridge_local\",\n    \"h_bridge_boundary\"\n  ],\n  \"scope_refs\": [\n    \"goal\"\n  ],\n  \"evidence_context\": \"\u9996\u9879\u540e\u7ee7\u660e\u786e\u8ffd\u6eaf\u5df2revise\u768403e752a12c2440dab83c037521612c98\u3002\u521d\u59cb\u80fd\u5ba1\u8ba1\u65e0\u7f3a\u9677\uff0c\u5b8c\u6574\u6b8b\u5dee\u4ecd\u963b\u65ad\u5f52\u56e0\u3002EXPERIMENT_INPUT_MAP.md\u533a\u5206\u6d4b\u91cf\u3001\u63a8\u65ad\u4e0e\u672a\u77e5\uff1b\u4e0d\u81ea\u52a81D\uff0c\u4e0d\u91cd\u590d\u65e7\u8d44\u683c\u3002\u5b8c\u65741100s\u8ba1\u5165\u539f3000s\u6865\u63a5\u7d2f\u8ba1\u5206\u914d\u3002\",\n  \"evidence_refs\": [\n    \"exp_39f094ed60ba585efc0646ce\",\n    \"exp_8ba5065bcd75e21c1de97901\",\n    \"exp_bd19610b4d3ca14083c9c3e9\",\n    \"review_d04c77dd7df797146564429d\"\n  ],\n  \"metrics\": {\n    \"reference_voltage_ratio\": [\n      \"electrode_budget.json\",\n      \"reference.voltage_ratio\"\n    ],\n    \"max_geometry_shift\": [\n      \"electrode_budget.json\",\n      \"max_geometry_shift\"\n    ],\n    \"mesh_relative\": [\n      \"electrode_budget.json\",\n      \"mesh_relative\"\n    ]\n  },\n  \"measurement_definitions\": {\n    \"reference_voltage_ratio\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u4e24\u7b49\u52bf\u63a5\u5730\u9525\u7535\u6781\u4e2d\uff0c\u6307\u5b9a\u6b63\u7403\u7684\u5e73\u5747\u6e90\u9762\u7535\u52bf\u9664\u4ee5\u5b64\u7acb\u7403\u52bf\u3002\"\n    },\n    \"max_geometry_shift\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u51bb\u7ed3\u6761\u4ef6\u57df\u5185max abs(Vmean/Visolated-1)\u3002\"\n    },\n    \"mesh_relative\": {\n      \"unit\": \"1\",\n      \"definition\": \"\u53c2\u8003\u548c\u6700\u654f\u611f\u51e0\u4f55\u4e0b\u4e24\u6863\u52a0\u5bc6\u9700\u6c42\u7535\u8377\u76f8\u5bf9\u5dee\u6700\u5927\u503c\u3002\"\n    }\n  },\n  \"outcomes\": {\n    \"local\": {\n      \"probability\": 0.45,\n      \"knowledge_value\": 0.5,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u5168\u90e8\u51e0\u4f55\u53d8\u5316\u226410%\u3002\",\n      \"decision\": \"\u4ec5\u58f0\u660e\u9759\u7535\u57df\u7ee7\u7eed\u5b64\u7acb\u7403\u8fd1\u4f3c\u3002\"\n    },\n    \"boundary\": {\n      \"probability\": 0.4,\n      \"knowledge_value\": 0.65,\n      \"prediction\": \"\u63a7\u5236\u5408\u683c\u4e14\u81f3\u5c11\u4e00\u9879\u53d8\u5316>10%\u3002\",\n      \"decision\": \"\u4e0b\u4e00\u6e90\u9884\u7b97\u7eb3\u5165\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u3002\"\n    },\n    \"unresolved\": {\n      \"probability\": 0.15,\n      \"knowledge_value\": 0.35,\n      \"prediction\": \"\u63a7\u5236\u4e0d\u8db3\u3002\",\n      \"decision\": \"\u4e0d\u6388\u4e88\u4ee3\u7406\u673a\u5236\u8d44\u683c\u3002\"\n    }\n  },\n  \"discrimination_cycle\": {\n    \"target\": \"experimental_bridge\",\n    \"scope\": {\n      \"kind\": \"conditional_electrostatic_geometry\",\n      \"radius_um\": 105,\n      \"gap_mm\": 2.5,\n      \"source_fitted\": false\n    },\n    \"steps\": [\n      {\n        \"id\": \"mapping\",\n        \"phase\": \"preparation\",\n        \"seconds\": 150,\n        \"purpose\": \"\u56fa\u5b9a\u6765\u6e90\u4e0e\u6761\u4ef6\u57df\u3002\"\n      },\n      {\n        \"id\": \"bem\",\n        \"phase\": \"execution\",\n        \"seconds\": 200,\n        \"purpose\": \"\u5bfc\u4f53\u6e90\u9700\u6c42\u6bd4\u8f83\u3002\"\n      },\n      {\n        \"id\": \"image\",\n        \"phase\": \"control\",\n        \"seconds\": 150,\n        \"independent\": true,\n        \"purpose\": \"\u72ec\u7acb\u89e3\u6790\u50cf\u7535\u8377\u63a7\u5236\u3002\"\n      },\n      {\n        \"id\": \"interpret\",\n        \"phase\": \"analysis\",\n        \"seconds\": 200,\n        \"purpose\": \"\u8bef\u5dee\u3001\u56fe\u53ca\u8303\u56f4\u89e3\u91ca\u3002\"\n      },\n      {\n        \"id\": \"review\",\n        \"phase\": \"review\",\n        \"seconds\": 300,\n        \"purpose\": \"\u72ec\u7acb\u8303\u56f4\u5ba1\u67e5\u3002\"\n      }\n    ],\n    \"reserve_seconds\": 100,\n    \"cost_basis\": \"\u5c0f\u578b\u8f74\u5bf9\u79f0\u9759\u7535\u95ee\u9898\uff0c\u5b8c\u65741100s\u8ba1\u5165\u539f\u6865\u63a5\uff0c\u4e0d\u91cd\u7f6e\u9884\u7b97\uff1b\u4e0d\u63a8\u8fdbPIC\u3002\",\n    \"exits\": [\n      {\n        \"outcome\": \"local\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"upper\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u4ec5\u4fdd\u7559\u58f0\u660e\u9759\u7535\u57df\u7684\u5b64\u7acb\u6e90\u8fd1\u4f3c\u3002\"\n      },\n      {\n        \"outcome\": \"boundary\",\n        \"conditions\": [\n          {\n            \"metric\": \"max_geometry_shift\",\n            \"lower\": 0.1\n          },\n          {\n            \"metric\": \"mesh_relative\",\n            \"upper\": 0.01\n          }\n        ],\n        \"action\": \"complete\",\n        \"requires_steps\": [\n          \"bem\",\n          \"image\",\n          \"interpret\"\n        ],\n        \"next_action\": \"\u6709\u9650\u5bfc\u4f53\u53ca\u6e90\u4f4d\u7f6e\u7eb3\u5165\u4e0b\u4e00\u9884\u7b97\u3002\"\n      }\n    ],\n    \"inconclusive_action\": \"\u8bef\u5dee\u4e0d\u5408\u683c\u4fdd\u7559\u672a\u8bc6\u522b\uff0c\u4e0d\u91cd\u5f00\u65e7PIC\u3002\"\n  }\n}"
+      },
+      "source_references": {
+        "electrode_bem.py": {
+          "path": "review_objects/aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "bytes": 5701,
+          "read_only": true,
+          "included_inline": true
+        },
+        "EXPERIMENT_INPUT_MAP.md": {
+          "path": "review_objects/d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+          "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+          "bytes": 5826,
+          "read_only": true,
+          "included_inline": true
+        },
+        "electrode_direction.json": {
+          "path": "review_objects/6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+          "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+          "bytes": 6140,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {},
+      "output_findings": []
+    },
+    {
+      "record": {
+        "id": "exp_b19e612157d02d94dbfc2ee8",
+        "status": "succeeded",
+        "operator_guidance_ids": [
+          "steer_a578c3bd4c374438a1dc37a7f96ade20"
+        ],
+        "created_at": 1796460376.3638163,
+        "timeout": 14560.87559723854,
+        "requested_timeout": 60,
+        "simulation_policy": {
+          "mode": "health_review",
+          "review_after_seconds": 7200,
+          "review_interval_seconds": 900
+        },
+        "execution_deadline": 1796474937.5416996,
+        "workspace_limit_bytes": 4294967296,
+        "global_plan_id": "global_98c21db4969d0382a7770dba",
+        "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+        "binding": {
+          "source": "electrode_linearity_control.py",
+          "args": [],
+          "inputs": {
+            "electrode_linearity_control.py": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+            "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09"
+          },
+          "capability": null,
+          "runtime_sha256": null
+        },
+        "outputs": [
+          "electrode_linearity.json"
+        ],
+        "commitment": null,
+        "key": null,
+        "measurements": {
+          "zero_source_charge_max": [
+            "electrode_linearity.json",
+            "zero_source_charge_max"
+          ],
+          "reverse_charge_relative": [
+            "electrode_linearity.json",
+            "reverse_charge_relative"
+          ],
+          "mean_value_relative_voltage": [
+            "electrode_linearity.json",
+            "mean_value_relative_voltage"
+          ]
+        },
+        "storage_forecast": {
+          "raw_bytes": 10000,
+          "temporary_bytes": 10000000,
+          "archive_bytes": 30000
+        },
+        "stage": "exploration",
+        "method": null,
+        "review_documents": null,
+        "parent_experiment": null,
+        "purpose": null,
+        "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+        "research_direction": "finite_electrode_source_budget",
+        "pid": 639740,
+        "worker_identity": {
+          "pid": 639740,
+          "starttime": "36084935",
+          "argv": [
+            "/home/lenovo/src/simjecture/.venv/bin/python",
+            "-m",
+            "conjecture_solver.research_service",
+            "--root",
+            "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+            "--execute",
+            "exp_b19e612157d02d94dbfc2ee8"
+          ],
+          "launched_at": "2026-12-05T08:46:16.663196+00:00",
+          "run_directory": null
+        },
+        "started_at": 1796460376.6633584,
+        "execution": {
+          "isolation_backend": "process-cooperative",
+          "returncode": 0,
+          "stdout": "{\"zero_source_charge_max\": 0.0, \"reverse_charge_relative\": 0.0, \"center_quadrature_relative_voltage\": 3.6307101414964315e-07, \"mean_value_relative_voltage\": 6.092425767033691e-18, \"reference_voltage_ratio_panel_integrated\": 0.9567077387829975, \"source_sha256\": \"aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09\", \"source_experiments\": [\"exp_f746809d1673b2a05684a66d\", \"exp_01bb0dc382f479be95871b57\"], \"scope\": \"Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence.\"}",
+          "stderr": "/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.\n  If increasing the limit yields no improvement it is advised to analyze \n  the integrand in order to determine the difficulties.  If the position of a \n  local difficulty can be determined (singularity, discontinuity) one will \n  probably gain from splitting up the interval and calling the integrator \n  on the subranges.  Perhaps a special-purpose integrator should be used.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-uxf13rsa/work/electrode_linearity_control.py:17: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected\n  in the extrapolation table.  It is assumed that the requested tolerance\n  cannot be achieved, and that the returned result (if full_output = 1) is \n  the best which can be obtained.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 15689,
+          "retained_workspace_bytes": 8134,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 1.562411310034804,
+          "workspace_bytes": 8134,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "electrode_bem.py": {
+            "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+            "bytes": 5701
+          },
+          "electrode_linearity.json": {
+            "sha256": "99aecda00ed49b45c164b44fb51f1e9ff04f897b62b9c84cb61743a8156ac846",
+            "bytes": 579
+          },
+          "electrode_linearity_control.py": {
+            "sha256": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+            "bytes": 1854
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796460378.2454305,
+        "receipt_reference": {
+          "path": "experiments/exp_b19e612157d02d94dbfc2ee8.json",
+          "sha256": "7ffb3c5c9051e6ddf309943ee91aa009f16abe36b6917775e93fa79fcae98e18"
+        }
+      },
+      "documents": {
+        "electrode_linearity.json": "{\n  \"zero_source_charge_max\": 0.0,\n  \"reverse_charge_relative\": 0.0,\n  \"center_quadrature_relative_voltage\": 3.6307101414964315e-07,\n  \"mean_value_relative_voltage\": 6.092425767033691e-18,\n  \"reference_voltage_ratio_panel_integrated\": 0.9567077387829975,\n  \"source_sha256\": \"aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09\",\n  \"source_experiments\": [\n    \"exp_f746809d1673b2a05684a66d\",\n    \"exp_01bb0dc382f479be95871b57\"\n  ],\n  \"scope\": \"Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence.\"\n}"
+      },
+      "sources": {
+        "electrode_linearity_control.py": "\"\"\"Frozen-plan zero-source and charge-reversal checks; no new physical domain.\"\"\"\nimport json,hashlib,time\nfrom pathlib import Path\nimport numpy as np\ntext=Path('electrode_bem.py').read_text()\nns={};exec(compile(text.split('t0=time.monotonic();mode=')[0],'electrode_bem.py','exec'),ns)\np=ns['panels'](128)\na,b,r,z,s=p\nA=ns['matrix'](r,z,p)\n# Preserve the same self-panel definition, independently apply RHS changes.\nfrom scipy.integrate import quad\nfor j in range(len(r)):\n def f(t):\n  rp=r[j]+t\n  return float(ns['kernel'](r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))\n h=(b[j]-a[j])/2\n A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\nsrc=1/np.sqrt(r*r+z*z)\nqpos=np.linalg.solve(A,-src);qneg=np.linalg.solve(A,src);qzero=np.linalg.solve(A,np.zeros_like(src))\nexactcenter=ns['matrix'](np.array([0.]),np.array([0.]),p,64)[0]@qpos\noldcenter=np.sum(qpos/np.sqrt(r*r+z*z))\n# The surface mean of harmonic induced potential must equal center value.\nx,w=np.polynomial.legendre.leggauss(80);R=.105\nsurface=ns['matrix'](R*np.sqrt(1-x*x),R*x,p,64)@qpos\nmean=w@surface/2\nout={'zero_source_charge_max':float(np.max(abs(qzero))),'reverse_charge_relative':float(np.max(abs(qpos+qneg))/np.max(abs(qpos))),'center_quadrature_relative_voltage':float(abs(R*(exactcenter-oldcenter))/(1+R*exactcenter)),'mean_value_relative_voltage':float(abs(R*(mean-exactcenter))/(1+R*exactcenter)),'reference_voltage_ratio_panel_integrated':float(1+R*exactcenter),'source_sha256':hashlib.sha256(text.encode()).hexdigest(),'source_experiments':['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57'],'scope':'Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence.'}\nPath('electrode_linearity.json').write_text(json.dumps(out,indent=2,allow_nan=False))\nprint(json.dumps(out))\n",
+        "electrode_bem.py": "import os\nos.environ['OPENBLAS_NUM_THREADS']='1'\nimport numpy as np\nfrom scipy.special import ellipk\nfrom scipy.integrate import quad\nfrom numpy.polynomial.legendre import leggauss\nimport json,sys,time\nfrom pathlib import Path\n# Lengths in mm; potential in k_e Q / mm. Constant charge density on annular panels.\ndef panels(n,outer=5.,hole=.5,gap=2.5,cone=True,single=False):\n    # Cosine spacing resolves edges. Conductors are explicitly thin annular sheets.\n    u=np.linspace(0,np.pi,n+1); edges=hole+(outer-hole)*(1-np.cos(u))/2\n    a=edges[:-1];b=edges[1:];r=(a+b)/2\n    slope=(1/np.tan(np.pi/6)) if cone else 0.\n    if single:return a,b,r,np.zeros(n),np.zeros(n)\n    return np.tile(a,2),np.tile(b,2),np.tile(r,2),np.r_[-gap/2-slope*(r-hole),gap/2+slope*(r-hole)],np.r_[np.full(n,-slope),np.full(n,slope)]\ndef kernel(r,z,rp,zp):\n    den=(r+rp)**2+(z-zp)**2\n    m=4*r*rp/den\n    return 2/np.pi*ellipk(np.minimum(m,1-1e-15))/np.sqrt(den)\ndef matrix(rt,zt,p,ng=24):\n    a,b,r,z,s=p;x,w=leggauss(ng)\n    rp=(a[:,None]+b[:,None])/2+(b-a)[:,None]*x/2\n    zp=z[:,None]+s[:,None]*(rp-r[:,None])\n    weights=w[None,:]*rp/(a+b)[:,None]\n    out=np.zeros((len(rt),len(r)))\n    for j in range(ng):out+=kernel(rt[:,None],zt[:,None],rp[None,:,j],zp[None,:,j])*weights[None,:,j]\n    return out\n\ndef solve(p,zsource=0.,R=.105,details=False):\n    a,b,r,z,s=p;A=matrix(r,z,p)\n    # Integrate self panels with independent adaptive logarithmic quadrature.\n    for j in range(len(r)):\n        def f(t):\n            rp=r[j]+t\n            return float(kernel(r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))\n        h=(b[j]-a[j])/2\n        A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n    src=1/np.sqrt(r*r+(z-zsource)**2)\n    q=np.linalg.solve(A,-src)\n    v=float(np.sum(q/np.sqrt(r*r+(z-zsource)**2)))\n    ratio=1+R*v\n    # Noncollocation residual on both quarter points, relative to source potential there.\n    rt=np.r_[a+.25*(b-a),a+.75*(b-a)]\n    zt=np.r_[z+s*(rt[:len(r)]-r),z+s*(rt[len(r):]-r)]\n    src_test=1/np.sqrt(rt*rt+(zt-zsource)**2)\n    residual=(matrix(rt,zt,p,48)@q+src_test)/src_test\n    out={'voltage_ratio':ratio,'required_charge_nc':38.55332442126871/ratio,'induced_center_per_mm':v,'boundary_relative_rms':float(np.sqrt(np.mean(residual**2))),'boundary_relative_max':float(np.max(abs(residual))),'linear_residual':float(np.linalg.norm(A@q+src)/np.linalg.norm(src)),'induced_total_charge_per_source':float(q.sum()),'panels':len(r),'energy_isolated_j':.07633558235411204,'induced_energy_j':.5*38.55332442126871e-9*3.3e6*(ratio-1)}\n    if details:\n        theta=np.linspace(0,np.pi,181);rr=R*np.sin(theta);zz=zsource+R*np.cos(theta)\n        vv=1+R*(matrix(rr,zz,p,48)@q)\n        out['surface_theta_deg']=np.rad2deg(theta).tolist();out['surface_voltage_ratio']=vv.tolist()\n        out['geometry']={'r_mm':r.tolist(),'z_mm':z.tolist(),'charge_per_source':q.tolist()}\n    return out\n\nt0=time.monotonic();mode=sys.argv[1]\nif mode=='control':\n    cases=[]\n    # Point source height h above a grounded plane: induced potential at source = -1/(2h).\n    h=.105\n    for mult in [10,30,100]:\n        for n in [64,128,256]:\n            r=solve(panels(n,outer=h*mult,hole=0,cone=False,single=True),zsource=h)\n            r.update({'radius_over_height':mult,'n':n,'analytic_induced_per_mm':-1/(2*h),'relative_error':abs(r['induced_center_per_mm']+1/(2*h))/(1/(2*h))});cases.append(r)\n    final=cases[-1];out={'cases':cases,'control_relative':final['relative_error'],'mesh_relative':abs(cases[-1]['induced_center_per_mm']/cases[-2]['induced_center_per_mm']-1),'elapsed_s':time.monotonic()-t0,'scope':'\u72ec\u7acb\u63a5\u5730\u5e73\u9762\u50cf\u7535\u8377\u63a7\u5236\uff1a\u6709\u9650\u76d8\u622a\u65ad\u4e0e\u79bb\u6563\u8bef\u5dee\uff0c\u975e\u5b9e\u9a8c\u673a\u5236\u9a8c\u8bc1\u3002'}\n    Path('electrode_control.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelif mode=='main':\n    cases=[]\n    configs=[('reference',2.5,.5,5.,True,.5),('flat_hole',2.5,.5,5.,False,.5),('flat_nohole',2.5,0.,5.,False,.5),('gap21',2.1,.5,5.,True,.5),('gap28',2.8,.5,5.,True,.5),('source_low',2.5,.5,5.,True,.1),('source_high',2.5,.5,5.,True,.9),('outer25',2.5,.5,2.5,True,.5),('outer10',2.5,.5,10.,True,.5)]\n    for name,gap,hole,outer,cone,f in configs:\n        p=panels(128,outer,hole,gap,cone);r=solve(p,zsource=gap*(f-.5),details=True)\n        r.update({'name':name,'gap_mm':gap,'hole_radius_mm':hole,'outer_radius_mm':outer,'cone':cone,'source_fraction':f});cases.append(r)\n    sensitive=max(cases,key=lambda c:abs(c['voltage_ratio']-1));checks=[]\n    for c in [cases[0],sensitive]:\n        for n in [64,256]:\n            r=solve(panels(n,c['outer_radius_mm'],c['hole_radius_mm'],c['gap_mm'],c['cone']),zsource=c['gap_mm']*(c['source_fraction']-.5));r.update({'name':c['name'],'n_per_sheet':n});checks.append(r)\n    mesh=max(abs(checks[1]['required_charge_nc']/cases[0]['required_charge_nc']-1),abs(checks[3]['required_charge_nc']/sensitive['required_charge_nc']-1))\n    out={'reference':cases[0],'cases':cases,'refinement':checks,'max_geometry_shift':max(abs(c['voltage_ratio']-1) for c in cases),'mesh_relative':mesh,'elapsed_s':time.monotonic()-t0,'scope':'\u6761\u4ef6\u9759\u7535\u5feb\u7167\uff1b\u7b49\u52bf\u8584\u9525\u9762\u5bfc\u4f53\uff0c\u672a\u542b\u7535\u6781\u80cc\u9762\u4e0e\u9a71\u52a8\u7535\u538b\uff1b\u65e0\u7535\u5b50\u4e2d\u548c/\u7535\u6d41\u56de\u8def\u53ca\u8d28\u5b50\u8f68\u8ff9\uff1b\u4e0d\u6388\u4e88\u52a8\u6001\u673a\u5236\u8d44\u683c\u3002','review_basis':'03e752a12c2440dab83c037521612c98 revise','energy_convention':'\u6307\u5b9a\u56fa\u5b9a\u7403\u6e90\uff1aU=3QV0/5 + Q*Vind(center)/2\uff1b\u8bf1\u5bfc\u80fd\u5305\u62ec\u5bfc\u4f53\u54cd\u5e94\uff0c\u4e0d\u662f\u52a8\u6001\u52a0\u901f\u80fd\u91cf\u8d26\u672c\u3002'}\n    Path('electrode_budget.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))\nelse:raise ValueError(mode)\nprint(json.dumps({'mode':mode,'elapsed_s':out['elapsed_s'],'metric':out.get('max_geometry_shift',out.get('control_relative'))}))\n"
+      },
+      "source_references": {
+        "electrode_linearity_control.py": {
+          "path": "review_objects/a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+          "sha256": "a6971bf4e5a4b5dad725f0a8c4dc5f1273b444db88948b3ce973c8156d12e4ac",
+          "bytes": 1854,
+          "read_only": true,
+          "included_inline": true
+        },
+        "electrode_bem.py": {
+          "path": "review_objects/aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+          "bytes": 5701,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {},
+      "output_findings": []
+    }
+  ],
+  "validation_experiments": [
+    "exp_f746809d1673b2a05684a66d",
+    "exp_9ebf568561c8dfee8d11e8ed",
+    "exp_01bb0dc382f479be95871b57",
+    "exp_b19e612157d02d94dbfc2ee8"
+  ],
+  "blockers": [],
+  "limitations": [
+    "ELECTRODE_FINDINGS.md\u4e3a\u8303\u56f4\u89e3\u91ca\uff1b\u539f10%\u662f\u89c4\u5212\u9608\u503c\uff0c\u975e\u4e25\u683c\u7269\u7406\u8bef\u5dee\u754c\u3002\u975e\u914d\u70b9\u6b8b\u5dee\u4e0d\u6784\u6210\u5168\u89e3\u8bef\u5dee\u4e0a\u754c\uff1b\u81ea\u9762\u677f\u79ef\u5206\u8b66\u544a\u4fdd\u7559\u3002",
+    "\u8c03\u548c\u5747\u503c\u53ea\u9a8c\u8bc1\u540c\u4e00\u8bf1\u5bfc\u52bf\u8868\u793a\u53ca\u79ef\u5206\u4e00\u81f4\u6027\uff0c\u4e0d\u8bc1\u660e\u8fb9\u754c\u89e3\u7cbe\u5ea6\u3002",
+    "\u65e0\u9a71\u52a8\u7535\u538b\u3001\u56de\u6d41\u3001\u7535\u6781\u80cc\u9762\u3001\u5c4f\u853d\u548c\u52a8\u6001\u4f9b\u80fd\uff1b\u4e0d\u652f\u6301\u5b9e\u9a8c\u51c0\u7535\u8377\u3001MeV\u673a\u5236\u6216\u52a8\u6001\u5b88\u6052\u8d44\u683c\u3002",
+    "\u539f\u5468\u671f\u5df2\u672a\u51b3\u9000\u51fa\uff1b\u4e0d\u91cd\u7f6e\u7d2f\u8ba1\u5206\u914d\uff0c\u4fdd\u7559\u65e7\u5931\u8d25\u548c\u5168\u90e8\u52a8\u6001\u95e8\u63a7\u3002"
+  ],
+  "verdict": {
+    "decision": "continue",
+    "rationale": "The inspected frozen source and executed controls support limited instrument readiness for the declared static vacuum electrostatic diagnostic. Approval covers mean source-surface potential, conditional charge requirements, and sensitivity within the implemented geometries. It permits diagnostic evidence collection only; it does not approve hypothesis evidence, experimental reproduction, or dynamic acceleration capability.",
+    "findings": [
+      "Solver development is permitted subject to reference preservation and source-bound review; registration is null. The submitted source and two input hashes match the recorded main execution, and the validation uses the same solver source. Instrument-family identity is satisfied. These establish provenance and identity, not correctness.",
+      "The implementation represents a prescribed spherical source of radius 105 um between two grounded, zero-thickness annular sheets, with reference gap 2.5 mm, aperture radius 0.5 mm, outer radius 5 mm, and cone half-angle 30 degrees. Grounding, spherical symmetry, and the 3.3 MV normalization are declared conditional assumptions, not measured experimental inputs.",
+      "Actual static solves and controls support the requested observable: the image-potential relative error is 0.00035534, and the maximum 128-to-256-panel relative charge difference for the reference and most sensitive cases is 0.0000477342. Both meet the declared 1% comparison criteria. Recorded refinement also reduces noncollocation boundary residuals.",
+      "The reference potential ratio is 0.95670739, corresponding to a 4.32926% reduction and a conditional required charge of 40.29793 nC. The largest sampled reduction is 10.95406% for source_low, with required charge 43.29600 nC. The 10% rule can guide planning within this conditional domain; it is not an experimental mechanism result or a certified error bound.",
+      "Self-panel quadrature produced recorded convergence and roundoff warnings. Mesh, analytic, and boundary checks support the limited diagnostic use despite those warnings, but do not certify the entire solution. Zero-source and reversal checks test linearity; the 6.09e-18 harmonic-mean agreement tests representation consistency, not independent physical accuracy. No evolution benchmark is required for this explicitly static scope. Dynamic conservation, plasma screening, drive voltage, return current, electrode thickness, and particle acceleration remain outside approval.",
+      "Recent activity includes repeated method-registration attempts and reuse of existing outputs; the inspected excerpt does not show a repeated polling loop. There is concrete numerical qualification progress, but no added physical-time coverage from these static calculations. receipt_progress is empty, approximately 14267 seconds remain, and no inspected throughput measurement supports a production-window forecast. Broader plasma time-window and spatial-resolution gaps remain separate from this approval. The registered PNG contents were not inspected."
+    ],
+    "next_action": "Use the existing static results in one compact source-budget assessment that distinguishes the reference correction from source-position sensitivity and identifies the experimental boundary or source constraint most useful for a subsequent discriminating comparison.",
+    "prerequisites": [],
+    "evidence_requests": []
+  },
+  "reviewed_at": 1796461623.0316076,
+  "packet_sha256": "82c1c233d6c480b014cdf882799a886cfd1126695920ab0fc4779c6510a3ec21"
+}

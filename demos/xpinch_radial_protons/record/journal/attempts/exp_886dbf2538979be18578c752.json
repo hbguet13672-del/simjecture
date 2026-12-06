@@ -1,0 +1,57 @@
+{
+  "id": "exp_886dbf2538979be18578c752",
+  "created_at": 1796464824.0722291,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "return_controls.py",
+  "inputs": {
+    "return_controls.py": "d3d4ea4f342adf85c2d9ebef77c35e2d40a684a515fdadf21ac3afcc0e87adb5",
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+    "return_direction.json": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "limits"
+  ],
+  "implementation": "1e7c4afadb8971c9e926efb118e246591130f810da945a3617ca3b0ff020fda9",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_71179d2d3d826c2ca844fa78",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_efc8b1f3e65c485c6fe54b20",
+  "measured_wall_seconds": 5.589058501005638,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "return_limits.json": {
+      "sha256": "6fd0470256cc20fe1bd39c723c192fb53fd801ff65371dde312a79a9838d0613",
+      "reported_values": {
+        "zero.event": "timeout",
+        "zero.end_ns": 0.1,
+        "zero.end_x_mm": 0.0,
+        "zero.end_z_mm": 1.2543769471069752,
+        "zero.angle_deg": 0.0,
+        "zero.energy_mev": 1.0000000000000003e-05,
+        "zero.wz_mev": 0.0,
+        "zero.work_error": 5.646886315028669e-22,
+        "zero.survives": false,
+        "constant_b.event": "timeout",
+        "constant_b.end_ns": 0.1,
+        "constant_b.end_x_mm": -2.0962862498291853e-05
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "f63c4ee2c5988f8a33f5681e15f52b10a7719a0c5fcf2731704b40a4008cf9e5"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "exp_3aea2456b564c149df5c7ccb",
+  "created_at": 1796457419.7573564,
+  "authority": "host_receipt_projection",
+  "execution": "failed",
+  "stage": "exploration",
+  "source": "xpinch_transport.py",
+  "inputs": {
+    "xpinch_transport.py": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+    "transport_source.py": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+    "transport_hooks.py": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--transport",
+    "radial",
+    "--dt-fs",
+    "2",
+    "--steps",
+    "6000",
+    "--refine",
+    "1"
+  ],
+  "implementation": "e522178be31ae3c00947ab81f2ad019e85e251a3644c2d916028a901452056e4",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_3ef75f42c31fe3f4f04eb306",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "measured_wall_seconds": 356.62342808098765,
+  "error": "mf_name=\"Bfield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:288: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:292: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:296: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"current_fp\", idir=2, level=level)",
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "9235047b17a247f5b4f0c2ee2a0c319db2a57880f5ecd731243eb062cb3e5a41",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+        "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+        "plan_ref": "xpinch_field_ledger",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.31288184999721125,
+        "stepping_seconds": 350.26773769501597,
+        "evolve_seconds": 350.5806195450132
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "transport_summary.json": {
+      "sha256": "026ff1fb196c8f4aaa31e3cf38bb33e8519ad72efb2b4f2460e1fc5b74d637ef",
+      "reported_values": {
+        "transport": "radial",
+        "refine": 1,
+        "actual_end_ps": 12.0,
+        "source_energy_j": 0.06481077254750037,
+        "final_charge_nc": -7.535030083224214,
+        "hydrogen_gain_j": 0.7438298341131333,
+        "closure_j": -0.7697730638154994,
+        "resolvable": false,
+        "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+        "initial_hydrogen_j": 0.0001066176874072436,
+        "final_hydrogen_j": 0.7439222585147268,
+        "absorbed_hydrogen_j": 1.4193285813716613e-05
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "transport_source_record.json": {
+      "sha256": "8e52fbdd9efbdbc837ff78f5f77954955a2fcf3e8cd96373a64e26742d2c581b",
+      "reported_values": {
+        "mode": "radial",
+        "source_radius_um": 105.0,
+        "selected_macro_n": 160,
+        "selected_electron_number": 4045170249780.3604,
+        "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+        "pre_electron_charge_c": -2.831267163821057e-05,
+        "external_charge_c": 0.0,
+        "electron_energy_before_j": 0.04677476879056374,
+        "electron_energy_after_j": 0.1115855413380641,
+        "external_energy_j": 0.06481077254750037,
+        "target_energy_j": 0.06481077254750037,
+        "domain_axial_current_before_a": 259655.48861259752
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "30dcc45f7cf43ea790510800af974823eb2ac1280c854d8c12eba051d21feb1f"
+}

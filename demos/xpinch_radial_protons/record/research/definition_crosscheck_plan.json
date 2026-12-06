@@ -1,0 +1,20 @@
+{
+  "id": "note_9f67e31bb0518f4aa9ba9c66",
+  "created_at": 1796459470.823642,
+  "authority": "worker_note",
+  "statement": "落实9B revise c3415863368349cfbcc8ea0b6d96100b：只读核对保存初态openPMD的物种质量/电荷、动量SI维度及宏权重、逐物种t=0能量与reduced列，并独立检查4ps exp_f96f105d9f0eed20b0f5f3ad实际覆盖。12ps脉冲前与后能量分别报告，不用2fs代替t=0。若无具体缺陷结束初始审计；原完整残差和径向failed保留，随后在原3000秒桥接分配内比较电极/有限间隙、相对极性、回流、密度及供能来源。不启动旧周期柱细化。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_39f094ed60ba585efc0646ce",
+    "exp_f96f105d9f0eed20b0f5f3ad"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 180.0,
+  "evidence_bindings": {
+    "exp_39f094ed60ba585efc0646ce": "bfa8583ee32496daf2117a69b8c196b1b94e63073285b3193704fe069d9fd754",
+    "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13"
+  }
+}

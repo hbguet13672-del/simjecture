@@ -1,0 +1,126 @@
+Exit code: 0
+{"id": "note_e8b11d92af1d770ff41f2381", "created_at": 1796461798.5207148, "authority": "worker_note", "statement": "继承9B revise 1806394a67f245e0bf898213f6c8a033；执行global_102a7ac0524fa4b78b4481b7有限间隙动态能力门控。源码xpinch_transport.py、transport_source.py、transport_hooks.py、xpinch_repaired.py及EXPERIMENT_INPUT_MAP.md为检查对象。对2.5mm间隙、60deg全锥角、0.5mm孔半径、260kA的电极储库、回流及270um中性局域重分配检查可表示性；绑定已有实际吞吐、场尺度和账本误差。门控不通过则记录缺项并综合，不执行不变周期柱或替换静电代理。上限1800秒且受原3000秒桥接剩余额度限制；保留1800秒综合审查与900秒报告。先前note的source_files字段被API拒绝，无执行或科学含义。", "kind": "next_test", "experiments": [], "sources": [], "claim": "root", "supersedes": null, "alternatives": {}, "estimated_seconds": null, "evidence_bindings": {}}
+{"id": "global_102a7ac0524fa4b78b4481b7", "created_at": 1796461715.4946396, "status": "ready", "track": "root", "instructions": "Retain all existing research structures and original goal definitions. Keep root active and proof disabled. Treat the original main proposition as a hypothesis to test, including the possibility that axial acceleration remains viable. Close interpretation of the initial-energy and finite-electrode calculations using their existing outputs; do not repeat these audits or enlarge static scans. Preserve original residuals, failed receipts, and provenance. Apply the scientific holds without discarding their diagnostic observations. The next solver evolution must address finite-gap field generation with explicit charge and energy supply. The electrostatic sphere and th
+experiments [{"id": "exp_01bb0dc382f479be95871b57", "binding": {"source": "electrode_bem.py", "args": ["control"], "inputs": {"electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09", "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79", "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"}, "capability": null, "runtime_sha256": null}, "key": "electrode-image-independent-control", "source": "electrode_bem.py", "finished_at": 1796460172.5169356, "execution": {"wall_seconds": 9.714535077975597, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796460162.4617543, "status": "succeeded", "parent_experiment": "exp_f746809d1673b2a05684a66d", "started_at": 1796460162.781783, "timeout": 14774.7561814785, "requested_timeout": 180, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": "validation", "plan": "note_d0aa6291d3b2b8dda1cd4f70", "machine": "local", "resources
+guide   The host collects recorded images and bounded array previews in ../VISUALIZATIONS.md.
+  Generic index-coordinate previews do not replace physically labeled scientific plots.
+  Keep large resident arrays on their worker; collect compact figures as declared outputs.
+- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+  Use kind='interpretation' for explanations, 'implementation' for code corrections,
+  and 'question' for unresolved issues. Correct a note with supersedes='note_ID'; history
+  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+- Before an expensive or ambiguous test, consider a next_test note with alternatives:
+  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+  kind='next_test', alternatives={'numerical diffusion':'onset changes with resolution',
+  'physical barrier':'onset converges while the pressure barrier persists'},
+  estimated_seconds=600). These are predictions to test, not established facts.
+  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+  the attempt; purpose can also be baseline/debug/comparison/validation. These optional
+  labels (including timing/parity for pilots) impose no stage order and never turn
+  debugging into a scientific falsification.
+- lab.compare(['exp_ID', ...], {'onset':['result.json','onset.time']}) extracts scalar
+  metrics from hash-verified outputs. Failed/missing/undefined results remain explicit;
+  no best scientific result is inferred from a scalar score. Record binary-data analysis
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+files initial_audit_v2_plan.json
+audit_loaded_ledger.py
+transport_axial_ledger.png
+build_transport.py
+orbit_boris_control.py
+transport_actual_resume.json
+current_transport_status.json
+transport_comparison.png
+matched_transport_direction.json
+transport_current_state.json
+matched_transport_proposed.json
+transport_checkpoint.json
+control_4ps_receipt.json
+transport_current_status.json
+initial_energy_v2_receipt.json
+transport_resume_latest.json
+transport_latest_receipts.json
+transport_decision_resume.json
+transport_baseline_ledger.png
+transport_audit_inputs
+transport_resume_status.json
+transport_radial_fields.png
+transport_baseline_work_error.png
+transport_radial_ledger.png
+audit_cycle_closed.json
+ledger_audit_inputs
+axial_launch_receipt.json
+xpinch_transport.py
+axial_current_receipt.json
+live_status_transport.json
+axial_current_receipt_v2.json
+audit_start_status.json
+transport_baseline_fields.png
+orbit_pz_audit.py
+transport_pair_audit.json
+matched_transport_selected.json
+after_audit_tool_error_status.json
+transport_handoff_status.json
+sampling_audit.json
+transport_radial_work_error.png
+transport_baseline_audit.json
+initial_audit_proposed.json
+transport_axial_fields.png
+audit_transport_batch.py
+transport_axial_audit.json
+transport_launch_status.json
+transport_resumed_evidence.json
+current_axial_receipt.json
+electrode_summary.json
+transport_radial_audit.json
+audit_particle_sampling.py
+transport_review_continuation_status.json
+initial_audit_direction.json
+initial_audit_selected.json
+spatial_receipt_snapshot.json
+audit_transport.py
+loaded_ledger_audit.json
+audit_batch_receipt.json
+initial_definition_crosscheck_receipt.json
+audit_initial_energy_v2.py
+audit_initial_energy.py
+resume_after_initial_audit.json
+finite_gap_orbits.py
+electrode_control_receipt.json
+transport_axial_work_error.png
+transport_hooks.py
+transport_latest_status.json
+transport_revision_checkpoint.json
+audit_axial_events.py
+initial_energy_receipt.json
+field_source_summary.json
+axial_summary.json
+audit_transport_cases.py
+transport_advice_trace.json
+transport_source.py
+
+Full console and rotated archives: tool_logs/bfd3c183abc243cfaceaf235b52891dc/

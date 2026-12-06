@@ -1,4 +1,4 @@
-"""Export a completed v0.7 investigation without bulk states or provider streams.
+"""Export a completed investigation without bulk states or provider streams.
 
 The original receipt bytes remain authoritative. An omission ledger records every
 excluded declared artifact; this export is not a substitute for full solver data.
@@ -124,6 +124,10 @@ def export(source, target, *, version, commit):
         "budget_decisions",
         "notebook",
         "guided_commissioning_input",
+        "journal",
+        "scientific_taste",
+        "operator_steering",
+        "global-goal-review",
     ]:
         for path in sorted((source / group).rglob("*")):
             copy(
@@ -137,6 +141,8 @@ def export(source, target, *, version, commit):
                     )
                 ),
             )
+    # The scientific exploration journal is preserved with the study.
+    copy(Path("scientific_harness/active.sqlite"), unrestricted=True)
     for path in sorted((source / "research").rglob("*")):
         if not any(p in {".git", "__pycache__"} for p in path.parts):
             copy(path.relative_to(source))

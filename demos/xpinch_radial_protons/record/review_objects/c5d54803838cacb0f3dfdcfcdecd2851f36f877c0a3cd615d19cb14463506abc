@@ -1,0 +1,318 @@
+Exit code: 0
+5:or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+7:for independent review. A simple arithmetic claim needs proportionate evidence.
+13:call lab.review with its experiment ID and your argument, then end the turn.
+14:The host handles reviewer transport and verdict schemas; do not implement them yourself.
+17:and chronological relationships. Bounded checkpoint summaries are unreviewed memory.
+22:A skill is documentation, not proof of installation or scientific qualification. Use the installed capability's actual name and build; examples may describe a different build. For an interactive demonstration, keep preparation proportionate, run a bounded exploratory case, and report limitations. Independent evidence requirements apply when claiming validated research results.
+35:- flash-mhd: General guidance for commissioning, running, and assessing user-installed FLASH MHD and extended-MHD simulations
+51:- scientific-markdown: Write human-facing scientific claims, evidence contracts, laboratory notes, and conclusions as restrained Markdown with readable equations and code identifiers
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+74:assumptions require a declared variant and, when outside the root claim, a prospectively
+77:Instrument-readiness approval covers only its reviewed scope, not the entire solver. A
+85:Declare physical-model variants and their scope; do not silently change the scientific claim.
+101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+115:  or independent review. A cache failure does not change completed computation.
+125:  needs a matching method review. Fetch relevant code/configuration dependencies for
+136:  limitations=['scientific limitation text']). End the turn for independent review.
+154:  method approval. These are exploration, never claim evidence. Link the source experiment
+155:  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+156:  run fresh evidence; never relabel old exploratory output or bypass review.
+184:  review_documents=['result.json']. Reviewers see compact documents and raw file hashes,
+186:  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+189:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+192:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+194:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+206:- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+213:  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+218:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+221:  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+223:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+224:  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+228:  End this turn after submitting a review so the host can process it. Use
+229:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+230:  A requested review is not approval. You cannot approve or finalize your own study.
+231:- For a scientific report, including an inconclusive assessment of exploratory or failed
+232:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+234:  This uses a separate independent report reviewer and never approves a claim or promotes
+237:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+238:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+239:  retrospective commitment merely to assess existing results. A scoped report assessment
+243:  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+247:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+248:  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+267:  is available, not that the original problem or scientific claim is solved.
+270:  overwriting your files. Imported code/results remain unreviewed; apply the normal
+271:  execution, method and scientific checks. Helpers never approve claims.
+279:  The host rejects empty intersections before execution; prose still needs review.
+281:  commitment='commit_ID'. Review those fresh experiments with claim='commit_ID'.
+289:consistent with them and cite experiment IDs for numerical claims. Native temporary runs
+291:No instrument-claim hierarchy or prospective contract approval is required for ordinary
+313:and lab.explore('select', {'direction': ID, 'reason': WHY, 'claim_id': 'root'}).
+315:For an independently testable new claim under a proposed direction, first freeze the
+317:then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+318:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+333:Use the existing Director assessment for that decision; add no separate approval cycle.
+336:revisit it. Request independent report assessment on the delivered tree.
+343:further work. Submit it to independent report assessment. Preserve unresolved and failed
+344:outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+348:claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+365:Budget the minimal complete comparison, including necessary controls, analysis and review;
+367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+381:or include goal_progress in the existing settle reflection. Engineering work earns zero.
+382:The host displays provisional and independently reviewed scores separately; a score never
+400:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+402:freezes actual sources/results, and queues retrospective method review AFTER completion.
+403:While awaiting that review, measurements are provisional; rejection withdraws eligibility,
+404:approval permits ordinary independent scientific claim review. Do not run a repeat solely
+419:test of the original quantity. A useful conditional result need not settle the root.
+431:claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+microscope image recording proton tracks at the location marked
+by the green rectangle in part (b).
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-3
+
+pinhole camera and the ion slit-step wedge spectrometer
+[33]. These observations provide the key insights into the
+parameters of the ion source, which are essential for
+understanding the ion acceleration mechanism.
+Discussion—Ion acceleration in current-carrying plasma
+configurations has been studied since the 1950s [7,34],b u t
+the underlying mechanism remains unexplained [15].O u r
+hybrid X-pinch experiments reproduce several earlier
+observations while also providing new insight into the
+acceleration process.
+A key result from both MAIZE and XP is the proton
+acceleration to 3 MeV . This energy corresponds to an
+acceleration voltage ∼20 times higher than the MAIZE
+output voltage. The voltage multiplication may arise from
+rapid disruption of the conduction current, likely on a
+subnanosecond timescale [16]. Supporting this, a fast B-dot
+probe on MAIZE detects a sharp dI=dt dip during the hard
+x-ray pulse, with the fast Fourier transform showing a
+frequency spectrum extending to 1.5 GHz. Importantly, the
+current dip is only a response to rapid changes within the X
+pinch itself. This raises a critical question: what generates
+the impedance Z causing the current drop and driving the
+voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+discussion in [16]). From this perspective, it is worth
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+"""Conditional planar relativistic orbits; E=0, static cylindrical current.
+Reviews bfbe6f665d9e459fac513fc3ce07a380, 8dfcbaa76bb7491e98db8a1a7aacfa50 revised.
+x,z in mm, t in ns, u=p/p0. Az continuous, Az(0)=0.
+No self-consistent generation, collisions, conical electrodes or return-current model.
+"""
+import json, time, math, itertools, argparse
+from pathlib import Path
+import numpy as np
+from scipy.integrate import solve_ivp
+C=299792458.; Q=1.602176634e-19; M=1.67262192595e-27; MU=1.25663706212e-6
+
+def parameters(I,a,K,L,r,zf,sign):
+ return dict(I_kA=float(I),a_um=float(a),K_MeV=float(K),L_mm=float(L),r_over_a=float(r),z_fraction=float(zf),sign=int(sign))
+
+def integrate(p,rtol=2e-11):
+ I=p['I_kA']*1e3*p['sign']; a=p['a_um']*1e-6; K=p['K_MeV']*1e6*Q
+ g0=1+K/(M*C*C); p0=M*C*math.sqrt((g0-1)*(g0+1)); alpha=p0/(M*C)
+ vcoef=p0/M*1e-6 # mm/ns per u/gamma
+ bcoef=MU*I/(2*math.pi)
+ def az(x):
+  r=np.abs(np.asarray(x))*1e-3
+  return -bcoef*np.where(r<=a,r*r/(2*a*a),.5+np.log(np.maximum(r,a)/a))
+ def rhs(t,y):
+  x,z,ux,uz=y; xm=x*1e-3
+  by=bcoef*xm/max(xm*xm,a*a)
+  g=math.sqrt(1+alpha*alpha*(ux*ux+uz*uz)); om=Q*by/(g*M)*1e-9
+  return [vcoef*ux/g,vcoef*uz/g,-om*uz,om*ux]
+ def lower(t,y):return y[1]
+ def upper(t,y):return p['L_mm']-y[1]
+ def outer(t,y):return 5-abs(y[0])
+ def turn(t,y):return y[3]
+ for f in [lower,upper,outer]: f.terminal=True; f.direction=-1
+ turn.terminal=False; turn.direction=0
+ y0=[p['a_um']*1e-3*p['r_over_a'],p['L_mm']*p['z_fraction'],0,1]
+ sol=solve_ivp(rhs,(0,1.),y0,method='DOP853',rtol=rtol,atol=[1e-12,1e-12,1e-13,1e-13],max_step=.002,events=[lower,upper,outer,turn],dense_output=True)
+ # Dense samples improve maxima near axis-crossing and turning points; pz zero events exact.
+ ts=np.unique(np.r_[sol.t, (sol.t[:-1]+sol.t[1:])/2,sol.t_events[3]])
+ ys=sol.sol(ts); u2=ys[2]**2+ys[3]**2
+ # Stable kinetic energy: (gamma-1)=alpha^2 |u|^2/(gamma+1).
+ gs=np.sqrt(1+alpha**2*u2); krat=alpha**2*u2/((gs+1)*(g0-1))
+ canon=ys[3]+Q*az(ys[0])/p0; canon0=1+Q*az(y0[0])/p0
+ angles=np.degrees(np.arctan2(np.abs(ys[2]),ys[3])); end=ys[:,-1]
+ ev='timeout'
+ for j,label in enumerate(['lower_electrode','upper_electrode','radial_boundary']):
+  if len(sol.t_events[j]):ev=label
+ firstturn=float(sol.t_events[3][0]) if len(sol.t_events[3]) else None
+ firstz=float(sol.sol(firstturn)[1]) if firstturn is not None else None
+ row=dict(p,success=bool(sol.success),event=ev,end_ns=float(ts[-1]),end_x_mm=float(end[0]),end_z_mm=float(end[1]),exit_angle_deg=float(angles[-1]),max_angle_deg=float(np.max(angles)),energy_error=float(np.max(np.abs(krat-1))),canonical_error=float(np.max(np.abs(canon-canon0))),first_turn_ns=firstturn,first_turn_z_mm=firstz,nfev=int(sol.nfev))
+ return row,(ts,ys)
+
+def main():
+ ap=argparse.ArgumentParser();ap.add_argument('--reference-only',action='store_true');args=ap.parse_args()
+ start=time.monotonic(); rows=[]; traces={}
+ # Upstream z=1um and mid-gap starts; centered axis r=0 is exactly straight.
+ combos=itertools.product([210,260,300,330],[15,30,75,150],[.5,1,3,3.3],[1.5,2.5,3.3],[0,.1,.5,1,2,5],[-1,1],[0,.5])
+ if args.reference_only:combos=itertools.product([300],[30],[3],[2.5],[0,.1,.5,1,2,5],[-1,1],[0,.5])
+ ref=[]
+ for n,(I,a,K,L,r,s,z) in enumerate(combos):
+  p=parameters(I,a,K,L,r,1e-3/L if z==0 else z,s); row,tr=integrate(p);row['case_id']=n; rows.append(row)
+  isref=(I==300 and a==30 and K==3 and L==2.5 and z==0)
+  if isref:ref.append(row);traces[f'ref_{n}_t_ns']=tr[0];traces[f'ref_{n}_xz_u']=tr[1]
+  if n%200==0:Path('orbit_progress.json').write_text(json.dumps({'completed_cases':n+1,'wall_seconds':time.monotonic()-start}))
+ # Select reproducible controls before exporting: full reference set + extrema and first radial escapes.
+ selected={r['case_id']:r for r in ref}
+ for r in sorted(rows,key=lambda r:r['max_angle_deg'],reverse=True)[:8]:selected[r['case_id']]=r
+ escapes=[r for r in rows if r['event']=='radial_boundary' and 60<=r['exit_angle_deg']<=120]
+ for r in escapes[:12]:selected[r['case_id']]=r
+ # Refine integration tolerance independently within same run for selected extrema, but not a separate control receipt.
+ refinements=[]
+ for r in list(selected.values()):
+  fine,tr=integrate(r,rtol=2e-13);refinements.append({'case_id':r['case_id'],'angle_diff_deg':abs(fine['max_angle_deg']-r['max_angle_deg']),'event_same':fine['event']==r['event'],'event_position_diff_um':1000*math.hypot(fine['end_x_mm']-r['end_x_mm'],fine['end_z_mm']-r['end_z_mm'])})
+  traces[f'control_{r["case_id"]}_t_ns']=tr[0];traces[f'control_{r["case_id"]}_xz_u']=tr[1]
+ # Zero field independent analytic straight line benchmark in same ODE implementation.
+ zero,ztr=integrate(parameters(0,30,3,2.5,1,1e-3/2.5,1))
+ gamma=1+3e6*Q/(M*C*C);v=C*math.sqrt(1-1/gamma**2)*1e-6
+ zerr=abs(zero['end_ns']-(2.5-.001)/v)
+ result={'completed':all(r['success'] for r in rows),'cases':len(rows),'reference_max_angle_deg':max(r['max_angle_deg'] for r in ref),'energy_error':max(r['energy_error'] for r in rows),'canonical_error':max(r['canonical_error'] for r in rows),'radial_escape_count':len(escapes),'radial_boundary_count':sum(r['event']=='radial_boundary' for r in rows),'timeouts':sum(r['event']=='timeout' for r in rows),'reference':ref,'escape_examples':escapes[:12],'controls':list(selected.values()),'rtol_refinements':refinements,'zero_field_time_error_ns':zerr,'wall_seconds':time.monotonic()-start,'assumptions':{'E':'0','current':'static uniform cylinder inside a; 1/r exterior; no return current','electrodes':'absorbing z=0,L infinite planes; no conical holes','radial_escape_mm':5,'initial_energy':'preassigned; not field-generated','time_limit_ns':1,'z_starts':'1um and L/2','injection':'p_z positive, p_x=0; r0/a=0,.1,.5,1,2,5','polarity':'positive I focuses initial +z proton; negative I defocuses','scope':'conditional test of preaccelerated particle bending only'},'review_refs':['bfbe6f665d9e459fac513fc3ce07a380','8dfcbaa76bb7491e98db8a1a7aacfa50']}
+ Path('orbit_table.json').write_text(json.dumps(rows,indent=2,allow_nan=False))
+ Path('orbit_result.json').write_text(json.dumps(result,indent=2,allow_nan=False))
+ np.savez_compressed('orbit_traces.npz',**traces)
+ print(json.dumps({k:v for k,v in result.items() if k not in ['reference','controls','rtol_refinements','escape_examples']},ensure_ascii=False))
+if __name__=='__main__':main()
+"""Independent drift/rotate/drift relativistic Boris control of finite-gap scan.
+Static magnetic field only. First boundary event refined by partial-step bisection.
+Input scan_result.json and scan_table.json are frozen original evidence outputs.
+"""
+import json, math, time
+from pathlib import Path
+from finite_gap_orbits import integrate
+C=299792458.; Q=1.602176634e-19; M=1.67262192595e-27; MU=1.25663706212e-6
+
+def boris(p,dt,uniform=None):
+ a=p['a_um']*.001; b=MU*p['I_kA']*1e3*p['sign']/(2*math.pi)
+ g=1+p['K_MeV']*1e6*Q/(M*C*C); p0=M*C*math.sqrt((g-1)*(g+1)); v=p0/(g*M)*1e-6
+ x=a*p['r_over_a']; z=p['L_mm']*p['z_fraction']; ux=0.;uz=1.;t=0.;maxang=0.;ce=0.;ee=0.
+ def az(x):
+  r=abs(x)
+  return -b*(r*r/(2*a*a) if r<=a else .5+math.log(r/a))
+ canon0=uz+Q*az(x)/p0
+ def step(x,z,ux,uz,h):
+  xm=x+.5*h*v*ux;zm=z+.5*h*v*uz
+  by=uniform if uniform is not None else b*(xm*1e-3)/max((xm*1e-3)**2,(a*1e-3)**2)
+  tau=Q*by/(g*M)*h*1e-9*.5
+  cs=(1-tau*tau)/(1+tau*tau);sn=2*tau/(1+tau*tau)
+  unx=cs*ux-sn*uz;unz=sn*ux+cs*uz
+  return xm+.5*h*v*unx,zm+.5*h*v*unz,unx,unz
+ event='timeout';first_turn=None; prevuz=uz
+ while t<1.-1e-14:
+  h=min(dt,1.-t); old=(x,z,ux,uz); new=step(*old,h)
+  def label(s):
+   if s[1]<=0:return 'lower_electrode'
+   if s[1]>=p['L_mm']:return 'upper_electrode'
+   if abs(s[0])>=5:return 'radial_boundary'
+   return None
+  ev=label(new)
+  if ev:
+   lo=0.;hi=h
+   for _ in range(42):
+    mid=(lo+hi)*.5
+    if label(step(*old,mid)):hi=mid
+    else:lo=mid
+   h=hi;new=step(*old,h);event=label(new) or ev
+  x,z,ux,uz=new;t+=h
+  ang=math.degrees(math.atan2(abs(ux),uz));maxang=max(maxang,ang)
+  if first_turn is None and prevuz*uz<0:
+   # Bisection of momentum zero within the already accepted step.
+   lo=0.;hi=h
+   for _ in range(35):
+    mid=(lo+hi)/2
+    if step(*old,mid)[3]*prevuz>0:lo=mid
+    else:hi=mid
+   st=step(*old,(lo+hi)/2);first_turn={'t_ns':t-h+(lo+hi)/2,'z_mm':st[1]}
+   maxang=max(maxang,90.)
+  prevuz=uz
+  ee=max(ee,abs(ux*ux+uz*uz-1))
+  if uniform is None:ce=max(ce,abs(uz+Q*az(x)/p0-canon0))
+  if ev:break
+ return dict(event=event,end_ns=t,end_x_mm=x,end_z_mm=z,exit_angle_deg=ang,max_angle_deg=maxang,canonical_error=ce,momentum_norm_error=ee,first_turn=first_turn)
+
+def main():
+ start=time.monotonic();s=json.loads(Path('scan_result.json').read_text());rows=json.loads(Path('scan_table.json').read_text())
+ selected={r['case_id']:r for r in s['controls']}
+ for r in sorted(rows,key=lambda r:r['canonical_error'],reverse=True)[:4]:selected[r['case_id']]=r
+ out=[]
+ for cid,p in selected.items():
+  ref,_=integrate(p,rtol=2e-14)
+  runs=[boris(p,h) for h in [5e-5,2.5e-5,1.25e-5]]
+  out.append({'case_id':cid,'parameters':p,'refined_dop853':ref,'boris':runs,'event_matches':all(r['event']==ref['event'] for r in runs),'fine_angle_difference_deg':abs(runs[-1]['exit_angle_deg']-ref['exit_angle_deg']),'half_angle_difference_deg':abs(runs[-1]['exit_angle_deg']-runs[-2]['exit_angle_deg']),'fine_position_difference_um':1000*math.hypot(runs[-1]['end_x_mm']-ref['end_x_mm'],runs[-1]['end_z_mm']-ref['end_z_mm'])})
+  Path('boris_progress.json').write_text(json.dumps({'completed_cases':len(out),'total_cases':len(selected),'wall_seconds':time.monotonic()-start}))
+ # Analytic tests use boundaries far beyond the 1ns window, a zero field and a constant 1T field.
+ p=dict(I_kA=0.,a_um=30.,K_MeV=3.,L_mm=1000.,r_over_a=0.,z_fraction=.5,sign=1)
+ zero=boris(p,1e-4); uni=boris(p,1e-4,uniform=1.)
+ g=1+3e6*Q/(M*C*C);v=C*math.sqrt(1-1/g**2)*1e-6; om=Q/(g*M)*1e-9
+ # Uniform case crosses radial boundary if long enough; compare at actual end time.
+ t=uni['end_ns'];xe=v/om*(math.cos(om*t)-1);ze=500+v/om*math.sin(om*t)
+ result={'completed':True,'cases':len(out),'event_all_match':all(r['event_matches'] for r in out),'max_fine_angle_difference_deg':max(r['fine_angle_difference_deg'] for r in out),'max_half_angle_difference_deg':max(r['half_angle_difference_deg'] for r in out),'max_fine_position_difference_um':max(r['fine_position_difference_um'] for r in out),'max_boris_fine_canonical_error':max(r['boris'][-1]['canonical_error'] for r in out),'max_boris_norm_error':max(r['boris'][-1]['momentum_norm_error'] for r in out),'max_refined_canonical_error':max(r['refined_dop853']['canonical_error'] for r in out),'zero_position_error_um':1000*math.hypot(zero['end_x_mm'],zero['end_z_mm']-(500+v*zero['end_ns'])),'uniform_position_error_um':1000*math.hypot(uni['end_x_mm']-xe,uni['end_z_mm']-ze),'controls':out,'wall_seconds':time.monotonic()-start,'limitations':['Static E=0 prescribed field; does not generate proton energy.','Original full-scan tolerance failure remains retained; selected refinements do not certify every unrefined case.','Infinite absorbing planes; no return current or realistic electrodes.']}
+ Path('boris_result.json').write_text(json.dumps(result,indent=2,allow_nan=False))
+ print(json.dumps({k:v for k,v in result.items() if k!='controls'}))
+if __name__=='__main__':main()
+
+Full console and rotated archives: tool_logs/58f44b1454e24e9abbecbd961c767134/

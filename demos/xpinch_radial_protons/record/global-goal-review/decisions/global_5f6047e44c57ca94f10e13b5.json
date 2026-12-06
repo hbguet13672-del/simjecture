@@ -1,0 +1,207 @@
+{
+  "scientific_correctness": {
+    "status": "error_found",
+    "findings": [
+      "The kinetic-partition annotation is algebraically incorrect: with u=p/(mc), the implemented Ki=mc^2 ui^2/(gamma+1) equals gamma*pi*vi/(gamma+1), not pi*vi/(gamma+1). The computed partitions use the correct expression and sum to K; they are a coordinate partition convention, not component electric work. This annotation error does not invalidate the recorded axial-work witness [root:exp_68a393d4294903ed87111701].",
+      "The synthesis incorrectly says all same-B, zero-Ez controls remain inside the domain for 1 ns. Case229 reaches lower_aperture at approximately 0.186396642 ns in both integrators; cases1 and5 time out at 1 ns. All retain approximately 10 eV and zero electric work, so the magnetic-no-energy-gain conclusion survives [root:file:RESULTS.md; root:exp_66c29cf430cff670f88fbd70].",
+      "The recovered-data audit's discriminating_constraint=true overstates its actual findings. The executed successor explicitly supersedes it with false because neither a calibrated measurement-to-local-field relation nor a supported detector mapping was established. The shared-formula control resolves representation differences at I12/I16; it supplies no experimental timing accuracy or mechanism discrimination [root:exp_14db772b885bb52da18d2316; root:exp_d7c71b5f41d373c7d6c308eb; root:exp_990cdf121174b3599543b59e].",
+      "The report labels radial current disruption plus insufficiency of axial acceleration as the original main question. The original goal asks the campaign to discriminate explanations and establish a supported revised hypothesis; it does not predetermine that winner. The stored main proposition can remain a candidate under test. Complementary support/refutation scores do not establish physical refutation from missing support and must not determine the original-goal judgment [root:file:RESULTS.md; root:review_d04c77dd7df797146564429d].",
+      "The 3.3 MV case1 result is numerically supported within its prescribed-field model: K=3.298747205 MeV, Wz=3.298737205 MeV, Wr=0, angle=76.946778 degrees and first radial exit at approximately 0.234746490 ns. Independent Boris and reduced-step DOP853 agree sufficiently for this classification. No Lorentz-force sign or unit error was identified in the inspected equations. Integrator agreement is not an independent physical repeat [root:exp_cc656b4c0e491fa4ac6f77f9; root:exp_66c29cf430cff670f88fbd70; root:exp_68a393d4294903ed87111701].",
+      "That witness prescribes the required voltage and reverse relative polarity. Its conical surfaces terminate trajectories but do not impose conducting-cone electric boundary conditions; the finite magnetic envelope does not establish plasma equilibrium, circuit supply or its formation. The 5 mm exit and 60\u2013120 degree classification have no supported mapping to the measured detector response. Passing this proxy cannot establish experimental reproduction or falsify an experimentally scoped rival [root:exp_cc656b4c0e491fa4ac6f77f9; root:exp_68a393d4294903ed87111701; root:file:klir2026.txt].",
+      "The 3.15 MeV value is the paper's inferred incident energy requirement for the specified shot3366 Al/HD-V2 stack, not a measured local voltage or residual CR-39 kinetic energy. The original 3 MV witnesses fall short by at least approximately 0.150371855 MeV under their declared Gaussian continuation. This excludes those configurations from meeting that nominal energy requirement under that supply model, not axial acceleration generally. Experimental threshold uncertainty is unquantified, and the same film losses must not be subtracted twice [root:exp_43236f6950de680a79ff200b; root:exp_e7863ee44ee3742822ca3fd2; root:file:klir2026.txt].",
+      "PIC attribution remains blocked: the radial-minus-axial hydrogen response is -0.002699275706 J, whereas the paired sum of absolute complete residuals is 1.498115088 J, above the frozen 0.000539855141 J threshold. Initial-energy reconciliation and native-field quadrature agreement do not repair this discrepancy. Equal injected energy also changes momentum and directed current, so the intervention does not isolate Coulomb and beam causes [root:exp_a4feb1b42ba4813520a733b3; root:exp_39f094ed60ba585efc0646ce; root:exp_8ba5065bcd75e21c1de97901; root:exp_9f5a7ac8fae76e85ed5b241e].",
+      "The inspected PIC drivers lack the experimental conductor/reservoir/return implementation and detected-particle work histories; relevant field accuracy is unqualified. Early coarse/fine work comparisons also change the sampled population substantially. Execution success and short-time mean-energy agreement cannot establish energetic-tail or mechanism convergence. These deficiencies constrain the submitted implementations, not the physical mechanisms or all possible solvers [root:exp_0c73c24d856879ea8ff5d853; root:exp_8c4a81eb3395e3f551f23a2a; root:exp_9f5a7ac8fae76e85ed5b241e].",
+      "The source budgets and electrode corrections remain conditional requirements. Q=4*pi*epsilon0*R*V and U=3*Q*V/5 are consistent for the declared uniform vacuum sphere, but V is inferred from the desired energy. Budget overlap establishes neither field generation nor rival falsification; inward bare-negative-beam electrostatics does not exclude collective beam acceleration [root:exp_f04b591f112ec50b67de697d; root:exp_4b0723f0f2840a88f6f94514; root:exp_bd19610b4d3ca14083c9c3e9; root:exp_9ebf568561c8dfee8d11e8ed].",
+      "Recovered metadata distinguish the approximately 2.70328 mm image-derived shot3366 gap from the 2.5 mm model reference, charging voltage from accelerating path work, and acquisition sampling from physical timing uncertainty. Shot-label and delay-applicability conflicts remain. Inspection of selected content does not establish that all 211 archived files lack useful constraints [root:exp_d7c71b5f41d373c7d6c308eb; root:exp_990cdf121174b3599543b59e]."
+    ],
+    "affected_evidence": [
+      "root:exp_14db772b885bb52da18d2316",
+      "root:exp_68a393d4294903ed87111701",
+      "root:review_d04c77dd7df797146564429d",
+      "root:exp_4890ee4e3de87d759af9fff7",
+      "root:exp_d33feb8440ac42eb81845feb",
+      "root:exp_3ef75f42c31fe3f4f04eb306",
+      "root:exp_3aea2456b564c149df5c7ccb",
+      "root:exp_089311f8237a6f601f390a9a",
+      "root:exp_9aab036146396183101be452",
+      "root:exp_6bf2b2365bfe84693a621600",
+      "root:exp_a40b97ab6a53c08708096aa8",
+      "root:exp_4b20c8c23d01dff6fc3afbc7",
+      "root:exp_f402cacde1e9e0b97439e4c2",
+      "root:exp_9ffac3ed223fd178b6dbf36d",
+      "root:exp_8bdcc42b38e0eec400df36b5",
+      "root:exp_3dbd0cf66e1151152a43014c",
+      "root:exp_eb13a686e6136938ba7fd760",
+      "root:exp_8c4a81eb3395e3f551f23a2a",
+      "root:exp_fa2a97257012090ddaf3cad5",
+      "root:exp_f96f105d9f0eed20b0f5f3ad",
+      "root:exp_ffb1942f18a80230a14c836f"
+    ]
+  },
+  "goal_assessment": [
+    {
+      "goal": "Reproduce the experimentally constrained radial energetic proton emission through self-consistent plasma simulation.",
+      "status": "insufficient",
+      "finding": "No inspected result combines experimentally defensible field generation, qualified plasma feedback and a detector comparison of the original energy, emission-direction and virtual-source observables. The new 3.3 MV trajectory supplies a conditional kinematic example. The failed PIC qualification supplies missing support, not a physical refutation.",
+      "evidence_refs": [
+        "root:exp_9f5a7ac8fae76e85ed5b241e",
+        "root:exp_a4feb1b42ba4813520a733b3",
+        "root:exp_cc656b4c0e491fa4ac6f77f9",
+        "root:exp_d7c71b5f41d373c7d6c308eb",
+        "root:file:klir2026.txt"
+      ],
+      "gaps": [
+        "Experimentally defensible plasma, finite-boundary and supply inputs or a physically justified reduction.",
+        "Qualified self-generated energetic escape and its particle work histories.",
+        "A supported mapping to the measured energy response, radial diagnostics and virtual-source space-time observables."
+      ]
+    },
+    {
+      "goal": "Distinguish direct radial electric acceleration from axial acceleration followed by magnetic deflection.",
+      "status": "insufficient",
+      "finding": "The prescribed-field results support the bounded conclusion that a near-radial energetic endpoint does not uniquely identify electric-work direction. The 3.3 MV case passes the nominal energy proxy with axial work alone, while the selected same-direction cases leave through the aperture. Neither outcome identifies the experimentally detected population's work source or excludes the traditional explanation across its experimental domain.",
+      "evidence_refs": [
+        "root:exp_35f0f72c478f6347343b4c04",
+        "root:exp_d01b413d3cf6bc0069e4f12d",
+        "root:exp_f4f5ee67554740b0487d6171",
+        "root:exp_cc656b4c0e491fa4ac6f77f9",
+        "root:exp_66c29cf430cff670f88fbd70"
+      ],
+      "gaps": [
+        "Accessibility of the required local polarity, path work, duration and return geometry.",
+        "Resolved electric-work and magnetic-deflection histories for a detector-compatible energetic population."
+      ]
+    },
+    {
+      "goal": "Explore and falsify competing physical mechanisms involving current disruption, electron beams and Coulomb explosion.",
+      "status": "insufficient",
+      "finding": "Conditional source budgets overlap, and the dynamic interventions lack sufficient attribution accuracy and causal isolation. No experimentally scoped competing mechanism has been falsified. The 3 MV energy shortfall restricts specified transport configurations under their stated supply assumptions; it is not a rejection of an entire physical mechanism.",
+      "evidence_refs": [
+        "root:exp_bd19610b4d3ca14083c9c3e9",
+        "root:exp_a4feb1b42ba4813520a733b3",
+        "root:exp_43236f6950de680a79ff200b",
+        "root:exp_e7863ee44ee3742822ca3fd2"
+      ],
+      "gaps": [
+        "A physical source intervention with distinguishable competing predictions.",
+        "Charge, current, momentum and energy accounting accurate enough to interpret the consequential response."
+      ]
+    },
+    {
+      "goal": "Establish a revised explanatory physical hypothesis with applicability conditions and independently testable predictions.",
+      "status": "insufficient",
+      "finding": "The campaign identifies conditional transport possibilities and consequential missing constraints, but has not established an explanation of the experimental counterexample. Raising prescribed voltage to the observed energy scale is not an independent prediction. Numerical controls and repeated analyses of shared trajectories are not independent physical tests.",
+      "evidence_refs": [
+        "root:exp_cc656b4c0e491fa4ac6f77f9",
+        "root:exp_66c29cf430cff670f88fbd70",
+        "root:exp_990cdf121174b3599543b59e",
+        "root:file:RESULTS.md"
+      ],
+      "gaps": [
+        "An experimentally supported candidate that survives a consequential rival challenge.",
+        "A prediction fixed before testing an unused physical condition without retuning."
+      ]
+    }
+  ],
+  "decision": "targeted_check",
+  "rationale": "Material errors require a bounded corrective experiment using preserved sources and outputs, followed by independent assessment. Retain the current research structures, original criteria and observables. Only root exists; proof is disabled, and all 60 recorded experiments are terminal. A complete replacement would need new physical supply and boundary implementation, consequential accuracy qualification and detector mapping; no inspected replacement demonstrates an affordable complete cycle within the unchanged resources. Further prescribed-field scans would not close those gaps. The strongest attainable next step is to correct and independently assess the actual evidential meaning of the existing calculations, including the equation annotation, zero-Ez events and withdrawn discriminatory-constraint assertion. This can change which bounded findings receive credit while preserving the judgment that all four original goals remain insufficient. It does not authorize a simulation restart or establish universal replacement infeasibility.",
+  "resource_decisions": [],
+  "stop_experiments": [],
+  "replacement_plan": [
+    {
+      "track": "root",
+      "action": "execute",
+      "instructions": "Retain the existing main proposition as a hypothesis under test, decomposition, goal criteria, target observables and scientific holds. Preserve the original question without predetermining a radial-mechanism winner. Keep root active and proof disabled. Execute the corrective retained-output experiment below and submit its concrete correction record for independent assessment. Preserve frozen originals; place corrections and supersession links in new artifacts. Do not rerun orbit integration, plasma evolution, Gaussian-tail integration or workbook extraction. Do not treat technical corrections, numerical controls or report acceptance as experimental mechanism support. Existing PIC attribution and physical-bridge restrictions remain in force.",
+      "experiments": [
+        {
+          "question": "Which bounded scientific conclusions survive correction of the kinetic-partition equation, zero-Ez event summary and recovered-source constraint interpretation, and does any preserved result close the original field-generation or detector bridge?",
+          "intervention": "Perform one serial audit of preserved material. Compare the implemented partition in analyze_fixed_voltage.py and fixed_voltage_findings.json from root:exp_68a393d4294903ed87111701 with p=gamma*m*v and u=p/(mc); record the corrected identity Ki=mc^2*ui^2/(gamma+1)=gamma*pi*vi/(gamma+1), distinguishing the correct computed values from the incorrect annotation. Read every zero_e_checks event in voltage_controls.json from root:exp_66c29cf430cff670f88fbd70 and replace the all-timeout narrative with the actual per-case first events and conserved energies. Trace discriminating_constraint=true in root:exp_14db772b885bb52da18d2316 to its explicit supersession in root:exp_d7c71b5f41d373c7d6c308eb and root:exp_990cdf121174b3599543b59e. Produce a correction table linking each original assertion to its inspected source, correction and effect on scientific credit. Reconcile the synthesis with the original goal: keep the stored main proposition as a candidate, and separate missing evidence from refutation. Using the existing physical-gate and detector-route outputs, state whether any executed result supplies the missing bridge; do not invent absent measurements or reinterpret hashes as inspection.",
+          "observations": [
+            "The implemented and corrected algebraic partition identities, with a statement of whether stored numerical values require correction.",
+            "Per-case zero-Ez event, event time, kinetic energy and accumulated work, including case229 lower_aperture near 0.186396642 ns.",
+            "The exact scope and supersession of the recovered audit's discriminatory-constraint assertion, preserving unresolved shot, calibration and detector mappings.",
+            "A source-linked distinction between conditional transport, experimental accessibility, self-consistent reproduction and physical refutation.",
+            "A corrected original-goal synthesis and independent assessment of which bounded findings remain usable; all unresolved physical gaps remain explicit."
+          ],
+          "decision_rule": "Retain a computed partition or trajectory classification only where inspected implementation and preserved results support it; correct annotations without implying new physical validation. Credit the zero-Ez control only for the actual recorded events and absence of electric energy gain. Treat the recovered-source discriminatory assertion as unsupported and superseded unless an already preserved, inspected calibration and physical mapping explicitly establishes it. Numerical agreement, static source requirements and proxy escape cannot satisfy experimental reproduction. If the audit supplies no qualified self-generated field and detector bridge, retain all four original-goal judgments as insufficient and close this correction as a bounded result. Independent assessment must explicitly resolve the corrected scope before affected evidence regains scientific credit; no automatic release of earlier PIC holds.",
+          "resources": "Use only the host-verified unspent portion of the current synthesis and independent-assessment allocation under the existing research deadline and compute cutoff. Do not reset the closed recovered-data, 2800-second energy/transport or earlier PIC cycle allowances, extend the total budget, or consume the protected 900-second reporting reserve for new computation. This is one small retained-data audit on existing authorized local resources; no solver execution or new physical experiment is authorized. Include preparation, correction, interpretation and independent assessment in the available allowance. If that complete cycle cannot fit, preserve the corrections possible within the reporting task and retain an explicit inconclusive assessment with scientific holds. Storage remains at most 4 GiB per experiment and 40 GiB total including archives."
+        }
+      ],
+      "decomposition": null,
+      "max_parallel_experiments": 1,
+      "max_experiment_bytes": 4294967296,
+      "max_total_bytes": 42949672960
+    }
+  ],
+  "next_actions": "Apply the affected-evidence holds and preserve prior holds. Execute the specified root correction audit using preserved outputs, archive the corrected assertions separately from frozen originals, and obtain independent assessment within the unchanged remaining resources. The review hold concerns its goal-scope characterization and complementary support/refutation interpretation; it does not erase the separately inspected conditional trajectory evidence. Correct the partition annotation and case229 zero-Ez event narrative, adopt the executed false discriminatory-constraint determination, and preserve the distinction between the nominal 3 MV energy shortfall and conditional 3.3 MV survival. Keep the original question, stored hypothesis under test, criteria and observables intact. Keep root active for synthesis and proof disabled. Do not launch new orbit scans, unchanged PIC, timing comparisons based only on sampling intervals, or additional convergence tests. Finish with all four original-goal judgments insufficient unless an inspected preserved result actually supplies the missing physical bridge. Reopening physical execution requires a concrete consequential source constraint or implemented model and an affordable complete test under the unchanged budget. Do not request scientific completion on the present evidence.",
+  "id": "global_5f6047e44c57ca94f10e13b5",
+  "created_at": 1796483724.0364761,
+  "schedule_slot": 10,
+  "policy_revision": 1,
+  "packet_sha256": "b3253c9d2e7d9525693b3c153c194172cfd415918efe099528a1e8992b00a3c8",
+  "status": "applied",
+  "allocations": {
+    "root": {
+      "max_experiment_bytes": 4294967296,
+      "max_total_bytes": 42949672960
+    }
+  },
+  "steps": {
+    "root:structure": true,
+    "hold:root:exp_14db772b885bb52da18d2316": true,
+    "hold:root:exp_68a393d4294903ed87111701": true,
+    "hold:root:review_d04c77dd7df797146564429d": true,
+    "hold:root:exp_4890ee4e3de87d759af9fff7": true,
+    "hold:root:exp_d33feb8440ac42eb81845feb": true,
+    "hold:root:exp_3ef75f42c31fe3f4f04eb306": true,
+    "hold:root:exp_3aea2456b564c149df5c7ccb": true,
+    "hold:root:exp_089311f8237a6f601f390a9a": true,
+    "hold:root:exp_9aab036146396183101be452": true,
+    "hold:root:exp_6bf2b2365bfe84693a621600": true,
+    "hold:root:exp_a40b97ab6a53c08708096aa8": true,
+    "hold:root:exp_4b20c8c23d01dff6fc3afbc7": true,
+    "hold:root:exp_f402cacde1e9e0b97439e4c2": true,
+    "hold:root:exp_9ffac3ed223fd178b6dbf36d": true,
+    "hold:root:exp_8bdcc42b38e0eec400df36b5": true,
+    "hold:root:exp_3dbd0cf66e1151152a43014c": true,
+    "hold:root:exp_eb13a686e6136938ba7fd760": true,
+    "hold:root:exp_8c4a81eb3395e3f551f23a2a": true,
+    "hold:root:exp_fa2a97257012090ddaf3cad5": true,
+    "hold:root:exp_f96f105d9f0eed20b0f5f3ad": true,
+    "hold:root:exp_ffb1942f18a80230a14c836f": true
+  },
+  "authority": "Global goal strategy; not scientific approval",
+  "local_plans": {
+    "root": {
+      "id": "global_5f6047e44c57ca94f10e13b5",
+      "created_at": 1796483724.0364761,
+      "status": "applying",
+      "track": "root",
+      "instructions": "Retain the existing main proposition as a hypothesis under test, decomposition, goal criteria, target observables and scientific holds. Preserve the original question without predetermining a radial-mechanism winner. Keep root active and proof disabled. Execute the corrective retained-output experiment below and submit its concrete correction record for independent assessment. Preserve frozen originals; place corrections and supersession links in new artifacts. Do not rerun orbit integration, plasma evolution, Gaussian-tail integration or workbook extraction. Do not treat technical corrections, numerical controls or report acceptance as experimental mechanism support. Existing PIC attribution and physical-bridge restrictions remain in force.",
+      "action": "execute",
+      "experiments": [
+        {
+          "question": "Which bounded scientific conclusions survive correction of the kinetic-partition equation, zero-Ez event summary and recovered-source constraint interpretation, and does any preserved result close the original field-generation or detector bridge?",
+          "intervention": "Perform one serial audit of preserved material. Compare the implemented partition in analyze_fixed_voltage.py and fixed_voltage_findings.json from root:exp_68a393d4294903ed87111701 with p=gamma*m*v and u=p/(mc); record the corrected identity Ki=mc^2*ui^2/(gamma+1)=gamma*pi*vi/(gamma+1), distinguishing the correct computed values from the incorrect annotation. Read every zero_e_checks event in voltage_controls.json from root:exp_66c29cf430cff670f88fbd70 and replace the all-timeout narrative with the actual per-case first events and conserved energies. Trace discriminating_constraint=true in root:exp_14db772b885bb52da18d2316 to its explicit supersession in root:exp_d7c71b5f41d373c7d6c308eb and root:exp_990cdf121174b3599543b59e. Produce a correction table linking each original assertion to its inspected source, correction and effect on scientific credit. Reconcile the synthesis with the original goal: keep the stored main proposition as a candidate, and separate missing evidence from refutation. Using the existing physical-gate and detector-route outputs, state whether any executed result supplies the missing bridge; do not invent absent measurements or reinterpret hashes as inspection.",
+          "observations": [
+            "The implemented and corrected algebraic partition identities, with a statement of whether stored numerical values require correction.",
+            "Per-case zero-Ez event, event time, kinetic energy and accumulated work, including case229 lower_aperture near 0.186396642 ns.",
+            "The exact scope and supersession of the recovered audit's discriminatory-constraint assertion, preserving unresolved shot, calibration and detector mappings.",
+            "A source-linked distinction between conditional transport, experimental accessibility, self-consistent reproduction and physical refutation.",
+            "A corrected original-goal synthesis and independent assessment of which bounded findings remain usable; all unresolved physical gaps remain explicit."
+          ],
+          "decision_rule": "Retain a computed partition or trajectory classification only where inspected implementation and preserved results support it; correct annotations without implying new physical validation. Credit the zero-Ez control only for the actual recorded events and absence of electric energy gain. Treat the recovered-source discriminatory assertion as unsupported and superseded unless an already preserved, inspected calibration and physical mapping explicitly establishes it. Numerical agreement, static source requirements and proxy escape cannot satisfy experimental reproduction. If the audit supplies no qualified self-generated field and detector bridge, retain all four original-goal judgments as insufficient and close this correction as a bounded result. Independent assessment must explicitly resolve the corrected scope before affected evidence regains scientific credit; no automatic release of earlier PIC holds.",
+          "resources": "Use only the host-verified unspent portion of the current synthesis and independent-assessment allocation under the existing research deadline and compute cutoff. Do not reset the closed recovered-data, 2800-second energy/transport or earlier PIC cycle allowances, extend the total budget, or consume the protected 900-second reporting reserve for new computation. This is one small retained-data audit on existing authorized local resources; no solver execution or new physical experiment is authorized. Include preparation, correction, interpretation and independent assessment in the available allowance. If that complete cycle cannot fit, preserve the corrections possible within the reporting task and retain an explicit inconclusive assessment with scientific holds. Storage remains at most 4 GiB per experiment and 40 GiB total including archives."
+        }
+      ],
+      "max_parallel_experiments": 1,
+      "retired_plans": [],
+      "abandoned_files": [],
+      "abandoned_capabilities": [],
+      "abandoned_methods": [],
+      "acknowledged_at": null
+    }
+  },
+  "waiting_for_stops": [],
+  "applied_at": 1796483724.277254
+}

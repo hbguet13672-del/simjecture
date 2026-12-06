@@ -1,0 +1,184 @@
+{
+  "boundary": "closed",
+  "relative_residual": 7.990582151859365e-06,
+  "residual_j": 0.00016961871973464326,
+  "initial_field_j": 21.227329437464565,
+  "final_native_field_j": 21.2274990561843,
+  "final_quadrature_field_j": 21.227499041799653,
+  "quadrature_native_final_difference_j": -1.4384646362941567e-08,
+  "initial_components_j": {
+    "Ex": 0.0,
+    "Ey": 0.0,
+    "Ez": 0.0,
+    "Bx": 10.613664718732283,
+    "By": 10.613664718732283,
+    "Bz": 0.0
+  },
+  "final_components_j": {
+    "Ex": 0.0,
+    "Ey": 0.0,
+    "Ez": 18.390175762017968,
+    "Bx": 1.4186616398908443,
+    "By": 1.418661639890844,
+    "Bz": 0.0
+  },
+  "outward_poynting_j": 0.0,
+  "outward_poynting_faces_j": [
+    -9.20164706971203e-16,
+    2.49429061525001e-16,
+    0.0,
+    9.20164706971203e-16,
+    -2.49429061525001e-16,
+    0.0
+  ],
+  "actual_end_ns": 0.0040000000000002004,
+  "actual_steps": 2000,
+  "wall_seconds": 4.475483366986737,
+  "quadrature_history": [
+    {
+      "step": 1,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.0009130276834850333,
+        "Bx": 10.613208264504706,
+        "By": 10.613208264504705,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 2,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.0036502035989907367,
+        "Bx": 10.611839855130345,
+        "By": 10.611839855130345,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 10,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 0.08975109101773833,
+        "Bx": 10.5687949242047,
+        "By": 10.5687949242047,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 100,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 4.117953861121688,
+        "Bx": 8.554726527973385,
+        "By": 8.554726527973385,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 250,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 14.381999843891471,
+        "Bx": 3.42272244659418,
+        "By": 3.42272244659418,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 500,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 16.286653661459606,
+        "Bx": 2.4703981876711842,
+        "By": 2.4703981876711847,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 750,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 4.356889758248442,
+        "Bx": 8.43526440436513,
+        "By": 8.43526440436513,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1000,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 8.904387267753378,
+        "Bx": 6.161529710836649,
+        "By": 6.161529710836648,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1250,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 17.780343748269008,
+        "Bx": 1.7235639913299483,
+        "By": 1.7235639913299479,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1500,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 9.803170495645801,
+        "Bx": 5.712132033895637,
+        "By": 5.712132033895638,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 1750,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 2.201625885735169,
+        "Bx": 9.512888539821923,
+        "By": 9.512888539821923,
+        "Bz": 0.0
+      }
+    },
+    {
+      "step": 2000,
+      "components_j": {
+        "Ex": 0.0,
+        "Ey": 0.0,
+        "Ez": 18.390175762017968,
+        "Bx": 1.4186616398908443,
+        "By": 1.418661639890844,
+        "Bz": 0.0
+      }
+    }
+  ],
+  "headers": {
+    "field_energy.txt": "#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)",
+    "poynting.txt": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+  },
+  "qualification": "\u8bef\u5dee\u5b9a\u4f4d\u63a2\u7d22\uff1b\u4e0d\u4ee5\u7eaf\u573a\u6b8b\u5dee\u6263\u9664\u52a0\u8f7d\u6b8b\u5dee\uff1b\u95ed\u5408\u5468\u671f\u4ee3\u7406\u4e0d\u4ee3\u8868\u5b9e\u9a8c\u7535\u6781\u3002",
+  "advice_refs": [
+    "f532df143f894dc192bff760cee1b94d",
+    "39f6d0f877464fa89615ccac36d28c09"
+  ],
+  "checks": {
+    "completed": true,
+    "finite": true
+  }
+}

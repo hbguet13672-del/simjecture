@@ -1,0 +1,6 @@
+remaining 5728.243186473846
+cycle {'direction': 'recovered_data_audit', 'target': 'open_data_constraints', 'family': '7a4b0bb722141be532451a17364b357594f543ceda6aec34552e9bb37c41484d', 'scope': {'files_expected': 211.0, 'files_recovered': 134.0, 'solver_rerun': False}, 'completed_steps': [], 'remaining_seconds': 2400.0, 'matched_outcomes': [], 'status': 'inconclusive', 'at': 1796478989.0819876, 'action': None, 'evidence_refs': [], 'next_action': '缺量保持未知，不拟合补成实测。', 'authority': 'receipt-bound planning decision; never scientific acceptance'}
+constraint_routes.png True 132075
+recovered_data_audit.png True 208156
+constraint_cells.csv True 5100
+shared_formula_control.json True 5981

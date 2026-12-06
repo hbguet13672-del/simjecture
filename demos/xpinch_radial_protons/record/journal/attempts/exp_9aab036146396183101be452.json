@@ -1,0 +1,56 @@
+{
+  "id": "exp_9aab036146396183101be452",
+  "created_at": 1796447581.9629023,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_3d_pilot.py",
+  "inputs": {
+    "xpinch_3d_pilot.py": "ed659130e5d1edc5564066df462b66d9d5bd242902c9ce4c39bfce5b77543a63"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [],
+  "implementation": "983696ac66380d36ae991d1305dfb7decdfc44f0f45f89d850e541bb250924d5",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_4fd46429047ad483cf77f37a",
+  "implementation_changed": true,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_2b16b9f62835e3e59abbf73c",
+  "measured_wall_seconds": 6.191151238977909,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "pilot_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "pilot_result.json": {
+      "sha256": "00af7b4ebccc9cbce2f998d77624da6d4f4131b21267ebd9dd4ec5293e0256e0",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "8b761606496a490f90c11cd559bdbfa0",
+        "plan_ref": "note_2b16b9f62835e3e59abbf73c",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.1516188620007597,
+        "stepping_seconds": 1.7773605349939317,
+        "evolve_seconds": 1.9289793969946913,
+        "actual_steps": 100
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "d416ef0cb2afa09bda3d63da060bd5480de782855d8da0ac0b3f85bf5c83e8a3"
+}

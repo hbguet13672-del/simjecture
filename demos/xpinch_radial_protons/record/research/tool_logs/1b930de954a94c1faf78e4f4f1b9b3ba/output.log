@@ -1,0 +1,93 @@
+{
+  "source_experiment": "exp_35f0f72c478f6347343b4c04",
+  "parent_analysis": "exp_0deb5e55e360859f26dae706",
+  "source_identity_pass": true,
+  "all_saved_checked": 10,
+  "selected_table_ids": [
+    1,
+    2,
+    9,
+    10,
+    17,
+    25,
+    33,
+    41,
+    49,
+    161,
+    162,
+    169,
+    170,
+    177,
+    178,
+    185,
+    193,
+    194,
+    201,
+    209,
+    210,
+    217,
+    225,
+    241,
+    242,
+    257,
+    258,
+    273
+  ],
+  "selected_saved_ids": [
+    1,
+    2,
+    9
+  ],
+  "missing_selected_ids": [
+    10,
+    17,
+    25,
+    33,
+    41,
+    49,
+    161,
+    162,
+    169,
+    170,
+    177,
+    178,
+    185,
+    193,
+    194,
+    201,
+    209,
+    210,
+    217,
+    225,
+    241,
+    242,
+    257,
+    258,
+    273
+  ],
+  "all_saved_valid": true,
+  "selected_min_delay_lower_ps": 15.41737111156963,
+  "max_endpoint_k_error_mev": 3.979927498676261e-12,
+  "max_independent_work_error_mev": 4.867217739956686e-13,
+  "max_endpoint_angle_error_deg": 7.554759662298238e-08,
+  "max_endpoint_position_error_um": 1.837754948267874e-07,
+  "max_endpoint_time_error_ps": 8.054854561123648e-10,
+  "separated_for_saved_subset": true,
+  "ensemble_separation_unknown": true,
+  "limitations": [
+    "No new physical repetition or solver run.",
+    "No claim about missing 25 histories.",
+    "First 60 degrees is a turning proxy, not the onset of magnetic deflection.",
+    "Threshold brackets assume no missed transient excursion between retained points; they are not certified continuous-root or integration error bounds.",
+    "Independent Wz state exists in the source, but experimental work and self-generated fields remain unknown."
+  ]
+}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/exp_0deb5e55e360859f26dae706.json'

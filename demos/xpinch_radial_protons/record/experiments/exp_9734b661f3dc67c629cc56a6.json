@@ -1,0 +1,136 @@
+{
+  "id": "exp_9734b661f3dc67c629cc56a6",
+  "status": "failed",
+  "operator_guidance_ids": [],
+  "created_at": 1796454408.87842,
+  "timeout": 20528.339026927948,
+  "requested_timeout": 300,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "field_ledger.py",
+    "args": [
+      "--boundary",
+      "open",
+      "--steps",
+      "2000",
+      "--dt-fs",
+      "2"
+    ],
+    "inputs": {
+      "field_ledger.py": "1f0b4a3fcff419fcb181a3eb44519dd5dafb586cb8c08342aa089e290585ba24"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "field_ledger.json",
+    "field_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 15000000,
+    "temporary_bytes": 15000000,
+    "archive_bytes": 8000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "research_direction": "xpinch_field_ledger",
+  "measurements": {
+    "relative_residual": [
+      "field_ledger.json",
+      "relative_residual"
+    ],
+    "residual_j": [
+      "field_ledger.json",
+      "residual_j"
+    ]
+  },
+  "pid": 566552,
+  "worker_identity": {
+    "pid": 566552,
+    "starttime": "35488187",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_9734b661f3dc67c629cc56a6"
+    ],
+    "launched_at": "2026-12-05T07:06:49.198754+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796454409.198935,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 1,
+    "stdout": "amrex::ParmParse::query_enum_case_insensitive (input name: boundary.particle_lo):",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n  File \"<frozen runpy>\", line 291, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"field_ledger.py\", line 20, in <module>\n    sim.write_input_file(file_name='requested_inputs');start=time.monotonic();sim.initialize_inputs();sim.initialize_warpx()\n                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py\", line 3975, in initialize_warpx\n    pywarpx.warpx.init(mpi_comm, max_step=self.max_steps, stop_time=self.max_time)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/WarpX.py\", line 161, in init\n    libwarpx.initialize(argv, mpi_comm=mpi_comm)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/_libwarpx.py\", line 161, in initialize\n    self.amrex_init(argv, mpi_comm)\n  File \"/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/_libwarpx.py\", line 151, in amrex_init\n    self.libwarpx_so.amrex_init(argv)\nRuntimeError: amrex::getEnumCaseInsensitive: Unknown enum: absorbing_silver_mueller in AMREX_ENUM(ParticleBoundaryType, Absorbing, Open, Reflecting, Periodic, Thermal, None, Default = Absorbing).",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 10057,
+    "retained_workspace_bytes": 5981,
+    "partial_outputs": {
+      "requested_inputs": {
+        "bytes": 1905,
+        "sha256": "f906f9f34b825fa623b6bd0663049fdc27071796f0c2fa1bb21ca310b688b526"
+      }
+    },
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.3548876519780606,
+    "workspace_bytes": 5981,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "field_ledger.py": {
+      "sha256": "1f0b4a3fcff419fcb181a3eb44519dd5dafb586cb8c08342aa089e290585ba24",
+      "bytes": 4076
+    },
+    "requested_inputs": {
+      "sha256": "f906f9f34b825fa623b6bd0663049fdc27071796f0c2fa1bb21ca310b688b526",
+      "bytes": 1905
+    }
+  },
+  "missing_outputs": [
+    "field_ledger.json",
+    "field_raw.tar.gz",
+    "used_inputs"
+  ],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796454409.6334052
+}

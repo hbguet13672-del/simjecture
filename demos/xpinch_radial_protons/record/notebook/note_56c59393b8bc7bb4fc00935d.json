@@ -1,0 +1,18 @@
+{
+  "id": "note_56c59393b8bc7bb4fc00935d",
+  "created_at": 1796462408.6469526,
+  "authority": "worker_note",
+  "statement": "\u91c7\u7eb3director_39dce7f06e00c5ffaf7095a0\u91cd\u89c4\u5212\u3002\u95e8\u63a7exp_9f5a7ac8fae76e85ed5b241e\u5df2\u6d4ball_gates_pass=0\uff0c\u539f420\u79d2\u4e0d\u91cd\u7f6e\u3002\u7ee7\u627f9B e24ba712a73a41bca8ab71950752d8c3\u7684revise\uff1a\u72ec\u7acb\u6838\u5bf9\u6b8b\u5dee/\u95e8\u9650\u548c\u5468\u671f/\u6709\u9650\u7535\u6781\u533a\u522b\u3002\u4e0b\u4e00\u6b65\u8bfb\u53d6\u51bb\u7ed3\u95e8\u63a7\u5e76\u6bd4\u8f83\uff1a\u771f\u5b9e\u8868\u9762\u901a\u91cf\u8bca\u65ad\u4fee\u590d\u3001\u73b0\u6709\u8f68\u8ff9\u7684\u52a0\u901f\u4e0e\u5f2f\u8f6c\u65f6\u5e8f\u4ee3\u7406\u3001\u539f\u8bba\u6587\u8865\u5145\u6750\u6599\u4e2d\u7684\u6781\u6027\u7ea6\u675f\u3002\u53ea\u6267\u884c\u80fd\u6539\u53d8\u4e0b\u4e00\u7814\u7a76\u51b3\u5b9a\u7684\u4e00\u9879\uff1b\u6700\u591a6000\u79d2\u89c4\u5212\u5468\u671f\uff0c\u4fdd\u7559\u539f\u622a\u6b62\u53ca\u62a5\u544a\u4f59\u91cf\u3002\u56fe\u50cf\u590d\u7528\u5df2\u6709\u6570\u636e\uff0c\u4e0d\u91cd\u8dd1\u65e7\u6c42\u89e3\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_9f5a7ac8fae76e85ed5b241e"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1800.0,
+  "evidence_bindings": {
+    "exp_9f5a7ac8fae76e85ed5b241e": "faaea42b3e98d35927bfb94b25d1fbfdd5b06595f3c2c47f2581af2bb1c8d564"
+  }
+}

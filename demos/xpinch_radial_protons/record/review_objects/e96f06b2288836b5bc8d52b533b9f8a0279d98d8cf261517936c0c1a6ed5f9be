@@ -1,0 +1,170 @@
+{
+  "id": "exp_4b20c8c23d01dff6fc3afbc7",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796448098.8173778,
+  "timeout": 27198.36325263977,
+  "requested_timeout": 30,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "compare_dt.py",
+    "args": [],
+    "inputs": {
+      "compare_dt.py": "2785ed98b2a38ec299cc6c858429c5e2e26856fa26d48518cf9cdc4223975fe8",
+      "reduced_energy_budget.py": "1b4d05ae6842b21255d1a6cc56b53aa6a2eecf508520966cca5d694bb48b366b",
+      "dt_inputs/exp_6bf2b2365bfe84693a621600/pilot_result.json": "5166eea9a014c39d7579ca846fb3abc82b3d3ef4994c15ca2f405b600bedec03",
+      "dt_inputs/exp_a40b97ab6a53c08708096aa8/pilot_result.json": "04a123a78e11e95a1b5275d839946801e41b5a0f02695d7ad926cfade996793a",
+      "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/field_energy.txt": "a513f069a24f4a8154831e635c4dc6a78c62920406b5191257afe45d2eb5cf5c",
+      "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/particle_energy.txt": "7b3bd979ecef5bb4b65dc209f3d91b6f2784fc995538866d1af272b768a7e803",
+      "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/poynting.txt": "2216058b30000f899fe0058a7752433eccd26926a9b5b3ba249229bf933efca3",
+      "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/number.txt": "280d7da9c5a396c187d560a3836abc2da3f733bd5b3f2db9e622cc1f52542c19",
+      "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/field_energy.txt": "1e6da63935c9dffeae0696cc7bed9c0907dcb1bcc5e2d42f7778559f7023455b",
+      "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/particle_energy.txt": "efe51f28901e63d646951e6d7b83b657abdf3c9535d72a0f5029a89bff2911d1",
+      "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/poynting.txt": "9beec86e6489bc007ed0d792586186fb647f23d838f285e7686608dcb19f61ed",
+      "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/number.txt": "16f50eec8e256e7c0528672b74ac41d2e0093c293e018d6762e404b1015c6c9e"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "dt_comparison.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "energy_pair_difference": [
+      "dt_comparison.json",
+      "energy_pair_difference"
+    ],
+    "open_budget_closed": [
+      "dt_comparison.json",
+      "open_budget_closed"
+    ],
+    "max_open_residual": [
+      "dt_comparison.json",
+      "max_open_residual"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_45023e1add00ea9f485e7880",
+  "research_direction": "xpinch_dt_control",
+  "pid": 550609,
+  "worker_identity": {
+    "pid": 550609,
+    "starttime": "34857181",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_4b20c8c23d01dff6fc3afbc7"
+    ],
+    "launched_at": "2026-12-05T05:21:39.175436+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796448099.1755874,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\n  \"energy_pair_difference\": 0.0004788862021743392,\n  \"initial_energy_pair_difference\": 0.0,\n  \"open_budget_closed\": true,\n  \"max_open_residual\": 0.0005144780177902261,\n  \"interpretation\": \"\\u6240\\u6709\\u635f\\u5931\\u9879\\u53ef\\u6838\\u67e5\\u4e0d\\u7b49\\u4e8e\\u5b88\\u6052\\u5408\\u683c\\uff1b\\u9996\\u884c\\u65f6\\u95f4\\u3001\\u6b8b\\u5dee\\u4e0e\\u7a7a\\u95f4\\u8bef\\u5dee\\u5355\\u72ec\\u62a5\\u544a\\u3002\"\n}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 495533,
+    "retained_workspace_bytes": 253580,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.3037697239778936,
+    "workspace_bytes": 253580,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "compare_dt.py": {
+      "sha256": "2785ed98b2a38ec299cc6c858429c5e2e26856fa26d48518cf9cdc4223975fe8",
+      "bytes": 1725
+    },
+    "dt_comparison.json": {
+      "sha256": "0b37a97ee6e6b3abedac79eba9a80f22fb5f26e281327671753107887b699e41",
+      "bytes": 11627
+    },
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/pilot_result.json": {
+      "sha256": "5166eea9a014c39d7579ca846fb3abc82b3d3ef4994c15ca2f405b600bedec03",
+      "bytes": 2938
+    },
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/field_energy.txt": {
+      "sha256": "a513f069a24f4a8154831e635c4dc6a78c62920406b5191257afe45d2eb5cf5c",
+      "bytes": 8843
+    },
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/number.txt": {
+      "sha256": "280d7da9c5a396c187d560a3836abc2da3f733bd5b3f2db9e622cc1f52542c19",
+      "bytes": 19597
+    },
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/particle_energy.txt": {
+      "sha256": "7b3bd979ecef5bb4b65dc209f3d91b6f2784fc995538866d1af272b768a7e803",
+      "bytes": 19537
+    },
+    "dt_inputs/exp_6bf2b2365bfe84693a621600/reduced/poynting.txt": {
+      "sha256": "2216058b30000f899fe0058a7752433eccd26926a9b5b3ba249229bf933efca3",
+      "bytes": 28250
+    },
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/pilot_result.json": {
+      "sha256": "04a123a78e11e95a1b5275d839946801e41b5a0f02695d7ad926cfade996793a",
+      "bytes": 2957
+    },
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/field_energy.txt": {
+      "sha256": "1e6da63935c9dffeae0696cc7bed9c0907dcb1bcc5e2d42f7778559f7023455b",
+      "bytes": 17643
+    },
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/number.txt": {
+      "sha256": "16f50eec8e256e7c0528672b74ac41d2e0093c293e018d6762e404b1015c6c9e",
+      "bytes": 38897
+    },
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/particle_energy.txt": {
+      "sha256": "efe51f28901e63d646951e6d7b83b657abdf3c9535d72a0f5029a89bff2911d1",
+      "bytes": 38837
+    },
+    "dt_inputs/exp_a40b97ab6a53c08708096aa8/reduced/poynting.txt": {
+      "sha256": "9beec86e6489bc007ed0d792586186fb647f23d838f285e7686608dcb19f61ed",
+      "bytes": 55950
+    },
+    "reduced_energy_budget.py": {
+      "sha256": "1b4d05ae6842b21255d1a6cc56b53aa6a2eecf508520966cca5d694bb48b366b",
+      "bytes": 6779
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796448099.4990356
+}

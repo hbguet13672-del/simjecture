@@ -1,0 +1,79 @@
+{
+  "at": 1796479481.2030063,
+  "study": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+  "status": "running",
+  "round": 21,
+  "original_active_budget_seconds": 28800,
+  "excluded_quota_seconds": 9437.463278770447,
+  "original_question_and_instructions_unchanged": true,
+  "proof_disabled": true,
+  "single_matching_controller": 670080,
+  "runtime_hash_mismatches": [],
+  "protected_historical_records_unchanged": 57,
+  "mutable_worker_checkpoint_updates": [
+    {
+      "path": "supervisor/worker-session/agent-session.json",
+      "previous_sha256": "cdabff5e0a3975dee1aadd869bb77c5bf21416e90481d517e06ed3453f70e98e",
+      "current_sha256": "e537e4975a0e0efb8dd5a08939f7b5f09c605a534c3c6c3eb6d2032707f90a56",
+      "mtime": 1796479475.4591587
+    }
+  ],
+  "provider_requests_since_reopen": {
+    "started": 178,
+    "succeeded": 168
+  },
+  "full_source_manifest_read_events": [
+    {
+      "time": 1796479220.1425335,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479237.4204392,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479259.0786269,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479280.3882945,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479291.7421796,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479358.1033976,
+      "turn": "turn-00021",
+      "tool": "write_file"
+    },
+    {
+      "time": 1796479378.9571946,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479440.3392904,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479453.030314,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    },
+    {
+      "time": 1796479475.462454,
+      "turn": "turn-00021",
+      "tool": "terminal"
+    }
+  ],
+  "remaining_compute_seconds": 5979.85755109787,
+  "remaining_total_seconds": 6879.857549905777
+}

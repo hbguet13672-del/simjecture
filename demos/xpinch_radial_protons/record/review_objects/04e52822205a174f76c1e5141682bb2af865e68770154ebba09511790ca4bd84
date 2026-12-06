@@ -1,0 +1,12 @@
+from pathlib import Path
+s=Path('xpinch_dt_probe.py').read_text()
+s=s.replace('p.add_argument("--dt-fs",type=float,required=True);args=p.parse_args()', 'p.add_argument("--dt-fs",type=float,required=True);p.add_argument("--steps",type=int,default=2000);args=p.parse_args()')
+s=s.replace('nsteps=round(2e-13/dt_requested)','nsteps=args.steps').replace('assert abs(nsteps*dt_requested-2e-13)<1e-27','assert nsteps>0')
+s=s.replace("from pywarpx import picmi", "from pywarpx import picmi, callbacks, particle_containers, fields")
+s=s.replace("initial_distribution=dist)","initial_distribution=dist)")
+s=s.replace("sim.step(nsteps); end=time.monotonic()",'''exec(Path('diagnostic_hooks.py').read_text(),globals())
+ sim.step(nsteps); end=time.monotonic()
+ finalize_diagnostics()''')
+s=s.replace("'pilot_result.json'","'diagnostic_result.json'")
+s=s.replace("r['requested_steps']=nsteps","r.update(diagnostic_summary)\n r['requested_steps']=nsteps")
+Path('xpinch_diagnostic.py').write_text(s)

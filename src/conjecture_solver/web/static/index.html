@@ -239,6 +239,14 @@
           </select>
         </label>
         <label>
+          <span data-i18n="workspace.explore.structure">Exploration structure</span>
+          <select name="exploration_structure" id="launch-exploration-structure">
+            <option value="auto" data-i18n="workspace.explore.structure.auto">Auto · agent decides</option>
+            <option value="macro" data-i18n="workspace.explore.structure.macro">Macro exploration tree</option>
+            <option value="brief" data-i18n="workspace.explore.structure.brief">Brief exploration map</option>
+          </select>
+        </label>
+        <label>
           <span><span id="launch-direction-label" data-i18n="ui.root-hypothesis">Root hypothesis</span> <b data-i18n="ui.required">Required</b></span>
           <textarea name="hypothesis" rows="7" required maxlength="20000" placeholder="State one falsifiable scientific hypothesis…" data-i18n-placeholder="ui.state-one-falsifiable-scientific-hypothesis"></textarea>
         </label>

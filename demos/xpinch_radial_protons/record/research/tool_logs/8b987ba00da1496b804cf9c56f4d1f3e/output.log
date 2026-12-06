@@ -1,0 +1,49 @@
+11:the radial emission of MeV protons from a low-mass, hydrogen-containing X pinch. Proton energies up to
+16:accelerated protons by π=2 radians; thus, the observed radial emission implies a substantial radial
+17:acceleration component. The radial emission also enables X-pinch-driven proton radiography, the excep-
+67:fiber disintegration and detected in the radial direction, i.e.,
+70:bend axially accelerated protons toward radial detectors,
+71:indicating a radial acceleration component. Acceleration
+104:pinhole camera, an ion slit step-wedge camera, a radial
+105:ion-beam profile detector, and an ion deflectometry
+106:detector with a grid. In several shots, the protons from
+138:observed at the radial ion detectors [33].
+156:D-grid
+160:69 mm26 mm
+169:with grid
+241:angular anisotropy and is not detected by all radial
+242:detectors. The specific radial direction of the proton beam
+245:deflectometry detector. The fastest protons penetrated
+252:Figure 4(b) displays the shadow of the deflectometry
+253:grid produced by the proton beam (on CR-39) and the soft
+258:3 MeV proton grid shadow is below the shadow formed by
+262:260 /C6 10 kA measured by the Rogowski coil during the
+264:the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+267:> 3 MeV proton source is calculated to be 210 μmi n
+268:diameter and 270 μm in height. V ertical blurring of the grid
+272:pulse duration. The vertical penumbra of 100 μmi n
+278:pulse duration and proton source sizes are larger. For proton
+279:energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+343:fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+406:protons in the radial direction. One might argue that the
+407:radial emission comes from axially accelerated protons that
+411:radial velocity component of 3 MeV protons. Suppose that a
+413:the entire A-K gap is used to deflect protons —i.e., they are
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+421:first evidence of ion acceleration in the radial direction, or
+424:deuterated X pinches [31]. The radial acceleration can still
+426:current has a significant radial component jr generating a
+427:radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+429:observed radial emission could point to collective ion
+436:radial proton emission observed here, the X pinch itself
+445:for radial radiography, even at modest currents. To test this
+448:We note that the radial proton emission from the X pinch is
+471:are deflected by v × Blocal with the x component vzBlocal;y.
+492:beams in the radial direction. A critical requirement for
+674:driven ion deflectometry measurements using MeV fusion-
+739:proton deflectometry, Appl. Phys. Lett. 105, 224103 (2014).
+749:Z-pinches via multi-MeV proton deflectometry, IEEE Trans.
+60402968 dict_keys(['name', 'sheets', 'evaluation']) dict_keys(['xl/worksheets/sheet1.xml'])
+60402971 dict_keys(['name', 'sheets', 'evaluation']) dict_keys(['xl/worksheets/sheet1.xml'])
+allocation {'direction': 'recovered_data_audit', 'target': 'open_data_constraints', 'family': '7a4b0bb722141be532451a17364b357594f543ceda6aec34552e9bb37c41484d', 'scope': {'files_expected': 211.0, 'files_recovered': 134.0, 'solver_rerun': False}, 'completed_steps': [], 'remaining_seconds': 2400.0, 'matched_outcomes': [], 'status': 'inconclusive', 'at': 1796478989.0819876, 'action': None, 'evidence_refs': [], 'next_action': '缺量保持未知，不拟合补成实测。', 'authority': 'receipt-bound planning decision; never scientific acceptance'}
+receipt_path /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_14db772b885bb52da18d2316.json

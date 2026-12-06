@@ -1,0 +1,15 @@
+RESEARCH_GUIDE.md:189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+RESEARCH_GUIDE.md:257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+RESEARCH_GUIDE.md:339:result that changes the next human experiment is a legitimate bounded deliverable.
+RESEARCH_GUIDE.md:340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+RESEARCH_GUIDE.md:345:decision. Otherwise deliver the current results, explain the main limitation and when to
+RESEARCH_GUIDE.md:346:revisit it. Request independent report assessment on the delivered tree.
+RESEARCH_GUIDE.md:347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+RESEARCH_GUIDE.md:394:Keep three evidence lines in research_support: main_support, main_refutation, and
+RESEARCH_GUIDE.md:462:At synthesis use the existing deliver action and independent Director, then independent
+lab.py:45:    def report_assessment_status(self, identifier):
+lab.py:46:        return self._call('report_assessment_status', identifier=identifier)
+lab.py:53:    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+lab.py:54:    def notes(self, **kw): return self._call('notes', **kw)
+lab.py:58:    def explore(self, operation='tree', payload=None, **kw):
+lab.py:60:    def taste(self, operation='state', payload=None, **kw):

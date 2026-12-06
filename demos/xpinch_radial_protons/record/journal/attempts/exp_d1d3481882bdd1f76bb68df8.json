@@ -1,0 +1,55 @@
+{
+  "id": "exp_d1d3481882bdd1f76bb68df8",
+  "created_at": 1796477380.244202,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "summarize_return.py",
+  "inputs": {
+    "summarize_return.py": "d7ccde2613d53ad534c5c9c2c54bf560d7593cceb6c114a7082de4928958e7b2",
+    "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+    "return_inputs/return_controls.json": "38023f61a8ddd7319af8cc455df67d109f6db0f9c8c07c059b2b4479357d96f3",
+    "return_inputs/return_limits.json": "6fd0470256cc20fe1bd39c723c192fb53fd801ff65371dde312a79a9838d0613",
+    "return_inputs/return_traces.npz": "9a21a52ae4546912b4a078e482b187b457a778a5a52b1c9f171b6641156796ad",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "385c666f8e4ec4e2adaee97cb81d9438e0f0695b98da064475939ebee7e861cb",
+  "explicit_parent": "exp_f4f5ee67554740b0487d6171",
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_0a014c7d219d66a75a008380",
+  "measured_wall_seconds": 1.815140346006956,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "return_findings.json": {
+      "sha256": "a83d8c92af95235324129d514bf8f0b4b2f4c18daa93e542040e72c5c39f6606",
+      "reported_values": {
+        "review_ref": "bcd90b75197049b4bb929a8520d914a0",
+        "plan": "note_36fa253d62b596d34c80c634",
+        "parent_experiment": "exp_f4f5ee67554740b0487d6171",
+        "pilot_survivors": 1,
+        "pilot_cases": 2,
+        "pilot_interpretation": "one closed-field success in the two-configuration feasibility pilot, not a probability",
+        "total_representatives": 32,
+        "closed_representatives": 24,
+        "uncontrolled_survivors": 18,
+        "survivors": 18,
+        "controls_pass": true,
+        "min_angle_margin_deg": 5.385491206177733
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "2dc46c33154d512fd3d0045fa6ac1ae3f29ceb31b16d731cf71d80d783c086d9"
+}

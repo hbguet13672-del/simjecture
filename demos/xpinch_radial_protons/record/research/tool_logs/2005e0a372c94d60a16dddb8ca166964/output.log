@@ -1,0 +1,2 @@
+{}
+{"id": "note_45d5fbe68db1bd96822b54be", "created_at": 1796447144.1684167, "authority": "worker_note", "statement": "read_instrument 请求返回 Choose a machine-scoped instrument alias；当前 lab.machines 只有本地 process-cooperative。采用已注册能力直接执行原型并在输出记录实际后端，不读取服务实现。", "kind": "implementation", "experiments": [], "sources": [], "claim": "root", "supersedes": null, "alternatives": {}, "estimated_seconds": null, "evidence_bindings": {}}

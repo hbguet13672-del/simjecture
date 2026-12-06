@@ -1,0 +1,32 @@
+{
+  "note": {
+    "id": "note_c8b5c4a3e2b8244329ab29ff",
+    "created_at": 1796460992.3906398,
+    "authority": "worker_note",
+    "statement": "回应director_aee39aa6d9259b96e08a01c4及revise意见85c7b7508d84410d8d1679a322ba0e32：复用已有静电输出完成紧凑指标登记、ELECTRODE_FINDINGS.md及独立范围审查；不重跑求解器。mean_value_relative_voltage仅为调和均值误差。原10%/1%阈值下静电预算保留有限导体及源位置。下一决策比较有限几何电荷补充/定向流、新缺陷修复、新输入来源及场寿命必要条件；若动态归因误差不能满足，冻结具体阻断而不重复旧12ps。原1100秒及3000秒桥接累计分配不重置。",
+    "kind": "next_test",
+    "experiments": [
+      "exp_9ebf568561c8dfee8d11e8ed",
+      "exp_01bb0dc382f479be95871b57",
+      "exp_b19e612157d02d94dbfc2ee8"
+    ],
+    "sources": [],
+    "claim": "root",
+    "supersedes": null,
+    "alternatives": {},
+    "estimated_seconds": 1100.0,
+    "evidence_bindings": {
+      "exp_9ebf568561c8dfee8d11e8ed": "9755b8f9a9ced669b17e6043b325b71b4d417bcddc4fe360a3b485d8c18e8da9",
+      "exp_01bb0dc382f479be95871b57": "df51416426f7c2c8411bbb7ff4f31d3ef1ab0268f3afc57a5d7875545360d0ff",
+      "exp_b19e612157d02d94dbfc2ee8": "421cee0f41900e741c0ec52a54b6b76fbf377174ab7d3fc547d2d91d4ccbf30e"
+    }
+  },
+  "ack": {
+    "id": "director_aee39aa6d9259b96e08a01c4",
+    "response": "plan",
+    "reason": "按已有回执直接推进解释和独立范围审查，保留不可归因限制；后继只测能改变输入或干预选择的问题。",
+    "plan": "note_c8b5c4a3e2b8244329ab29ff",
+    "created_at": 1796460992.7120686,
+    "authority": "Worker response; not scientific approval"
+  }
+}

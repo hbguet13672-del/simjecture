@@ -1,0 +1,19 @@
+linearity succeeded None
+{
+  "zero_source_charge_max": 0.0,
+  "reverse_charge_relative": 0.0,
+  "center_quadrature_relative_voltage": 3.6307101414964315e-07,
+  "mean_value_relative_voltage": 6.092425767033691e-18,
+  "reference_voltage_ratio_panel_integrated": 0.9567077387829975,
+  "source_sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+  "source_experiments": [
+    "exp_f746809d1673b2a05684a66d",
+    "exp_01bb0dc382f479be95871b57"
+  ],
+  "scope": "Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence."
+}
+traces [('case_1_t_ns', (1073,)), ('case_1_state', (5, 1073)), ('case_2_t_ns', (1107,)), ('case_2_state', (5, 1107)), ('case_9_t_ns', (1083,)), ('case_9_state', (5, 1083)), ('case_230_t_ns', (1059,)), ('case_230_state', (5, 1059)), ('case_229_t_ns', (1009,)), ('case_229_state', (5, 1009)), ('case_213_t_ns', (1445,)), ('case_213_state', (5, 1445)), ('case_238_t_ns', (623,)), ('case_238_state', (5, 623)), ('case_0_t_ns', (1535,)), ('case_0_state', (5, 1535)), ('case_4_t_ns', (837,)), ('case_4_state', (5, 837)), ('case_5_t_ns', (575,)), ('case_5_state', (5, 575))]
+first [0.         0.0001757  0.00035139]
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+AttributeError: 'list' object has no attribute 'items'

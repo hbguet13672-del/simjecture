@@ -889,6 +889,13 @@
                         />
                       </div>
                     </div>
+                    <label for="brief-exploration-structure" data-i18n="workspace.explore.structure">Exploration structure</label>
+                    <select id="brief-exploration-structure">
+                      <option value="auto" data-i18n="workspace.explore.structure.auto">Auto · agent decides</option>
+                      <option value="macro" data-i18n="workspace.explore.structure.macro">Macro exploration tree</option>
+                      <option value="brief" data-i18n="workspace.explore.structure.brief">Brief exploration map</option>
+                    </select>
+                    <p class="field-help" data-i18n="workspace.explore.structureHelp">Let the agent choose the structure, or select a macro tree or a brief map.</p>
                     <fieldset id="free-exploration-settings" hidden>
                       <legend data-i18n="workspace.free.contract">Goal-constrained free exploration</legend>
                       <label for="free-hypothesis-scope" data-i18n="workspace.free.scope">Allowed hypothesis range (one per line)</label>

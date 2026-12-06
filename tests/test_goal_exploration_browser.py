@@ -8,6 +8,90 @@ from tests.test_goal_exploration import initialize, scientific_run
 from tests.test_goal_exploration import study as goal_study  # noqa: F401
 
 
+def test_monitor_switches_to_review_support_without_optional_comparable_goals(
+    site, ui, tmp_path, monkeypatch
+):
+    from tests.test_goal_exploration import study
+
+    base, app, _, _ = site
+    studies = [study.__wrapped__(tmp_path / name) for name in ["first", "second"]]
+    for item in studies:
+        initialize(item)
+    tokens = [app.registry.register(item.root) for item in studies]
+    original_snapshot = app.campaign_snapshot
+
+    def snapshot(token):
+        payload = original_snapshot(token)
+        title = "First study tree" if token == tokens[0] else "Second study tree"
+        payload["snapshot"]["identity"]["hypothesis"] = title
+        tree = payload["exploration"]
+        next(node for node in tree["nodes"] if node["id"] == tree["root"])["title"] = title
+        if token == tokens[1]:
+            # A claim reviewer can omit this optional list in its stored profile.
+            tree["free_exploration"]["completion"] = dict(
+                available=True,
+                provisional_score=0,
+                reviewed_score=50,
+                criteria=[],
+                research_support=dict(
+                    main_proposition=title,
+                    reviewed=dict(
+                        main_support=dict(support=0.0),
+                        main_refutation=dict(support=1.0),
+                        evidence_adequacy=0.99,
+                        strongest_conclusion="Finite claim falsified",
+                    ),
+                ),
+            )
+        # Both API representations now carry the same deliberately replaced root view.
+        payload["explorations_by_claim"]["root"] = tree
+        return payload
+
+    monkeypatch.setattr(app, "campaign_snapshot", snapshot)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={tokens[0]}")
+    tree = page.locator("#monitor-exploration")
+    expect(tree).to_contain_text("First study tree")
+    page.locator("#campaign-select").select_option(tokens[1])
+    expect(tree).to_contain_text("Second study tree")
+    expect(tree).not_to_contain_text("First study tree")
+    expect(page.locator("#root-hypothesis")).to_contain_text("Second study tree")
+    expect(tree.locator('[data-research-support="reviewed"]')).to_contain_text(
+        "Finite claim falsified"
+    )
+
+
+def test_failed_tree_render_clears_other_study_and_retries_identical_payload(site, ui, goal_study):
+    base, app, _, _ = site
+    initialize(goal_study)
+    token = app.registry.register(goal_study.root)
+    page, expect = ui
+    page.goto(f"{base}/monitor?campaign={token}")
+    expect(page.locator("#monitor-exploration")).to_contain_text("Identify the decay mechanism")
+    tree = app.campaign_snapshot(token)["exploration"]
+    next(node for node in tree["nodes"] if node["id"] == tree["root"])["title"] = (
+        "Replacement study tree"
+    )
+    outcome = page.evaluate(
+        """tree => {
+        const host = document.getElementById('monitor-exploration');
+        const text = SimjectureI18n.text;
+        SimjectureI18n.text = () => { throw new Error('Transient render failure'); };
+        let failure;
+        try { ExplorationTree.render(host, tree, {key:'replacement'}); }
+        catch (error) { failure = error.message; }
+        finally { SimjectureI18n.text = text; }
+        const afterFailure = host.textContent;
+        ExplorationTree.render(host, tree, {key:'replacement'});
+        return {failure, afterFailure, afterRetry:host.textContent};
+    }""",
+        tree,
+    )
+    assert outcome["failure"] == "Transient render failure"
+    assert "Identify the decay mechanism" not in outcome["afterFailure"]
+    assert "Replacement study tree" in outcome["afterRetry"]
+
+
 def test_macro_structure_budget_and_unanswered_status_are_visible_in_both_languages(
     site, ui, goal_study
 ):

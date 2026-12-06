@@ -1,0 +1,259 @@
+DELIVER {"$defs": {"ContinuationAssessment": {"additionalProperties": false, "properties": {"tests": {"items": {"$ref": "#/$defs/DeferredTest"}, "minItems": 1, "title": "Tests", "type": "array"}}, "required": ["tests"], "title": "ContinuationAssessment", "type": "object"}, "DeferredTest": {"additionalProperties": false, "properties": {"test": {"maxLength": 2400, "minLength": 1, "title": "Test", "type": "string"}, "blocker": {"description": "Specific missing input, resource, or scientific decision value", "maxLength": 2400, "minLength": 1, "title": "Blocker", "type": "string"}, "reconsider_when": {"maxLength": 2400, "minLength": 1, "title": "Reconsider When", "type": "string"}, "direction": {"anyOf": [{"pattern": "^[a-z][a-z0-9_-]{0,95}$", "type": "string"}, {"type": "null"}], "default": null, "title": "Direction"}, "review_refs": {"items": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "type": "string"}, "maxItems": 24, "title": "Review Refs", "type": "array"}}, "required": ["test", "blocker", "reconsider_when"], "title": "DeferredTest", "type": "object"}, "TheoryCandidate": {"additionalProperties": false, "properties": {"title": {"maxLength": 2400, "minLength": 1, "title": "Title", "type": "string"}, "mechanism": {"maxLength": 2400, "minLength": 1, "title": "Mechanism", "type": "string"}, "domain": {"maxLength": 2400, "minLength": 1, "title": "Domain", "type": "string"}, "explained_observations": {"maxProperties": 16, "minProperties": 1, "patternProperties": {"^[a-z][a-z0-9_-]{0,95}$": {"maxLength": 2400, "minLength": 1, "type": "string"}}, "title": "Explained Observations", "type": "object"}, "rival_explanation": {"maxLength": 2400, "minLength": 1, "title": "Rival Explanation", "type": "string"}, "discriminating_prediction": {"maxLength": 2400, "minLength": 1, "title": "Discriminating Prediction", "type": "string"}, "rival_prediction": {"maxLength": 2400, "minLength": 1, "title": "Rival Prediction", "type": "string"}, "falsifier": {"maxLength": 2400, "minLength": 1, "title": "Falsifier", "type": "string"}, "validation_conditions": {"items": {"maxLength": 2400, "minLength": 1, "type": "string"}, "maxItems": 12, "minItems": 1, "title": "Validation Conditions", "type": "array"}}, "required": ["title", "mechanism", "domain", "explained_observations", "rival_explanation", "discriminating_prediction", "rival_prediction", "falsifier", "validation_conditions"], "title": "TheoryCandidate", "type": "object"}}, "additionalProperties": false, "properties": {"source_files": {"description": "Additional study-relative input or feasibility-check files for the Director", "items": {"maxLength": 2400, "minLength": 1, "type": "string"}, "maxItems": 24, "title": "Source Files", "type": "array"}, "continuation_assessment": {"anyOf": [{"$ref": "#/$defs/ContinuationAssessment"}, {"type": "null"}], "default": null}, "theory_candidate": {"anyOf": [{"$ref": "#/$defs/TheoryCandidate"}, {"type": "null"}], "default": null}, "summary": {"description": "Investigator interpretation; the host independently computes evidence status", "maxLength": 2400, "minLength": 1, "title": "Summary", "type": "string"}, "limitations": {"items": {"maxLength": 2400, "minLength": 1, "type": "string"}, "maxItems": 32, "minItems": 1, "title": "Limitations", "type": "array"}, "open_questions": {"items": {"maxLength": 2400, "minLength": 1, "type": "string"}, "maxItems": 32, "title": "Open Questions", "type": "array"}}, "required": ["summary", "limitations", "open_questions"], "title": "Deliver", "type": "object"}
+GUIDE MATCHES
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+  Lead the report with the scientific findings, quantitative comparisons and your reasoned
+  scientific judgement, distinguishing measured results, provisional interpretation and the
+  exact unresolved claim. Unresolved does not mean no findings or no scientific judgement.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Keep the current synthesis coherent; preserve repair history in the ledger or appendix
+  instead of accumulating contradictory phase notes in the opening summary.
+  Call lab.wait('Await independent report feedback', reports=[r['id']]) and end this turn.
+  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+  A wait parks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+  multiple temporary workers with separate workspaces. They inherit your frozen
+  context and attached files, and return explicit artifacts and checks. You may
+  continue independent work, or call lab.wait('Await the requested help',
+  help_requests=[h['id']]) and end the turn. lab.help_status(h['id']) returns the
+  helper results, failures and unresolved issues. A resolved request means a response
+  is available, not that the original problem or scientific claim is solved.
+  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+  'patch.py', 'candidate_patch.py') verifies its recorded hash and copies it without
+  overwriting your files. Imported code/results remain unreviewed; apply the normal
+  execution, method and scientific checks. Helpers never approve claims.
+- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+  overwriting your files. Imported code/results remain unreviewed; apply the normal
+  execution, method and scientific checks. Helpers never approve claims.
+- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+  cases=[['case1'],['case2']], acceptance='predeclared quantitative decision rule',
+  inputs=[], capability=None, parent='root', rationale='smallest justified change and why').
+  parent may be an earlier commit_ID, preserving a branching hypothesis tree. Explain
+  each changed assumption, scope or bound; retain and account for parent counterexamples.
+  For conjunctive numeric rules, supply numerical_bounds=[{'metric':'case1.rate',
+  'lower':0.02, 'upper':0.03}]. Repeated metric names mean AND; use case-qualified names.
+  The host rejects empty intersections before execution; prose still needs review.
+  Then run each exact planned command with
+The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+For an independently testable new claim under a proposed direction, first freeze the
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+The root verdict does not finish this mode. Inspect actual outputs with lab.compare;
+link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+{'intervention': ID, 'decision': 'adopt'|'clarify'|'defer', 'reason': ..., 'next_action': ...}).
+State what will change, what needs clarification, or why deferral preserves the objective.
+Ordinary guidance is advisory. Existing jobs and the report deadline continue.
+Reflect on the evidence, unresolved alternatives and next question before a linked
+TAIL REPORT MMUTABLE_REFERENCES.json)，每个配置的数值控制见[覆盖表](RETURN_CONTROL_COVERAGE.md)。
+
+![有限回流代表轨迹；实际有符号x、z单位mm，子午面y=0，截止各轨迹首次事件；探索性给定场](return_trajectories.png)
+
+图为静态给定场的测试粒子轨迹，不是场切面或实验重建。灰线为损失面，孔内平面为代理首事件；实际结束时间逐配置列于上表。柱场与闭合场、case229的孔内离开和近径向首逃逸保持分开。
+
+![闭合场R=H=5mm的轴向功、动能增量、角度及功残差历史；时间ps、能量MeV与eV](return_work_histories.png)
+
+来源exp_f4f5ee67554740b0487d6171的保存历史，后处理exp_d1d3481882bdd1f76bb68df8。各曲线截止首次事件；Wr=0是模型条件。端点重算差8.881784197e−16 MeV仅为数据一致性差，沿程最大|K−K0−Wz|约1.187761e−11 MeV也只是给定场功一致性量，不是场误差、系统闭合或PIC归因误差。
+
+![闭合场角分类及独立Boris对DOP853推进差异；角度deg、位置μm、步长ps](return_classification_controls.png)
+
+图中六个R/H包络为条件样本，阴影60–120°为代理分类；未映射实验探测器接受度。32行包括24个closed配置；18个存活均来自cases1、2、9各六配置，case229六个均为孔内离开。pilot_survivors=1是两配置可行性pilot中的单个closed成功，不能与主survivors=18合并。controls_pass=true是32配置数值检查的汇总，不扩大解析极限控制覆盖范围。原柱场case1的99.453590°不能冒称某一闭合场结果。
+
+源码核查：finite_return.py的rhs显式调用静态fields(...)[1]作为Ez，byfield乘静态g(r)h(z)；没有感应场演化或等离子体反馈。删除Ez会在静态B中使磁力不做功，不能检验实验感应场形成。现有边界是损失面而非等势导体求解。保持0.000539855141 J冻结PIC配对门限，禁止用以上轨迹残差替代。此解释追溯revise意见76912abeb801470683851a03b6d2e6dd及director_9806d917c54fd1c1806acd54；没有删除Ez或启动未通过门控PIC。
+
+## 自洽动态探索为何尚不能归因
+
+现有三维CH2 PIC是条件高斯柱，峰值ne=1e24 m−3、Te=100 eV、Ti=10 eV、H+和C6+，初始电流约260 kA。局域初态未经实验确认，线质量约为原30 μm纤维的3e−4。轴向周期条件移除了电极损失；横向吸收释放初始磁能不具有已验证的真实回路映射。已有12 ps动态不能替代实验持续时间或虚源重建。
+
+|量|实际记录|作用和限制|
+|---|---:|---|
+|径向−轴向干预氢增能差|−0.002699275706 J|仅条件响应，未过归因门控|
+|两例完整残差绝对值之和|1.498115087966 J|不能扣纯场残差|
+|冻结20%归因门限|0.000539855141 J|当前严重不合格|
+|两干预各自外部供能|约0.06481077255 J|供能匹配相对差4.28256e−16，未匹配动量/电流|
+|轴向/径向样本功L1误差|约4.34%/4.45%|不能独立验证每个分量和探测尾部|
+|粗网格Debye/dx、skin/dx|0.00238、0.170|相关加速场尺度未解析；二倍网格仍不足|
+
+配对审计exp_a4feb1b42ba4813520a733b3读取基线exp_3ef75f42c31fe3f4f04eb306、径向exp_3aea2456b564c149df5c7ccb、轴向exp_089311f8237a6f601f390a9a。径向执行的原始失败状态保留；其已保存部分数据可作带失败标识的诊断，不能描述为完整成功实验。供能匹配仍伴随初始域电流从约259.66 kA变为径向253.65 kA、轴向296.53 kA，电荷逃逸和定向流耦合。因此即使差异可测，也不能自动把它当库仑爆炸与束机制的纯隔离。
+
+![12ps条件基线的场切面；坐标、单位、真实时间和来源见图内](transport_baseline_fields.png)
+
+图由exp_93ef26e0f7b2291b496c594a复用基线字段；探索状态，场分布可检查性不等于加速场精度通过。
+
+![基线真实时间演化与完整能量收支，未扣除纯场残差](transport_baseline_ledger.png)
+
+![等供能输运比较，包含失败径向执行的已保存诊断](transport_comparison.png)
+
+![径向部分输出的独立功误差检查；原始执行失败状态保留](transport_radial_work_error.png)
+
+以上比较图来源exp_a4feb1b42ba4813520a733b3，显示实际12 ps记录；不作为实验场源裁决。其他已登记图保留在同目录及[主机可视化清单](../VISUALIZATIONS.md)。本次已读取该清单；其中数组预览采用索引坐标和原生数值，不能擅自转成物理坐标。未为出图重跑求解器。
+
+已执行的初始能审计exp_39f094ed60ba585efc0646ce和定义复核exp_8ba5065bcd75e21c1de97901没有找到质量、单位或权重漏项；加入实际冲量供能后初始能差2.77556e−17 J，逐物种t=0差3.46945e−17 J。初始reduced行是t=0脉冲前，2 fs为step=1；原exp_d33feb8440ac42eb81845feb的“首行在一步后”解释被此复核替代。该更正不改变完整残差。末态原生场积分与reduced差约3.8e−9 J同样不能修复完整残差。
+
+早期粗细样本电功主分量翻转曾混入选样偏差：样本初始带权半径约495.6/79.2 μm，而总体约132.96/132.94 μm（exp_0c73c24d856879ea8ff5d853）。不能把翻转归因于网格，也不能把总体末态均能差0.72%当成尾部收敛。真实球面连续性、同步Maxwell源平衡和探测质子分量功时序不能从旧保存记录完整恢复。
+
+有限间隙实现门控exp_9f5a7ac8fae76e85ed5b241e给出all_gates_pass=0（0.253909秒）。其中完整残差是实测不合格；有限导体/储库/回流、270 μm中性CH2重分配、真实表面交叉通量是当前驱动未实现；新几何完整成本是未检查。它们并非同一种失败，也不说明WarpX整个后端不具备能力。源码行号与身份见[FINITE_GAP_GATE.md](FINITE_GAP_GATE.md)、finite_gap_gate.json及[NEXT_DISCRIMINATOR.md](NEXT_DISCRIMINATOR.md)。按原门控停止动态升级，没有以未合格旧柱再跑一个长窗。
+
+## 有限电极和竞争场源：保留条件需求
+
+独立准许的静态诊断中，指定R=105 μm球形正电荷位于两接地、零厚度环形锥面间，参考间隙2.5 mm、孔半径0.5 mm、外半径5 mm、半锥角30°。参考中心源电势为孤立球的0.95670739143，降低4.32926%；所采样域最大降低10.95406%，来自偏心source_low，不能用于否定中心源弱敏感性。将平均源面势条件化至3.3 MV，参考需求40.29793 nC，偏心最敏感需求43.29600 nC；孤立球38.55332 nC。这些数值从目标能量反推，不是实验净电荷测量。
+
+exp_9ebf568561c8dfee8d11e8ed、exp_01bb0dc382f479be95871b57、exp_b19e612157d02d94dbfc2ee8分别登记几何比较、像电荷及线性控制。参考和最敏感配置的128/256面板电荷差4.77342e−5，像电荷相对差3.55340e−4。非配点最大残差0.00616755不是严格电势误差上界；自面板积分警告保留。6.09e−18调和均值差是表示一致性，不能作为实验场误差。详见[ELECTRODE_FINDINGS.md](ELECTRODE_FINDINGS.md)。
+
+![有限电极几何和条件电势需求；静态快照及像电荷对照](electrode_comparison.png)
+
+条件源预算exp_bd19610b4d3ca14083c9c3e9保留电子亏损与正尾场需求重叠。真空均匀球Q=4πε0RV、U=3QV/5给出38.55332 nC、0.0763356 J，只是指定源的需求。裸负束静电场对向外正质子的功为负，仅限制这个子模型，不排除束驱动正尾场或其他集体作用。有效线性屏蔽在eφ远大于Te条件下及不受阻中和时间没有实验排除界效力。没有哪一种实验范围内径向竞争机制因此被证伪。
+
+## 恢复资料的实际核验、控制和规划出口
+
+本轮方向recovered_data_audit、原冻结计划note_7d3c4c12fbc7254dd2cacced，原2400秒累计额度没有重置；不可变方案仍含历史134文件范围，实际执行范围扩展到完整211文件，并逐项区分字节核验、内容解析和物理解释。承接已revise建议b00c59217270491d8053e23876aa9967；本轮实际控制exp_d7c71b5f41d373c7d6c308eb与exp_990cdf121174b3599543b59e可直接追溯。后续实施交接note_a139113cfbd9174d326c9f8a已响应director_fef2bd3a6c2fe2a92124bb66；该笔记只规定收尾，不构成新增物理结果。
+
+成功原生回执exp_14db772b885bb52da18d2316执行4.24850秒，记录inventory_count=211、verified_bytes=994579605、hash_failures=0，登记[data_audit.json](data_audit.json)、[逐炮来源表](shot_source_units.csv)、[单元格记录](recovered_xlsx_cells.json)及PNG。完整清单为[DOWNLOAD_MANIFEST_FULL.json](figshare_30860120/DOWNLOAD_MANIFEST_FULL.json)，恢复记录为[ACCESS_RECOVERY_FULL.json](figshare_30860120/ACCESS_RECOVERY_FULL.json)。SHA256/公开MD5/大小一致只建立文件身份，不能给实验精度赋值。内容解析覆盖首批3个XLSX、9个数表以及控制中的选定单元格、XLS、波形/示波器元数据和诊断标签；其他大图像或二进制没有全部完成物理解读。
+
+原审计exp_4890ee4e3de87d759af9fff7在逗号CSV误用空白分隔时失败，仅保存单元格提取；exp_b642334205466f5f6662fa8e也失败，保留其实际部分输出，均不能当完整成功。修正后的成功回执没有覆盖这些失败记录。exp_14db772b885bb52da18d2316中的discriminating_constraint=true曾把“设置可用”过度解释为“判别约束成立”；**后继实际控制将其改判为false**，原JSON不改写，科学解释以后继控制为准。
+
+|来源ID、工作表/单元格或列|炮号与量|值及单位|性质与限制|
+|---|---|---|---|
+|60402968 List1 B4、E3/E4|3366，A-K间隙|公式 `=4.85/18.3*10.2`；缓存2.7032786885245894 mm|图像比例推得；无像素/长度不确定度，非模拟2.5 mm参考值|
+|60402968 List1 B5、E5|字面3069，间隙|公式 `=4.85/18.3*10.4`；缓存2.7562841530054643 mm|文件名3366and3369、诊断名含69，身份冲突保留，不静默改为3369|
+|60402968 List1 J3/J4、K3/K4|3366，充电电压与峰电流记录|70 kV、384 kA|与发射时电流、瞬态局域轴向电压不同；不据此否定3 MV路径功|
+|60402968 List1 M3/M4|3366，HXR条目|80 ns|记录缺共同物理时间零点和误差，不能直接对齐轨迹t=0|
+|60402968 List1 T4|3366，偏转诊断设置|E2-66+RCF；95 mm；10 μm Al；grid A-4；20 mm cylinder|设置可追溯，缺姿态、有效掩模及模型坐标配准不确定度|
+|60402968 List1 AJ4|3366，远端B-dot位置和示波器|径向6 cm；阳极上方1.2 cm；4 GHz新示波器|带宽标签不等于端到端响应或测时误差；不测局域Ez|
+|60402971 sheet3362 D4/F4/I4|3362，dI/dt 1延迟|`=(196/2)-(2.22*5)+(0.18*5)`；87.8 ns|I4为SUM(F4:H4)，缓存及公式分别保留；向3366/3369转移未获确认|
+|60402971 sheet3362 I12、I16|3362，共享公式总延迟|90.85000000000001 ns；75.33333333333333 ns|两处原始XML为空共享节点，不是缺公式或实验时间误差|
+|60402980 nToF & countrers W2/W8、Z2/Z8|3366/3369，NTOF-A PMT延迟|均21.5 ns|与sheet3362 H9的22.5 ns不同；时间约定和跨炮适用性不能合并|
+|60403034、60403298 scopes.txt，Anode_Rog_1行|相应波形组，线缆延迟/衰减|86 ns；31.6|元数据未给误差及校正是否已应用，不能与其他延迟直接相加|
+|60403007与60402974；60403247与60403220，时间列|文件名3369/3366，原始对导出时间偏置|401.8 ns／400.8 ns|各10000行；数值偏置不恢复共同物理零点；电压/归一化列不能代替校准电流或Ez|
+
+表内有效数字为原始缓存或数值核对精度，均不能用作测量不确定度。独立控制[constraint_control.json](constraint_control.json)和[constraint_cells.csv](constraint_cells.csv)登记于exp_d7c71b5f41d373c7d6c308eb，执行0.96077秒。两组原始/导出时间偏置残差均约4.55e−13 ns，归一化列残差分别4.98e−7、3.72e−6；这些检验记录对应性，不证明计时绝对准确度或局域极性。独立3526.csv（60403070）不被重新分配给3366或3369；0.2 ns或16 ps采样间隔不等于仪器分辨率，不能与15–17 ps轨迹阈值差直接作物理排除。
+
+控制最初记录两处公式表示差异。后继exp_990cdf121174b3599543b59e（0.30453秒）直接读取OOXML共享公式锚I8及si=0，展开到I12/I16，分别得到 `=SUM(F12:H12)` 与 `=SUM(F16:H16)`，与openpyxl一致；独立求和与数值缓存差均0 ns。[shared_formula_control.json](shared_formula_control.json)保留原两处表示差异，expanded_formula_mismatches=0。它解除的是解析表示疑点；3069/3369身份、sheet3362延迟适用性、延迟测量误差和物理零点仍未解决。
+
+![恢复波形的已登记来源审计；探索性，时间和归一化量按原文件，非局域场测量](recovered_data_audit.png)
+
+图来源exp_14db772b885bb52da18d2316。横轴为文件时间坐标，缺共同物理零点；幅度依原导出定义，不能当局域场。该图生成时的初步“可用”判断由后继false及下图的阻断解释替代。
+
+![恢复原始与导出波形的控制及两条后继路线；探索性，时间ns，归一化幅度无量纲](constraint_routes.png)
+
+图来源exp_d7c71b5f41d373c7d6c308eb；文件ID、单位、未知零点和探索状态由图及本段共同界定。PNG保留当时两处公式表示差异，需结合随后共享公式展开控制阅读，不能称两处数值错误。新增synthesize_constraint_audit.py汇总PNG调用在执行准入时被拒绝：“Remaining discrimination controls/analysis cannot fit; replan or retain an explicit inconclusive result before admitting another experiment”。该调用无成功回执、无可计入的新结果；报告仅嵌入已登记成功图，不经terminal绕过执行。这里是累计分配门控，不能等同整个研究剩余时间为零。
+
+|比较路线|若输入齐备可作出的相反决定|当前具体阻断及重开条件|
+|---|---|---|
+|同炮必要时序|实测允许域内若局域极性/路径功/持续时间不足并超过传播误差，则排除该见证；否则仅保留条件允许|确认共同发射/场时间零点，触发、线缆、PMT、光/粒子传播修正是否已应用及符号；给出冲激响应和不确定度；建立HXR/远端dI/dt到局域Ez的物理映射；先核定3362延迟适用性|
+|真实探测器接受度|有依据的外部输运及响应若将见证映出观测接受度，则拒绝其对该诊断的兼容；若兼容仍须证明场生成|取得相对轨迹坐标的探测器姿态、有效区域和栅网/图像配准误差；5 mm至实际诊断的外场/回流；特定膜层的能损及响应标定；产额还需粒子权重|
+
+论文Fig1/Fig4提供源至网26 mm、网至探测器69 mm、网条0.4 mm，以及10 μm Al+109 μm HD-V2穿透要求约≥3.15 MeV，不能据此自动构造全部探测响应。代表轨迹约3 MeV处于5 mm计算边界，不能仅据膜阈值和出口角直接裁决实际探测兼容性。原图60403619/60403766已本地可读，扫描器元数据不提供模型坐标配准。两路线若输入齐备，原规划各约2400秒完整周期，含控制和评估；这只是规划上限，没有实际执行新的物理比较，亦未重新授予额度。
+
+**本周期规划出口blocked/inconclusive；没有机制判别。** 只在以上新增输入能改变必要条件或探测兼容判断，且完整控制/解释/独立评估成本在原期限内可负担时重开。来源缺口不证伪任何物理机制；原始四项目标仍均不足。共享公式修复与完整下载也不给物理复现加分。
+
+## 下一实验的可检验介入、预测及重开条件
+
+当前决定是结束资料核验周期，保留两种电功来源解释，交付有界结果与具体重开条件。两项后处理路线已按实际恢复内容比较：同炮时序必要条件、真实探测器接受度映射；各自有可改变决定的规则，但均缺必要物理映射，未启动新的轨道或PIC。具体核验见下一节。此前WSL公开API的HTTP 403记录保留于[访问记录](figshare_access.json)，只代表该历史访问路径；Windows原生HTTPS随后恢复完整公开版本。DOI [10.6084/m9.figshare.30860120.v1](https://doi.org/10.6084/m9.figshare.30860120.v1)的**211个文件、994579605字节现已全部本地化并完成完整性核验**，不再沿用“内容仍不可访问”的旧结论。历史134文件部分清单和403响应未被覆盖。
+
+|待约束量|当前实际证据|分类|
+|---|---|---|
+|局域Ez相对电流极性|已读设置、Rogowski和远端B-dot信息，未取得测量到局域Ez的有标定关系|仍为实验未知|
+|质子实际路径积分|给定场Wz约3 MeV；恢复的充电电压/总电流不能替代该路径功|条件计算|
+|局域场持续时间|有波形时间列与延迟记录；共同物理零点、响应和与局域过程关系未核定|不能检验必要时序|
+|回流位置及闭合几何|R=2/5/10 mm、H=2.5/5 mm仍为条件包络|未约束到实验|
+|真实探测接受度|3366设置记录95 mm、10 μm Al、A-4网格及原图可读；坐标配准和外部输运仍缺|不能由5 mm出口角代替|
+
+下一项会改变原物理结论的检验是：**具有储库/回流的有限间隙CH2系统中，配对比较连续载流与270 μm段的库存守恒中性重分配，并追踪最终进入径向诊断接受度的质子**。参考2.5 mm间隙、60°锥、0.5 mm孔半径、约260 kA；ne、Te、质量分数、电离态和外回路均须来源明确，未知值显式列为条件。禁止预设目标3 MV或删除Maxwell分量。
+
+介入与预测按预注册完成后才执行：
+
+- 对轴向供能磁偏转候选，预期探测质子的正轴向功Wz足以解释增能，Wr非主供能；必须同步出现可达的局域极性及足够磁偏转。若受控数据中Wz在不确定度内不足且Wr供给主要能量，则拒绝其在所测域内的纯轴向子模型。当前28条反向见证不能要求实验一定产生该场。
+- 对直接径向供能候选，预期探测质子的Wr解释主要增能，且具有与源介入相应的自生成Er。若在相同误差门控下主要是Wz供能，则拒绝所测域内的径向主供能子模型。Wr显著仍不能唯一识别电流中断、亏损或束尾场来源。
+- 只有上述复现合格后，才选择一次带实际电荷、动量、电流和供能账本的储库电子补充或定向注入介入。亏损驱动候选预期补充电子在降低净正电荷的同时抑制Wr和径向能量；束候选的符号/幅度须依据实际形成的束和电流历史事先固定。若介入同时改变不可分离的供能与电流，或两预测重叠，则保持未识别，不追认机制隔离。当前没有可信的定量增益预测，不编造响应大小。
+
+相同几何的零轴向电压配对列为未来合格场形成比较的必要控制：其场、电流、边界和供能一致性必须另行核定。静态B且E=0时磁力不做功只能验证推进/能量规则，不能由此推断实验局域极性、场可达性或某种机制的存在。当前资料周期没有新增该轨道或PIC控制。
+
+记录应包括真实表面交叉q w、储库电荷转移、外部功、场粒子能量和逐面Poynting流；每个逃逸/电极损失事件的x、p、权重及独立Wr/Wφ/Wz历史；同时记录角度和磁力方向变化，不用ΔK补造分量功。源尺寸和持续时间必须按论文探测器接受度和虚源重建定义比较。
+
+误差门控沿用而不削弱：配对完整残差绝对值之和须小于待归因氢增能差绝对值的20%；独立总电功L1误差<5%只是必要条件，还须证明分量功、相关场尺度和探测尾部的不确定度不会翻转机制分类。同步连续性及能流应有独立基准和相关边界/空间控制。若响应差接近零，不能凭比值判“无效应”，须预注册绝对分辨率并保留未决。本轮60°/90%阈值仅选择时间诊断，不是这些动态精度门限。
+
+重开须同时具备：明确有限电极、外供能及回流实现；库存守恒介入；同步真实通量和逃逸粒子分量功历史；可支持分类的误差控制；匹配源、输入、硬件和数值条件下实测的完整配对+敏感性+分析+审查成本。旧CPU周期柱12 ps执行324.72–344.60秒，只能在同配置增加时长时外推，0.3 ns双例仅执行约16236–17230秒，尚不含控制和审查；不能移植为新几何报价或普遍不可行证明。新的完整成本未知，所以此处提出条件检验而不启动重复演化。
+
+最关键的新观测是发射时局域Ez相对电流的极性、路径积分及时间历史，同时测净电荷/真实表面转移和返回电流。它会直接决定反向轴向见证是否值得纳入实验解释，或是否优先挑战径向供能源。只有远端电流或终态径向能角不足以给出该判别。
+
+## 证据交付与未解决原命题
+
+原始独立审查保留；有限闭合回流的有界报告已独立接受，但新增时序、条件输运、几何需求和来源/公式控制均未被提升为实验验证。没有完成四项原始目标：受控自洽复现；实验范围内的电功方向归因；径向场竞争来源证伪；未使用条件的独立预测检验。可以提交的局部成果是方向到功方向推断的条件反例，以及具体时序诊断和源几何预算；它们改变下一实验设计，但不替代原目标。
+
+关键复现文件：analyze_orbit_timing.py、verify_retained_timing.py、timing_inputs/、orbit_timing.json、timing_verification.json；旧动态xpinch_transport.py、transport_source.py、transport_hooks.py及transport_audit_inputs/；静电electrode_bem.py、electrode_linearity_control.py、electrode_closeout_inputs/；原始回执清单experiments/及各对应实验workspace。图像全部复用已保留输出，未启动proof或为图重复运行求解器。科学判断须由独立评估核定。
+
+
+## 1. 证明或支持主目标：原始主命题的支持证据
+
+**同一原始主命题**为：“实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。”本报告对它的支持评级S=50/100；相应反驳评级为100−S=50/100。证据充分度单列为15/100。这是有界证据评价，不是校准后的真值概率；50并不表示已完成一半验证。
+
+目前没有足以正向确立这项实验物理命题的结果。PIC产生了可审计的场粒子演化、边界敏感性和干预响应，但完整残差远大于待归因响应；其实际有限间隙场源、库存与外供能映射未通过门控。静电球源和有限电极给出的电荷需求具有条件诊断价值，未证明电流中断会生成所需径向场。实际依据为exp_a4feb1b42ba4813520a733b3、exp_9f5a7ac8fae76e85ed5b241e、exp_9ebf568561c8dfee8d11e8ed及独立review_d04c77dd7df797146564429d。原始四项标准保持原样，工程执行不计作物理完成。
+
+上述50/50与充分度15/100沿用独立旧报告评估report_db2bb4bbbaa636a465ccbfe5对原命题的记录，并与当前新增条件输运相容：后者没有增加实验场源可达性的证据。该审查记录的原目标完成评分为discriminate 0.4、reproduce 0、rivals 0、predict 0；它只衡量有界辨识贡献，不能把原问题标成已回答。当前未申报新的整体科学支持裁决。
+
+## 2. 证伪主目标：对同一原始主命题的反驳证据
+
+**反驳评级50/100，与上一节严格互补；证据充分度仍为15/100。** 给定场条件中的Er=0见证，是对“径向末态必然要求径向电功”这一不受限推断的可信反例。它不充分反驳上节包含“实验约束下”的原始主命题，因为3 MV及相对反向极性没有建立实验可实现性。case1实际Wz=2.998852 MeV而Wr=0的存在性证据来自exp_35f0f72c478f6347343b4c04和exp_d01b413d3cf6bc0069e4f12d；独立审查明确接受其局部意义，整体root裁决仍为needs_revision/unresolved。
+
+新增exp_f4f5ee67554740b0487d6171表明所选有限闭合回流与锥面损失并未消灭全部条件见证，削弱了仅以无限柱场几何瑕疵否定这些见证的理由；独立推进exp_71179d2d3d826c2ca844fa78和解析极限exp_886dbf2538979be18578c752只支持数值控制。它们均为探索记录，尚无新的独立科学判决。真实电极电场、回流电流、局域场生成、储库供能及探测器接受度未在该模型中自洽实现。
+
+因此，实验范围内的初始轴向供能假设保持未决；原始径向电流中断主命题亦未被充分证伪。失败模拟、零计数、缺少历史或预算终止均不算物理反证。本次不存在对原命题的数学证明或全参数域排除。
+
+## 3. 证明或支持其他同等价值目标：已建立的机制可辨识性结论
+
+**实质结果：在声明的静态给定场和有限吸收间隙内，轴向电功与磁偏转能够产生近径向MeV首次逃逸；径向终态本身不唯一确定电功方向。支持评级95/100。** 该95/100评分由旧报告评估report_db2bb4bbbaa636a465ccbfe5记录，局部接受理由见review_d04c77dd7df797146564429d：case1为明确存在见证，Er=0、约3 MV指定轴向电势、2.5 mm间隙、5 mm径向代理边界及最多1 ns时间窗；独立Boris、三档步长、洛伦兹力符号和电功一致性检查支持该见证。原始主回执exp_35f0f72c478f6347343b4c04及控制exp_d01b413d3cf6bc0069e4f12d可追溯。这里的独立认可限于审查所读源码和JSON；审查未检查NPZ，不能将文件哈希替代内容检查。
+
+它的可比科学价值在于直接回答原问题的核心推断环节：哪些观测足以区分加速与偏转。一个可靠的条件反例足以纠正从终态方向直接推断能量来源的逻辑，不需要先完成所有竞争场源的模拟。其价值是机制可辨识性，不能等同于完成整项实验解释；外加场的物理来源、能谱产额、真实源尺度及角分布仍不属于这个结论。
+
+新增有限回流结果扩展了可研究的条件输运范围，但仅作为上文明确标识的探索性后继；本节不授予它独立95分或实验验证资格。时序代理、源几何预算和数值审计作为有用的限定结果交付，不用例行控制来填补“同等价值科学目标”。没有启动proof轨，也没有proof_exp_...结果可合并。
+
+## 报告状态、图件缺项及复现入口
+
+本报告纳入已完成的exp_d1d3481882bdd1f76bb68df8、完整来源审计exp_14db772b885bb52da18d2316、约束控制exp_d7c71b5f41d373c7d6c308eb、共享公式控制exp_990cdf121174b3599543b59e及全部相关失败。已有有限回流三张PNG和来源审计两张PNG均已登记并嵌入。有限回流场切面、物理零点与真实探测器映射仍缺失。旧report_db2bb4bbbaa636a465ccbfe5接受旧快照，report_7ff25b24380f9651fb0e6b46仅接受return_transport范围报告，均不能覆盖本轮新增资料控制；更新报告提交新的独立评估，不请求科学完成。
+
+关键来源文件：finite_return.py、return_controls.py、axial_cold_start.py、xpinch_transport.py、transport_source.py、transport_hooks.py、electrode_bem.py、audit_recovered_data.py、check_recovered_constraints.py；共享公式控制程序为verify_shared_formulas.py，源身份以原生回执exp_990cdf121174b3599543b59e为准。关键数据包括return_inputs/、timing_inputs/、figshare_30860120/DOWNLOAD_MANIFEST_FULL.json、data_audit.json、constraint_control.json、shared_formula_control.json。旧报告保存于RESULTS_before_constraint_closeout.md；未改写历史失败、成功或审查回执。
+

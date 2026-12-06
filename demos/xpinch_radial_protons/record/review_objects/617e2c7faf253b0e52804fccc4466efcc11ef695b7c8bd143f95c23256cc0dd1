@@ -1,0 +1,24 @@
+{
+  "id": "note_03ab026609ed08f1f87d83f2",
+  "created_at": 1796464168.6379452,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5\u5df2revise\u610f\u89c114a3050214c54411acef8cf5e00fd790\u53cadirector_46772cf38ad64f2fc25f66bc\u3002\u5df2\u5b8c\u621010\u6761\u6765\u6e90\u53ca\u533a\u95f4\u6838\u5bf9\uff0c\u4e0d\u91cd\u542f\u65f6\u5e8f\u626b\u63cf\u62161800\u79d2\u989d\u5ea6\u3002\u65b07200\u79d2\u5468\u671f\u4ec5\u68c0\u9a8c\u95ed\u5408\u56de\u6d41\u548c\u9525\u9762\u8f74\u5b54\u662f\u5426\u4fdd\u7559case1/2/9\u53ca229\u7684\u9996\u6b21\u9003\u9038\u5206\u7c7b\uff0c\u5148E=0\u5b88\u6052\u91cf\u534a\u89e3\u6790\u6c42\u79ef\uff0c\u518d\u5c11\u91cf\u914d\u5bf9\u548c\u72ec\u7acbBoris\u3002\u52a8\u6001\u6709\u9650\u95f4\u9699\u95e8\u63a7\u4ecd\u5931\u8d25\uff0c\u4e0d\u80fd\u66ff\u4ee3\u81ea\u6d3d\u590d\u73b0\u3002Figshare API403\u8bbf\u95ee\u5931\u8d25\uff1b\u5185\u5bb9\u672a\u77e5\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_0deb5e55e360859f26dae706",
+    "exp_d0834a2e69c4b768a907cf53"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "finite_return": "\u5b58\u6d3b\u4f18\u5148\u6311\u6218\u53cd\u5411Ez\u751f\u6210\uff0c\u635f\u5931\u4f18\u5148\u51e0\u4f55\u548c\u5f84\u5411\u529f\uff1b\u5305\u7edc\u8de8\u5206\u7c7b\u5219\u6d4b\u56de\u6d41\u3002",
+    "old_scan": "\u6ca1\u6709\u65b0\u589e\u51b3\u7b56\u4ef7\u503c\uff0c\u4e0d\u91cd\u590d\u3002",
+    "full_PIC": "\u65e7\u5b8c\u6574\u6210\u672c\u4e0e\u8fb9\u754c/\u80fd\u91cf\u95e8\u63a7\u4e0d\u6ee1\u8db3\uff0c\u4e0d\u6267\u884c\u3002"
+  },
+  "estimated_seconds": 7200.0,
+  "evidence_bindings": {
+    "exp_0deb5e55e360859f26dae706": "9c90e2d137c1d295c1f8806c226a6e599791e85a29e30c65a2b53cb1c54634af",
+    "exp_d0834a2e69c4b768a907cf53": "7bde209904635343e520f02124736111d65bb370fae2eb3e22aa23ff91e6cd17"
+  }
+}

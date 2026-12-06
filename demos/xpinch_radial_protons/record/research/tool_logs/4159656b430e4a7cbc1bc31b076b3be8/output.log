@@ -1,0 +1,54 @@
+clock 1796464739.7748945 remaining 11097.92263841629
+exp_eb13a686e6136938ba7fd760 succeeded xpinch_boundary.py {'wall_seconds': 686.70925996796, 'returncode': 0, 'timed_out': False}
+exp_f04b591f112ec50b67de697d succeeded field_source_bounds.py {'wall_seconds': 0.454971820989158, 'returncode': 0, 'timed_out': False}
+exp_f402cacde1e9e0b97439e4c2 succeeded xpinch_diagnostic.py {'wall_seconds': 84.90278622496407, 'returncode': 0, 'timed_out': False}
+exp_f4f5ee67554740b0487d6171 succeeded finite_return.py {'wall_seconds': 3.778122572985012, 'returncode': 0, 'timed_out': False}
+exp_f746809d1673b2a05684a66d succeeded electrode_bem.py {'wall_seconds': 22.93338744295761, 'returncode': 0, 'timed_out': False}
+exp_f96f105d9f0eed20b0f5f3ad succeeded xpinch_repaired.py {'wall_seconds': 88.46674135199282, 'returncode': 0, 'timed_out': False}
+exp_fa2a97257012090ddaf3cad5 succeeded compare_boundary.py {'wall_seconds': 1.3105954939965159, 'returncode': 0, 'timed_out': False}
+exp_ffb1942f18a80230a14c836f succeeded finite_gap_orbits.py {'wall_seconds': 80.75031938694883, 'returncode': 0, 'timed_out': False}
+review [{"id": "report_5cf1ca11c2f79505064e98fa", "status": "failed", "created_at": 1796463586.981695, "reason": "承接已revise的9B意见14a3050214c54411acef8cf5e00fd790和已登记交接handoff_bd8eb267ce2c0ea388031281。请独立评估原目标未决的有界报告，特别核对两项成功回执exp_0deb5e55e360859f26dae706与exp_d0834a2e69c4b768a907cf53、10条保存轨迹控制、3条可测与25条缺历史、延迟区间下界15.41737111156963ps对原>10ps规划阈值的支持，以及独立Wz历史和动能阈值的区别。60度不是磁偏转起点，小给定场功残差不能赋予PIC资格。保留原1800秒累计周期、失败回执和独立科学审查权限；不请求原目标完成或探索性证据晋级。", "target": null, "report": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/RESULTS.md", "source_report": "research/RESULTS.md", "packet": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/packet.json", "report_sha256": "733f65535407107f66c84f2eef97cb892b3d5dc23c46b1abf43070b1313ec2ae", "packet_sha256": "f5a3d091e8cba3ed3d8b5a8a00f1fa3e01bac77eac32fdde5f1ca7531889c46e", "authority": "Report review only; never scientific claim acceptance", "current_report_unchanged": true, "attempts": 1, "error": "The research tree changed during goal synthesis", "resolved_at": 1796463932.8120325}]
+{
+  "cases": 32,
+  "dt_ns": [
+    2e-05,
+    1e-05,
+    5e-06
+  ],
+  "event_all_match": true,
+  "max_angle_error_deg": 0.0005427842057201815,
+  "max_position_error_um": 0.0018331686820471926,
+  "max_fine_work_error": 5.258521026026604e-09,
+  "max_dop_half_angle_error_deg": 1.751022118412493e-07,
+  "max_dop_half_position_error_um": 1.5426622479697614e-07,
+  "checks": [
+    {
+      "reference": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "plane",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748472987,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 0.4199854505482812,
+        "angle_deg": 99.453590092688,
+        "energy_mev": 2.9988620047401353,
+        "wz_mev": 2.9988520047397254,
+        "wr_mev": 0.0,
+        "work_error": 1.6490512659098992e-12,
+        "nfev": 7871,
+        "success": true,
+        "survives": true
+      },
+      "boris": [
+        {
+          "event": "radial_boundary",
+          "end_ns": 0.23154487234531793,
+          "end_x_mm": 5.000000000000004,
+          "end_z_mm": 0.4199801002724106,
+          "angle_deg": 99.45364836270141,
+          "energy_mev": 2.9988618712368664,
+          "wz_mev": 2.9988516192285344,
+          "work_error

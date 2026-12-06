@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "search": {
+      "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+      "title": "Search",
+      "type": "string"
+    },
+    "experiment": {
+      "pattern": "^[a-z][a-z0-9_-]{0,95}$",
+      "title": "Experiment",
+      "type": "string"
+    },
+    "deviation_reason": {
+      "anyOf": [
+        {
+          "maxLength": 2400,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Deviation Reason"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxProperties": 12,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "interpretation": {
+      "maxLength": 2400,
+      "minLength": 1,
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "issue_conflict": {
+      "anyOf": [
+        {
+          "maxLength": 2400,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Issue Conflict"
+    }
+  },
+  "required": [
+    "search",
+    "experiment",
+    "interpretation"
+  ],
+  "title": "Feedback",
+  "type": "object"
+}

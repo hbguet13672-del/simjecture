@@ -1,0 +1,161 @@
+Exit code: 0
+scope_review_plan.json {
+  "id": "note_1c529428d786d190e7b5983f",
+  "created_at": 1796455359.848159,
+  "authority": "worker_note",
+  "statement": "承接已revise意见b203969822f74e6bb8aec9460f8261d6及director_273888e8f0ec162f67f5d103：加载轨迹与后处理已完成，残差−0.564737161868397 J为氢增能5.74169159倍，阻断机制归因。REPAIR_DECISION.md、WINDOW_PLAN.md、window_budget.json已核销原4200秒及1200秒子周期，未重新起算。先请求4ps诊断范围独立方法审查；不将记账改善称作数值修复，不扣纯场残差。后继实验需固定几何与共同初态/供能基准，显式记账电荷补充或电子定向流干预引入的电荷、电流及能量，保留完整Maxwell反馈，测Wr/Wphi/Wz、终态能角及偏转；优先判定下一自洽实验应操纵的源变量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306",
+    "exp_03b3dc88db99f322daac60fe",
+    "exp_aed4df4ce709b911e0129312"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {
+    "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13",
+    "exp_d244b2792f93dab621fd1306": "3bc4be975b3e69e740102ef8ceeb217c2b7dd6d5dbfee29572a0976e6499db40",
+    "exp_03b3dc88db99f322daac60fe": "e139274209904dcca3c4c7c855ae00b4237db74225f36e40f0f9ec1204c9184a",
+    "exp_aed4df4ce709b911e0129312": "be05a6ff76f1c127f54a23bc0d0deabbe8ce8f239ad17a5127f663188337c951"
+  }
+}
+scope_method_submission.json {
+  "id": "method_a04321536eb0a252b7f75860",
+  "status": "queued",
+  "created_at": 1796455397.1434042,
+  "binding": {
+    "source": "xpinch_repaired.py",
+    "inputs": {
+      "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "sources": {
+    "xpinch_repaired.py": "\"\"\"Frozen 3-D throughput prototype; exploratory, never physical qualification.\nPlan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.\n\"\"\"\nimport os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\nos.environ['OMP_NUM_THREADS']='4'\nimport json, time, math, tarfile, traceback, argparse\np=argparse.ArgumentParser();p.add_argument(\"--dt-fs\",type=float,required=True);p.add_argument(\"--steps\",type=int,default=2000);p.add_argument('--refine',type=int,default=1);args=p.parse_args()\ndt_requested=args.dt_fs*1e-15; nsteps=args.steps\nassert nsteps>0\nfrom pathlib import Path\nimport numpy as np\nstart=time.monotonic()\nr={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f','plan_ref':'xpinch_field_ledger'}\ntry:\n from pywarpx import picmi, callbacks, particle_containers, fields\n c=299792458.; e=1.602176634e-19; me=9.1093837139e-31; eps=8.8541878128e-12; mu=1.25663706212e-6\n ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10.\n vd=-I/(e*ne*math.pi*a*a)\n # Gaussian jz=en|vd| exp(-r^2/a^2); Btheta=mu I/(2pi r)*(1-exp(-r^2/a^2)).\n grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)\n solver=picmi.ElectromagneticSolver(grid=grid,method='Yee')\n sim=picmi.Simulation(solver=solver,time_step_size=dt,max_steps=nsteps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs',warpx_serialize_initial_conditions=True)\n species=[]\n for name,charge,mass,frac,drift,temp in [('electrons',-e,me,1.,vd,Te),('hydrogen',e,1.67262192595e-27,0.25,0.,Ti),('carbon',6*e,12*1.66053906892e-27,0.125,0.,Ti)]:\n  # CH2: nH=ne/4, nC=ne/8. Drift proper velocity uses gamma*v in m/s.\n  uz=drift/math.sqrt(1-(drift/c)**2)\n  dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)\n  sp=picmi.Species(name=name,charge=charge,mass=mass,initial_distribution=dist)\n  sim.add_species(sp,layout=picmi.GriddedLayout(grid=grid,n_macroparticle_per_cell=[1,1,1])); species.append(sp)\n rr='(x*x+y*y+1.e-40)'\n bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\n sim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\n sim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=nsteps,data_list=['E','B','J','rho','divB'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\n sim.add_diagnostic(picmi.ParticleDiagnostic(name='particles',period=nsteps,species=species,data_list=['position','momentum','weighting'],write_dir='raw/partic
+scope_status.json {
+  "global_goal_review": {
+    "enabled": true,
+    "interval_seconds": 3600,
+    "interventions_enabled": true,
+    "require_full_read": false,
+    "role": "global_goal_reviewer",
+    "scope": "entire_campaign",
+    "authority_rank": "highest_experiment_design",
+    "reading": null,
+    "policy_revision": 1,
+    "next_review_at": 1796457837.5416996,
+    "last_slot": 2,
+    "skipped_slots": 0,
+    "pending": null,
+    "last_error": "Extra data: line 2 column 1 (char 391)",
+    "last_review_at": 1796451190.97675,
+    "latest": {
+      "scientific_correctness": {
+        "status": "unresolved_material_issue",
+        "findings": [
+          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+          "The PIC boundary conditions absorb fields and particles on every face and provide neither conducting electrodes nor current replenishment. Approximately 5% of the initial domain energy leaves during the 0.2 ps timestep comparison. Extending this initial-value problem to 0.3 ns could produce current disruption and charge separation through boundary depletion. Their relation to the experimental disruption remains unresolved [root:exp_9aab036146396183101be452; root:exp_6bf2b2365bfe84693a621600; root:exp_a40b97ab6a53c08708096aa8; root:exp_4b20c8c23d01dff6fc3afbc7].",
+          "The PIC initialization is not yet linked to an experimental mass inventory. Its fully ionized Gaussian CH2 column has line mass approximately 2.1e-10 kg/m, compared with the paper's initial fiber line mass of approximately 7e-7 kg/m. A tenuous post-disintegration region could contain only a small fraction of the original mass, but that fraction, surrounding plasma, and current path have not been established. Consequently the initialization cannot yet support experimental reproduction [root:exp_9aab036146396183101be452; root:file:klir2026.txt].",
+          "At the PIC peak density, lambda_D/dx=0.00238 and electron skin depth/dx=0.170. Agreement between 2 fs and 1 fs over 0.2 ps does not establish accuracy of charge-separation fields, current redistribution, or the energetic proton tail over the acceleration interval. This is a material unresolved numerical issue, not a physical refutation [root:exp_6bf2b2365bfe84693a621600; root:exp_a40b97ab6a53c08708096aa8; root:exp_4b20c8c23d01dff6fc3afbc7].",
+          "The prescribed-field escape criterion at r=5 mm and 60–120 degrees is a model diagnostic. Experimental radial detector acceptance, continued magnetic deflection, conical electrodes, and the return-current geometry have not been mapped to it. The imposed 3 MV is an energy-motivated model input rather than a measured local voltage. Reverse relative polarity is also an unverified experimental condition [root:exp_35f0f72c478f6347343b4c04; root:exp_ffb1942f18a80230a14c836f; root:file:klir2026.txt].",
+          "The paper infers a virtual source approximately 210 micrometers in diameter and 270 micrometers in height, and a pulse-duration upper bound below 1 ns. Initial particle radius and time to reach an escape surface are different observables. A simulation must compare equivalent source and timing definitions [root:file:klir2026.txt; root:file:AXIAL_FINDINGS.md].",
+          "The original orbit scan exceeded its canonical-momentum tolerance: 3.628e-7 versus 1e-7. Selected refinements support particular witnesses but do not certify all scan rows. No additional full-scan convergence exercise is warranted merely to repair this qualification label, because it would not close the experimental field-generation gap [root:exp_ffb1942f18a80230a14c836f; root:exp_0bb914ef0999de2a
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+
+GUIDE RELEVANT
+13 call lab.review with its experiment ID and your argument, then end the turn.
+63 an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+101   If storage blocks useful work, record the required allowance and reason in lab.note.
+199 - Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+202   stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+204   lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+228   p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+233 - lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239   lab.review_status('review_ID') to retrieve the decision and required next experiment.
+248   A goal node is not a registered claim ID; do not pass it to lab.review or create a
+257   Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+328 and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+491 Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payloa
+DOI
+045001 (2019) .
+[44] C. Stollberg, E. Kroupp, D. Mikitchuk, P . Sharma, M.
+Cvejic, V . Bernshtam, R. Doron, E. Stambulchik, Y . Maron,
+A. Fruchtman, I. E. Ochs, N. J. Fisch, and U. Shumlak,
+Observation of fast current redistribution in an imploding
+plasma column, Phys. Rev. Lett. 130, 205101 (2023) .
+[45] D. Klir, Experimental data from hybrid X-pinch experi-
+ments on XP and MAIZE, 2025, 10.6084/m9.fig-
+share.30860120.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-7
+FINDINGS
+{"review_ref": "bcd90b75197049b4bb929a8520d914a0", "plan": "note_36fa253d62b596d34c80c634", "parent_experiment": "exp_f4f5ee67554740b0487d6171", "pilot_survivors": 1, "pilot_cases": 2, "pilot_interpretation": "one closed-field success in the two-configuration feasibility pilot, not a probability", "total_representatives": 32, "closed_representatives": 24, "uncontrolled_survivors": 18, "survivors": 18, "controls_pass": true, "min_angle_margin_deg": 5.385491206177733, "max_trace_work_residual_mev": 1.1877610006649775e-11, "max_endpoint_energy_error_mev": 8.881784197001252e-16, "checks": [{"case_id": 1, "kind": "column", "geometry": "plane", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1015, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 4.947597886939548e-12}, {"case_id": 1, "kind": "column", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1015, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 4.947597886939548e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 2.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1191, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 5.004885395010206e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 2.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1095, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 4.994005209368879e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1157, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 5.005107439615131e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1057, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 4.992672941739329e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 10.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1149, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 5.005551528824981e-12}, {"case_id": 1, "kind": "closed", "geometry": "cone", "return_radius_mm": 10.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1051, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 4.994671343183654e-12}, {"case_id": 2, "kind": "column", "geometry": "plane", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1067, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 3.678168880583144e-12}, {"case_id": 2, "kind": "column", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1067, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 3.678168880583144e-12}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 2.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1239, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 1.0150547069542881e-11}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 2.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1163, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 7.387646050460717e-12}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1197, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 8.881784197001252e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 1.0150991158752731e-11}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1115, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 7.388534228880417e-12}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 10.0, "closure_length_mm": 2.5, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_points": 1201, "end_time_error_ps": 0.0, "end_position_error_um": 0.0, "end_energy_error_mev": 4.440892098500626e-16, "end_angle_error_deg": 0.0, "max_work_residual_mev": 1.0150102980333031e-11}, {"case_id": 2, "kind": "closed", "geometry": "cone", "return_radius_mm": 10.0, "closure_length_mm": 5.0, "I_ka": 260, "relative_polarity": -1, "voltage_mv": 3.0, "initial_ev": 10.000000000000004, "gap_mm": 2.5, "trace_p
+
+Full console and rotated archives: tool_logs/f418fdd4a7584f25b550bf11e4d3eaae/

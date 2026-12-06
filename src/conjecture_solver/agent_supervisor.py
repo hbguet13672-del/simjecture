@@ -78,6 +78,39 @@ def next_assignment(claims: list[dict[str, Any]]) -> tuple[str, str]:
     )
 
 
+def parse_judge_text(result: str) -> dict[str, Any]:
+    """Keep one complete verdict, optionally preceded by explicit progress metadata."""
+    result = result.strip()
+    if result.startswith("```json\n") and result.endswith("\n```"):
+        result = result[8:-4]
+    elif result.startswith("```\n") and result.endswith("\n```"):
+        result = result[4:-4]
+    try:
+        verdict = json.loads(result)
+    except json.JSONDecodeError:
+        # Providers may prepend a status paragraph or a review_status object.
+        # Neither can contain a decision; never choose between two verdicts.
+        start = result.find("{")
+        prefix = result[:start] if start >= 0 else ""
+        if start < 0 or len(prefix) > 4096 or prefix.lstrip().startswith("["):
+            raise
+        verdict, end = json.JSONDecoder().raw_decode(result, start)
+        suffix = result[end:].strip()
+        if (
+            start == 0 and isinstance(verdict, dict) and set(verdict) == {"review_status"}
+            and isinstance(verdict["review_status"], str) and verdict["review_status"].strip()
+            and end <= 4096
+        ):
+            verdict = json.loads(suffix)
+        else:
+            fenced = prefix.rstrip().endswith(("```json", "```"))
+            if start == 0 or (suffix and not (fenced and suffix == "```")):
+                raise ValueError("Judge must return one complete JSON object") from None
+    if not isinstance(verdict, dict):
+        raise ValueError("Judge verdict must be an object")
+    return verdict
+
+
 def parse_judge_stream(
     path: Path, backend: str = "agy", *, allow_readonly_tools: bool = False
 ) -> dict[str, Any]:
@@ -129,14 +162,7 @@ def parse_judge_stream(
             result = response.strip()
     if result is None:
         raise ValueError("Judge did not return a successful complete result")
-    if result.startswith("```json\n") and result.endswith("\n```"):
-        result = result[8:-4]
-    elif result.startswith("```\n") and result.endswith("\n```"):
-        result = result[4:-4]
-    verdict = json.loads(result)
-    if not isinstance(verdict, dict):
-        raise ValueError("Judge verdict must be an object")
-    return verdict
+    return parse_judge_text(result)
 
 
 class AgentSupervisor:

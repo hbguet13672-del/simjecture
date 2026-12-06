@@ -1,0 +1,123 @@
+Exit code: 0
+{
+  "status": "running",
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 236.87,
+      "resident_memory_bytes": 238284800
+    },
+    "elapsed_wall_seconds": 60.090387196978554,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 27380028,
+    "observed_at": 1796450870.0481584
+  },
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f402cacde1e9e0b97439e4c2/workspace"
+}
+of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+microscope image recording proton tracks at the location marked
+by the green rectangle in part (b).
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-3
+
+pinhole camera and the ion slit-step wedge spectrometer
+[33]. These observations provide the key insights into the
+parameters of the ion source, which are essential for
+understanding the ion acceleration mechanism.
+Discussion—Ion acceleration in current-carrying plasma
+configurations has been studied since the 1950s [7,34],b u t
+the underlying mechanism remains unexplained [15].O u r
+hybrid X-pinch experiments reproduce several earlier
+observations while also providing new insight into the
+acceleration process.
+A key result from both MAIZE and XP is the proton
+acceleration to 3 MeV . This energy corresponds to an
+acceleration voltage ∼20 times higher than the MAIZE
+output voltage. The voltage multiplication may arise from
+rapid disruption of the conduction current, likely on a
+subnanosecond timescale [16]. Supporting this, a fast B-dot
+probe on MAIZE detects a sharp dI=dt dip during the hard
+x-ray pulse, with the fast Fourier transform showing a
+frequency spectrum extending to 1.5 GHz. Importantly, the
+current dip is only a response to rapid changes within the X
+pinch itself. This raises a critical question: what generates
+the impedance Z causing the current drop and driving the
+voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+discussion in [16]). From this perspective, it is worth
+noting that the emission of energetic particles correlates
+with the gap formation seen in Fig. 2. This observation
+suggests that the current disruption could be caused by the
+transition from a collisional current in unstable plasmas to a
+beam current in a collisionless gap [16]. Additionally, the
+formation of this gap highlights the importance of using
+low-mass fibers, as confirmed also in neutron-producing
+experiments with deuterated fiber Z pinches [35] and X
+pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+therefore fundamentally different, with the low mass
+leading to early implosions. Multiple implosions and
+explosions during the current rise allow gaps to be formed
+at later times, enabling proton acceleration at sufficiently
+high currents even on MAIZE with a 200 ns rise time.
+Multiple proton pulses may occur but do not hinder
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+  To expose physical coverage and measured cost, register a successful JSON output:
+  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+    quantity='3D physical time reached', unit='ns', target=20.5, baseline=0,
+    estimate_rate=True, series='same-model-grid-seeded',
+    limitations=['Core has only three cells across; startup throughput may change']).
+  The target, units, baseline and series are your declarations, not acceptance criteria.
+  The host verifies the recorded value and shows a linear same-case throughput estimate.
+  Separate different grids, geometries and restarted windows into different series;
+  do not extrapolate an analysis runtime as simulation throughput. Use measured coverage
+  and remaining cost to choose useful next work. You retain control over your strategy.
+- After building a new instrument, add its descriptor to the configured capability
+  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+  worker, or omit machine for a local instrument. A study with one SSH worker can infer it.
+  Use the returned name (the machine-scoped alias) in run/method/commit/read_instrument.
+  Existing identities cannot change; new runtime variants need new names and qualification.
+
+Full console and rotated archives: tool_logs/6957e231c678487d935bab15f0f87e79/

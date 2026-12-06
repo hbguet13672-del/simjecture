@@ -1,0 +1,71 @@
+{"role": "tool", "tool_call_id": "call_fc7e7905dac74a78861470a7859d9528"}
+CONTENT:
+Exit code: 0
+applications, as the most energetic beam can be isolated
+using thicker absorbers.
+So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+are bent in the azimuthal magnetic field. This hypothesis is
+precisely what the well-defined A-K gap of the hybrid X
+pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+opposite side of the X pinch [see Fig. 1(a)]. Based on this,
+we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+current has a significant radial component jr generating a
+radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+acceleration are needed. Proton radiography offers a suitable
+approach and is planned for future experiments. Given the
+10 μm of Al and a single layer of 109 μm thick HD-V2
+film, indicating a proton end-point energy of at least
+3.15 MeV . As shown in Fig. 4(d), the proton fluence in
+the selected area is above 107 protons=cm2. Calculating
+with the detector distance of 95 mm, the peak fluence of
+3.15 MeV protons exceeds 109 protons=sr.
+Figure 4(b) displays the shadow of the deflectometry
+grid produced by the proton beam (on CR-39) and the soft
+x-rays (on HD-V2 placed in front of CR-39). The azimuthal
+magnetic field, acting on moving protons through the
+Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+proton source to appear above the anode. Consequently, the
+3 MeV proton grid shadow is below the shadow formed by
+the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+effective size of the proton source can be determined.
+Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+vides a method for estimating the upper limit of the proton
+pulse duration. The vertical penumbra of 100 μmi n
+Fig. 4(c) corresponds to a rapid current variation of
+5k A [27]. At the time of hard x-ray (and presumably
+proton) emission, this rapid current variation occurs within
+
+Full console and rotated archives: tool_logs/7951b5c3b3704ffc8a2df9cd6c14c04f/

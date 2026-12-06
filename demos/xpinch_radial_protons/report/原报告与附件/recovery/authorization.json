@@ -1,0 +1,15 @@
+{
+  "user_instruction": "恢复并继续，把中断时间去掉",
+  "original_active_budget_seconds": 28800,
+  "quota_pause_at": 1796465174.5346782,
+  "quota_resume_at": 1796474611.997957,
+  "excluded_quota_seconds": 9437.463278770447,
+  "previous_finished_at": 1796475322.003001,
+  "original_unused_seconds": 515.5386986732483,
+  "active_seconds_already_charged": 18846.998022556305,
+  "remaining_active_seconds": 9953.001977443695,
+  "report_reserve_seconds": 900,
+  "same_study": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+  "proof_enabled": false,
+  "note": "Elapsed idle time since the prior completed delivery is not charged. Remaining active time starts with this in-place reopening."
+}

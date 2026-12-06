@@ -1,0 +1,2287 @@
+{
+  "60402968": {
+    "name": "3366and3369-table-UM-2024-November-Xpinch.xlsx",
+    "sheets": {
+      "xl/worksheets/sheet1.xml": {
+        "B1": {
+          "cached_value": "Info",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E1": {
+          "cached_value": "Input parameters of the exp.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K1": {
+          "cached_value": "Results",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S1": {
+          "cached_value": "3-100 um Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B2": {
+          "cached_value": "Shot No.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C2": {
+          "cached_value": "Date",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D2": {
+          "cached_value": "Time",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E2": {
+          "cached_value": "A-K gap",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F2": {
+          "cached_value": "Fiber",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G2": {
+          "cached_value": "Fiber diameter",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H2": {
+          "cached_value": "Coating",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I2": {
+          "cached_value": "Axial position above cathode",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J2": {
+          "cached_value": "U_c",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K2": {
+          "cached_value": "I_max",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L2": {
+          "cached_value": "Risetime",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M2": {
+          "cached_value": "Time of HXR",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N2": {
+          "cached_value": "Proton energy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O2": {
+          "cached_value": "Direction of beam",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P2": {
+          "cached_value": "HXR peak nToFB",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q2": {
+          "cached_value": "PCD-C peak",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R2": {
+          "cached_value": "B-dot",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S2": {
+          "cached_value": "Spectrum",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T2": {
+          "cached_value": "Deflectometry",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U2": {
+          "cached_value": "Deflection at max. ion energy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V2": {
+          "cached_value": "Proud",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W2": {
+          "cached_value": "Pinhole",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "X2": {
+          "cached_value": "Anizotropie",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y2": {
+          "cached_value": "Rad. Posun",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Z2": {
+          "cached_value": "NY",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA2": {
+          "cached_value": "Be probe peak",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AB2": {
+          "cached_value": "Be Probe for 2s",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AC2": {
+          "cached_value": "FFC frames",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD2": {
+          "cached_value": "XUV frames",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AE2": {
+          "cached_value": "Ion radiography",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AF2": {
+          "cached_value": "Time, Wire diameter",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AG2": {
+          "cached_value": "Step-wedge spectrometer",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AH2": {
+          "cached_value": "StepWedge posun za 5 mkm Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AI2": {
+          "cached_value": "Axial pinhole",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AJ2": {
+          "cached_value": "B-dot",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AK2": {
+          "cached_value": "NOTE",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B3": {
+          "cached_value": "-",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C3": {
+          "cached_value": "dd-mm-yyyy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D3": {
+          "cached_value": "hh:mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E3": {
+          "cached_value": "mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G3": {
+          "cached_value": "um",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H3": {
+          "cached_value": "type",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I3": {
+          "cached_value": "mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J3": {
+          "cached_value": "kV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K3": {
+          "cached_value": "kA",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L3": {
+          "cached_value": "0-100%",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M3": {
+          "cached_value": "ns",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N3": {
+          "cached_value": "MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S3": {
+          "cached_value": "CR-39+RCF",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T3": {
+          "cached_value": "CR-39",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U3": {
+          "cached_value": "mm, kA",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V3": {
+          "cached_value": "deflekt vs proval",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W3": {
+          "cached_value": "CR-39",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y3": {
+          "cached_value": "mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "A4": {
+          "cached_value": 20.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B4": {
+          "cached_value": 3366.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C4": {
+          "cached_value": 45588.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D4": {
+          "cached_value": "11:28am",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E4": {
+          "cached_value": 2.7032786885245894,
+          "type": null,
+          "formula": "4.85/18.3*10.2",
+          "formula_attributes": {}
+        },
+        "F4": {
+          "cached_value": "CH2+R25umAl",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G4": {
+          "cached_value": 30.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I4": {
+          "cached_value": "9.6-12.3",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J4": {
+          "cached_value": 70.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K4": {
+          "cached_value": 384.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L4": {
+          "cached_value": 224.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M4": {
+          "cached_value": 80.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N4": {
+          "cached_value": 3.2,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O4": {
+          "cached_value": "E",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P4": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q4": {
+          "cached_value": 10.7,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R4": {
+          "cached_value": -4.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S4": {
+          "cached_value": "M2-66, distance 113 mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T4": {
+          "cached_value": "E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U4": {
+          "cached_value": "4.3 na 3.2 MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V4": {
+          "cached_value": "240 x 250",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W4": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "X4": {
+          "cached_value": "A-66+RCF+10um Al, 10 um Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y4": {
+          "cached_value": 2.5,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Z4": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA4": {
+          "cached_value": 174.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AB4": {
+          "cached_value": 12.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AC4": {
+          "cached_value": "many hot pixels",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD4": {
+          "cached_value": "extremely many hot pixels",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AE4": {
+          "cached_value": "Wire radiography, R-66 + RCF+10umAl, 10 um Al, distance 113 mm from x-pinch and 47 mm from 25 um Al wire",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AF4": {
+          "cached_value": "108 a 124 ns, 3 a 5,5 mm na 0.8 MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AG4": {
+          "cached_value": "W66, smaller tilted, Slit 300 um, magnification 149:90",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AH4": {
+          "cached_value": "26, za 5 mkm I mene",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AI4": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AJ4": {
+          "cached_value": "Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "A5": {
+          "cached_value": 23.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B5": {
+          "cached_value": 3069.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C5": {
+          "cached_value": 45589.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D5": {
+          "cached_value": "2:17pm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E5": {
+          "cached_value": 2.7562841530054643,
+          "type": null,
+          "formula": "4.85/18.3*10.4",
+          "formula_attributes": {}
+        },
+        "F5": {
+          "cached_value": "CH2 ",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G5": {
+          "cached_value": 30.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I5": {
+          "cached_value": "9.5-12.3",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J5": {
+          "cached_value": 70.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K5": {
+          "cached_value": 380.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L5": {
+          "cached_value": 220.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M5": {
+          "cached_value": "70 , weaker at 100",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N5": {
+          "cached_value": 2.3,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O5": {
+          "cached_value": "M",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P5": {
+          "cached_value": 2.6,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q5": {
+          "cached_value": 24.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R5": {
+          "cached_value": -3.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S5": {
+          "cached_value": "M1-69, distance 113 mm, 7.7 um Al instead of 5 um",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T5": {
+          "cached_value": "E1-69+RCF, 95 mm distance, 20 um Al, grid A-2",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U5": {
+          "cached_value": "7.3 na 1.3 MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V5": {
+          "cached_value": "215 x 240 (HXR) a 280 (dI/dt)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W5": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "X5": {
+          "cached_value": "A-69+RCF+10 um Al (higher by one nut), 10 um Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y5": {
+          "cached_value": 4.2,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Z5": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA5": {
+          "cached_value": 45.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AC5": {
+          "cached_value": "a few hot pixles",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD5": {
+          "cached_value": "some hot pixels",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AE5": {
+          "cached_value": "Wire radiography, R-69 + RCF, 20 um Al, distance 113 mm from x-pinch and 47 mm from 25 um Al wire",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AF5": {
+          "cached_value": "70 a 2.5 mm, korona 5 mm, na 1.3 MeVech",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AG5": {
+          "cached_value": "W69, smaller tilted, Slit 300 um, magnification 149:90",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AH5": {
+          "cached_value": "18 a 9",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AI5": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AJ5": {
+          "cached_value": "Sandia B-dot at ~5 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        }
+      }
+    },
+    "evaluation": "No formulas recalculated. Shared formula followers preserve reference/si and cached values."
+  },
+  "60402971": {
+    "name": "delays-UM-2024-Oct_V2.xlsx",
+    "sheets": {
+      "xl/worksheets/sheet1.xml": {
+        "E2": {
+          "cached_value": "Distance",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F2": {
+          "cached_value": "Cable delay",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G2": {
+          "cached_value": "Trig rel.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H2": {
+          "cached_value": "Other delay",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I2": {
+          "cached_value": "Suma",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J2": {
+          "cached_value": "Note",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K2": {
+          "cached_value": "Aten.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L2": {
+          "cached_value": "Sen.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M2": {
+          "cached_value": "Probe",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B3": {
+          "cached_value": "Osc.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C3": {
+          "cached_value": "Ch.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D3": {
+          "cached_value": "Det.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E3": {
+          "cached_value": "(m)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F3": {
+          "cached_value": "ns",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G3": {
+          "cached_value": "(ns)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H3": {
+          "cached_value": "(ns)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I3": {
+          "cached_value": "(ns)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J3": {
+          "cached_value": "-",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K3": {
+          "cached_value": "x",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L3": {
+          "cached_value": "V/div.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M3": {
+          "cached_value": "-",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B4": {
+          "cached_value": "OSC 000                 GPIB 1             TDS 3054B",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C4": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D4": {
+          "cached_value": "dI/dt 1",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F4": {
+          "cached_value": 87.80000000000001,
+          "type": null,
+          "formula": "(196/2)-(2.22*5)+(0.18*5)",
+          "formula_attributes": {}
+        },
+        "G4": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I4": {
+          "cached_value": 87.80000000000001,
+          "type": null,
+          "formula": "SUM(F4:H4)",
+          "formula_attributes": {}
+        },
+        "K4": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L4": {
+          "cached_value": 5.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M4": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C5": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D5": {
+          "cached_value": "B-dot",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F5": {
+          "cached_value": 82.0,
+          "type": null,
+          "formula": "(164/2)",
+          "formula_attributes": {}
+        },
+        "G5": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I5": {
+          "cached_value": 82.0,
+          "type": null,
+          "formula": "SUM(F5:H5)",
+          "formula_attributes": {}
+        },
+        "K5": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L5": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M5": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C6": {
+          "cached_value": 3.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D6": {
+          "cached_value": "FFC",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E6": {
+          "cached_value": 1.9558000000000002,
+          "type": null,
+          "formula": "77*2.54/100",
+          "formula_attributes": {}
+        },
+        "F6": {
+          "cached_value": 104.0,
+          "type": null,
+          "formula": "208/2",
+          "formula_attributes": {}
+        },
+        "G6": {
+          "cached_value": -10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H6": {
+          "cached_value": 6.519333333333334,
+          "type": null,
+          "formula": "E6/0.3",
+          "formula_attributes": {}
+        },
+        "I6": {
+          "cached_value": 100.51933333333334,
+          "type": null,
+          "formula": "SUM(F6:H6)",
+          "formula_attributes": {}
+        },
+        "J6": {
+          "cached_value": "Manufacturer: first frame at ~10 ns",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K6": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L6": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M6": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C7": {
+          "cached_value": 4.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D7": {
+          "cached_value": "MCP",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E7": {
+          "cached_value": 0.7746999999999999,
+          "type": null,
+          "formula": "30.5*2.54/100",
+          "formula_attributes": {}
+        },
+        "F7": {
+          "cached_value": 94.0,
+          "type": null,
+          "formula": "188/2",
+          "formula_attributes": {}
+        },
+        "G7": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H7": {
+          "cached_value": 2.582333333333333,
+          "type": null,
+          "formula": "E7/0.3",
+          "formula_attributes": {}
+        },
+        "I7": {
+          "cached_value": 96.58233333333334,
+          "type": null,
+          "formula": "SUM(F7:H7)",
+          "formula_attributes": {}
+        },
+        "J7": {
+          "cached_value": "1st frame",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K7": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L7": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M7": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B8": {
+          "cached_value": "OSC 001                   GPIB 2             TDS 3054B",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C8": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D8": {
+          "cached_value": "dI/dt 2",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F8": {
+          "cached_value": 89.35000000000001,
+          "type": null,
+          "formula": "(196/2)-(1.91*5)+(0.18*5)",
+          "formula_attributes": {}
+        },
+        "G8": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I8": {
+          "cached_value": 89.35000000000001,
+          "type": null,
+          "formula": "SUM(F8:H8)",
+          "formula_attributes": {
+            "t": "shared",
+            "ref": "I8:I17",
+            "si": "0"
+          }
+        },
+        "K8": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L8": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M8": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C9": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D9": {
+          "cached_value": "NTOF A1",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E9": {
+          "cached_value": 1.3,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F9": {
+          "cached_value": 71.0,
+          "type": null,
+          "formula": "(142/2)",
+          "formula_attributes": {}
+        },
+        "G9": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H9": {
+          "cached_value": 22.5,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I9": {
+          "cached_value": 97.83333333333333,
+          "type": null,
+          "formula": "SUM(F9:H9)+E9/0.3",
+          "formula_attributes": {}
+        },
+        "J9": {
+          "cached_value": "1.5 kV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K9": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L9": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M9": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C10": {
+          "cached_value": 3.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D10": {
+          "cached_value": "NTOF B1",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E10": {
+          "cached_value": 0.65,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F10": {
+          "cached_value": 76.0,
+          "type": null,
+          "formula": "(152/2)",
+          "formula_attributes": {}
+        },
+        "G10": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H10": {
+          "cached_value": 22.5,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I10": {
+          "cached_value": 100.66666666666667,
+          "type": null,
+          "formula": "SUM(F10:H10)+E10/0.3",
+          "formula_attributes": {}
+        },
+        "J10": {
+          "cached_value": "1.5 kV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K10": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L10": {
+          "cached_value": "2/0.4",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M10": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C11": {
+          "cached_value": 4.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D11": {
+          "cached_value": "NTOF B2",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E11": {
+          "cached_value": 0.65,
+          "type": null,
+          "formula": "E10",
+          "formula_attributes": {}
+        },
+        "F11": {
+          "cached_value": 76.0,
+          "type": null,
+          "formula": "(152/2)",
+          "formula_attributes": {}
+        },
+        "G11": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H11": {
+          "cached_value": 22.5,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I11": {
+          "cached_value": 100.66666666666667,
+          "type": null,
+          "formula": "SUM(F11:H11)+E11/0.3",
+          "formula_attributes": {}
+        },
+        "J11": {
+          "cached_value": "1.5 kV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K11": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L11": {
+          "cached_value": "2/0.4",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M11": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B12": {
+          "cached_value": "OSC 003                  GPIB 3             TDS 3054B",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C12": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D12": {
+          "cached_value": "dI/dt 3",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F12": {
+          "cached_value": 90.85000000000001,
+          "type": null,
+          "formula": "(196/2)-(1.61*5)+(0.18*5)",
+          "formula_attributes": {}
+        },
+        "G12": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I12": {
+          "cached_value": 90.85000000000001,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {
+            "t": "shared",
+            "si": "0"
+          }
+        },
+        "K12": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L12": {
+          "cached_value": 5.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M12": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C13": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D13": {
+          "cached_value": "PCD C",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E13": {
+          "cached_value": 0.11,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F13": {
+          "cached_value": 94.0,
+          "type": null,
+          "formula": "(188/2)",
+          "formula_attributes": {}
+        },
+        "G13": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H13": {
+          "cached_value": 0.3666666666666667,
+          "type": null,
+          "formula": "E13/0.3",
+          "formula_attributes": {}
+        },
+        "I13": {
+          "cached_value": 94.36666666666666,
+          "type": null,
+          "formula": "SUM(F13:H13)",
+          "formula_attributes": {}
+        },
+        "K13": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L13": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M13": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C14": {
+          "cached_value": 3.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D14": {
+          "cached_value": "PCD B",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E14": {
+          "cached_value": 0.11,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F14": {
+          "cached_value": 100.0,
+          "type": null,
+          "formula": "(200/2)",
+          "formula_attributes": {}
+        },
+        "G14": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H14": {
+          "cached_value": 0.3666666666666667,
+          "type": null,
+          "formula": "E14/0.3",
+          "formula_attributes": {}
+        },
+        "I14": {
+          "cached_value": 100.36666666666666,
+          "type": null,
+          "formula": "SUM(F14:H14)",
+          "formula_attributes": {}
+        },
+        "K14": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L14": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M14": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C15": {
+          "cached_value": 4.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D15": {
+          "cached_value": "PCD A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E15": {
+          "cached_value": 0.11,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F15": {
+          "cached_value": 94.0,
+          "type": null,
+          "formula": "(188/2)",
+          "formula_attributes": {}
+        },
+        "G15": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H15": {
+          "cached_value": 0.3666666666666667,
+          "type": null,
+          "formula": "E15/0.3",
+          "formula_attributes": {}
+        },
+        "I15": {
+          "cached_value": 94.36666666666666,
+          "type": null,
+          "formula": "SUM(F15:H15)",
+          "formula_attributes": {}
+        },
+        "K15": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L15": {
+          "cached_value": 5.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M15": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D16": {
+          "cached_value": "HXR (NTOF A)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E16": {
+          "cached_value": 1.3,
+          "type": null,
+          "formula": "E9",
+          "formula_attributes": {}
+        },
+        "F16": {
+          "cached_value": 71.0,
+          "type": null,
+          "formula": "F9",
+          "formula_attributes": {}
+        },
+        "G16": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": "G9",
+          "formula_attributes": {}
+        },
+        "H16": {
+          "cached_value": 4.333333333333334,
+          "type": null,
+          "formula": "E16/0.3",
+          "formula_attributes": {}
+        },
+        "I16": {
+          "cached_value": 75.33333333333333,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {
+            "t": "shared",
+            "si": "0"
+          }
+        },
+        "J16": {
+          "cached_value": "1.5 kV",
+          "type": "str",
+          "formula": "J9",
+          "formula_attributes": {}
+        },
+        "K16": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": "K9",
+          "formula_attributes": {}
+        },
+        "L16": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": "L9",
+          "formula_attributes": {}
+        },
+        "D17": {
+          "cached_value": "Neutrons",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E17": {
+          "cached_value": 1.3,
+          "type": null,
+          "formula": "E9",
+          "formula_attributes": {}
+        },
+        "F17": {
+          "cached_value": 71.0,
+          "type": null,
+          "formula": "F16",
+          "formula_attributes": {}
+        },
+        "G17": {
+          "cached_value": 0.0,
+          "type": null,
+          "formula": "G9",
+          "formula_attributes": {}
+        },
+        "H17": {
+          "cached_value": 60.18518518518518,
+          "type": null,
+          "formula": "E17/0.0216",
+          "formula_attributes": {}
+        },
+        "I17": {
+          "cached_value": 131.1851851851852,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {
+            "t": "shared",
+            "si": "0"
+          }
+        },
+        "J17": {
+          "cached_value": "1.5 kV",
+          "type": "str",
+          "formula": "J9",
+          "formula_attributes": {}
+        },
+        "K17": {
+          "cached_value": 2.0,
+          "type": null,
+          "formula": "K9",
+          "formula_attributes": {}
+        },
+        "L17": {
+          "cached_value": 1.0,
+          "type": null,
+          "formula": "L9",
+          "formula_attributes": {}
+        }
+      }
+    },
+    "evaluation": "No formulas recalculated. Shared formula followers preserve reference/si and cached values."
+  },
+  "60403490": {
+    "name": "shot9591-table-XP-2024-June-Xpinch_v4.xlsx",
+    "sheets": {
+      "xl/worksheets/sheet1.xml": {
+        "B1": {
+          "cached_value": "Info",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E1": {
+          "cached_value": "Input parameters of the exp.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M1": {
+          "cached_value": "Results",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S1": {
+          "cached_value": "3-100 um Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T1": {
+          "cached_value": "3-100 um Al",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B2": {
+          "cached_value": "Shot No.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C2": {
+          "cached_value": "Date",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D2": {
+          "cached_value": "Time",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E2": {
+          "cached_value": "A-K gap",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F2": {
+          "cached_value": "Fiber",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G2": {
+          "cached_value": "Fiber diameter",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H2": {
+          "cached_value": "Coating",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I2": {
+          "cached_value": "Axial position above cathode",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L2": {
+          "cached_value": "U_c",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M2": {
+          "cached_value": "I_max",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N2": {
+          "cached_value": "Risetime",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O2": {
+          "cached_value": "Time of SXRs Ti 12.5um +SiD",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P2": {
+          "cached_value": "Proton energy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q2": {
+          "cached_value": "Beam direction",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R2": {
+          "cached_value": "Intensity of >100 keV x-rays",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S2": {
+          "cached_value": "Spectrum A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T2": {
+          "cached_value": "Spectrum B",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U2": {
+          "cached_value": "Deflectometry",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V2": {
+          "cached_value": "Pinhole",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W2": {
+          "cached_value": "Anizotropie",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "X2": {
+          "cached_value": "NY",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y2": {
+          "cached_value": "HXR Radiography",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Z2": {
+          "cached_value": "XHR pinhole",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA2": {
+          "cached_value": "Ion radiography",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AB2": {
+          "cached_value": "Step-wedge spectrometer",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AC2": {
+          "cached_value": "Axial pinhole",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD2": {
+          "cached_value": "Proton energy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AE2": {
+          "cached_value": "NOTE",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B3": {
+          "cached_value": "-",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C3": {
+          "cached_value": "dd-mm-yyyy",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D3": {
+          "cached_value": "hh:mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E3": {
+          "cached_value": "mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G3": {
+          "cached_value": "um",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "H3": {
+          "cached_value": "type",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I3": {
+          "cached_value": "mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J3": {
+          "cached_value": "X-pinch center",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "K3": {
+          "cached_value": "Height (Spectrum)",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "L3": {
+          "cached_value": "kV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M3": {
+          "cached_value": "kA",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O3": {
+          "cached_value": "ns",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P3": {
+          "cached_value": "MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q3": {
+          "cached_value": "hour",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R3": {
+          "cached_value": "a.u.",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S3": {
+          "cached_value": "CR-39+RCF",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T3": {
+          "cached_value": "CR-39+horizontal obstacle",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U3": {
+          "cached_value": "CR-39",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V3": {
+          "cached_value": "CR-39",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y3": {
+          "cached_value": "below wrange",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD3": {
+          "cached_value": "MeV",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S4": {
+          "cached_value": "1 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T4": {
+          "cached_value": "1 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U4": {
+          "cached_value": "2 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V4": {
+          "cached_value": "3 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W4": {
+          "cached_value": "2 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA4": {
+          "cached_value": "2 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AB4": {
+          "cached_value": "3 hour etching",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "A5": {
+          "cached_value": 10.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "B5": {
+          "cached_value": 9591.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "C5": {
+          "cached_value": 45453.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "D5": {
+          "cached_value": 0.6513888888888889,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "E5": {
+          "cached_value": 2.5,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "F5": {
+          "cached_value": "CH2",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "G5": {
+          "cached_value": 30.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "I5": {
+          "cached_value": "10,35-12,9",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "J5": {
+          "cached_value": 26.799999999999997,
+          "type": null,
+          "formula": "11.6+9.7+5.5",
+          "formula_attributes": {}
+        },
+        "K5": {
+          "cached_value": 19.35,
+          "type": null,
+          "formula": "(28.5-J5)/2+18.5",
+          "formula_attributes": {
+            "t": "shared",
+            "ref": "K5",
+            "si": "0"
+          }
+        },
+        "L5": {
+          "cached_value": 40.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "M5": {
+          "cached_value": 455.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "N5": {
+          "cached_value": 65.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "O5": {
+          "cached_value": "30 ns and later",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "P5": {
+          "cached_value": 2.3,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Q5": {
+          "cached_value": 6.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "R5": {
+          "cached_value": 30000.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "S5": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "T5": {
+          "cached_value": "MB1-91+RCF+PAD, var. XX1, 92-93 mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "U5": {
+          "cached_value": "E-91 + 1xRCF (behind CR-39) +PAD: E-89 II, set chile, 20 um Al, 90-91 mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "V5": {
+          "cached_value": "P-91, 400 um, 10 um Al, 93-94 mm, magnification 35/59",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "W5": {
+          "cached_value": "A-91+RCF, 60°, 20 um AL, 94 mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Y5": {
+          "cached_value": 30000.0,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "Z5": {
+          "cached_value": "N/A",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AA5": {
+          "cached_value": "R-91+RCF+PAD, 20 um Al foil, 2x35 um Cu wire x-pinch, 90 mm",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AB5": {
+          "cached_value": "W-91, Slit ~300 um, Magnification 17.7/11.1; HD-V2 emulsion from pinch",
+          "type": "s",
+          "formula": null,
+          "formula_attributes": {}
+        },
+        "AD5": {
+          "cached_value": 2.3,
+          "type": null,
+          "formula": null,
+          "formula_attributes": {}
+        }
+      }
+    },
+    "evaluation": "No formulas recalculated. Shared formula followers preserve reference/si and cached values."
+  }
+}

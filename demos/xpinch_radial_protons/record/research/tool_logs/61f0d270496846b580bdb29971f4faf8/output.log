@@ -1,0 +1,69 @@
+callback_instances = {
+    "loadExternalFields": {},
+    "beforeInitEsolve": {},
+    "afterInitEsolve": {},
+    "afterInitatRestart": {},
+    "afterinit": {},
+    "allocdata": {},
+    "beforecollisions": {},
+    "aftercollisions": {},
+    "beforeEsolve": {},
+    "poissonsolver": {"singlefunconly": True},  # external Poisson solver
+    "afterEsolve": {},
+    "afterBpush": {},
+    "afterEpush": {},
+    "beforedeposition": {},
+    "afterdeposition": {},
+    "particlescraper": {},
+    "particleloader": {},
+    "beforestep": {},
+    "afterstep": {},
+    "afterdiagnostics": {},
+    "afterrestart": {},
+    "oncheckpointsignal": {},
+    "onbreaksignal": {},
+    "particleinjection": {},
+    "appliedfields": {},
+}
+
+# --- Now create the actual instances.
+for key, val in callback_instances.items():
+    callback_instances[key] = CallbackFunctions(name=key, **val)
+
+
+def installcallback(name, f):
+    """Installs a function to be called at that specified time.
+
+    Adds a function to the list of functions called by this callback.
+    """
+"""Frozen 3-D throughput prototype; exploratory, never physical qualification.
+Plan note_2b16b9f62835e3e59abbf73c; advice 8b761606496a490f90c11cd559bdbfa0 revised.
+"""
+import os
+os.environ['OMP_NUM_THREADS']='4'
+import json, time, math, tarfile, traceback, argparse
+p=argparse.ArgumentParser();p.add_argument("--dt-fs",type=float,required=True);args=p.parse_args()
+dt_requested=args.dt_fs*1e-15; nsteps=round(2e-13/dt_requested)
+assert abs(nsteps*dt_requested-2e-13)<1e-27
+from pathlib import Path
+import numpy as np
+start=time.monotonic()
+r={'checks':{'completed':False,'scientific_evidence_eligible':False},'advice_ref':'114ee6886ee14e489b61cc7878fb0403','plan_ref':'note_45023e1add00ea9f485e7880'}
+try:
+ from pywarpx import picmi
+45:* ``particlescraper``: before particle boundary conditions are applied
+296:    "particlescraper": {},
+533:def callfromparticlescraper(f):
+534:    installcallback("particlescraper", f)
+538:def installparticlescraper(f):
+539:    installcallback("particlescraper", f)
+11:ExWrapper, EyWrapper, EzWrapper
+263:def ExWrapper(level=0):
+300:    return MultiFabWrapper(mf_name="Efield_fp", idir=0, level=level)
+304:    return MultiFabWrapper(mf_name="Efield_fp", idir=1, level=level)
+308:    return MultiFabWrapper(mf_name="Efield_fp", idir=2, level=level)
+324:    return MultiFabWrapper(mf_name="Efield_fp_external", idir=0, level=level)
+328:    return MultiFabWrapper(mf_name="Efield_fp_external", idir=1, level=level)
+332:    return MultiFabWrapper(mf_name="Efield_fp_external", idir=2, level=level)
+{'remaining_seconds': 25082.028101444244}
+{'local': {'execution_backend': 'process-cooperative'}}

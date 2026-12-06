@@ -1,0 +1,21 @@
+{
+  "id": "note_bab7452d557c05274046701e",
+  "created_at": 1796450285.819226,
+  "authority": "worker_note",
+  "statement": "\u5148\u5b9e\u6d4b\u4e09\u7ef4\u6709\u9650\u95f4\u9699\u77ed\u539f\u578b\u541e\u5410\uff0c\u518d\u6bd4\u8f83\u8fde\u7eed\u8f7d\u6d41\u3001\u5c40\u90e8\u8f7d\u6d41\u80fd\u529b\u4e0b\u964d\u548c\u7535\u5b50\u675f\u72b6\u6001\u3002\u5e73\u9762\u7535\u6781\u4e3a\u51e0\u4f55\u521d\u7ea7\u6a21\u578b\uff0c\u5b8c\u6574\u5f52\u56e0\u987b\u68c0\u67e5\u9525\u5f62\u4e0e\u8f74\u5b54\u5f71\u54cd\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction xpinch_em",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "axial": "\u5f84\u5411\u9003\u9038\u4e3b\u8981\u7531\u8f74\u5411\u7535\u573a\u4f9b\u80fd\u3002",
+    "radial": "MeV\u5f84\u5411\u9003\u9038\u4e3b\u8981\u7531\u5f84\u5411\u7535\u573a\u505a\u529f\u4f9b\u80fd\u3002",
+    "unresolved": "\u521d\u6001\u6216\u6570\u503c\u9650\u5236\u652f\u914d\u7ed3\u679c\u3002"
+  },
+  "estimated_seconds": 12000.0,
+  "evidence_bindings": {}
+}

@@ -1,0 +1,15 @@
+remaining_seconds 26186.063713788986
+global {"enabled": true, "interval_seconds": 3600, "interventions_enabled": true, "require_full_read": false, "role": "global_goal_reviewer", "scope": "entire_campaign", "authority_rank": "highest_experiment_design", "reading": null, "policy_revision": 1, "next_review_at": 1796450637.5416996, "last_slot": 0, "skipped_slots": 0, "pending": null, "last_error": null, "last_review_at": null, "latest": null, "latest_observation": null, "evidence_holds": {}, "active_control": {}, "active_plan": {}, "managed_by_parent": false, "authority": "Global experimental strategy; not independent scientific approval"}
+active axial_cold_start
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for Empty
+action
+  Extra inputs are not permitted [type=extra_forbidden, input_value='update_cycle', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

@@ -8,15 +8,14 @@ from __future__ import annotations
 
 import json
 import time
-from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .agent_supervisor import parse_judge_stream
 from .provider_retry import ProviderFailure
-from .research_audit import strict_json
 from .research_service import fingerprint, put, sha
+from .scientific_data import open_data, safe_value
 
 TERMINAL = {"succeeded", "failed", "cancelled"}
 
@@ -26,31 +25,44 @@ def result_excerpt(workspace, record):
     results = {}
     for name in record.get("outputs", []):
         meta = record.get("artifacts", {}).get(name)
-        if not meta or Path(name).suffix != ".json" or meta.get("bytes", 0) > 262144:
+        if not meta:
             continue
         path = workspace / name
         if not path.is_file() or path.is_symlink() or sha(path) != meta["sha256"]:
             results[name] = {"error": "Recorded output changed or disappeared"}
-            continue
-        try:
-            document = strict_json(path.read_text())
-        except (ValueError, UnicodeError) as error:
-            results[name] = {"error": str(error)}
             continue
         scalars = {}
 
         def visit(value, prefix="", depth=0, scalars=scalars):
             if len(scalars) >= 12 or depth > 4:
                 return
-            if isinstance(value, dict):
-                for key, child in value.items():
+            if hasattr(value, "keys"):
+                for key in value:
+                    child = value[key]
+                    if key in getattr(value, "duplicates", {}):
+                        child = dict(duplicate_key_values=value.duplicates[key])
                     visit(child, f"{prefix}.{key}".strip("."), depth + 1)
+            elif isinstance(value, (list, tuple)):
+                for index, child in enumerate(value):
+                    visit(child, f"{prefix}[{index}]", depth + 1)
+                    if len(scalars) >= 12:
+                        break
             elif value is None or isinstance(value, (bool, int, float, str)):
-                scalars[prefix[:160]] = value[:300] if isinstance(value, str) else value
+                encoded = safe_value(value)
+                if isinstance(encoded, dict):
+                    visit(encoded, prefix, depth)
+                else:
+                    scalars[prefix] = value[:300] if isinstance(value, str) else value
 
-        visit(document)
+        try:
+            with open_data(path) as (document, decoding):
+                visit(document)
+        except (ValueError, UnicodeError, OSError, ImportError) as error:
+            results[name] = {"error": str(error)}
+            continue
         results[name] = dict(
             sha256=meta["sha256"],
+            decoding=decoding,
             reported_values=scalars,
             scope="Scalar excerpt only; full artifact remains in the receipt",
         )
@@ -135,6 +147,10 @@ class JournalSynthesis(BaseModel):
 class AutomaticJournal:
     def maintain_journal(self):
         sync_journal(self.service)
+        from .research_policy import science_first
+
+        if science_first(self.service):
+            return  # Receipts are deterministic; the investigator interprets the results.
         if self.service.taste_config().extensions.get("context") == "active":
             from .scientific_state import Journal
 

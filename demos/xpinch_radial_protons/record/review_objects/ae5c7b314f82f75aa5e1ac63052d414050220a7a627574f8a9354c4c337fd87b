@@ -1,0 +1,182 @@
+{
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_d7c71b5f41d373c7d6c308eb/workspace",
+  "sources": {
+    "check_recovered_constraints.py": "\"\"\"Control of recovered-source interpretation. No orbit/plasma execution.\nParent exp_14db772b885bb52da18d2316; revised advice b44fcac307a6432888b44d6370d0ae8a.\nPreserves prior exploratory assertion and tests its physical mapping, not file hashes again.\n\"\"\"\nimport json, csv, hashlib, re, time\nfrom pathlib import Path\nimport numpy as np\nimport openpyxl, xlrd\nimport matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nstart=time.monotonic()\nroot=Path('figshare_30860120')\nm=json.loads((root/'DOWNLOAD_MANIFEST_FULL.json').read_text());byid={x['id']:x for x in m['files']}\ndef path(i):return root/byid[i]['local_path']\nprior=json.loads(Path('data_audit.json').read_text());xml=json.loads(Path('recovered_xlsx_cells.json').read_text())\nsource_ids=[60402968,60402971,60402980,60403034,60403298,60403058,60403325,60403046,60403307,60403073,60403295,60403070,60402974,60403007,60403220,60403247,60403529]\nselected_sources=[{'id':i,'name':byid[i]['name'],'sha256':hashlib.sha256(path(i).read_bytes()).hexdigest(),'matches_full_manifest':hashlib.sha256(path(i).read_bytes()).hexdigest()==byid[i]['sha256']} for i in source_ids]\nbooks={};cells=[];mismatches=[]\nselections={60402968:['B4','E3','E4','F4','G4','J3','J4','K3','K4','M3','M4','S4','T4','AG4','AJ4','B5','E5','T5'],60402971:['E3','F3','I3','D4','F4','I4','D8','I8','D12','I12','D9','E9','H9','I9','D10','E10','H10','I10','D16','I16']}\nfor fid,coords in selections.items():\n wf=openpyxl.load_workbook(path(fid),data_only=False);wv=openpyxl.load_workbook(path(fid),data_only=True)\n sheet=wf.sheetnames[0];f=wf[sheet];v=wv[sheet];old=next(iter(xml[str(fid)]['sheets'].values()))\n for c in coords:\n  form=f[c].value if f[c].data_type=='f' else None;cache=v[c].value\n  prev=old.get(c,{})\n  def equal(a,b):return abs(a-b)<1e-12 if isinstance(a,(int,float)) and isinstance(b,(int,float)) else a==b\n  ok=equal(cache,prev.get('cached_value')) and (form.lstrip('=') if form else None)==prev.get('formula')\n  if not ok:mismatches.append([fid,c])\n  cells.append({'file_id':fid,'sheet':sheet,'cell':c,'formula':form,'cached_value':cache,'literal_value':f[c].value if form is None else None,'agrees_with_preserved_ooxml':ok,'uncertainty':'not supplied in inspected cell; cache precision is not experimental accuracy'})\n books[fid]=(wf,wv)\n# Independently evaluate only the two explicitly simple image-ratio formulas.\ns=books[60402968][1].active\nratios=[{'shot_label':s['B'+str(r)].value,'cell':'E'+str(r),'formula':books[60402968][0].active['E'+str(r)].value,'recomputed_mm':4.85/18.3*x,'cached_mm':s['E'+str(r)].value,'cache_difference_mm':abs(4.85/18.3*x-s['E'+str(r)].value),'kind':'image-ratio derived setup; pixel/length uncertainty not supplied'} for r,x in [(4,10.2),(5,10.4)]]\nxls=xlrd.open_workbook(path(60402980));sh=xls.sheet_by_index(0);shotcells=[]\nfor shot in [3362,3366,3369]:\n c=next(c for c in range(sh.ncols) if sh.cell_value(1,c)==shot)\n for r in [1,4,5,7,8,12,15,16,18,19,23,27]:\n  col=openpyxl.utils.get_column_letter(c+1)\n  shotcells.append({'file_id':60402980,'sheet':sh.name,'shot':shot,'cell':col+str(r+1),'row_label':sh.cell_value(r,1),'value':sh.cell_value(r,c),'uncertainty':'not supplied; binary XLS read as stored values, formulas not extracted'})\n# Named metadata lines only. No inference of physical instrument response from a model name.\nscopes={str(i):path(i).read_text() for i in [60403034,60403298]}\nlines={i:[line for line in text.splitlines() if any(x in line for x in ['Anode_Rog_1:', 'NTOFA:', 'NTOFB1:', 'pcd_C:'])] for i,text in scopes.items()}\nrawchecks=[]\nfor shot,rawid,outid in [('3369',60403007,60402974),('3366',60403247,60403220)]:\n raw=np.array([[float(x) for x in row] for row in csv.reader(path(rawid).open()) if row]);out=np.array([[float(x) for x in row] for row in csv.reader(path(outid).open()) if row]);offset=raw[:,0]*1e9-out[:,0]\n rawchecks.append({'shot_by_filename':shot,'raw_id':rawid,'export_id':outid,'rows':len(raw),'offset_ns':float(np.median(offset)),'offset_residual_ns':float(np.ptp(offset)),'normalization_residual':float(np.max(abs(out[:,1]-raw[:,1]/raw[:,1].max()))),'physical_zero':'not recovered from numerical offset alone','signed_current_or_local_ez_calibration':False})\n# Explicit mapping gates are interpretation, not discoveries of universal absence.\nroutes=[{'route':'same_shot_timing','status':'blocked','available':[{'source':'60402968 List1 B4/M3/M4','value':'3366 / ns / 80; HXR entry','uncertainty':'not supplied in cell'},{'source':'60402971 sheet 3362 F4/I4','value':'87.8 ns delay cache and formula','uncertainty':'not supplied; applicability to 3366/3369 unresolved'},{'source':'60402980 W2/W8; Z2/Z8','value':'shot3366/3369 NTOF-A PMT delay 21.5 ns','uncertainty':'not supplied; distinct from H9=22.5 ns in sheet3362'},{'source':'60403298 Anode_Rog_1','value':'86 ns cable delay; attenuation31.6','uncertainty':'not supplied; distinct metadata conventions need reconciliation'}],'needed':['Verified per-shot common emission/field time origin and delay uncertainty/impulse response','Measurement-to-local-Ez relation giving relative polarity, path integral and duration','Relationship between HXR episode / remote dI/dt and the actual accelerating local field'],'decision_if_present':'Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.','current_decision':'No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.','complete_cycle_seconds_if_inputs_available':2400,'cost_basis':'planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost'}, {'route':'detector_acceptance','status':'blocked','available':[{'source':'60402968 List1 B4/T4','value':'3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder','uncertainty':'not supplied'},{'source':'klir2026.txt Fig1/Fig4','value':'source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV','uncertainty':'no full response/registration covariance'},{'source':'60403619 / 60403766 (prior metadata audit)','value':'original CR39/RCF images available; scanner metadata alone not object-to-model registration','uncertainty':'no inferred calibration'}],'needed':['Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty','Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty','Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference'],'decision_if_present':'Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.','current_decision':'No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.','complete_cycle_seconds_if_inputs_available':2400,'cost_basis':'planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost'}]\n# The earlier True is retained for provenance and explicitly superseded in interpretation.\nresult={'parent_experiment':'exp_14db772b885bb52da18d2316','plan':'note_94c6ae5edd9adb2e5096f384','advice_ref':'b44fcac307a6432888b44d6370d0ae8a','stage':'exploration','source_inventory':{'observed_version':'30860120.v1','files':prior['inventory_count'],'verified_bytes_prior_receipt':prior['verified_bytes'],'byte_integrity_scope':'all211 in parent; no rehash of unselected large files here','parsed_scope':'3 XLSX books and9 numeric tables in parent; selected cells of2 XLSX, one XLS sheet,2 scope text files,4 raw/export files,probe header and label records in this control; other images/binaries not fully interpreted'},'selected_sources':selected_sources,'cell_checks':cells,'cell_mismatches':len(mismatches),'mismatch_locations':mismatches,'image_ratio_checks':ratios,'xls_shot_cells':shotcells,'scope_metadata_lines':lines,'raw_export_checks':rawchecks,'identity_conflicts':[{'source':'60402968 List1 B5','literal':3069,'filename_context':'3366and3369; row detector names end69','decision':'do not silently change3069 to3369'},{'source':'60402971','sheet_name':'3362','decision':'do not transfer delays to3366/3369 without confirmation'},{'source':'60403070','filename':'3526.csv','decision':'standalone probe shot not reassigned'}],'prior_discriminating_constraint':prior['discriminating_constraint'],'discriminating_constraint':False,'supersession_reason':'The prior True has no explicit calibrated measurement-to-local-field or detector mapping. Sampling/normalization and setup availability do not satisfy the frozen discriminatory-constraint definition. Parent receipt remains unchanged.','routes':routes,'downstream_physical_comparison_launched':False,'planning_exit':'blocked','mechanism_verdict':'unresolved; source reading neither falsifies axial work nor establishes radial field formation','elapsed_s':time.monotonic()-start}\nPath('constraint_control.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))\nwith Path('constraint_cells.csv').open('w',newline='') as f:\n w=csv.DictWriter(f,fieldnames=list(cells[0]));w.writeheader();w.writerows(cells)\nfig,ax=plt.subplots(1,3,figsize=(11.2,3.9),gridspec_kw={'width_ratios':[1,1.1,1.3]})\nax[0].bar(['Proxy reference','3366 E4 cache'],[2.5,s['E4'].value],color=['gray','steelblue']);ax[0].set(ylabel='A-K gap (mm)',ylim=(0,3.3),title='Setup is shot-specific');ax[0].tick_params(axis='x',rotation=15);ax[0].text(.02,.94,'ID60402968 List1\\nImage-ratio derived E4\\nUncertainty not supplied',transform=ax[0].transAxes,va='top',fontsize=8)\nax[1].axis('off');ax[1].text(0,1,'Timing route: BLOCKED\\n\\nScope metadata: 86 ns cable delay\\nDelay book sheet3362:87.8 ns\\nNTOF book:21.5 ns PMT delay\\nDelay book:H9=22.5 ns\\n\\nDifferent conventions/shot labels\\nNo common local-field clock\\nNo local Ez transfer relation\\nNo forced alignment',va='top',fontsize=9)\nax[2].axis('off');ax[2].text(0,1,'Detector route: BLOCKED\\n\\n3366 E2-66: distance95 mm\\nPaper grid:26+69 mm\\n10 um Al +109 um HD-V2\\n\\nNo supported r=5mm-to-film map\\nPose/registration and exterior field\\nremain unspecified in inspected inputs\\nNo yield from representative counts',va='top',fontsize=9)\nfig.suptitle('Recovered constraint control \u2014 exploration; no mechanism discrimination',fontsize=11)\nfig.text(.02,.02,'Sources:60402968/60402971/60402980/60403298 + Klir2026 Fig1/4; static setup, ns scope/delay bases distinct; no plasma rerun.',fontsize=8)\nfig.tight_layout(rect=(0,.07,1,.94));fig.savefig('constraint_routes.png',dpi=155);plt.close(fig)\nprint(json.dumps({k:result[k] for k in ['cell_mismatches','discriminating_constraint','planning_exit','elapsed_s']}))\n",
+    "figshare_30860120/data/60403034/scopes.txt": "tds-3054b-1\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_1: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.6E-8\tTerminator: 5E+1\r\nBdot: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.055E-7\tTerminator: 5E+1\r\nFC_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.045E-7\tTerminator: 5E+1\r\nXUV_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-2\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_2: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.763E-8\tTerminator: 5E+1\r\nNTOFA: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.3E-8\tTerminator: 5E+1\r\nNTOFB1: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.1E-8\tTerminator: 5E+1\r\nNTOFB2: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-3\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_3: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.925E-8\tTerminator: 5E+1\r\npcd_A: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\npcd_B: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.55E-8\tTerminator: 5E+1\r\npcd_C: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\n--------------------------\r\n",
+    "figshare_30860120/data/60403298/scopes.txt": "tds-3054b-1\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_1: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.6E-8\tTerminator: 5E+1\r\nBdot: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.055E-7\tTerminator: 5E+1\r\nFC_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 1.045E-7\tTerminator: 5E+1\r\nXUV_Mon: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-2\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_2: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.763E-8\tTerminator: 5E+1\r\nNTOFA: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.3E-8\tTerminator: 5E+1\r\nNTOFB1: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.1E-8\tTerminator: 5E+1\r\nNTOFB2: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.7E-8\tTerminator: 5E+1\r\n--------------------------\r\ntds-3054b-3\r\nCable Delay: 0E+0\tInternal Delay: 8.5E-7s\r\nChannels:\r\nAnode_Rog_3: Enabled\tLine Atten: 3.16E+1\tExternal Atten: 1E+0\tTotal Atten: 3.16E+1\tCable Delay: 8.925E-8\tTerminator: 5E+1\r\npcd_A: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\npcd_B: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 9.55E-8\tTerminator: 5E+1\r\npcd_C: Enabled\tLine Atten: 2E+0\tExternal Atten: 1E+0\tTotal Atten: 2E+0\tCable Delay: 8.95E-8\tTerminator: 5E+1\r\n--------------------------\r\n",
+    "figshare_30860120/data/60403058/shot.scopes": "daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&tek.tds-3054-8&GPIB0::8::INSTR&3&0&1E-7&8.04E-7&0&1&2&-0.39&0&4&0.5&1&1&Channel 1&2&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2&1&1&1&1&0&0&0&0.5&1&1&Channel 4&1.98&1&1&1&1&0&0&0&tek.tds-3054-9&GPIB0::9::INSTR&3&0&1E-7&8E-7&0&1&2&-0.48&0&4&0.5&1&1&Channel 1&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 4&-2.5&1&0&1&1&0&0&0&tek.tds-3054b-1&GPIB0::1::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_1&0&1&1&31.6&1&50&8.6E-8&0&2&1&1&Bdot&-3&1&1&2&1&50&1.055E-7&0&2&1&1&FC_Mon&-2&1&1&2&1&50&1.045E-7&0&0.5&1&1&XUV_Mon&-1&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-2&GPIB0::2::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_2&0&1&1&31.6&1&50&8.763E-8&0&2&1&1&NTOFA&-2&1&1&2&1&50&9.3E-8&0&5&1&1&NTOFB1&1&1&1&2&1&50&9.1E-8&0&5&1&1&NTOFB2&0&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-3&GPIB0::3::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_3&0&1&1&31.6&1&50&8.925E-8&0&5&1&1&pcd_A&0&1&1&2&1&50&8.95E-8&0&5&1&1&pcd_B&0&1&1&2&1&50&9.55E-8&0&5&1&1&pcd_C&0&1&1&2&1&50&8.95E-8&0&tek.tds-3054b-4&GPIB0::4::INSTR&3&0&0.001&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_4&0&1&1&31.6&1&50&9.0884E-8&0&5&1&1&Mag_CVR&0&1&1&1&1&50&8.65E-8&0&10&1&1&Unused&0&1&0&10&1&50&9.65E-8&0&2&1&1&PT55&-1&1&1&2&1&50&9E-8&0&tek.tds-3054b-5&GPIB0::5::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_5&0&1&1&31.6&1&50&9.25E-8&0&10&1&1&PI_Pearson&0&1&1&2&1&50&0&0&2&1&1&PI_Northstar&0&1&1&2&1&50&0&0&0.5&1&1&Spec_Mon&0&1&0&2&1&50&0&0&tek.tds-3054b-6&GPIB0::6::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_6&0&1&1&31.6&1&50&9.75E-8&0&5&1&1&Bolo_Voltage&2&1&1&2&1&50&9.7E-8&0&1&1&1&Bolo_Current&0&1&1&2&1&50&1.085E-7&0&2&1&1&Unused&2&1&0&2&1&50&0&0&tek.tds-3012b-1&GPIB0::7::INSTR&0&0&1E-6&4E-6&0&1&1&0.8&1&2&10&1&1&BoloHV&0&1&1&1&1&0&-6E-8&0&1&1&1&BoloCurrent&0&1&1&10&1&50&1.03E-7&0&tek.tds-2014b-1&USB0::0x0699::0x0368::C034894::INSTR&2&0&4E-7&2.5E-6&0&0&2&1.4&1&4&5000&1&1&ltd-ddot-small&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-ddot-large&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-rdiv-15k&0&1&1&100&1&50&8.1E-8&0&10000&1&1&ltd-rdiv-50k&0&1&1&100&1&50&8.1E-8&0&tek.tds-7404-1&GPIB0::6::INSTR&1&0&2E-6&0&0&0&2&-0.1&1&4&1&0&1&b-dot-sw-1&2&1&1&1&1&0&0&0&1&0&1&b-dot-se-2&0&1&0&1&1&0&0&0&1&0&1&b-dot-ne-3&0&1&0&1&1&0&0&0&1&0&1&b-dot-nw-4&0&1&0&1&1&0&0&0&tek.tds-3052-1&GPIB0::6::INSTR&0&0&2E-7&8E-7&0&1&2&1.4&1&2&10&1&1&ltd-nshvp-k&0&2000&1&1&1&0&7.3E-8&0&0.5&1&1&spec-750-mon&0&1&1&1&1&0&1.06E-7&0&",
+    "figshare_30860120/data/60403325/shot.scopes": "daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&daq.Charge Voltage&0&0.25&3&3&100&Voltage Pos&0.01218&14.329932&1&Voltage Neg&-0.01317&-15.494027&1&Laser Monitor&0&-0.348189&1&tek.tds-3054-8&GPIB0::8::INSTR&3&0&1E-7&8.04E-7&0&1&2&-0.39&0&4&0.5&1&1&Channel 1&2&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2&1&1&1&1&0&0&0&0.5&1&1&Channel 4&1.98&1&1&1&1&0&0&0&tek.tds-3054-9&GPIB0::9::INSTR&3&0&1E-7&8E-7&0&1&2&-0.48&0&4&0.5&1&1&Channel 1&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 2&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 3&2.24&1&1&1&1&0&0&0&0.5&1&1&Channel 4&-2.5&1&0&1&1&0&0&0&tek.tds-3054b-1&GPIB0::1::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_1&0&1&1&31.6&1&50&8.6E-8&0&2&1&1&Bdot&-3&1&1&2&1&50&1.055E-7&0&2&1&1&FC_Mon&-2&1&1&2&1&50&1.045E-7&0&0.5&1&1&XUV_Mon&-1&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-2&GPIB0::2::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&10&1&1&Anode_Rog_2&0&1&1&31.6&1&50&8.763E-8&0&2&1&1&NTOFA&-2&1&1&2&1&50&9.3E-8&0&5&1&1&NTOFB1&1&1&1&2&1&50&9.1E-8&0&5&1&1&NTOFB2&0&1&1&2&1&50&8.7E-8&0&tek.tds-3054b-3&GPIB0::3::INSTR&3&1&2E-7&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_3&0&1&1&31.6&1&50&8.925E-8&0&5&1&1&pcd_A&0&1&1&2&1&50&8.95E-8&0&5&1&1&pcd_B&0&1&1&2&1&50&9.55E-8&0&5&1&1&pcd_C&0&1&1&2&1&50&8.95E-8&0&tek.tds-3054b-4&GPIB0::4::INSTR&3&0&0.001&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_4&0&1&1&31.6&1&50&9.0884E-8&0&5&1&1&Mag_CVR&0&1&1&1&1&50&8.65E-8&0&10&1&1&Unused&0&1&0&10&1&50&9.65E-8&0&2&1&1&PT55&-1&1&1&2&1&50&9E-8&0&tek.tds-3054b-5&GPIB0::5::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_5&0&1&1&31.6&1&50&9.25E-8&0&10&1&1&PI_Pearson&0&1&1&2&1&50&0&0&2&1&1&PI_Northstar&0&1&1&2&1&50&0&0&0.5&1&1&Spec_Mon&0&1&0&2&1&50&0&0&tek.tds-3054b-6&GPIB0::6::INSTR&3&0&1E-6&8.5E-7&0&0&1&0.8&1&4&5&1&1&Anode_Rog_6&0&1&1&31.6&1&50&9.75E-8&0&5&1&1&Bolo_Voltage&2&1&1&2&1&50&9.7E-8&0&1&1&1&Bolo_Current&0&1&1&2&1&50&1.085E-7&0&2&1&1&Unused&2&1&0&2&1&50&0&0&tek.tds-3012b-1&GPIB0::7::INSTR&0&0&1E-6&4E-6&0&1&1&0.8&1&2&10&1&1&BoloHV&0&1&1&1&1&0&-6E-8&0&1&1&1&BoloCurrent&0&1&1&10&1&50&1.03E-7&0&tek.tds-2014b-1&USB0::0x0699::0x0368::C034894::INSTR&2&0&4E-7&2.5E-6&0&0&2&1.4&1&4&5000&1&1&ltd-ddot-small&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-ddot-large&0&1&1&100&1&50&8.4E-8&0&10000&1&1&ltd-rdiv-15k&0&1&1&100&1&50&8.1E-8&0&10000&1&1&ltd-rdiv-50k&0&1&1&100&1&50&8.1E-8&0&tek.tds-7404-1&GPIB0::6::INSTR&1&0&2E-6&0&0&0&2&-0.1&1&4&1&0&1&b-dot-sw-1&2&1&1&1&1&0&0&0&1&0&1&b-dot-se-2&0&1&0&1&1&0&0&0&1&0&1&b-dot-ne-3&0&1&0&1&1&0&0&0&1&0&1&b-dot-nw-4&0&1&0&1&1&0&0&0&tek.tds-3052-1&GPIB0::6::INSTR&0&0&2E-7&8E-7&0&1&2&1.4&1&2&10&1&1&ltd-nshvp-k&0&2000&1&1&1&0&7.3E-8&0&0.5&1&1&spec-750-mon&0&1&1&1&1&0&1.06E-7&0&",
+    "figshare_30860120/data/60403073/shot.math": "&&0&&&0&",
+    "figshare_30860120/data/60403295/shot.math": "&&0&&&0&",
+    "figshare_30860120/data/60403529/Ion detector designation.txt": "Ion detector designation:\r\nE: Ion dEflectometry\r\nM: Ion spectroMeter based on step-range filters\r\nA: Ion beam profile detector for measuring Anisotropy\r\nW: Slit step-Wedge camera\r\nR: Proton Radiography\r\nP: Ion Pinhole camera "
+  },
+  "source_references": {
+    "check_recovered_constraints.py": {
+      "path": "review_objects/8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e",
+      "sha256": "8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e",
+      "bytes": 10960,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": {
+      "path": "review_objects/cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "sha256": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+      "bytes": 118524,
+      "read_only": true,
+      "included_inline": false
+    },
+    "data_audit.json": {
+      "path": "review_objects/b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "sha256": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+      "bytes": 83573,
+      "read_only": true,
+      "included_inline": false
+    },
+    "recovered_xlsx_cells.json": {
+      "path": "review_objects/1a40e2da27419375233c2506b6eb1b97762978b05b47b423d5d24e1120debc6b",
+      "sha256": "1a40e2da27419375233c2506b6eb1b97762978b05b47b423d5d24e1120debc6b",
+      "bytes": 58486,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx": {
+      "path": "review_objects/fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "sha256": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "bytes": 15565,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": {
+      "path": "review_objects/7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "bytes": 13657,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls": {
+      "path": "review_objects/67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "sha256": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "bytes": 78848,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403034/scopes.txt": {
+      "path": "review_objects/0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "bytes": 1644,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403298/scopes.txt": {
+      "path": "review_objects/0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "bytes": 1644,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403058/shot.scopes": {
+      "path": "review_objects/7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "bytes": 2703,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403325/shot.scopes": {
+      "path": "review_objects/7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "bytes": 2703,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403046/shot.notes": {
+      "path": "review_objects/df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "bytes": 4,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403307/shot.notes": {
+      "path": "review_objects/df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "bytes": 4,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403073/shot.math": {
+      "path": "review_objects/ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "bytes": 8,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403295/shot.math": {
+      "path": "review_objects/ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "bytes": 8,
+      "read_only": true,
+      "included_inline": true
+    },
+    "figshare_30860120/data/60403070/3526.csv": {
+      "path": "review_objects/56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "sha256": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "bytes": 828343,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60402974/03369-output_dIdt.csv": {
+      "path": "review_objects/00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "sha256": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "bytes": 194842,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt": {
+      "path": "review_objects/3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "sha256": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "bytes": 191757,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403220/03366-output_dIdt.csv": {
+      "path": "review_objects/94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "sha256": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "bytes": 195234,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt": {
+      "path": "review_objects/2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "sha256": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "bytes": 192086,
+      "read_only": true,
+      "included_inline": false
+    },
+    "figshare_30860120/data/60403529/Ion detector designation.txt": {
+      "path": "review_objects/f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd",
+      "sha256": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd",
+      "bytes": 225,
+      "read_only": true,
+      "included_inline": true
+    }
+  },
+  "documents": {
+    "constraint_control.json": {
+      "reference": {
+        "path": "review_objects/a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+        "sha256": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+        "bytes": 33617,
+        "read_only": true
+      },
+      "inspected": false,
+      "note": "Retrieve relevant ranges; not inspected inline"
+    },
+    "constraint_cells.csv": "file_id,sheet,cell,formula,cached_value,literal_value,agrees_with_preserved_ooxml,uncertainty\r\n60402968,List1,B4,,3366,3366,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,E3,,mm,mm,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,E4,=4.85/18.3*10.2,2.7032786885245894,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,F4,,CH2+R25umAl,CH2+R25umAl,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,G4,,30,30,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,J3,,kV,kV,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,J4,,70,70,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,K3,,kA,kA,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,K4,,384,384,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,M3,,ns,ns,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,M4,,80,80,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,S4,,\"M2-66, distance 113 mm\",\"M2-66, distance 113 mm\",True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,T4,,\"E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder\",\"E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder\",True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,AG4,,\"W66, smaller tilted, Slit 300 um, magnification 149:90\",\"W66, smaller tilted, Slit 300 um, magnification 149:90\",True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,AJ4,,Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz,Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,B5,,3069,3069,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,E5,=4.85/18.3*10.4,2.7562841530054643,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402968,List1,T5,,\"E1-69+RCF, 95 mm distance, 20 um Al, grid A-2\",\"E1-69+RCF, 95 mm distance, 20 um Al, grid A-2\",True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,E3,,(m),(m),True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,F3,,ns,ns,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I3,,(ns),(ns),True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D4,,dI/dt 1,dI/dt 1,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,F4,=(196/2)-(2.22*5)+(0.18*5),87.80000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I4,=SUM(F4:H4),87.80000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D8,,dI/dt 2,dI/dt 2,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I8,=SUM(F8:H8),89.35000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D12,,dI/dt 3,dI/dt 3,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I12,=SUM(F12:H12),90.85000000000001,,False,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D9,,NTOF A1,NTOF A1,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,E9,,1.3,1.3,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,H9,,22.5,22.5,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I9,=SUM(F9:H9)+E9/0.3,97.83333333333333,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D10,,NTOF B1,NTOF B1,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,E10,,0.65,0.65,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,H10,,22.5,22.5,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I10,=SUM(F10:H10)+E10/0.3,100.66666666666667,,True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,D16,,HXR (NTOF A),HXR (NTOF A),True,not supplied in inspected cell; cache precision is not experimental accuracy\r\n60402971,3362,I16,=SUM(F16:H16),75.33333333333333,,False,not supplied in inspected cell; cache precision is not experimental accuracy\r\n"
+  },
+  "raw_artifacts": {
+    "constraint_routes.png": {
+      "sha256": "ba2a3f4a7de625d5cdb5442c169dfc635bc634589efdee6c0b6624d950c88fd8",
+      "bytes": 132075
+    }
+  },
+  "output_findings": []
+}

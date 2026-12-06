@@ -1,0 +1,68 @@
+{
+  "initial_total_j": 21.274263177344253,
+  "initial_particle_j": 0.04693373987968696,
+  "final_total_j": 8.59321016157571,
+  "absorbed_energy_j": 0.5956094753508329,
+  "absorbed_count": 57286,
+  "absorbed_by_species_face_j": [
+    [
+      0.0769427727098888,
+      0.07651525635091418,
+      0.1219888103079796,
+      0.07733592871667581,
+      0.0796077604839762,
+      0.11524130734019714
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04797763944120114
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      12557,
+      12511,
+      1667,
+      12560,
+      12534,
+      5225
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      232
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.79330488463169,
+  "energy_closure_error_j": -0.29213865578601883,
+  "energy_relative_residual": -0.013732022272673963,
+  "tracked_particles": 256,
+  "work_max_abs_error_mev": 0.0015032993277236612,
+  "work_relative_l1_error": 0.0024290748596085807,
+  "diagnostic_seconds": 106.70079212728888,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+}

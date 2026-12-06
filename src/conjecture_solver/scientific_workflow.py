@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import time
 from datetime import UTC
@@ -69,6 +70,11 @@ class PaperExtractions(TasteModel):
     papers: list[PaperExtraction] = Field(max_length=20)
 
 
+class CoreEquivalence(TasteModel):
+    preserved: bool
+    rationale: Text
+
+
 class ProposedDesign(TasteModel):
     direction: Direction
     controls: list[Control] = Field(min_length=1, max_length=16)
@@ -82,6 +88,8 @@ class Portfolio(TasteModel):
     designs: list[ProposedDesign] = Field(min_length=2, max_length=4)
     selected_direction: str
     selection_reason: Text
+    memory_refs: list[Identifier] = Field(default_factory=list, max_length=8,
+        description="IDs from supplied recalled memories actually used in the selected design")
 
 
 class MacroPortfolio(Portfolio):
@@ -190,6 +198,36 @@ def bind_search_receipt(service, record):
     )
 
 
+def register_selection(service, tree):
+    """Deterministic host hook shared by Lab, native CLIs and built-in tools.
+
+    The tree selection commits first. Its immutable plan makes recovery
+    idempotent, and admission retries this hook before any new receipt exists.
+    """
+    from .research_policy import science_first
+
+    if science_first(service):
+        return
+    modes = service.taste_config()
+    if not any(value == "active" for value in modes.extensions.values()):
+        return
+    workflow = ScientificWorkflow(service, None, time.time())
+    workflow.selected(tree, "Native scientific selection")
+    if modes.extensions.get("value_feedback") == "active" and tree.get("active"):
+        node = next(n for n in tree["nodes"] if n["id"] == tree["active"])
+        selection = next(
+            (r for r in tree.get("selections", []) if r.get("plan") == node["plan"]), {}
+        )
+        portfolio = workflow._state().get("portfolios", {}).get(node["id"], {})
+        memories = selection.get("memory_refs") or (
+            portfolio.get("memory_refs") if portfolio.get("proposed") == node["id"] else []
+        )
+        if memories:
+            workflow._extension("value_feedback", "use", dict(
+                decision="decision_" + _key(node["plan"])[:24], memories=memories,
+                reason=selection.get("reason", "Apply the reviewed decision memory")))
+
+
 class ScientificWorkflow:
     def __init__(self, service, ask, deadline, emit=lambda *a, **k: None):
         self.service, self.ask, self.deadline, self.emit = service, ask, deadline, emit
@@ -204,6 +242,7 @@ class ScientificWorkflow:
         self.task = None
         self.recovery_anchor = None
         self.maintenance_revision = None
+        self.settlement_scope = None
 
     @classmethod
     def native(cls, root, config, model, deadline, emit, *, study_turn=None):
@@ -220,6 +259,10 @@ class ScientificWorkflow:
             }:
                 return None
         service = ResearchService(root.parent)
+        from .research_policy import science_first
+
+        if science_first(service):
+            return None
         modes = service.taste_config()
         if modes.mode != "active" and "active" not in modes.extensions.values():
             return None
@@ -228,7 +271,7 @@ class ScientificWorkflow:
             from .research_audit import strict_json
             from .workspace_agent import model_for
 
-            seconds = deadline - time.time()
+            seconds = workflow.deadline - time.time()
             if seconds <= 0:
                 raise TimeoutError("Scientific Worker decision reached the turn deadline")
             llm = model_for(
@@ -256,7 +299,8 @@ class ScientificWorkflow:
                 raise ValueError("Scientific structured decision must return JSON without tools")
             return strict_json(response.content)
 
-        return cls(service, ask, deadline, emit)
+        workflow = cls(service, ask, deadline, emit)
+        return workflow
 
     def _state(self):
         from .scientific_state import Journal
@@ -285,6 +329,10 @@ class ScientificWorkflow:
         return transact(self.service, "active", "workflow", operation, inputs, update)["data"]
 
     def _extension(self, module, action, inputs, *, key=None):
+        if self.settlement_scope and key is None and action in {
+            "complete", "record", "extract", "trace", "reflect", "curate", "search"
+        }:
+            key = "settle:" + _key([self.settlement_scope, module, action, inputs])
         return self.service.taste(
             "extension", {"module": module, "action": action, "inputs": inputs}, key=key
         )["data"]
@@ -292,27 +340,71 @@ class ScientificWorkflow:
     def _science(self, action, inputs):
         return self.service.taste("science", {"action": action, "inputs": inputs})["data"]
 
-    def _request(self, task, cls, data):
+    def _request(self, task, cls, data, *, validate=None):
         if time.time() >= self.deadline:
             raise TimeoutError("Scientific workflow reached the turn budget")
         signature = _key([task, cls.model_json_schema(), data])
-        previous = self._state().get("model_results", {}).get(signature)
+        state = self._state()
+        scope = self.settlement_scope
+        phase = _key([cls.__name__, task])
+        if scope:
+            signature = state.get("settlement_model_keys", {}).get(scope, {}).get(phase, signature)
+        previous = state.get("model_results", {}).get(signature)
+        error = state.get("rejected_results", {}).get(signature, {}).get("error")
+        attempts = 0
+        while True:
+            raw = previous
+            if raw is None:
+                if time.time() >= self.deadline:
+                    raise TimeoutError("Scientific workflow reached the turn budget")
+                if attempts >= 2:
+                    raise ValueError(error)
+                attempts += 1
+                prompt_data = dict(data, validation_error=error) if error else data
+                raw = self.ask(task, cls.model_json_schema(), prompt_data)
+            if validate is None:
+                value = cls.model_validate(raw)
+                break
+            try:
+                value = cls.model_validate(raw)
+                if validate is not None:
+                    validate(value)
+                break
+            except (ValueError, KeyError) as exc:
+                error = str(exc)
+                def reject(store, error=error):
+                    store.setdefault("model_results", {}).pop(signature, None)
+                    store.setdefault("rejected_results", {})[signature] = dict(error=error)
+                self._save("model.rejected_result", dict(signature=signature, result=raw,
+                                                        error=error), reject)
+                previous = None
         if previous is not None:
-            return cls.model_validate(previous)
-        value = cls.model_validate(self.ask(task, cls.model_json_schema(), data))
+            return value
+        def accept(store):
+            store.setdefault("model_results", {})[signature] = value.model_dump(mode="json")
+            if scope:
+                store.setdefault("settlement_model_keys", {}).setdefault(scope, {})[phase] = (
+                    signature
+                )
+
         self._save(
             "model.structured_result",
             {"signature": signature},
-            lambda s: s.setdefault("model_results", {}).update(
-                {signature: value.model_dump(mode="json")}
-            ),
+            accept,
         )
         return value
 
+    def _validate_inputs(self, package, name):
+        from .scientific_contracts import register_inputs
+        from .scientific_state import Journal
+
+        if any(r.source != name for r in package.records):
+            raise ValueError("Scientific input extraction changed source identity")
+        register_inputs(self.service, copy.deepcopy(
+            Journal(self.service, "active").snapshot("cognition")[1]), package.records)
+
     def observe_source(self, path):
         path = Path(path)
-        if path.suffix.lower() not in {".txt", ".md", ".csv", ".json"}:
-            return
         try:
             name = path.resolve().relative_to(self.service.work.resolve()).as_posix()
         except ValueError:
@@ -320,17 +412,6 @@ class ScientificWorkflow:
         from .scientific_contracts import derived_helper_sources
 
         if name in derived_helper_sources(self.service, [name]):
-            return
-        # Generated conclusions, code, guides and summaries are not raw observations.
-        if path.name.casefold() in {
-            "results.md",
-            "reviewed_results.md",
-            "continuation.md",
-            "research_brief.md",
-        } or any(
-            w in path.name.casefold()
-            for w in ("guide", "decision", "summary", "review", "playbook")
-        ):
             return
         if any(name in row.get("outputs", []) for row in self.service._all("experiments")):
             # Computed outputs enter via their receipts rather than as primary observations.
@@ -369,7 +450,11 @@ class ScientificWorkflow:
         for name in sorted(self.sources, key=lambda n: (n.startswith("literature/"), n)):
             if name in derived:
                 continue
-            document = source_text(self.service, name)
+            try:
+                document = source_text(self.service, name)
+            except (ValueError, OSError, ImportError) as error:
+                self.service.taste_error("source_reader", error)
+                continue
             digest = _key(document)
             checkpoint = self._state().get("input_sources", {}).get(name, {})
             if checkpoint.get("sha256") == digest and checkpoint.get("complete"):
@@ -390,7 +475,10 @@ class ScientificWorkflow:
                 package = self._request(
                     "Extract original scientific observations and necessary physical constraints. "
                     "Copy values and units as reported; use not_reported when absent. Every datum "
-                    "must quote this exact source passage. Exclude tentative mechanisms, authors' "
+                    "should cite a supporting passage and locator when available. Judge value, "
+                    "units and meaning against the actual content, including paraphrases. "
+                    "Records remain unreviewed model extractions, even with exact quotes. "
+                    "Exclude tentative mechanisms, authors' "
                     "preferred explanations, research plans and historical verdicts. Preserve "
                     "measurement conditions, uncertainties and source locations. Empty records "
                     "are appropriate for passages containing only instructions or interpretations. "
@@ -403,6 +491,7 @@ class ScientificWorkflow:
                         "text": text,
                         "goal": self.service.manifest["hypothesis"],
                     },
+                    validate=lambda package, name=name: self._validate_inputs(package, name),
                 )
                 if any(r.source != name for r in package.records):
                     raise ValueError("Scientific input extraction changed source identity")
@@ -474,13 +563,6 @@ class ScientificWorkflow:
             papers = []
             for e in extraction.papers:
                 source = next(s for s in unseen if s["id"] == e.source_id)
-                abstract = " ".join(source["abstract"].split())
-                if any(
-                    " ".join(x.quote.split()) not in abstract for x in [*e.entities, *e.used_for]
-                ):
-                    raise ValueError(
-                        "Scientific entity and relation extraction must quote its source"
-                    )
                 names = {x.term for x in e.entities} | {x.normalized for x in e.entities}
                 if any(
                     edge.subject not in names or edge.object not in names for edge in e.used_for
@@ -805,6 +887,8 @@ class ScientificWorkflow:
                 "comparators with their frozen predictions, never proposals to rerun them. Only "
                 "an MCTS-eligible candidate may execute. If a leaf has one registered hypothesis, "
                 "compare distinct tests of it without inventing additional frozen hypotheses. "
+                "When a recalled memory informs the selected design, cite its exact ID in "
+                "memory_refs. Mere retrieval is not adoption; leave [] when none is used. "
                 "Include a relevant reactivated historical "
                 "idea when changed conditions now make it useful; reactivation permits a new test, "
                 "never inherited scientific approval. Choose a direction and explain the choice.",
@@ -824,6 +908,11 @@ class ScientificWorkflow:
                 ),
             )
         target_design = next(d for d in bundle.designs if d.direction.id == requested_id)
+        recalled = data["memories"]
+        available_memories = {r["experience"]["id"] for r in recalled.get("trajectories", [])}
+        available_memories.update(r["id"] for r in recalled.get("insights", []))
+        if set(bundle.memory_refs) - available_memories:
+            raise ValueError("Portfolio memory use must cite an actually recalled reviewed memory")
         for field in ("question", "mechanism", "test", "observable", "parent"):
             if getattr(target_design.direction, field) != requested[field]:
                 raise ValueError(
@@ -992,6 +1081,7 @@ class ScientificWorkflow:
             },
             designs=[d.model_dump(mode="json") for d in designs],
             scientific_target=target,
+            memory_refs=bundle.memory_refs,
         )
         if macro:
             result["macro_revision"] = macro["revision"]
@@ -1206,6 +1296,13 @@ class ScientificWorkflow:
         direction = tree["active"]
         node = next(n for n in tree["nodes"] if n["id"] == direction)
         did = "decision_" + _key(node["plan"])[:24]
+        if did in self._state().get("decisions", {}):
+            return
+        # Every entry point uses the original host selection, including a retry
+        # after a process stopped between selection and its supporting records.
+        selection = next((r for r in tree.get("selections", [])
+                          if r.get("plan") == node["plan"]), {})
+        reason = selection.get("reason", reason)
         # Portfolio membership is not a selection. Bind the decision to the
         # search that actually selected this immutable plan, including retries.
         search = next(
@@ -1227,7 +1324,9 @@ class ScientificWorkflow:
                 and n.get("subproblem") == node.get("subproblem")
             }
         )
-        if "experience" in self.modules and len(options) >= 2:
+        prior_receipts = [r for r in self.service._all("experiments")
+                          if r.get("plan") == node["plan"]]
+        if "experience" in self.modules and len(set(options.values())) >= 2 and not prior_receipts:
             decision = dict(
                 id=did,
                 task_id=node.get("issue_id") or "root",
@@ -1250,10 +1349,47 @@ class ScientificWorkflow:
                         direction=direction,
                         plan=node["plan"],
                         search=search["search_id"] if search else None,
+                        registration="recovered_after_execution"
+                        if prior_receipts
+                        else "prospective",
                     )
                 }
             ),
         )
+
+    def queue_settlements(self):
+        """A durable queue survives an expired Worker; it never calls a model."""
+        state = self._state()
+        receipts = self.service._all("experiments")
+        pending = {}
+        for did, choice in state.get("decisions", {}).items():
+            rows = [r for r in receipts if r.get("plan") == choice["plan"]]
+            if rows and not any(r["status"] in {"queued", "running"} for r in rows):
+                signature = _key(rows)
+                if state.get("settled", {}).get(did) != signature:
+                    pending[did] = signature
+        self._save(
+            "decision.pending_settlement", {}, lambda s: s.update(pending_settlements=pending)
+        )
+        return pending
+
+    def resume_pending(self):
+        """Use a bounded part of this turn to drain work missed at a prior deadline."""
+        pending = self.queue_settlements()
+        original = self.deadline
+        remaining = original - time.time()
+        if remaining < 10:
+            return
+        self.deadline = min(original, time.time() + min(120, remaining / 4))
+        try:
+            if pending:
+                self.settle(max_decisions=2)
+            if time.time() < self.deadline and self.sources:
+                self.prepare_inputs(max_pages=1)
+        except (ValueError, OSError, TimeoutError) as error:
+            self.service.taste_error("resumed_scientific_work", error)
+        finally:
+            self.deadline = original
 
     def recall(self, question):
         if "experience" not in self.modules:
@@ -1264,32 +1400,99 @@ class ScientificWorkflow:
             {"query": dict(scenario=question, conditions=current_conditions(self.service)), "k": 3},
         )
 
-    def settle(self):
+    def settle(self, *, max_decisions=None):
         """Complete a decision's new outcomes once, and reuse the existing review results."""
         if self.busy:
             return
         self.busy = True
         try:
             self.service.taste_checkpoint()
-            self.reunite_helpers()
-            self._automatic_memory()
+            for label, operation in (("helpers", self.reunite_helpers),
+                                     ("memory", self._automatic_memory)):
+                try:
+                    operation()
+                except (ValueError, OSError, KeyError) as error:
+                    self.service.taste_error("settle_" + label, error)
             state = self._state()
             receipts = self.service._all("experiments")
-            for did, choice in state.get("decisions", {}).items():
+            processed = 0
+            attempts = state.get("settlement_attempts", {})
+            choices = sorted(state.get("decisions", {}).items(),
+                             key=lambda item: attempts.get(item[0], {}).get("count", 0))
+            for did, choice in choices:
+                if time.time() >= self.deadline or (
+                    max_decisions is not None and processed >= max_decisions
+                ):
+                    break
                 rows = [r for r in receipts if r.get("plan") == choice["plan"]]
                 if not rows or any(r["status"] in {"queued", "running"} for r in rows):
                     continue
                 signature = _key(rows)
                 if state.get("settled", {}).get(did) == signature:
                     continue
-                self._settle_decision(did, choice, rows)
+                processed += 1
+                count = attempts.get(did, {}).get("count", 0) + 1
+                self._save(
+                    "decision.settlement_attempt",
+                    dict(decision=did, signature=signature),
+                    lambda s, did=did, count=count, signature=signature: s.setdefault(
+                        "settlement_attempts", {}
+                    ).update({did: dict(count=count, signature=signature)}),
+                )
+                try:
+                    self.settlement_scope = _key([did, rows])
+                    self._settle_decision(did, choice, rows)
+                except (ValueError, OSError, KeyError) as error:
+                    failure = dict(signature=signature, error=str(error))
+                    self._save("decision.settlement_failed", dict(decision=did, **failure),
+                               lambda s, did=did, failure=failure: s.setdefault(
+                                   "settlement_errors", {}).update({did: failure}))
+                    continue
+                finally:
+                    self.settlement_scope = None
+                def finish(store, did=did, signature=signature):
+                    store.setdefault("settled", {})[did] = signature
+                    store.setdefault("settlement_errors", {}).pop(did, None)
                 self._save(
                     "decision.settled",
                     {"decision": did, "signature": signature},
-                    lambda s, d=did, sig=signature: s.setdefault("settled", {}).update({d: sig}),
+                    finish,
                 )
         finally:
             self.busy = False
+            self.queue_settlements()
+
+    def _validate_reflection(self, reflected, did, node, rows):
+        """Preflight evidence semantics on copies before caching a model result."""
+        from .scientific_allocation import update_cycle
+        from .scientific_contracts import register_contribution
+        from .scientific_exploration import FAMILY, _refresh, assess, score_goal
+        from .scientific_memory import complete
+        from .scientific_state import Journal
+
+        state = copy.deepcopy(Journal(self.service, "active").snapshot(FAMILY)[1])
+        _refresh(self.service, state)
+        if reflected.cycle_update:
+            if reflected.cycle_update.direction != node["id"]:
+                raise ValueError("Cycle feedback must address the actual executed direction")
+            update_cycle(self.service, state, reflected.cycle_update)
+        if reflected.goal_progress and self.service.manifest.get("free_exploration"):
+            score_goal(self.service, state, reflected.goal_progress)
+        if reflected.branch_assessment and self.service.manifest.get("free_exploration"):
+            if reflected.branch_assessment.direction != node["id"]:
+                raise ValueError("Assessment must address the actual tested branch")
+            assess(self.service, state, reflected.branch_assessment)
+        cognition = copy.deepcopy(Journal(self.service, "active").snapshot("cognition")[1])
+        if "progress" in self.modules:
+            for contribution in reflected.contributions:
+                if not set(contribution.experiments) <= {r["id"] for r in rows}:
+                    raise ValueError("A reflection cited outcomes outside this decision")
+                register_contribution(self.service, cognition, contribution.model_dump(mode="json"))
+        memory = copy.deepcopy(Journal(self.service, "active").snapshot("memory")[1])
+        if "experience" in self.modules and did in memory.get("precommits", {}):
+            complete(memory, did, reflected.completion.model_dump(mode="json"), self.service)
+        if "repair" in self.modules and reflected.repair:
+            self._check_core_equivalence(reflected.repair.core.model_dump(mode="json"), node)
 
     def _settle_decision(self, did, choice, rows):
         from .research_journal import result_excerpt
@@ -1412,19 +1615,23 @@ class ScientificWorkflow:
                 .get("experiences", {})
                 .get(did),
             ),
+            validate=lambda value: self._validate_reflection(value, did, node, rows),
         )
         if reflected.cycle_update:
             if reflected.cycle_update.direction != node["id"]:
                 raise ValueError("Cycle feedback must address the actual executed direction")
-            self.service.explore("update_cycle", reflected.cycle_update.model_dump(mode="json"))
+            self.service.explore("update_cycle", reflected.cycle_update.model_dump(mode="json"),
+                                 key="settle-cycle:" + self.settlement_scope)
         if reflected.goal_progress and tree.get("free_exploration"):
-            self.service.explore("score_goal", reflected.goal_progress.model_dump(mode="json"))
+            self.service.explore("score_goal", reflected.goal_progress.model_dump(mode="json"),
+                                 key="settle-goal:" + self.settlement_scope)
         if reflected.branch_assessment and tree.get("free_exploration"):
             if reflected.branch_assessment.direction != node["id"]:
                 raise ValueError(
                     "A scientific value assessment must address the actual tested branch"
                 )
-            self.service.explore("assess", reflected.branch_assessment.model_dump(mode="json"))
+            self.service.explore("assess", reflected.branch_assessment.model_dump(mode="json"),
+                                 key="settle-assess:" + self.settlement_scope)
         if "progress" in self.modules:
             for contribution in reflected.contributions:
                 if not set(contribution.experiments) <= {r["id"] for r in rows}:
@@ -1440,21 +1647,13 @@ class ScientificWorkflow:
             )
         repair = None
         if "repair" in self.modules and reflected.repair:
-            if (
-                reflected.repair.core.proposition != node["question"]
-                or reflected.repair.core.mechanism != node["mechanism"]
-                or reflected.repair.core.observable != node["observable"]
-                or not set(reflected.repair.core.invariant_controls) <= set(node["controls"])
-            ):
-                raise ValueError(
-                    "An automatic repair must freeze the actual scientific core verbatim"
-                )
+            self._check_core_equivalence(reflected.repair.core.model_dump(mode="json"), node)
             repair = self._extension("repair", "search", reflected.repair.model_dump(mode="json"))
             if repair.get("proposals"):
                 repaired = self._request(
                     "Turn surviving core-preserving execution repairs into next scientific tests. "
                     "Keep the core question, mechanism, observable "
-                    "and invariant controls VERBATIM; "
+                    "and invariant controls scientifically equivalent; explain equivalence, "
                     "change only execution details according to the returned proposals. Use fresh "
                     "IDs, the failed direction as parent, and its experiment IDs as evidence_refs. "
                     "Set repair_case and repair_candidate to the exact supplied search case and "
@@ -1469,17 +1668,18 @@ class ScientificWorkflow:
                         repairs=repair,
                         receipts=[r["id"] for r in rows],
                     ),
+                    validate=lambda package: self._validate_repair_designs(
+                        package, reflected.repair, node, repair
+                    ),
                 )
                 for design in repaired.designs:
                     d = design.direction
-                    if (
-                        d.question != reflected.repair.core.proposition
-                        or d.mechanism != reflected.repair.core.mechanism
-                        or d.observable != reflected.repair.core.observable
-                        or d.parent != node["id"]
-                        or not set(reflected.repair.core.invariant_controls) <= set(d.controls)
-                    ):
-                        raise ValueError("Repair changed the frozen scientific core or controls")
+                    self._check_core_equivalence(dict(
+                        proposition=d.question, mechanism=d.mechanism,
+                        observable=d.observable, invariant_controls=d.controls,
+                    ), node)
+                    if d.parent != node["id"]:
+                        raise ValueError("Repair changed its parent direction identity")
                     if d.repair_case != reflected.repair.case or d.repair_candidate not in {
                         r["candidate"] for r in repair["proposals"]
                     }:
@@ -1489,6 +1689,7 @@ class ScientificWorkflow:
                 self.service.explore(
                     "propose",
                     {"directions": [d.direction.model_dump(mode="json") for d in repaired.designs]},
+                    key="settle-repair:" + self.settlement_scope,
                 )
         trace = None
         if "context" in self.modules:
@@ -1544,14 +1745,13 @@ class ScientificWorkflow:
                         for b in fresh
                     ],
                 ),
+                validate=lambda value: self._validate_curation(value, reflection, fresh),
             )
             if reflection and package.curation:
                 if package.curation.reflection != reflection:
                     raise ValueError("Curation must retain the stored Reflector identity")
                 self._curate(package.curation)
             for extraction in package.extractions:
-                if extraction.batch_id not in {b["id"] for b in fresh}:
-                    raise ValueError("Unknown ExpeL extraction batch")
                 self._extension("experience", "extract", extraction.model_dump(mode="json"))
         self._save(
             "decision.interpreted",
@@ -1570,9 +1770,39 @@ class ScientificWorkflow:
         )
         self.service.taste_checkpoint()
         if "oed" in self.modules:
-            self._automatic_memory()
+            try:
+                self._automatic_memory()
+            except (ValueError, OSError, KeyError) as error:
+                self.service.taste_error("post_settlement_memory", error)
 
-    def _curate(self, curation):
+    def _validate_repair_designs(self, package, spec, node, repair):
+        for design in package.designs:
+            d = design.direction
+            self._check_core_equivalence(dict(
+                proposition=d.question, mechanism=d.mechanism,
+                observable=d.observable, invariant_controls=d.controls,
+            ), node)
+            if (d.parent != node["id"]
+                    or d.repair_case != spec.case
+                    or d.repair_candidate not in {r["candidate"] for r in repair["proposals"]}):
+                raise ValueError(
+                    "Repair must retain its actual scientific core and search identity"
+                )
+
+    def _check_core_equivalence(self, proposed, node):
+        actual = dict(proposition=node["question"], mechanism=node["mechanism"],
+                      observable=node["observable"], invariant_controls=node["controls"])
+        verdict = self._request(
+            "Assess scientific equivalence of an execution repair to its parent. Accept "
+            "paraphrases, translated terminology and equivalent controls. Reject a changed "
+            "physical question, mechanism, observable or removal of a necessary control. "
+            "Evaluate meaning and physical implications; do not use string equality.",
+            CoreEquivalence, dict(parent=actual, proposed=proposed),
+        )
+        if not verdict.preserved:
+            raise ValueError("Repair changes the scientific core: " + verdict.rationale)
+
+    def _embed_curation(self, curation):
         from .scientific_cognition import Embedding
         from .scientific_ideas import _encoder
 
@@ -1583,6 +1813,32 @@ class ScientificWorkflow:
                 edit.embedding = Embedding(
                     encoder="all-mpnet-base-v2-pinned-fp32", values=vector.tolist()
                 )
+
+    def _validate_curation(self, package, reflection, fresh):
+        from .scientific_cognition import _apply
+        from .scientific_memory import _batch, apply_operations
+        from .scientific_state import Journal
+
+        if package.curation:
+            if package.curation.reflection != reflection:
+                raise ValueError("Curation must retain the stored Reflector identity")
+            self._embed_curation(package.curation)
+            cognition = copy.deepcopy(Journal(self.service, "active").snapshot("cognition")[1])
+            _apply(cognition["playbook"], package.curation.model_dump(mode="json"))
+        memory = copy.deepcopy(Journal(self.service, "active").snapshot("memory")[1])
+        for extraction in package.extractions:
+            if extraction.batch_id not in {b["id"] for b in fresh}:
+                # A prior interrupted application remains a valid idempotent replay.
+                old = memory.get("extractions", {}).get(extraction.batch_id)
+                if not old or old["operations"] != [
+                    o.model_dump(mode="json") for o in extraction.operations
+                ]:
+                    raise ValueError("Unknown settled experience batch")
+            apply_operations(memory, _batch(memory, extraction.batch_id),
+                             [o.model_dump(mode="json") for o in extraction.operations])
+
+    def _curate(self, curation):
+        self._embed_curation(curation)
         result = self._extension("context", "curate", curation.model_dump(mode="json"))
         if result.get("semantic_neighbors"):
             self._save(
@@ -1775,7 +2031,10 @@ class ScientificWorkflow:
         if "value_feedback" in self.modules:
             for report in memory.get("owner_evaluations", {}):
                 if report not in memory.get("applied_reports", {}):
-                    self._extension("value_feedback", "apply", {"report_id": report})
+                    try:
+                        self._extension("value_feedback", "apply", {"report_id": report})
+                    except ValueError as error:
+                        self.service.taste_error("paired_value_feedback", error)
         if "oed" in self.modules:
             ideas = Journal(self.service, "active").snapshot("ideas")[1]
             for search in ideas.get("bayesian_designs", {}):
@@ -1785,14 +2044,70 @@ class ScientificWorkflow:
                         and feedback.get("scientific_evidence_eligible")
                         and feedback["experiment"] not in ideas.get("bayesian_observations", {})
                     ):
-                        self._extension(
-                            "oed", "observe", {"search": search, "feedback": feedback["id"]}
-                        )
+                        try:
+                            self._extension(
+                                "oed", "observe", {"search": search, "feedback": feedback["id"]}
+                            )
+                        except ValueError as error:
+                            self.service.taste_error("oed_observation", error)
 
     def _predictive_design(self, search, candidates):
         """Use supplied predictive distributions verbatim; never manufacture them from scores."""
+        from .scientific_state import Journal
+
+        if "oed" not in self.modules:
+            return
+        existing = Journal(self.service, "active").snapshot("ideas")[1].get(
+            "bayesian_designs", {}).get(search)
+        if existing:
+            from .scientific_ideas import validate_calibration
+
+            validate_calibration(self.service, existing)
+            saved = self._state()
+            expected = saved.get("predictive_files", {}).get(search)
+            if expected:
+                name = saved.get("predictive_file_names", {}).get(search, "predictive_designs.json")
+                if _key(json.loads(source_text(self.service, name))) != expected:
+                    raise ValueError(
+                        "Predictive laws are frozen; register a fresh candidate search"
+                    )
+            return
         path = self.service.work / "predictive_designs.json"
-        if "oed" not in self.modules or not path.is_file():
+        calibration = self.service.work / "predictive_calibration.json"
+        if calibration.is_file():
+            from .scientific_ideas import Calibrate
+
+            raw = json.loads(source_text(self.service, calibration.name))
+            if set(candidates) <= raw.get("designs", {}).keys():
+                spec = {k: v for k, v in raw.items() if k in Calibrate.model_fields}
+                spec.update(search=search, budget=max(1, self.deadline - time.time()),
+                            designs=[dict(raw["designs"][d], candidate=cid)
+                                     for d, cid in candidates.items()])
+                result = self._extension(
+                    "oed", "calibrate", Calibrate.model_validate(spec).model_dump(mode="json")
+                )
+                if result.get("status") == "needs_predictive_model":
+                    request = dict(result, search=search, candidates=candidates)
+                    self._save("oed.inputs_requested", request, lambda s: s.setdefault(
+                        "oed_requests", {}).update({search: request}))
+                    return
+                def remember(store):
+                    store.setdefault("predictive_files", {})[search] = _key(raw)
+                    store.setdefault("predictive_file_names", {})[search] = calibration.name
+                self._save("oed.calibration_file", dict(search=search), remember)
+                return
+        if not path.is_file():
+            request = dict(
+                search=search,
+                candidates=candidates,
+                status="awaiting_predictive_inputs",
+                next_action="Use scientific_record('oed', {'action':'calibrate', 'inputs':...}) "
+                "with qualified replicate/noise receipts, or supply "
+                "predictive_designs.json with explicit analytic laws. "
+                "Inspect scientific_record('modules', {}) for readiness.",
+            )
+            self._save("oed.inputs_requested", request, lambda s: s.setdefault(
+                "oed_requests", {}).update({search: request}))
             return
         raw = json.loads(source_text(self.service, "predictive_designs.json"))
         if not raw.get("provenance") or not (

@@ -1,0 +1,21 @@
+archived prior synthesis and two independently returned scoped assessments
+existing images [('fixed_voltage_diagnostics.png', True), ('fixed_voltage_fields.png', True), ('energy_necessity.png', True), ('transport_comparison.png', True), ('transport_baseline_ledger.png', True), ('return_trajectories.png', True), ('constraint_routes.png', True)]
+review output {
+  "id": "review_d04c77dd7df797146564429d",
+  "status": "resolved",
+  "created_at": 1796449914.6000962,
+  "experiments": [
+    "exp_35f0f72c478f6347343b4c04",
+    "exp_d01b413d3cf6bc0069e4f12d"
+  ],
+  "conclusion": "审查AXIAL_FINDINGS.md及冻结源码和原始结果：在Er=0、3MV轴向给定电势、有限平面吸收间隙条件下，反向相对极性有28条受控近径向约3MeV首次逃逸，能量由Wz供给；同向160条所测初态零计数不构成连续域排除。独立Boris的事件/位置/角度及电功通过冻结阈值，最坏沿程势能残差54.23/13.56/3.39eV二阶收敛但无独立冻结阈值。请求只审查原始任务中“径向末态是否唯一要求径向做功”的有界反例，不批准实验场来源或完整自洽解释。完整总体命题仍未解决。汇总分析exp_59d1cdc5dba2d6f12f0fc139只作阅读辅助。",
+  "claim": "root",
+  "disposition": "unresolved",
+  "steering_at_request": [],
+  "verdict": {
+    "claim_id": "root",
+    "decision": "needs_revision",
+    "disposition": "unresolved",
+    "rationale": "提交记录支持一个有界的机制辨识结果，但不足以支持或证伪 target_claim.statement 的整体命题。源码中的相对论洛伦兹力符号、单位换算、电功积分及静电势能诊断一致；DOP853 与 Boris 使用相同的给定场方程，后者独立实现推进及边界事件定位。已读取原始轨迹表片段、Boris 汇总、具体极性配对和解析对照。例如 case_id=1 在 Er=0、外加3 MV高斯轴向电势、反向磁场及2.5 mm吸收间隙中，首次到达径向边界时能量为2.998862 MeV、角度为99.453590°，轴向电功为2.998852 MeV；对应同向 case_id=5 则先撞击上电极。三档 Boris 步长确认该局部见证，并显示沿程能量—势能残差约按二阶收敛。记录汇总报告28个反向见证、60个对照案例事件全部匹配，最细步长最大角度差0.002158°、位置差0.003830 μm。由此可接受：在所声明的给定场模型内，近径向MeV末态并不必然要求径向电场做功。该结果不能证明实验中的3 MV轴向场或反向相对极性能够产生，也不能排除实验约束下轴向机制不足。模型没有求解等离子体与电磁场的自洽反馈，因而不能完成 root 要求的实验复现、竞争机制证伪及修正假说独立预测。160个同向初态的零计数仅涉及所采样网格和1 ns观察窗。zero_e 对照实际同时采用零电流，是自由飞行检查；uniform_b 才检验非零磁场演化，且只覆盖低能、小回旋角情形。冻结验收阈值的原始文本未提供可读取引用，不能独立确认“通过冻结阈值”的说法。NPZ轨迹未检查，局部判断依据已读取的JSON数值与源码，不以二进制哈希替代验证。本裁决针对 root，不能因请求结论缩小范围而批准整体命题。",
+    "evidence_gaps": [
+      "缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势

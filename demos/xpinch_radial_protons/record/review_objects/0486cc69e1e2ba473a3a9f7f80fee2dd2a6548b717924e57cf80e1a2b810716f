@@ -1,0 +1,3 @@
+{"role": "tool", "tool_call_id": "call_6789bbafc2f54566a56878c416bdee52"}
+CONTENT:
+{"ok": false, "fields": [{"field": "direction", "reason": "Value error, Define units and uncertainty for a declared metric"}]}

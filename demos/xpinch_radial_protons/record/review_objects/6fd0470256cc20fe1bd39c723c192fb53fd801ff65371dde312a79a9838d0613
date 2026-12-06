@@ -1,0 +1,228 @@
+{
+  "zero": {
+    "event": "timeout",
+    "end_ns": 0.1,
+    "end_x_mm": 0.0,
+    "end_z_mm": 1.2543769471069752,
+    "angle_deg": 0.0,
+    "energy_mev": 1.0000000000000003e-05,
+    "wz_mev": 0.0,
+    "work_error": 5.646886315028669e-22,
+    "survives": false,
+    "end_u": [
+      0.0,
+      0.00014599924171230212
+    ]
+  },
+  "constant_b": {
+    "event": "timeout",
+    "end_ns": 0.1,
+    "end_x_mm": -2.0962862498291853e-05,
+    "end_z_mm": 1.2543768801738042,
+    "angle_deg": 0.5488267059047542,
+    "energy_mev": 9.999999999983208e-06,
+    "wz_mev": 0.0,
+    "work_error": 5.59775840408792e-18,
+    "survives": false,
+    "end_u": [
+      -1.3984809741847667e-06,
+      0.0001459925437530844
+    ]
+  },
+  "zero_position_error_um": 2.8247456457242137e-10,
+  "constant_b_position_error_um": 4.54342562511619e-12,
+  "limits": [
+    {
+      "case_id": 1,
+      "column": {
+        "case_id": 1,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23154484748472987,
+        "end_x_mm": 4.999999999999999,
+        "end_z_mm": 0.4199854505482812,
+        "angle_deg": 99.453590092688,
+        "energy_mev": 2.9988620047401353,
+        "wz_mev": 2.9988520047397254,
+        "wr_mev": 0.0,
+        "work_error": 1.6490512659098992e-12,
+        "nfev": 7871,
+        "success": true,
+        "survives": true
+      },
+      "sequence": [
+        {
+          "size_mm": 100.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.07985910663659013,
+          "position_error_um": 5.055501661848593,
+          "energy_error_mev": 1.0658141036401503e-14
+        },
+        {
+          "size_mm": 1000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.0007999602620998303,
+          "position_error_um": 0.05061474045264802,
+          "energy_error_mev": 9.325873406851315e-15
+        },
+        {
+          "size_mm": 10000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 7.999952842396851e-06,
+          "position_error_um": 0.0005061734087985492,
+          "energy_error_mev": 5.773159728050814e-15
+        }
+      ]
+    },
+    {
+      "case_id": 2,
+      "column": {
+        "case_id": 2,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.25787003594956587,
+        "end_x_mm": 5.0,
+        "end_z_mm": 1.0119098375223559,
+        "angle_deg": 92.16426786053131,
+        "energy_mev": 2.999628145064866,
+        "wz_mev": 2.999618145064854,
+        "wr_mev": 0.0,
+        "work_error": 1.2259822786594061e-12,
+        "nfev": 8189,
+        "success": true,
+        "survives": true
+      },
+      "sequence": [
+        {
+          "size_mm": 100.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.04286621302675542,
+          "position_error_um": 2.11141562585615,
+          "energy_error_mev": 2.0738966099997924e-13
+        },
+        {
+          "size_mm": 1000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.0004286715319352652,
+          "position_error_um": 0.021091696532860027,
+          "energy_error_mev": 4.1744385725905886e-14
+        },
+        {
+          "size_mm": 10000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 4.286668158215434e-06,
+          "position_error_um": 0.00021090706958659666,
+          "energy_error_mev": 1.3367085216486885e-13
+        }
+      ]
+    },
+    {
+      "case_id": 9,
+      "column": {
+        "case_id": 9,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "radial_boundary",
+        "end_ns": 0.23165267842941067,
+        "end_x_mm": 5.000000000000001,
+        "end_z_mm": 1.6665040793644281,
+        "angle_deg": 99.48635417808968,
+        "energy_mev": 2.9959603059040414,
+        "wz_mev": 2.9959503059037296,
+        "wr_mev": 0.0,
+        "work_error": 2.5254613215489976e-12,
+        "nfev": 8000,
+        "success": true,
+        "survives": true
+      },
+      "sequence": [
+        {
+          "size_mm": 100.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.043021091250111,
+          "position_error_um": 1.67077583221098,
+          "energy_error_mev": 6.52811138479592e-14
+        },
+        {
+          "size_mm": 1000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 0.0004304290479382189,
+          "position_error_um": 0.01671286325044541,
+          "energy_error_mev": 9.237055564881302e-14
+        },
+        {
+          "size_mm": 10000.0,
+          "event": "radial_boundary",
+          "angle_error_deg": 4.304849426262081e-06,
+          "position_error_um": 0.00016717964457235723,
+          "energy_error_mev": 2.842170943040401e-14
+        }
+      ]
+    },
+    {
+      "case_id": 229,
+      "column": {
+        "case_id": 229,
+        "kind": "column",
+        "return_radius_mm": 5.0,
+        "closure_length_mm": 5.0,
+        "geometry": "cone",
+        "event": "upper_aperture",
+        "end_ns": 0.13057813348321018,
+        "end_x_mm": 0.07348472531950034,
+        "end_z_mm": 2.499999999999999,
+        "angle_deg": 33.64475176180148,
+        "energy_mev": 2.9988620047380117,
+        "wz_mev": 2.9988520047384783,
+        "wr_mev": 0.0,
+        "work_error": 3.959499395023158e-12,
+        "nfev": 7388,
+        "success": true,
+        "survives": false
+      },
+      "sequence": [
+        {
+          "size_mm": 100.0,
+          "event": "upper_aperture",
+          "angle_error_deg": 0.05003756085898914,
+          "position_error_um": 0.08366230396485153,
+          "energy_error_mev": 1.6857626405908377e-12
+        },
+        {
+          "size_mm": 1000.0,
+          "event": "upper_aperture",
+          "angle_error_deg": 0.0004998411933030411,
+          "position_error_um": 0.0008337165532529278,
+          "energy_error_mev": 7.815970093361102e-14
+        },
+        {
+          "size_mm": 10000.0,
+          "event": "upper_aperture",
+          "angle_error_deg": 5.771217693961717e-06,
+          "position_error_um": 1.053490335245492e-05,
+          "energy_error_mev": 1.0880185641326534e-13
+        }
+      ]
+    }
+  ],
+  "limit_event_all_match": true,
+  "max_limit_angle_error_deg": 7.999952842396851e-06,
+  "max_limit_position_error_um": 0.0005061734087985492,
+  "controls_pass": true,
+  "wall_seconds": 5.0378733680117875,
+  "advice_ref": "ed94020a3f784070a91751d605b43641",
+  "limitations": [
+    "Prescribed static fields only; no plasma/circuit or detector qualification.",
+    "Independent integrators are numerical controls, not independent physical repetitions.",
+    "Work consistency is not a trajectory truncation error; no CFL condition.",
+    "Finite z-dependent B does not conserve canonical Pz."
+  ]
+}

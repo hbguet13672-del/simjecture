@@ -1,0 +1,102 @@
+{"id": "note_36fa253d62b596d34c80c634", "created_at": 1796465059.0664034, "authority": "worker_note", "statement": "首项后处理登记追溯已revise意见bcd90b75197049b4bb929a8520d914a0：已核对32条实际输入和首事件，case1/2/9为260kA、case229为300kA，全部10eV、3MV、2.5mm；控制exp_71179d2d3d826c2ca844fa78与exp_886dbf2538979be18578c752通过。只读原始return_summary/traces和独立控制，登记带实际坐标时间单位及来源状态的轨迹/功/分类/误差PNG，分别报告pilot_survivors=1、受控闭合survivors=18以及controls_pass，均非概率。静态给定场不得晋级为实验校准；原7200秒周期累计、不重跑PIC。", "kind": "next_test", "experiments": ["exp_f4f5ee67554740b0487d6171", "exp_71179d2d3d826c2ca844fa78", "exp_886dbf2538979be18578c752"], "sources": [], "claim": "root", "supersedes": null, "alternatives": {}, "estimated_seconds": 300.0, "evidence_bindings": {"exp_f4f5ee67554740b0487d6171": "c68df36fa0bedddec23736d306a7787cbe1b26e074de4c9c6ceedd84e8be9eb7", "exp_71179d2d3d826c2ca844fa78": "dff6d1cbfa8b14c98ee1dd519d805cd5388da0a34a1f8f4c6eaf309d37e59968", "exp_886dbf2538979be18578c752": "3695cd077133019d787eb6c56643dea8677bbf098906912a3bccbbea541d983d"}}
+{
+  "cases": [
+    {
+      "I_ka": 260.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.003,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 2.2598288478191244,
+      "rmax_mm": 279.25799171783166,
+      "z90_mm": 0.6887890134305227,
+      "quad_error_mm": 1.8837636876065295e-13,
+      "refinement_difference_mm": 0.0,
+      "independent_substitution_difference_mm": 1.1287637491363967e-12,
+      "z_radial_return_mm": -703.2234385783012,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    },
+    {
+      "I_ka": 260.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.03,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 3.7072452454175826,
+      "rmax_mm": 458.12224365570904,
+      "z90_mm": 0.8865710506407688,
+      "quad_error_mm": 4.912180815316701e-12,
+      "refinement_difference_mm": 5.662137425588298e-15,
+      "independent_substitution_difference_mm": 2.6645352591003757e-15,
+      "z_radial_return_mm": -1153.8801987645368,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    },
+    {
+      "I_ka": 260.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.15,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 18.536226227087916,
+      "rmax_mm": 2290.6112182785473,
+      "z90_mm": 4.4328552532038445,
+      "quad_error_mm": 2.4560997961586338e-11,
+      "refinement_difference_mm": 4.1744385725905886e-14,
+      "independent_substitution_difference_mm": 1.2434497875801753e-14,
+      "z_radial_return_mm": -5769.400993822682,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    },
+    {
+      "I_ka": 300.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.003,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 1.1889170084333711,
+      "rmax_mm": 77.29610211723636,
+      "z90_mm": 0.4699575745132561,
+      "quad_error_mm": 1.0025640684139042e-11,
+      "refinement_difference_mm": 6.146194664324867e-13,
+      "independent_substitution_difference_mm": 2.3925306180672123e-13,
+      "z_radial_return_mm": -178.2112834156984,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    },
+    {
+      "I_ka": 300.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.03,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 1.9504162587199145,
+      "rmax_mm": 126.80411940929959,
+      "z90_mm": 0.5446426530704429,
+      "quad_error_mm": 2.3231771435335335e-14,
+      "refinement_difference_mm": 0.0,
+      "independent_substitution_difference_mm": 2.7755575615628914e-15,
+      "z_radial_return_mm": -292.5816185442356,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    },
+    {
+      "I_ka": 300.0,
+      "a_mm": 0.03,
+      "r0_mm": 0.15,
+      "sign": -1,
+      "K_mev": 3.0,
+      "r90_mm": 9.752081293599574,
+      "rmax_mm": 634.0205970464975,
+      "z90_mm": 2.723213265352314,
+      "quad_error_mm": 1.1140034721562192e-13,
+      "refinement_difference_mm": 0.0,
+      "independent_substitution_difference_mm": 8.526512829121202e-14,
+      "z_radial_return_mm": -1462.908092721179,
+      "scope": "outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested"
+    }
+  ],
+  "wall_seconds": 0.004005505004897714,
+  "limitations": [
+    "Only static E=0, axisymmetric column, zero azimuthal momentum.",
+    "Analytic outward branch applies antiparallel; parallel crosses axis and requires a separate piecewise branch; no global exclusion claimed.",
+    "Turning radius at pz=0 differs from radial turning pr=0.",
+    "No generation, source or experimental qualification."
+  ]
+}

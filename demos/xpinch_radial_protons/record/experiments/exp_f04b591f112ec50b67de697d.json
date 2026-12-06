@@ -1,0 +1,136 @@
+{
+  "id": "exp_f04b591f112ec50b67de697d",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796456060.021476,
+  "timeout": 18877.19084763527,
+  "requested_timeout": 120,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "field_source_bounds.py",
+    "args": [],
+    "inputs": {
+      "field_source_bounds.py": "86f14b127267c6c474f15a0b938bcd1db1386cc8298be9039f53f0f2bb8fcfb5",
+      "FIELD_SOURCE_PLAN.md": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+      "field_source_references.json": "f8ce47546074468381720964b3ae3f651f0c69ed79b79fbf15eb95815bb2a577",
+      "AXIAL_IMMUTABLE_REFERENCES.json": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "field_source_bounds.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 1500000,
+    "temporary_bytes": 3000000,
+    "archive_bytes": 1500000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_9d6b0d98d30c9d0c20de7f94",
+  "research_direction": "field_source_bounds",
+  "measurements": {
+    "overlap_count": [
+      "field_source_bounds.json",
+      "summary.overlap_count"
+    ],
+    "reference_charge_nc": [
+      "field_source_bounds.json",
+      "reference.charge_nc"
+    ],
+    "reference_energy_j": [
+      "field_source_bounds.json",
+      "reference.energy_j"
+    ]
+  },
+  "pid": 592613,
+  "worker_identity": {
+    "pid": 592613,
+    "starttime": "35653301",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_f04b591f112ec50b67de697d"
+    ],
+    "launched_at": "2026-12-05T07:34:20.347713+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796456060.3478403,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"reference\": {\"charge_c\": 3.855332442126871e-08, \"energy_j\": 0.07633558235411204, \"surface_factor\": 1.0, \"energy_coefficient\": 0.6, \"radius_um\": 105, \"voltage_mv\": 3.3, \"charge_nc\": 38.55332442126871, \"minimum_electron_count\": 240630924225.9784, \"initial_fiber_mass_kg\": 1.75e-09, \"minimum_ne_m3\": 4.962436158255364e+22, \"surface_field_gv_per_m\": 31.428571428571427, \"final_speed_crossing_lower_bound_ps\": 4.187012685647064, \"rest_to_2r_ps\": 9.592251849155343, \"energy_at_2r_mev\": 1.65, \"replenishment_at_260ka_ps\": 0.14828201700487967, \"conditional_ne1e24_te100\": {\"source_row\": 25, \"ne_m3\": 1e+24, \"te_ev\": 100, \"deficit_fraction\": 0.04962436158255365, \"modeled_mass_fraction_of_initial_fiber\": 8.110624441030295e-06, \"inverse_omega_pe_ps\": 0.017725907118046634, \"thermal_transit_ps\": 17.703682099656522, \"unimpeded_replenishment_ps\": 1.1713785624745838, \"inventory_pass\": true}}, \"summary\": {\"source_count\": 108, \"inventory_count\": 2268, \"overlap_count\": 2864, \"overlap_source_count\": 101, \"bare_negative_beam_outward_work_sign\": -1, \"zero_source_charge_c\": 0.0, \"zero_source_energy_j\": 0.0}, \"wall_seconds\": 0.006989427958615124}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 1735008,
+    "retained_workspace_bytes": 1691742,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 0.454971820989158,
+    "workspace_bytes": 1691742,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "AXIAL_IMMUTABLE_REFERENCES.json": {
+      "sha256": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f",
+      "bytes": 27883
+    },
+    "FIELD_SOURCE_PLAN.md": {
+      "sha256": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+      "bytes": 6540
+    },
+    "field_source_bounds.json": {
+      "sha256": "49357b8b6da98953c4de8828e538e46b95a1f1537cea377683c36645dfb677cb",
+      "bytes": 1648476
+    },
+    "field_source_bounds.py": {
+      "sha256": "86f14b127267c6c474f15a0b938bcd1db1386cc8298be9039f53f0f2bb8fcfb5",
+      "bytes": 6293
+    },
+    "field_source_references.json": {
+      "sha256": "f8ce47546074468381720964b3ae3f651f0c69ed79b79fbf15eb95815bb2a577",
+      "bytes": 2550
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796456060.8210404
+}

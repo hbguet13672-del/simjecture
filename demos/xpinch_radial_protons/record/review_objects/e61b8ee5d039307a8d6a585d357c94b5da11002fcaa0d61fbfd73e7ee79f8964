@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"sed -n '1,170p' RESEARCH_GUIDE.md\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_2058de6cd0ca442f9d886d0e2c0658cd", "type": "function"}]}

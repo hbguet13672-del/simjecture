@@ -1,0 +1,258 @@
+Exit code: 0
+{
+  "id": "exp_9ffac3ed223fd178b6dbf36d",
+  "binding": {
+    "source": "xpinch_4ps_control.py",
+    "args": [
+      "--dt-fs",
+      "1",
+      "--steps",
+      "4000"
+    ],
+    "inputs": {
+      "xpinch_4ps_control.py": "b0d8a320d4d8e1841aaa53da6be316f08803c16ce415a12020d36ddf950d0997",
+      "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": "4ps-half-dt-review-75902-v1",
+  "source": "xpinch_4ps_control.py",
+  "finished_at": null,
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "created_at": 1796452107.6118612,
+  "status": "running",
+  "parent_experiment": null,
+  "started_at": 1796452108.054512,
+  "timeout": 22829.482743263245,
+  "requested_timeout": 600,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 237.82999999999998,
+      "resident_memory_bytes": 245690368
+    },
+    "elapsed_wall_seconds": 60.04076086397981,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 27186748,
+    "observed_at": 1796452168.1840272
+  },
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": "validation",
+  "plan": "note_2784c487ef777d727374c50c",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {},
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d.json"
+}
+time {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 22763.126294136047}
+artifact_storage {'used_bytes': 313110793, 'reserved_bytes': 4294955307}
+{
+  "id": "xpinch_4ps_control",
+  "parent": "xpinch_em",
+  "title": "承接9B修订：4 ps同窗独立时间步与完整账本对照",
+  "question": "2fs减半为1fs是否改变4ps能量闭合和长窗配置选择？",
+  "mechanism": "固定三维Yee/Boris、CH2真实质量、260kA高斯载流初态及吸收边界，仅改变dt。",
+  "observable": "末态能量、吸收能、Poynting通量、稳定粒子身份的Wr/Wphi/Wz及动能误差。",
+  "test": "xpinch_diagnostic.py与diagnostic_hooks.py独立1fs×4000步，对比exp_f402cacde1e9e0b97439e4c2的2fs×2000步；物理窗均4ps。",
+  "controls": [
+    "初态能量和实际终时一致",
+    "保留原末态能量差1%门限及全部失败项",
+    "完整场/粒子/吸收/Poynting账本，通量已经计入，不重复扣除",
+    "未解析横向skin和Debye尺度及边界模型限制独立保留"
+  ],
+  "estimated_seconds": 400,
+  "contribution_kind": "numerical_control",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "时间敏感则修复配置，否则仅继续库存、边界及空间门控，不能直接授予物理资格。",
+  "subproblem": "selfconsistent",
+  "hypothesis_ids": [
+    "h_disruption",
+    "h_axial"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_f402cacde1e9e0b97439e4c2"
+  ],
+  "evidence_context": "直接承接9B 0f112e5a87504f5783c677c1adecdd84 revise及note_634263866c292de5e2125aa3。基线残差−0.0160893、电功L1误差0.00246696；11.7458J Poynting流出已计入。",
+  "metrics": {
+    "actual_end_ns": [
+      "diagnostic_result.json",
+      "actual_end_ns"
+    ],
+    "energy_relative_residual": [
+      "diagnostic_result.json",
+      "energy_relative_residual"
+    ],
+    "work_relative_l1_error": [
+      "diagnostic_result.json",
+      "work_relative_l1_error"
+    ],
+    "completed": [
+      "diagnostic_result.json",
+      "checks.completed"
+    ],
+    "energy_pair_difference": [
+      "pair_4ps.json",
+      "energy_pair_difference"
+    ],
+    "ledger_available": [
+      "pair_4ps.json",
+      "ledger_available"
+    ]
+  },
+  "measurement_definitions": {
+    "actual_end_ns": {
+      "unit": "ns",
+      "definition": "实际reduced末行时间"
+    },
+    "energy_relative_residual": {
+      "unit": "1",
+      "definition": "(末态场粒子能+吸收动能+Poynting流出−初态能)/初态能"
+    },
+    "work_relative_l1_error": {
+      "unit": "1",
+      "definition": "跟踪质子电功与动能增量绝对误差总和/动能增量绝对值总和"
+    },
+    "completed": {
+      "unit": "1",
+      "definition": "实际步数与有限值检查，不代表物理资格"
+    },
+    "energy_pair_difference": {
+      "unit": "1",
+      "definition": "两个4ps独立回执的末态场粒子能量绝对差/2fs基线末态能量"
+    },
+    "ledger_available": {
+      "unit": "1",
+      "definition": "场、粒子、吸收能及Poynting通量全部有限且可读取"
+    }
+  },
+  "outcomes": {
+    "consistent": {
+      "probability": 0.55,
+      "knowledge_value": 0.5,
+      "prediction": "同窗末态能量差<1%且账本可恢复。",
+      "decision": "保留短窗时间一致性，继续边界及空间门控。"
+    },
+    "sensitive": {
+      "probability": 0.45,
+      "knowledge_value": 0.6,
+      "prediction": "末态差>=1%或电功诊断明显敏感。",
+      "decision": "保留失败并定位误差，更新长窗预算。"
+    }
+  },
+  "distinctness": "原0.2ps配对不能替代新增4ps损失窗控制。",
+  "goal_link": "自洽复现和电功归因的时间误差控制。",
+  "decision_target": "是否保持2fs长窗配置，或先修复时间离散和诊断。",
+  "discrimination_cycle": {
+    "target": "selfconsistent",
+    "scope": {
+      "window_ns": 0.004,
+      "grid": "32x32x80",
+      "dt_fs": 1
+    },
+    "steps": [
+      {
+        "id": "run_half",
+        "phase": "execution",
+        "seconds": 220,
+        "purpose": "独立1fs同窗控制执行",
+        "independent": true
+      },
+      {
+        "id": "compare",
+        "phase": "analysis",
+        "seconds": 130,
+        "purpose": "初态与完整账本比较",
+        "depends_on": [
+          "run_half"
+        ]
+      }
+    ],
+    "omitted_phases": {
+      "preparation": "复用现有参数化诊断。",
+      "control": "本独立执行即为对已有2fs基线的控制。",
+      "review": "工程控制不裁决机制，方法审查随物理证据。"
+    },
+    "reserve_seconds": 50,
+    "exits": [
+      {
+        "outcome": "consistent",
+        "conditions": [
+          {
+            "metric": "energy_pair_difference",
+            "upper": 0.01
+          },
+          {
+            "metric": "ledger_available",
+            "equals": true
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "run_half",
+          "compare"
+        ],
+        "next_action": "继续边界及空间门控。"
+      },
+      {
+        "outcome": "sensitive",
+        "conditions": [
+          {
+            "metric": "energy_pair_difference",
+            "lower": 0.01
+          }
+        ],
+        "action": "inconclusive",
+        "requires_steps": [
+          "run_half",
+          "compare"
+        ],
+        "next_action": "定位误差并保留失败。"
+      }
+    ],
+    "inconclusive_action": "保留输出及限制，不证伪物理。",
+    "cost_basis": "4ps基线84.90秒，dt减半约170秒，另含分析余量。"
+  }
+}
+Full console and rotated archives: tool_logs/7625e4b8001a4e3ea290625ce8cdb40c/

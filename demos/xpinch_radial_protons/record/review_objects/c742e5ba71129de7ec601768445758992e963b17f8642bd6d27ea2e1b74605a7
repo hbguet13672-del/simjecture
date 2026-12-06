@@ -1,0 +1,89 @@
+Exit code: 0
+{
+  "id": "exp_6bf2b2365bfe84693a621600",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796448030.8450396,
+  "timeout": 26906.378967761993,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "xpinch_dt_probe.py",
+    "args": [
+      "--dt-fs",
+      "2"
+    ],
+    "inputs": {
+      "xpinch_dt_probe.py": "07132dc133aabe7770d9287136f30e9b2c5186172bde1aa6402eb6d09a5c0543"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "pilot_result.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 40000000,
+    "temporary_bytes": 80000000,
+    "archive_bytes": 60000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_45023e1add00ea9f485e7880",
+  "research_direction": "xpinch_dt_control",
+  "measurements": {
+    "actual_end_ns": [
+      "pilot_result.json",
+      "actual_end_ns"
+    ],
+    "completed": [
+      "pilot_result.json",
+      "checks.completed"
+    ],
+    "evolve_seconds": [
+      "pilot_result.json",
+      "evolve_seconds"
+    ]
+  },
+  "pid": 550542,
+  "worker_identity": {
+    "pid": 550542,
+    "starttime": "34850384",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_6bf2b2365bfe84693a621600"
+    ],
+    "launched_at": "2026-12-05T05:20:31.158167+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796448031.1582668,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "Initializing AMReX (26.07)...\nOMP initialized with 4 OMP threads\nAMReX (26.07) initialized\nPICSAR (26.05)\nWarpX (Unknown)\n\n                                   ___\n    __        __             ___  /  /\n    \\ \\      / /_ _ _ __ _ __\\  \\/  /\n     \\ \\ /\\ / / _` | '__| '_ \\\\    /\n      \\ V  V / (_| | |  | |_) /    \\\n       \\_/\\_/ \\__,_|_|  | .__/__/\\  \\\n                        |_|       \\__\\\n\nLevel 0: dt = 2e-15 ; dx = 3.125e-05 ; dy = 3.125e-05 ; dz = 3.125e-05\n\nGrids Summary:\n  Level 0   3 grids  81920 cells  100 % of domain\n            smallest grid: 32 x 32 x 16  biggest grid: 32 x 32 x 32\n\n-------------------------------------------------------------------------------\n--------------------------- MAIN EM PIC PARAMETERS ----------------------------\n-------------------------------------------------------------------------------\nPrecision:            | DOUBLE\nParticle precision:   | DOUBLE\nGeometry:             | 3D (XYZ)\nOperation mode:       | Electromagnetic\n                      | - vacuum\n-------------------------------------------------------------------------------\nCurrent Deposition:   | Esirkepov \nGuard cells           | - ng_alloc_J  = (3,3,3)\n (allocated for J)    | \nParticle Pusher:      | Boris \nCharge Deposition:    | standard \nField Gathering:      | energy-conserving \nParticle Shape Factor:| 1\n-------------------------------------------------------------------------------\nMaxwell Solver:       | Yee \n                      | - staggered grid \nGuard cells           | - ng_alloc_EB = (2,2,2)\n (allocated for E/B)  | \n-------------------------------------------------------------------------------\nFor full input parameters, see the file: used_inputs\n\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ FIRST STEP ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n**** WARNINGS ******************************************************************\n* GLOBAL warning list  after  [ THE END ]\n*\n* No recorded warnings.\n********************************************************************************\n\n\n\nTinyProfiler total time across processes [min...avg...max]: 6.228 ... 6.228 ... 6.228\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Excl. Min  Excl. Avg  Excl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nPhysicalParticleContainer::PushP()                                       600     0.7038     0.7038     0.7038  11.30%\nPhysicalParticleContainer::Evolve::GatherAndPush                        2818     0.4423     0.4423     0.4423   7.10%\nWarpXParticleContainer::DepositCurrent::CurrentDeposition               2818     0.2562     0.2562     0.2562   4.11%\nRedistribute_partition                                                   303     0.1323     0.1323     0.1323   2.12%\nFilter::ApplyStencil(MultiFab)                                           303    0.09241    0.09241    0.09241   1.48%\nWarpXParticleContainer::ApplyBoundaryConditions()                        300    0.08713    0.08713    0.08713   1.40%\nWarpXOpenPMDPlot::SeriesFlush()()                                         14    0.08612    0.08612    0.08612   1.38%\nMultiReducedDiags::ComputeDiags()                                        101    0.06677    0.06677    0.06677   1.07%\nPhysicalParticleContainer::Evolve()                                      300    0.04328    0.04328    0.04328   0.69%\nPhysicalParticleContainer::AddPlasma()                                     3      0.039      0.039      0.039   0.63%\nWarpX::EvolveB()                                                         200    0.03716    0.03716    0.03716   0.60%\nWarpXParticleContainer::DepositCurrent::Accumulate                      2818    0.03117    0.03117    0.03117   0.50%\nFillBoundary_nowait()                                                   2139    0.01853    0.01853    0.01853   0.30%\nParticleContainer::Redistribute_impl()                                   303    0.01624    0.01624    0.01624   0.26%\nWarpX::Evolve::step                                                      100    0.01513    0.01513    0.01513   0.24%\nFabArray::setVal()                                                       339    0.01428    0.01428    0.01428   0.23%\nWarpX::EvolveE()                                                         100    0.01156    0.01156    0.01156   0.19%\nWarpX::InitData()                                                          1   0.009084   0.009084   0.009084   0.15%\nsample::Coarsen()                                                         33   0.007149   0.007149   0.007149   0.11%\nDiagnostics::FilterComputePackFlush()                                    204   0.003582   0.003582   0.003582   0.06%\nWarpXOpenPMDPlot::WriteOpenPMDFields()                                     4   0.003426   0.003426   0.003426   0.06%\nWarpX::SyncCurrent()                                                     100   0.003007   0.003007   0.003007   0.05%\nWarpX::OneStep_nosub()                                                   100    0.00263    0.00263    0.00263   0.04%\nWarpXOpenPMDPlot::DumpToFile()                                             6   0.001729   0.001729   0.001729   0.03%\nWarpXOpenPMDPlot::WriteOpenPMDParticles()                                  4   0.001189   0.001189   0.001189   0.02%\nFlushFormatOpenPMD::WriteToFile()                                          4  0.0008195  0.0008195  0.0008195   0.01%\nFabArray<FAB>::SumBoundary_nowait()                                      300  0.0003018  0.0003018  0.0003018   0.00%\nFabArray<FAB>::SumBoundary()                                             300  0.0002745  0.0002745  0.0002745   0.00%\nWarpX::OneStep()                                                         100   0.000261   0.000261   0.000261   0.00%\nablastr::utils::communication::SumBoundary                               300  0.0002179  0.0002179  0.0002179   0.00%\nWarpX::Evolve()                                                            1  7.158e-05  7.158e-05  7.158e-05   0.00%\nPhysicalParticleContainer::AddParticles()                                  3  5.969e-06  5.969e-06  5.969e-06   0.00%\nREG::WarpX::Evolve()                                                       1  2.331e-06  2.331e-06  2.331e-06   0.00%\nOther                                                                  13523     0.0324     0.0324     0.0324   0.52%\n---------------------------------------------------------------------------------------------------------------------\n\n---------------------------------------------------------------------------------------------------------------------\nName                                                                  NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n---------------------------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                                       1      2.046      2.046      2.046  32.86%\nWarpX::Evolve()                                                            1      2.046      2.046      2.046  32.86%\nWarpX::Evolve::step                                                      100      2.041      2.041      2.041  32.78%\nWarpX::OneStep()                                                         100     0.9469     0.9469     0.9469  15.20%\nWarpX::OneStep_nosub()                                                   100     0.9467     0.9467     0.9467  15.20%\nPhysicalParticleContainer::Evo
+{
+  "local": {
+    "execution_backend": "process-cooperative"
+  }
+}
+Full console and rotated archives: tool_logs/30e39278aa53443ebbdd5249acf78078/

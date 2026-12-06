@@ -1,0 +1,32 @@
+{
+  "id": "note_b1fa66223e0496761c9515c4",
+  "created_at": 1796456142.2282374,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_4b0723f0f2840a88f6f94514"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "reference_charge_nc": [
+      "field_source_control.json",
+      "reference.charge_nc"
+    ],
+    "reference_energy_j": [
+      "field_source_control.json",
+      "reference.energy_j"
+    ],
+    "overlap_count": [
+      "field_source_control.json",
+      "summary.overlap_count"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_4b0723f0f2840a88f6f94514": "9c0dc5e12f4039e95e7e0f840d08c21c0f8ee067afc50f5aa135cdfff6d72ba7"
+  }
+}

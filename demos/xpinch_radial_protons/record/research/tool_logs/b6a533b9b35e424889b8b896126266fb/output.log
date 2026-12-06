@@ -1,0 +1,4 @@
+control keys ['reference', 'boris', 'dop_half', 'event_match', 'angle_errors_deg', 'position_errors_um', 'dop_half_angle_error_deg', 'dop_half_position_error_um', 'fine_work_error', 'fine_energy_error_mev']
+nested dict keys [('reference', ['case_id', 'kind', 'return_radius_mm', 'closure_length_mm', 'geometry', 'event', 'end_ns', 'end_x_mm', 'end_z_mm', 'angle_deg', 'energy_mev', 'wz_mev', 'wr_mev', 'work_error', 'nfev', 'success']), ('dop_half', ['case_id', 'kind', 'return_radius_mm', 'closure_length_mm', 'geometry', 'event', 'end_ns', 'end_x_mm', 'end_z_mm', 'angle_deg', 'energy_mev', 'wz_mev', 'wr_mev', 'work_error', 'nfev', 'success'])]
+findings {'survivors': 18, 'closed_representatives': 24, 'controls_pass': True, 'max_trace_work_residual_mev': 1.1877610006649775e-11, 'max_endpoint_energy_error_mev': 8.881784197001252e-16}
+review support files ['return_summary.json', 'column_reachability.json', 'return_controls.json', 'return_limits.json', 'return_traces.npz']

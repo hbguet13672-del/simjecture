@@ -1,0 +1,38 @@
+  first. Use the cheapest discriminating test, and retain unsuccessful attempts.
+- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+  wall time; use lab.status(compact=False) for full metadata. Experiment files are under
+  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+  You can inspect results with native tools but must not modify those recorded artifacts.
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+- For a scientific report, including an inconclusive assessment of exploratory or failed
+  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+    reason='Assess the bounded findings and the specific obstacle to judgment').
+  This uses a separate independent report reviewer and never approves a claim or promotes
+  exploratory results. It can run before the protected finalization period.
+  For a bounded finding associated with a decomposition node, use
+  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+  retrospective commitment merely to assess existing results. A scoped report assessment
+  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+NOTE {"id": "note_42009b49b549436486167523", "created_at": 1796483877.566673, "authority": "worker_note", "statement": "按global_5f6047e44c57ca94f10e13b5执行一次保留输出纠错审计，继承9B revise 3e3518e3e7db4f8c85fdfbdc61cc7852；只读公式、六条零Ez首事件、资料判别声明及已有物理门控。更正记录独立保存；不运行轨道、PIC、尾场积分或工作簿提取。准备60秒、执行30秒、解释修订180秒、独立评估400秒；仅使用现有综合分配，不重置2800秒周期，保留900秒报告余量。四项目标继续insufficient，独立评估前不解除holds。", "kind": "next_test", "experiments": ["exp_68a393d4294903ed87111701", "exp_66c29cf430cff670f88fbd70", "exp_d7c71b5f41d373c7d6c308eb"], "sources": [], "claim": "root", "supersedes": null, "alternatives": {}, "estimated_seconds": null, "evidence_bindings": {"exp_68a393d4294903ed87111701": "8b3e5bf29a85d4ed06ec9f8911ecd0741b06c543ad2bc781471581970feb27d1", "exp_66c29cf430cff670f88fbd70": "1bb3b4a96787a8019d5370dff1a7b203effc28ac83af8e3a4bf8ae63083ae83b", "exp_d7c71b5f41d373c7d6c308eb": "bc3d42afc76cae4553008a587660c6ee34851ae7ca7df41db43c146dab24e9c4"}}
+ACK {"id": "global_5f6047e44c57ca94f10e13b5", "created_at": 1796483724.0364761, "status": "ready", "track": "root", "instructions": "Retain the existing main proposition as a hypothesis under test, decomposition, goal criteria, target observables and scientific holds. Preserve the original question without predetermining a radial-mechanism winner. Keep root active and proof disabled. Execute the corrective retained-output experiment below and submit its concrete correction record for independent assessment. Preserve frozen originals; place corrections and supersession links in new artifacts. Do not rerun orbit integration, plasma evolution, Gaussian-tail integration or workbook extraction. Do not treat technical corrections, numerical controls or report acceptance as experimental mechanism support. Existing PIC attribution and physical-bridge restrictions remain in force.", "action": "execute", "experiments": [{"question": "Which bounded scientific conclusions survive correction of the kinetic-partition equation, zero-Ez event summary and recovered-source constraint interpretation, and does any preserved result close the original field-generation or detector bridge?", "intervention": "Perform one serial audit of preserved material. Compare the implemented partition in analyze_fixed_voltage.py and fixed_voltage_findings.json from root:exp_68a393d4294903ed87111701 with p=gamma*m*v and u=p/(mc); record the corrected identity Ki=mc^2*ui^2/(gamma+1)=gamma*pi*vi/(gamma+1), distinguishing the correct computed values from the incorrect annotation. Read every zero_e_checks event in voltage_controls.json from root:exp_66c29cf430cff670f88fbd70 and replace the all-timeout narrative with the actual per-case first events and conserved energies. Trace discriminating_constraint=true in roo

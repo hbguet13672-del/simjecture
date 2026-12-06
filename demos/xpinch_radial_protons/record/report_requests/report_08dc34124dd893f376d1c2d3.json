@@ -1,0 +1,17 @@
+{
+  "id": "report_08dc34124dd893f376d1c2d3",
+  "status": "deferred",
+  "created_at": 1796485370.3429902,
+  "reason": "Operator runtime recovery: prior root request report_5e6b4f8b9fb561d9e3d2c079 failed host freshness validation because the research tree changed during goal synthesis. Preserve that failed request and returned verdict; do not apply its stale acceptance. Reassess the unchanged current report against a freshly frozen current native tree and all existing scientific holds. This is a snapshot-freshness retry within the existing deadline, not scientific acceptance, a new allocation, or a change to the original research question.",
+  "target": null,
+  "report": "report_reviews/08dc34124dd893f376d1c2d378fb84bdd8d7c08b2abeb64f83e6d770e0833de5/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/08dc34124dd893f376d1c2d378fb84bdd8d7c08b2abeb64f83e6d770e0833de5/packet.json",
+  "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "packet_sha256": "6c79c48f163d307fbf6543a54be8b05e5ffffe96ce51f4aa8f988d83c14417f8",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "error": "Protected report review ended before this separate report could be assessed; no acceptance is inferred.",
+  "resolved_at": 1796486181.0592895
+}

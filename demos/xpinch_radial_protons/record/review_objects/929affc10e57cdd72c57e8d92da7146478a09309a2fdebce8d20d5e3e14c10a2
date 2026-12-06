@@ -1,0 +1,14 @@
+{
+  "id": "note_e58ad3aee1b2f0ab22a54d9e",
+  "created_at": 1796461327.4562793,
+  "authority": "worker_note",
+  "statement": "响应director_aee39aa6d9259b96e08a01c4；明确继承revise 1806394a67f245e0bf898213f6c8a033。复用exp_9ebf568561c8dfee8d11e8ed及零源/反号控制完成有限静电报告和范围审查，不重跑求解器或扩大几何域。下一决策比较补充电荷/定向流的有限几何动态干预、具体已定位缺陷修复、以及尚未检查的新实验来源；只有有限几何、供能与完整误差门控满足且完整成本约6000秒内才执行动态比较。否则登记具体阻断和重开条件。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 6000.0,
+  "evidence_bindings": {}
+}

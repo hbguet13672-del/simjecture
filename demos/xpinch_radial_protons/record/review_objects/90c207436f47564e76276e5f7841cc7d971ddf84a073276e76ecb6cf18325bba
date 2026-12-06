@@ -1,0 +1,133 @@
+{
+  "id": "preserved_initial_energy_audit",
+  "parent": "root",
+  "title": "既存初始粒子动能与电子脉冲供能独立审计",
+  "question": "初始快照和脉冲后账本是否存在可定位漏记？",
+  "mechanism": "独立逐物种积分相对论动能，区分电子脉冲时序与实际漏记；不验证场演化或电功分量。",
+  "observable": "各物种动能J、供能J、时间s、完整残差J及单列样本功L1误差。",
+  "test": "只读三例保存的初始openPMD粒子和历史/reduced/供能记录，独立积分并保持场及边界项原值。",
+  "controls": [
+    "基线无脉冲对照；实际unitSI和物种质量。",
+    "首个reduced时间不等同t=0；不减真空残差。",
+    "保留径向回执失败及12ps实际覆盖。"
+  ],
+  "estimated_seconds": 300,
+  "outcomes": {
+    "consistent": {
+      "probability": 0.85,
+      "knowledge_value": 0.4,
+      "prediction": "初始能加脉冲与账本差不超过1e-6 J。",
+      "decision": "保留总残差，继续有限间隙桥接。"
+    },
+    "defect": {
+      "probability": 0.15,
+      "knowledge_value": 0.5,
+      "prediction": "差大于1e-6 J且不能由时序解释。",
+      "decision": "核实具体缺陷后才登记修复控制。"
+    }
+  },
+  "distinctness": "新方向只检验初始能来源，不重复已退出输运配对或细化。",
+  "goal_link": "有限间隙复现须有可追溯初始和外部供能。",
+  "decision_target": "是否存在值得后继验证的具体初始能缺陷。",
+  "contribution_kind": "numerical_control",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "将初始及边界供能映射用于有限间隙原型；无具体缺陷不重启旧柱细化。",
+  "subproblem": "ledger_validity",
+  "hypothesis_ids": [
+    "h_ledger_coupling"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_a4feb1b42ba4813520a733b3",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "evidence_context": "承接9B revise 82eabed7b3814db0a8f4fa4643ab9f98：独立核对初始各物种动能/reduced/脉冲供能；场及边界项原值，样本功误差与完整残差分列。",
+  "metrics": {
+    "initial_difference_j": [
+      "initial_energy_audit.json",
+      "max_initial_accounting_difference_j"
+    ]
+  },
+  "measurement_definitions": {
+    "initial_difference_j": {
+      "unit": "J",
+      "definition": "三例初始快照动能加记录脉冲能与原初始粒子账本差绝对值最大值。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "ledger_validity",
+    "scope": {
+      "data_only": true,
+      "cases": 3,
+      "window_ps": 12
+    },
+    "steps": [
+      {
+        "id": "read",
+        "phase": "preparation",
+        "seconds": 40,
+        "purpose": "核对来源和时序。"
+      },
+      {
+        "id": "integrate",
+        "phase": "execution",
+        "seconds": 60,
+        "purpose": "运行保存数据独立动能积分。",
+        "depends_on": [
+          "read"
+        ]
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 60,
+        "purpose": "分列总残差与样本功误差，生成PNG。",
+        "depends_on": [
+          "integrate"
+        ]
+      },
+      {
+        "id": "check",
+        "phase": "review",
+        "seconds": 80,
+        "purpose": "核对缺陷和下一桥接决定。",
+        "depends_on": [
+          "interpret"
+        ]
+      }
+    ],
+    "omitted_phases": {
+      "control": "既有基线和两种脉冲提供同批独立积分对照，不声称新增物理重复。"
+    },
+    "reserve_seconds": 60,
+    "exits": [
+      {
+        "outcome": "consistent",
+        "conditions": [
+          {
+            "metric": "initial_difference_j",
+            "upper": 1e-06
+          }
+        ],
+        "action": "complete",
+        "next_action": "保留总残差，继续有限间隙桥接。"
+      },
+      {
+        "outcome": "defect",
+        "conditions": [
+          {
+            "metric": "initial_difference_j",
+            "lower": 1e-06
+          }
+        ],
+        "action": "inconclusive",
+        "next_action": "核实时序与漏项，证实才登记修复。"
+      }
+    ],
+    "inconclusive_action": "缺数据则报告边界，不推断物理或重启细化。",
+    "cost_basis": "三份19MB快照与JSON后处理，总300秒。"
+  }
+}

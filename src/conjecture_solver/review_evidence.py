@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 import hashlib
-import json
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .evidence_paths import evidence_value
-from .research_audit import strict_json
 from .research_receipts import InventorySelection, selected_inventory
 from .review_assets import freeze_file, read_asset
+from .scientific_data import selection_preview
 
 
 class AssetSelection(BaseModel):
@@ -19,13 +17,19 @@ class AssetSelection(BaseModel):
     json_path: str | None = None
     offset: int = Field(default=0, ge=0)
     max_bytes: int = Field(default=16384, ge=1, le=65536)
+    format: str | None = None
+    encoding: str | None = None
+    dtype: str | None = None
+    shape: list[int] | None = None
+    page: int = 0
+    member: str | None = None
 
 
 class EvidenceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     experiment: str | None = Field(default=None, pattern=r"^exp_[A-Za-z0-9_-]+$", max_length=100)
     output: str | None = Field(default=None, max_length=256)
-    path: str | None = Field(default=None, max_length=1024)
+    path: str | None = None
     inventory: InventorySelection | None = None
     asset: AssetSelection | None = None
 
@@ -76,21 +80,20 @@ def fetch_evidence(service, requests):
                     or not file.is_file()
                     or file.is_symlink()
                     or not file.resolve().is_relative_to(workspace.resolve())
-                    or file.suffix != ".json"
                 ):
-                    raise ValueError("Request a recorded JSON output")
+                    raise ValueError("Request a recorded output")
                 payload = file.read_bytes()
                 if hashlib.sha256(payload).hexdigest() != meta["sha256"]:
                     raise ValueError("Recorded output has changed; retrieval rejected")
-                document = strict_json(payload.decode())
-                value = (
-                    evidence_value(document, request["path"]) if request.get("path") else document
+                reference = freeze_file(service.root, file, expected_sha256=meta["sha256"])
+                result["reference"] = reference
+                value, decoding, deferred = selection_preview(
+                    file, request.get("path") or "", inline_bytes=12000
                 )
+                result["decoding"] = decoding
                 result["sha256"] = meta["sha256"]
-                if len(json.dumps(value, ensure_ascii=False).encode()) > 12000:
+                if deferred is not None:
                     result["available_keys"] = list(value)[:24] if isinstance(value, dict) else None
-                    reference = freeze_file(service.root, file, expected_sha256=meta["sha256"])
-                    result["reference"] = reference
                     result["asset"] = read_asset(
                         service.root, reference["sha256"], json_path=request.get("path")
                     )
@@ -99,7 +102,9 @@ def fetch_evidence(service, requests):
                     )
                 else:
                     result["value"] = value
-        except (ValueError, KeyError, OSError) as error:
+        except (ValueError, KeyError, OSError, TypeError, ImportError) as error:
             result["error"] = str(error)[:350]
+            if result.get("reference"):
+                result["reader"] = "Request an asset page with format/encoding or raw dtype/shape"
         results.append(result)
     return results

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_5eb4081956cc49159d91512a39144c4f", "type": "function"}
+{"description": null, "name": "run_direction_probe"}
+ARGUMENTS:
+{"direction": "finite_return_witness", "source": "return_controls.py", "args": ["paired"], "inputs": ["finite_return.py", "axial_cold_start.py", "timing_inputs/axial_table.json", "return_inputs/return_summary.json", "return_direction.json"], "outputs": ["return_controls.json", "return_control_progress.json"], "timeout": 300, "stage": "exploration", "measurements": {"controls_pass": ["return_controls.json", "controls_pass"], "max_angle_error_deg": ["return_controls.json", "max_angle_error_deg"], "max_position_error_um": ["return_controls.json", "max_position_error_um"], "max_fine_work_error": ["return_controls.json", "max_fine_work_error"]}, "storage_forecast": {"raw_bytes": 300000, "temporary_bytes": 300000, "archive_bytes": 600000}}

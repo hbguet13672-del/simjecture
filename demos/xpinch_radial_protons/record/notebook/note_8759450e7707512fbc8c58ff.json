@@ -1,0 +1,18 @@
+{
+  "id": "note_8759450e7707512fbc8c58ff",
+  "created_at": 1796447725.114069,
+  "authority": "worker_note",
+  "statement": "\u4ee5\u539f\u578b\u5b9e\u6d4b100\u6b65/1.777360535s\u4e3a\u57fa\u51c6\uff1a\u540c\u7f51\u683c0.3ns\u3001dt=2fs\u9700150000\u6b65\uff0c\u5355\u6b21\u6b65\u8fdb\u7ea62666s\uff1b\u8fde\u7eed/\u4e2d\u65ad\u914d\u5bf9\u7ea65332s\uff0cdt/2\u63a7\u5236\u5404\u7ea65332s\uff0c\u53e6\u52a0\u7a7a\u95f4/\u7edf\u8ba1/\u5206\u6790/\u5ba1\u67e5\u53ef\u80fd\u8d85\u8fc7\u73b0\u884c12000s\u8def\u7ebf\u3002\u6b64\u4e3a\u4ec5\u540c\u7f51\u683c\u7269\u7406\u7a97\u5916\u63a8\uff0c\u7a7a\u95f4\u672a\u89e3\u6790\u6545\u4e0d\u80fd\u4ee3\u8868\u5408\u683c\u6210\u672c\uff1b300s\u4e0d\u662f\u7ec8\u6b62\u8ba1\u65f6\u5668\u3002\u5148\u6267\u884c\u5df2\u5ba1\u9605\u77ed\u7a97dt\u914d\u5bf9\uff1b\u540e\u7eed\u7531\u5b9e\u9645\u63a7\u5236\u548c\u7a7a\u95f4\u9700\u6c42\u51b3\u5b9a\u5b8c\u6574\u6bd4\u8f83\u3002",
+  "kind": "interpretation",
+  "experiments": [
+    "exp_9aab036146396183101be452"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_9aab036146396183101be452": "300a69dba049e492ed205ecb9dde8c82b229dca07911a3cc0f9e92f8a351073b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "config": {
+    "enabled": true,
+    "interval_seconds": 3600,
+    "interventions_enabled": true,
+    "require_full_read": false
+  },
+  "origin": 1796447037.5416996,
+  "policy_revision": 1,
+  "last_slot": 10,
+  "skipped_slots": 2,
+  "last_review_at": 1796483724.284411,
+  "stale_retry_counts": {
+    "2": 2,
+    "10": 1
+  }
+}

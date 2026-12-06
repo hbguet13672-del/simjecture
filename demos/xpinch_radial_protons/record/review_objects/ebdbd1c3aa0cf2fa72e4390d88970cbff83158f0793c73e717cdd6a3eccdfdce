@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_088b824168be48c68513f9e762757ebe", "type": "function"}
+{"description": null, "name": "analyze_research_data"}
+ARGUMENTS:
+{"source": "analyze_energy_necessity.py", "inputs": ["klir2026.txt", "timing_inputs/axial_table.json", "return_inputs/return_summary.json", "axial_cold_start.py"], "outputs": ["energy_necessity.json", "energy_necessity.png"], "measurements": {"max_extended_energy_mev": ["energy_necessity.json", "max_extended_energy_mev"], "min_shortfall_mev": ["energy_necessity.json", "min_shortfall_mev"], "max_ledger_error_mev": ["energy_necessity.json", "max_ledger_error_mev"]}, "direction": "cr39_energy_necessity", "timeout": 30}

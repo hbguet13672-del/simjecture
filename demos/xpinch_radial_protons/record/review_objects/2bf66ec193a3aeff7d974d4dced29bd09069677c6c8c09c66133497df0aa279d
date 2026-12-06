@@ -1,0 +1,8 @@
+{"role": "assistant"}
+CONTENT:
+当前选择被旧分支仍占用的预算预留挡住了。我会按已批准的退出决定关闭这些预留，保留全部回执和重启条件，再运行已登记的场源需求比较；研究截止时间和报告余量保持不变。
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_867bd87890274765906454c9ff237bf6", "type": "function"}
+{"description": null, "name": "research_direction"}
+ARGUMENTS:
+{"action": "schema", "inputs": {"action": "update_cycle"}}

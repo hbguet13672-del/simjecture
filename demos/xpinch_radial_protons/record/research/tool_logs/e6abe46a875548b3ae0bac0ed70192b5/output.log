@@ -1,0 +1,81 @@
+4:K. Turek , 4 D. A. Hammer , 3 and R. D. McBride 2
+5:1Czech Technical University in Prague , Faculty of Electrical Engineering, 16627 Prague 6, Czech Republic
+9:(Received 24 July 2025; accepted 27 February 2026; published 7 April 2026)
+74:the Creative Commons Attribution 4.0 International license.
+95:solid conical electrodes with a cone angle of 60° and a 1-mm
+96:hole on the axis. The A-K gap between the cones varies
+97:from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+98:diameter, are loaded through the holes in the cones. Figure1
+104:pinhole camera, an ion slit step-wedge camera, a radial
+108:the return-current post [see Fig. 1(a)]. The ion diagnostics
+119:ultraviolet (XUV) camera with 200 μm diameter pinholes,
+125:the cathode shortly after 47 ns. Necking at both electrodes
+129:about 67 ns, the implosion at the anode results in plasma
+160:69 mm26 mm
+170:Ion pinhole
+185:37 ns
+187: 57 ns 67 ns
+188: 77 ns
+189: 87 ns
+190: 97 ns
+201:x (mm)
+210:x (mm)
+212:x (mm)
+214:x (mm)
+216:x (mm)
+218:x (mm)
+220:x (mm)
+222:x (mm)
+249:the selected area is above 107 protons=cm2. Calculating
+250:with the detector distance of 95 mm, the peak fluence of
+260:the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+264:the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+292:mμ 7.7 ,langis DCP
+295:mμ 6.7 
+318:dimension (mm)
+336:x (mm)
+337:z(mm)
+340:4.5 mm
+356:pinhole camera and the ion slit-step wedge spectrometer
+368:acceleration voltage ∼20 times higher than the MAIZE
+369:output voltage. The voltage multiplication may arise from
+378:voltage according to V ¼ ZI ≈− LdI=dt ≈ 3 MV (see
+390:to a linear mass of 7 μg=cm, which is at least one order of
+415:deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+446:capability, one return-current rod was replaced with an
+483:pinch in the return-current post and the object of study in
+491:serve as a nanosecond, sub-mm source emitting proton
+535:visit to our star, Space Sci. Rev. 204, 7 (2016) .
+544:laser-plasma accelerators, Nat. Phys. 4, 447 (2008) .
+562:x (mm)
+563:3sn7 tahpargoidaR
+575:x (mm)
+578:x (mm)
+583:(mm)0
+599:Draper, J. M. Mitrani, H. S. McLean, K. K. Tummel, D. P .
+618:Z–pinches, Rev. Mod. Phys. 72, 167 (2000) .
+636:D. A. Hammer, D. B. Sinars, I. N. Tilikin, and S. N. Mishin,
+638:112707 (2010) .
+639:[20] T. Shelkovenko, D. Sinars, S. Pikuz, and D. Hammer,
+650:[22] S. A. Pikuz, T. A. Shelkovenko, and D. A. Hammer,
+653:Atoyan, D. A. Hammer, I. N. Tilikin, A. R. Mingaleev,
+664:B. R. Kusse, and D. A. Hammer, Accelerated electrons and
+667:[26] K. Mittal, D. Kalantar, N. Qi, D. Hammer, K. Gerber, and J.
+687:edited by D. Hammer and B. Kusse (US DOE, Natl
+709:and shifting of images from the ion pinhole camera and the
+722:Hoyt, and D. A. Hammer, Hybrid X-pinches, Plasma Phys.
+734:045007 (2023) .
+13:call lab.review with its experiment ID and your argument, then end the turn.
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+462:At synthesis use the existing deliver action and independent Director, then independent

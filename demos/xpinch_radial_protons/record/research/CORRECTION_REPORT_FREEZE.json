@@ -1,0 +1,60 @@
+{
+  "report": "RESULTS.md",
+  "sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+  "experiment": "exp_4577c69fa9fab933ab710e11",
+  "advice_id": "f7af91ae86564018b82a15c226404ad5",
+  "requests": [
+    {
+      "target": "return_transport",
+      "response": {
+        "id": "report_faf2a0bb34dd093baf877766",
+        "status": "queued",
+        "created_at": 1796484493.5137122,
+        "reason": "限定范围：核定固定case1/5/229在3.0/3.3MV指定静态场中的首事件、轴向/径向电功和独立推进控制；重点检查纠错exp_4577c69fa9fab933ab710e11对case229零Ez下轴孔首事件、标签重复、正确γ分配式的更正。保留controls_pass，分量动能不等于分量电功；不请求实验复现、场可达性或科学holds解除。来源主回执exp_cc656b4c0e491fa4ac6f77f9、exp_66c29cf430cff670f88fbd70、exp_68a393d4294903ed87111701。",
+        "target": "return_transport",
+        "report": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/RESULTS.md",
+        "source_report": "research/RESULTS.md",
+        "packet": "report_reviews/faf2a0bb34dd093baf87776639317529b520e58d816e0694613d2ef6100dbc91/packet.json",
+        "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+        "packet_sha256": "86872be68d28bfae8b05651bad09529dbba34de346baa8c3c9ef8c120c0ed20a",
+        "authority": "Report review only; never scientific claim acceptance",
+        "current_report_unchanged": true
+      }
+    },
+    {
+      "target": "diagnostic_energy",
+      "response": {
+        "id": "report_a453726a7a5c5484d3dcd4d6",
+        "status": "queued",
+        "created_at": 1796484498.9843326,
+        "reason": "限定范围：核定3366炮指定10um Al和109um HD-V2膜层对应3.15MeV入射必要界，及现存3MV记录在原静态高斯Ez剩余功延拓上界仍缺至少0.150371855MeV。来源exp_43236f6950de680a79ff200b及独立尾场控制exp_e7863ee44ee3742822ca3fd2，energy_necessity.json及原论文242–251行。不得双扣膜损；阈值实验不确定度未给出，能量必要不等于可探测，不据此排除轴向加速机制整体。",
+        "target": "diagnostic_energy",
+        "report": "report_reviews/a453726a7a5c5484d3dcd4d677ef8749b6ff0a81ca99017fa2c07ddb294e73cd/RESULTS.md",
+        "source_report": "research/RESULTS.md",
+        "packet": "report_reviews/a453726a7a5c5484d3dcd4d677ef8749b6ff0a81ca99017fa2c07ddb294e73cd/packet.json",
+        "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+        "packet_sha256": "75eb2d6fbe1dccfc5d9e02679a9da9fcc2e50b03f86582b1753a22a7718e2445",
+        "authority": "Report review only; never scientific claim acceptance",
+        "current_report_unchanged": true
+      }
+    },
+    {
+      "target": null,
+      "response": {
+        "id": "report_5e6b4f8b9fb561d9e3d2c079",
+        "status": "queued",
+        "created_at": 1796484504.461477,
+        "reason": "纠错版整体报告评估：覆盖global_5f6047e44c57ca94f10e13b5、report_5ce9baf45c64b55bb8df6843及retained_scope_correction审计exp_4577c69fa9fab933ab710e11。已修正零Ez case1/5至1ns、case229约0.186396642ns下轴孔首事件，保留controls_pass及标签重复含义；补γ公式并分开分量动能与电功；资料true以后继false为准；候选命题不预定原始问题赢家。检查七叶覆盖、PIC阻断、211恢复与已查子集区别、累计预算与重开条件。根问题及四项目标仍insufficient，不请求科学完成。当前树交接见correction_tree_handoff.json。",
+        "target": null,
+        "report": "report_reviews/5e6b4f8b9fb561d9e3d2c079f86ad1dcf1518bff4c636a5aece6330894d6504b/RESULTS.md",
+        "source_report": "research/RESULTS.md",
+        "packet": "report_reviews/5e6b4f8b9fb561d9e3d2c079f86ad1dcf1518bff4c636a5aece6330894d6504b/packet.json",
+        "report_sha256": "52860cc104e8a71d19b0467ec2ed99afd57ee4bfb95872c9e1f2d8687118bce7",
+        "packet_sha256": "e2d8b76023f1f45f9be34e43602b5f6b418f4ae65c4f9a12415457d880e25721",
+        "authority": "Report review only; never scientific claim acceptance",
+        "current_report_unchanged": true
+      }
+    }
+  ],
+  "scientific_holds_released": false
+}

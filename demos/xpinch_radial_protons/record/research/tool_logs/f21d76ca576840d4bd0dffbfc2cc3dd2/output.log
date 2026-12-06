@@ -1,0 +1,75 @@
+build_transport.py
+transport_axial_ledger.png
+register_directions.py
+transport_baseline_fields.png
+live_status_transport.json
+xpinch_transport.py
+transport_review_continuation_status.json
+transport_radial_audit.json
+timing_live_status.json
+transport_resumed_evidence.json
+transport_launch_status.json
+transport_axial_audit.json
+audit_transport_batch.py
+transport_axial_fields.png
+direction_4ps.json
+finite_gap_gate_direction.json
+transport_baseline_audit.json
+transport_radial_work_error.png
+transport_handoff_status.json
+matched_transport_selected.json
+transport_pair_audit.json
+field_source_direction.json
+transport_hooks.py
+transport_axial_work_error.png
+boundary_direction.json
+verify_retained_timing.py
+audit_transport.py
+directions_initial.json
+initial_audit_direction.json
+orbit_timing.json
+transport_source.py
+transport_latest_status.json
+transport_advice_trace.json
+audit_transport_cases.py
+timing_verification.json
+transport_revision_checkpoint.json
+transport_current_status.json
+axial_direction.json
+transport_checkpoint.json
+matched_transport_proposed.json
+transport_current_state.json
+matched_transport_direction.json
+analyze_orbit_timing.py
+transport_comparison.png
+matched_electron_transport_final_cycle.json
+current_transport_status.json
+transport_actual_resume.json
+transport_decision_resume.json
+electrode_direction.json
+transport_latest_receipts.json
+transport_resume_latest.json
+transport_audit_inputs/baseline/transport_source_record.json
+transport_audit_inputs/baseline/transport_history.json
+transport_audit_inputs/baseline/transport_summary.json
+transport_baseline_ledger.png
+transport_baseline_work_error.png
+transport_radial_fields.png
+transport_resume_status.json
+transport_audit_inputs/axial/transport_source_record.json
+transport_audit_inputs/axial/transport_history.json
+transport_audit_inputs/axial/transport_summary.json
+transport_radial_ledger.png
+orbit_timing.png
+transport_audit_inputs/radial/transport_source_record.json
+transport_audit_inputs/radial/transport_history.json
+transport_audit_inputs/radial/transport_summary.json
+finalization {"reserve_seconds": 900.0, "compute_deadline": 1796474937.5416996, "phase": "research", "report_status": "not_started", "compute_remaining_seconds": 11839.47621512413}
+worker_wait {"status": "woken", "reason": "等待4ps加载诊断范围独立方法审查；不扩大机制资格，不重复资格控制。", "subjects": {"methods": ["method_a04321536eb0a252b7f75860"]}, "for_operator": false, "operator_ids": [], "created_at": 1796455397.5523593, "deadline": 1796475837.5416996, "authority": "Worker scheduling only; no scientific approval or deadline change", "wake_events": [{"kind": "methods", "id": "method_a04321536eb0a252b7f75860", "status": "resolved"}], "woken_at": 1796462356.549538, "wake_reason": "Director requested useful work"}
+progress []
+workflow "minimal"
+{"id": "exp_f402cacde1e9e0b97439e4c2", "binding": {"source": "xpinch_diagnostic.py", "args": ["--dt-fs", "2", "--steps", "2000"], "inputs": {"xpinch_diagnostic.py": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629", "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"}, "capability": "warpx-cpu-26.07", "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"}, "key": "diagnostic-repair-first-evolution-active-plan", "source": "xpinch_diagnostic.py", "finished_at": 1796450894.9442105, "execution": {"wall_seconds": 84.90278622496407, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796450809.5828176, "status": "succeeded", "parent_experiment": null, "started_at": 1796450809.8806853, "timeout": 24127.6574113369, "requested_timeout": 600, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": null, "plan": "note_bab7452d557c05274046701e", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"diagnostic_result.json": "coordinator", "diagnostic_repair_summary.json": "coordinator", "particle_
+{"id": "exp_f746809d1673b2a05684a66d", "binding": {"source": "electrode_bem.py", "args": ["main"], "inputs": {"electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09", "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79", "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"}, "capability": null, "runtime_sha256": null}, "key": null, "source": "electrode_bem.py", "finished_at": 1796460136.7789125, "execution": {"wall_seconds": 22.93338744295761, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796460113.4556222, "status": "succeeded", "parent_experiment": null, "started_at": 1796460113.8260705, "timeout": 14823.713260412216, "requested_timeout": 200, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": null, "plan": "note_d0aa6291d3b2b8dda1cd4f70", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"electrode_budget.json": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": 
+{"id": "exp_f96f105d9f0eed20b0f5f3ad", "binding": {"source": "xpinch_repaired.py", "args": ["--dt-fs", "2", "--steps", "2000"], "inputs": {"xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5", "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"}, "capability": "warpx-cpu-26.07", "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"}, "key": null, "source": "xpinch_repaired.py", "finished_at": 1796454808.551239, "execution": {"wall_seconds": 88.46674135199282, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796454719.6078882, "status": "succeeded", "parent_experiment": null, "started_at": 1796454719.9185143, "timeout": 20217.619285345078, "requested_timeout": 300, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": null, "plan": "note_591eaffee4504875ba412823", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"diagnostic_result.json": "coordinator", "diagnostic_repair_summary.json": "coordinator", "sample_coverage.json": "coordinator", "particle_work.json":
+{"id": "exp_fa2a97257012090ddaf3cad5", "binding": {"source": "compare_boundary.py", "args": [], "inputs": {"compare_boundary.py": "9eedc03dd78b9ed3ffa6bc7208d1b6c85e1a214c91815a19562787dcc98dbcf2", "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87", "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1", "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/pilot_raw.tar.gz": "959c6da3a7ac9e992663dcd99c2dcd792b8dfcf7134cc3a5bd73ee630bf50476", "boundary_inputs/exp_3dbd0cf66e1151152a43014c/diagnostic_result.json": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09", "boundary_inputs/exp_3dbd0cf66e1151152a43014c/particle_work.json": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc", "boundary_inputs/exp_3dbd0cf66e1151152a43014c/pilot_raw.tar.gz": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333"}, "capability": null, "runtime_sha256": null}, "key": null, "source": "compare_boundary.py", "finished_at": 1796452896.8535771, "execution": {"wall_seconds": 1.3105954939965159, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796452895.1096113, "status": "succeeded", "parent_experiment": null, "started_at": 1796452895.438204, "timeout": 22402.10026741028, "requested_
+{"id": "exp_ffb1942f18a80230a14c836f", "binding": {"source": "finite_gap_orbits.py", "args": [], "inputs": {"finite_gap_orbits.py": "2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48"}, "capability": null, "runtime_sha256": null}, "key": null, "source": "finite_gap_orbits.py", "finished_at": 1796448660.214258, "execution": {"wall_seconds": 80.75031938694883, "returncode": 0, "timed_out": false}, "error": null, "created_at": 1796448579.0104098, "status": "succeeded", "parent_experiment": null, "started_at": 1796448579.4391751, "timeout": 26358.097493171692, "requested_timeout": 450, "simulation_policy": {"mode": "health_review", "review_after_seconds": 7200, "review_interval_seconds": 900}, "simulation_assessment": null, "execution_heartbeat": null, "monitor": null, "telemetry": null, "cancel_requested": false, "stop_reason": null, "purpose": null, "plan": "note_91e5c2f6a3c46507c3ec1829", "machine": "local", "resources": null, "remote_job": null, "remote_terminal_status": null, "artifact_policy": "remote", "artifact_locations": {"orbit_result.json": "coordinator", "orbit_table.json": "coordinator", "orbit_traces.npz": "coordinator", "orbit_progress.json": "coordinator"}, "collection_deferred": false, "collection_cancel_requested": false, "transport_status": null, "assigned_gpu_ids": null, "commitment": null, "outputs": ["orbit_result.json", "orbit_table.json", "or

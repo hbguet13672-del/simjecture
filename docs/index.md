@@ -106,6 +106,7 @@ demos/flash-warpx-patch
 demos/qin1-hardware-plasma
 demos/fuze-mesh-solver-diagnostics
 demos/kepler-energy
+demos/xpinch-radial-protons
 ```
 
 ```{toctree}
@@ -129,6 +130,13 @@ research/harness-workflow-integration
 research/simulation-health-review
 how-to/projects-and-workspaces
 how-to/research-service
+how-to/report-requirements
+how-to/research-data-reading
+how-to/simulation-figures
+how-to/research-support-activation
+how-to/directed-exploration
+how-to/local-scientific-advisor
+research/goal-linked-execution
 how-to/goal-constrained-free-exploration
 how-to/minimal-migration
 how-to/continuation-steering

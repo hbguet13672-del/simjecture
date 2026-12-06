@@ -7,6 +7,7 @@ import pytest
 
 from conjecture_solver.research_service import ResearchService
 from conjecture_solver.scientific_ideas import Design, _design_value, _encoder, ideas_schema
+from conjecture_solver.scientific_state import Journal
 from tests.test_research_taste import demo, feedback, finish, register, search
 
 
@@ -108,7 +109,7 @@ def test_pinned_semantic_encoder_and_iterative_literature(study):
     channels = inspiration["inspirations"]
     assert channels["semantic"][0]["id"] == "wang"
     assert all(not r["scientific_evidence_eligible"] for group in channels.values() for r in group)
-    assert channels["semantic"][0]["abstract_quote_check"] == "curated_import"
+    assert channels["semantic"][0]["abstract_quote_check"] == "unreviewed_curated_import"
     assert all(
         r["id"] not in {"query_paper", "earlier_alias", "future_paper"}
         for group in channels.values()
@@ -417,19 +418,14 @@ def test_operator_search_receipts_bind_index_and_never_grant_worker_network(stud
     )
     assert (
         call(study, "novelty", "index", {"papers": [paper]})["source_checks"]["diffusion"]
-        == "verified_frozen_abstract"
+        == "unreviewed_source_attributed_extraction"
     )
-    with pytest.raises(ValueError, match="match the frozen"):
-        call(
-            study,
-            "novelty",
-            "index",
-            {
-                "papers": [
-                    dict(paper, id="false_quote", idea_sentence="Idea absent from the paper.")
-                ]
-            },
-        )
+    call(study, "novelty", "index", {"papers": [
+        dict(paper, id="unverified_quote", idea_sentence="A paraphrase needing semantic review.")
+    ]})
+    row = Journal(study, "active").snapshot("ideas")[1]["scimon_papers"]["unverified_quote"]
+    assert not row["source_verification"]["quote_literal_match"]
+    assert row["source_verification"]["source_abstract"]
     monkeypatch.setattr(
         literature.PublicLiteratureSearchClient,
         "_client",

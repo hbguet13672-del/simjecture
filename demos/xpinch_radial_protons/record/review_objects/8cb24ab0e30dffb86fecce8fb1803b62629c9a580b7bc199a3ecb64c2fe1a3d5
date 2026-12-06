@@ -1,0 +1,14 @@
+{
+  "id": "note_a139113cfbd9174d326c9f8a",
+  "created_at": 1796480697.7606313,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a5b00c59217270491d8053e23876aa9967\u5df2revise\u53cadirector_fef2bd3a6c2fe2a92124bb66\uff1a\u5b8c\u6210\u6765\u6e90/\u516c\u5f0f\u63a7\u5236\u5b9e\u9645\u56de\u6267exp_d7c71b5f41d373c7d6c308eb\u3001exp_990cdf121174b3599543b59e\uff1b\u4e24\u8def\u7ebf\u7f3a\u5171\u540c\u65f6\u95f4/\u5c40\u57dfEz\u6620\u5c04\u53ca\u63a2\u6d4b\u5668\u914d\u51c6/\u5916\u573a\uff0c\u89c4\u5212\u51fa\u53e3blocked\u3002\u539f2400\u79d2\u4e0d\u91cd\u7f6e\uff1b\u4ec5\u66f4\u65b0\u65e2\u6709PNG\u5f15\u7528\u548cRESULTS.md\uff0c\u63d0\u4ea4\u72ec\u7acb\u62a5\u544a\u8bc4\u4f30\u3002synthesize_constraint_audit.py\u65b0\u589e\u6c47\u603b\u7ed8\u56fe\u51c6\u5165\u62d2\u7edd\uff0c\u65e0\u6210\u529f\u6267\u884c\uff1b\u4e0d\u7ed5\u8fc7\u8fd0\u884c\u3002\u76f8\u540c\u51e0\u4f55\u96f6\u8f74\u5411\u7535\u538b\u914d\u5bf9\u4ec5\u5217\u672a\u6765\u5408\u683c\u573a\u5f62\u6210\u6bd4\u8f83\u63a7\u5236\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {}
+}

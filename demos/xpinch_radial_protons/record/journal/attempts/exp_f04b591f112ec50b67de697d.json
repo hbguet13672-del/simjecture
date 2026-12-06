@@ -1,0 +1,34 @@
+{
+  "id": "exp_f04b591f112ec50b67de697d",
+  "created_at": 1796456060.021476,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "field_source_bounds.py",
+  "inputs": {
+    "field_source_bounds.py": "86f14b127267c6c474f15a0b938bcd1db1386cc8298be9039f53f0f2bb8fcfb5",
+    "FIELD_SOURCE_PLAN.md": "a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+    "field_source_references.json": "f8ce47546074468381720964b3ae3f651f0c69ed79b79fbf15eb95815bb2a577",
+    "AXIAL_IMMUTABLE_REFERENCES.json": "035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "d46b59dc3b7cfb3f34f7cdba9b352fd224d85290870c31b20eb320cd754b16fe",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_9d6b0d98d30c9d0c20de7f94",
+  "measured_wall_seconds": 0.454971820989158,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {},
+  "receipt_sha256": "5689f4fa74e634452f1d4d66a68365b5593aa634da770171646e9168f9238037"
+}

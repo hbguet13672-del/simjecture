@@ -1,0 +1,3 @@
+analysis [('exp_a40b97ab6a53c08708096aa8', 'succeeded'), ('exp_ac3c69ff133505366a092b61', 'succeeded'), ('exp_d01b413d3cf6bc0069e4f12d', 'succeeded'), ('exp_ffb1942f18a80230a14c836f', 'succeeded')]
+{}
+machines {"local": {"execution_backend": "process-cooperative"}}

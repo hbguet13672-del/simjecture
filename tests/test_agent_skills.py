@@ -218,6 +218,8 @@ def test_api_study_worker_read_file_allows_study_readonly_inputs_and_blocks_secr
 
 
 def test_stale_study_brief_json_is_not_reimported_on_subsequent_cli_turns(tmp_path, monkeypatch):
+    import signal
+
     from conjecture_solver import workspace_agent
     from conjecture_solver.research_service import put
     from conjecture_solver.web.workspace import Workspace, load
@@ -248,6 +250,8 @@ def test_stale_study_brief_json_is_not_reimported_on_subsequent_cli_turns(tmp_pa
     put(conn, {"backend": "codex", "model": "fixture", "base_url": "http://localhost"})
 
     monkeypatch.setattr(workspace_agent, "run_external", lambda *a, **kw: "ok")
+    signals = [signal.SIGINT, signal.SIGTERM, signal.SIGALRM, signal.SIGUSR1]
+    handlers = {signum: signal.getsignal(signum) for signum in signals}
     rc = workspace_agent.main(
         [
             "--provider-config",
@@ -263,6 +267,7 @@ def test_stale_study_brief_json_is_not_reimported_on_subsequent_cli_turns(tmp_pa
         ]
     )
     assert rc == 0
+    assert {signum: signal.getsignal(signum) for signum in signals} == handlers
     after = workspace.project(pid)
     assert after["brief"]["question"] == "Edited in browser UI"
     assert after["brief_launched"] == "camp-1"

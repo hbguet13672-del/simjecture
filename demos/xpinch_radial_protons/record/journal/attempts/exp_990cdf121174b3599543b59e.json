@@ -1,0 +1,51 @@
+{
+  "id": "exp_990cdf121174b3599543b59e",
+  "created_at": 1796480433.6241925,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "verify_shared_formulas.py",
+  "inputs": {
+    "verify_shared_formulas.py": "0f588a53b458e0a002efd715196210f056249e435a686e39af8de04fb4d4c534",
+    "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+    "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+    "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "96e0f328dda662ed08cb0dfe2ed1022d6c2b4ee2bb0c108e76be48d1acd05b27",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "measured_wall_seconds": 0.30452607898041606,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "shared_formula_control.json": {
+      "sha256": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+      "reported_values": {
+        "advice_ref": "8b16585b46904fa4994da1bca729d90e",
+        "parent_experiment": "exp_d7c71b5f41d373c7d6c308eb",
+        "stage": "exploration",
+        "representation_mismatches_preserved": 2,
+        "expanded_formula_mismatches": 0,
+        "max_cache_difference_ns": 0.0,
+        "discriminating_constraint": false,
+        "planning_exit": "blocked",
+        "scope": "\u4ec5\u68c0\u67e5\u5df2\u9009\u5b9a\u6765\u6e90\u4e2d\u7684\u7ea6\u675f\u53ef\u7528\u6027\uff1b211\u4e2a\u6587\u4ef6\u5df2\u5b8c\u6574\u6027\u6838\u9a8c\uff0c\u4e0d\u58f0\u79f0\u5168\u90e8\u5df2\u7269\u7406\u89e3\u8bfb\u3002",
+        "physical_decision": "\u4e24\u8def\u7ebf\u7f3a\u5fc5\u8981\u6620\u5c04\uff0c\u4e0d\u53d1\u8d77\u540e\u7eed\u7269\u7406\u6bd4\u8f83\uff1b\u4e0d\u628a\u8d44\u6599\u7f3a\u53e3\u89e3\u91ca\u4e3a\u7269\u7406\u8bc1\u4f2a\u3002"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "a8a37d997fcd37121569f95c35fab4d639b72d3fc4f91850264bb51ad49e5a70"
+}

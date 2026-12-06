@@ -56,17 +56,47 @@ class ResearchVerdict(BaseModel):
     decision: Literal["approved", "needs_revision"]
     disposition: Literal["supported", "falsified", "unresolved"]
     rationale: str = Field(min_length=16)
-    evidence_gaps: list[str]
+    evidence_gaps: list[str] = Field(description=(
+        "Only blocking scientific gaps. Approval requires []; put nonblocking limits in rationale."
+    ))
     next_test: str | None
     research_support: ResearchSupport | None = None
     criterion_scores: dict[Identifier, GoalCriterionScore] = Field(
         default_factory=dict, max_length=12
     )
     knowledge_assessments: list[KnowledgeAssessment] = Field(default_factory=list, max_length=64)
-    next_test_metrics: dict[Identifier, Text] = Field(
+    next_test_metrics: dict[str, Text] = Field(
         default_factory=dict, max_length=12,
         description="Optional named numeric measurements and exact units needed in next_test.",
     )
+
+    @classmethod
+    def review_schema(cls, *, streamlined=False):
+        schema = cls.model_json_schema()
+        if streamlined:
+            schema.pop("$defs", None)
+            fields = (
+                "claim_id", "decision", "disposition", "rationale", "evidence_gaps", "next_test",
+            )
+            schema["properties"] = {key: schema["properties"][key] for key in fields}
+            schema["oneOf"] = [
+                {"properties": {"decision": {"const": "approved"},
+                                "disposition": {"enum": ["supported", "falsified"]},
+                                "evidence_gaps": {"maxItems": 0}}},
+                {"properties": {"decision": {"const": "needs_revision"},
+                                "evidence_gaps": {"minItems": 1}}},
+            ]
+        return schema
+
+    @classmethod
+    def from_response(cls, value, *, streamlined=False):
+        if streamlined and isinstance(value, dict):
+            # Optional planning annotations cannot invalidate the scientific verdict.
+            # The raw response stays in its original model transcript.
+            optional = {"research_support", "criterion_scores", "knowledge_assessments",
+                        "next_test_metrics"}
+            value = {key: item for key, item in value.items() if key not in optional}
+        return cls.model_validate(value)
 
     @model_validator(mode="after")
     def coherent(self):
@@ -179,8 +209,14 @@ class ResearchService(
         artifact_policy=None,
         scientific_taste=None,
         free_exploration=None,
+        workflow_policy=None,
+        exploration_structure=None,
     ):
+        from .research_diagrams import validate_structure
         from .scientific_exploration import FreeExplorationConfig
+
+        if exploration_structure is not None:
+            validate_structure(exploration_structure)
 
         exploration_config = (
             FreeExplorationConfig.model_validate(free_exploration).model_dump(mode="json")
@@ -192,6 +228,8 @@ class ResearchService(
             {} if scientific_taste is None else scientific_taste
         ).model_dump(mode="json")
         root = Path(root).resolve()
+        if workflow_policy not in {None, "science_first", "reviewed"}:
+            raise ValueError("Unknown research workflow policy")
         for value in (max_experiment_bytes, max_total_bytes):
             if value is not None and (type(value) is not int or not 0 < value <= sys.maxsize):
                 raise ValueError(
@@ -210,6 +248,10 @@ class ResearchService(
         root.mkdir(parents=True, exist_ok=True)
         if (root / "research.json").exists():
             existing = cls(root)
+            if workflow_policy is not None and workflow_policy != existing.manifest.get(
+                "workflow_policy", "reviewed"
+            ):
+                raise ValueError("Research workflow policy is immutable within a study")
             if exploration_config is not None and (
                 exploration_config
                 != (
@@ -286,10 +328,14 @@ class ResearchService(
             or report_reserve_seconds >= wall_seconds
         ):
             raise ValueError("Report reserve must be positive and smaller than the wall budget")
-        if completion_policy == "explore" and report_reserve_seconds is None:
+        if report_reserve_seconds is None and (
+            completion_policy == "explore" or workflow_policy != "reviewed"
+        ):
             from .research_finalization import default_report_reserve
 
-            report_reserve_seconds = default_report_reserve(wall_seconds)
+            report_reserve_seconds = default_report_reserve(
+                wall_seconds, streamlined=workflow_policy != "reviewed"
+            )
         initial_experiment = (
             max_experiment_bytes if max_experiment_bytes is not None else 4 * 1024**3
         )
@@ -329,8 +375,14 @@ class ResearchService(
                 **({"free_exploration": exploration_config} if exploration_config else {}),
                 schema_version=3,
                 study_id=uuid.uuid4().hex,
+                workflow_policy=workflow_policy or "science_first",
+                exploration_structure=exploration_structure or "auto",
+                **({"global_goal_review": {"enabled": False}}
+                   if workflow_policy != "reviewed" else {}),
                 methods_required=bool(registry.hashes or remote_capabilities),
-                method_review_scope=method_review_scope or "study",
+                method_review_scope=method_review_scope or (
+                    "study" if workflow_policy == "reviewed" else "used_instruments"
+                ),
                 workflow="minimal",
                 registration_policy=dict(director_can_tune=True),
                 completion_policy=completion_policy,
@@ -471,7 +523,20 @@ class ResearchService(
     def explore(self, operation="tree", payload=None, **kwargs):
         from .scientific_exploration import exploration_command
 
-        return exploration_command(self, operation, payload, **kwargs)
+        if operation == "select" and self.taste_config().extensions.get("oed") == "active":
+            from .scientific_workflow import ScientificWorkflow
+
+            workflow = ScientificWorkflow(self, None, self.manifest["deadline"])
+            requested = (payload or {}).get("direction")
+            portfolio = workflow._state().get("portfolios", {}).get(requested)
+            if portfolio:
+                workflow._predictive_design(portfolio["search_id"], portfolio["candidates"])
+        result = exploration_command(self, operation, payload, **kwargs)
+        if operation == "select":
+            from .scientific_workflow import register_selection
+
+            register_selection(self, result)
+        return result
 
     def exploration_handoff_digest(self):
         if self.manifest.get("completion_policy") != "explore":
@@ -576,6 +641,7 @@ class ResearchService(
         commitment=None,
         timeout=600,
         key=None,
+        title=None,
         stage="evidence",
         method=None,
         review_documents=None,
@@ -590,6 +656,10 @@ class ResearchService(
         storage_forecast=None,
     ):
         """Snapshot inputs, launch a bounded experiment, return an immediate receipt."""
+        if title is not None:
+            if not isinstance(title, str) or not title.strip() or len(title) > 240:
+                raise ValueError("Experiment title must be nonblank text of at most 240 characters")
+            title = " ".join(title.split())
         if self.campaign_closeout():
             raise ValueError("Investigation finished; use a continuation for new experiments")
         if not outputs or not _positive_finite_seconds(timeout):
@@ -666,6 +736,13 @@ class ResearchService(
         else:
             self.check_method(binding, method, stage)
         identifier = "exp_" + fingerprint(identity)[:24]
+        if plan and self.manifest.get("completion_policy") == "explore":
+            from .scientific_workflow import register_selection
+
+            tree = self.explore()
+            node = next((n for n in tree["nodes"] if n.get("plan") == plan), None)
+            if node is not None:
+                register_selection(self, dict(tree, active=node["id"]))
         with self.storage_admission_lock(), self.lock():
             path = self.root / "experiments" / (identifier + ".json")
             if path.exists():
@@ -699,11 +776,13 @@ class ResearchService(
                         "Respond to the directed operator intervention with respond_intervention "
                         "before starting another experiment"
                     )
-            if self.exploration_handoff_digest() and not (
+            from .research_policy import science_first
+
+            if not science_first(self) and self.exploration_handoff_digest() and not (
                 stage == "exploration" and purpose == "diagnostic"
             ):
                 raise ValueError("Only diagnostic postprocessing is open after delivery")
-            if commitment and frozen.get("kind") == "direction":
+            if commitment and frozen.get("kind") == "direction" and not science_first(self):
                 node = next(
                     (n for n in self.explore()["nodes"] if n["id"] == frozen["direction"]), {}
                 )
@@ -789,6 +868,7 @@ class ResearchService(
                 **({"global_plan_id": self.global_plan()["id"]} if self.global_plan() else {}),
                 temporary_root=self.execution_storage()["temporary_root"],
                 **identity,
+                **({"title": title} if title is not None else {}),
                 **({"machine": selected_machine} if selected_machine else {}),
             )
             if direction:
@@ -1039,6 +1119,7 @@ class ResearchService(
     def packet(self, request, *, include_history=True):
         from .research_continuation import steering
         from .research_methods import instrument_requirement
+        from .research_policy import science_first
 
         claim = request["claim"]
         if self.manifest["schema_version"] >= 2 and request["disposition"] == "supported":
@@ -1131,7 +1212,7 @@ class ResearchService(
             record = self._read("experiments", identifier)
             if record["status"] != "succeeded":
                 raise ValueError(f"{identifier} is not a successful recorded experiment")
-            if record.get("stage", "evidence") != "evidence":
+            if record.get("stage", "evidence") != "evidence" and not science_first(self):
                 raise ValueError(
                     "Exploration is not claim evidence; run fresh evidence "
                     "for a confirmatory claim. "
@@ -1187,11 +1268,16 @@ class ResearchService(
                 raise ValueError("Repair evidence omits a prospectively required case")
         if request.get("knowledge_contributions"):
             packet["knowledge_contributions"] = request["knowledge_contributions"]
+        if science_first(self):
+            packet["workflow_policy"] = "science_first"
         return packet
 
     def record_verdict(self, identifier, verdict, *, packet_sha256):
         """Host-only entry point, deliberately absent from the worker client."""
-        verdict = ResearchVerdict.model_validate(verdict).model_dump(
+        from .research_policy import science_first
+
+        parsed = ResearchVerdict.from_response(verdict, streamlined=science_first(self))
+        verdict = parsed.model_dump(
             mode="json", exclude_defaults=True
         )
         with self.lock():
@@ -1416,6 +1502,7 @@ class ResearchService(
                     id=e["id"],
                     binding=e["binding"],
                     key=e.get("key"),
+                    title=e.get("title"),
                     source=e["binding"].get("source"),
                     finished_at=e.get("finished_at"),
                     execution={
@@ -1624,6 +1711,9 @@ class Lab:
     def analyze(self, source, args=(), **kwargs):
         return self._service.analyze(source, args, **kwargs)
 
+    def exploration_map(self, nodes=None, **kwargs):
+        return self._service.exploration_map(nodes, **kwargs)
+
     def progress(self, **kwargs):
         return self._service.progress(**kwargs)
 
@@ -1702,6 +1792,9 @@ class Lab:
     def compare(self, experiments, metrics):
         return self._service.compare(experiments, metrics)
 
+    def read_data(self, experiment, output, selector="", **options):
+        return self._service.read_data(experiment, output, selector, **options)
+
     def measure(self, experiment, metrics):
         return self._service.measure(experiment, metrics)
 
@@ -1754,6 +1847,7 @@ def main():
             "notes",
             "brief",
             "compare",
+            "read_data",
             "machines",
             "fetch_remote",
             "read_instrument",

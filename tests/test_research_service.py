@@ -6,7 +6,10 @@ from conjecture_solver.research_service import ResearchService, fingerprint
 
 
 def service(tmp_path, *, modern=False):
-    s = ResearchService.create(tmp_path / "study", "Every tested result is 4.", wall_seconds=120)
+    s = ResearchService.create(
+        tmp_path / "study", "Every tested result is 4.", wall_seconds=120,
+        workflow_policy="reviewed",
+    )
     if not modern:
         from conjecture_solver.research_service import put
 
@@ -62,6 +65,28 @@ def test_real_execution_and_durable_review(tmp_path, monkeypatch):
     assert approved["completed"]
     assert approved["experiments"][0]["scientific_status"] == "reviewed"
     assert approved["experiments"][0]["review_ids"] == [request["id"]]
+
+
+def test_experiment_title_is_retained_without_changing_retry_identity(tmp_path):
+    s = service(tmp_path, modern=True)
+    record = completed(s, title="  Compare arithmetic\nunder the original conditions  ")
+    assert record["title"] == "Compare arithmetic under the original conditions"
+    path = s.root / "experiments" / (record["id"] + ".json")
+    before = path.read_bytes()
+    for title in (None, "A different display title"):
+        retry = s.run("calc.py", outputs=["result.json"], title=title)
+        assert retry["id"] == record["id"]
+        assert retry["title"] == record["title"]
+    assert path.read_bytes() == before
+    assert s.status()["experiments"][0]["title"] == record["title"]
+
+
+def test_invalid_experiment_titles_are_rejected_before_execution(tmp_path):
+    s = service(tmp_path, modern=True)
+    for title in ("", "  ", 123, "x" * 241):
+        with pytest.raises(ValueError, match="Experiment title"):
+            s.run("calc.py", outputs=["result.json"], title=title)
+    assert s._all("experiments") == []
 
 
 def test_mutated_evidence_is_rejected(tmp_path):
@@ -424,7 +449,7 @@ def test_resumed_agent_has_durable_guide_and_short_prompt(tmp_path):
     assert "RESEARCH_GUIDE.md" in reopened.prompt()
 
 
-def test_binary_outputs_are_retained_but_not_decoded_by_reviewer(tmp_path):
+def test_binary_outputs_have_review_references_without_claiming_decoded_content(tmp_path):
     s = service(tmp_path)
     (s.work / "calc.py").write_text(
         "from pathlib import Path\n"
@@ -441,8 +466,9 @@ def test_binary_outputs_are_retained_but_not_decoded_by_reviewer(tmp_path):
     assert r["status"] == "succeeded"
     req = s.review([r["id"]], "The compact numerical summary accompanies the raw data.")
     p = s.packet(s.review_body(req))["experiments"][0]
-    assert set(p["documents"]) == {"result.json"}
-    assert p["raw_artifacts"]["snapshots.npz"]["sha256"]
+    assert set(p["documents"]) == {"result.json", "snapshots.npz"}
+    assert p["documents"]["snapshots.npz"]["reference"]["sha256"]
+    assert not p["documents"]["snapshots.npz"]["inspected"]
     (s.root / "experiments" / r["id"] / "workspace/snapshots.npz").write_bytes(b"changed")
     with pytest.raises(ValueError, match="changed"):
         s.packet(s.review_body(req))
@@ -531,6 +557,7 @@ def test_explore_direction_and_original_have_independent_verdicts(tmp_path):
     s = ResearchService.create(
         tmp_path / "study",
         "The baseline arithmetic result equals four.",
+        workflow_policy="reviewed",
         completion_policy="explore",
         execution_backend="process-cooperative",
     )

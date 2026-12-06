@@ -1,0 +1,309 @@
+{
+  "total": 14,
+  "offset": 0,
+  "notes": [
+    {
+      "id": "note_1152b4eee317de1990597256",
+      "created_at": 1796450540.6071787,
+      "authority": "worker_note",
+      "statement": "exp_d50337cc3b94ff124fe861e0实际向外事件审计：28条见证全部vr>0，min vr=2.3363712182e7m/s。与原扫描/选例Boris共同仅支持指定静态场模型的条件存在性。下一项诊断修复保留原Yee、Boris、CH2和密度几何，在用户Python源中新增原生boundary buffer粒子损失能量、原生Poynting诊断和逐粒子三分量电功；实际出界后核对。参考runtime不修改，若Python诊断开销过大将先量测再评估。",
+      "kind": "implementation",
+      "experiments": [
+        "exp_d50337cc3b94ff124fe861e0",
+        "exp_35f0f72c478f6347343b4c04",
+        "exp_d01b413d3cf6bc0069e4f12d"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {
+        "exp_d50337cc3b94ff124fe861e0": "d141d7f240317d19ad6d33880b0a844e9487843bb4438a0ac71a78da0f469e3d",
+        "exp_35f0f72c478f6347343b4c04": "0e7c4bb0d2b5450065164ffee2969d2c15a8a12fd364498e711276fa53daceaf",
+        "exp_d01b413d3cf6bc0069e4f12d": "b46344cee2976a72620c7eba21e6b614d71e71d2be693e0c440ebf623bbeddb0"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_bab7452d557c05274046701e",
+      "created_at": 1796450285.819226,
+      "authority": "worker_note",
+      "statement": "先实测三维有限间隙短原型吞吐，再比较连续载流、局部载流能力下降和电子束状态。平面电极为几何初级模型，完整归因须检查锥形与轴孔影响。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_em",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "axial": "径向逃逸主要由轴向电场供能。",
+        "radial": "MeV径向逃逸主要由径向电场做功供能。",
+        "unresolved": "初态或数值限制支配结果。"
+      },
+      "estimated_seconds": 12000.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_ff2c78d0ec4a692071e094d3",
+      "created_at": 1796449726.3962939,
+      "authority": "worker_note",
+      "statement": "Inspected fields from a recorded output.",
+      "kind": "observation",
+      "experiments": [
+        "exp_59d1cdc5dba2d6f12f0fc139"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "measured_fields": {
+        "parallel_mev_radial": [
+          "axial_summary.json",
+          "parallel_mev_radial"
+        ],
+        "reverse_mev_radial": [
+          "axial_summary.json",
+          "reverse_mev_radial"
+        ],
+        "work_error": [
+          "axial_summary.json",
+          "work_error"
+        ]
+      },
+      "evidence_bindings": {
+        "exp_59d1cdc5dba2d6f12f0fc139": "a4c215acd0711cd302167eb35fac64b4de8a367d21cedd289f1bd1ae74a2c0b9"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_991e6c5770022fd2c044878b",
+      "created_at": 1796449662.2330627,
+      "authority": "worker_note",
+      "statement": "原生schema读取之前误用lab.explore(schema,{action:...})，返回Empty extra字段错误；改用research_direction原生schema。科学计划与证据标准不变。",
+      "kind": "implementation",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_88d6efea06668cabb1c5b027",
+      "created_at": 1796449558.9390666,
+      "authority": "worker_note",
+      "statement": "Inspected fields from a recorded output.",
+      "kind": "observation",
+      "experiments": [
+        "exp_d01b413d3cf6bc0069e4f12d"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "measured_fields": {
+        "event_all_match": [
+          "axial_boris_result.json",
+          "event_all_match"
+        ],
+        "max_angle_error_deg": [
+          "axial_boris_result.json",
+          "max_angle_error_deg"
+        ],
+        "max_position_error_um": [
+          "axial_boris_result.json",
+          "max_position_error_um"
+        ],
+        "max_fine_work_error": [
+          "axial_boris_result.json",
+          "max_fine_work_error"
+        ],
+        "max_fine_potential_error": [
+          "axial_boris_result.json",
+          "max_fine_potential_error"
+        ]
+      },
+      "evidence_bindings": {
+        "exp_d01b413d3cf6bc0069e4f12d": "b46344cee2976a72620c7eba21e6b614d71e71d2be693e0c440ebf623bbeddb0"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_f7a914dd7b55b23a3a75220b",
+      "created_at": 1796449264.3653293,
+      "authority": "worker_note",
+      "statement": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction axial_cold_start",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "neither": "无受控MeV径向首逃逸。",
+        "parallel": "同向存在受控径向MeV逃逸。",
+        "reverse": "仅反向存活。"
+      },
+      "estimated_seconds": 1200.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_91e5c2f6a3c46507c3ec1829",
+      "created_at": 1796448455.8801293,
+      "authority": "worker_note",
+      "statement": "DOP853扫描I=210,260,300,330kA，a=15,30,75,150um，K=0.5,1,3,3.3MeV，L=1.5,2.5,3.3mm、初始半径和相对极性。主参数300kA、30um、3MeV、2.5mm。独立Boris与步长减半回执复核主参数、反例及阈值；零场和恒定B基准。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction finite_gap_orbits",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "excluded": "主参数最大偏转<90deg且控制合格。",
+        "inconclusive": "控制不足或仅转向无逃逸。",
+        "loophole": "主参数或邻域存在受控近径向逃逸。"
+      },
+      "estimated_seconds": 1500.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_45023e1add00ea9f485e7880",
+      "created_at": 1796447861.390404,
+      "authority": "worker_note",
+      "statement": "独立执行32x32x80网格，2fs/100步与1fs/200步；固定种子、物理域1x1x2.5mm、初态及物理输出节奏。核对初态一致。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_dt_control",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "consistent": "能量末态差<1%且通量可核查。",
+        "sensitive": "末态差>=1%或损失项未恢复。"
+      },
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_8759450e7707512fbc8c58ff",
+      "created_at": 1796447725.114069,
+      "authority": "worker_note",
+      "statement": "以原型实测100步/1.777360535s为基准：同网格0.3ns、dt=2fs需150000步，单次步进约2666s；连续/中断配对约5332s，dt/2控制各约5332s，另加空间/统计/分析/审查可能超过现行12000s路线。此为仅同网格物理窗外推，空间未解析故不能代表合格成本；300s不是终止计时器。先执行已审阅短窗dt配对；后续由实际控制和空间需求决定完整比较。",
+      "kind": "interpretation",
+      "experiments": [
+        "exp_9aab036146396183101be452"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {
+        "exp_9aab036146396183101be452": "300a69dba049e492ed205ecb9dde8c82b229dca07911a3cc0f9e92f8a351073b"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_4751ff0064a3bbc580930280",
+      "created_at": 1796447701.369704,
+      "authority": "worker_note",
+      "statement": "承接9B审阅ef6aed9177ff4f138fa324ce365b1604(revise)：相同初态/边界/物理窗2e-13s执行dt=2fs和1fs独立回执对照。检查开放系统能量与损失；未闭合不得称能量守恒或机制证据。保持Yee与Boris，空间未解析Debye/skin的限制独立保留。",
+      "kind": "next_test",
+      "experiments": [
+        "exp_9aab036146396183101be452"
+      ],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {
+        "exp_9aab036146396183101be452": "300a69dba049e492ed205ecb9dde8c82b229dca07911a3cc0f9e92f8a351073b"
+      },
+      "superseded": false
+    },
+    {
+      "id": "note_7c744463727c1fb13ac21087",
+      "created_at": 1796447554.7282164,
+      "authority": "worker_note",
+      "statement": "首回执exp_3fe80e32115cf0f43708c27f在推进前因默认初态B投影与Silver-Mueller边界不兼容而退出；显式关闭初态投影（warpx_do_divb_cleaning=False），保留解析环向B和原边界，仍为探索原型，后续测离散divB。失败不提供物理机制证据。",
+      "kind": "implementation",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_2b16b9f62835e3e59abbf73c",
+      "created_at": 1796447359.699364,
+      "authority": "worker_note",
+      "statement": "32×32×80三维网格覆盖1×1×2.5mm，a=0.15mm、峰值ne=1e24/m3，260kA电流；dt=2fs演化100步。保持原始质量比，端部吸收粒子，径向辐射边界，初始E=0；输出原始诊断。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [
+        "Exploration direction xpinch_3d_pilot",
+        "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+      ],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {
+        "blocked": "维数、接口或成本阻断。",
+        "runnable": "三维运行和诊断完成。"
+      },
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_282e44b0bf50fa8e2eb845ee",
+      "created_at": 1796447202.3079646,
+      "authority": "worker_note",
+      "statement": "自洽原型将尝试CPU三维PIC有限间隙，先测实际覆盖/接口和吞吐。全轨迹禁止凭估计判不可行；2D slab将只作条件机制对照。",
+      "kind": "next_test",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": 300.0,
+      "evidence_bindings": {},
+      "superseded": false
+    },
+    {
+      "id": "note_45d5fbe68db1bd96822b54be",
+      "created_at": 1796447144.1684167,
+      "authority": "worker_note",
+      "statement": "read_instrument 请求返回 Choose a machine-scoped instrument alias；当前 lab.machines 只有本地 process-cooperative。采用已注册能力直接执行原型并在输出记录实际后端，不读取服务实现。",
+      "kind": "implementation",
+      "experiments": [],
+      "sources": [],
+      "claim": "root",
+      "supersedes": null,
+      "alternatives": {},
+      "estimated_seconds": null,
+      "evidence_bindings": {},
+      "superseded": false
+    }
+  ]
+}

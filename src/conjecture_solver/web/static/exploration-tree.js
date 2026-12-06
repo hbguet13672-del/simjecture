@@ -52,6 +52,16 @@ window.ExplorationTree = (() => {
     reflection: "workspace.explore.eventReflection", experiment: "workspace.explore.eventExperiment", review: "workspace.explore.eventReview",
     review_feedback: "workspace.explore.review_feedback", operator_steer: "workspace.explore.eventOperator", intervention_response: "workspace.explore.eventResponse", delivery: "workspace.explore.eventDelivery",
   };
+  const experimentTitleKeys = {
+    experiment: "workspace.explore.experimentTitle.experiment",
+    baseline: "workspace.explore.experimentTitle.baseline",
+    diagnostic: "workspace.explore.experimentTitle.diagnostic",
+    debug: "workspace.explore.experimentTitle.debug",
+    comparison: "workspace.explore.experimentTitle.comparison",
+    validation: "workspace.explore.experimentTitle.validation",
+    timing: "workspace.explore.experimentTitle.timing",
+    parity: "workspace.explore.experimentTitle.parity",
+  };
 
   function element(tag, value, className) {
     const node = document.createElement(tag);
@@ -213,6 +223,7 @@ window.ExplorationTree = (() => {
   }
 
   function runOutcome(tree, engine, open, key, display) {
+    const childClaim = tree.claim && tree.claim.id !== "root";
     const ended = terminal(engine.status);
     if (!ended && !tree.delivery && !tree.review_feedback?.length) return null;
     const section = element("section", undefined, "exploration-outcome");
@@ -222,17 +233,18 @@ window.ExplorationTree = (() => {
       if (value) facts.append(label("dt", title), element("dd", outcomeCode(value)));
     }
     if (ended) fact("workspace.explore.runStatus", engine.status);
-    fact("workspace.explore.originalClaim", engine.original_disposition);
+    fact(childClaim ? "workspace.explore.claimDisposition" : "workspace.explore.originalClaim",
+      childClaim ? tree.disposition : engine.original_disposition);
     const currentReview = latest((engine.report_assessments || []).filter(row =>
       row.source_report === "research/RESULTS.md" && row.current_report_unchanged === true &&
       row.status === "resolved" && row.assessment?.decision), row => row.resolved_at || 0);
-    fact("workspace.explore.currentReport", currentReview?.assessment.decision);
+    if (!childClaim) fact("workspace.explore.currentReport", currentReview?.assessment.decision);
     if (tree.delivery) fact("workspace.explore.handoffReview", tree.delivery.report_review?.status);
-    if (engine.finalization?.phase === "finished") {
+    if (!childClaim && engine.finalization?.phase === "finished") {
       fact("workspace.explore.protectedFinalization", engine.finalization.report_status);
     }
     if (facts.childElementCount) section.append(facts);
-    const director = latest(engine.director_decisions || [], row => row.created_at || 0);
+    const director = childClaim ? null : latest(engine.director_decisions || [], row => row.created_at || 0);
     if (tree.delivery) entries(section, "workspace.explore.treeOpen", tree.delivery.open_questions?.map(display));
     if (director?.next_action) field(section, "workspace.explore.directorNext", director.next_action);
     if (director?.rationale || tree.review_feedback?.length || tree.delivery?.continuation_assessment?.tests?.length) {
@@ -440,7 +452,7 @@ window.ExplorationTree = (() => {
         field(block, "workspace.free.support.refutation", `${Math.round(profile.main_refutation.support * 100)} / 100`);
         field(block, "workspace.free.support.adequacy", `${Math.round(profile.evidence_adequacy * 100)} / 100`);
         block.append(element("p", profile.strongest_conclusion));
-        for (const goal of profile.comparable_goals) {
+        for (const goal of Array.isArray(profile.comparable_goals) ? profile.comparable_goals : []) {
           field(block, "workspace.free.support.comparable", `${Math.round(goal.support * 100)} / 100 · ${goal.statement}`);
         }
         score.append(block);
@@ -516,6 +528,13 @@ window.ExplorationTree = (() => {
 
   function render(host, tree, options = {}) {
     const key = options.key || "explore";
+    if (host.dataset.treeKey !== key) {
+      // A failed render must not leave another study under the new selector.
+      host.replaceChildren();
+      delete host.explorationSignature;
+      delete host.dataset.selectedNode;
+      delete host.dataset.treeKey;
+    }
     const open = options.openDetails || new Set(
       Array.from(host.querySelectorAll("details[open]"), node => node.dataset.key)
     );
@@ -531,17 +550,20 @@ window.ExplorationTree = (() => {
     const sig = JSON.stringify([key, Boolean(options.onGuide), SimjectureI18n.getLanguage(), tree.nodes, tree.edges, tree.active, tree.phase,
       tree.constraints, tree.events, tree.interventions, tree.delivery, tree.review_feedback, tree.selections, tree.reflections, tree.ranking,
       tree.handoff_request, tree.handoff_review_history, tree.free_exploration,
+      tree.structure, tree.diagram, Boolean(options.onStructureChange),
       options.engine?.status, options.engine?.original_disposition, options.engine?.report_assessments,
       options.engine?.director_decisions, options.engine?.finalization]);
     if (host.explorationSignature === sig && host.childElementCount) return;
     const view = host.dataset.treeKey === key ? window.SimjectureViewState.capture(host) : null;
-    host.explorationSignature = sig;
     host.refreshExplorationLanguage = () => render(host, tree, {
       ...options, selectedNode: host.dataset.selectedNode, openDetails: null,
     });
     host.classList.add("exploration-tree");
     const ui = document.createDocumentFragment();
     const nodes = new Map((tree.nodes || []).map(node => [node.id, node]));
+    const nodeTitle = node => node.title_source === "fallback"
+      ? SimjectureI18n.t(experimentTitleKeys[node.purpose] || experimentTitleKeys.experiment, {number: node.experiment_number})
+      : original(node.title);
     const header = element("header", undefined, "exploration-heading");
     const stats = element("span");
     const checked = new Set();
@@ -552,18 +574,51 @@ window.ExplorationTree = (() => {
         if (row.status === "checked_diagnostic") diagnostics.add(row.experiment);
       }
     }
-    SimjectureI18n.text(stats, "workspace.explore.counts", {
-      directions: Array.from(nodes.values()).filter(node => node.kind === "direction").length,
-      observations: checked.size,
+    const directions = Array.from(nodes.values()).filter(node => node.kind === "direction").length;
+    if (!directions && tree.claim && (tree.diagram || tree.nodes.some(node => ["experiment", "step"].includes(node.kind)))) {
+      const root = nodes.get(tree.root);
+      SimjectureI18n.text(stats, "workspace.explore.claimCounts", {
+        experiments: new Set([...(root?.evidence_refs || []),
+          ...(root?.current_experiments || []).map(row => row.id)]).size,
+        reviews: root?.review_refs?.length || 0,
+      });
+    } else SimjectureI18n.text(stats, "workspace.explore.counts", {
+      directions, observations: checked.size,
     });
-    header.append(label("h3", "workspace.explore.tree"), stats);
+    const headingKey = tree.structure?.mode === "brief" ? "workspace.explore.briefGraph" : "workspace.explore.tree";
+    header.append(label("h3", headingKey), stats);
+    if (tree.structure) {
+      const choice = element("label", undefined, "exploration-structure-choice");
+      choice.append(label("span", "workspace.explore.structure"));
+      const select = element("select");
+      select.dataset.structurePreference = "true";
+      SimjectureI18n.attribute(select, "aria-label", () => SimjectureI18n.t("workspace.explore.structure"));
+      for (const value of ["auto", "macro", "brief"]) {
+        const option = label("option", "workspace.explore.structure." + value);
+        option.value = value;
+        select.append(option);
+      }
+      select.value = tree.structure.preference;
+      select.disabled = !options.onStructureChange;
+      const result = element("span");
+      result.setAttribute("role", "status");
+      select.onchange = async () => {
+        select.disabled = true;
+        try { await options.onStructureChange(select.value); }
+        catch (error) { result.textContent = error.message; select.value = tree.structure.preference; }
+        finally { select.disabled = !options.onStructureChange; }
+      };
+      choice.append(select, result);
+      header.append(choice);
+    }
     if (diagnostics.size) {
       const diagnosticStats = element("span");
       SimjectureI18n.text(diagnosticStats, "monitor.diagnosticCount", {count: diagnostics.size});
       header.append(diagnosticStats);
     }
     ui.append(header);
-    const goal = goalSearch(tree, open, key);
+    if (tree.structure?.pending) ui.append(label("p", "workspace.explore.structurePending"));
+    const goal = tree.structure?.mode === "brief" ? null : goalSearch(tree, open, key);
     if (goal) ui.append(goal);
     const children = new Map();
     for (const edge of tree.edges || []) {
@@ -576,7 +631,7 @@ window.ExplorationTree = (() => {
     const top = element("ul", undefined, "exploration-branches");
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "region");
-    SimjectureI18n.attribute(canvas, "aria-label", () => SimjectureI18n.t("workspace.explore.tree"));
+    SimjectureI18n.attribute(canvas, "aria-label", () => SimjectureI18n.t(headingKey));
     canvas.append(top);
     const inspector = element("section", undefined, "exploration-inspector");
     const controls = new Map();
@@ -604,13 +659,18 @@ window.ExplorationTree = (() => {
       const button = element("button", undefined, "exploration-node-card");
       button.dataset.key = key + "-node-" + id;
       button.type = "button";
-      const title = original(node.title);
+      const title = nodeTitle(node);
       const [fullKey, shortKey] = demo && Object.hasOwn(demoNodes, id) ? demoNodes[id] : [];
       const short = shortKey && node.title === window.SimjectureMessages[fullKey]?.en
         ? SimjectureI18n.t(shortKey) : title;
       button.title = title;
       button.setAttribute("aria-label", title);
       button.append(element("strong", short), status(node.status));
+      if (node.experiment_number && node.title_source !== "fallback") {
+        const number = element("small");
+        SimjectureI18n.text(number, "workspace.explore.experimentNumber", {number: node.experiment_number});
+        button.append(number);
+      }
       const currentExperiments = node.current_experiments || [];
       if (currentExperiments.length) {
         const execution = element("small", undefined, "exploration-pending");
@@ -639,6 +699,7 @@ window.ExplorationTree = (() => {
           field(details, "workspace.explore.nextQuestion", original(reflection?.next_question));
         }
         field(details, "workspace.explore.question", original(node.question));
+        field(details, "workspace.explore.stepSummary", original(node.summary));
         field(details, "workspace.explore.goalLink", original(node.goal_link));
         if (node.kind === "subproblem") {
           entries(details, "workspace.free.successCriteria", node.success_criteria);
@@ -651,13 +712,22 @@ window.ExplorationTree = (() => {
         entries(details, "workspace.explore.controls", node.controls?.map(original));
         entries(details, "workspace.explore.basis", node.basis_refs);
         forecasts(details, node, original);
-        const evidence = node.observations || [];
-        if (evidence.length) records(details, "workspace.explore.treeEvidence", evidence, r => r.experiment, node.metrics, original);
-        else entries(details, "workspace.explore.treeEvidence", node.evidence_refs);
-        const reviews = node.reviews || [];
-        if (reviews.length) records(details, "workspace.explore.treeReview", reviews, r => r.review);
-        else entries(details, "workspace.explore.treeReview", node.review_refs);
       }
+      if (node.program) {
+        const program = element("details");
+        program.dataset.key = key + "-program-" + id;
+        program.append(label("summary", "workspace.explore.executionDetails"));
+        field(program, "workspace.explore.programSource", node.program.source);
+        if (node.program.args?.length) field(program, "workspace.explore.programArguments", JSON.stringify(node.program.args));
+        field(program, "workspace.explore.runKey", node.program.key);
+        details.append(program);
+      }
+      const evidence = node.observations || [];
+      if (evidence.length) records(details, "workspace.explore.treeEvidence", evidence, r => r.experiment, node.metrics, original);
+      else entries(details, "workspace.explore.treeEvidence", node.evidence_refs);
+      const reviews = node.reviews || [];
+      if (reviews.length) records(details, "workspace.explore.treeReview", reviews, r => r.review);
+      else entries(details, "workspace.explore.treeReview", node.review_refs);
       for (const instruction of tree.interventions || []) {
         if (instruction.direction !== id) continue;
         const intervention = element("section", undefined, "exploration-intervention");
@@ -670,7 +740,7 @@ window.ExplorationTree = (() => {
         }
         details.append(intervention);
       }
-      if (options.onGuide && node.kind !== "subproblem") {
+      if (options.onGuide && !["subproblem", "step"].includes(node.kind)) {
         const button = label("button", "workspace.explore.treeFocus");
         button.className = "secondary";
         button.type = "button";
@@ -713,9 +783,9 @@ window.ExplorationTree = (() => {
         const item = element("li");
         item.dataset.explorationEvent = event.kind;
         item.append(status(event.kind));
-        const titles = [event.source, event.target].filter(Boolean).map(id => original(nodes.get(id)?.title || id));
+        const titles = [event.source, event.target].filter(Boolean).map(id => nodes.has(id) ? nodeTitle(nodes.get(id)) : id);
         if (titles.length) item.append(element("strong", titles.join(" → ")));
-        else if (nodes.has(event.node_id)) item.append(element("strong", original(nodes.get(event.node_id).title)));
+        else if (nodes.has(event.node_id)) item.append(element("strong", nodeTitle(nodes.get(event.node_id))));
         if (event.record_id) item.append(element("code", event.record_id));
         if (event.summary) {
           const messages = {
@@ -754,6 +824,69 @@ window.ExplorationTree = (() => {
     }
     host.replaceChildren(ui);
     window.SimjectureViewState.restore(host, view);
+    host.explorationSignature = sig;
+  }
+
+  function renderClaims(host, trees, options = {}) {
+    const ids = Object.keys(trees || {});
+    if (!ids.length) {
+      host.replaceChildren();
+      return;
+    }
+    const key = options.key || "explore";
+    if (host.dataset.claimSelectionKey !== key || host.claimTreeHost?.parentNode !== host) {
+      host.replaceChildren();
+      host.classList.remove("exploration-tree");
+      delete host.refreshExplorationLanguage;
+      delete host.explorationSignature;
+      delete host.dataset.treeKey;
+      host.claimNodes = new Map();
+      host.claimChoices = element("div", undefined, "claim-exploration-choices");
+      host.claimChoices.setAttribute("role", "group");
+      SimjectureI18n.attribute(host.claimChoices, "aria-label", () => SimjectureI18n.t("workspace.explore.chooseClaim"));
+      host.claimTreeHost = element("section", undefined, "exploration-tree");
+      host.append(label("h4", "workspace.explore.chooseClaim"), host.claimChoices,
+        label("p", "workspace.explore.claimTreeHelp"), host.claimTreeHost);
+      host.dataset.claimSelectionKey = key;
+      delete host.dataset.selectedClaim;
+    }
+    const treeHost = host.claimTreeHost;
+    const previous = options.selectedClaim || host.dataset.selectedClaim;
+    let selected = ids.includes(previous) ? previous : ids.includes("root") ? "root" : ids[0];
+    const choicesSignature = JSON.stringify(ids.map(id => [id, trees[id].claim?.statement]));
+    if (host.claimChoicesSignature !== choicesSignature || !host.claimChoices.childElementCount) {
+      host.claimChoices.replaceChildren(...ids.map(id => {
+        const statement = trees[id].claim?.statement || id;
+        const button = element("button", undefined, "secondary");
+        button.append(element("span", statement, "claim-choice-statement"));
+        button.title = statement;
+        button.type = "button";
+        button.dataset.claimChoice = id;
+        button.dataset.key = key + "-claim-" + id;
+        return button;
+      }));
+      host.claimChoicesSignature = choicesSignature;
+    }
+    const draw = id => {
+      if (treeHost.dataset.selectedNode && host.dataset.selectedClaim) {
+        host.claimNodes.set(host.dataset.selectedClaim, treeHost.dataset.selectedNode);
+      }
+      host.dataset.selectedClaim = id;
+      for (const button of host.claimChoices.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.claimChoice === id));
+      }
+      const scopedKey = key + ":" + id;
+      render(treeHost, trees[id], {...options, key: scopedKey,
+        selectedNode: host.claimNodes.get(id) || options.selectedNodes?.get(scopedKey)});
+    };
+    for (const button of host.claimChoices.children) {
+      button.onclick = () => {
+        selected = button.dataset.claimChoice;
+        draw(selected);
+        options.onClaimSelect?.(selected);
+      };
+    }
+    draw(selected);
   }
 
   window.addEventListener("simjecture-language", () => {
@@ -761,5 +894,5 @@ window.ExplorationTree = (() => {
       tree.refreshExplorationLanguage?.();
     }
   });
-  return {render, demoCopy};
+  return {render, renderClaims, demoCopy};
 })();

@@ -1,0 +1,150 @@
+{
+  "id": "exp_fa2a97257012090ddaf3cad5",
+  "status": "succeeded",
+  "operator_guidance_ids": [],
+  "created_at": 1796452895.1096113,
+  "timeout": 22402.10026741028,
+  "requested_timeout": 120,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "compare_boundary.py",
+    "args": [],
+    "inputs": {
+      "compare_boundary.py": "9eedc03dd78b9ed3ffa6bc7208d1b6c85e1a214c91815a19562787dcc98dbcf2",
+      "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+      "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+      "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/pilot_raw.tar.gz": "959c6da3a7ac9e992663dcd99c2dcd792b8dfcf7134cc3a5bd73ee630bf50476",
+      "boundary_inputs/exp_3dbd0cf66e1151152a43014c/diagnostic_result.json": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+      "boundary_inputs/exp_3dbd0cf66e1151152a43014c/particle_work.json": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+      "boundary_inputs/exp_3dbd0cf66e1151152a43014c/pilot_raw.tar.gz": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "boundary_comparison.json"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "boundary_sensitive": [
+      "boundary_comparison.json",
+      "boundary_sensitive"
+    ],
+    "wr_relative_l1_difference": [
+      "boundary_comparison.json",
+      "work_comparison.wr_j.relative_l1_difference"
+    ],
+    "wz_relative_l1_difference": [
+      "boundary_comparison.json",
+      "work_comparison.wz_j.relative_l1_difference"
+    ],
+    "axial_periodic_net_poynting_j": [
+      "boundary_comparison.json",
+      "axial_periodic_net_poynting_j"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "research_direction": "xpinch_boundary_gate",
+  "pid": 561348,
+  "worker_identity": {
+    "pid": 561348,
+    "starttime": "35336810",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_fa2a97257012090ddaf3cad5"
+    ],
+    "launched_at": "2026-12-05T06:41:35.438084+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796452895.438204,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"boundary_sensitive\": true, \"work_comparison\": {\"wr_j\": {\"weighted_l1_difference_j\": 3.655556263061866e-08, \"relative_l1_difference\": 0.7288580490328346}, \"wphi_j\": {\"weighted_l1_difference_j\": 3.2266878807217526e-10, \"relative_l1_difference\": 0.957672406089981}, \"wz_j\": {\"weighted_l1_difference_j\": 2.4716323987380114e-08, \"relative_l1_difference\": 0.3038269521258686}, \"final_k_j\": {\"weighted_l1_difference_j\": 2.6814410856338954e-08, \"relative_l1_difference\": 0.20297079443921684}}, \"dominant\": [\"wz_j\", \"wz_j\"]}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 89992878,
+    "retained_workspace_bytes": 44998652,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.3105954939965159,
+    "workspace_bytes": 44998652,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "boundary_comparison.json": {
+      "sha256": "0396724a60bef21666071e921fb71de0817166c1a18de13e0a3d5ae178972cb6",
+      "bytes": 4426
+    },
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/diagnostic_result.json": {
+      "sha256": "8b55b5ccccdfd76d154bad07605064182cb766a0146536577238e62b04936f09",
+      "bytes": 4882
+    },
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/particle_work.json": {
+      "sha256": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+      "bytes": 89177
+    },
+    "boundary_inputs/exp_3dbd0cf66e1151152a43014c/pilot_raw.tar.gz": {
+      "sha256": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333",
+      "bytes": 22407481
+    },
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/diagnostic_result.json": {
+      "sha256": "f3cbf4e212c712c4c3e960b45887e854b413e6a052156f80a7683a5c335d3a87",
+      "bytes": 4684
+    },
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/particle_work.json": {
+      "sha256": "d735d9c3802a2c9ac352029c775cbc1cab759011296bec156b08a6471f0fb9c1",
+      "bytes": 89169
+    },
+    "boundary_inputs/exp_f402cacde1e9e0b97439e4c2/pilot_raw.tar.gz": {
+      "sha256": "959c6da3a7ac9e992663dcd99c2dcd792b8dfcf7134cc3a5bd73ee630bf50476",
+      "bytes": 22396023
+    },
+    "compare_boundary.py": {
+      "sha256": "9eedc03dd78b9ed3ffa6bc7208d1b6c85e1a214c91815a19562787dcc98dbcf2",
+      "bytes": 2810
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796452896.8535771
+}

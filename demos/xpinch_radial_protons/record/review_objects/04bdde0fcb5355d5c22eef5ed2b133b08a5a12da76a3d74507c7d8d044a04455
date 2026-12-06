@@ -1,0 +1,131 @@
+{
+  "id": "exp_01bb0dc382f479be95871b57",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796460162.4617543,
+  "timeout": 14774.7561814785,
+  "requested_timeout": 180,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "electrode_bem.py",
+    "args": [
+      "control"
+    ],
+    "inputs": {
+      "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "electrode_control.json"
+  ],
+  "commitment": null,
+  "key": "electrode-image-independent-control",
+  "measurements": {
+    "control_relative": [
+      "electrode_control.json",
+      "control_relative"
+    ],
+    "control_mesh_relative": [
+      "electrode_control.json",
+      "mesh_relative"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 200000,
+    "temporary_bytes": 30000000,
+    "archive_bytes": 400000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": "exp_f746809d1673b2a05684a66d",
+  "purpose": "validation",
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "research_direction": "finite_electrode_source_budget",
+  "pid": 637967,
+  "worker_identity": {
+    "pid": 637967,
+    "starttime": "36063545",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_01bb0dc382f479be95871b57"
+    ],
+    "launched_at": "2026-12-05T08:42:42.781655+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796460162.781783,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"mode\": \"control\", \"elapsed_s\": 9.20728269603569, \"metric\": 0.00035534048408925045}",
+    "stderr": "/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected\n  in the extrapolation table.  It is assumed that the requested tolerance\n  cannot be achieved, and that the returned result (if full_output = 1) is \n  the best which can be obtained.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The maximum number of subdivisions (100) has been achieved.\n  If increasing the limit yields no improvement it is advised to analyze \n  the integrand in order to determine the difficulties.  If the position of a \n  local difficulty can be determined (singularity, discontinuity) one will \n  probably gain from splitting up the interval and calling the integrator \n  on the subranges.  Perhaps a special-purpose integrator should be used.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]\n/home/lenovo/.local/state/simjecture/experiment-workspaces/simjecture-declared-work-r13_ul12/work/electrode_bem.py:38: IntegrationWarning: The occurrence of roundoff error is detected, which prevents \n  the requested tolerance from being achieved.  The error may be \n  underestimated.\n  A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 41315,
+    "retained_workspace_bytes": 23648,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 9.714535077975597,
+    "workspace_bytes": 23648,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "EXPERIMENT_INPUT_MAP.md": {
+      "sha256": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "bytes": 5826
+    },
+    "electrode_bem.py": {
+      "sha256": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "bytes": 5701
+    },
+    "electrode_control.json": {
+      "sha256": "7840f1d8764a1af5eb5caab6881ccea704b53a35977e69ef79fcee911016c8ee",
+      "bytes": 5981
+    },
+    "electrode_direction.json": {
+      "sha256": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f",
+      "bytes": 6140
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796460172.5169356
+}

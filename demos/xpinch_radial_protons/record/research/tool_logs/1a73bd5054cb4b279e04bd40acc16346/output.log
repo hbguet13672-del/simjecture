@@ -1,0 +1,65 @@
+4:Do not spend the study budget reverse-engineering the host, reading its implementation,
+11:After submitting a run, use lab.status() to inspect its receipt. If still running,
+15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+18:You need not maintain the journal manually. RESEARCH_BRIEF.md links to full receipts.
+20:Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+21:Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+43:- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+51:- scientific-markdown: Write human-facing scientific claims, evidence contracts, laboratory notes, and conclusions as restrained Markdown with readable equations and code identifiers
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+72:actual completed exp_... receipt IDs. This metadata describes the change; it does not qualify it.
+77:Instrument-readiness approval covers only its reviewed scope, not the entire solver. A
+95:  receipt immediately. List every local dependency in inputs. Standard installed Python
+103:  existing receipts and the campaign deadline remain unchanged.
+111:  This study's artifact policy is 'remote'. With 'remote',
+112:  completion imports the terminal receipt and artifact index without downloading files.
+121:  The host freezes the recorded identity and selects the same worker. It verifies an
+123:  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+127:  lab.read_instrument(capability='alias',root='runtime',path='.') lists registered
+128:  read-only instrument files. Use a readable_roots entry from lab.machines() for
+131:  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+137:  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+141:  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+152:  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+153:  postprocessing, arithmetic checks and diagnostic receipts before
+157:  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+163:  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+175:  Use the returned name (the machine-scoped alias) in run/method/commit/read_instrument.
+206:- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+208:  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+209:  You can inspect results with native tools but must not modify those recorded artifacts.
+223:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+224:  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+240:  cannot close the original investigation. Interrupted readers resume the same frozen packet.
+263:  context and attached files, and return explicit artifacts and checks. You may
+268:  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+288:Host STUDY_LEDGER.md/research_report.json track receipts; keep your scientific RESULTS.md
+313:and lab.explore('select', {'direction': ID, 'reason': WHY, 'claim_id': 'root'}).
+314:The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+317:then select using claim_id=commit['id'] and run each case with commitment=commit['id']
+318:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+320:link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+342:if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+356:original-goal test. Use progress(..., estimate_rate=True, cost_context=..., scaling_argument=...)
+357:with actual receipt values; select(direction=ID, empirical_cost=...) attaches the forecast
+361:include simultaneously existing copies. Failed receipts may retain hashed partial files,
+367:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+368:complete steps. Independent controls need distinct receipts. For an unidentifiable result,
+369:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+409:Run the complete loop autonomously: macro decomposition -> breadth validation ->
+410:scientific-value selection -> deeper experiments -> evidence-driven macro redecomposition.
+427:use novelty=true for a new scientific idea requiring SciMON iteration. A ready first
+428:discriminating test can select and run immediately. Continue numerical controls under
+431:claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+435:replanning. These are event-driven decisions, not prerequisites to every select/run.
+441:after reading results. Keep the sample count equal; do not invent or summarize sampling runs.
+449:Keep every old branch and receipt traceable. Periodic or counterexample-triggered reframe
+478:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+481:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+-rw-r--r-- 1 lenovo lenovo 26001 Dec  5 13:13 ../experiments/exp_9aab036146396183101be452.json
+
+../experiments/exp_9aab036146396183101be452:
+total 4
+-rw-r--r-- 1 lenovo lenovo    0 Dec  5 13:13 worker.log
+drwxr-xr-x 3 lenovo lenovo 4096 Dec  5 13:13 workspace

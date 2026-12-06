@@ -1,0 +1,27 @@
+{"role": "tool", "tool_call_id": "call_2978469aefb343e3984efc7b68d79056"}
+CONTENT:
+Exit code: 0
+{
+  "axial_cold_start.py": {
+    "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "bytes": 4828
+  },
+  "axial_progress.json": {
+    "sha256": "7f0ae230051a048c7320a968944e2d282a035f523e0c8d450a3a68d4bd25f434",
+    "bytes": 60
+  },
+  "axial_result.json": {
+    "sha256": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35",
+    "bytes": 21087
+  },
+  "axial_table.json": {
+    "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "bytes": 203612
+  },
+  "axial_traces.npz": {
+    "sha256": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+    "bytes": 415792
+  }
+}
+
+Full console and rotated archives: tool_logs/9ac9b09060c647318fac0f35cd03ab62/

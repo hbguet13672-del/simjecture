@@ -1,0 +1,12 @@
+xpinch_repaired.py
+repaired_hooks.py
+boundary_hooks.py
+loaded_ledger_audit.json
+ledger_decomposition.json
+scope_director_status.json
+field_ledger.py
+ledger_audit_inputs/diagnostic_repair_summary.json
+diagnostic_hooks.py
+scope_status.json
+audit_loaded_ledger.py
+status_before_scope_review.json

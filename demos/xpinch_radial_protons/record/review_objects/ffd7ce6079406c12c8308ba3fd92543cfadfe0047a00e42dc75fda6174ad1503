@@ -1,0 +1,19 @@
+{
+  "experiment": "exp_4577c69fa9fab933ab710e11",
+  "preserved_report": "RESULTS_before_retained_corrections.md",
+  "changed_sections": [
+    "固定供能比较的零Ez首事件与留域时间",
+    "Kr/Kz图注及正确γ因子",
+    "候选命题与原始目标区别",
+    "本轮纠错与评估交付"
+  ],
+  "source_refs": [
+    "exp_66c29cf430cff670f88fbd70",
+    "exp_68a393d4294903ed87111701",
+    "exp_14db772b885bb52da18d2316",
+    "exp_d7c71b5f41d373c7d6c308eb",
+    "exp_990cdf121174b3599543b59e"
+  ],
+  "budget_reset": false,
+  "holds_released": false
+}

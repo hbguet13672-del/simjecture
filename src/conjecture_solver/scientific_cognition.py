@@ -1135,7 +1135,7 @@ class Projection(TasteModel):
 class Measurement(TasteModel):
     experiment: Identifier
     claim: Identifier = "root"
-    metrics: dict[Identifier, list[str]] = Field(min_length=1, max_length=12)
+    metrics: dict[str, list[str]] = Field(min_length=1)
 
 
 CONTEXT_MODELS = {
@@ -1273,13 +1273,10 @@ def _read_measurement(service, registration):
     result = []
     for metric, cell in cells.items():
         value = cell.get("value")
-        if (
-            type(value) not in (float, int)
-            or not math.isfinite(value)
-            or cell.get("status") != "available"
-        ):
-            raise ValueError("Independent observation must be a recorded finite scalar")
-        result.append(dict(metric=metric, value=value, experiment=refs[0], artifact=cell["sha256"]))
+        if cell.get("status") not in {"available", "null"}:
+            raise ValueError("Independent observation requires readable recorded data")
+        result.append(dict(metric=metric, value=value, experiment=refs[0], artifact=cell["sha256"],
+                           status=cell["status"], value_reference=cell.get("value_reference")))
     return result
 
 
@@ -1304,21 +1301,20 @@ def isolated_context(service, store):
             or current.get("value") != record["value"]
         ):
             continue
-        if re.fullmatch(r"[\w.%-]{1,80}", record["metric"]):
-            obs = {k: record[k] for k in ("experiment", "metric", "value", "artifact")}
-            try:
-                receipt = service._read("experiments", record["experiment"])
-                node = service.direction_plans().get(receipt.get("plan"), {})
-                definition = node.get("measurement_definitions", {}).get(record["metric"], {})
-            except (AttributeError, OSError, ValueError, KeyError):
-                definition = {}
-            obs.update(
-                unit=definition.get("unit", "not_reported"),
-                definition=definition.get("definition", record["metric"]),
-                uncertainty=definition.get("uncertainty"),
-                conditions=definition.get("conditions", {}),
-            )
-            observations[key(obs)] = obs
+        obs = {k: record[k] for k in ("experiment", "metric", "value", "artifact")}
+        try:
+            receipt = service._read("experiments", record["experiment"])
+            node = service.direction_plans().get(receipt.get("plan"), {})
+            definition = node.get("measurement_definitions", {}).get(record["metric"], {})
+        except (AttributeError, OSError, ValueError, KeyError):
+            definition = {}
+        obs.update(
+            unit=definition.get("unit", "not_reported"),
+            definition=definition.get("definition", record["metric"]),
+            uncertainty=definition.get("uncertainty"),
+            conditions=definition.get("conditions", {}),
+        )
+        observations[key(obs)] = obs
     for registration in store.get("measurement_registrations", {}).values():
         try:
             for obs in _read_measurement(service, registration):
@@ -1328,6 +1324,11 @@ def isolated_context(service, store):
     from .scientific_contracts import raw_inputs
 
     source_observations, source_constraints = raw_inputs(service, store)
+    for row in [*source_observations, *source_constraints]:
+        # Independent ideation receives source-attributed observations and semantic
+        # uncertainty, without adjacent authors' explanations from the full-context view.
+        row.pop("source_excerpt", None)
+        row.pop("source_excerpt_offset", None)
     constraints = []
     # Operator-specified atomic physical constraints are safe to project. The full arbitrary
     # protocol can contain preferred mechanisms, prior work or implementation instructions.

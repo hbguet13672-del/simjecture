@@ -1,0 +1,100 @@
+/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+8:Write calculation.py in this working directory; lab.run executes that file directly,
+15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+64:The director manages budget and strategy; source changes need no new human approval when
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+101:  If storage blocks useful work, record the required allowance and reason in lab.note.
+102:  A director with operator-delegated authority can increase these for future experiments;
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+173:  directory and call lab.register_capability('new-name', machine='worker-id') for an SSH
+180:  recent transport errors. Ask the director for registration_tuning when a measured
+192:  Reuse recorded arrays through lab.analyze; do not rerun a solver just to draw a figure.
+199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+202:  stays available through lab.notes(limit=20, offset=0). Notes never approve a claim.
+204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+226:- A research director may stop named experiments and request a concrete replan during
+227:  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+230:  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+231:  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+257:  Retrieve the result with lab.report_assessment_status(r['id']) after the host wakes you.
+261:- With the research director enabled, request actual assistance using
+265:  This queues prompt director attention.
+271:  The director can return advice or assign
+319:Start by calling lab.explore('schema') and lab.explore('tree'). Propose genuinely distinct
+322:knowledge value, detectability and cost. Use lab.explore('propose', {'directions': [...]})
+323:and lab.explore('select', {'direction': ID, 'reason': WHY, 'claim_id': 'root'}).
+330:link the receipt with lab.explore('observe', {'direction': ID, 'experiment': EXP_ID}).
+331:Read pending_interventions in lab.explore('tree'). An explicitly directed operator intervention
+332:needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+AXIAL_FINDINGS.md
+AXIAL_IMMUTABLE_REFERENCES.json
+DIAGNOSTIC_REPAIR.md
+ELECTRODE_FINDINGS.md
+EXPERIMENT_INPUT_MAP.md
+FIELD_SOURCE_IMMUTABLE_REFERENCES.json
+FIELD_SOURCE_PLAN.md
+FIELD_SOURCE_RESULTS.md
+FROZEN_THRESHOLDS.md
+INPUT_SOURCES.json
+REPAIR_DECISION.md
+RESEARCH_BRIEF.md
+RESEARCH_GUIDE.md
+TRANSPORT_PLAN.md
+WINDOW_PLAN.md
+__pycache__
+after_audit_tool_error_status.json
+analyze_electrode.py
+audit_axial_events.py
+audit_batch_receipt.json
+audit_cycle_closed.json
+audit_finite_gap_gate.py
+audit_initial_energy.py
+audit_initial_energy_v2.py
+audit_loaded_ledger.py
+audit_particle_sampling.py
+audit_start_status.json
+audit_transport.py
+audit_transport_batch.py
+audit_transport_cases.py
+axial_boris_checked.json
+axial_boris_control.py
+axial_cold_start.py
+axial_completion_check.json
+axial_current_receipt.json
+axial_current_receipt_v2.json
+axial_direction.json
+axial_launch_note.json
+axial_launch_receipt.json
+axial_selected.json
+axial_summary.json
+boris_checked.json
+boundary_direction.json
+boundary_hooks.py
+boundary_inputs
+boundary_plan_note.json
+boundary_registration.json
+boundary_run_status.json
+bridge_actual_status.json
+bridge_current_tree.json
+bridge_decompose_request.json
+bridge_decomposition.json
+bridge_replan_ack.json
+build_boundary.py
+build_diagnostic.py
+build_transport.py
+closeout_electrode.py
+cold_axial_result.json
+cold_axial_table.json
+compare_4ps.py
+compare_boundary.py
+compare_dt.py
+compare_spatial.py
+continuation_plan_note.json
+continuation_status.json

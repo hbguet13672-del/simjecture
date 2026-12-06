@@ -1,0 +1,103 @@
+{
+  "id": "exp_089311f8237a6f601f390a9a",
+  "created_at": 1796457858.461131,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_transport.py",
+  "inputs": {
+    "xpinch_transport.py": "fe33e86d3e9c3055467d1cbf9b2274c353ba3e766b6f55412285238fe5a07827",
+    "transport_source.py": "817b6c628f0512feed8b5e06e730ced7441803ecbbb1d61b4ba806be2eb047fd",
+    "transport_hooks.py": "0d8ac962cb9d77728fd9f50ca3520e52a196d6057d883bbce73fba75958d188a"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--transport",
+    "axial",
+    "--dt-fs",
+    "2",
+    "--steps",
+    "6000",
+    "--refine",
+    "1"
+  ],
+  "implementation": "e522178be31ae3c00947ab81f2ad019e85e251a3644c2d916028a901452056e4",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_3aea2456b564c149df5c7ccb",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "measured_wall_seconds": 324.71622983703855,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "3a8c98f57ff8d1f03a119d16f31c90288e13c10110ef6002e576d465afcefae1",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+        "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+        "plan_ref": "xpinch_field_ledger",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 0.17004724201979116,
+        "stepping_seconds": 319.4353995989659,
+        "evolve_seconds": 319.6054468409857
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "transport_summary.json": {
+      "sha256": "efa25c9f26d69ace03e86a974e0e996438dd81de3f463d2163209c2d00d7a120",
+      "reported_values": {
+        "transport": "axial",
+        "refine": 1,
+        "actual_end_ps": 12.0,
+        "source_energy_j": 0.06481077254750034,
+        "final_charge_nc": -14.37882789544806,
+        "hydrogen_gain_j": 0.7465291098192552,
+        "closure_j": -0.7283420241508658,
+        "resolvable": false,
+        "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+        "initial_hydrogen_j": 0.0001066176874072436,
+        "final_hydrogen_j": 0.7466215417381905,
+        "absorbed_hydrogen_j": 1.41857684719761e-05
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "transport_source_record.json": {
+      "sha256": "2c1eb3c78a499c97185e6b6bb2b86f6dbbda51c30ded4c77eca0ced7bd8a28e7",
+      "reported_values": {
+        "mode": "axial",
+        "source_radius_um": 105.0,
+        "selected_macro_n": 160,
+        "selected_electron_number": 4045170249780.3604,
+        "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+        "pre_electron_charge_c": -2.831267163821057e-05,
+        "external_charge_c": 0.0,
+        "electron_energy_before_j": 0.04677476879056374,
+        "electron_energy_after_j": 0.11158554133806407,
+        "external_energy_j": 0.06481077254750034,
+        "target_energy_j": 0.06481077254750037,
+        "domain_axial_current_before_a": 259655.48861259752
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "7b37477d34afa33589b84ae61dbce1b18bbe8a5a2ed9a1228173d72f2bcec93a"
+}

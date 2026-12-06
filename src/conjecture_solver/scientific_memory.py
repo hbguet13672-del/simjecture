@@ -19,7 +19,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from .scientific_contracts import Identifier, References, TasteModel, Text
+from .scientific_contracts import Identifier, References, TasteModel, Text, current_conditions
 from .scientific_state import Journal, SourceView, transact
 
 # Evaluation
@@ -821,6 +821,113 @@ class Completion(TasteModel):
     failure_kind: Literal["scientific", "implementation"] = "scientific"
 
 
+class MemoryUse(TasteModel):
+    decision: Identifier
+    memories: list[Identifier] = Field(min_length=1, max_length=8)
+    reason: Text
+
+
+def record_memory_use(store, payload, service):
+    """Freeze actual adoption before its experiment; the Worker supplies no reward."""
+    use = MemoryUse.model_validate(payload).model_dump(mode="json")
+    if len(set(use["memories"])) != len(use["memories"]):
+        raise ValueError("Cite distinct adopted memories")
+    previous = store.get("memory_uses", {}).get(use["decision"])
+    if previous:
+        if any(previous[k] != use[k] for k in use):
+            raise ValueError("Adopted memory and rationale are frozen for this decision")
+        return copy.deepcopy(previous)
+    workflow = Journal(service, getattr(service, "lane", "active")).snapshot("workflow")[1]
+    decision = workflow.get("decisions", {}).get(use["decision"])
+    if decision is None:
+        raise ValueError("First select an actual native research direction")
+    if any(r.get("plan") == decision["plan"] for r in service._all("experiments")):
+        raise ValueError("Memory use must be declared before the decision's first experiment")
+    refresh_verdicts(store, service)
+    conditions = current_conditions(service)
+    records, insights = _pool(store, "experiences"), _pool(store, "insights")
+    identities = {}
+    for mid in use["memories"]:
+        row = records.get(mid)
+        if row:
+            if row["outcome"] != "success" or not _eligible(row, conditions):
+                raise ValueError("Adopt only applicable independently supported learning memories")
+        else:
+            insight = insights.get(mid)
+            if not insight or insight["importance"] <= 0 or not all(
+                source in records and records[source]["outcome"] in {"success", "failure"}
+                and records[source].get("partition", "learning") == "learning"
+                for source in insight["sources"]
+            ):
+                raise ValueError("Adopt only retained insights with reviewed learning sources")
+        identities[mid] = memory_digest(store, mid)
+    entry = dict(use, identities=identities, plan=decision["plan"], conditions=conditions)
+    store.setdefault("memory_uses", {})[use["decision"]] = entry
+    return copy.deepcopy(entry)
+
+
+def refresh_usage_feedback(store, service):
+    """Observational usefulness feedback, separate from paired causal evaluations.
+
+    Each content/evidence combination votes once, only after existing independent
+    review. Recompute to withdraw credit when evidence or memory content changes.
+    """
+    uses = store.get("memory_uses", {})
+    if not uses:
+        store["usage_feedback"] = {}
+        return {}
+    workflow = Journal(service, getattr(service, "lane", "active")).snapshot("workflow")[1]
+    updates, seen = {}, set()
+    records = _pool(store, "experiences")
+    for did, use in sorted(uses.items()):
+        row = records.get(did)
+        if not row or row.get("partition", "learning") != "learning" or row.get("evidence_error"):
+            continue
+        source = row.get("source") or {}
+        if (
+            row.get("outcome") not in {"success", "failure"}
+            or source.get("kind") == "host_execution_failure"
+        ):
+            continue
+        if not (source.get("review") or source.get("kind") == "reviewed_scoped_contribution"):
+            continue
+        decision = workflow.get("decisions", {}).get(did)
+        if not decision or decision["plan"] != use["plan"] or not row["evidence_refs"]:
+            continue
+        receipts = [service._taste_reference("experiments", eid) for eid in row["evidence_refs"]]
+        if any(r.get("plan") != use["plan"] for r in receipts):
+            continue
+        evidence = sorted(digest(r) for r in receipts)
+        for mid, identity in use["identities"].items():
+            try:
+                if memory_digest(store, mid) != identity:
+                    continue
+            except ValueError:
+                continue
+            source_memory = records.get(mid)
+            if source_memory and (source_memory["outcome"] != "success"
+                                  or source_memory.get("evidence_error")):
+                continue
+            if not source_memory:
+                insight = _pool(store, "insights").get(mid, {})
+                if insight.get("importance", 0) <= 0 or not all(
+                    ref in records and records[ref]["outcome"] in {"success", "failure"}
+                    and not records[ref].get("evidence_error") for ref in insight.get("sources", [])
+                ):
+                    continue
+            block = digest([identity, evidence])
+            if block in seen:
+                continue
+            seen.add(block)
+            updates.setdefault(mid, {})[block] = dict(
+                decision=did, content_sha256=identity, evidence_refs=row["evidence_refs"],
+                authority=source, priority_change=0.05 if row["outcome"] == "success" else -0.05,
+                basis="reviewed_observed_usefulness; no counterfactual or causal benefit estimate",
+            )
+    store["usage_feedback"] = updates
+    return updates
+
+
 def precommit(store, decision, service):
     if service is None:
         raise ValueError("Prospective registration requires the live study journal")
@@ -1081,7 +1188,10 @@ def _priority(store, key):
         if v.get("policy_version") == 2
         or v.get("knowledge_gain", {}).get("interval95") != [0.0, 0.0]
     ]
-    return statistics.mean(v["priority_change"] for v in transferable) if transferable else 0.0
+    paired = statistics.mean(v["priority_change"] for v in transferable) if transferable else 0.0
+    observed = list(store.get("usage_feedback", {}).get(key, {}).values())
+    local = statistics.mean(v["priority_change"] for v in observed) if observed else 0.0
+    return max(-0.25, min(0.25, paired + local))
 
 
 def recall(store, query, k=3, embed=None, *, use_feedback=True):
@@ -1360,7 +1470,16 @@ _OPERATIONS = {
         )
     },
     "value_feedback": {
-        "apply": dict(required=["report_id"], example={"report_id": "<owner-registered SHA256>"})
+        "apply": dict(required=["report_id"], example={"report_id": "<owner-registered SHA256>"}),
+        "use": dict(
+            required=["decision", "memories", "reason"],
+            example=dict(
+                decision="decision_example",
+                memories=["reviewed_memory"],
+                reason="Apply its matched control",
+            ),
+        ),
+        "status": dict(required=[], example={}),
     },
     "evaluation": {
         "reports": dict(required=[], example={}),
@@ -1386,6 +1505,8 @@ def memory_schema(module):
             "scientific_memory.evaluate(plan, execute, review); "
             "scientific_memory.register_evaluation(store, report)"
         )
+    if module == "value_feedback":
+        result["contracts"] = dict(use=MemoryUse.model_json_schema())
     return result
 
 
@@ -1408,6 +1529,8 @@ def memory_command(module, action, payload, store, *, service=None):
         refresh_verdicts(store, service)
         modes = service.frozen_taste_config().extensions if service is not None else {}
         credit_enabled = modes.get("value_feedback", "off") == getattr(service, "lane", "active")
+        if credit_enabled:
+            refresh_usage_feedback(store, service)
         return recall(store, payload["query"], payload.get("k", 3), use_feedback=credit_enabled)
     if action == "identity":
         return {"memory_id": payload["id"], "content_sha256": memory_digest(store, payload["id"])}
@@ -1422,6 +1545,13 @@ def memory_command(module, action, payload, store, *, service=None):
         return {"eligible_for_retest": reactivate(store, payload["previous"], payload["current"])}
     if action == "apply":
         return apply_feedback(store, payload["report_id"])
+    if action == "use":
+        return record_memory_use(store, payload, service)
+    if module == "value_feedback" and action == "status":
+        return dict(adoptions=len(store.get("memory_uses", {})),
+                    reviewed_uses=store.get("usage_feedback", {}),
+                    paired_reports=len(store.get("applied_reports", {})),
+                    authority="Observed usefulness and paired research effects are separate")
     reports = store.get("owner_evaluations", {})
     if action == "reports":
         return {
@@ -1559,9 +1689,14 @@ def memory_checkpoint(service, lane="active"):
         store["observed_conditions"] = current
         applied = []
         if "value_feedback" in modules:
+            refresh_usage_feedback(store, source)
             for rid in store.get("owner_evaluations", {}):
                 if rid not in store.get("applied_reports", {}):
-                    applied.append(apply_feedback(store, rid))
+                    try:
+                        applied.append(apply_feedback(store, rid))
+                        store.setdefault("feedback_errors", {}).pop(rid, None)
+                    except ValueError as error:
+                        store.setdefault("feedback_errors", {})[rid] = str(error)
         return dict(reactivated=newly_eligible, feedback=applied)
 
     return transact(service, lane, "memory", "memory.host_checkpoint", {}, update)["data"]

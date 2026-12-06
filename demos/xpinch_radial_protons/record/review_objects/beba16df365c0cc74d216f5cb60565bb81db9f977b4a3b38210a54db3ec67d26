@@ -1,0 +1,148 @@
+Exit code: 0
+{
+  "checks": {
+    "completed": true,
+    "scientific_evidence_eligible": false,
+    "finite_reduced": true
+  },
+  "advice_ref": "8b761606496a490f90c11cd559bdbfa0",
+  "plan_ref": "note_2b16b9f62835e3e59abbf73c",
+  "backend": {
+    "omp_num_threads": "4",
+    "geometry": "3D Cartesian",
+    "scheme": "explicit Yee"
+  },
+  "initialization_seconds": 0.1516188620007597,
+  "stepping_seconds": 1.7773605349939317,
+  "evolve_seconds": 1.9289793969946913,
+  "actual_steps": 100,
+  "actual_end_ns": 0.0002,
+  "realized_dt_s": 2.0000000000000167e-15,
+  "steps_per_second": 56.26320492164041,
+  "assumptions": {
+    "Te_eV": 100.0,
+    "Ti_eV": 10.0,
+    "ne_m3": 1e+24,
+    "a_m": 0.00015,
+    "current_A": 260000.0,
+    "drift_m_s": -22957815.609233007,
+    "boundary_model": "absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection",
+    "initial_state": "neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted"
+  },
+  "scales": {
+    "dx_m": 3.125e-05,
+    "cfl": 0.03323236921484536,
+    "omega_pe_dt": 0.1128292045468191,
+    "debye_m": 7.433941994700463e-08,
+    "debye_over_dx": 0.002378861438304148,
+    "skin_m": 5.314093265198896e-06,
+    "skin_over_dx": 0.1700509844863647,
+    "B_at_a_T": 219.1351271798585,
+    "omega_ce_dt_at_a": 0.07708384924447849,
+    "thermal_electron_gyroradius_at_a_m": 1.5388358622104308e-07
+  },
+  "raw_files": {
+    "raw/reduced/field_energy.txt": 8843,
+    "raw/reduced/particle_energy.txt": 19537,
+    "raw/fields/fields/openpmd_000100.h5": 7260438,
+    "raw/fields/fields/paraview.pmd": 16,
+    "raw/fields/fields/openpmd_000000.h5": 7260438,
+    "raw/particles/particles/openpmd_000100.h5": 18947567,
+    "raw/particles/particles/paraview.pmd": 16,
+    "raw/particles/particles/openpmd_000000.h5": 18947567
+  },
+  "output_archive_bytes": 23974969,
+  "wall_seconds": 5.947525360970758
+}
+
+FILES ['pilot_result.json', 'xpinch_3d_pilot.py', 'pilot_raw.tar.gz', 'used_inputs', 'requested_inputs', 'raw/reduced/field_energy.txt', 'raw/reduced/particle_energy.txt', 'raw/fields/fields/openpmd_000100.h5', 'raw/fields/fields/paraview.pmd', 'raw/fields/fields/openpmd_000000.h5', 'raw/particles/particles/openpmd_000100.h5', 'raw/particles/particles/paraview.pmd', 'raw/particles/particles/openpmd_000000.h5']
+
+The original hypothesis is immutable:
+以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。
+The commissioned setup is a starting example, not a fixed numerical prescription.
+Mesh, adaptive timestep, rank count, output cadence and restart strategy may be optimized.
+Declare physical-model variants and their scope; do not silently change the scientific claim.
+Default research strategy: obtain an affordable complete trajectory through the relevant
+window before polishing startup diagnostics. Repair blockers to valid completion first.
+Coarse results remain exploratory. Seek counterexamples and refine where conclusions depend
+on accuracy. Use adaptive timestepping where the solver supports it, with appropriate CFL
+and demonstrated radiation/coupling accuracy; do not carry an arbitrary tiny cap forever.
+The small evidence service is available with `from lab import lab` in Python.
+Write source normally here. All recorded numerical experiments use the existing sandbox.
+- lab.run('calculation.py', args=['...'], inputs=['helper.py'], outputs=['result.json'],
+  timeout=600, capability=None, commitment=None, key='case-name') returns an experiment
+  receipt immediately. List every local dependency in inputs. Standard installed Python
+  libraries need not be copied. Paths in args refer to the isolated experiment workspace.
+  It snapshots source/inputs automatically. Identical calls replay; change key to replicate.
+  Current storage allowances: 4294967296 bytes
+  per experiment (also the per-file limit), 42949672960
+  bytes total, shared with active experiments. lab.status() reports current allowances.
+  If storage blocks useful work, record the required allowance and reason in lab.note.
+  A director with operator-delegated authority can increase these for future experiments;
+  existing receipts and the campaign deadline remain unchanged.
+  Installed capability names: ['athena-mhd-bb328f4-r2', 'atomec-1.4.0', 'elmer-0.1', 'fac-1.1.5', 'feos-16.7', 'freecad-1.1.3', 'gmsh-4.15.2', 'iter-pack-1.0', 'm-aneos-1.0', 'material-eos-0.1', 'optab-1.3.1', 'quantum-espresso-7.4', 'singularity-eos-1.12.1', 'warp-lbm-cylinder-1.0', 'warpx-cpu-26.07', 'warpx-cuda-openpmd-26.07'].
+- lab.machines() lists the frozen execution workers, resource budgets and machine-scoped
+  capability aliases. In a configured pool, lab.run accepts machine='worker-id' and
+  resources={'cpus':2,'memory_mb':2048,'gpus':1}. Omit machine for automatic placement;
+  explicit requests and instrument aliases remain bound to their worker. Several
+  asynchronous experiments can run in parallel when capacity permits. Jobs survive
+  SSH interruptions; inspect transport_status before deciding a run failed.
+  This study's artifact policy is 'remote'. With 'remote',
+  completion imports the terminal receipt and artifact index without downloading files.
+  Keep bulk data on its worker; lab.fetch_remote(experiment='exp_ID',path='result.json')
+  explicitly caches a hash-verified file. Fetch compact results before progress/compare
+  or independent review. A cache failure does not change completed computation.
+  'eager' retains automatic collection of declared outputs and small text diagnostics.
+  Retained worker data count toward the logical study allowance after completion;
+  caching the same data is not charged twice, but downstream copies are charged.
+  For follow-up work, pass remote_inputs={'fields.h5':{'experiment':'exp_ID',
+  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+  The host freezes the recorded identity and selects the same worker. It verifies an
+  independent local copy there, without a download/reupload. No implicit cross-worker
+  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+  Remote references participate in method and commitment bindings: changing the dataset
+  needs a matching method review. Fetch relevant code/configuration dependencies for
+  source inspection. A hash alone never establishes content or scientific validity.
+  lab.read_instrument(capability='alias',root='runtime',path='.') lists registered
+  read-only instrument files. Use a readable_roots entry from lab.machines() for
+  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+- When using installed scientific instruments, commission with stage='exploration'.
+  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+  capability='instrument-name', model='equations and limits', geometry='axes/boundaries',
+  observable='definition and falsifier', validation='actual evolution/convergence tests',
+  rationale='why this instrument; distinguish observed blockers from anticipated trouble',
+  validation_experiments=['exp_ID'], blocker_experiments=[],
+  limitations=['scientific limitation text']). End the turn for independent review.
+  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+  the legacy blockers argument also expects experiment IDs. Put descriptions in limitations.
+  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+  diagnostic before attempting the full research campaign. Its approval does NOT permit evidence.
+  scope="production" (default) qualifies the hypothesis measurement for evidence collection;
+  it does not establish the hypothesis. Build on working anchors and change one component at a time.
+  Exact operator requirements cannot be waived. lab.run defaults to stage='evidence',
+  which requires method approval for instrument-backed evidence or an explicit operator
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+  To expose physical coverage and measured cost, register a successful JSON output:
+  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+    quantity='3D physical time reached', unit='ns', target=20.5, baseline=0,
+    estimate_rate=True, series='same-model-grid-seeded',
+    limitations=['Core has only three cells across; startup throughput may change']).
+  The target, units, baseline and series are your declarations, not acceptance criteria.
+
+Full console and rotated archives: tool_logs/38e2061e6d72456387ab02eb24d0f5e2/

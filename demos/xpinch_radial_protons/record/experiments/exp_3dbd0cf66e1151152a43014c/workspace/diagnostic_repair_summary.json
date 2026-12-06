@@ -1,0 +1,73 @@
+{
+  "boundary_model": "axially periodic; transversely absorbing",
+  "advice_refs": [
+    "e8ec38379bcc4373a4429b4ac89670fb",
+    "0bf8df05de1b49d2b86a349c2618165f"
+  ],
+  "initial_total_j": 21.274263177344253,
+  "initial_particle_j": 0.04693373987968696,
+  "final_total_j": 8.95918499108012,
+  "absorbed_energy_j": 0.12504823013734498,
+  "absorbed_count": 55983,
+  "absorbed_by_species_face_j": [
+    [
+      0.03134360478630163,
+      0.031235808911809538,
+      0.0,
+      0.031257453288001454,
+      0.031211363151232362,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "absorbed_counts_by_species_face": [
+    [
+      14025,
+      13955,
+      0,
+      14026,
+      13977,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "poynting_out_j": 11.64576423578645,
+  "energy_closure_error_j": -0.5442657203403378,
+  "energy_relative_residual": -0.025583293569478187,
+  "tracked_particles": 256,
+  "work_max_abs_error_mev": 6.19534036635329e-05,
+  "work_relative_l1_error": 0.00024554728481408924,
+  "diagnostic_seconds": 48.72713902912801,
+  "work_definition": "trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK",
+  "poynting_header": "#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)"
+}

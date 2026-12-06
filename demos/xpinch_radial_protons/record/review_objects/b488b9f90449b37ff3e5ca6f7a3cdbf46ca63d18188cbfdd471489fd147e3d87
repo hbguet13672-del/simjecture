@@ -1,0 +1,21 @@
+{
+  "id": "note_4882f6e179a30cba3bb8b9b4",
+  "created_at": 1796462615.9134965,
+  "authority": "worker_note",
+  "statement": "\u53ea\u8bfb\u53d6exp_35f0f72c478f6347343b4c04\u7684\u51bb\u7ed3NPZ\u548c\u539f\u8868\uff1b\u5168\u90e8\u4fdd\u5b58\u8f68\u8ff9\u5206\u6790\u3002\u9009\u62e9\u539f\u8868K>=1MeV\u3001radial_boundary\u4e1460\u2013120deg\u8005\uff1b\u7f3a\u8f68\u8ff9\u7684\u884c\u663e\u5f0f\u62a5\u544a\u3002\u7528\u76f8\u90bb\u65f6\u95f4\u70b9\u5939\u4f4f\u9996\u6b21\u9608\u503c\uff0c\u4e0d\u91cd\u65b0\u79ef\u5206\u3002\u6bd4\u8f83\u53cd\u5411\u89c1\u8bc1\u548c\u540c\u5411\u635f\u5931\u5bf9\u7167\uff0c\u5e76\u62a5\u544a12ps\u80fd\u91cf\u4e0e\u89d2\u5ea6\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction retained_orbit_timing",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "overlap": "\u0394t<=0\u4e14\u7aef\u70b9\u63a7\u5236\u5408\u683c\u3002",
+    "separated": "\u0394t>10ps\u4e14\u62ec\u533a\u95f4<1ps\uff0c\u7aef\u70b9\u63a7\u5236\u5408\u683c\u3002",
+    "unknown": "\u672a\u8fbe\u9608\u503c\u3001\u65f6\u5e8f\u6216\u8eab\u4efd\u4e0d\u8db3\u3002"
+  },
+  "estimated_seconds": 1800.0,
+  "evidence_bindings": {}
+}

@@ -1,0 +1,4 @@
+LOG 
+workspace files ['recovered_xlsx_cells.json', 'audit_recovered_data.py']
+data_audit_receipt.json {'id': 'exp_4890ee4e3de87d759af9fff7', 'status': 'queued', 'inventory_count': None, 'verified_bytes': None, 'hash_failures': None, 'elapsed_s': None}
+lab query methods ['analyze', 'assess_report', 'brief', 'cancel', 'commit', 'compare', 'director_ack', 'director_status', 'explore', 'fetch_remote', 'global_review_ack', 'global_review_status', 'help_status', 'import_helper_artifact', 'machines', 'method', 'note', 'notes', 'progress', 'read_instrument', 'register_capability', 'report_assessment_status', 'reproduce_anchor', 'request_help', 'request_time', 'review', 'review_status', 'run', 'search_literature', 'status', 'taste', 'wait', 'waiting_status']

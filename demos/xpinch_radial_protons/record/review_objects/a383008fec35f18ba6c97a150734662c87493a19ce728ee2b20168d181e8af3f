@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_ca364b0009c44517a7e2877291043684", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "sed -n '1,145p' axial_cold_start.py", "timeout_seconds": 20}

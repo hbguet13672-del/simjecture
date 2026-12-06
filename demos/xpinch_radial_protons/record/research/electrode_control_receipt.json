@@ -1,0 +1,75 @@
+{
+  "id": "exp_01bb0dc382f479be95871b57",
+  "status": "queued",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796460162.4617543,
+  "timeout": 14775.079945087433,
+  "requested_timeout": 180,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "electrode_bem.py",
+    "args": [
+      "control"
+    ],
+    "inputs": {
+      "electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09",
+      "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "electrode_control.json"
+  ],
+  "commitment": null,
+  "key": "electrode-image-independent-control",
+  "measurements": {
+    "control_relative": [
+      "electrode_control.json",
+      "control_relative"
+    ],
+    "control_mesh_relative": [
+      "electrode_control.json",
+      "mesh_relative"
+    ]
+  },
+  "storage_forecast": {
+    "raw_bytes": 200000,
+    "temporary_bytes": 30000000,
+    "archive_bytes": 400000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": "exp_f746809d1673b2a05684a66d",
+  "purpose": "validation",
+  "plan": "note_d0aa6291d3b2b8dda1cd4f70",
+  "research_direction": "finite_electrode_source_budget",
+  "pid": 637967,
+  "worker_identity": {
+    "pid": 637967,
+    "starttime": "36063545",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_01bb0dc382f479be95871b57"
+    ],
+    "launched_at": "2026-12-05T08:42:42.465363+00:00",
+    "run_directory": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "note_0fc0b8d8cd47d1325925d9f7",
+  "created_at": 1796480934.5139759,
+  "authority": "worker_note",
+  "statement": "scientific_record(settle,{})\u5b9e\u9645\u88ab\u62d2\u7edd\uff1aGoal completion requires current receipt-backed observations\u3002\u672a\u636e\u6b64\u7533\u62a5\u76ee\u6807\u5b8c\u6210\u6216\u5faa\u73af\u91cd\u8bd5\uff1b\u6539\u7528\u5df2\u767b\u8bb0reflect\uff0c\u5c06exp_14db772b885bb52da18d2316\u3001exp_d7c71b5f41d373c7d6c308eb\u3001exp_990cdf121174b3599543b59e\u7684\u6709\u754c\u89c2\u5bdf\u4e0eblocked\u51fa\u53e3\u76f4\u63a5\u5173\u8054\uff0c\u539f\u79d1\u5b66\u672a\u51b3\u53ca\u72ec\u7acb\u6743\u9650\u4fdd\u7559\u3002\u62a5\u544a\u53ea\u8bfb\u6838\u5bf9\u66fe\u8bef\u7528research/experiments\u8def\u5f84\uff0c\u5b9e\u9645\u56de\u6267\u5728../experiments\uff0c\u5f15\u7528\u5df2\u66f4\u6b63\u3002",
+  "kind": "observation",
+  "experiments": [
+    "exp_14db772b885bb52da18d2316",
+    "exp_d7c71b5f41d373c7d6c308eb",
+    "exp_990cdf121174b3599543b59e"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_14db772b885bb52da18d2316": "29d0c4b3a646540e026e0f04e7054f0bd4e8d71e532880f6ae256c7c881b3303",
+    "exp_d7c71b5f41d373c7d6c308eb": "bc3d42afc76cae4553008a587660c6ee34851ae7ca7df41db43c146dab24e9c4",
+    "exp_990cdf121174b3599543b59e": "16e44a692b8123d7776f905010673c38be06663080a7aa3f4f67b1ac98d568ea"
+  }
+}

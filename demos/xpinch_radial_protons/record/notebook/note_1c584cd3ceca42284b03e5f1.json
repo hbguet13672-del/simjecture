@@ -1,0 +1,28 @@
+{
+  "id": "note_1c584cd3ceca42284b03e5f1",
+  "created_at": 1796457451.1968164,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_3ef75f42c31fe3f4f04eb306"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "work_l1_relative": [
+      "transport_summary.json",
+      "work_weighted_l1_relative"
+    ],
+    "actual_end_ps": [
+      "transport_summary.json",
+      "actual_end_ps"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_3ef75f42c31fe3f4f04eb306": "e59cac2f9294d260cd5eee043994785b2e51b0d7326c7dd960e37c5952d03f43"
+  }
+}

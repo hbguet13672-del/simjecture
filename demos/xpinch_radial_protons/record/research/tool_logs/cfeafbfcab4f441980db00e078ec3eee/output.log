@@ -1,0 +1,71 @@
+finalization {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 17375.090982675552}
+exp_3aea2456b564c149df5c7ccb running {'wall_seconds': None, 'returncode': None, 'timed_out': None} /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3aea2456b564c149df5c7ccb/workspace
+exp_3ef75f42c31fe3f4f04eb306 succeeded {'wall_seconds': 344.60212858900195, 'returncode': 0, 'timed_out': False} /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3ef75f42c31fe3f4f04eb306/workspace
+transport_summary.json {
+  "transport": "none",
+  "refine": 1,
+  "actual_end_ps": 12.0,
+  "source_energy_j": 0.0,
+  "final_charge_nc": -16.757926552694443,
+  "hydrogen_gain_j": 0.7476009826723283,
+  "closure_j": -0.7017028464372785,
+  "resolvable": false,
+  "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+  "initial_hydrogen_j": 0.0001066176874072436,
+  "final_hydrogen_j": 0.7476934020274144,
+  "absorbed_hydrogen_j": 1.4198332321194565e-05,
+  "work_weighted_l1_relative": 0.043184076938929034,
+  "sample_work_j": {
+    "wr_j": 0.7359283430116424,
+    "wphi_j": 0.004896564406152521,
+    "wz_j": 0.002089185967148391
+  },
+  "initial_total_including_source_j": 21.274263177344253,
+  "initial_total_before_source_j": 21.274263177344253,
+  "final_native_field_quadrature_note": "native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic",
+  "source_record": {
+    "mode": "none",
+    "source_radius_um": 105.0,
+    "center_m": [
+      0.0,
+      0.0,
+      0.00125
+    ],
+    "selected_macro_n": 160,
+    "selected_electron_number": 4045170249780.3604,
+    "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+    "pre_electron_charge_c": -2.831267163821057e-05,
+    "external_charge_c": 0.0,
+    "electron_energy_before_j": 0.04677476879056374,
+    "electron_energy_after_j": 0.04677476879056374,
+    "external_energy_j": 0.0,
+    "target_energy_j": 0.0,
+    "external_momentum_kg_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "domain_axial_current_before_a": 259655.48861259752,
+    "domain_axial_current_after_a": 259655.48861259752,
+    "impulse_time_s": 0.0,
+    "source_current_note": "impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation",
+    "physical_variant": true
+  },
+  "source_history_rows": 61,
+  "limitations": [
+    "conditional periodic column, no experimental electrode/return-current mapping",
+    "electron Debye/skin scales unresolved",
+    "source impulse is an externally supplied physical variant",
+    "Maxwell source finite differences and time mismatch separately reported",
+    "no experimental MeV qualification"
+  ]
+}
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_3ef75f42c31fe3f4f04eb306/workspace/boundary_audit.json'

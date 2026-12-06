@@ -1,0 +1,396 @@
+{
+  "global_plan": "global_5f6047e44c57ca94f10e13b5",
+  "plan": "note_42009b49b549436486167523",
+  "advice_ref": "3e3518e3e7db4f8c85fdfbdc61cc7852 revise",
+  "source_sha256": {
+    "analyze_fixed_voltage.py": "a8e4335a5a83f795fa8f72f6e960696a3095d08d4c555c523f010668bf07f0aa",
+    "fixed_voltage_findings.json": "56a7f9d50a3a4a87b090541a4b905529343f3e42f4dcea0d0957cff7f67f6363",
+    "voltage_inputs/voltage_controls.json": "c0fcc0bbb22de548e632ffd2728122e6bd5684810472820503bbef8c797ce3a1",
+    "voltage_inputs/voltage_traces.npz": "7304ea396bf55cc96e70e2bd058c50fc3ba5f69189175ebaea0486f31b04877b",
+    "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+    "constraint_control.json": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+    "shared_formula_control.json": "c004b0da77ad1dddd9f0209abb6f84981e8942e1d090400e3d55ba7c77ed5f6f",
+    "finite_gap_gate.json": "96099282547ea6d20fcacac0eda0dde6e7459edf1b26cd5de8b94f65c5f94beb",
+    "RESULTS.md": "17ff5c8d6efe2bd597cfbf15321ac4d41cb2ec12604e073620d5013301141978"
+  },
+  "corrections": [
+    {
+      "original": "K_i=p_i v_i/(gamma+1)",
+      "source": "analyze_fixed_voltage.py and fixed_voltage_findings.json; exp_68a393d4294903ed87111701",
+      "corrected": "K_i=mc^2 u_i^2/(gamma+1)=gamma p_i v_i/(gamma+1), since p_i=mc u_i and v_i=c u_i/gamma",
+      "effect": "仅注释有误；所存数值与正确实现相符，无需更正。可加分量是坐标分配约定，不是分量电功。"
+    },
+    {
+      "original": "全部同B零Ez控制在1ns未首逃逸",
+      "source": "voltage_inputs/voltage_controls.json zero_e_checks; exp_66c29cf430cff670f88fbd70",
+      "corrected": "case1/5在1ns超时；case229在0.186396642231ns(DOP853)、0.186396642380ns(Boris)经下轴孔。每例只支持截至实际停止时的约10eV及零电功。",
+      "effect": "撤回全体1ns域内存活叙述；controls_pass=true保留，能量守恒/首事件一致不等于边界存活。"
+    },
+    {
+      "original": "discriminating_constraint=true",
+      "source": "data_audit.json exp_14db772b885bb52da18d2316 -> constraint_control.json exp_d7c71b5f41d373c7d6c308eb -> shared_formula_control.json exp_990cdf121174b3599543b59e",
+      "corrected": "后继明确supersede为false。已查内容未建立有标定局域场映射或实际诊断配准。共享公式读取修复不提供物理时序误差。",
+      "effect": "撤回机制判别信用；211文件完整性核验与已查子集物理解释范围分开，炮号/标定/延迟适用性冲突保留。"
+    },
+    {
+      "original": "将径向中断胜出及轴向不足称原始问题，或把缺乏支持当反驳",
+      "source": "RESULTS.md及global_5f6047e44c57ca94f10e13b5",
+      "corrected": "原始目标是检验竞争解释、自洽复现和独立预测；存储main_proposition仅为待检验候选。",
+      "effect": "四项原始目标仍insufficient；对候选的中性支持/反驳分值不构成物理裁决。"
+    }
+  ],
+  "partition_checks": [
+    {
+      "case_id": 1,
+      "voltage_mv": 3.0,
+      "end_kr_error_mev": 8.881784197001252e-16,
+      "end_kz_error_mev": 2.7755575615628914e-17,
+      "max_partition_sum_error_mev": 1.3322676295501878e-15
+    },
+    {
+      "case_id": 1,
+      "voltage_mv": 3.3,
+      "end_kr_error_mev": 4.440892098500626e-16,
+      "end_kz_error_mev": 2.7755575615628914e-17,
+      "max_partition_sum_error_mev": 8.881784197001252e-16
+    },
+    {
+      "case_id": 5,
+      "voltage_mv": 3.0,
+      "end_kr_error_mev": 1.0842021724855044e-19,
+      "end_kz_error_mev": 8.881784197001252e-16,
+      "max_partition_sum_error_mev": 1.3322676295501878e-15
+    },
+    {
+      "case_id": 5,
+      "voltage_mv": 3.3,
+      "end_kr_error_mev": 4.336808689942018e-19,
+      "end_kz_error_mev": 8.881784197001252e-16,
+      "max_partition_sum_error_mev": 8.881784197001252e-16
+    },
+    {
+      "case_id": 229,
+      "voltage_mv": 3.0,
+      "end_kr_error_mev": 5.551115123125783e-17,
+      "end_kz_error_mev": 4.440892098500626e-16,
+      "max_partition_sum_error_mev": 8.881784197001252e-16
+    },
+    {
+      "case_id": 229,
+      "voltage_mv": 3.3,
+      "end_kr_error_mev": 1.1102230246251565e-16,
+      "end_kz_error_mev": 4.440892098500626e-16,
+      "max_partition_sum_error_mev": 8.881784197001252e-16
+    }
+  ],
+  "max_partition_sum_error_mev": 1.3322676295501878e-15,
+  "max_stored_partition_error_mev": 8.881784197001252e-16,
+  "stored_numbers_require_correction": false,
+  "zero_e_checks": [
+    {
+      "case_id": 1,
+      "parent_voltage_mv": 3.0,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "timeout",
+      "dop_time_ns": 1.0,
+      "dop_energy_mev": 1.0000000000000016e-05,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "timeout",
+      "boris_time_ns": 1.0,
+      "boris_energy_mev": 9.999999999973919e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 2.6081838511854416e-17
+    },
+    {
+      "case_id": 1,
+      "parent_voltage_mv": 3.3,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "timeout",
+      "dop_time_ns": 1.0,
+      "dop_energy_mev": 1.0000000000000016e-05,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "timeout",
+      "boris_time_ns": 1.0,
+      "boris_energy_mev": 9.999999999973919e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 2.6081838511854416e-17
+    },
+    {
+      "case_id": 5,
+      "parent_voltage_mv": 3.0,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "timeout",
+      "dop_time_ns": 1.0,
+      "dop_energy_mev": 9.999999999999894e-06,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "timeout",
+      "boris_time_ns": 1.0,
+      "boris_energy_mev": 9.99999999999908e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 9.215718466126788e-19
+    },
+    {
+      "case_id": 5,
+      "parent_voltage_mv": 3.3,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "timeout",
+      "dop_time_ns": 1.0,
+      "dop_energy_mev": 9.999999999999894e-06,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "timeout",
+      "boris_time_ns": 1.0,
+      "boris_energy_mev": 9.99999999999908e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 9.215718466126788e-19
+    },
+    {
+      "case_id": 229,
+      "parent_voltage_mv": 3.0,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "lower_aperture",
+      "dop_time_ns": 0.18639664223123278,
+      "dop_energy_mev": 9.999999999999958e-06,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "lower_aperture",
+      "boris_time_ns": 0.18639664237979833,
+      "boris_energy_mev": 9.999999999992278e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 7.72324641306471e-18
+    },
+    {
+      "case_id": 229,
+      "parent_voltage_mv": 3.3,
+      "initial_energy_mev": 1e-05,
+      "dop_event": "lower_aperture",
+      "dop_time_ns": 0.18639664223123278,
+      "dop_energy_mev": 9.999999999999958e-06,
+      "dop_wz_mev": 0.0,
+      "dop_wr_mev": 0.0,
+      "boris_event": "lower_aperture",
+      "boris_time_ns": 0.18639664237979833,
+      "boris_energy_mev": 9.999999999992278e-06,
+      "boris_wz_mev": 0.0,
+      "boris_wr_mev": null,
+      "boris_wr_note": "未独立存储Wr；指定Er=0，不补造测量值",
+      "energy_drift_mev": 7.72324641306471e-18
+    }
+  ],
+  "zero_e_count": 6,
+  "zero_e_lower_aperture_count": 2,
+  "zero_e_timeout_count": 4,
+  "controls_pass_preserved": true,
+  "discriminating_constraint": false,
+  "source_scope": {
+    "observed_version": "30860120.v1",
+    "files": 211,
+    "verified_bytes_prior_receipt": 994579605,
+    "byte_integrity_scope": "all211 in parent; no rehash of unselected large files here",
+    "parsed_scope": "3 XLSX books and9 numeric tables in parent; selected cells of2 XLSX, one XLS sheet,2 scope text files,4 raw/export files,probe header and label records in this control; other images/binaries not fully interpreted"
+  },
+  "physical_gates_pass": 0,
+  "gate_details": [
+    {
+      "name": "finite_conducting_electrodes_reservoir_return",
+      "pass": false,
+      "reason": "Submitted driver explicitly uses periodic axial fields/particles and absorbing transverse boundaries. No conducting cones, holes, reservoir or driven return path is instantiated. This is a statement about these submitted drivers, not all WarpX capabilities.",
+      "locations": [
+        {
+          "file": "xpinch_transport.py",
+          "line": 21,
+          "text": "grid=picmi.Cartesian3DGrid(number_of_cells=[32*args.refine,32*args.refine,80*args.refine],lower_bound=[-0.5e-3,-0.5e-3,0.],upper_bound=[0.5e-3,0.5e-3,2.5e-3],lower_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],upper_boundary_conditions=['absorbing_silver_mueller','absorbing_silver_mueller','periodic'],lower_boundary_conditions_particles=['absorbing','absorbing','periodic'],upper_boundary_conditions_particles=['absorbing','absorbing','periodic'],warpx_max_grid_size=32)"
+        },
+        {
+          "file": "xpinch_diagnostic.py",
+          "line": 49,
+          "text": "r.update({'backend':{'omp_num_threads':os.environ['OMP_NUM_THREADS'],'geometry':'3D Cartesian','scheme':'explicit Yee'},'initialization_seconds':init1-init0,'stepping_seconds':end-init1,'evolve_seconds':end-init0,'actual_steps':steps,'actual_end_ns':physical*1e9,'realized_dt_s':float(fe[-1,1]-fe[-2,1]),'steps_per_second':steps/(end-init1),'assumptions':{'Te_eV':Te,'Ti_eV':Ti,'ne_m3':ne,'a_m':a,'current_A':I,'drift_m_s':vd,'boundary_model':'absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection','initial_state':'neutral Gaussian CH2 column, initialized B, E=0; no equilibrium asserted'},'scales':{'dx_m':dx,'cfl':c*dt*math.sqrt(3)/dx,'omega_pe_dt':wp*dt,'debye_m':ld,'debye_over_dx':ld/dx,'skin_m':skin,'skin_over_dx':skin/dx,'B_at_a_T':bm,'omega_ce_dt_at_a':wce*dt,'thermal_electron_gyroradius_at_a_m':math.sqrt(2*Te*e/me)/wce},'raw_files':{str(p):p.stat().st_size for p in Path('raw').rglob('*') if p.is_file()}})"
+        }
+      ]
+    },
+    {
+      "name": "neutral_localized_CH2_redistribution",
+      "pass": false,
+      "reason": "The implemented intervention changes electron momentum inside a 105 um sphere; it is not neutral CH2 inventory redistribution over a 270 um axial segment.",
+      "locations": [
+        {
+          "file": "transport_source.py",
+          "line": 16,
+          "text": "if args.transport!='none':"
+        },
+        {
+          "file": "transport_source.py",
+          "line": 18,
+          "text": "if args.transport=='radial':"
+        },
+        {
+          "file": "transport_source.py",
+          "line": 28,
+          "text": "source_record={'mode':args.transport,'source_radius_um':105.,'center_m':[0.,0.,1.25e-3],'selected_macro_n':selected_n,'selected_electron_number':selected_weight,'selected_position_weight_sha256':id_hash.hexdigest(),'pre_electron_charge_c':qbefore,'external_charge_c':0.,'electron_energy_before_j':kbefore,'electron_energy_after_j':kafter,'external_energy_j':kafter-kbefore,'target_energy_j':(0. if args.transport=='none' else selected_weight*100e3*e),'external_momentum_kg_m_s':impulse.tolist(),'domain_axial_current_before_a':current_before,'domain_axial_current_after_a':current_after,'impulse_time_s':0.,'source_current_note':'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation','physical_variant':True}"
+        },
+        {
+          "file": "transport_source.py",
+          "line": 22,
+          "text": "u1[mask]=speed_u[:,None]*unit"
+        },
+        {
+          "file": "xpinch_transport.py",
+          "line": 28,
+          "text": "dist=picmi.AnalyticDistribution(density_expression=f'{ne*frac:.17g}*exp(-(x*x+y*y)/({a*a:.17g}))',directed_velocity=[0.,0.,uz],rms_velocity=[math.sqrt(temp*e/mass)]*3)"
+        }
+      ]
+    },
+    {
+      "name": "explicit_intervention_charge_energy_momentum",
+      "pass": true,
+      "reason": "The original electron impulse records zero external charge, kinetic energy and momentum changes, and domain current. This passes only the old impulse bookkeeping presence check, not finite-gap circuit closure.",
+      "locations": [
+        {
+          "file": "transport_source.py",
+          "line": 28,
+          "text": "source_record={'mode':args.transport,'source_radius_um':105.,'center_m':[0.,0.,1.25e-3],'selected_macro_n':selected_n,'selected_electron_number':selected_weight,'selected_position_weight_sha256':id_hash.hexdigest(),'pre_electron_charge_c':qbefore,'external_charge_c':0.,'electron_energy_before_j':kbefore,'electron_energy_after_j':kafter,'external_energy_j':kafter-kbefore,'target_energy_j':(0. if args.transport=='none' else selected_weight*100e3*e),'external_momentum_kg_m_s':impulse.tolist(),'domain_axial_current_before_a':current_before,'domain_axial_current_after_a':current_after,'impulse_time_s':0.,'source_current_note':'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation','physical_variant':True}"
+        }
+      ]
+    },
+    {
+      "name": "actual_charge_surface_flux_and_synchronized_Maxwell_balance",
+      "pass": false,
+      "reason": "Volume current moments divided by a diameter are not charge flux through the sphere. Synchronized surface continuity is not recoverable from retained observations.",
+      "locations": [
+        {
+          "file": "transport_hooks.py",
+          "line": 152,
+          "text": "row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}"
+        }
+      ]
+    },
+    {
+      "name": "attribution_energy_gate",
+      "pass": false,
+      "reason": "Original paired absolute complete residual must be below 20% of absolute hydrogen response; no subtraction of vacuum residual.",
+      "values": {
+        "response_j": -0.0026992757061221617,
+        "paired_residual_j": 1.4981150879663652,
+        "threshold_j": 0.0005398551412244323
+      }
+    },
+    {
+      "name": "relevant_field_accuracy_and_detected_work_history",
+      "pass": false,
+      "reason": "The resolved-field qualification is absent: Debye/grid=0.00238 and skin/grid=0.170 on the coarse mesh; doubled mesh does not establish the energetic tail or component work. Only final cumulative sample work is retained, not trajectories for detected protons.",
+      "locations": [
+        {
+          "file": "xpinch_transport.py",
+          "line": 18,
+          "text": "ne=1e24; a=0.15e-3; I=260e3; dt=dt_requested; dx=1e-3/(32*args.refine); Te=100.; Ti=10."
+        },
+        {
+          "file": "transport_hooks.py",
+          "line": 105,
+          "text": "Path('particle_work.json').write_text(json.dumps(records,indent=2))"
+        },
+        {
+          "file": "transport_hooks.py",
+          "line": 181,
+          "text": "rec=json.loads(Path('particle_work.json').read_text());weights=np.array([x['statistical_weight'] for x in rec]);dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);we=np.array([x['work_error_j'] for x in rec])"
+        }
+      ]
+    },
+    {
+      "name": "complete_cost_supported_for_new_geometry",
+      "pass": false,
+      "reason": "Existing 12 ps costs belong to periodic-column drivers, not a qualified finite-gap circuit. No matching new-geometry pilot or complete-cycle throughput exists. Do not infer universal infeasibility from this absence."
+    }
+  ],
+  "routes": [
+    {
+      "route": "same_shot_timing",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/M3/M4",
+          "value": "3366 / ns / 80; HXR entry",
+          "uncertainty": "not supplied in cell"
+        },
+        {
+          "source": "60402971 sheet 3362 F4/I4",
+          "value": "87.8 ns delay cache and formula",
+          "uncertainty": "not supplied; applicability to 3366/3369 unresolved"
+        },
+        {
+          "source": "60402980 W2/W8; Z2/Z8",
+          "value": "shot3366/3369 NTOF-A PMT delay 21.5 ns",
+          "uncertainty": "not supplied; distinct from H9=22.5 ns in sheet3362"
+        },
+        {
+          "source": "60403298 Anode_Rog_1",
+          "value": "86 ns cable delay; attenuation31.6",
+          "uncertainty": "not supplied; distinct metadata conventions need reconciliation"
+        }
+      ],
+      "needed": [
+        "Verified per-shot common emission/field time origin and delay uncertainty/impulse response",
+        "Measurement-to-local-Ez relation giving relative polarity, path integral and duration",
+        "Relationship between HXR episode / remote dI/dt and the actual accelerating local field"
+      ],
+      "decision_if_present": "Exclude a witness only if its necessary field-duration/path-work condition fails beyond propagated uncertainty in the same geometry. Otherwise retain as conditionally admissible.",
+      "current_decision": "No necessary local-field condition can be tested. Do not compare 0.2ns/16ps sampling to 15-17ps trajectory gaps as a physical exclusion.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation300/execution300/control500/interpretation600/review500/reserve200; not measured physical-test cost"
+    },
+    {
+      "route": "detector_acceptance",
+      "status": "blocked",
+      "available": [
+        {
+          "source": "60402968 List1 B4/T4",
+          "value": "3366, E2-66+RCF,95mm,10umAl,gridA-4,20mm cylinder",
+          "uncertainty": "not supplied"
+        },
+        {
+          "source": "klir2026.txt Fig1/Fig4",
+          "value": "source-grid26mm/grid-detector69mm, bar0.4mm; 10umAl+109umHD-V2 penetration >=3.15MeV",
+          "uncertainty": "no full response/registration covariance"
+        },
+        {
+          "source": "60403619 / 60403766 (prior metadata audit)",
+          "value": "original CR39/RCF images available; scanner metadata alone not object-to-model registration",
+          "uncertainty": "no inferred calibration"
+        }
+      ],
+      "needed": [
+        "Detector pose, active mask and grid/image registration relative to the orbit coordinates with uncertainty",
+        "Exterior field/return-current transport from r=5mm to the actual detector and its uncertainty",
+        "Energy-loss/response and calibrated alignment for the selected film/proton diagnostic; particle weights for any yield inference"
+      ],
+      "decision_if_present": "Reject a witness for this diagnostic only when supported transport/response maps it outside the observed acceptance beyond uncertainty; compatible trajectories remain conditional on field generation.",
+      "current_decision": "No uniquely supported map from proxy first-exit energy/angle to observed film; no acceptance fractions or yields computed.",
+      "complete_cycle_seconds_if_inputs_available": 2400,
+      "cost_basis": "planning upper bound including preparation400/execution300/control500/interpretation500/review500/reserve200; not measured physical-test cost"
+    }
+  ],
+  "qualified_selfgenerated_detector_bridge": false,
+  "original_goal_status": {
+    "reproduce": "insufficient",
+    "discriminate": "insufficient",
+    "rivals": "insufficient",
+    "predict": "insufficient"
+  },
+  "scientific_holds_released": false,
+  "new_solver_execution": false,
+  "budget_reset": false,
+  "interpretation": "给定场轴向功近径向逃逸保留为条件存在性；实验可达性、自洽生成及探测桥未建立，不证伪实验机制。"
+}

@@ -1,0 +1,2 @@
+{'id': 'director_695f1fa03bb7518a22d3ff03', 'response': 'plan', 'reason': '有限诊断审查已完成且未解除残差阻断；场源预算比较含控制和审查5100秒可在固定截止前完成。随后按实际响应时间与成本决定紧凑Maxwell干预。', 'plan': 'note_ffd078bc344d0ff20222c985', 'created_at': 1796455649.5493762, 'authority': 'Worker response; not scientific approval'}
+refs [('exp_35f0f72c478f6347343b4c04', 'note_f7a914dd7b55b23a3a75220b'), ('exp_d01b413d3cf6bc0069e4f12d', 'note_f7a914dd7b55b23a3a75220b'), ('exp_ffb1942f18a80230a14c836f', 'note_91e5c2f6a3c46507c3ec1829')]

@@ -1,0 +1,172 @@
+Exit code: 0
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+5:or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+7:for independent review. A simple arithmetic claim needs proportionate evidence.
+13:call lab.review with its experiment ID and your argument, then end the turn.
+14:The host handles reviewer transport and verdict schemas; do not implement them yourself.
+15:Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+17:and chronological relationships. Bounded checkpoint summaries are unreviewed memory.
+43:- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+77:Instrument-readiness approval covers only its reviewed scope, not the entire solver. A
+111:  This study's artifact policy is 'remote'. With 'remote',
+112:  completion imports the terminal receipt and artifact index without downloading files.
+113:  Keep bulk data on its worker; lab.fetch_remote(experiment='exp_ID',path='result.json')
+115:  or independent review. A cache failure does not change completed computation.
+123:  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+125:  needs a matching method review. Fetch relevant code/configuration dependencies for
+136:  limitations=['scientific limitation text']). End the turn for independent review.
+156:  run fresh evidence; never relabel old exploratory output or bypass review.
+184:  review_documents=['result.json']. Reviewers see compact documents and raw file hashes,
+185:  not binary contents. Under the remote policy, explicitly fetch those compact documents
+186:  before methods/claim review; analyze large arrays on their worker using remote_inputs.
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+196:  The host collects recorded images and bounded array previews in ../VISUALIZATIONS.md.
+197:  Generic index-coordinate previews do not replace physically labeled scientific plots.
+216:- lab.status() returns compact experiment receipts, reviews, commitments and remaining
+218:  /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/ID/workspace/.
+219:  You can inspect results with native tools but must not modify those recorded artifacts.
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+234:  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+238:  End this turn after submitting a review so the host can process it. Use
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+240:  A requested review is not approval. You cannot approve or finalize your own study.
+244:  This uses a separate independent report reviewer and never approves a claim or promotes
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+258:  lab.wait also accepts experiments=[...], methods=[...], reviews=[...] or for_operator=True.
+273:  context and attached files, and return explicit artifacts and checks. You may
+278:  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+280:  overwriting your files. Imported code/results remain unreviewed; apply the normal
+289:  The host rejects empty intersections before execution; prose still needs review.
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+332:needs a recorded response before a new experiment. Use lab.explore('respond_intervention',
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+354:outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+358:claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+375:Budget the minimal complete comparison, including necessary controls, analysis and review;
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+382:If the original question is too broad, refine its subproblems/rivals autonomously with decompose
+388:then 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
+392:The host displays provisional and independently reviewed scores separately; a score never
+410:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+412:freezes actual sources/results, and queues retrospective method review AFTER completion.
+413:While awaiting that review, measurements are provisional; rejection withdraws eligibility,
+414:approval permits ordinary independent scientific claim review. Do not run a repeat solely
+421:Before proposing experiments call explore('decompose', ...): partition the ORIGINAL
+441:claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+456:With new evidence, revise the MACRO structure using decompose operation split, merge,
+462:At synthesis use the existing deliver action and independent Director, then independent
+463:report review. The Director must supply goal_assessment on the original question. When
+475:Simulation health-review policy (operator instruction): requested experiment timeouts are
+481:A justified continuation may finish beyond this window and receives a later necessity review.
+488:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+{
+  "id": "note_cd5fab2d2db889f1d4508bdd",
+  "created_at": 1796458919.0488098,
+  "authority": "worker_note",
+  "statement": "回应director_8c94b99ad25faf189585e97e，承接9B revise 82eabed7b3814db0a8f4fa4643ab9f98。旧matched_electron_transport维持inconclusive，未作空间控制；配对审计字段现已绑定exp_a4feb1b42ba4813520a733b3，残差1.498115J超过响应20%阈值0.000539855J。先登记只读保存数据的后继初始能审计，保持原残差和失败状态；无已定位缺陷不修补求解器。3000秒完整桥接周期优先核对论文/公开补充数据的电极、相对极性、回流、密度和供能映射，再在有限间隙加载检验、具体缺陷修复与来源比较中选择会改变机制决策且控制可负担者。旧方向重启须具体缺陷修复使误差低于响应20%、独立空间控制可负担并满足有限间隙供能及电子尺度门槛。保留compute_deadline和900秒报告余量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_a4feb1b42ba4813520a733b3",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 3000.0,
+  "evidence_bindings": {
+    "exp_a4feb1b42ba4813520a733b3": "b081317e7691903aff9b32952efecd9d10933cea31c1618fc97962579b62be23",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}{
+  "id": "note_9bcea01f6fa44ab4358afd44",
+  "created_at": 1796458196.5471694,
+  "authority": "worker_note",
+  "statement": "承接9B revise 2e9574c4e976418d8628ca10e4f6b3f3及note_1a5a803f1ed863e733d01af6，执行global_98c21db4969d0382a7770dba：首先600秒内仅后处理已保存的12ps基线/径向记录，逐项核算原生Yee场能、粒子能量、逐面Poynting和吸收、冲量供能、氢增能及独立带权功误差并登记PNG。保持原残差和配对阈值，不把原生求积差当已证实修正。随后在3000秒内作2.5mm有限间隙、电极/回流及供能映射门控原型，测成本并选择一项会改变场形成判断的边界变化；若电子尺度/边界因果或实验映射不合格，停止升级。仅通过门控和成本检验才执行9500秒配对复现和2000秒竞争/未用间隙预测；共不超过15100秒并保护1800秒综合及独立审查、最终900秒报告余量，截止时间不变。旧周期柱细化不自动执行。已运行轴向作业自然完成后核对，不为径向文件名重跑。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_3ef75f42c31fe3f4f04eb306",
+    "exp_3aea2456b564c149df5c7ccb",
+    "exp_089311f8237a6f601f390a9a"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3ef75f42c31fe3f4f04eb306": "e59cac2f9294d260cd5eee043994785b2e51b0d7326c7dd960e37c5952d03f43",
+    "exp_3aea2456b564c149df5c7ccb": "1c914d79091bb47daa771ab8fe94681200320fe2fde0bc01af78766bb73326d5",
+    "exp_089311f8237a6f601f390a9a": "5d32c1ac2aa03a1644bae5245b966b62880e62ad491df951d6ed5dad6ab0998d"
+  }
+}
+Full console and rotated archives: tool_logs/ba5a1d4b8f314c2d87595bbf92e5eb01/

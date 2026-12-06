@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg -n 'progress\\\\(|review\\\\(|update_cycle|reflect|settle|fetch|artifact|readback' RESEARCH_GUIDE.md\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_5c51585b50c1457697afbb53281242f4", "type": "function"}]}

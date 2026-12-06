@@ -1,0 +1,55 @@
+{
+  "id": "exp_d0834a2e69c4b768a907cf53",
+  "created_at": 1796462936.2897925,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "verify_retained_timing.py",
+  "inputs": {
+    "verify_retained_timing.py": "b8293d66f9729b9c70401dd538cfc20aeec2825e0799774aca4497f8cb785305",
+    "timing_inputs/axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "timing_inputs/axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+    "timing_inputs/source_receipt.json": "df4d575c36bc8315add41f26326e53acc60f5238300481048b8ec0606400ff04",
+    "orbit_timing.json": "262891170a54a205c451257eaf30220f580d3a01f96c02799e5cf438ebb71696"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "0efa43c9a6998020f4b027ddd90c646238700579a7a95dc3a5f3873c0fadabb4",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_4882f6e179a30cba3bb8b9b4",
+  "measured_wall_seconds": 0.856347257969901,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "timing_verification.json": {
+      "sha256": "0c777ce8c7c4e5f6600f63426ee85170a2c2cd3061bcc74fa68b619950e72bad",
+      "reported_values": {
+        "source_experiment": "exp_35f0f72c478f6347343b4c04",
+        "parent_analysis": "exp_0deb5e55e360859f26dae706",
+        "source_sha256.axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+        "source_sha256.axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+        "source_sha256.axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+        "source_identity_pass": true,
+        "all_saved_checked": 10,
+        "all_saved_valid": true,
+        "selected_min_delay_lower_ps": 15.41737111156963,
+        "max_endpoint_k_error_mev": 3.979927498676261e-12,
+        "max_independent_work_error_mev": 4.867217739956686e-13,
+        "max_endpoint_angle_error_deg": 7.554759662298238e-08
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "5c169a5eb49d45cfb234809574145f3ab07653a052643ad3b8288f4e4587866d"
+}

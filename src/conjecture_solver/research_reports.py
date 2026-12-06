@@ -16,19 +16,27 @@ class ReportService:
             for kind in ("experiments", "methods", "reviews", "commitments")
         }
         if self.global_plan() or self.global_evidence_holds():
-            records["global_goal_plan"] = [[self.global_plan().get("id"),
-                                            fingerprint(self.global_evidence_holds())]]
+            records["global_goal_plan"] = [
+                [self.global_plan().get("id"), fingerprint(self.global_evidence_holds())]
+            ]
 
-        annotations = [(n["id"], n["measured_fields"]) for n in self._all("notebook")
-                       if n.get("measured_fields")]
+        annotations = [
+            (n["id"], n["measured_fields"])
+            for n in self._all("notebook")
+            if n.get("measured_fields")
+        ]
         if annotations:
             records["inspected_measurements"] = [list(pair) for pair in sorted(annotations)]
         if self.taste_config().extensions.get("progress") == "active":
             from .scientific_state import Journal
 
-            rows = Journal(self, "active").snapshot("cognition")[1].get("knowledge_contributions", {})
+            rows = (
+                Journal(self, "active").snapshot("cognition")[1].get("knowledge_contributions", {})
+            )
             if rows:
-                records["knowledge_contributions"] = [[i, fingerprint(r)] for i, r in sorted(rows.items())]
+                records["knowledge_contributions"] = [
+                    [i, fingerprint(r)] for i, r in sorted(rows.items())
+                ]
         if proof := self.parallel_proof_status():
             records["parallel_proof"] = [
                 [r["reference"], r["receipt_sha256"]]
@@ -65,10 +73,12 @@ class ReportService:
         return bool(
             handoff
             and identity.get("exploration_handoff_sha256") == handoff
-            and identity.get("exploration_revision") == self.explore_revision()
             and identity.get("records") == self.report_record_identity()
-            and ("recorded_measurements_sha256" not in identity
-                 or identity["recorded_measurements_sha256"] == fingerprint(self.recorded_measurements()))
+            and (
+                "recorded_measurements_sha256" not in identity
+                or identity["recorded_measurements_sha256"]
+                == fingerprint(self.recorded_measurements())
+            )
             and identity.get("steering_ids") == [m["id"] for m in messages]
             and (not pending or time.time() >= execution_deadline(self.manifest))
             and pending == at_cutoff
@@ -240,6 +250,23 @@ class ReportService:
             raise ValueError("Supply a nonempty UTF-8 report of at most 512 KiB")
         body = path.read_bytes()
         if self.manifest.get("completion_policy") == "explore":
+            from .research_policy import science_first
+
+            if (
+                science_first(self)
+                and review_target is None
+                and not self.exploration_handoff_digest()
+            ):
+                self.explore(
+                    "deliver",
+                    dict(
+                        summary="Scientific findings, evidence and limitations are recorded in "
+                        + str(path.relative_to(self.work))
+                        + ".",
+                        limitations=[],
+                        open_questions=[],
+                    ),
+                )
             self.explore("checkpoint")
         snapshot = self.status(compact=True)
         # Time and previous report requests cannot create duplicate requests for
@@ -258,10 +285,10 @@ class ReportService:
 
             identity.update(
                 exploration_handoff_sha256=self.exploration_handoff_digest(),
-                exploration_revision=snapshot["exploration"]["revision"],
                 unanswered_at_cutoff=(
                     snapshot["exploration"]["pending_interventions"]
-                    if time.time() >= execution_deadline(self.manifest) else []
+                    if time.time() >= execution_deadline(self.manifest)
+                    else []
                 ),
                 steering_ids=[m["id"] for m in steering(self.root)],
                 budget_revision=len(self.manifest.get("budget_extensions", [])),
@@ -318,7 +345,10 @@ class ReportService:
         return directory, packet
 
     def assess_report(
-        self, report="RESULTS.md", *, reason="Assess the retained scientific findings and limits",
+        self,
+        report="RESULTS.md",
+        *,
+        reason="Assess the retained scientific findings and limits",
         target=None,
     ):
         from .research_finalization import execution_deadline, report_status
@@ -354,13 +384,20 @@ class ReportService:
                 )
             else:
                 record = json.loads(path.read_text())
-                if record["status"] == "deferred" and time.time() < execution_deadline(self.manifest):
+                if record["status"] == "deferred" and time.time() < execution_deadline(
+                    self.manifest
+                ):
                     final = report_status(self.root, self.manifest)
-                    if final.get("trigger") == "handoff" and final.get("report_status") == "unreviewed":
+                    if (
+                        final.get("trigger") == "handoff"
+                        and final.get("report_status") == "unreviewed"
+                    ):
                         # A failed early handoff leaves the ordinary review queue available.
                         # Reuse this exact packet when its author asks for assessment again.
                         record["last_deferral"] = {
-                            key: record.pop(key) for key in ("resolved_at", "error") if key in record
+                            key: record.pop(key)
+                            for key in ("resolved_at", "error")
+                            if key in record
                         }
                         record.update(status="queued", reason=reason.strip())
                         put(path, record)

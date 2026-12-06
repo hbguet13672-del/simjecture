@@ -1,0 +1,2270 @@
+{
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "advice_ref": "b44fcac307a6432888b44d6370d0ae8a",
+  "doi": "10.6084/m9.figshare.30860120.v1",
+  "inventory_count": 211,
+  "verified_bytes": 994579605,
+  "hash_failures": 0,
+  "hash_failure_ids": [],
+  "sources": [
+    {
+      "id": 60402980,
+      "name": "nTOF-UM-2024-Oct.xls",
+      "path": "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls",
+      "bytes": 78848,
+      "sha256": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+      "md5": "d1d5d7ab7ce5c7d04cbef9141b2a5dc2",
+      "verified": true
+    },
+    {
+      "id": 60402971,
+      "name": "delays-UM-2024-Oct_V2.xlsx",
+      "path": "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx",
+      "bytes": 13657,
+      "sha256": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+      "md5": "d0be71f589c5987290cffd074c958ea4",
+      "verified": true
+    },
+    {
+      "id": 60403004,
+      "name": "03369-output_nTOF_B2.csv",
+      "path": "figshare_30860120/data/60403004/03369-output_nTOF_B2.csv",
+      "bytes": 208555,
+      "sha256": "c5c736682143c80f5496f34f252d08bda22a9d4405b78e46508d807d9c38e333",
+      "md5": "29d1e0969f46e2552b33dc131c46c8c8",
+      "verified": true
+    },
+    {
+      "id": 60402977,
+      "name": "03369-output_FCC.csv",
+      "path": "figshare_30860120/data/60402977/03369-output_FCC.csv",
+      "bytes": 189991,
+      "sha256": "363c5c284cb20a1ac114fea5e3461ecfc49d43c4e3912ca60a4d58d7889a08c8",
+      "md5": "9e15e9ebfd0c84c82d54a1f6b561ec3f",
+      "verified": true
+    },
+    {
+      "id": 60402968,
+      "name": "3366and3369-table-UM-2024-November-Xpinch.xlsx",
+      "path": "figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx",
+      "bytes": 15565,
+      "sha256": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+      "md5": "acebeeff90a46a210fe8f475e0accce3",
+      "verified": true
+    },
+    {
+      "id": 60402974,
+      "name": "03369-output_dIdt.csv",
+      "path": "figshare_30860120/data/60402974/03369-output_dIdt.csv",
+      "bytes": 194842,
+      "sha256": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+      "md5": "c85ec2280a2d393ba79019606fd28fb4",
+      "verified": true
+    },
+    {
+      "id": 60403007,
+      "name": "03369_000_001_Anode_Rog_1.txt",
+      "path": "figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt",
+      "bytes": 191757,
+      "sha256": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+      "md5": "4449ed25e4dfb45e84bc5aee6e14c88e",
+      "verified": true
+    },
+    {
+      "id": 60403040,
+      "name": "03369_001_001_Anode_Rog_1.txt",
+      "path": "figshare_30860120/data/60403040/03369_001_001_Anode_Rog_1.txt",
+      "bytes": 53585,
+      "sha256": "3225a586bb08c5ad0f5fce061845e0f014f99858ddf42c4b61b2a009af6a6ae5",
+      "md5": "71f59d3c712fe8be8bc60c3f14af6fd0",
+      "verified": true
+    },
+    {
+      "id": 60403046,
+      "name": "shot.notes",
+      "path": "figshare_30860120/data/60403046/shot.notes",
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "md5": "f1d3ff8443297732862df21dc4e57262",
+      "verified": true
+    },
+    {
+      "id": 60403043,
+      "name": "03369_001_003_FC_Mon.txt",
+      "path": "figshare_30860120/data/60403043/03369_001_003_FC_Mon.txt",
+      "bytes": 58009,
+      "sha256": "8b209580b7c27b4e4b134c13e6435e027630280ed0c27c11202e005f3950b87b",
+      "md5": "cc126fc4fe055bfb44dca30b449c5756",
+      "verified": true
+    },
+    {
+      "id": 60403037,
+      "name": "03369_002_001_Anode_Rog_3.txt",
+      "path": "figshare_30860120/data/60403037/03369_002_001_Anode_Rog_3.txt",
+      "bytes": 190356,
+      "sha256": "27dad48ad9685043e10a55f1459bca74a2426cf6b6c24eac5adaea682c13eb76",
+      "md5": "701f27a8dfdcb72091dfff24e15edd07",
+      "verified": true
+    },
+    {
+      "id": 60403052,
+      "name": "shot.cameras",
+      "path": "figshare_30860120/data/60403052/shot.cameras",
+      "bytes": 165,
+      "sha256": "a62c13c62fdd57706653da7720a0da2888ecf3c43524045f91226643efa1a992",
+      "md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "verified": true
+    },
+    {
+      "id": 60403055,
+      "name": "shot.triggers",
+      "path": "figshare_30860120/data/60403055/shot.triggers",
+      "bytes": 408,
+      "sha256": "9b4229c1931b42ffef9d388e413fe31fc26c500b4424e9074c84e2cf2e1afd76",
+      "md5": "77fea23b46f77987d71df22c9baf5c97",
+      "verified": true
+    },
+    {
+      "id": 60403058,
+      "name": "shot.scopes",
+      "path": "figshare_30860120/data/60403058/shot.scopes",
+      "bytes": 2703,
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "verified": true
+    },
+    {
+      "id": 60403061,
+      "name": "03369_001_002_Bdot.txt",
+      "path": "figshare_30860120/data/60403061/03369_001_002_Bdot.txt",
+      "bytes": 48520,
+      "sha256": "b4dd649e393ee4b7b496769ca4e341731fbfc7f064725432ee2f2956636450a9",
+      "md5": "110f71b897de37fa6c607fced8846759",
+      "verified": true
+    },
+    {
+      "id": 60403064,
+      "name": "shot.path",
+      "path": "figshare_30860120/data/60403064/shot.path",
+      "bytes": 52,
+      "sha256": "06d599df46f68ab351c2c1a4636c5bbcf9c29a2fbc2c6f3a4fc6f951205d3ace",
+      "md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "verified": true
+    },
+    {
+      "id": 60403034,
+      "name": "scopes.txt",
+      "path": "figshare_30860120/data/60403034/scopes.txt",
+      "bytes": 1644,
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "md5": "65decd032dc7ff06e4d233f808f8a812",
+      "verified": true
+    },
+    {
+      "id": 60403049,
+      "name": "shot.supplies",
+      "path": "figshare_30860120/data/60403049/shot.supplies",
+      "bytes": 418,
+      "sha256": "90233325fd79b4d0e1d42e93edb39d244424deb60438bdef770b5f554d0310eb",
+      "md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "verified": true
+    },
+    {
+      "id": 60402983,
+      "name": "03369-output_MCP.csv",
+      "path": "figshare_30860120/data/60402983/03369-output_MCP.csv",
+      "bytes": 189521,
+      "sha256": "1bfb700e2fba20faefe888bf32f9a6b63bdd556ea41ce3aaa64d5e2b5b2b489b",
+      "md5": "821978b009126f9e6f60f1f2ba2c993c",
+      "verified": true
+    },
+    {
+      "id": 60402986,
+      "name": "03369-output_nTOF_A1.csv",
+      "path": "figshare_30860120/data/60402986/03369-output_nTOF_A1.csv",
+      "bytes": 189588,
+      "sha256": "ec18db0764217a9d1f0b65df88c3661f8fa6e0fbe59263f783a0139c70c57fa4",
+      "md5": "2ec7f24272cab3694ec083a373b7a82a",
+      "verified": true
+    },
+    {
+      "id": 60403073,
+      "name": "shot.math",
+      "path": "figshare_30860120/data/60403073/shot.math",
+      "bytes": 8,
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "verified": true
+    },
+    {
+      "id": 60403070,
+      "name": "3526.csv",
+      "path": "figshare_30860120/data/60403070/3526.csv",
+      "bytes": 828343,
+      "sha256": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+      "md5": "3008c76d55d6c0c7f34ff3821053c10e",
+      "verified": true
+    },
+    {
+      "id": 60403106,
+      "name": "03369_001_004_XUV_Mon.txt",
+      "path": "figshare_30860120/data/60403106/03369_001_004_XUV_Mon.txt",
+      "bytes": 51147,
+      "sha256": "b113011f37f8e38ae32e6dd122a1a0803a8168d47072270101e4a6d904fb8845",
+      "md5": "43c5bb7a5031639332bb2f3ae57fcfe8",
+      "verified": true
+    },
+    {
+      "id": 60403001,
+      "name": "03369_000_004_XUV_Mon.txt",
+      "path": "figshare_30860120/data/60403001/03369_000_004_XUV_Mon.txt",
+      "bytes": 186175,
+      "sha256": "cba12367d9240fa676ce217cf5cce01c7ffd6f8eb37f7f237d2e0e98a232605b",
+      "md5": "5ca7d7d2db387303bd82d3be81559cf3",
+      "verified": true
+    },
+    {
+      "id": 60403067,
+      "name": "03369-output_nTOF_B1.csv",
+      "path": "figshare_30860120/data/60403067/03369-output_nTOF_B1.csv",
+      "bytes": 206805,
+      "sha256": "c5d2b7ce92a622d015531469d0ac1214a1eaad263e91c722837510c75992718e",
+      "md5": "fcc7cf21a1a9a5d43cadb914347f12d7",
+      "verified": true
+    },
+    {
+      "id": 60403076,
+      "name": "03369_002_002_pcd_A.txt",
+      "path": "figshare_30860120/data/60403076/03369_002_002_pcd_A.txt",
+      "bytes": 184479,
+      "sha256": "6a61ccc162b2831bc4bde75b9f9e2f15fd659064c713cb2219c14ca61e628bbe",
+      "md5": "9d5db8cd62231c7b4d473a5fee39b79e",
+      "verified": true
+    },
+    {
+      "id": 60402998,
+      "name": "03369_000_002_Bdot.txt",
+      "path": "figshare_30860120/data/60402998/03369_000_002_Bdot.txt",
+      "bytes": 187950,
+      "sha256": "2e27a19308493866d1cc22fbc0913ac35120941fa7a89defc6423b49c874356c",
+      "md5": "870d1e3292736c8b4c15168cccaff99f",
+      "verified": true
+    },
+    {
+      "id": 60403112,
+      "name": "03369_002_001_Anode_Rog_2.txt",
+      "path": "figshare_30860120/data/60403112/03369_002_001_Anode_Rog_2.txt",
+      "bytes": 51800,
+      "sha256": "841bdb76da47d8145458d0f76a001000c8c81421da93d0fb4346dd770cbc7832",
+      "md5": "16490bd8db525ac0d38a619fa19aa558",
+      "verified": true
+    },
+    {
+      "id": 60403115,
+      "name": "03369_002_003_NTOFB1.txt",
+      "path": "figshare_30860120/data/60403115/03369_002_003_NTOFB1.txt",
+      "bytes": 59984,
+      "sha256": "83239a2ef7e79aca4a6124bb2c46eb0949fdb69596b25444053b82c84686b44d",
+      "md5": "548ade0927bef87685f3d6172e7c82c4",
+      "verified": true
+    },
+    {
+      "id": 60403109,
+      "name": "03369_002_002_NTOFA.txt",
+      "path": "figshare_30860120/data/60403109/03369_002_002_NTOFA.txt",
+      "bytes": 58625,
+      "sha256": "61232bfcd35481ccdda089d1666cd731ce9fc04f1bf0b1bcc18ecfafaab16da6",
+      "md5": "378879ef2dc40fbb169b66c157f1b356",
+      "verified": true
+    },
+    {
+      "id": 60403118,
+      "name": "03369_002_004_NTOFB2.txt",
+      "path": "figshare_30860120/data/60403118/03369_002_004_NTOFB2.txt",
+      "bytes": 55151,
+      "sha256": "2f3d3785aae21d4a5119573d04428f35001ab4690debdb8956a1cfbf625690be",
+      "md5": "40a8ba29e415abde82a992b71509b014",
+      "verified": true
+    },
+    {
+      "id": 60403121,
+      "name": "03369_003_001_Anode_Rog_3.txt",
+      "path": "figshare_30860120/data/60403121/03369_003_001_Anode_Rog_3.txt",
+      "bytes": 53683,
+      "sha256": "828412ed30f30216b637d5d28eb74b136cd879fda7ad37eea8f66ff2542dea02",
+      "md5": "f2385d533e56e04a5d0c7857dd21a5ff",
+      "verified": true
+    },
+    {
+      "id": 60402995,
+      "name": "03369-output_PCD_B.csv",
+      "path": "figshare_30860120/data/60402995/03369-output_PCD_B.csv",
+      "bytes": 195107,
+      "sha256": "60a8af361df63e66a977666c96b659603ca140c17876d35d47033a674f116e84",
+      "md5": "ee2931ca0e16601208e2ba3d8190afce",
+      "verified": true
+    },
+    {
+      "id": 60403124,
+      "name": "03369_003_003_pcd_B.txt",
+      "path": "figshare_30860120/data/60403124/03369_003_003_pcd_B.txt",
+      "bytes": 51562,
+      "sha256": "29bef8cc565830c027b31b0eac11ab27bc8d04ddf0076d7608d2251f99906397",
+      "md5": "769e00536a17d191c16c047bfa23e70f",
+      "verified": true
+    },
+    {
+      "id": 60403127,
+      "name": "03369_003_004_pcd_C.txt",
+      "path": "figshare_30860120/data/60403127/03369_003_004_pcd_C.txt",
+      "bytes": 56541,
+      "sha256": "11064d4f40a2babb2134c2f48283e0b65c4ee67af2f0e2b465aa2d8374eac9b5",
+      "md5": "2d642df14d43a2e43c6cbed1190a8652",
+      "verified": true
+    },
+    {
+      "id": 60403130,
+      "name": "03369_003_002_pcd_A.txt",
+      "path": "figshare_30860120/data/60403130/03369_003_002_pcd_A.txt",
+      "bytes": 51070,
+      "sha256": "dbb4c766d3130241dc7b7a7f483273005cc935676051b3b5a209b767be040114",
+      "md5": "bcfe7638936cbe207933207b26644659",
+      "verified": true
+    },
+    {
+      "id": 60402992,
+      "name": "03369-output_PCD_A.csv",
+      "path": "figshare_30860120/data/60402992/03369-output_PCD_A.csv",
+      "bytes": 191908,
+      "sha256": "71b0a7554e7b87bb579f007c2635f633a369ef2ba4f40951c81fa69e44092f5d",
+      "md5": "a8d4a7e32063a944ce1a8d5b9b126df5",
+      "verified": true
+    },
+    {
+      "id": 60403136,
+      "name": "BE_3369.Asc",
+      "path": "figshare_30860120/data/60403136/BE_3369.Asc",
+      "bytes": 1221,
+      "sha256": "f5e65c31de5e1be8f159800706172f1f0760e9feecd9989ec792df30693c0463",
+      "md5": "99a89e82bdadba8a251e596977ca9813",
+      "verified": true
+    },
+    {
+      "id": 60402989,
+      "name": "03369-output_nTOF_A2.csv",
+      "path": "figshare_30860120/data/60402989/03369-output_nTOF_A2.csv",
+      "bytes": 183608,
+      "sha256": "c317a233d01911649211678af241330c533338d450a0cdc46a766870aac18da3",
+      "md5": "a0517a705d1f5823a4791faea73d2702",
+      "verified": true
+    },
+    {
+      "id": 60403031,
+      "name": "03369_002_004_pcd_C.txt",
+      "path": "figshare_30860120/data/60403031/03369_002_004_pcd_C.txt",
+      "bytes": 193088,
+      "sha256": "fa2c9964b8401e0b64ad5395f319edee603d990e7f1967e99cfee5c7cc7ffac3",
+      "md5": "8d1d4b4b38e6d0f26b7401871169cba6",
+      "verified": true
+    },
+    {
+      "id": 60403139,
+      "name": "BE_3369.Mcs",
+      "path": "figshare_30860120/data/60403139/BE_3369.Mcs",
+      "bytes": 2304,
+      "sha256": "5fa6b901178158fb67220612b6d10d1e7efed42dd8758bb0a2c04dc48c885f55",
+      "md5": "62e8f10ad8d238e621cb59ffc01faf53",
+      "verified": true
+    },
+    {
+      "id": 60403133,
+      "name": "shot.data",
+      "path": "figshare_30860120/data/60403133/shot.data",
+      "bytes": 960803,
+      "sha256": "eb2c5410cface0a17c00a18aea4742e5208b4b99a130d0169dc4badf88ec97a2",
+      "md5": "90990bc2fce32150d3b375ca56de75e4",
+      "verified": true
+    },
+    {
+      "id": 60403028,
+      "name": "03369_001_003_NTOFB1.txt",
+      "path": "figshare_30860120/data/60403028/03369_001_003_NTOFB1.txt",
+      "bytes": 186848,
+      "sha256": "909262968f360574a2c1b8877b6fd8401490cb19b052a5cfdb73aaec22981558",
+      "md5": "4b9f6b7a3e012423d7302ef9d636bb8b",
+      "verified": true
+    },
+    {
+      "id": 60403025,
+      "name": "03369_002_003_pcd_B.txt",
+      "path": "figshare_30860120/data/60403025/03369_002_003_pcd_B.txt",
+      "bytes": 189131,
+      "sha256": "2ce540f99079b796a53d47146a64ec48393e65a9103515bcb9f026d146f2a972",
+      "md5": "b5d590f77269a9dda685be9d089460dc",
+      "verified": true
+    },
+    {
+      "id": 60403157,
+      "name": "Sequence  54   (UHSi241HS0125) _005.jpg",
+      "path": "figshare_30860120/data/60403157/Sequence  54   (UHSi241HS0125) _005.jpg",
+      "bytes": 199230,
+      "sha256": "0d77a6c94efda2b9ac72529114e290fcd1e29ad3ffbe3e88f9e2308e7c3d0dfb",
+      "md5": "8c5bc77e7753ef8f787e34446d36826f",
+      "verified": true
+    },
+    {
+      "id": 60403142,
+      "name": "M1 69_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403142/M1 69_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "bytes": 1939803,
+      "sha256": "77a057b001661a728e686c011908bdb3900a7418e5d8e37d0b527d9e224493a6",
+      "md5": "0b6bb5a450f411cfac4f93f6a896e7bc",
+      "verified": true
+    },
+    {
+      "id": 60403148,
+      "name": "W 69_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403148/W 69_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "bytes": 1990206,
+      "sha256": "1d448ff807e460d641f3d2a42008c3c6413bf37988335f91249e397dafcbcf4f",
+      "md5": "58b72755cceb99649121e6b014d5b93d",
+      "verified": true
+    },
+    {
+      "id": 60403166,
+      "name": "Sequence  54   (UHSi241HS0125) _002.jpg",
+      "path": "figshare_30860120/data/60403166/Sequence  54   (UHSi241HS0125) _002.jpg",
+      "bytes": 186766,
+      "sha256": "0bea9f76873cb1bb1028668e5c1fccef95b563d312db256811045d8d72dc2f93",
+      "md5": "63ac25d0bdf248a87e614e9403e5caf7",
+      "verified": true
+    },
+    {
+      "id": 60403163,
+      "name": "Sequence  54   (UHSi241HS0125) _003.jpg",
+      "path": "figshare_30860120/data/60403163/Sequence  54   (UHSi241HS0125) _003.jpg",
+      "bytes": 197510,
+      "sha256": "d1f55b5d94fccbaf1e06d3b47dd90e4f1407d292bf444af5864d9fe4894d255c",
+      "md5": "8746b93096c062fa128b556417f2c274",
+      "verified": true
+    },
+    {
+      "id": 60403160,
+      "name": "Sequence  54   (UHSi241HS0125) _004.jpg",
+      "path": "figshare_30860120/data/60403160/Sequence  54   (UHSi241HS0125) _004.jpg",
+      "bytes": 198535,
+      "sha256": "19b61e0bd185e0c4924ef94acf2de64e5c5bd88f5331393157047f9c5db2fe2e",
+      "md5": "8b55c1156e3e4d09a83aa3b677644912",
+      "verified": true
+    },
+    {
+      "id": 60403022,
+      "name": "03369_001_004_NTOFB2.txt",
+      "path": "figshare_30860120/data/60403022/03369_001_004_NTOFB2.txt",
+      "bytes": 195894,
+      "sha256": "00493aec12be00c6e5431cff50790fe89663653de1535026b08c43735996621b",
+      "md5": "193271ed336ad209d6310780ac49eb2e",
+      "verified": true
+    },
+    {
+      "id": 60403178,
+      "name": "Sequence  54   (UHSi241HS0125) _010.jpg",
+      "path": "figshare_30860120/data/60403178/Sequence  54   (UHSi241HS0125) _010.jpg",
+      "bytes": 187738,
+      "sha256": "a15d7c58f9f25eb8d38ea3916318780f387724ad9e819200e2691f4f71f2f2f9",
+      "md5": "38afd48b73221df33b39dc056ae5325c",
+      "verified": true
+    },
+    {
+      "id": 60403181,
+      "name": "Sequence  54   (UHSi241HS0125) _008.jpg",
+      "path": "figshare_30860120/data/60403181/Sequence  54   (UHSi241HS0125) _008.jpg",
+      "bytes": 193347,
+      "sha256": "e5906dcca47bb6a6ae36bd6d35a27d46d3191edca6f70b13c7a0732357b75a0d",
+      "md5": "ec2104555edeeb429afa123f3edca00d",
+      "verified": true
+    },
+    {
+      "id": 60403154,
+      "name": "DSC02345.JPG",
+      "path": "figshare_30860120/data/60403154/DSC02345.JPG",
+      "bytes": 2568202,
+      "sha256": "2c644950bb256c3af22e646c5b7e914da9376118611848f480d8ac0c75b45c68",
+      "md5": "b335860783542be9dd8bdafa80cc8507",
+      "verified": true
+    },
+    {
+      "id": 60403172,
+      "name": "Sequence  54   (UHSi241HS0125) _001.jpg",
+      "path": "figshare_30860120/data/60403172/Sequence  54   (UHSi241HS0125) _001.jpg",
+      "bytes": 180961,
+      "sha256": "b78049582679d382ce36a50640bda4bf7af485cafef25251c8f1560e58783a66",
+      "md5": "ee57588b853d6e7bc1bee9b0fbdeba53",
+      "verified": true
+    },
+    {
+      "id": 60403019,
+      "name": "03369_000_003_FC_Mon.txt",
+      "path": "figshare_30860120/data/60403019/03369_000_003_FC_Mon.txt",
+      "bytes": 188813,
+      "sha256": "5d41c22789f5475f32e472985855c6650247735d7068f5391021914006701a54",
+      "md5": "c81a777a2e2e45c21f1b362b7e1889d1",
+      "verified": true
+    },
+    {
+      "id": 60403184,
+      "name": "Sequence  54   (UHSi241HS0125) _009.jpg",
+      "path": "figshare_30860120/data/60403184/Sequence  54   (UHSi241HS0125) _009.jpg",
+      "bytes": 191260,
+      "sha256": "7242b34c4ee3bde956aebba1058d658137767740dc99771faa688e1bb8a7cee7",
+      "md5": "af36b4fe7948c1f959d8dfc9a0b4014e",
+      "verified": true
+    },
+    {
+      "id": 60403175,
+      "name": "DSC02346.JPG",
+      "path": "figshare_30860120/data/60403175/DSC02346.JPG",
+      "bytes": 2809749,
+      "sha256": "906427af8bfd3c1b57f2ea0de6321a9ff4338275a9c003878a61060d1738e124",
+      "md5": "23db590f1e280fcb6ee7e98ae20aa595",
+      "verified": true
+    },
+    {
+      "id": 60403169,
+      "name": "DSC02317.JPG",
+      "path": "figshare_30860120/data/60403169/DSC02317.JPG",
+      "bytes": 3873182,
+      "sha256": "4c84454cd271e64ee336a6e9d4061cc1834178bfdc983b0e687a9ad64a947239",
+      "md5": "ba45f20c9e1c5fc8e8a12fa4444f3693",
+      "verified": true
+    },
+    {
+      "id": 60403145,
+      "name": "3369-time-data.csv",
+      "path": "figshare_30860120/data/60403145/3369-time-data.csv",
+      "bytes": 3969123,
+      "sha256": "5ab1ab498b5190bf444b8378a954f867b9abc0ff8a55d3e6d7876cf7ccce43a6",
+      "md5": "cbe878c1f98b7817fb2dfe71e61655ed",
+      "verified": true
+    },
+    {
+      "id": 60403187,
+      "name": "DSC02316.JPG",
+      "path": "figshare_30860120/data/60403187/DSC02316.JPG",
+      "bytes": 3565891,
+      "sha256": "b261df50718aaa53898e763bb8bfe455afe0d12e00f1ce9cc1acb1c547b296c3",
+      "md5": "aaa2e74d0fc2835bbe1c8ca706fc0e39",
+      "verified": true
+    },
+    {
+      "id": 60403151,
+      "name": "DSC02314.JPG",
+      "path": "figshare_30860120/data/60403151/DSC02314.JPG",
+      "bytes": 4093500,
+      "sha256": "3f423dfd632a3b9cbe1f9d3ef14f64c240215a21cf16f946f21a72581a9e3a8b",
+      "md5": "a20a59e26a7fd8763fae78f5fe61e967",
+      "verified": true
+    },
+    {
+      "id": 60403208,
+      "name": "Sequence  54   (UHSi241HS0125) _011.jpg",
+      "path": "figshare_30860120/data/60403208/Sequence  54   (UHSi241HS0125) _011.jpg",
+      "bytes": 188103,
+      "sha256": "7f6e0bbb37ba08f769c7d556ac512e58a40f7e9dedc484088df80a13db3698a8",
+      "md5": "e0261ce3808235ab2f1eb1832878d31b",
+      "verified": true
+    },
+    {
+      "id": 60403202,
+      "name": "DSC02261.JPG",
+      "path": "figshare_30860120/data/60403202/DSC02261.JPG",
+      "bytes": 3980333,
+      "sha256": "44a6d1eac110095a76b6b8f7ff9c85b1e9f6c47b7552df378203f013c14a1f92",
+      "md5": "e646b44789280d8911f3dfd895237b49",
+      "verified": true
+    },
+    {
+      "id": 60403193,
+      "name": "Sequence  54   (UHSi241HS0125) _006.jpg",
+      "path": "figshare_30860120/data/60403193/Sequence  54   (UHSi241HS0125) _006.jpg",
+      "bytes": 196325,
+      "sha256": "e0a3cc6332059ea4b539ba8287da5f30fd6e7f99821435e48d23cb65aa28d84b",
+      "md5": "85e5a240c3bd92c6f259afed87d5a0ec",
+      "verified": true
+    },
+    {
+      "id": 60403190,
+      "name": "Sequence  54   (UHSi241HS0125) _007.jpg",
+      "path": "figshare_30860120/data/60403190/Sequence  54   (UHSi241HS0125) _007.jpg",
+      "bytes": 191605,
+      "sha256": "971958a1e352c1f3c0819a1d0bafd095d8147de1ba0237d147fdeb7cc6ecaba0",
+      "md5": "defd206580bd03ed0c07eaa705a733b1",
+      "verified": true
+    },
+    {
+      "id": 60403016,
+      "name": "03369_001_001_Anode_Rog_2.txt",
+      "path": "figshare_30860120/data/60403016/03369_001_001_Anode_Rog_2.txt",
+      "bytes": 189305,
+      "sha256": "15edab8fb9b72aee518c4a2faf914a259f4aa63fb0f5effdff3b4cf1ba27fa63",
+      "md5": "7dbca834af84e9b879c966dcf691b3cb",
+      "verified": true
+    },
+    {
+      "id": 60403241,
+      "name": "03366-output_nTOF_B2.csv",
+      "path": "figshare_30860120/data/60403241/03366-output_nTOF_B2.csv",
+      "bytes": 205488,
+      "sha256": "ee6b6cc773aaecff5a09cdbbb279dd9c724993358d650c425aa1e2828740fa60",
+      "md5": "3d78ac47a6aa7b0a7c21f74eaa96a238",
+      "verified": true
+    },
+    {
+      "id": 60403244,
+      "name": "03366-output_PCD_C.csv",
+      "path": "figshare_30860120/data/60403244/03366-output_PCD_C.csv",
+      "bytes": 196336,
+      "sha256": "66e16d01283d2dbb8627c25cc08fb8b9cf51767927e0855d5d71d60256954cb8",
+      "md5": "cdbc1758fe7b1f6ccec95da1cd8dabbe",
+      "verified": true
+    },
+    {
+      "id": 60403247,
+      "name": "03366_000_001_Anode_Rog_1.txt",
+      "path": "figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt",
+      "bytes": 192086,
+      "sha256": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+      "md5": "51abd95a3d644b12aa154fb666960586",
+      "verified": true
+    },
+    {
+      "id": 60403250,
+      "name": "03366-output_PCD_A.csv",
+      "path": "figshare_30860120/data/60403250/03366-output_PCD_A.csv",
+      "bytes": 188457,
+      "sha256": "d475efb5fb86339fabe0d81516437ebb6a4b3731d5a1fafad60e5aee739387c4",
+      "md5": "f824044bee4d784f3d3e8ff52147bd20",
+      "verified": true
+    },
+    {
+      "id": 60403253,
+      "name": "03366_000_003_FC_Mon.txt",
+      "path": "figshare_30860120/data/60403253/03366_000_003_FC_Mon.txt",
+      "bytes": 189219,
+      "sha256": "f961fdc178807edd47993c8c73b43bb1adc141b89a25d80f218c3fd3dc5c0737",
+      "md5": "efded0b48d8d84552f5dc10b3b7ec7ca",
+      "verified": true
+    },
+    {
+      "id": 60403256,
+      "name": "03366-output_nTOF_B1.csv",
+      "path": "figshare_30860120/data/60403256/03366-output_nTOF_B1.csv",
+      "bytes": 200707,
+      "sha256": "9de19c0c5475caf3f5d80e5ef9d4aa4efc58749419875f96bdaae1d88d14e503",
+      "md5": "73670d2432f0cab3f94db23c9d71c4df",
+      "verified": true
+    },
+    {
+      "id": 60403211,
+      "name": "DSC02303.JPG",
+      "path": "figshare_30860120/data/60403211/DSC02303.JPG",
+      "bytes": 3689787,
+      "sha256": "045c6dfa3f03798313c43245bdb2170129b01f45617c1fb12686cd41b7363311",
+      "md5": "6a5d9634ef0434f71b9b6cc98724d1e8",
+      "verified": true
+    },
+    {
+      "id": 60403259,
+      "name": "03366_001_002_NTOFA.txt",
+      "path": "figshare_30860120/data/60403259/03366_001_002_NTOFA.txt",
+      "bytes": 198475,
+      "sha256": "a39e25030319f18cc913feae9a88fa7a93ec81467f7a538f86d0ca99aebb8d25",
+      "md5": "7124c2815fadde1396f57863f3cc8565",
+      "verified": true
+    },
+    {
+      "id": 60403196,
+      "name": "DSC02315.JPG",
+      "path": "figshare_30860120/data/60403196/DSC02315.JPG",
+      "bytes": 3861327,
+      "sha256": "364f16a5f8f469c7136ac5e1cc4be3d83c59d0f12c106a408762ea41bed790a7",
+      "md5": "1553f1c1ad052f7d09d9eb275649f7c3",
+      "verified": true
+    },
+    {
+      "id": 60403199,
+      "name": "DSC02309.JPG",
+      "path": "figshare_30860120/data/60403199/DSC02309.JPG",
+      "bytes": 3988722,
+      "sha256": "86c33913bcd1056ef0fcdf4de7db80aa071259caef87ecf697df06e00d003f95",
+      "md5": "102a59478ca9937872119674fec15bbc",
+      "verified": true
+    },
+    {
+      "id": 60403214,
+      "name": "DSC02304.JPG",
+      "path": "figshare_30860120/data/60403214/DSC02304.JPG",
+      "bytes": 4173014,
+      "sha256": "359bf92d43dff40e3692772eac0af212543fbd83f27e3404ad6f244bf48e34e2",
+      "md5": "e8e682dc61edf275b74a0a2506c8fa34",
+      "verified": true
+    },
+    {
+      "id": 60403238,
+      "name": "03366-output_nTOF_A1.csv",
+      "path": "figshare_30860120/data/60403238/03366-output_nTOF_A1.csv",
+      "bytes": 200532,
+      "sha256": "b76edc3d13eb3ac0526466be8f8b541a95cf2e273feb3fd1c53052f88902eb65",
+      "md5": "e95b79f30673173aebe590624552e0e9",
+      "verified": true
+    },
+    {
+      "id": 60403205,
+      "name": "DSC02308.JPG",
+      "path": "figshare_30860120/data/60403205/DSC02308.JPG",
+      "bytes": 3963570,
+      "sha256": "c6e51abf4275260bb4364dfdf7627117a144c2e2e8bede08711c5f4a42eb33d7",
+      "md5": "4f246ae8f588c7cc73537c8529e30ffa",
+      "verified": true
+    },
+    {
+      "id": 60403265,
+      "name": "03366-output_nTOF_A2.csv",
+      "path": "figshare_30860120/data/60403265/03366-output_nTOF_A2.csv",
+      "bytes": 193055,
+      "sha256": "48bab16cef3fe3326eeef369e4a137b3a567d599669daf83e81c2a731af92a74",
+      "md5": "480472611c1c86273d110f664bba7ba0",
+      "verified": true
+    },
+    {
+      "id": 60403235,
+      "name": "Sequence  54   (UHSi241HS0125) _012.jpg",
+      "path": "figshare_30860120/data/60403235/Sequence  54   (UHSi241HS0125) _012.jpg",
+      "bytes": 186938,
+      "sha256": "9ab1023c94a2b3db7d0bdaaa76bb0dd8b0376bd80f249dce9dafecf84f62d4f9",
+      "md5": "4f1131343db972033b83a685696631d3",
+      "verified": true
+    },
+    {
+      "id": 60403013,
+      "name": "03369_001_002_NTOFA.txt",
+      "path": "figshare_30860120/data/60403013/03369_001_002_NTOFA.txt",
+      "bytes": 198804,
+      "sha256": "267b7f1e1af8e19dd1224da52d9bb51a0d12c0b0869ef129a0c0f6cca8a32119",
+      "md5": "017203239e3ee0245dd2f3a5e51c1e48",
+      "verified": true
+    },
+    {
+      "id": 60403220,
+      "name": "03366-output_dIdt.csv",
+      "path": "figshare_30860120/data/60403220/03366-output_dIdt.csv",
+      "bytes": 195234,
+      "sha256": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+      "md5": "3f28b0b4399c5c2e27c5a5ee6c72e0d8",
+      "verified": true
+    },
+    {
+      "id": 60403223,
+      "name": "03366-output_FCC.csv",
+      "path": "figshare_30860120/data/60403223/03366-output_FCC.csv",
+      "bytes": 190250,
+      "sha256": "f8d3761cf87984f88934806d5d78c79fd6f3b7557eb7f76047c8f21757273a15",
+      "md5": "12869621d5dbf6e56e741344660a97a0",
+      "verified": true
+    },
+    {
+      "id": 60403229,
+      "name": "03366-output_MCP.csv",
+      "path": "figshare_30860120/data/60403229/03366-output_MCP.csv",
+      "bytes": 189671,
+      "sha256": "d45bdc96aeb0ce5bdd397b4215e0c2d531d3306fa09a9af330fdaa04dbcf2b37",
+      "md5": "451650a234ebd7b57673aefc12cc6fd1",
+      "verified": true
+    },
+    {
+      "id": 60403232,
+      "name": "03366-output_PCD_B.csv",
+      "path": "figshare_30860120/data/60403232/03366-output_PCD_B.csv",
+      "bytes": 194256,
+      "sha256": "2305c101c2cf210c8f7f1ec15458905196039e515e510967f43ea8eb76bc3a48",
+      "md5": "0e11fb2c0951786d7b4dd63e9a683829",
+      "verified": true
+    },
+    {
+      "id": 60403289,
+      "name": "shot.supplies",
+      "path": "figshare_30860120/data/60403289/shot.supplies",
+      "bytes": 418,
+      "sha256": "90233325fd79b4d0e1d42e93edb39d244424deb60438bdef770b5f554d0310eb",
+      "md5": "9bc471ed6f657ce7bd33fe04b2fbceb7",
+      "verified": true
+    },
+    {
+      "id": 60403286,
+      "name": "03366_000_004_XUV_Mon.txt",
+      "path": "figshare_30860120/data/60403286/03366_000_004_XUV_Mon.txt",
+      "bytes": 186177,
+      "sha256": "89ce69562cccbebb467382c3891653499b8549a73b1ba11bdf71778416d13bbb",
+      "md5": "e0219f1c6fe0f315d244da3cc7a521be",
+      "verified": true
+    },
+    {
+      "id": 60403283,
+      "name": "03366_001_004_NTOFB2.txt",
+      "path": "figshare_30860120/data/60403283/03366_001_004_NTOFB2.txt",
+      "bytes": 197854,
+      "sha256": "d5ebc260d37913ac6a046bceea15df7db04d1589f2fa10a4d8563d43e64d63c2",
+      "md5": "8da57a22ac6d115f06d36f1290b667a7",
+      "verified": true
+    },
+    {
+      "id": 60403280,
+      "name": "03366_002_004_pcd_C.txt",
+      "path": "figshare_30860120/data/60403280/03366_002_004_pcd_C.txt",
+      "bytes": 193239,
+      "sha256": "00cc6e434817ae142c04dbde524094f699f2e7bd5bc48ab9836a804ea5ca2b84",
+      "md5": "d8ba76c32d8edd2ef7e1fe5a4b64b997",
+      "verified": true
+    },
+    {
+      "id": 60403277,
+      "name": "03366_002_003_pcd_B.txt",
+      "path": "figshare_30860120/data/60403277/03366_002_003_pcd_B.txt",
+      "bytes": 189031,
+      "sha256": "29a5000cdfdcc0f401db8e6763510a2950c08c785ea63692c2beb34090a46b91",
+      "md5": "fb805bdf4db87c9358b600fb25e518bd",
+      "verified": true
+    },
+    {
+      "id": 60403274,
+      "name": "03366_001_001_Anode_Rog_2.txt",
+      "path": "figshare_30860120/data/60403274/03366_001_001_Anode_Rog_2.txt",
+      "bytes": 189697,
+      "sha256": "ecad53ac4b9816aa2a66d4a2c0be3050dd1a1906452559c4a3109ee3c6318ef5",
+      "md5": "894023c163883851ca3bd3f1fcbd15d0",
+      "verified": true
+    },
+    {
+      "id": 60403271,
+      "name": "03366_000_002_Bdot.txt",
+      "path": "figshare_30860120/data/60403271/03366_000_002_Bdot.txt",
+      "bytes": 188203,
+      "sha256": "bc78f9f14549211bc533361d50be4bf576f36131c15b646a44bebbfaea44cab5",
+      "md5": "980be3ecb3915163feafd55005e48325",
+      "verified": true
+    },
+    {
+      "id": 60403268,
+      "name": "03366_002_001_Anode_Rog_3.txt",
+      "path": "figshare_30860120/data/60403268/03366_002_001_Anode_Rog_3.txt",
+      "bytes": 190796,
+      "sha256": "e4e008fc32c2f5b6659079c16791252eb1ac43da55fc55ea4ac7ba74a52211bf",
+      "md5": "d8978785127d2849300c24e840dbc27b",
+      "verified": true
+    },
+    {
+      "id": 60403010,
+      "name": "03369-output_PCD_C.csv",
+      "path": "figshare_30860120/data/60403010/03369-output_PCD_C.csv",
+      "bytes": 198865,
+      "sha256": "f163e0687fc4836f2e33893b88767563ece1e8be66e8cdd794d6d10b5aeb9117",
+      "md5": "bf99287443d59826aa98e801d2737756",
+      "verified": true
+    },
+    {
+      "id": 60403307,
+      "name": "shot.notes",
+      "path": "figshare_30860120/data/60403307/shot.notes",
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "md5": "f1d3ff8443297732862df21dc4e57262",
+      "verified": true
+    },
+    {
+      "id": 60403262,
+      "name": "03366_001_003_NTOFB1.txt",
+      "path": "figshare_30860120/data/60403262/03366_001_003_NTOFB1.txt",
+      "bytes": 187043,
+      "sha256": "1cb48b3876f4bcfba0464ad4dd78723a691f7b220cf2fbe9e43bbcaf80848981",
+      "md5": "42c339fc85bf6de58f17b58a3381c7a1",
+      "verified": true
+    },
+    {
+      "id": 60403304,
+      "name": "shot.path",
+      "path": "figshare_30860120/data/60403304/shot.path",
+      "bytes": 52,
+      "sha256": "06d599df46f68ab351c2c1a4636c5bbcf9c29a2fbc2c6f3a4fc6f951205d3ace",
+      "md5": "20d2e3d7d0129721dd1597604e9c68ef",
+      "verified": true
+    },
+    {
+      "id": 60403301,
+      "name": "03366_001_001_Anode_Rog_1.txt",
+      "path": "figshare_30860120/data/60403301/03366_001_001_Anode_Rog_1.txt",
+      "bytes": 53669,
+      "sha256": "a2d97097f43bc209f0f6c859bb7d92b605006361d3b54931b87e064186129cfe",
+      "md5": "f9339773ec54270f4d3e97664845a5cc",
+      "verified": true
+    },
+    {
+      "id": 60403298,
+      "name": "scopes.txt",
+      "path": "figshare_30860120/data/60403298/scopes.txt",
+      "bytes": 1644,
+      "sha256": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+      "md5": "65decd032dc7ff06e4d233f808f8a812",
+      "verified": true
+    },
+    {
+      "id": 60403295,
+      "name": "shot.math",
+      "path": "figshare_30860120/data/60403295/shot.math",
+      "bytes": 8,
+      "sha256": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+      "md5": "87bb2cf98f1df7fe49ee3f57f6b49f55",
+      "verified": true
+    },
+    {
+      "id": 60403292,
+      "name": "03366_002_002_pcd_A.txt",
+      "path": "figshare_30860120/data/60403292/03366_002_002_pcd_A.txt",
+      "bytes": 184290,
+      "sha256": "60438e00c3d4853aebae5f828d6342bbf0b6da63ae94b1516063f0e965a737ed",
+      "md5": "b0fc9505e5d86385dde0b1e9531b1e26",
+      "verified": true
+    },
+    {
+      "id": 60403337,
+      "name": "03366_001_003_FC_Mon.txt",
+      "path": "figshare_30860120/data/60403337/03366_001_003_FC_Mon.txt",
+      "bytes": 58668,
+      "sha256": "69d5d526007a34d107f21bb5d9bdbcf6e7b26743aa471c6bbf36ac39f688191e",
+      "md5": "c3c0b4e582d8be6ee22e6f48323dfec7",
+      "verified": true
+    },
+    {
+      "id": 60403343,
+      "name": "03366_002_002_NTOFA.txt",
+      "path": "figshare_30860120/data/60403343/03366_002_002_NTOFA.txt",
+      "bytes": 58330,
+      "sha256": "32b556ef2c0f970c2f5710da35f98bb0eee90dde3e79c90018f9187cdccedd3d",
+      "md5": "891228501ad8ba31448fa78dbd624aaf",
+      "verified": true
+    },
+    {
+      "id": 60403349,
+      "name": "03366_002_004_NTOFB2.txt",
+      "path": "figshare_30860120/data/60403349/03366_002_004_NTOFB2.txt",
+      "bytes": 60551,
+      "sha256": "702587aca7c0c5a193a17d0c393225cbad5d4ab6e5c9bc5cf63490e366620cd7",
+      "md5": "08370e1fb7bb3a41021eab5fd213378b",
+      "verified": true
+    },
+    {
+      "id": 60403352,
+      "name": "03366_003_001_Anode_Rog_3.txt",
+      "path": "figshare_30860120/data/60403352/03366_003_001_Anode_Rog_3.txt",
+      "bytes": 54007,
+      "sha256": "50a73a63689f9bfac00c108f25cbf6bf1f18a7ca2170664775d5233d037104c5",
+      "md5": "05ffc7a4f714794bdb3ac02d07752bea",
+      "verified": true
+    },
+    {
+      "id": 60403226,
+      "name": "DSC02307.JPG",
+      "path": "figshare_30860120/data/60403226/DSC02307.JPG",
+      "bytes": 3756005,
+      "sha256": "9d58048e9e9a6b11631812c7aea19315f95d3c193188b83e979864256ea23c19",
+      "md5": "ae1b45a7ea33c06c009f1432d3d65e54",
+      "verified": true
+    },
+    {
+      "id": 60403217,
+      "name": "DSC02305.JPG",
+      "path": "figshare_30860120/data/60403217/DSC02305.JPG",
+      "bytes": 4188098,
+      "sha256": "f22515315363b98efa3496adff9a4a140daec073b60f737afba8881671e25942",
+      "md5": "b7f5ed265afa153bbad15395a1e98bb9",
+      "verified": true
+    },
+    {
+      "id": 60403331,
+      "name": "03366_002_001_Anode_Rog_2.txt",
+      "path": "figshare_30860120/data/60403331/03366_002_001_Anode_Rog_2.txt",
+      "bytes": 52125,
+      "sha256": "3d4dd10fac777673f60de71f564c28a171d433834c443692585db460509eb015",
+      "md5": "a05ef5bb7581909abd92bbe0b0819303",
+      "verified": true
+    },
+    {
+      "id": 60403325,
+      "name": "shot.scopes",
+      "path": "figshare_30860120/data/60403325/shot.scopes",
+      "bytes": 2703,
+      "sha256": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+      "md5": "d3cca4697fcfe58b32134ae4c507fb10",
+      "verified": true
+    },
+    {
+      "id": 60403328,
+      "name": "03366_001_002_Bdot.txt",
+      "path": "figshare_30860120/data/60403328/03366_001_002_Bdot.txt",
+      "bytes": 48553,
+      "sha256": "d550dcf7e6f996ec99a115165d001fa53e65cd44373329f595d9e5acfaa9567c",
+      "md5": "9f6a6b1347959bf0f40235a6693bb3d9",
+      "verified": true
+    },
+    {
+      "id": 60403322,
+      "name": "03366_001_004_XUV_Mon.txt",
+      "path": "figshare_30860120/data/60403322/03366_001_004_XUV_Mon.txt",
+      "bytes": 50977,
+      "sha256": "c20db1fd076e3cccc2dba366e4d6c2b987a677032394e08b6d64ce3e0c06148f",
+      "md5": "1f610497291f5e1afda547c048bf1388",
+      "verified": true
+    },
+    {
+      "id": 60403319,
+      "name": "shot.triggers",
+      "path": "figshare_30860120/data/60403319/shot.triggers",
+      "bytes": 408,
+      "sha256": "9b4229c1931b42ffef9d388e413fe31fc26c500b4424e9074c84e2cf2e1afd76",
+      "md5": "77fea23b46f77987d71df22c9baf5c97",
+      "verified": true
+    },
+    {
+      "id": 60403316,
+      "name": "shot.cameras",
+      "path": "figshare_30860120/data/60403316/shot.cameras",
+      "bytes": 165,
+      "sha256": "a62c13c62fdd57706653da7720a0da2888ecf3c43524045f91226643efa1a992",
+      "md5": "ca20cfa514f7ddac61d229bba3750dc7",
+      "verified": true
+    },
+    {
+      "id": 60403310,
+      "name": "DSC02295.JPG",
+      "path": "figshare_30860120/data/60403310/DSC02295.JPG",
+      "bytes": 4405423,
+      "sha256": "d76b64ccdecdd3fd19f97d6ea7c42a8a94dc7d036715c9b2b05c372c480ae0fb",
+      "md5": "9d27c2725264f7919fdd4387c1649f2f",
+      "verified": true
+    },
+    {
+      "id": 60403358,
+      "name": "03366_002_003_NTOFB1.txt",
+      "path": "figshare_30860120/data/60403358/03366_002_003_NTOFB1.txt",
+      "bytes": 60225,
+      "sha256": "9ccceaec851ad76ace9f21b195f0ce36acbbdd79c3a25bdcbbedd794bbc790e6",
+      "md5": "dd89ef0e91276af2565dcb454154c2dc",
+      "verified": true
+    },
+    {
+      "id": 60403346,
+      "name": "DSC02300.JPG",
+      "path": "figshare_30860120/data/60403346/DSC02300.JPG",
+      "bytes": 4241188,
+      "sha256": "c6b809297d7e7850da4d56832a2d7b0e7802cbd988d35e0fa56b54e112b2f2df",
+      "md5": "3081452bc42aed1117311a0a55f0098e",
+      "verified": true
+    },
+    {
+      "id": 60403334,
+      "name": "DSC02299.JPG",
+      "path": "figshare_30860120/data/60403334/DSC02299.JPG",
+      "bytes": 4629250,
+      "sha256": "9da1248e53c73e937758daa72efdd732898c796857a7f9ff2a76c70b1d35e24e",
+      "md5": "8d3a52c0f9205ce3f3580b33d2657528",
+      "verified": true
+    },
+    {
+      "id": 60403340,
+      "name": "DSC02302.JPG",
+      "path": "figshare_30860120/data/60403340/DSC02302.JPG",
+      "bytes": 4845642,
+      "sha256": "a8e6678556e74c1ab3a6b71e58bd4c5f4fe70a46278a177fd51d8c2ba31cc9a6",
+      "md5": "9107fd546b284301690a31809f6d23ca",
+      "verified": true
+    },
+    {
+      "id": 60403370,
+      "name": "03366_003_003_pcd_B.txt",
+      "path": "figshare_30860120/data/60403370/03366_003_003_pcd_B.txt",
+      "bytes": 50548,
+      "sha256": "dcfacce08fdf4da6d3230459bc791dfd2ad660d33ea8b8d98d52a964ca7333f5",
+      "md5": "f984bb3f51cb6302309531549c5b9e28",
+      "verified": true
+    },
+    {
+      "id": 60403373,
+      "name": "03366_003_002_pcd_A.txt",
+      "path": "figshare_30860120/data/60403373/03366_003_002_pcd_A.txt",
+      "bytes": 51640,
+      "sha256": "cdf71f5708031e44427fbc19d448dfa1f4001a5344d1c722e91e25f914ba516a",
+      "md5": "54dba1edf274337a7012597a0202b1a7",
+      "verified": true
+    },
+    {
+      "id": 60403376,
+      "name": "03366_003_004_pcd_C.txt",
+      "path": "figshare_30860120/data/60403376/03366_003_004_pcd_C.txt",
+      "bytes": 56376,
+      "sha256": "e18b73be104d9fb61e7b5646d5c37f14b5df10c6683fb4ed3caee5af0812bfcf",
+      "md5": "79348d20b1e5f1f1fecc5672dd87d845",
+      "verified": true
+    },
+    {
+      "id": 60403355,
+      "name": "DSC02293.JPG",
+      "path": "figshare_30860120/data/60403355/DSC02293.JPG",
+      "bytes": 4276757,
+      "sha256": "488c29b2a21e53d9f1c5aec818eb1f70437571b9ba79409d1374ed2360faad3e",
+      "md5": "d75ed938ad59f702db00f589f4cd3958",
+      "verified": true
+    },
+    {
+      "id": 60403313,
+      "name": "DSC02296.JPG",
+      "path": "figshare_30860120/data/60403313/DSC02296.JPG",
+      "bytes": 4982245,
+      "sha256": "b7827e7f693f328cb7b1bf616500f75bd09235c086452db3524a879a5aee0dcc",
+      "md5": "bb3bbf15737737c62ec1316a59966535",
+      "verified": true
+    },
+    {
+      "id": 60403361,
+      "name": "DSC02301.JPG",
+      "path": "figshare_30860120/data/60403361/DSC02301.JPG",
+      "bytes": 4774887,
+      "sha256": "490fd540c755b1b1d2707c22f138fe6791be5bf9a167d49fe4a2e34160c21a58",
+      "md5": "4042d9679e9650f29a0b3a9d0e72d318",
+      "verified": true
+    },
+    {
+      "id": 60403388,
+      "name": "shot.data",
+      "path": "figshare_30860120/data/60403388/shot.data",
+      "bytes": 960803,
+      "sha256": "a19b4fa5c8d6c8d83bcf162c47f5bb3bfc5b733746aab4b4a875ffba2c184b1c",
+      "md5": "e2e1ee9089aa95c1b428e8680a9fd4de",
+      "verified": true
+    },
+    {
+      "id": 60403394,
+      "name": "BE_3364.Asc",
+      "path": "figshare_30860120/data/60403394/BE_3364.Asc",
+      "bytes": 1221,
+      "sha256": "b954cd51b7f4ac34017ca368e36101c5dea554864205dbda4864c0f33c70c3f1",
+      "md5": "5dba0fe88ab829668b25b768aa4dce6d",
+      "verified": true
+    },
+    {
+      "id": 60403397,
+      "name": "BE_3364.Mcs",
+      "path": "figshare_30860120/data/60403397/BE_3364.Mcs",
+      "bytes": 2304,
+      "sha256": "97322ae46764f0ad5f46cff12dad412d64d809b067bead86f05228b3016742f3",
+      "md5": "5d7c814ac95e3345c2436ecca64deee8",
+      "verified": true
+    },
+    {
+      "id": 60403367,
+      "name": "DSC02319.JPG",
+      "path": "figshare_30860120/data/60403367/DSC02319.JPG",
+      "bytes": 4513159,
+      "sha256": "f344174b134e2fc49a366026cc772c32cecd8e9c444b5b489fb77d6f40523567",
+      "md5": "f000b70bb883bf6bb8ea1d90e68f4d5e",
+      "verified": true
+    },
+    {
+      "id": 60403364,
+      "name": "DSC02318.JPG",
+      "path": "figshare_30860120/data/60403364/DSC02318.JPG",
+      "bytes": 4556903,
+      "sha256": "ecc54b370c97f2e700034de2e3946a56cb41401502f478d95e6c176363dfe666",
+      "md5": "0f34392a6fcb4b350cc237c434a227e6",
+      "verified": true
+    },
+    {
+      "id": 60403385,
+      "name": "DSC02324.JPG",
+      "path": "figshare_30860120/data/60403385/DSC02324.JPG",
+      "bytes": 5338627,
+      "sha256": "fbea589baa349c8ca2a46087fe011473368550252b2d002fdd8f3a2f2363014a",
+      "md5": "daeafd77fed75040f031b4c562d52c57",
+      "verified": true
+    },
+    {
+      "id": 60403412,
+      "name": "AluminumAbsrobers.jpg",
+      "path": "figshare_30860120/data/60403412/AluminumAbsrobers.jpg",
+      "bytes": 4260060,
+      "sha256": "ec6ee7438d3c886f26b18276d658f683f67e1258138868d66fe0b9997bac7dc8",
+      "md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "verified": true
+    },
+    {
+      "id": 60403406,
+      "name": "DSC02326.JPG",
+      "path": "figshare_30860120/data/60403406/DSC02326.JPG",
+      "bytes": 5445637,
+      "sha256": "c19bf6598f7bb9fb4daaa99c15e91c0c44db563ee998b02cc420b03e3d8521fa",
+      "md5": "4b6dee38b02b59a3aaa97613f2cda701",
+      "verified": true
+    },
+    {
+      "id": 60403430,
+      "name": "3366Eoverview.tif",
+      "path": "figshare_30860120/data/60403430/3366Eoverview.tif",
+      "bytes": 1064816,
+      "sha256": "4a5c8dddb1e65511f90d9d7fe5abb09f17c25107e300a586362c9bd6b477599a",
+      "md5": "75104818f88113d761e36bd392f4d9eb",
+      "verified": true
+    },
+    {
+      "id": 60403433,
+      "name": "3366E_mimosaturaci_50x.tif",
+      "path": "figshare_30860120/data/60403433/3366E_mimosaturaci_50x.tif",
+      "bytes": 1064816,
+      "sha256": "1a7799aebb108124810bb6a4632564cfb25686ca893eadbeb95386e35fbadb19",
+      "md5": "1e6612aa51a60c7a139629b7a3e99d19",
+      "verified": true
+    },
+    {
+      "id": 60403436,
+      "name": "3366E_nahore_overview.tif",
+      "path": "figshare_30860120/data/60403436/3366E_nahore_overview.tif",
+      "bytes": 1064816,
+      "sha256": "4111d94548506c36fa2d62524879a9aff59a562b7a131a8fdc1e35473e1d4875",
+      "md5": "f002202ea8d6693eb29ad9d36c397b2d",
+      "verified": true
+    },
+    {
+      "id": 60403442,
+      "name": "Sequence  44   (UHSi241HS0125) _002.jpg",
+      "path": "figshare_30860120/data/60403442/Sequence  44   (UHSi241HS0125) _002.jpg",
+      "bytes": 193420,
+      "sha256": "06edcd88c5de9f443d054c85375a94826ad400154aca972910d60f86f74d5814",
+      "md5": "929b0b0daedcdcca7ba6d288c88c525a",
+      "verified": true
+    },
+    {
+      "id": 60403439,
+      "name": "Sequence  44   (UHSi241HS0125) _001.jpg",
+      "path": "figshare_30860120/data/60403439/Sequence  44   (UHSi241HS0125) _001.jpg",
+      "bytes": 190318,
+      "sha256": "4e9d80ee2efa217d74aa476cb7726ae287138f350bfc337680c36decbe3d7569",
+      "md5": "e3e48dec377353854c10b1ab7eae12ca",
+      "verified": true
+    },
+    {
+      "id": 60403382,
+      "name": "DSC02322.JPG",
+      "path": "figshare_30860120/data/60403382/DSC02322.JPG",
+      "bytes": 5682707,
+      "sha256": "fa519729c2b6886764effef5f870bf9ec507992e0398ae0a8f715f9d52aac70e",
+      "md5": "2cbf9e3be26d14654238e02c2bf33222",
+      "verified": true
+    },
+    {
+      "id": 60403409,
+      "name": "IMG_3845.JPG",
+      "path": "figshare_30860120/data/60403409/IMG_3845.JPG",
+      "bytes": 5550334,
+      "sha256": "6ae3136315efd7c3ca7058b0f6c95a3659aab303d23fb4db1e01221c138bf962",
+      "md5": "544b60dedda1809d8929facebb12323c",
+      "verified": true
+    },
+    {
+      "id": 60403451,
+      "name": "Sequence  44   (UHSi241HS0125) _003.jpg",
+      "path": "figshare_30860120/data/60403451/Sequence  44   (UHSi241HS0125) _003.jpg",
+      "bytes": 201270,
+      "sha256": "7484be27912216e4bd4c64919f4f0bd947af1108a59154f081ac2425d007ae92",
+      "md5": "5fe7e823ad06b6aab4904aedd3bc7961",
+      "verified": true
+    },
+    {
+      "id": 60403463,
+      "name": "Sequence  44   (UHSi241HS0125) _008.jpg",
+      "path": "figshare_30860120/data/60403463/Sequence  44   (UHSi241HS0125) _008.jpg",
+      "bytes": 195911,
+      "sha256": "1619d33d16f5be42bb71bd9b48188a6a304d784e9a4f33bcc70e9bb18fd951a1",
+      "md5": "b2df4f43a6bcaa2454509f8229444ce1",
+      "verified": true
+    },
+    {
+      "id": 60403460,
+      "name": "Sequence  44   (UHSi241HS0125) _007.jpg",
+      "path": "figshare_30860120/data/60403460/Sequence  44   (UHSi241HS0125) _007.jpg",
+      "bytes": 194766,
+      "sha256": "3423b494470a0a3a404379d88804f07ce4bcafb68dcf225fa66d3eb8dfe083bd",
+      "md5": "3b9a605849301d22259b200f602d3b4b",
+      "verified": true
+    },
+    {
+      "id": 60403391,
+      "name": "DSC02323.JPG",
+      "path": "figshare_30860120/data/60403391/DSC02323.JPG",
+      "bytes": 5605471,
+      "sha256": "f4688905e24369ac8c1130fe7817c3a00eab04519347f03ebd17f4358fb46782",
+      "md5": "4d335e7732650131d7df6f28711efa26",
+      "verified": true
+    },
+    {
+      "id": 60403457,
+      "name": "Sequence  44   (UHSi241HS0125) _004.jpg",
+      "path": "figshare_30860120/data/60403457/Sequence  44   (UHSi241HS0125) _004.jpg",
+      "bytes": 199314,
+      "sha256": "9b8fe4de8d7113febc9cad7ca0de290dcf1d606eac8b767eae7855f1999fe336",
+      "md5": "ade0ef8fbe6405725e9201c9db13d7c7",
+      "verified": true
+    },
+    {
+      "id": 60403454,
+      "name": "Sequence  44   (UHSi241HS0125) _006.jpg",
+      "path": "figshare_30860120/data/60403454/Sequence  44   (UHSi241HS0125) _006.jpg",
+      "bytes": 195157,
+      "sha256": "284120d9962c35c672a0aa7c1ca09033a27e1a96580db9d64153e39d8674dfb8",
+      "md5": "14f3ffbe0dd1b861259ee8cb07816aef",
+      "verified": true
+    },
+    {
+      "id": 60403403,
+      "name": "DSC02321.JPG",
+      "path": "figshare_30860120/data/60403403/DSC02321.JPG",
+      "bytes": 5952200,
+      "sha256": "824672975b5504434bdfe3c26f0d4cd7d4dabc75450567b7b0977112fc6d1cd5",
+      "md5": "e61e43661c1b77c26bc92987d8c06854",
+      "verified": true
+    },
+    {
+      "id": 60403484,
+      "name": "Sequence  44   (UHSi241HS0125) _010.jpg",
+      "path": "figshare_30860120/data/60403484/Sequence  44   (UHSi241HS0125) _010.jpg",
+      "bytes": 189986,
+      "sha256": "6769a57b0f59f6640db14e7467f2578ea4357a2cde23263e43b3f0d4de3d39e3",
+      "md5": "6cc9d2c7f26446153b7c8429d9ca2da5",
+      "verified": true
+    },
+    {
+      "id": 60403481,
+      "name": "09591_devB_Bdot.txt",
+      "path": "figshare_30860120/data/60403481/09591_devB_Bdot.txt",
+      "bytes": 408790,
+      "sha256": "d3f3f278cdb7fb6db9cf40b50b571df4c1668ce52b25f24bf0a124b7c2015452",
+      "md5": "99a407329211a17857e14ace9678238f",
+      "verified": true
+    },
+    {
+      "id": 60403478,
+      "name": "Sequence  44   (UHSi241HS0125) _012.jpg",
+      "path": "figshare_30860120/data/60403478/Sequence  44   (UHSi241HS0125) _012.jpg",
+      "bytes": 189625,
+      "sha256": "ddcbac707184c56ddc6fecba268f0c2df8a3e76fcfd056ba4ec413910bd345c4",
+      "md5": "c68e43656d520d9d0b26a150fa7a77fc",
+      "verified": true
+    },
+    {
+      "id": 60403427,
+      "name": "DSC02128.JPG",
+      "path": "figshare_30860120/data/60403427/DSC02128.JPG",
+      "bytes": 2786624,
+      "sha256": "bfe366c73fbca5a79a695633b5b008071c3081d61499435623a6399d96de90d1",
+      "md5": "76c7b06879a7e08cb806e02c2d495810",
+      "verified": true
+    },
+    {
+      "id": 60403472,
+      "name": "Sequence  44   (UHSi241HS0125) _005.jpg",
+      "path": "figshare_30860120/data/60403472/Sequence  44   (UHSi241HS0125) _005.jpg",
+      "bytes": 197849,
+      "sha256": "9fc263e5537776971e8f3e926c179e9629ac888896138a530137bdd578ed9f19",
+      "md5": "04901be6bd36265fc4cf14e17d859201",
+      "verified": true
+    },
+    {
+      "id": 60403469,
+      "name": "Sequence  44   (UHSi241HS0125) _011.jpg",
+      "path": "figshare_30860120/data/60403469/Sequence  44   (UHSi241HS0125) _011.jpg",
+      "bytes": 189501,
+      "sha256": "8e7172dd0cda55b78b698afadcb30b9c5eb19ce0dd98b9c6d074ab29b6082885",
+      "md5": "f57f95d4cdefc18dcc6a14350ac54fcb",
+      "verified": true
+    },
+    {
+      "id": 60403466,
+      "name": "Sequence  44   (UHSi241HS0125) _009.jpg",
+      "path": "figshare_30860120/data/60403466/Sequence  44   (UHSi241HS0125) _009.jpg",
+      "bytes": 193456,
+      "sha256": "f313d27bf47d3d2b8b6c5cbd30526718d14ea510f746eae1915a882a4e5d399b",
+      "md5": "3fe14e2c819423f2b2c8c07b13a8d74e",
+      "verified": true
+    },
+    {
+      "id": 60403445,
+      "name": "M2 66_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403445/M2 66_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "bytes": 2241296,
+      "sha256": "d4173e2384d8e574556ddb522c50c24fb2d40b8df894de95d2015943cc4e9992",
+      "md5": "a6bc351b6e2710677556ff48f7534e60",
+      "verified": true
+    },
+    {
+      "id": 60403517,
+      "name": "09591_devC_SiD10umAl.txt",
+      "path": "figshare_30860120/data/60403517/09591_devC_SiD10umAl.txt",
+      "bytes": 567991,
+      "sha256": "1d0e2beac823c1ce110b5099feed439b4101377dfd72ef6956aa625bf26e596b",
+      "md5": "8fccc1fc2198b2bc46425497bcfb59dd",
+      "verified": true
+    },
+    {
+      "id": 60403475,
+      "name": "3366-time-data.txt",
+      "path": "figshare_30860120/data/60403475/3366-time-data.txt",
+      "bytes": 4256463,
+      "sha256": "60a68b2b0ab86a5fb093474d5df4e34682061da7536b706ce5fc3a0e471711c5",
+      "md5": "fe34745cafca4b8e8426fa0e4635825a",
+      "verified": true
+    },
+    {
+      "id": 60403520,
+      "name": "09591_devC_SiD12.5Ti.txt",
+      "path": "figshare_30860120/data/60403520/09591_devC_SiD12.5Ti.txt",
+      "bytes": 580597,
+      "sha256": "93871646b0b0659ea3147622fbf43cdbb04793c17f9a28e42005f53dc00755af",
+      "md5": "d5499d12ab1478a6090cdb806246a8ef",
+      "verified": true
+    },
+    {
+      "id": 60403523,
+      "name": "09591_devA_Bdot.txt",
+      "path": "figshare_30860120/data/60403523/09591_devA_Bdot.txt",
+      "bytes": 12048,
+      "sha256": "c0129cb10d6335ab586ad3e310ce109110217f1f7c629275b1b4d8048c887a5e",
+      "md5": "92c0477b16eeb059235599a4ecadccc6",
+      "verified": true
+    },
+    {
+      "id": 60403526,
+      "name": "9591_Data.png",
+      "path": "figshare_30860120/data/60403526/9591_Data.png",
+      "bytes": 90144,
+      "sha256": "61d2ca2f0d2a9b4b4e0897f6663cc2005eae327a7b11e978bebde1526108ac8b",
+      "md5": "39a13000a8eb2507add26311f5e15cd2",
+      "verified": true
+    },
+    {
+      "id": 60403511,
+      "name": "09591_devC_PCD6umMylar.txt",
+      "path": "figshare_30860120/data/60403511/09591_devC_PCD6umMylar.txt",
+      "bytes": 591391,
+      "sha256": "7e8f952a6515870a2478d1369410957c275a84d48de0740b8d881c6d7eec95e7",
+      "md5": "4722ac00098055631847edd10938a95c",
+      "verified": true
+    },
+    {
+      "id": 60403505,
+      "name": "09591_devB_ISC.txt",
+      "path": "figshare_30860120/data/60403505/09591_devB_ISC.txt",
+      "bytes": 402700,
+      "sha256": "f7ad65b917b1f1a5573239674472d0c8d59770a42abc003af7b8e1360a3842bc",
+      "md5": "ec4d35a1aaa474b036e13d129786f108",
+      "verified": true
+    },
+    {
+      "id": 60403493,
+      "name": "W 66_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403493/W 66_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "bytes": 2947466,
+      "sha256": "a92c04861e2d0e35baebf51d1553fa7a97e1ccf5ff982dec3beeae151583d15f",
+      "md5": "63bf6ff737ff703dd260af3f854c00e0",
+      "verified": true
+    },
+    {
+      "id": 60403487,
+      "name": "3366E_mimosaturaci_150x.tif",
+      "path": "figshare_30860120/data/60403487/3366E_mimosaturaci_150x.tif",
+      "bytes": 3071916,
+      "sha256": "90a0d8a2cf112b3195263b7c63af92e63d435b582e6e5af073e2c8e5d25b671a",
+      "md5": "fa07be7557fb08ca249a7148acc58fb0",
+      "verified": true
+    },
+    {
+      "id": 60403502,
+      "name": "09591_devC_Bdot.txt",
+      "path": "figshare_30860120/data/60403502/09591_devC_Bdot.txt",
+      "bytes": 686375,
+      "sha256": "13e0c4281e556855c9800e081e805469f616fe431b8bfc214f36db1ff9070dd6",
+      "md5": "7e673bc86adf2c907f5b52c97a4c01ba",
+      "verified": true
+    },
+    {
+      "id": 60403499,
+      "name": "09591_devB_PFL.txt",
+      "path": "figshare_30860120/data/60403499/09591_devB_PFL.txt",
+      "bytes": 385337,
+      "sha256": "5ad50d4bd5cfb46fa3ed0913efee18618ca2b33a5224df1f090653d92157f985",
+      "md5": "b7b558f44ff546705cf60e1e85e668bf",
+      "verified": true
+    },
+    {
+      "id": 60403490,
+      "name": "shot9591-table-XP-2024-June-Xpinch_v4.xlsx",
+      "path": "figshare_30860120/data/60403490/shot9591-table-XP-2024-June-Xpinch_v4.xlsx",
+      "bytes": 14733,
+      "sha256": "a7004c4cf9c5872c7aedc3888e75fd9abae00b1443c0f75c60fa83521c8063fa",
+      "md5": "de0213c1118701875f8782d9a2595e80",
+      "verified": true
+    },
+    {
+      "id": 60403529,
+      "name": "Ion detector designation.txt",
+      "path": "figshare_30860120/data/60403529/Ion detector designation.txt",
+      "bytes": 225,
+      "sha256": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd",
+      "md5": "8cb15a6d36fa2803a8ea884984d741aa",
+      "verified": true
+    },
+    {
+      "id": 60403448,
+      "name": "A 66_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403448/A 66_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "bytes": 4034669,
+      "sha256": "a4d8a31b0825e93186f2dd3429876cdb3931354b215b2b10b6686dfe022254fd",
+      "md5": "679771c512912f37d4f4f5ab0b2ba978",
+      "verified": true
+    },
+    {
+      "id": 60403514,
+      "name": "3366E_nahore_50x.tif",
+      "path": "figshare_30860120/data/60403514/3366E_nahore_50x.tif",
+      "bytes": 3071916,
+      "sha256": "f10ab930c0ee0d7082edd2a34bceb0e4bcd7f9561e0b63b68fa0a80f41180bc5",
+      "md5": "453d4f202a2840f723d6a6b75f908a42",
+      "verified": true
+    },
+    {
+      "id": 60403508,
+      "name": "3366E_nahore_150x.tif",
+      "path": "figshare_30860120/data/60403508/3366E_nahore_150x.tif",
+      "bytes": 3071916,
+      "sha256": "b2ee1d01cc929b6362462fc0e94d77188af002c172702a7d6a1e659ef811be61",
+      "md5": "1039f40e168f0c53acc821f40c420023",
+      "verified": true
+    },
+    {
+      "id": 60403535,
+      "name": "3366E_mimosaturaci_50xB.tif",
+      "path": "figshare_30860120/data/60403535/3366E_mimosaturaci_50xB.tif",
+      "bytes": 3071916,
+      "sha256": "825d26d8c1b3e597f802f9d5b1e8bf7c1c5a4cf12ad1babb75e1ae49c20ef081",
+      "md5": "d8278a852f9e843a78bfc321e90ca578",
+      "verified": true
+    },
+    {
+      "id": 60403496,
+      "name": "3366E_50X_saturace.tif",
+      "path": "figshare_30860120/data/60403496/3366E_50X_saturace.tif",
+      "bytes": 3071916,
+      "sha256": "96d8069efe7e177e1ac731f93fe571f4aa5bec1b8783634c4e251d84edfc5dd3",
+      "md5": "4452b08310faf9b398c54a8621dce075",
+      "verified": true
+    },
+    {
+      "id": 60403538,
+      "name": "DSC09642.JPG",
+      "path": "figshare_30860120/data/60403538/DSC09642.JPG",
+      "bytes": 2890972,
+      "sha256": "cc1ad9f9f5c7da1a4890a235db67d62783d2fd475e703a553eca7d0c8ce88b98",
+      "md5": "13d91987a8ce8cc9a70cd393e83d83cf",
+      "verified": true
+    },
+    {
+      "id": 60403532,
+      "name": "DSC02076.JPG",
+      "path": "figshare_30860120/data/60403532/DSC02076.JPG",
+      "bytes": 5449817,
+      "sha256": "fb65947bf09ac3c29536043c2e808f42af224988462a3ca8deb0a8cab80e9f33",
+      "md5": "e05f364f0c86dbc5b53185e63c887bd8",
+      "verified": true
+    },
+    {
+      "id": 60403541,
+      "name": "XUV_3369.CR2",
+      "path": "figshare_30860120/data/60403541/XUV_3369.CR2",
+      "bytes": 11359559,
+      "sha256": "319a02c7599ba74ce3c081faaafa2cbf38c1c572831b421fd60fc3763d1e9165",
+      "md5": "fb0f2fc4f24a781730d1402955d2aeca",
+      "verified": true
+    },
+    {
+      "id": 60403547,
+      "name": "P-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403547/P-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "bytes": 2225510,
+      "sha256": "c10dd4760ed3213a4b7164d0549a4ced91548f6f528c404f73e6e9f38e6433b0",
+      "md5": "3d05cdf51c1e15fe6190e911cb29b483",
+      "verified": true
+    },
+    {
+      "id": 60403565,
+      "name": "DSC09643.JPG",
+      "path": "figshare_30860120/data/60403565/DSC09643.JPG",
+      "bytes": 3461066,
+      "sha256": "6b855f8afd8709d4e8d60141736069f0fee638e417037f952a04011d1b31bb98",
+      "md5": "d9f8693367767bc19591c3b69c517dd3",
+      "verified": true
+    },
+    {
+      "id": 60403544,
+      "name": "AluminumAbsorbers.jpg",
+      "path": "figshare_30860120/data/60403544/AluminumAbsorbers.jpg",
+      "bytes": 4260060,
+      "sha256": "ec6ee7438d3c886f26b18276d658f683f67e1258138868d66fe0b9997bac7dc8",
+      "md5": "5b4b0f4b1d9c14a0e0ce1a47bb0e05ae",
+      "verified": true
+    },
+    {
+      "id": 60403559,
+      "name": "DSC09661.JPG",
+      "path": "figshare_30860120/data/60403559/DSC09661.JPG",
+      "bytes": 3986179,
+      "sha256": "899cd5c0b833dab42faed632a0678af2467c49b54e4fd593697dd335b5265fc3",
+      "md5": "6b7c8487f0e85033197344ae9f6d3189",
+      "verified": true
+    },
+    {
+      "id": 60403562,
+      "name": "DSC09670.JPG",
+      "path": "figshare_30860120/data/60403562/DSC09670.JPG",
+      "bytes": 4396893,
+      "sha256": "aaf7c54ed7eb6263ebcabe9b45db1e1c65695f9bea853e28b6a37fb7273a4a7a",
+      "md5": "c1155d99e54a0711c601d213d2d2665e",
+      "verified": true
+    },
+    {
+      "id": 60403556,
+      "name": "MB1-91_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403556/MB1-91_CR39_(1hod-NaOH-6M-80deg).jpg",
+      "bytes": 2829145,
+      "sha256": "bc8ed3be161e4859a940e3dd77bc75c357947195576cea5cc32db8d13275d096",
+      "md5": "5d5fe5b481cce8faa723ca5e43a30b41",
+      "verified": true
+    },
+    {
+      "id": 60403553,
+      "name": "W-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403553/W-91_CR39_(3hod-NaOH-6M-80deg).jpg",
+      "bytes": 3253156,
+      "sha256": "c1a6517f067e51998cbf3fbddfedcb272bdc1c9ebf22d3e3a478dbb86dac0cca",
+      "md5": "2e448f1fee55156c622ffb4563b4c47c",
+      "verified": true
+    },
+    {
+      "id": 60403550,
+      "name": "DSC09644.JPG",
+      "path": "figshare_30860120/data/60403550/DSC09644.JPG",
+      "bytes": 3287766,
+      "sha256": "38cd3c283375a8a25213bb49b8aaf734357c78d0cc2835679972a5061107bbbd",
+      "md5": "e9b70734c99f8b854913b413c9eb1b55",
+      "verified": true
+    },
+    {
+      "id": 60403568,
+      "name": "A-91_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "path": "figshare_30860120/data/60403568/A-91_CR39_(2hod-NaOH-6M-80deg).jpg",
+      "bytes": 5785302,
+      "sha256": "4041a633248b893acbb503f1499fa7abfa2874914be3e64ce4fa620f56e2d1b6",
+      "md5": "a719d8c4f97bf3d8344e7a86463a8725",
+      "verified": true
+    },
+    {
+      "id": 60403571,
+      "name": "DSC02130.JPG",
+      "path": "figshare_30860120/data/60403571/DSC02130.JPG",
+      "bytes": 6139495,
+      "sha256": "09c5d0463bcb0cfe2ac93b362377138e2769cb6890bc28952806e3246559bdd0",
+      "md5": "ec7d906077bcfac9c1169a01c60c777c",
+      "verified": true
+    },
+    {
+      "id": 60403607,
+      "name": "E1-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403607/E1-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 16327938,
+      "sha256": "d73d0413729a647a8af627df1d7b9e830833e86d965492a67de31b0f9fb956de",
+      "md5": "927c0114c8632308f36f73607057d8e2",
+      "verified": true
+    },
+    {
+      "id": 60403610,
+      "name": "XUV_3366.CR2",
+      "path": "figshare_30860120/data/60403610/XUV_3366.CR2",
+      "bytes": 12351554,
+      "sha256": "eef4c7758892a4249e0a061dce3e4351902035ae25ebfb0c7a13c90a45db63f2",
+      "md5": "ed724b2d60789da313380d10a070d649",
+      "verified": true
+    },
+    {
+      "id": 60403616,
+      "name": "3369-W69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403616/3369-W69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 19646184,
+      "sha256": "e6810e6fb6bafe2f6107e3262c0793c39b1409b65ef2ab3c4278ddb6f75c9437",
+      "md5": "9f505002dc3a3566b7dca2e495f3b134",
+      "verified": true
+    },
+    {
+      "id": 60403613,
+      "name": "3369-E69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403613/3369-E69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 19540324,
+      "sha256": "3ceeb5fd95b427fa38bada9daef1e3a1b5068f24e3f7da489f80fc4e38d659dd",
+      "md5": "6a039f79cc77d3909446cbb4aef132d3",
+      "verified": true
+    },
+    {
+      "id": 60403619,
+      "name": "E2-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403619/E2-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 15558270,
+      "sha256": "1a462004dca01a44482fe3982e6ab77b13d3e9196bbe06ed8943074d85e783b4",
+      "md5": "5938590f130d1455260d522d29e6b076",
+      "verified": true
+    },
+    {
+      "id": 60403622,
+      "name": "3369-A69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403622/3369-A69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 22636100,
+      "sha256": "e63a714badd11e249ae13c7cf13cde08fc79aed41f940e57b0af90b665067b33",
+      "md5": "4d82f73fb7f8b13eec721c73c49ad024",
+      "verified": true
+    },
+    {
+      "id": 60403682,
+      "name": "9591-deflect_E2-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "path": "figshare_30860120/data/60403682/9591-deflect_E2-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "bytes": 16760604,
+      "sha256": "4b838b9681b66c89bb1773d81e45d9d07034a7d08cfe04b40ce3de5b5f3502c0",
+      "md5": "bf2bdf13d75f39ff000b4de264be8f64",
+      "verified": true
+    },
+    {
+      "id": 60403679,
+      "name": "3369-R69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403679/3369-R69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 24619684,
+      "sha256": "cc9094b420a9744d8522028a84b7f482714e361144774e6eb92d88f9bdfd80a9",
+      "md5": "0a72bd55d2949c4b5f2dbbec33b2750f",
+      "verified": true
+    },
+    {
+      "id": 60403685,
+      "name": "9591_E_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "path": "figshare_30860120/data/60403685/9591_E_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "bytes": 15796222,
+      "sha256": "7e4899ac3464b7ec488d8a327419da95c78bde5a327d99a5ea686c7a8c89bdae",
+      "md5": "a6bebc3c63f40b2896c6f30e8de57615",
+      "verified": true
+    },
+    {
+      "id": 60403691,
+      "name": "3366-W66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403691/3366-W66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 19762740,
+      "sha256": "ca86c6e0deb2cca6fb0224fe980709f763e1be5c5c1a3f87124760e9315bf2f4",
+      "md5": "d794a2717fc960a3f942b14eb78a1d46",
+      "verified": true
+    },
+    {
+      "id": 60403751,
+      "name": "3366-R66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403751/3366-R66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 21535694,
+      "sha256": "cf5a826a1cec136d585661e48d3ad3f25bdce9ad93769520953de7cebf47e63e",
+      "md5": "34824399a34ef94b69f309f7e5ee514e",
+      "verified": true
+    },
+    {
+      "id": 60403688,
+      "name": "Sequence  54   (UHSi241HS0125) .tif",
+      "path": "figshare_30860120/data/60403688/Sequence  54   (UHSi241HS0125) .tif",
+      "bytes": 25303056,
+      "sha256": "ace12644e70ec4dc4044c173b79cc056342d3a8380256699b943a0c2825ef12e",
+      "md5": "3c98f5acf23685e7931750b6f064eb27",
+      "verified": true
+    },
+    {
+      "id": 60403766,
+      "name": "3366-E66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403766/3366-E66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 23178662,
+      "sha256": "7c6677c386cd8b8a1d970373c42d6e90ecfe3aff8c8b9da22b47c19d2673010f",
+      "md5": "88a4690866b123fc803191321466a7a1",
+      "verified": true
+    },
+    {
+      "id": 60403769,
+      "name": "R-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403769/R-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 31638666,
+      "sha256": "d577640d15e18a4ab813da6b3005c14dc46f7a67606049b4fecc72f275e5161f",
+      "md5": "2d5fc2a411adae66a7e01fff08beb084",
+      "verified": true
+    },
+    {
+      "id": 60403772,
+      "name": "9591-spect_MB1-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "path": "figshare_30860120/data/60403772/9591-spect_MB1-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "bytes": 22729870,
+      "sha256": "58d41ec2ad709d120609e7b16925c3c1b278f0e8f1fe2379168c1be88e92c892",
+      "md5": "519926ac824cc9c69186abb87b130796",
+      "verified": true
+    },
+    {
+      "id": 60403775,
+      "name": "Sequence  44   (UHSi241HS0125) .tif",
+      "path": "figshare_30860120/data/60403775/Sequence  44   (UHSi241HS0125) .tif",
+      "bytes": 25303056,
+      "sha256": "d0551d7831478383bf1de8617d4ef2d4a44fba66cd15468f6010e115fdc208d4",
+      "md5": "03ba057a6cb17964a7cc79b7845bdaba",
+      "verified": true
+    },
+    {
+      "id": 60403784,
+      "name": "9591-wedge_W-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "path": "figshare_30860120/data/60403784/9591-wedge_W-91-RCF_48bit_2400dpi-noColorCorr.tif",
+      "bytes": 26868844,
+      "sha256": "d1ecbcfae9fc936c2672c4eef6d210dd55c3974ee59c7def456e97c72ffb3a03",
+      "md5": "64e32ec48e3b3bd48d86f918b55abc99",
+      "verified": true
+    },
+    {
+      "id": 60403778,
+      "name": "3366-A66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403778/3366-A66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "bytes": 27114030,
+      "sha256": "95d52a3cfb88d97f8c8d5089092e5cea0f3c2347d4c3b4db9331505a125360be",
+      "md5": "63be64062a1d9672e36349feb7ab4e38",
+      "verified": true
+    },
+    {
+      "id": 60403781,
+      "name": "R-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403781/R-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 29681166,
+      "sha256": "3dae033bd9dd85cdf566df25aec0609c40b4f453b0659b2a656cb80795060e0a",
+      "md5": "e9997fac026d97807b3abc6d66cb7c02",
+      "verified": true
+    },
+    {
+      "id": 60403787,
+      "name": "R-66_CR39_(_2hod-NaOH-6M-80deg_1hod-Ethan-NaOH-2N-4.1-60deg_1,13hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403787/R-66_CR39_(_2hod-NaOH-6M-80deg_1hod-Ethan-NaOH-2N-4.1-60deg_1,13hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 33415222,
+      "sha256": "700690b75efe424f307c5ffda695dc550891d0241eae98a677e105c5b98f2279",
+      "md5": "ef484212a6b1d42708fca96b4a1c6e6a",
+      "verified": true
+    },
+    {
+      "id": 60403790,
+      "name": "9591_R_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "path": "figshare_30860120/data/60403790/9591_R_91_6M-NaOH_80degC_2hod_Grayscale_16bit_2400dpi_NoColorCorr.tif",
+      "bytes": 30411894,
+      "sha256": "d0b3754f0ad56fb67c94be5302168d8453057bd7891a1c31466047caf22b8f87",
+      "md5": "83f4310590cde7c520451fdcae8394b7",
+      "verified": true
+    },
+    {
+      "id": 60403793,
+      "name": "9591-anisotropy_A-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "path": "figshare_30860120/data/60403793/9591-anisotropy_A-91_RCF_48bit_2400dpi-noColorCorr.tif",
+      "bytes": 42617640,
+      "sha256": "4b530360b8659f0d0c75e23e5dffafe548e37e99b5640831a717435c005f88b6",
+      "md5": "0f95d6c0a3fb871bb826388ed28acdb5",
+      "verified": true
+    },
+    {
+      "id": 60403796,
+      "name": "A-69_CR39_gray_16bit_2400dpi-noColorCorrection.tif",
+      "path": "figshare_30860120/data/60403796/A-69_CR39_gray_16bit_2400dpi-noColorCorrection.tif",
+      "bytes": 61143102,
+      "sha256": "46d88c7d60df7b5d56cf07930a96367406968069d9602b7221962d58f075dd45",
+      "md5": "0b77c52cb4ff9cc035d1a2a7b5123f07",
+      "verified": true
+    },
+    {
+      "id": 60403802,
+      "name": "Shot 9591 Step filters outside chamber.tif",
+      "path": "figshare_30860120/data/60403802/Shot 9591 Step filters outside chamber.tif",
+      "bytes": 160000688,
+      "sha256": "aa45dead733091e2ca4ea1953c568db8bbdf4965e69e096901e26e453ca0d1b7",
+      "md5": "43557bfff413036d0dc8509f37e3aff0",
+      "verified": true
+    }
+  ],
+  "books_output": "recovered_xlsx_cells.json",
+  "numeric_reader_checks": [
+    {
+      "id": 60402974,
+      "shape": [
+        10000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -551.8,
+      "time_max_file_unit": 1448.0,
+      "median_dt_file_unit": 0.20000000000000284,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -0.49689,
+      "amplitude_max_file_unit": 1.0,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403220,
+      "shape": [
+        10000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -550.8,
+      "time_max_file_unit": 1449.0,
+      "median_dt_file_unit": 0.20000000000000284,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -1.1119,
+      "amplitude_max_file_unit": 1.0,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403007,
+      "shape": [
+        10000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -1.5e-07,
+      "time_max_file_unit": 1.8498e-06,
+      "median_dt_file_unit": 2.0000000000001503e-10,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -6.614844,
+      "amplitude_max_file_unit": 13.3125,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403247,
+      "shape": [
+        10000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -1.5e-07,
+      "time_max_file_unit": 1.8498e-06,
+      "median_dt_file_unit": 2.0000000000001503e-10,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -14.874219,
+      "amplitude_max_file_unit": 13.377344,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403145,
+      "shape": [
+        200000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": 1e-11,
+      "time_max_file_unit": 2e-06,
+      "median_dt_file_unit": 0.0,
+      "monotonic_time": false,
+      "amplitude_min_file_unit": -0.8809375,
+      "amplitude_max_file_unit": 3.36,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403475,
+      "shape": [
+        200000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": 1e-11,
+      "time_max_file_unit": 2e-06,
+      "median_dt_file_unit": 9.9999999999584e-12,
+      "monotonic_time": false,
+      "amplitude_min_file_unit": -2.04,
+      "amplitude_max_file_unit": 4.030469,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403523,
+      "shape": [
+        502,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -1.6035e-07,
+      "time_max_file_unit": -1.6035e-07,
+      "median_dt_file_unit": 0.0,
+      "monotonic_time": false,
+      "amplitude_min_file_unit": -0.0,
+      "amplitude_max_file_unit": -0.0,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403505,
+      "shape": [
+        15000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -1.519134e-05,
+      "time_max_file_unit": 4.480466e-05,
+      "median_dt_file_unit": 4.0000000000003005e-09,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -449254.14105,
+      "amplitude_max_file_unit": 259079.47065,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    },
+    {
+      "id": 60403499,
+      "shape": [
+        15000,
+        2
+      ],
+      "reader_max_abs_difference": 0.0,
+      "time_min_file_unit": -1.517691e-05,
+      "time_max_file_unit": 4.481909e-05,
+      "median_dt_file_unit": 4.0000000000003005e-09,
+      "monotonic_time": true,
+      "amplitude_min_file_unit": -124940.084301,
+      "amplitude_max_file_unit": 74622.177723,
+      "amplitude_unit": "unknown unless explicitly labeled; no A/kA or local-field inference"
+    }
+  ],
+  "raw_export_transforms": [
+    {
+      "shot": "3369",
+      "raw_id": 60403007,
+      "export_id": 60402974,
+      "rows": 10000,
+      "raw_seconds_to_export_ns_shift": 401.79999999999995,
+      "max_time_transform_residual_ns": 2.2737367544323206e-13,
+      "raw_signal_peak": 13.3125,
+      "max_normalization_residual": 4.976525822542044e-07,
+      "identity_status": "numerical transform correspondence, not calibration or trigger validation"
+    },
+    {
+      "shot": "3366",
+      "raw_id": 60403247,
+      "export_id": 60403220,
+      "rows": 10000,
+      "raw_seconds_to_export_ns_shift": 400.79999999999995,
+      "max_time_transform_residual_ns": 2.2737367544323206e-13,
+      "raw_signal_peak": 13.377344,
+      "max_normalization_residual": 3.7222336513043075e-06,
+      "identity_status": "numerical transform correspondence, not calibration or trigger validation"
+    }
+  ],
+  "standalone_probe_headers": [
+    [
+      "Record Length",
+      "25000",
+      "Points"
+    ],
+    [
+      "Sample Interval",
+      "1.60000002e-011",
+      "s"
+    ],
+    [
+      "Trigger Point",
+      "3750",
+      "Samples"
+    ],
+    [
+      "Trigger Time",
+      "9.9195838e-012",
+      "s"
+    ],
+    [
+      "B dot probe",
+      "",
+      ""
+    ],
+    [
+      "Horizontial Offset",
+      "-6.00000008e-008",
+      "s"
+    ]
+  ],
+  "probe_dt_ps": 15.999999999999945,
+  "images": [
+    {
+      "id": 60403619,
+      "name": "E2-66_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "width_px": 2036,
+      "height_px": 3817,
+      "mode": "I;16",
+      "dpi": [
+        2400.0,
+        2400.0
+      ],
+      "resolution_unit_tag": null,
+      "interpretation": "scanner metadata only; no independent object-to-pixel calibration inferred"
+    },
+    {
+      "id": 60403766,
+      "name": "3366-E66-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "width_px": 971,
+      "height_px": 3973,
+      "mode": "RGB",
+      "dpi": [
+        2400.0,
+        2400.0
+      ],
+      "resolution_unit_tag": null,
+      "interpretation": "scanner metadata only; no independent object-to-pixel calibration inferred"
+    },
+    {
+      "id": 60403607,
+      "name": "E1-69_CR39_(2hod-NaOH-6M-80deg)-gray_16bit_2400dpi-noColorCorrection.tif",
+      "width_px": 2067,
+      "height_px": 3942,
+      "mode": "I;16",
+      "dpi": [
+        2400.0,
+        2400.0
+      ],
+      "resolution_unit_tag": null,
+      "interpretation": "scanner metadata only; no independent object-to-pixel calibration inferred"
+    },
+    {
+      "id": 60403613,
+      "name": "3369-E69-RCF_48bit_2400dpi_noColorCorrection.tif",
+      "width_px": 845,
+      "height_px": 3848,
+      "mode": "RGB",
+      "dpi": [
+        2400.0,
+        2400.0
+      ],
+      "resolution_unit_tag": null,
+      "interpretation": "scanner metadata only; no independent object-to-pixel calibration inferred"
+    },
+    {
+      "id": 60403430,
+      "name": "3366Eoverview.tif",
+      "width_px": 476,
+      "height_px": 745,
+      "mode": "RGB",
+      "dpi": [
+        96.0,
+        96.0
+      ],
+      "resolution_unit_tag": 2,
+      "interpretation": "scanner metadata only; no independent object-to-pixel calibration inferred"
+    }
+  ],
+  "shot_mapping": [
+    {
+      "shot": "3366",
+      "source_ids": "60402968;60403619;60403766",
+      "paper": "Fig.4",
+      "quantity": "gap and detector geometry",
+      "value": "E4 cached 2.7032786885 mm, formula 4.85/18.3*10.2; detector 95 mm; 10 um Al; grid A-4; 20 mm cylinder",
+      "kind": "recorded setup; cached gap derived from image ratio",
+      "time_basis": "time-integrated films",
+      "allowed": "conditional geometry/diagnostic construction",
+      "missing": "full detector pose and calibrated grid registration"
+    },
+    {
+      "shot": "3369?",
+      "source_ids": "60402968;60402974;60403007",
+      "paper": "Fig.2/3",
+      "quantity": "identity and derivative waveform",
+      "value": "row B5 literally 3069; filename 3366and3369; normalized output dIdt",
+      "kind": "unresolved row identity; raw/export numerical correspondence",
+      "time_basis": "raw s; export presumed ns, measured transform reported",
+      "allowed": "export transformation and sampling audit",
+      "missing": "authoritative row identity, normalization and synchronization recipe"
+    },
+    {
+      "shot": "3366",
+      "source_ids": "60403247;60403220",
+      "paper": "Fig.4",
+      "quantity": "raw/export derivative",
+      "value": "raw amplitude unknown; output peak 1",
+      "kind": "recorded derivative channel and normalized processing",
+      "time_basis": "raw s; shifted export presumed ns",
+      "allowed": "sampling/transform audit",
+      "missing": "coil sensitivity, integration baseline, signed I calibration"
+    },
+    {
+      "shot": "3366/3369 conditional",
+      "source_ids": "60402971",
+      "paper": "Fig.3/4 timing",
+      "quantity": "cable delay and channel distance",
+      "value": "I4 87.8 ns; I8 89.35 ns; I12 90.85 ns; nTOF 0.65/1.3 m",
+      "kind": "setup/calibration worksheet; formulas and cached values retained",
+      "time_basis": "scope-relative ns; applicability not automatically assigned",
+      "allowed": "identify needed corrections",
+      "missing": "uncertainties and complete per-shot trigger chain"
+    },
+    {
+      "shot": "unknown for standalone 3526.csv",
+      "source_ids": "60403070",
+      "paper": "unassigned",
+      "quantity": "remote B-dot",
+      "value": "16 ps nominal sample; label B dot probe; 3526.csv filename conflicts with unqualified 3369 association",
+      "kind": "raw remote derivative acquisition",
+      "time_basis": "scope s",
+      "allowed": "acquisition metadata",
+      "missing": "identity, local-field transfer, amplitude/sign and impulse response"
+    },
+    {
+      "shot": "9591",
+      "source_ids": "60403490;60403505;60403499;60403502",
+      "paper": "XP supplementary/other campaign; not Fig.4 same-shot",
+      "quantity": "current channels and geometry",
+      "value": "2.5 mm; 455 kA peak; 65 ns; E-91 at 90-91 mm",
+      "kind": "other-shot records",
+      "time_basis": "separate scopes; not a MAIZE field measurement",
+      "allowed": "separate experimental constraints",
+      "missing": "same-shot linkage to MAIZE witnesses"
+    },
+    {
+      "shot": "3366",
+      "source_ids": "klir2026.txt",
+      "paper": "Fig.4",
+      "quantity": "current at emission and duration",
+      "value": "Rogowski 260+-10 kA; shadow inversion 240+-30 kA; <1 ns from penumbra and current variation",
+      "kind": "reported measurement; magnetic inversion; conditional duration inference respectively",
+      "time_basis": "HXR-correlated inferred proton episode",
+      "allowed": "necessary-condition comparison with stated uncertainty",
+      "missing": "local Ez sign, integral, history; direct proton chronometry"
+    }
+  ],
+  "discriminating_constraint": true,
+  "constraint_scope": "Original acquisition intervals and raw/export transforms constrain whether current timing can resolve retained threshold gaps; not a local Ez measurement. Actual detector geometry permits a future calibrated mapping but present external-field/pose inputs are incomplete.",
+  "local_ez_measurement_found": false,
+  "local_ez_absence_scope": "No identified local Ez measurement among inspected tables, waveforms, acquisition metadata, and detector records; full byte inventory verified but not every image interpreted. No universal absence claim.",
+  "timing_route": {
+    "complete_cycle_estimate_s": 650,
+    "decision_change": "determine if existing current acquisition can test 15-17 ps retained threshold gaps; classify direct versus model-dependent timing use",
+    "inputs_available": "raw 0.2 ns Rogowski grid and published <1 ns inferred emission; three retained trajectory histories",
+    "missing": "local Ez/B synchronization, signed local-field transfer and response uncertainty"
+  },
+  "acceptance_route": {
+    "complete_cycle_estimate_s": 1100,
+    "decision_change": "conditional detector-compatible subset only if pose and exterior transport specified",
+    "inputs_available": "95 mm source-detector distance; grid magnification 26:69 in paper; raw scanner images and setup table",
+    "missing": "full detector pose/registration, exterior field map and accepted physical source; no reliable same-ray map from 5 mm proxy exit",
+    "launch": false
+  },
+  "next_test": "timing resolving-power comparison using existing histories, acquisition grids and stated signal definitions; do not infer field duration from total current",
+  "elapsed_s": 2.037059906986542
+}

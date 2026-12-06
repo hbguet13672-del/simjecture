@@ -1,0 +1,39 @@
+file_id,sheet,cell,formula,cached_value,literal_value,agrees_with_preserved_ooxml,uncertainty
+60402968,List1,B4,,3366,3366,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,E3,,mm,mm,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,E4,=4.85/18.3*10.2,2.7032786885245894,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,F4,,CH2+R25umAl,CH2+R25umAl,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,G4,,30,30,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,J3,,kV,kV,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,J4,,70,70,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,K3,,kA,kA,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,K4,,384,384,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,M3,,ns,ns,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,M4,,80,80,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,S4,,"M2-66, distance 113 mm","M2-66, distance 113 mm",True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,T4,,"E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder","E2-66+RCF, 95 mm distance, 10 um Al, grid A-4,  20 mm cylinder",True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,AG4,,"W66, smaller tilted, Slit 300 um, magnification 149:90","W66, smaller tilted, Slit 300 um, magnification 149:90",True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,AJ4,,Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz,Sandia B-dot at 6 cm (radially) and 1.2 cm height (above anode); NEW SCOPE -> 4 GHz,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,B5,,3069,3069,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,E5,=4.85/18.3*10.4,2.7562841530054643,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402968,List1,T5,,"E1-69+RCF, 95 mm distance, 20 um Al, grid A-2","E1-69+RCF, 95 mm distance, 20 um Al, grid A-2",True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,E3,,(m),(m),True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,F3,,ns,ns,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I3,,(ns),(ns),True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D4,,dI/dt 1,dI/dt 1,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,F4,=(196/2)-(2.22*5)+(0.18*5),87.80000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I4,=SUM(F4:H4),87.80000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D8,,dI/dt 2,dI/dt 2,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I8,=SUM(F8:H8),89.35000000000001,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D12,,dI/dt 3,dI/dt 3,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I12,=SUM(F12:H12),90.85000000000001,,False,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D9,,NTOF A1,NTOF A1,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,E9,,1.3,1.3,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,H9,,22.5,22.5,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I9,=SUM(F9:H9)+E9/0.3,97.83333333333333,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D10,,NTOF B1,NTOF B1,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,E10,,0.65,0.65,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,H10,,22.5,22.5,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I10,=SUM(F10:H10)+E10/0.3,100.66666666666667,,True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,D16,,HXR (NTOF A),HXR (NTOF A),True,not supplied in inspected cell; cache precision is not experimental accuracy
+60402971,3362,I16,=SUM(F16:H16),75.33333333333333,,False,not supplied in inspected cell; cache precision is not experimental accuracy

@@ -1,0 +1,8 @@
+{"role": "assistant"}
+CONTENT:
+下一项实验将直接承接这次审阅：对选定轨道，用守恒的 \(P_z=p_z+qA_z\) 重建动量角，核对独立 Boris 的三档步长和首次边界事件，并按相对极性整理逃逸条件。只有这些控制支持的轨道，才会作为自洽模拟需要挑战的替代解释。
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_1c8a100a86bc4c169f9f6b5a114b66fd", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom lab import lab\nfrom pathlib import Path\nimport json,shutil\ns=lab.status()\nr=next(x for x in s['experiments'] if x['id']=='exp_0bb914ef0999de2ae185ab44')\np=Path(r['workspace'])\nshutil.copyfile(p/'boris_result.json','boris_checked.json')\nprint((p/'orbit_boris_control.py').read_text()[:7000])\nprint(lab.explore('schema'))\nPY", "timeout_seconds": 30}

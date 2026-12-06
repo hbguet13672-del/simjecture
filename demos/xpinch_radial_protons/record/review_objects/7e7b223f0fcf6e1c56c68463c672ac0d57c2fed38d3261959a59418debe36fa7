@@ -1,0 +1,167 @@
+Exit code: 2
+ndary          6000   0.002822   0.002822   0.002822   0.06%\nFabArray<FAB>::SumBoundary_nowait()                 6000   0.002585   0.002585   0.002585   0.06%\nFillBoundaryAndSync_nowait(Vector)                  4000   0.002514   0.002514   0.002514   0.05%\nWarpX::OneStep()                                    2000   0.001088   0.001088   0.001088   0.02%\nWarpX::Evolve()                                        1  0.0004058  0.0004058  0.0004058   0.01%\nREG::WarpX::Evolve()                                   1  1.769e-06  1.769e-06  1.769e-06   0.00%\nOther                                              50048    0.02261    0.02261    0.02261   0.49%\n-------------------------------------------------------------------------------------------------\n\n-------------------------------------------------------------------------------------------------\nName                                              NCalls  Incl. Min  Incl. Avg  Incl. Max   Max %\n-------------------------------------------------------------------------------------------------\nREG::WarpX::Evolve()                                   1      4.407      4.407      4.407  96.37%\nWarpX::Evolve()                                        1      4.407      4.407      4.407  96.37%\nWarpX::Evolve::step                                 2000      4.406      4.406      4.406  96.33%\nWarpX::OneStep()                                    2000      3.195      3.195      3.195  69.85%\nWarpX::OneStep_nosub()                              2000      3.194      3.194      3.194  69.83%\nWarpX::SyncCurrent()                                2000      2.402      2.402      2.402  52.53%\nFillBoundary_nowait()                              42012      1.583      1.583      1.583  34.61%\nFilter::ApplyStencil(MultiFab)                      6000      1.568      1.568      1.568  34.29%\nablastr::utils::communication::SumBoundary          6000     0.7274     0.7274     0.7274  15.90%\nFabArray<FAB>::SumBoundary()                        6000     0.7245     0.7245     0.7245  15.84%\nFabArray<FAB>::SumBoundary_nowait()                 6000     0.7198     0.7198     0.7198  15.74%\nFillBoundary_nowait(Vector)                         8004      0.573      0.573      0.573  12.53%\nMultiReducedDiags::ComputeDiags()                   2000     0.4136     0.4136     0.4136   9.04%\nFillBoundaryAndSync_nowait(Vector)                  4000     0.3048     0.3048     0.3048   6.66%\nFillBoundaryAndSync_nowait()                       12000     0.3022     0.3022     0.3022   6.61%\nWarpX::EvolveB()                                    4000     0.2315     0.2315     0.2315   5.06%\nWarpX::EvolveE()                                    2000     0.1581     0.1581     0.1581   3.46%\nMultiFab::Copy()                                   30012    0.08459    0.08459    0.08459   1.85%\nwarpx_py_afterstep                                  2000     0.0783     0.0783     0.0783   1.71%\namrex::Copy()                                      30012    0.07688    0.07688    0.07688   1.68%\nFabArray::setVal()                                  6000    0.06841    0.06841    0.06841   1.50%\nWarpX::UpdateAuxilaryData()                         4002    0.02393    0.02393    0.02393   0.52%\nDiagnostics::FilterComputePackFlush()               2001    0.01765    0.01765    0.01765   0.39%\nFabArrayBase::getFB()                              42012    0.01388    0.01388    0.01388   0.30%\nOther                                              50048    0.03358    0.03358    0.03358   0.73%\n-------------------------------------------------------------------------------------------------\n\nEND REGION WarpX::Evolve()\nPinned Memory Usage:\n----------------------------------------------------------\nName                            Nalloc    AvgMem    MaxMem\n----------------------------------------------------------\nThe_Pinned_Arena::Initialize()       1     3   B  8192 KiB\nUnprofiled                          53  9453   B  9472   B\nWarpX::InitData()                    9  1530   B  1536   B\n----------------------------------------------------------\n\nCpu Memory Usage:\n---------------------------------------------------------\nName                            Nalloc   AvgMem    MaxMem\n---------------------------------------------------------\nWarpX::InitData()                   48   16 MiB    16 MiB\nFillBoundary_nowait()           468000  138 KiB  1048 KiB\nWarpX::SyncCurrent()             18000  356 KiB   989 KiB\nFilter::ApplyStencil(MultiFab)   60000   49 KiB   193 KiB\n---------------------------------------------------------\n\nAMReX (26.07) finalized",
+          "stderr": "/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:264: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:268: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:272: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Efield_aux\", idir=2, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:276: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=0, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:280: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=1, level=level)\n/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/fields.py:284: UserWarning: The fields wrapper is now obsolete and should not be used. The\n            recommended way of obtaining the MultiFabs is directly from the register.\n            This is done using the 'sim.fields.get' routine where 'sim' is a PICMI\n            Simulation instance or the 'warpx' instance of pywarpx.WarpX.\n  return MultiFabWrapper(mf_name=\"Bfield_aux\", idir=2, level=level)",
+          "timed_out": false,
+          "cancelled": false,
+          "workspace_exceeded": false,
+          "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+          "peak_workspace_bytes": 8963147,
+          "retained_workspace_bytes": 8958905,
+          "partial_outputs": {},
+          "omitted_output_count": 0,
+          "output_collection_errors": [],
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "heartbeat_count": 0,
+          "wall_seconds": 4.884417674969882,
+          "workspace_bytes": 8958905,
+          "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+          "simulation_policy": {
+            "mode": "health_review",
+            "review_after_seconds": 7200,
+            "review_interval_seconds": 900
+          },
+          "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+          "resource_limits": {
+            "max_file_bytes": 4294967296,
+            "max_workspace_bytes": 4294967296,
+            "max_memory_bytes": 4294967296
+          }
+        },
+        "artifacts": {
+          "field_ledger.json": {
+            "sha256": "e66486d782d6449b0b3eef725da6f50f838790dc4f587687ff3faac105534800",
+            "bytes": 4502
+          },
+          "field_ledger.py": {
+            "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+            "bytes": 4242
+          },
+          "field_raw.tar.gz": {
+            "sha256": "1e3bed5094de5ea4da5465440d37d494a0166172c1e5188be3f5bc7a8e520aaa",
+            "bytes": 280401
+          },
+          "raw/fields/fields/openpmd_000000.h5": {
+            "sha256": "c37579149044c7aaa74676d9bde33c8bd2a76bfc2b4f4b609ccded74b2e63939",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/openpmd_002000.h5": {
+            "sha256": "bbfb1ee8edfad82bd0e77d536424ef9dd102660c0075fba0c5ae4fe6d2133bcb",
+            "bytes": 3960457
+          },
+          "raw/fields/fields/paraview.pmd": {
+            "sha256": "70cdbee5690cb452b621ef5a3129fa9237410b4f93d41ec84ec2887b3f64e6cc",
+            "bytes": 16
+          },
+          "raw/reduced/field_energy.txt": {
+            "sha256": "b05b34025325ca53a578d8a975125fd69310374c73bb99c2de127b530a41de7e",
+            "bytes": 177044
+          },
+          "raw/reduced/poynting.txt": {
+            "sha256": "9f6b835f7b7b3a1a5a2bb2e78b289263dfa386b489f45fe340b2ea196d8d7843",
+            "bytes": 565503
+          },
+          "requested_inputs": {
+            "sha256": "74d407728cea14a562e60f99c425cf351bb8ded1aea01c8e65d8c9c8d02888b8",
+            "bytes": 1777
+          },
+          "used_inputs": {
+            "sha256": "15d3cb6d2be1e0622fa21eed11229923b6fd475ee45ad958eb8d1794744d2f29",
+            "bytes": 4506
+          }
+        },
+        "missing_outputs": [],
+        "input_mutations": [],
+        "output_findings": [],
+        "scientific_status": "unreviewed",
+        "finished_at": 1796454608.0623102,
+        "receipt_reference": {
+          "path": "experiments/exp_aed4df4ce709b911e0129312.json",
+          "sha256": "984c640af036f70935d282ba84fbe8d3db79d4d36bd511b8b1762320ee125f81"
+        }
+      },
+      "documents": {
+        "field_ledger.json": "{\n  \"boundary\": \"closed\",\n  \"relative_residual\": 7.990582151859365e-06,\n  \"residual_j\": 0.00016961871973464326,\n  \"initial_field_j\": 21.227329437464565,\n  \"final_native_field_j\": 21.2274990561843,\n  \"final_quadrature_field_j\": 21.227499041799653,\n  \"quadrature_native_final_difference_j\": -1.4384646362941567e-08,\n  \"initial_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 0.0,\n    \"Bx\": 10.613664718732283,\n    \"By\": 10.613664718732283,\n    \"Bz\": 0.0\n  },\n  \"final_components_j\": {\n    \"Ex\": 0.0,\n    \"Ey\": 0.0,\n    \"Ez\": 18.390175762017968,\n    \"Bx\": 1.4186616398908443,\n    \"By\": 1.418661639890844,\n    \"Bz\": 0.0\n  },\n  \"outward_poynting_j\": 0.0,\n  \"outward_poynting_faces_j\": [\n    -9.20164706971203e-16,\n    2.49429061525001e-16,\n    0.0,\n    9.20164706971203e-16,\n    -2.49429061525001e-16,\n    0.0\n  ],\n  \"actual_end_ns\": 0.0040000000000002004,\n  \"actual_steps\": 2000,\n  \"wall_seconds\": 4.475483366986737,\n  \"quadrature_history\": [\n    {\n      \"step\": 1,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0009130276834850333,\n        \"Bx\": 10.613208264504706,\n        \"By\": 10.613208264504705,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.0036502035989907367,\n        \"Bx\": 10.611839855130345,\n        \"By\": 10.611839855130345,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 10,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 0.08975109101773833,\n        \"Bx\": 10.5687949242047,\n        \"By\": 10.5687949242047,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 100,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 4.117953861121688,\n        \"Bx\": 8.554726527973385,\n        \"By\": 8.554726527973385,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 14.381999843891471,\n        \"Bx\": 3.42272244659418,\n        \"By\": 3.42272244659418,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 16.286653661459606,\n        \"Bx\": 2.4703981876711842,\n        \"By\": 2.4703981876711847,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 4.356889758248442,\n        \"Bx\": 8.43526440436513,\n        \"By\": 8.43526440436513,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 8.904387267753378,\n        \"Bx\": 6.161529710836649,\n        \"By\": 6.161529710836648,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1250,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 17.780343748269008,\n        \"Bx\": 1.7235639913299483,\n        \"By\": 1.7235639913299479,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1500,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 9.803170495645801,\n        \"Bx\": 5.712132033895637,\n        \"By\": 5.712132033895638,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 1750,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 2.201625885735169,\n        \"Bx\": 9.512888539821923,\n        \"By\": 9.512888539821923,\n        \"Bz\": 0.0\n      }\n    },\n    {\n      \"step\": 2000,\n      \"components_j\": {\n        \"Ex\": 0.0,\n        \"Ey\": 0.0,\n        \"Ez\": 18.390175762017968,\n        \"Bx\": 1.4186616398908443,\n        \"By\": 1.418661639890844,\n        \"Bz\": 0.0\n      }\n    }\n  ],\n  \"headers\": {\n    \"field_energy.txt\": \"#[0]step() [1]time(s) [2]total_lev0(J) [3]E_lev0(J) [4]B_lev0(J)\",\n    \"poynting.txt\": \"#[0]step() [1]time(s) [2]outward_power_lo_x(W) [3]outward_power_lo_y(W) [4]outward_power_lo_z(W) [5]outward_power_hi_x(W) [6]outward_power_hi_y(W) [7]outward_power_hi_z(W) [8]integrated_energy_loss_lo_x(J) [9]integrated_energy_loss_lo_y(J) [10]integrated_energy_loss_lo_z(J) [11]integrated_energy_loss_hi_x(J) [12]integrated_energy_loss_hi_y(J) [13]integrated_energy_loss_hi_z(J)\"\n  },\n  \"qualification\": \"\\u8bef\\u5dee\\u5b9a\\u4f4d\\u63a2\\u7d22\\uff1b\\u4e0d\\u4ee5\\u7eaf\\u573a\\u6b8b\\u5dee\\u6263\\u9664\\u52a0\\u8f7d\\u6b8b\\u5dee\\uff1b\\u95ed\\u5408\\u5468\\u671f\\u4ee3\\u7406\\u4e0d\\u4ee3\\u8868\\u5b9e\\u9a8c\\u7535\\u6781\\u3002\",\n  \"advice_refs\": [\n    \"f532df143f894dc192bff760cee1b94d\",\n    \"39f6d0f877464fa89615ccac36d28c09\"\n  ],\n  \"checks\": {\n    \"completed\": true,\n    \"finite\": true\n  }\n}"
+      },
+      "sources": {
+        "field_ledger.py": "\"\"\"Pure Maxwell control for xpinch_field_ledger. No subtraction from loaded residuals.\nLinked revised advice f532df143f894dc192bff760cee1b94d,39f6d0f877464fa89615ccac36d28c09.\n\"\"\"\nimport os\nos.environ['OMP_NUM_THREADS']='4'\nimport argparse,json,math,time,tarfile\nfrom pathlib import Path\nimport numpy as np\nfrom pywarpx import picmi,fields,callbacks\np=argparse.ArgumentParser();p.add_argument('--boundary',choices=['open','closed'],required=True);p.add_argument('--steps',type=int,default=2000);p.add_argument('--dt-fs',type=float,default=2.);a0=p.parse_args()\nc=299792458.;eps=8.8541878128e-12;mu=1.25663706212e-6\ncells=np.array([32,32,80]);lo=np.array([-.5e-3,-.5e-3,0]);hi=np.array([.5e-3,.5e-3,2.5e-3]);spacing=(hi-lo)/cells\npbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing','absorbing','periodic']\nbc=['periodic']*3 if a0.boundary=='closed' else ['absorbing_silver_mueller','absorbing_silver_mueller','periodic']\ngrid=picmi.Cartesian3DGrid(number_of_cells=cells.tolist(),lower_bound=lo.tolist(),upper_bound=hi.tolist(),lower_boundary_conditions=bc,upper_boundary_conditions=bc,lower_boundary_conditions_particles=pbc,upper_boundary_conditions_particles=pbc,warpx_max_grid_size=32)\nsim=picmi.Simulation(solver=picmi.ElectromagneticSolver(grid=grid,method='Yee'),time_step_size=a0.dt_fs*1e-15,max_steps=a0.steps,particle_shape=1,verbose=0,warpx_evolve_scheme=picmi.ExplicitEvolveScheme(),warpx_random_seed=271828,warpx_used_inputs_file='used_inputs')\na=.15e-3;I=260e3;rr='(x*x+y*y+1.e-40)';bf=f'{mu*I/(2*math.pi):.17g}*(1-exp(-{rr}/({a*a:.17g})))/{rr}'\nsim.add_applied_field(picmi.AnalyticInitialField(Ex_expression='0.0',Ey_expression='0.0',Ez_expression='0.0',Bx_expression=f'-y*({bf})',By_expression=f'x*({bf})',Bz_expression='0.0',warpx_do_initial_div_cleaning=False))\nfor name,typ in [('field_energy','FieldEnergy'),('poynting','FieldPoyntingFlux')]:sim.add_diagnostic(picmi.ReducedDiagnostic(name=name,diag_type=typ,period=1,path='raw/reduced/'))\nsim.add_diagnostic(picmi.FieldDiagnostic(name='fields',grid=grid,period=a0.steps,data_list=['E','B'],write_dir='raw/fields',warpx_format='openpmd',warpx_openpmd_backend='h5',warpx_openpmd_encoding='f'))\nsim.write_input_file(file_name='requested_inputs');start=time.monotonic();sim.initialize_inputs();sim.initialize_warpx()\ndef quadrature():\n out={}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:]);w=np.ones(arr.shape)\n  for ax in range(3):\n   if arr.shape[ax]==cells[ax]+1:\n    sl=[slice(None)]*3;sl[ax]=0;w[tuple(sl)]*=.5;sl[ax]=-1;w[tuple(sl)]*=.5\n  out[component]=float(np.sum(arr*arr*w)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))\n return out\ninitial=quadrature();hist=[];step=0\ndef sample():\n global step\n step+=1\n if step in [1,2,10,100,a0.steps] or step%250==0:hist.append({'step':step,'components_j':quadrature()})\ncallbacks.installafterstep(sample);sim.step(a0.steps);elapsed=time.monotonic()-start\nfinal=quadrature();fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'));flux=float(pf[-1,8:14].sum());ini=sum(initial.values());res=float(fe[-1,2])+flux-ini\nresult={'boundary':a0.boundary,'relative_residual':res/ini,'residual_j':res,'initial_field_j':ini,'final_native_field_j':float(fe[-1,2]),'final_quadrature_field_j':sum(final.values()),'quadrature_native_final_difference_j':sum(final.values())-float(fe[-1,2]),'initial_components_j':initial,'final_components_j':final,'outward_poynting_j':flux,'outward_poynting_faces_j':pf[-1,8:14].tolist(),'actual_end_ns':float(fe[-1,1])*1e9,'actual_steps':int(fe[-1,0]),'wall_seconds':elapsed,'quadrature_history':hist,'headers':{f.name:f.read_text().splitlines()[0] for f in Path('raw/reduced').glob('*.txt')},'qualification':'误差定位探索；不以纯场残差扣除加载残差；闭合周期代理不代表实验电极。','advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09'],'checks':{'completed':int(fe[-1,0])==a0.steps,'finite':bool(np.isfinite(fe).all() and np.isfinite(pf).all())}}\nPath('field_ledger.json').write_text(json.dumps(result,indent=2,allow_nan=False))\nwith tarfile.open('field_raw.tar.gz','w:gz') as tf:tf.add('raw')\n"
+      },
+      "source_references": {
+        "field_ledger.py": {
+          "path": "review_objects/f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "sha256": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d",
+          "bytes": 4242,
+          "read_only": true,
+          "included_inline": true
+        }
+      },
+      "remote_inputs": {},
+      "raw_artifacts": {
+        "field_raw.tar.gz": {
+          "sha256": "1e3bed5094de5ea4da5465440d37d494a0166172c1e5188be3f5bc7a8e520aaa",
+          "bytes": 280401
+        },
+        "requested_inputs": {
+          "sha256": "74d407728cea14a562e60f99c425cf351bb8ded1aea01c8e65d8c9c8d02888b8",
+          "bytes": 1777
+        },
+        "used_inputs": {
+          "sha256": "15d3cb6d2be1e0622fa21eed11229923b6fd475ee45ad958eb8d1794744d2f29",
+          "bytes": 4506
+        }
+      },
+      "output_findings": []
+    }
+  ],
+  "validation_experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306",
+    "exp_03b3dc88db99f322daac60fe",
+    "exp_aed4df4ce709b911e0129312"
+  ],
+  "blockers": [],
+  "limitations": [
+    "完整加载残差为氢增能5.74倍，不能认定能量闭合或作机制归因。",
+    "末态原生Yee交错数组未保留，导出单元中心场平方积分不等于原生场能。",
+    "分层抽样改善初态覆盖，未证明高能尾部及电功收敛。",
+    "边界及初始库存未实验映射，电子尺度未解析；短窗不支持MeV发射复现。",
+    "重新记账不等于数值修复；纯场残差不得从加载残差扣除。"
+  ],
+  "instrument_sources": {
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+    "sources": {},
+    "source_references": {},
+    "omitted": {
+      "bin/python": "Large identity file; not included in the compact text review bundle"
+    },
+    "authority": "Hash-bound runtime text dependencies; not method qualification"
+  }
+}{
+  "id": "note_1c529428d786d190e7b5983f",
+  "created_at": 1796455359.848159,
+  "authority": "worker_note",
+  "statement": "承接已revise意见b203969822f74e6bb8aec9460f8261d6及director_273888e8f0ec162f67f5d103：加载轨迹与后处理已完成，残差−0.564737161868397 J为氢增能5.74169159倍，阻断机制归因。REPAIR_DECISION.md、WINDOW_PLAN.md、window_budget.json已核销原4200秒及1200秒子周期，未重新起算。先请求4ps诊断范围独立方法审查；不将记账改善称作数值修复，不扣纯场残差。后继实验需固定几何与共同初态/供能基准，显式记账电荷补充或电子定向流干预引入的电荷、电流及能量，保留完整Maxwell反馈，测Wr/Wphi/Wz、终态能角及偏转；优先判定下一自洽实验应操纵的源变量。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad",
+    "exp_d244b2792f93dab621fd1306",
+    "exp_03b3dc88db99f322daac60fe",
+    "exp_aed4df4ce709b911e0129312"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {
+    "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13",
+    "exp_d244b2792f93dab621fd1306": "3bc4be975b3e69e740102ef8ceeb217c2b7dd6d5dbfee29572a0976e6499db40",
+    "exp_03b3dc88db99f322daac60fe": "e139274209904dcca3c4c7c855ae00b4237db74225f36e40f0f9ec1204c9184a",
+    "exp_aed4df4ce709b911e0129312": "be05a6ff76f1c127f54a23bc0d0deabbe8ce8f239ad17a5127f663188337c951"
+  }
+}ls: cannot access 'ELECTRODE_FINDINGS.md': No such file or directory
+ls: cannot access 'NEXT_DISCRIMINATOR.md': No such file or directory
+ls: cannot access 'RESULTS.md': No such file or directory
+
+Full console and rotated archives: tool_logs/5edc3055ae56479d9aeba1fdea0a3009/

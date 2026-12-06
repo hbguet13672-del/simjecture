@@ -306,9 +306,13 @@ class Workspace(MachineWorkspace, ProjectCollections):
     def research_launch_options(self, payload, completion_policy):
         version = self.research_version()
         return dict(
-            **({"global_goal_review": payload.get("global_goal_review", {})}
+            **({"global_goal_review": payload.get("global_goal_review", {"enabled": False})}
+               if version == "enhanced" else {}),
+            **({"workflow_policy": payload.get("workflow_policy", "science_first")}
                if version == "enhanced" else {}),
             workflow_version=version,
+            **({"exploration_structure": payload.get("exploration_structure", "auto")}
+               if version == "enhanced" else {}),
             completion_policy=(
                 "answer" if version == "original" and completion_policy == "explore"
                 else completion_policy
@@ -323,13 +327,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
 
     def scientific_taste_default(self):
         from ..research_taste import TasteConfig
-        from ..scientific_contracts import MODULES
-
         config = load(self.scientific_taste_path)
-        if not self.scientific_taste_path.is_file() and self.research_version_path.is_file():
-            config = dict(
-                mode="active", local_advisor="active", extensions={k: "active" for k in MODULES}
-            )
         return TasteConfig.model_validate(config).model_dump(mode="json")
 
     def save_scientific_taste(self, payload):
@@ -1345,6 +1343,7 @@ class Workspace(MachineWorkspace, ProjectCollections):
                 f"- [Evidence ledger]({relative}/STUDY_LEDGER.md)",
                 f"- [Recorded simulations and outputs]({relative}/experiments/)",
                 f"- [Results index]({relative}/RESULTS_INDEX.md)",
+                f"- [Simulation figures]({relative}/VISUALIZATIONS.md)",
                 "",
             ]
         (directory / "README.md").write_text("\n".join(lines))
@@ -1955,7 +1954,9 @@ class Workspace(MachineWorkspace, ProjectCollections):
                 from ..global_goal_review import ReviewConfig
 
                 brief["global_goal_review"] = ReviewConfig.model_validate(
-                    payload.get("global_goal_review", prior.get("global_goal_review", {}))
+                    payload.get(
+                        "global_goal_review", prior.get("global_goal_review", {"enabled": False})
+                    )
                 ).model_dump()
             policy = payload.get(
                 "completion_policy",
@@ -1964,6 +1965,11 @@ class Workspace(MachineWorkspace, ProjectCollections):
             if policy not in {"answer", "repair", "explore"}:
                 raise ValueError("Choose answer, repair or explore completion")
             brief["completion_policy"] = policy
+            from ..research_diagrams import validate_structure
+
+            brief["exploration_structure"] = validate_structure(payload.get(
+                "exploration_structure", prior.get("exploration_structure", "auto")
+            ))
             if policy == "explore" and self.research_version() == "enhanced":
                 from ..scientific_exploration import FreeExplorationConfig
 

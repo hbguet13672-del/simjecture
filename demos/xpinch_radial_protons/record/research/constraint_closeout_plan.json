@@ -1,0 +1,14 @@
+{
+  "id": "note_a139113cfbd9174d326c9f8a",
+  "created_at": 1796480697.7606313,
+  "authority": "worker_note",
+  "statement": "承接b00c59217270491d8053e23876aa9967已revise及director_fef2bd3a6c2fe2a92124bb66：完成来源/公式控制实际回执exp_d7c71b5f41d373c7d6c308eb、exp_990cdf121174b3599543b59e；两路线缺共同时间/局域Ez映射及探测器配准/外场，规划出口blocked。原2400秒不重置；仅更新既有PNG引用和RESULTS.md，提交独立报告评估。synthesize_constraint_audit.py新增汇总绘图准入拒绝，无成功执行；不绕过运行。相同几何零轴向电压配对仅列未来合格场形成比较控制。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {}
+}

@@ -1,0 +1,58 @@
+{
+  "id": "exp_ffb1942f18a80230a14c836f",
+  "created_at": 1796448579.0104098,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "evidence",
+  "source": "finite_gap_orbits.py",
+  "inputs": {
+    "finite_gap_orbits.py": "2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "08a935db9b00a11ca906ca0c4394b66397a5f4eae5c87bc414261744b8bc5317",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_91e5c2f6a3c46507c3ec1829",
+  "measured_wall_seconds": 80.75031938694883,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "orbit_result.json": {
+      "sha256": "ffd01daaeeffcb697e53f3b9779e2eeb46e304d27b4de7740af14f735789979e",
+      "reported_values": {
+        "completed": true,
+        "cases": 4608,
+        "reference_max_angle_deg": 106.52517103487867,
+        "energy_error": 2.2046278136400588e-09,
+        "canonical_error": 3.628026483681879e-07,
+        "radial_escape_count": 483,
+        "radial_boundary_count": 515,
+        "timeouts": 0,
+        "zero_field_time_error_ns": 1.3877787807814457e-16,
+        "wall_seconds": 79.85981729195919,
+        "assumptions.E": "0",
+        "assumptions.current": "static uniform cylinder inside a; 1/r exterior; no return current"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "orbit_progress.json": {
+      "sha256": "ee2c8f445627841feae7699d7a26129d14b72dca28b84764a0de09565f340570",
+      "reported_values": {
+        "completed_cases": 4601,
+        "wall_seconds": 79.11615178501233
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "65310b9f9cac26fba600935cbf946dd63d1ed0cd387f287e044c88e471bc492a"
+}

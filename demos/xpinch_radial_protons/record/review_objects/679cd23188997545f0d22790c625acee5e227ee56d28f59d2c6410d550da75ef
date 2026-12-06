@@ -1,0 +1,143 @@
+{
+  "id": "exp_0deb5e55e360859f26dae706",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796462708.762963,
+  "timeout": 12588.442586421967,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_102a7ac0524fa4b78b4481b7",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "analyze_orbit_timing.py",
+    "args": [],
+    "inputs": {
+      "analyze_orbit_timing.py": "2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6",
+      "timing_inputs/axial_traces.npz": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+      "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "timing_inputs/axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "orbit_timing.json",
+    "orbit_timing.png",
+    "ORBIT_TIMING.md"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "max_endpoint_error_mev": [
+      "orbit_timing.json",
+      "max_endpoint_error_mev"
+    ],
+    "max_event_bracket_ps": [
+      "orbit_timing.json",
+      "max_event_bracket_ps"
+    ],
+    "selected_min_delay_ps": [
+      "orbit_timing.json",
+      "selected_min_delay_ps"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_4882f6e179a30cba3bb8b9b4",
+  "research_direction": "retained_orbit_timing",
+  "pid": 652120,
+  "worker_identity": {
+    "pid": 652120,
+    "starttime": "36318175",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_0deb5e55e360859f26dae706"
+    ],
+    "launched_at": "2026-12-05T09:25:09.094930+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796462709.0951614,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "{\"selected_min_delay_ps\": 15.55740688096364, \"selected_min_delay_lower_ps\": 15.41737111156963, \"max_event_bracket_ps\": 0.25, \"max_endpoint_error_mev\": 3.979039320256561e-12, \"selected_saved_count\": 3, \"max_work_error_mev\": 4.871658632055187e-13}",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 1497514,
+    "retained_workspace_bytes": 866761,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.008857104985509,
+    "workspace_bytes": 866761,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "ORBIT_TIMING.md": {
+      "sha256": "102c3be747311880b3a9ad98fa883e51bbb42d8688ebd80755bc175c3fccdd73",
+      "bytes": 1118
+    },
+    "analyze_orbit_timing.py": {
+      "sha256": "2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6",
+      "bytes": 6521
+    },
+    "orbit_timing.json": {
+      "sha256": "262891170a54a205c451257eaf30220f580d3a01f96c02799e5cf438ebb71696",
+      "bytes": 10265
+    },
+    "orbit_timing.png": {
+      "sha256": "4a8a08c14f3e8948cb0119c0ef2d90d8c8483f3ff93ffb250e8a9ef0dbbd4582",
+      "bytes": 224625
+    },
+    "timing_inputs/axial_cold_start.py": {
+      "sha256": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+      "bytes": 4828
+    },
+    "timing_inputs/axial_table.json": {
+      "sha256": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+      "bytes": 203612
+    },
+    "timing_inputs/axial_traces.npz": {
+      "sha256": "5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61",
+      "bytes": 415792
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796462710.130249
+}

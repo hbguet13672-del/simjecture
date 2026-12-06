@@ -1,0 +1,14 @@
+{
+  "id": "note_38a13cd5887e7b106e31967e",
+  "created_at": 1796458329.0315957,
+  "authority": "worker_note",
+  "statement": "\u540e\u5904\u7406\u63a5\u53e3\u4e0d\u63a5\u53d7purpose\u8986\u76d6\uff1bglobal\u8ba1\u5212note_9bcea01f6fa44ab4358afd44\u5df2\u786e\u8ba4\uff0c\u4f46\u5df2\u6709MCTS\u65b9\u5411\u8981\u6c42\u4fdd\u6301\u4e0d\u53ef\u53d8note_ec4c38bccfee89d73a3d858e\u3002\u56e0\u6b64\u5ba1\u8ba1\u6cbf\u7528\u8be5plan\u5e76\u7ed1\u5b9a\u8f74\u5411parent\uff0c\u6267\u884c\u5185\u5bb9\u4ecd\u9075\u5faaglobal_98c21db4969d0382a7770dba\uff0c\u4e0d\u6062\u590d\u65e7\u7a7a\u95f4\u63a7\u5236\u5206\u914d\u3002",
+  "kind": "implementation",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}

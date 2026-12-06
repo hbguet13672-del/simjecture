@@ -1,0 +1,14 @@
+remaining 2040.31893992424 finalization {'reserve_seconds': 900.0, 'compute_deadline': 1796485461.0605636, 'deadline': 1796486361.0605636, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 1140.3191618919373}
+reviews [('report_5ce9baf45c64b55bb8df6843', 'resolved'), ('report_5cf1ca11c2f79505064e98fa', 'failed'), ('report_7ff25b24380f9651fb0e6b46', 'resolved'), ('report_87950606bffac508a5b52417', 'resolved'), ('report_db2bb4bbbaa636a465ccbfe5', 'resolved')]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for Empty
+action
+  Extra inputs are not permitted [type=extra_forbidden, input_value='deliver', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

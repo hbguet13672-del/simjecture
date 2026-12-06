@@ -1,0 +1,22 @@
+1868:    User-defined integer particle attribute for species, ``species_name``.
+1890:    User-defined real particle attribute for species, ``species_name``.
+1904:.. pp:param:: <species_name>.save_particles_at_xlo/ylo/zlo/xhi/yhi/zhi/eb
+1906:        <species_name>.save_particles_at_xlo/ylo/zlo
+1907:        <species_name>.save_particles_at_xhi/yhi/zhi
+1908:        <species_name>.save_particles_at_xlo
+1909:        <species_name>.save_particles_at_ylo
+1910:        <species_name>.save_particles_at_zlo
+1911:        <species_name>.save_particles_at_xhi
+1912:        <species_name>.save_particles_at_yhi
+1913:        <species_name>.save_particles_at_zhi
+1914:        <species_name>.save_particles_at_eb
+1921:    the specified direction. **If USE_EB=TRUE** the ``save_particles_at_eb``
+1928:    function ``get_particle_boundary_buffer``, found in the
+1930:    ``sim.extension.get_particle_boundary_buffer()``, can be
+4656::pp:param:`<species_name>.save_particles_at_xlo/ylo/zlo`, :pp:param:`<species_name>.save_particles_at_xhi/yhi/zhi`, and :pp:param:`<species_name>.save_particles_at_eb`.
+4694:    For example, ``ParticleEnergy``, ``FieldEnergy``, etc.
+4700:    * ``ParticleEnergy``
+4767:    * ``FieldPoyntingFlux``
+4768:        Integrates the normal Poynting flux over each domain boundary surface and also integrates the flux over time.
+4775:        and of the Poynting vector (a measure of electromagnetic flux) at points in the domain.
+4804:        the value of the Poynting Vector :math:`|S|` of the electromagnetic fields,

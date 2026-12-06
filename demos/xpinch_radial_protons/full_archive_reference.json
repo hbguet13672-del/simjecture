@@ -1,0 +1,8 @@
+{
+  "filename": "Xpinch_单轨8h_完整实验记录_20261205.zip",
+  "bytes": 7291443469,
+  "sha256": "77b5d231ddf7e1a2d4ee4f288eb5d280b0f587cc49e2410793103cbc058657d2",
+  "checksum_source": "Existing archive sidecar; this release retains the companion identity, not the full archive",
+  "included_in_source_release": false,
+  "source_revision_note": "The original study used uncommitted code changes; source_commit in the excerpt is intentionally unrecorded."
+}

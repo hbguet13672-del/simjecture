@@ -1,0 +1,20 @@
+{
+  "id": "note_600db833f0fef492336c78bd",
+  "created_at": 1796462067.7961354,
+  "authority": "worker_note",
+  "statement": "\u6267\u884c\u53ea\u8bfb\u5ba1\u8ba1\u5e76\u8f93\u51fa\u80fd\u529b\u77e9\u9635\uff1b\u5fc5\u8981\u8fb9\u754c\u4f9b\u80fd\u548c\u5f52\u56e0\u8bef\u5dee\u5168\u901a\u8fc7\u624d\u7ee7\u7eed\uff0c\u5426\u5219\u7efc\u5408\u672a\u51b3\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction finite_gap_dynamic_gate",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "blocked": "\u5fc5\u8981\u5b9e\u73b0\u7f3a\u5931\u6216\u8bef\u5dee\u95e8\u63a7\u4e0d\u5408\u683c\u3002",
+    "pass": "\u5fc5\u8981\u5b9e\u73b0\u548c\u5f52\u56e0\u95e8\u63a7\u5168\u90e8\u901a\u8fc7\u3002"
+  },
+  "estimated_seconds": 420.0,
+  "evidence_bindings": {}
+}

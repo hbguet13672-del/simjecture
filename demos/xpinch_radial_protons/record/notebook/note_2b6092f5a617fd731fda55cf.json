@@ -1,0 +1,14 @@
+{
+  "id": "note_2b6092f5a617fd731fda55cf",
+  "created_at": 1796483985.327735,
+  "authority": "worker_note",
+  "statement": "\u7ea0\u9519\u5ba1\u8ba1\u9996\u6b21analyze\u8c03\u7528\u5728\u6267\u884c\u524d\u88ab\u62d2\u7edd\uff1aUse the active MCTS direction immutable plan for every experiment\u3002\u72b6\u6001\u6838\u9a8c\u65e0\u8f93\u51fa\uff0c\u4e0d\u91cd\u8bd5\u6c42\u89e3\uff1b\u540e\u7eedlab.analyze\u663e\u5f0f\u7ed1\u5b9a\u539fnote_39e3d2716953aae290633a91\uff0cglobal\u7ea0\u9519next_test note_42009b49b549436486167523\u53ca\u6765\u6e90\u94fe\u63a5\u4fdd\u7559\u3002",
+  "kind": "implementation",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}

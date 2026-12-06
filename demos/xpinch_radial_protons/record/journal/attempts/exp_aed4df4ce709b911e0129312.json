@@ -1,0 +1,57 @@
+{
+  "id": "exp_aed4df4ce709b911e0129312",
+  "created_at": 1796454602.72742,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "field_ledger.py",
+  "inputs": {
+    "field_ledger.py": "f50265f645f12a4353c2917a73d6915c1e9319ef324cac9b1b65d82ef2455e6d"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--boundary",
+    "closed",
+    "--steps",
+    "2000",
+    "--dt-fs",
+    "2"
+  ],
+  "implementation": "19b97b5f730bdcd014cb50ace312f5163bb7c6bd47ea57f6a3a7e7fd944fa101",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_03b3dc88db99f322daac60fe",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "measured_wall_seconds": 4.884417674969882,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "field_ledger.json": {
+      "sha256": "e66486d782d6449b0b3eef725da6f50f838790dc4f587687ff3faac105534800",
+      "reported_values": {
+        "boundary": "closed",
+        "relative_residual": 7.990582151859365e-06,
+        "residual_j": 0.00016961871973464326,
+        "initial_field_j": 21.227329437464565,
+        "final_native_field_j": 21.2274990561843,
+        "final_quadrature_field_j": 21.227499041799653,
+        "quadrature_native_final_difference_j": -1.4384646362941567e-08,
+        "initial_components_j.Ex": 0.0,
+        "initial_components_j.Ey": 0.0,
+        "initial_components_j.Ez": 0.0,
+        "initial_components_j.Bx": 10.613664718732283,
+        "initial_components_j.By": 10.613664718732283
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "2dc61f3194c7cfbfd877dd4df1fa4b69fb380505986501a34bde9d11fedccdd8"
+}

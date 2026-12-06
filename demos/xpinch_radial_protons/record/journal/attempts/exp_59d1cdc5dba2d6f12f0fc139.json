@@ -1,0 +1,53 @@
+{
+  "id": "exp_59d1cdc5dba2d6f12f0fc139",
+  "created_at": 1796449702.247787,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "summarize_axial.py",
+  "inputs": {
+    "summarize_axial.py": "6a588ce1ad1cb66b2e5f81cda66bf066f240085e114968fba29d5a606ca82e48",
+    "cold_axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "cold_axial_result.json": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35",
+    "axial_boris_checked.json": "23f1e7350bb32405fb5248e73adc39bd48540a17e47110ea392d8f4953649f68"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "432d7297496d0250984a4a9f09da90ae9fdbf9eac0c869cadda27c683d3916b8",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_f7a914dd7b55b23a3a75220b",
+  "measured_wall_seconds": 1.3107553820009343,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "axial_summary.json": {
+      "sha256": "b90981f1d1620c5cb3048ac6e01109577a4b1c310749ce52c02b946c3ea8fe95",
+      "reported_values": {
+        "advice_ref": "d59a889559294dc9b59b884a2c49e3de",
+        "hashes.cold_axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+        "hashes.cold_axial_result.json": "126bee771a320deb19ed8559fdc1344145863501c3f6aca667857010ff508d35",
+        "hashes.axial_boris_checked.json": "23f1e7350bb32405fb5248e73adc39bd48540a17e47110ea392d8f4953649f68",
+        "all.cases": 320,
+        "all.events.upper_electrode": 269,
+        "all.events.radial_boundary": 28,
+        "all.events.timeout": 23,
+        "all.mev_radial": 28,
+        "all.max_abs_radial_work_mev": 0.0,
+        "all.max_work_error": 4.04209998805527e-12,
+        "polarity.-1.cases": 160
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "112c98c9d010a9ea8bad1c23b3102ea8d542d4cdc031484c2cd83b741e5c0fda"
+}

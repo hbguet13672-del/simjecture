@@ -1,0 +1,20 @@
+{
+  "id": "note_85d0eafdfe4dd76c20948f70",
+  "created_at": 1796481468.556784,
+  "authority": "worker_note",
+  "statement": "\u53ea\u91cd\u5206\u679032\u6761\u5df2\u4fdd\u5b58\u6709\u9650\u56de\u6d41\u8bb0\u5f55\uff0c\u4e0d\u65b0\u589e\u8f68\u9053\u3002\u7528\u9ad8\u65af\u7d2f\u79ef\u5206\u5e03\u6c42Ez\u5ef6\u62d3\u5230\u4efb\u610fz\u65f6\u7684\u5269\u4f59\u51c0\u6b63\u529f\u4e0a\u754c\u3002\u9996\u4e8b\u4ef6\u4e3a\u635f\u5931\u5219\u4e0d\u80fd\u8f6c\u4f5c\u53ef\u63a2\u6d4b\u8f68\u9053\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction cr39_energy_necessity",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "possible": "\u81f3\u5c11\u4e00\u6761\u5408\u683c\u89c1\u8bc1\u80fd\u91cf\u4e0a\u754c\u8fbe\u52303.15MeV\u3002",
+    "shortfall": "\u6240\u6709\u5408\u683c\u89c1\u8bc1\u80fd\u91cf\u4e0a\u754c\u4f4e\u4e8e3.15MeV\u3002"
+  },
+  "estimated_seconds": 2800.0,
+  "evidence_bindings": {}
+}

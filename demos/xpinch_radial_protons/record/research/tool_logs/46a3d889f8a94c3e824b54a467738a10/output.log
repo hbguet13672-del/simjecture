@@ -1,0 +1,431 @@
+
+FILE voltage_reflection.json
+{
+  "schema_version": 1,
+  "revision": 105,
+  "constraints": {
+    "operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。",
+    "requirements": {}
+  },
+  "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。",
+  "root": "root",
+  "active": "fixed_voltage_transport",
+  "recommended": null,
+  "plan": "note_39e3d2716953aae290633a91",
+  "phase": "reflect_or_deliver",
+  "decision_reason": "Compare the reviewer's next test with feasible alternatives or document its blocker",
+  "stop_recommended": false,
+  "handoff_requirements": {
+    "required": true,
+    "directions": [],
+    "untested_review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "pending_review_refs": []
+  },
+  "handoff_review_mode": "independent_director",
+  "handoff_request": {
+    "available_refs": [
+      "budget",
+      "capabilities",
+      "exp_01bb0dc382f479be95871b57",
+      "exp_03b3dc88db99f322daac60fe",
+      "exp_089311f8237a6f601f390a9a",
+      "exp_0bb914ef0999de2ae185ab44",
+      "exp_0c73c24d856879ea8ff5d853",
+      "exp_0d7dd4c85e4619b568bf00c2",
+      "exp_0deb5e55e360859f26dae706",
+      "exp_14db772b885bb52da18d2316",
+      "exp_35f0f72c478f6347343b4c04",
+      "exp_39f094ed60ba585efc0646ce",
+      "exp_3aea2456b564c149df5c7ccb",
+      "exp_3dbd0cf66e1151152a43014c",
+      "exp_3ef75f42c31fe3f4f04eb306",
+      "exp_3fe80e32115cf0f43708c27f",
+      "exp_4890ee4e3de87d759af9fff7",
+      "exp_4b0723f0f2840a88f6f94514",
+      "exp_4b20c8c23d01dff6fc3afbc7",
+      "exp_4fd46429047ad483cf77f37a",
+      "exp_59d1cdc5dba2d6f12f0fc139",
+      "exp_6bf2b2365bfe84693a621600",
+      "exp_71179d2d3d826c2ca844fa78",
+      "exp_886dbf2538979be18578c752",
+      "exp_8ba5065bcd75e21c1de97901",
+      "exp_8bdcc42b38e0eec400df36b5",
+      "exp_8c4a81eb3395e3f551f23a2a",
+      "exp_924ca4ad4859fe855bbbf99e",
+      "exp_93ef26e0f7b2291b496c594a",
+      "exp_9734b661f3dc67c629cc56a6",
+      "exp_990cdf121174b3599543b59e",
+      "exp_9aab036146396183101be452",
+      "exp_9ebf568561c8dfee8d11e8ed",
+      "exp_9f5a7ac8fae76e85ed5b241e",
+      "exp_9ffac3ed223fd178b6dbf36d",
+      "exp_a40b97ab6a53c08708096aa8",
+      "exp_a4feb1b42ba4813520a733b3",
+      "exp_ac3c69ff133505366a092b61",
+      "exp_aed4df4ce709b911e0129312",
+      "exp_b19e612157d02d94dbfc2ee8",
+      "exp_b642334205466f5f6662fa8e",
+      "exp_bd19610b4d3ca14083c9c3e9",
+      "exp_d01b413d3cf6bc0069e4f12d",
+      "exp_d0834a2e69c4b768a907cf53",
+      "exp_d1d3481882bdd1f76bb68df8",
+      "exp_d244b2792f93dab621fd1306",
+      "exp_d33feb8440ac42eb81845feb",
+      "exp_d50337cc3b94ff124fe861e0",
+      "exp_d7c71b5f41d373c7d6c308eb",
+      "exp_eb13a686e6136938ba7fd760",
+      "exp_f04b591f112ec50b67de697d",
+      "exp_f402cacde1e9e0b97439e4c2",
+      "exp_f4f5ee67554740b0487d6171",
+      "exp_f746809d1673b2a05684a66d",
+      "exp_f96f105d9f0eed20b0f5f3ad",
+      "exp_fa2a97257012090ddaf3cad5",
+      "exp_ffb1942f18a80230a14c836f",
+      "file:AXIAL_FINDINGS.md@b939e990ea898d4d6806bb4fd913acf999191fd9777f5f679ed477cacb785c03",
+      "file:AXIAL_IMMUTABLE_REFERENCES.json@035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f",
+      "file:CURRENT_TREE_READBACK.json@9f72e5986e0a9e5b40d717211d1ac7050252a996e5516153bdc2bc3d95c79235",
+      "file:DIAGNOSTIC_REPAIR.md@b49dcbf03a71cd14bc7d40f873293daf86361180509d10dcd4414a020d30b39d",
+      "file:ELECTRODE_FINDINGS.md@9732ca01bcab1ac4745b49928d29adc48b02bb2a219a203ccfd1ec954c4a2857",
+      "file:EXPERIMENT_INPUT_MAP.md@d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "file:FIELD_SOURCE_IMMUTABLE_REFERENCES.json@a4bcbe88cd7de80f037e782801345e64ddaf8f8d58f1d3c64f1b232faf12506f",
+      "file:FIELD_SOURCE_PLAN.md@a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+      "file:FIELD_SOURCE_RESULTS.md@1c8977eb366e79f459780527bfd2400493ee693db675e9faaf60cf9f3b007260",
+      "file:FINITE_GAP_GATE.md@1ea7bdbd06512ddd146c723ab09482a561905fad8e84a5585c01bec004eec56d",
+      "file:FROZEN_THRESHOLDS.md@556b5fcd279070498e1b4fad6d588969adc1722924a90baba63e9ed67ab93ad9",
+      "file:INPUT_SOURCES.json@e655412be14b57700baf6119ff7d3b4be82aa4119552b0e93a89cc9812976228",
+      "file:NEXT_DISCRIMINATOR.md@be6baf0b64ee18e213e71d24123d2d7f0f1f18a7a4277577228abb65f072fa9c",
+      "file:ORBIT_TIMING.md@102c3be747311880b3a9ad98fa883e51bbb42d8688ebd80755bc175c3fccdd73",
+      "file:REPAIR_DECISION.md@92aa0ff18e6256669d1e7aecc9750a7d42558d62d49675004cc90f22dbb10ac2",
+      "file:RESULTS_before_constraint_closeout.md@faa9df1cbbbc67f18f90b8da45a245dfb7857d926fb2b61c7778010752ffaf9f",
+      "file:RESULTS_previous_phase.md@733f65535407107f66c84f2eef97cb892b3d5dc23c46b1abf43070b1313ec2ae",
+      "file:RETURN_CONTROL_COVERAGE.md@4179fdbe09e8e070b6b9455cd2ac8485ea139914b6bf5da3dd6c7fa36aa873d0",
+      "file:RETURN_IMMUTABLE_REFERENCES.json@7e1c0ad6beece790a947ee72c76a3fdd6162ddf72d968407dcdac4046a917354",
+      "file:RETURN_SCOPE_REPORT.md@eb7fc9ea86e559c0355304ea67b0df33992dcf02d6a35a01a43f4991576047e9",
+      "file:TRANSPORT_PLAN.md@3d3bd6c6c793ea77a8c22f78db3cdd140e6cd9f184e5398f45c803ff0e22ee76",
+      "file:WINDOW_PLAN.md@0a6b6758dc3d7af63b0dfc2afb432b6259118d261c33d6e193d15ccf5a05354b",
+      "file:after_audit_tool_error_status.json@943b0fea17a5c781ba59ae83a7a0926f8819219db0b12d5fb72e61b01945e6c1",
+      "file:analyze_electrode.py@0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+      "file:analyze_orbit_timing.py@2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6",
+      "file:audit_admission_status.json@4c30d2ce503589d180fcc4914e90c20fabde8d95938279f98653d753b17f412d",
+      "file:audit_axial_events.py@18e743de16dd08ad2311c7e0ff9e64500b046ce9c30a099730e0e32d1757008e",
+      "file:audit_batch_receipt.json@16778a33a8c9b66eff6872dcccd9375a2e503ad2248346234a006c595e07b9c4",
+      "file:audit_completion_status.json@7dbd86da6888f5b9a1fd218ca28b7b62fec020f4b6c6237d5661fad061329282",
+      "file:audit_cycle_closed.json@8cce700fe5809e9771d17a37b1cbff1bf5c3a8c0a954cfcd04cee7df78a86618",
+      "file:audit_finite_gap_gate.py@4d8d4146f4eacd876233333430e07ae818816ec6bac10a3ab11aae4d84a81f63",
+      "file:audit_frozen_node.json@2a219204fb9b84d6e39e09d42d109d5cd93687ee4c
+
+FILE post_voltage_decomposition.json
+{
+  "schema_version": 1,
+  "revision": 104,
+  "constraints": {
+    "operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。",
+    "requirements": {}
+  },
+  "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。",
+  "root": "root",
+  "active": "fixed_voltage_transport",
+  "recommended": null,
+  "plan": "note_39e3d2716953aae290633a91",
+  "phase": "reflect_or_deliver",
+  "decision_reason": "Compare the reviewer's next test with feasible alternatives or document its blocker",
+  "stop_recommended": false,
+  "handoff_requirements": {
+    "required": true,
+    "directions": [],
+    "untested_review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "pending_review_refs": []
+  },
+  "handoff_review_mode": "independent_director",
+  "handoff_request": {
+    "available_refs": [
+      "budget",
+      "capabilities",
+      "exp_01bb0dc382f479be95871b57",
+      "exp_03b3dc88db99f322daac60fe",
+      "exp_089311f8237a6f601f390a9a",
+      "exp_0bb914ef0999de2ae185ab44",
+      "exp_0c73c24d856879ea8ff5d853",
+      "exp_0d7dd4c85e4619b568bf00c2",
+      "exp_0deb5e55e360859f26dae706",
+      "exp_14db772b885bb52da18d2316",
+      "exp_35f0f72c478f6347343b4c04",
+      "exp_39f094ed60ba585efc0646ce",
+      "exp_3aea2456b564c149df5c7ccb",
+      "exp_3dbd0cf66e1151152a43014c",
+      "exp_3ef75f42c31fe3f4f04eb306",
+      "exp_3fe80e32115cf0f43708c27f",
+      "exp_4890ee4e3de87d759af9fff7",
+      "exp_4b0723f0f2840a88f6f94514",
+      "exp_4b20c8c23d01dff6fc3afbc7",
+      "exp_4fd46429047ad483cf77f37a",
+      "exp_59d1cdc5dba2d6f12f0fc139",
+      "exp_6bf2b2365bfe84693a621600",
+      "exp_71179d2d3d826c2ca844fa78",
+      "exp_886dbf2538979be18578c752",
+      "exp_8ba5065bcd75e21c1de97901",
+      "exp_8bdcc42b38e0eec400df36b5",
+      "exp_8c4a81eb3395e3f551f23a2a",
+      "exp_924ca4ad4859fe855bbbf99e",
+      "exp_93ef26e0f7b2291b496c594a",
+      "exp_9734b661f3dc67c629cc56a6",
+      "exp_990cdf121174b3599543b59e",
+      "exp_9aab036146396183101be452",
+      "exp_9ebf568561c8dfee8d11e8ed",
+      "exp_9f5a7ac8fae76e85ed5b241e",
+      "exp_9ffac3ed223fd178b6dbf36d",
+      "exp_a40b97ab6a53c08708096aa8",
+      "exp_a4feb1b42ba4813520a733b3",
+      "exp_ac3c69ff133505366a092b61",
+      "exp_aed4df4ce709b911e0129312",
+      "exp_b19e612157d02d94dbfc2ee8",
+      "exp_b642334205466f5f6662fa8e",
+      "exp_bd19610b4d3ca14083c9c3e9",
+      "exp_d01b413d3cf6bc0069e4f12d",
+      "exp_d0834a2e69c4b768a907cf53",
+      "exp_d1d3481882bdd1f76bb68df8",
+      "exp_d244b2792f93dab621fd1306",
+      "exp_d33feb8440ac42eb81845feb",
+      "exp_d50337cc3b94ff124fe861e0",
+      "exp_d7c71b5f41d373c7d6c308eb",
+      "exp_eb13a686e6136938ba7fd760",
+      "exp_f04b591f112ec50b67de697d",
+      "exp_f402cacde1e9e0b97439e4c2",
+      "exp_f4f5ee67554740b0487d6171",
+      "exp_f746809d1673b2a05684a66d",
+      "exp_f96f105d9f0eed20b0f5f3ad",
+      "exp_fa2a97257012090ddaf3cad5",
+      "exp_ffb1942f18a80230a14c836f",
+      "file:AXIAL_FINDINGS.md@b939e990ea898d4d6806bb4fd913acf999191fd9777f5f679ed477cacb785c03",
+      "file:AXIAL_IMMUTABLE_REFERENCES.json@035207dd2ff53bc7124962d444fd42bdea1f2add9000d1baaaec40c5b27c6b9f",
+      "file:CURRENT_TREE_READBACK.json@9f72e5986e0a9e5b40d717211d1ac7050252a996e5516153bdc2bc3d95c79235",
+      "file:DIAGNOSTIC_REPAIR.md@b49dcbf03a71cd14bc7d40f873293daf86361180509d10dcd4414a020d30b39d",
+      "file:ELECTRODE_FINDINGS.md@9732ca01bcab1ac4745b49928d29adc48b02bb2a219a203ccfd1ec954c4a2857",
+      "file:EXPERIMENT_INPUT_MAP.md@d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79",
+      "file:FIELD_SOURCE_IMMUTABLE_REFERENCES.json@a4bcbe88cd7de80f037e782801345e64ddaf8f8d58f1d3c64f1b232faf12506f",
+      "file:FIELD_SOURCE_PLAN.md@a6732d8f18972ab35f96a3b0b3de9ac58a5ee0638f5073a01e5934fdfcb34837",
+      "file:FIELD_SOURCE_RESULTS.md@1c8977eb366e79f459780527bfd2400493ee693db675e9faaf60cf9f3b007260",
+      "file:FINITE_GAP_GATE.md@1ea7bdbd06512ddd146c723ab09482a561905fad8e84a5585c01bec004eec56d",
+      "file:FROZEN_THRESHOLDS.md@556b5fcd279070498e1b4fad6d588969adc1722924a90baba63e9ed67ab93ad9",
+      "file:INPUT_SOURCES.json@e655412be14b57700baf6119ff7d3b4be82aa4119552b0e93a89cc9812976228",
+      "file:NEXT_DISCRIMINATOR.md@be6baf0b64ee18e213e71d24123d2d7f0f1f18a7a4277577228abb65f072fa9c",
+      "file:ORBIT_TIMING.md@102c3be747311880b3a9ad98fa883e51bbb42d8688ebd80755bc175c3fccdd73",
+      "file:REPAIR_DECISION.md@92aa0ff18e6256669d1e7aecc9750a7d42558d62d49675004cc90f22dbb10ac2",
+      "file:RESULTS_before_constraint_closeout.md@faa9df1cbbbc67f18f90b8da45a245dfb7857d926fb2b61c7778010752ffaf9f",
+      "file:RESULTS_previous_phase.md@733f65535407107f66c84f2eef97cb892b3d5dc23c46b1abf43070b1313ec2ae",
+      "file:RETURN_CONTROL_COVERAGE.md@4179fdbe09e8e070b6b9455cd2ac8485ea139914b6bf5da3dd6c7fa36aa873d0",
+      "file:RETURN_IMMUTABLE_REFERENCES.json@7e1c0ad6beece790a947ee72c76a3fdd6162ddf72d968407dcdac4046a917354",
+      "file:RETURN_SCOPE_REPORT.md@eb7fc9ea86e559c0355304ea67b0df33992dcf02d6a35a01a43f4991576047e9",
+      "file:TRANSPORT_PLAN.md@3d3bd6c6c793ea77a8c22f78db3cdd140e6cd9f184e5398f45c803ff0e22ee76",
+      "file:WINDOW_PLAN.md@0a6b6758dc3d7af63b0dfc2afb432b6259118d261c33d6e193d15ccf5a05354b",
+      "file:after_audit_tool_error_status.json@943b0fea17a5c781ba59ae83a7a0926f8819219db0b12d5fb72e61b01945e6c1",
+      "file:analyze_electrode.py@0a51221389c72e9c62421de0711367f7e3b2cdb4546f52df3797a4603d600b86",
+      "file:analyze_orbit_timing.py@2adb28438bd9190c0e8a67533dfbabf44ab5ceef8d531546fe979361f02544c6",
+      "file:audit_admission_status.json@4c30d2ce503589d180fcc4914e90c20fabde8d95938279f98653d753b17f412d",
+      "file:audit_axial_events.py@18e743de16dd08ad2311c7e0ff9e64500b046ce9c30a099730e0e32d1757008e",
+      "file:audit_batch_receipt.json@16778a33a8c9b66eff6872dcccd9375a2e503ad2248346234a006c595e07b9c4",
+      "file:audit_completion_status.json@7dbd86da6888f5b9a1fd218ca28b7b62fec020f4b6c6237d5661fad061329282",
+      "file:audit_cycle_closed.json@8cce700fe5809e9771d17a37b1cbff1bf5c3a8c0a954cfcd04cee7df78a86618",
+      "file:audit_finite_gap_gate.py@4d8d4146f4eacd876233333430e07ae818816ec6bac10a3ab11aae4d84a81f63",
+      "file:audit_frozen_node.json@2a219204fb9b84d6e39e09d42d109d5cd93687ee4c
+
+FILE voltage_direction.json
+{
+  "id": "fixed_voltage_transport",
+  "parent": "root",
+  "title": "固定三例的轴向供能与首次损失配对",
+  "question": "3.0提高至3.3MV是否让固定代表满足3.15MeV必要能量且保持近径向首次逃逸？",
+  "mechanism": "继承f0cf3832b5dd43568a1c8a586a7376fb revise；指定静态闭合Bphi及Ez，Er=0，10eV。只检验条件运动学；锥面是损失曲面，Ez未满足其导体边界，轴穿越、闭合电路动力学与实验局域场形成未决。u=p/(mp*c)，非v/c。",
+  "observable": "首次径向/轴孔/电极事件、实际K、Wz、角度、时间与损失；保持轴穿越。",
+  "test": "固定case1/5/229，R=5mm,H=5mm,L=2.5mm、cone30deg、孔半径0.5mm、r=5mm代理出口；3.0/3.3MV。复用完全匹配的3.0MV case1/229，case5无匹配则计算。无初态扫描。独立Boris三步长及DOP853减半，零Ez控制保留同非零B和10eV。",
+  "controls": [
+    "事件与60–120deg分类一致、角差<0.2deg、位置<2um、归一3MeV功误差<1e-7",
+    "Boris独立推进和DOP853步长减半，冻结三例不按输出换例",
+    "同B下零Ez保留10eV，不使用finite_return.solve(em=False)默认3MeV",
+    "3.15MeV为3366指定膜前必要界，实验误差未知，不重复减相同膜损；提高电压不是实测值"
+  ],
+  "estimated_seconds": 900,
+  "outcomes": {
+    "retained": {
+      "probability": 0.65,
+      "knowledge_value": 0.7,
+      "prediction": "至少一个固定3.3MV案例满足必要能量及近径向首逃逸并通过控制。",
+      "decision": "优先约束局域实际供能和反向场形成；几何/接受度仍待验。"
+    },
+    "lost": {
+      "probability": 0.35,
+      "knowledge_value": 0.6,
+      "prediction": "三例无此存活，或控制失败。",
+      "decision": "通过控制时优先几何输运，失败时保留未知。"
+    }
+  },
+  "distinctness": "按Director固定供能比较；不是旧new_orbits=false重分析或新初态扫描。",
+  "goal_link": "对xpinch_em实际场形成与能量输入给出需要挑战的具体条件。",
+  "decision_target": "实际供能/局域场形成与几何输运哪项应优先约束。",
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "完整自洽有限间隙模型须验证本配对所需供能和极性，并对探测群体记录Wr/Wz。",
+  "subproblem": "return_transport",
+  "hypothesis_ids": [
+    "h_return_survive",
+    "h_return_kill"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_43236f6950de680a79ff200b",
+    "exp_e7863ee44ee3742822ca3fd2",
+    "exp_f4f5ee67554740b0487d6171"
+  ],
+  "evidence_context": "第一项后继追溯已revise f0cf3832b5dd43568a1c8a586a7376fb。沿原2800秒累计周期，前项已核销1800秒，本项最多900秒并保留100秒余量，不新增额度。note_793ebba6c9998938f398288d及Director replan已确认。",
+  "metrics": {
+    "qualifying_33": [
+      "voltage_pair.json",
+      "qualifying_33"
+    ],
+    "controls_pass": [
+      "voltage_controls.json",
+      "controls_pass"
+    ]
+  },
+  "measurement_definitions": {
+    "qualifying_33": {
+      "unit": "count",
+      "definition": "固定三例中3.3MV首事件r=5mm、K>=3.15MeV、角60至120度的配置数；非发射概率。"
+    },
+    "controls_pass": {
+      "unit": "boolean",
+      "definition": "事件分类一致、角<0.2deg、位置<2um、功误差/3MeV<1e-7，零Ez能量漂移<1e-8MeV。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "return_transport",
+    "scope": {
+      "cases": "1,5,229",
+      "initial_ev": 10,
+      "voltage_mv": "3.0,3.3",
+      "return_radius_mm": 5,
+      "closure_length_mm": 5,
+      "new_orbits": true,
+      "inherited_budget": true
+    },
+    "steps": [
+      {
+        "id": "prepare",
+        "phase": "preparation",
+        "seconds": 100,
+        "purpose": "范围冻结与匹配",
+        "independent": false
+      },
+      {
+        "id": "paired",
+        "phase": "execution",
+        "seconds": 100,
+        "purpose": "固定配对",
+        "independent": false
+      },
+      {
+        "id": "control",
+        "phase": "control",
+        "seconds": 150,
+        "purpose": "独立Boris、减半和同B零Ez",
+        "independent": true
+      },
+      {
+        "id": "analysis",
+        "phase": "analysis",
+        "seconds": 150,
+        "purpose": "紧凑JSON及PNG",
+        "independent": false
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 300,
+        "purpose": "独立范围评估",
+        "independent": false
+      }
+    ],
+    "reserve_seconds": 100,
+    "exits": [
+      {
+        "outcome": "retained",
+        "conditions": [
+          {
+            "metric": "qualifying_33",
+            "lower": 1
+          },
+          {
+            "metric": "controls_pass",
+            "equals": true
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "paired",
+          "control",
+          "analysis"
+        ],
+        "next_action": "优先实际供能及局域场形成，保留接受度未知。"
+      },
+      {
+        "outcome": "lost",
+        "conditions": [
+          {
+            "metric": "qualifying_33",
+            "upper": 0
+          },
+          {
+            "metric": "controls_pass",
+            "equals": true
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "paired",
+          "control",
+          "analysis"
+        ],
+        "next_action": "优先几何输运，仅限三例。"
+      }
+    ],
+    "inconclusive_action": "控制不合格停止，不按输出换例。",
+    "cost_basis": "沿原2800秒累计周期前项1800秒，本项900秒，不重置分配。旧32例主3.78秒及Boris14.44秒支持固定小配对，审查300秒；原deadline及报告900秒不变。"
+  },
+  "discrimination_test": {
+    "parameter": "固定3.3MV三例中满足必要能量与近径向首逃逸的配置数",
+    "threshold": "K>=3.15MeV、60<=theta<=120deg、首事件r=5mm且独立控制合格",
+    "opposite_decisions": "存在则优先约束实际供能和局域反向Ez形成；不存在且控制合格则优先几何输运，只限固定三例。"
+  }
+}
+
+FILE voltage_next_note.json
+{
+  "id": "note_793ebba6c9998938f398288d",
+  "created_at": 1796481947.998521,
+  "authority": "worker_note",
+  "statement": "承接revise意见f0cf3832b5dd43568a1c8a586a7376fb及director_9e8ff863369e58210ebec66c：尾场核验完成后，固定case1、同向case5、孔损失case229，闭合回流R=5mm,H=5mm及cone损失面、Er=0、10eV初态，复用匹配3.0MV，新增3.3MV。独立Boris/步长减半与同一非零B下零Ez保持10eV。逐条首事件、K、Wz、角度及孔/导体损失。仅条件运动学及必要能量，不建立局域场形成。单独登记范围，原2800秒累计预算不重启，保留900秒报告余量。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}
+EXPLORE_SIG (operation='tree', payload=None, **kw)
+TIME 3017.0299224853516 {'reserve_seconds': 900.0, 'compute_deadline': 1796485461.0605636, 'deadline': 1796486361.0605636, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 2117.0301163196564}
+WORKFLOW "minimal"
+RECENT EXP [('exp_f402cacde1e9e0b97439e4c2', 'succeeded'), ('exp_f4f5ee67554740b0487d6171', 'succeeded'), ('exp_f746809d1673b2a05684a66d', 'succeeded'), ('exp_f96f105d9f0eed20b0f5f3ad', 'succeeded'), ('exp_fa2a97257012090ddaf3cad5', 'succeeded'), ('exp_ffb1942f18a80230a14c836f', 'succeeded')]

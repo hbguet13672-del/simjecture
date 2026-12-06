@@ -1,0 +1,743 @@
+Exit code: 0
+x_mm": 4.999999999999999,
+   "end_z_mm": 0.4199854505482812,
+   "angle_deg": 99.453590092688,
+   "energy_mev": 2.9988620047401353,
+   "wz_mev": 2.9988520047397254,
+   "wr_mev": 0.0,
+   "work_error": 1.6490512659098992e-12,
+   "nfev": 7871,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.23154484748472987,
+   "end_x_mm": 4.999999999999999,
+   "end_z_mm": 0.4199854505482812,
+   "angle_deg": 99.453590092688,
+   "energy_mev": 2.9988620047401353,
+   "wz_mev": 2.9988520047397254,
+   "wr_mev": 0.0,
+   "work_error": 1.6490512659098992e-12,
+   "nfev": 7871,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.27384916186363034,
+   "end_x_mm": 5.0,
+   "end_z_mm": 3.232599535891825,
+   "angle_deg": 65.41078468808621,
+   "energy_mev": 2.998862004739155,
+   "wz_mev": 2.998852004738756,
+   "wr_mev": 0.0,
+   "work_error": 1.6682211168017602e-12,
+   "nfev": 9155,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2524902231587458,
+   "end_x_mm": 5.000000000000001,
+   "end_z_mm": 2.5626971807352255,
+   "angle_deg": 67.91030058679168,
+   "energy_mev": 2.998862004739661,
+   "wz_mev": 2.998852004739275,
+   "wr_mev": 0.0,
+   "work_error": 1.6645943882546514e-12,
+   "nfev": 8531,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2647803341752294,
+   "end_x_mm": 4.999999999999999,
+   "end_z_mm": 2.6317983172139243,
+   "angle_deg": 73.75821036735226,
+   "energy_mev": 2.998862004739147,
+   "wz_mev": 2.9988520047387555,
+   "wr_mev": 0.0,
+   "work_error": 1.6682951316700685e-12,
+   "nfev": 8924,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.24375128032817736,
+   "end_x_mm": 5.0,
+   "end_z_mm": 1.8748037953799277,
+   "angle_deg": 78.88830823652569,
+   "energy_mev": 2.998862004739663,
+   "wz_mev": 2.9988520047392764,
+   "wr_mev": 0.0,
+   "work_error": 1.6641502990448014e-12,
+   "nfev": 8138,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.26309922212329667,
+   "end_x_mm": 5.000000000000001,
+   "end_z_mm": 2.485356314247917,
+   "angle_deg": 76.42605074770617,
+   "energy_mev": 2.998862004739159,
+   "wz_mev": 2.998852004738755,
+   "wr_mev": 0.0,
+   "work_error": 1.6684431614066852e-12,
+   "nfev": 8864,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 1,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.24214337960338225,
+   "end_x_mm": 5.0,
+   "end_z_mm": 1.6582697823089088,
+   "angle_deg": 84.93093868230761,
+   "energy_mev": 2.9988620047396473,
+   "wz_mev": 2.998852004739279,
+   "wr_mev": 0.0,
+   "work_error": 1.6648164328595765e-12,
+   "nfev": 8105,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "plane",
+   "event": "radial_boundary",
+   "end_ns": 0.25787003594956587,
+   "end_x_mm": 5.0,
+   "end_z_mm": 1.0119098375223559,
+   "angle_deg": 92.16426786053131,
+   "energy_mev": 2.999628145064866,
+   "wz_mev": 2.999618145064854,
+   "wr_mev": 0.0,
+   "work_error": 1.2259822786594061e-12,
+   "nfev": 8189,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.25787003594956587,
+   "end_x_mm": 5.0,
+   "end_z_mm": 1.0119098375223559,
+   "angle_deg": 92.16426786053131,
+   "energy_mev": 2.999628145064866,
+   "wz_mev": 2.999618145064854,
+   "wr_mev": 0.0,
+   "work_error": 1.2259822786594061e-12,
+   "nfev": 8189,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2993633296655064,
+   "end_x_mm": 4.999999999999999,
+   "end_z_mm": 3.2349500293676865,
+   "angle_deg": 65.38549120617773,
+   "energy_mev": 2.9996281450631996,
+   "wz_mev": 2.9996181450631627,
+   "wr_mev": 0.0,
+   "work_error": 3.3834416749793186e-12,
+   "nfev": 9539,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2796966017835538,
+   "end_x_mm": 5.0,
+   "end_z_mm": 2.741256333775308,
+   "angle_deg": 65.62925168558115,
+   "energy_mev": 2.999628145063487,
+   "wz_mev": 2.9996181450632693,
+   "wr_mev": 0.0,
+   "work_error": 2.4624746686185972e-12,
+   "nfev": 8969,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2902860050313886,
+   "end_x_mm": 5.0,
+   "end_z_mm": 2.634265530277864,
+   "angle_deg": 73.726303441304,
+   "energy_mev": 2.9996281450632014,
+   "wz_mev": 2.9996181450631636,
+   "wr_mev": 0.0,
+   "work_error": 3.383515689847627e-12,
+   "nfev": 9224,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2695421365740569,
+   "end_x_mm": 4.999999999999999,
+   "end_z_mm": 2.0294627415035706,
+   "angle_deg": 76.6691981760397,
+   "energy_mev": 2.999628145063626,
+   "wz_mev": 2.9996181450634336,
+   "wr_mev": 0.0,
+   "work_error": 2.4626967132235222e-12,
+   "nfev": 8573,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.28860360165501175,
+   "end_x_mm": 5.0,
+   "end_z_mm": 2.4879912792660934,
+   "angle_deg": 76.38727590091801,
+   "energy_mev": 2.999628145063211,
+   "wz_mev": 2.9996181450631623,
+   "wr_mev": 0.0,
+   "work_error": 3.3832196303743936e-12,
+   "nfev": 9242,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 2,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2675575343444897,
+   "end_x_mm": 5.0,
+   "end_z_mm": 1.8096417114547194,
+   "angle_deg": 82.64669555778934,
+   "energy_mev": 2.9996281450636544,
+   "wz_mev": 2.999618145063469,
+   "wr_mev": 0.0,
+   "work_error": 2.4629187578284473e-12,
+   "nfev": 8552,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "plane",
+   "event": "radial_boundary",
+   "end_ns": 0.23165267842941067,
+   "end_x_mm": 5.000000000000001,
+   "end_z_mm": 1.6665040793644281,
+   "angle_deg": 99.48635417808968,
+   "energy_mev": 2.9959603059040414,
+   "wz_mev": 2.9959503059037296,
+   "wr_mev": 0.0,
+   "work_error": 2.5254613215489976e-12,
+   "nfev": 8000,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.23165267842941067,
+   "end_x_mm": 5.000000000000001,
+   "end_z_mm": 1.6665040793644281,
+   "angle_deg": 99.48635417808968,
+   "energy_mev": 2.9959603059040414,
+   "wz_mev": 2.9959503059037296,
+   "wr_mev": 0.0,
+   "work_error": 2.5254613215489976e-12,
+   "nfev": 8000,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.24346243763473527,
+   "end_x_mm": 5.0,
+   "end_z_mm": 3.411820642551647,
+   "angle_deg": 69.99016413915703,
+   "energy_mev": 2.9959603059041013,
+   "wz_mev": 2.9959503059037873,
+   "wr_mev": 0.0,
+   "work_error": 2.5249432174708395e-12,
+   "nfev": 8291,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.23570682476363197,
+   "end_x_mm": 5.0,
+   "end_z_mm": 2.7891840553358027,
+   "angle_deg": 77.21824756992206,
+   "energy_mev": 2.9959603059041093,
+   "wz_mev": 2.9959503059037913,
+   "wr_mev": 0.0,
+   "work_error": 2.525535336417306e-12,
+   "nfev": 8105,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.24049922000464302,
+   "end_x_mm": 5.0,
+   "end_z_mm": 3.1931177884194897,
+   "angle_deg": 72.7860535499755,
+   "energy_mev": 2.9959603059042395,
+   "wz_mev": 2.995950305903928,
+   "wr_mev": 0.0,
+   "work_error": 2.5247951877342225e-12,
+   "nfev": 8264,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.232132205738249,
+   "end_x_mm": 5.0,
+   "end_z_mm": 2.2515201929194184,
+   "angle_deg": 86.21751781924355,
+   "energy_mev": 2.9959603059041355,
+   "wz_mev": 2.995950305903817,
+   "wr_mev": 0.0,
+   "work_error": 2.524869202602531e-12,
+   "nfev": 7958,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2400081130161077,
+   "end_x_mm": 5.0,
+   "end_z_mm": 3.1536075287029157,
+   "angle_deg": 73.32370976828334,
+   "energy_mev": 2.995960305904104,
+   "wz_mev": 2.9959503059037917,
+   "wr_mev": 0.0,
+   "work_error": 2.5250172323391476e-12,
+   "nfev": 8150,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 9,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "radial_boundary",
+   "end_ns": 0.2317449131067288,
+   "end_x_mm": 5.0000000000000036,
+   "end_z_mm": 2.0779354890290103,
+   "angle_deg": 91.08567615497081,
+   "energy_mev": 2.995960305904133,
+   "wz_mev": 2.9959503059038077,
+   "wr_mev": 0.0,
+   "work_error": 2.5254613215489976e-12,
+   "nfev": 7940,
+   "success": true,
+   "survives": true
+  },
+  {
+   "case_id": 229,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "plane",
+   "event": "upper_electrode",
+   "end_ns": 0.13057813348321018,
+   "end_x_mm": 0.07348472531950034,
+   "end_z_mm": 2.499999999999999,
+   "angle_deg": 33.64475176180148,
+   "energy_mev": 2.9988620047380117,
+   "wz_mev": 2.9988520047384783,
+   "wr_mev": 0.0,
+   "work_error": 3.959499395023158e-12,
+   "nfev": 7388,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "column",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.13057813348321018,
+   "end_x_mm": 0.07348472531950034,
+   "end_z_mm": 2.499999999999999,
+   "angle_deg": 33.64475176180148,
+   "energy_mev": 2.9988620047380117,
+   "wz_mev": 2.9988520047384783,
+   "wr_mev": 0.0,
+   "work_error": 3.959499395023158e-12,
+   "nfev": 7388,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.12378263915900108,
+   "end_x_mm": -0.24900706774593173,
+   "end_z_mm": 2.5000000000000004,
+   "angle_deg": 19.747429869175186,
+   "energy_mev": 2.9988620047376955,
+   "wz_mev": 2.9988520047385596,
+   "wr_mev": 0.0,
+   "work_error": 2.614057118914085e-12,
+   "nfev": 6899,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 2.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.127223278415013,
+   "end_x_mm": 0.11773490413392962,
+   "end_z_mm": 2.5,
+   "angle_deg": 18.058349167768895,
+   "energy_mev": 2.998862004736719,
+   "wz_mev": 2.998852004738265,
+   "wr_mev": 0.0,
+   "work_error": 3.2673123466035272e-12,
+   "nfev": 7697,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.12378354171337161,
+   "end_x_mm": -0.24980334495751885,
+   "end_z_mm": 2.5,
+   "angle_deg": 19.45088440290569,
+   "energy_mev": 2.998862004737593,
+   "wz_mev": 2.998852004738559,
+   "wr_mev": 0.0,
+   "work_error": 2.7927290110104272e-12,
+   "nfev": 6602,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 5.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.12726496540279905,
+   "end_x_mm": 0.12031856862620902,
+   "end_z_mm": 2.5,
+   "angle_deg": 17.520730058395554,
+   "energy_mev": 2.9988620047363526,
+   "wz_mev": 2.9988520047382634,
+   "wr_mev": 0.0,
+   "work_error": 3.3256360628305024e-12,
+   "nfev": 7757,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 2.5,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.1237835102998035,
+   "end_x_mm": -0.24990269952474758,
+   "end_z_mm": 2.5,
+   "angle_deg": 19.408022719268455,
+   "energy_mev": 2.998862004737536,
+   "wz_mev": 2.9988520047385587,
+   "wr_mev": 0.0,
+   "work_error": 2.8796224664044226e-12,
+   "nfev": 6719,
+   "success": true,
+   "survives": false
+  },
+  {
+   "case_id": 229,
+   "kind": "closed",
+   "return_radius_mm": 10.0,
+   "closure_length_mm": 5.0,
+   "geometry": "cone",
+   "event": "upper_aperture",
+   "end_ns": 0.12727080690713333,
+   "end_x_mm": 0.12067765474838066,
+   "end_z_mm": 2.5,
+   "angle_deg": 17.444527820718307,
+   "energy_mev": 2.9988620047364543,
+   "wz_mev": 2.9988520047382643,
+   "wr_mev": 0.0,
+   "work_error": 3.538502824085299e-12,
+   "nfev": 7625,
+   "success": true,
+   "survives": false
+  }
+ ],
+ "survivors": 18,
+ "cases": 32,
+ "max_work_error": 3.959499395023158e-12,
+ "wall_seconds": 3.0725351899745874,
+ "review_trace": "14a3050214c54411acef8cf5e00fd790 revise",
+ "limitations": [
+  "Static prescribed B/E; not plasma feedback.",
+  "Return radii and closure lengths conditional unmeasured inputs; no angular probabilities.",
+  "Thin conical sheets and apertures are loss surfaces only; imposed Ez does not obey conductor boundary potentials.",
+  "r=5mm is a proxy exit, not experimental detector acceptance.",
+  "Smooth axial closure retains J divergence-free, not plasma force equilibrium or circuit dynamics."
+ ]
+}
+finite source """Conditional static axisymmetric transport; review 14a3050214c54411acef8cf5e00fd790.
+mm, ns, u=p/(mp*c), MeV. No plasma feedback or measured return geometry.
+Bphi=mu0 I f(r) g(r) h(z)/(2pi*r). g=(1-r^2/R^2)^2 on r<R;
+h=cos^2(pi*(z-L/2)/H) on |z-L/2|<H/2. Closed divergence-free current
+Jz=(2pi*r)^-1 dIenc/dr, Jr=-(2pi*r)^-1 dIenc/dz.
+Thin conical sheets recede from gap: z=-max(r-hole,0)/tan(30deg),
+z=L+max(r-hole,0)/tan(30deg); r<hole plane crossing is aperture escape.
+"""
+import json,math,time,sys
+from pathlib import Path
+import numpy as np
+from scipy.integrate import solve_ivp,quad
+from scipy.optimize import brentq
+from axial_cold_start import C,Q,M,MU,REST,L,fields,gained,energy
+
+HOLE=.5;TAN=math.tan(math.pi/6)
+def byfield(p,x,z,kind='closed',R=5.,H=5.):
+ b,_=fields(p,x,z)
+ if kind=='zero':return 0.
+ if kind=='column':return b
+ r=abs(x);g=max(0.,1-(r/R)**2)**2
+ w=(z-L/2)/H
+ h=math.cos(math.pi*w)**2 if abs(w)<.5 else 0.
+ return b*g*h
+
+def margins(x,z,geometry):
+ ext=max(abs(x)-HOLE,0)/TAN if geometry=='cone' else 0.
+ return [z+ext,L+ext-z,5-abs(x)]
+
+def event_name(j,x,geometry):
+ if j==2:return 'radial_boundary'
+ if geometry=='cone' and abs(x)<HOLE:return ['lower_aperture','upper_aperture'][j]
+ return ['lower_electrode','upper_electrode'][j]
+
+def solve(p,kind='closed',R=5.,H=5.,geometry='cone',step=.0005,rtol=3e-12,em=True):
+ def rhs(t,y):
+  x,z,ux,uz,w=y;ga=math.sqrt(1+ux*ux+uz*uz);vx=C*ux/ga;vz=C*uz/ga
+  b=byfield(p,x,z,kind,R,H);ez=fields(p,x,z)[1] if em else 0.
+  k=Q/M/C*1e-9
+  return [vx*1e-6,vz*1e-6,-k*vz*b,k*(ez+vx*b),ez*vz*1e-15]
+ events=[]
+ for j in range(3):
+  def ev(t,y,j=j):return margins(y[0],y[1],geometry)[j]
+  ev.terminal=True;ev.direction=-1;events.append(ev)
+ k0=1e-5 if em else 3.
+ u0=math.sqrt(k0/REST*(2+k0/REST));y0=[p['a_um']*.001*p['r_over_a'],p['z0_mm'],0,u0,0]
+ so=solve_ivp(rhs,[0,1.],y0,method='DOP853',rtol=rtol,atol=[1e-13,1e-13,1e-15,1e-15,1e-13],events=events,max_step=step,dense_output=True)
+ ts=np.unique(np.r_[so.t,(so.t[1:]+so.t[:-1])/2]);ys=so.sol(ts);end=ys[:,-1];K=energy(ys[2],ys[3]);ev='timeout'
+ for j in range(3):
+  if len(so.t_events[j]):ev=event_name(j,end[0],geometry)
+ row=dict(case_id=p['case_id'],kind=kind,return_radius_mm=R,closure_length_mm=H,geometry=geometry,event=ev,end_ns=float(ts[-1]),end_x_mm=float(end[0]),end_z_mm=float(end[1]),angle_deg=math.degrees(math.atan2(abs(end[2]),end[3])),energy_mev=float(K[-1]),wz_mev=float(end[4]),wr_mev=0.,work_error=float(np.max(abs(K-k0-ys[4]))/3),nfev=so.nfev,success=bool(so.success))
+ row['survives']=ev=='radial_boundary' and K[-1]>=1 and 60<=row['angle_deg']<=120
+ return row,(ts,ys)
+
+def analytic_one(I=300.,a=.03,r0=.03,sign=-1,K=3.):
+ # For outward anti-parallel branch from zero radial momentum. No crossing of axis.
+ b=MU*I*1e3*sign/(2*math.pi);coef=Q*b/(M*C)
+ u=math.sqrt(K/REST*(2+K/REST))
+ def F(r):return .5*(r/a)**2 if r<a else .5+math.log(r/a)
+ def invF(f):return a*math.sqrt(2*f) if f<.5 else a*math.exp(f-.5)
+ def uz(r):return u+coef*(F(r)-F(r0))
+ rt=invF(F(r0)-u/coef);rmax=invF(F(r0)-2*u/coef)
+ def dz_to(r,eps):
+  d=r-r0
+  def f(s):
+   if s<1e-7:
+    derivative=coef*(r0/a**2 if r0<a else 1/r0)
+    return 2*d*u/math.sqrt(-2*u*derivative*d)
+   xx=r0+d*s*s;zz=uz(xx);return 2*d*s*zz/math.sqrt(max(1e-300,(u-zz)*(u+zz)))
+  return quad(f,0,1,epsabs=eps,epsrel=eps,limit=200)
+ z90,e=dz_to(rt,1e-10);z90b,eb=dz_to(rt,1e-12)
+ # exact transformed angle quadrature: uz=u cos theta, r=invF(F0+u*(cos theta-1)/coef)
+ def x_theta(th):return invF(F(r0)+u*(math.cos(th)-1)/coef)
+ def ztheta(th):
+  def f(v):
+   r=x_theta(v);fp=r/a**2 if r<a else 1/r
+   return -u*math.cos(v)/(coef*fp)
+  return quad(f,0,th,epsabs=1e-11,epsrel=1e-11,limit=200)[0]
+ return dict(I_ka=I,a_mm=a,r0_mm=r0,sign=sign,K_mev=K,r90_mm=rt,rmax_mm=rmax,z90_mm=z90,quad_error_mm=e,refinement_difference_mm=abs(z90-z90b),independent_substitution_difference_mm=abs(z90-ztheta(math.pi/2)),z_radial_return_mm=ztheta(math.pi),scope='outward antiparallel branch only; no E; no electrode; planar survival needs z0+z90<L; later loss must also be tested')
+
+def main():
+ start=time.monotonic();mode=sys.argv[1] if len(sys.argv)>1 else 'main'
+ rows=json.loads(Path('timing_inputs/axial_table.json').read_text());ps=[rows[i] for i in [1,2,9,229]]
+ if mode=='analytic':
+  aa=[analytic_one(I=I,r0=r) for I in [260.,300.] for r in [.003,.03,.15]]
+  out=dict(cases=aa,wall_seconds=time.monotonic()-start,limitations=['Only static E=0, axisymmetric column, zero azimuthal momentum.','Analytic outward branch applies antiparallel; parallel crosses axis and requires a separate piecewise branch; no global exclusion claimed.','Turning radius at pz=0 differs from radial turning pr=0.','No generation, source or experimental qualification.'])
+  Path('column_reachability.json').write_text(json.dumps(out,indent=2,allow_nan=False));return
+ configurations=[('column',5.,5.,'plane'),('column',5.,5.,'cone')]+[('closed',R,H,'cone') for R in [2.,5.,10.] for H in [2.5,5.]]
+ if mode=='pilot':configurations=[('column',5.,5.,'cone'),('closed',5.,5.,'cone')];ps=ps[:1]
+ traces={};rr=[]
+ for p in ps:
+  for kind,R,H,geom in configurations:
+   row,tr=solve(p,kind,R,H,geom);rr.append(row);key=f"case{p['case_id']}_{kind}_R{R}_H{H}_{geom}"
+   traces[key+'_t']=tr[0];traces[key+'_y']=tr[1]
+   Path('return_progress.json').write_text(json.dumps(dict(completed=len(rr),wall_seconds=time.monotonic()-start)))
+ out=dict(rows=rr,survivors=sum(r['survives'] for r in rr if r['kind']=='closed'),cases=len(rr),max_work_error=max(r['work_error'] for r in rr),wall_seconds=time.monotonic()-start,review_trace='14a3050214c54411acef8cf5e00fd790 revise',limitations=['Static prescribed B/E; not plasma feedback.','Return radii and closure lengths conditional unmeasured inputs; no angular probabilities.','Thin conical sheets and apertures are loss surfaces only; imposed Ez does not obey conductor boundary potentials.','r=5mm is a proxy exit, not experimental detector acceptance.','Smooth axial closure retains J divergence-free, not plasma
+review {
+  "global_goal_review": {
+    "enabled": true,
+    "interval_seconds": 3600,
+    "interventions_enabled": true,
+    "require_full_read": false,
+    "role": "global_goal_reviewer",
+    "scope": "entire_campaign",
+    "authority_rank": "highest_experiment_design",
+    "reading": null,
+    "policy_revision": 1,
+    "next_review_at": 1796461437.5416996,
+    "last_slot": 3,
+    "skipped_slots": 0,
+    "pending": {
+      "directory": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/supervisor/global-review-00003-d79587e2",
+      "slot": 3,
+      "policy_revision": 1,
+      "started_at": 1796457838.1381743,
+      "status": "running"
+    },
+    "last_error": "Cited evidence changed during global review",
+    "last_review_at": 1796451190.97675,
+    "latest": {
+      "scientific_correctness": {
+        "status": "unresolved_material_issue",
+        "findings": [
+          "No equation, Lorentz-force sign, or unit-conversion error was identified in the inspected prescribed-field trajectory implementations. Case 1 gains 2.998852 MeV through axial electric work and exits at 99.453590 degrees with Er=0. Independent Boris integration supports this conditional witness. This does not establish experimental field generation or experimental feasibility [root:exp_35f0f72c478f6347343b4c04; root:exp_d01b413d3cf6bc0069e4f12d].",
+          "The PIC boundary conditions absorb fields and particles on every face and provide neither conducting electrodes nor current replenishment. Approximately 5% of the initial domain energy leaves during the 0.2 ps timestep comparison. Extending this initial-value problem to 0.3 ns could produce current disruption and charge separation through boundary depletion. Their relation to the experimental disruption remains unresolved [root:exp_9aab036146396183101be452; root:exp_6bf2b2365bfe84693a621600; root:exp_a40b97ab6a53c08708096aa8; root:exp_4b20c8c23d01dff6fc3afbc7].",
+          "The PIC initialization is not yet linked to an experimental mass inventory. Its fully ionized Gaussian CH2 column has line mass approximately 2.1e-10 kg/m, compared with the paper's initial fiber line mass of approximately 7e-7 kg/m. A tenuous post-disintegration region could contain only a small fraction of the original mass, but that fraction, surrounding plasma, and current path have not been established. Consequently the initialization cannot
+
+Full console and rotated archives: tool_logs/01dfc338976947d1998016a07f30236f/

@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"python - <<'PY'\\nfrom lab import lab\\nimport json\\ns=lab.status()\\nprint(json.dumps(s,ensure_ascii=False,default=str))\\nPY\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_c4a6babfcac043918b9b59e5123cca1a", "type": "function"}]}

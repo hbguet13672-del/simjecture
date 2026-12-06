@@ -8,6 +8,7 @@ import mimetypes
 import os
 import threading
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -28,7 +29,6 @@ from ..mvp_launch import (
     validate_campaign_id,
 )
 from ..mvp_monitor import (
-    MVPRunMonitor,
     RunPhase,
     TokenUsageSummary,
     contained_path,
@@ -40,6 +40,7 @@ from ..mvp_monitor import (
     load_json_object,
 )
 from ..presentation import build_hypothesis_tree, build_validation_tree
+from .monitor_cache import CachedRunMonitor, source_version
 
 API_SCHEMA_VERSION = "0.2.0"
 MAX_CAMPAIGNS = 100
@@ -60,6 +61,8 @@ VISIBLE_RECORDS = frozenset(
         "worker_wait.json",
         "study-mode.json",
         "RESULTS_INDEX.md",
+        "VISUALIZATIONS.md",
+        "VISUALIZATIONS.html",
         "STUDY_LEDGER.md",
         "project-brief.json",
     }
@@ -94,9 +97,13 @@ class CampaignRegistry:
         *,
         initial_run: str | Path | None,
         scan_roots: tuple[str | Path, ...],
+        snapshot_loader=None,
     ) -> None:
         self.scan_roots = tuple(Path(item).expanduser().resolve() for item in scan_roots)
         self._paths: dict[str, Path] = {}
+        self._lock = threading.RLock()
+        self._refresh_lock = threading.Lock()
+        self._snapshot_loader = snapshot_loader
         self.initial_token: str | None = None
         if initial_run is not None:
             path = Path(initial_run).expanduser().resolve()
@@ -114,40 +121,62 @@ class CampaignRegistry:
         if not resolved.is_dir():
             raise FileNotFoundError(f"run directory does not exist: {resolved}")
         token = self.token_for(resolved)
-        previous = self._paths.get(token)
-        if previous is not None and previous != resolved:
-            raise RuntimeError("campaign identifier collision")
-        self._paths[token] = resolved
+        with self._lock:
+            previous = self._paths.get(token)
+            if previous is not None and previous != resolved:
+                raise RuntimeError("campaign identifier collision")
+            self._paths[token] = resolved
         return token
 
-    def refresh(self) -> None:
-        self._paths = {token: path for token, path in self._paths.items() if path.is_dir()}
-        if self.initial_token not in self._paths:
-            self.initial_token = None
-        for recent in discover_recent_runs(self.scan_roots, limit=MAX_CAMPAIGNS):
-            try:
-                self.register(recent.run_directory)
-                parent = Path(recent.run_directory).resolve()
-                proof = parent / "proof_track"
-                if not proof.is_symlink() and (proof / "research.json").is_file():
-                    manifest = json.loads((proof / "research.json").read_text())
-                    if manifest.get("proof_parent", {}).get("root") == str(parent):
-                        self.register(proof)
-            except OSError:
-                continue
+    def refresh(self, *, snapshot_loader=None) -> None:
+        # Discovery may read many complete runs. Resolution and registration only
+        # need the short dictionary lock, so current-study requests can proceed.
+        with self._refresh_lock:
+            missing = [(token, path) for token, path in self.items() if not path.is_dir()]
+            with self._lock:
+                for token, path in missing:
+                    if self._paths.get(token) == path:
+                        self._paths.pop(token, None)
+                if self.initial_token not in self._paths:
+                    self.initial_token = None
+            for recent in discover_recent_runs(
+                self.scan_roots, limit=MAX_CAMPAIGNS,
+                snapshot_loader=snapshot_loader or self._snapshot_loader,
+                snapshot_workers=4 if snapshot_loader or self._snapshot_loader else 1,
+            ):
+                try:
+                    self.register(recent.run_directory)
+                    parent = Path(recent.run_directory).resolve()
+                    proof = parent / "proof_track"
+                    if not proof.is_symlink() and (proof / "research.json").is_file():
+                        manifest = json.loads((proof / "research.json").read_text())
+                        if manifest.get("proof_parent", {}).get("root") == str(parent):
+                            self.register(proof)
+                except OSError:
+                    continue
 
     def resolve(self, token: str) -> Path:
-        try:
-            return self._paths[token]
-        except KeyError as error:
-            raise WebApplicationError("unknown campaign", status=404) from error
+        with self._lock:
+            try:
+                return self._paths[token]
+            except KeyError as error:
+                raise WebApplicationError("unknown campaign", status=404) from error
 
     def items(self) -> tuple[tuple[str, Path], ...]:
-        return tuple(self._paths.items())
+        with self._lock:
+            return tuple(self._paths.items())
 
 
 class SimjectureWebApplication:
     """Project campaigns and execute the small set of reviewed operator controls."""
+
+    def study_exploration_structure(self, token, payload):
+        from ..research_diagrams import configure_structure
+        from ..research_service import ResearchService
+
+        self._require_mutations()
+        return configure_structure(ResearchService(self.resolve_campaign(token)),
+                                   payload.get("structure"))
 
     def study_global_review(self, token, payload):
         from ..global_goal_review import configure
@@ -207,13 +236,16 @@ class SimjectureWebApplication:
             roots = (self.runs_root,)
             if self.runs_root == (Path.cwd() / "artifacts").resolve():
                 roots += (Path.cwd() / "demos",)
-        self.registry = CampaignRegistry(initial_run=initial_run, scan_roots=roots)
+        self._monitors: dict[str, CachedRunMonitor] = {}
+        self._lock = threading.RLock()
+        self._campaigns_lock = threading.Lock()
+        self.registry = CampaignRegistry(
+            initial_run=initial_run, scan_roots=roots, snapshot_loader=self._snapshot_path
+        )
         self.allow_mutations = allow_mutations
         if default_engine != "native":
             raise ValueError("DSH has been removed; use the minimal research workflow")
         self.default_engine = default_engine
-        self._monitors: dict[str, MVPRunMonitor] = {}
-        self._lock = threading.RLock()
         from ..workspace_projects import WorkspaceDirectory
 
         self.workspaces = WorkspaceDirectory(self.runs_root)
@@ -293,8 +325,16 @@ class SimjectureWebApplication:
         }
 
     def campaigns(self) -> list[dict[str, Any]]:
-        with self._lock:
-            self.registry.refresh()
+        snapshots = {}
+
+        def snapshot_for_path(path):
+            token = CampaignRegistry.token_for(path)
+            if token not in snapshots:
+                snapshots[token] = self._snapshot_path(path)
+            return snapshots[token]
+
+        with self._campaigns_lock:
+            self.registry.refresh(snapshot_loader=snapshot_for_path)
             # Native/operator launches can add a study after the server starts.
             # Reconcile the same workspace records used during initialization.
             for project in self.all_conversations():
@@ -306,143 +346,172 @@ class SimjectureWebApplication:
                         self.registry.register(study["path"])
                     except (OSError, ValueError):
                         continue
-            cards: list[dict[str, Any]] = []
-            for token, path in self.registry.items():
+
+            def card(item):
+                token, path = item
                 try:
-                    snapshot = self._monitor(token, path).snapshot()
+                    snapshot = snapshot_for_path(path)
                 except (OSError, ValueError):
-                    continue
+                    return None
                 stamp = _latest_campaign_mtime(path)
                 live = _is_live(path)
-                cards.append(
-                    {
-                        "id": token,
-                        "campaign_id": snapshot.identity.campaign_id or path.name,
-                        "display_name": _campaign_display_name(snapshot, path),
-                        "path": _display_path(path),
-                        "phase": snapshot.phase.value,
-                        "phase_label": snapshot.phase_label,
-                        "execution_status": _execution_status(snapshot.phase, live),
-                        "hypothesis": snapshot.identity.hypothesis,
-                        "modified_at": stamp.isoformat() if stamp else None,
-                    }
-                )
+                return {
+                    "id": token,
+                    "campaign_id": snapshot.identity.campaign_id or path.name,
+                    "display_name": _campaign_display_name(snapshot, path),
+                    "path": _display_path(path),
+                    "phase": snapshot.phase.value,
+                    "phase_label": snapshot.phase_label,
+                    "execution_status": _execution_status(snapshot.phase, live),
+                    "hypothesis": snapshot.identity.hypothesis,
+                    "modified_at": stamp.isoformat() if stamp else None,
+                }
+
+            # File metadata on Windows-mounted archives can wait independently.
+            # Each worker still produces the same complete campaign projection.
+            with ThreadPoolExecutor(max_workers=4) as workers:
+                cards = [item for item in workers.map(card, self.registry.items())
+                         if item is not None]
             cards.sort(key=lambda item: item["modified_at"] or "", reverse=True)
             return cards
 
     def campaign_snapshot(self, token: str) -> dict[str, Any]:
-        with self._lock:
-            root = self.resolve_campaign(token)
-            snapshot = self._monitor(token, root).snapshot()
-            live = _is_live(root)
-            raw_claims = _raw_claims(root)
-            claim_details = _claim_details(raw_claims, root=root)
-            scientific_rows = build_hypothesis_tree(snapshot.claims)
-            scientific_ids = {row.claim.id for row in scientific_rows}
-            scientific_nodes = [
-                {
-                    **row.claim.model_dump(mode="json"),
-                    "depth": row.depth,
-                    "orphaned": row.orphaned,
-                }
-                for row in scientific_rows
-            ]
-            scientific_edges = [
-                {
-                    "source": row.claim.parent_id,
-                    "target": row.claim.id,
-                    "relation": row.claim.relation,
-                }
-                for row in scientific_rows
-                if row.claim.parent_id in scientific_ids
-            ]
-            supporting_rows_by_owner = {
-                claim_id: build_validation_tree(snapshot.claims, claim_id)
-                for claim_id in scientific_ids
-            }
-            claim_graph_nodes = [{**node, "owner_id": node["id"]} for node in scientific_nodes]
-            claim_graph_edges = list(scientific_edges)
-            for owner_id, rows in supporting_rows_by_owner.items():
-                supporting_ids = {row.claim.id for row in rows}
-                for row in rows:
-                    claim_graph_nodes.append(
-                        {
-                            **row.claim.model_dump(mode="json"),
-                            "depth": row.depth,
-                            "orphaned": row.orphaned,
-                            "owner_id": owner_id,
-                        }
-                    )
-                    source = (
-                        row.claim.parent_id if row.claim.parent_id in supporting_ids else owner_id
-                    )
-                    claim_graph_edges.append(
-                        {
-                            "source": source,
-                            "target": row.claim.id,
-                            "relation": row.claim.relation,
-                        }
-                    )
-            commissioning = _commissioning_projection(
-                claim_graph_nodes,
-                claim_details=claim_details,
-                guided=_guided_commissioning_projection(root),
+        root = self.resolve_campaign(token)
+        monitor = self._monitor(token, root)
+        with monitor.lock:
+            payload = monitor.project(
+                "details", (source_version(root, details=True), _is_live(root)),
+                lambda: self._campaign_snapshot(token, root, monitor),
+                max_age=lambda value: 30
+                if value["snapshot"]["execution_status"] == "terminal"
+                and not value["snapshot"]["process_live"] else 1,
             )
-            artifacts = _artifact_index(root, raw_claims=raw_claims)
-            controls = _control_capabilities(root, phase=snapshot.phase, live=live)
-            if not self.allow_mutations:
-                controls = {
-                    "can_pause": False,
-                    "can_resume": False,
-                    "can_cancel": False,
-                    "read_only_reason": "this web session is read-only",
-                }
-            revision = _revision(snapshot, root=root, live=live)
-            exploration = None
-            if (root / "research.json").is_file():
-                from ..research_service import ResearchService
+            payload["workspace_context"] = self.workspace_context(token, root)
+            return payload
 
-                service = ResearchService(root)
-                if service.manifest.get("completion_policy") == "explore":
-                    from ..scientific_exploration import exploration_tree
-
-                    exploration = exploration_tree(service)
-                    # The countdown alone does not change the study's scientific state.
-                    projection = {
-                        k: v for k, v in exploration.items() if k != "remaining_experiment_seconds"
-                    }
-                    revision = hashlib.sha256(
-                        (revision + json.dumps(projection, sort_keys=True)).encode()
-                    ).hexdigest()
-            payload = snapshot.model_dump(mode="json")
-            payload["identity"]["run_directory"] = _display_path(root)
-            payload["execution_status"] = _execution_status(snapshot.phase, live)
-            payload["process_live"] = live
-            return {
-                "schema_version": API_SCHEMA_VERSION,
-                "campaign": token,
-                "workspace_context": self.workspace_context(token, root),
-                "display_name": _campaign_display_name(snapshot, root),
-                **({"exploration": exploration} if exploration is not None else {}),
-                "revision": revision,
-                "snapshot": payload,
-                "claim_graph": {"nodes": claim_graph_nodes, "edges": claim_graph_edges},
-                "claim_details": claim_details,
-                "commissioning": commissioning,
-                "engine": _engine_projection(root, token_usage=snapshot.token_usage),
-                "executions": _execution_projection(snapshot),
-                "artifacts": artifacts,
-                "controls": controls,
-                "formatted": {
-                    "elapsed": format_duration(snapshot.elapsed_wall_seconds),
-                    "workspace": format_bytes(snapshot.workspace_bytes),
-                    "heartbeat_age": (
-                        format_age(snapshot.latest_heartbeat.age_seconds)
-                        if snapshot.latest_heartbeat
-                        else None
-                    ),
-                },
+    def _campaign_snapshot(self, token, root, monitor):
+        snapshot = monitor.snapshot()
+        live = _is_live(root)
+        raw_claims = _raw_claims(root)
+        claim_details = _claim_details(raw_claims, root=root)
+        scientific_rows = build_hypothesis_tree(snapshot.claims)
+        scientific_ids = {row.claim.id for row in scientific_rows}
+        scientific_nodes = [
+            {
+                **row.claim.model_dump(mode="json"),
+                "depth": row.depth,
+                "orphaned": row.orphaned,
             }
+            for row in scientific_rows
+        ]
+        scientific_edges = [
+            {
+                "source": row.claim.parent_id,
+                "target": row.claim.id,
+                "relation": row.claim.relation,
+            }
+            for row in scientific_rows
+            if row.claim.parent_id in scientific_ids
+        ]
+        supporting_rows_by_owner = {
+            claim_id: build_validation_tree(snapshot.claims, claim_id)
+            for claim_id in scientific_ids
+        }
+        claim_graph_nodes = [{**node, "owner_id": node["id"]} for node in scientific_nodes]
+        claim_graph_edges = list(scientific_edges)
+        for owner_id, rows in supporting_rows_by_owner.items():
+            supporting_ids = {row.claim.id for row in rows}
+            for row in rows:
+                claim_graph_nodes.append(
+                    {
+                        **row.claim.model_dump(mode="json"),
+                        "depth": row.depth,
+                        "orphaned": row.orphaned,
+                        "owner_id": owner_id,
+                    }
+                )
+                source = (
+                    row.claim.parent_id if row.claim.parent_id in supporting_ids else owner_id
+                )
+                claim_graph_edges.append(
+                    {
+                        "source": source,
+                        "target": row.claim.id,
+                        "relation": row.claim.relation,
+                    }
+                )
+        commissioning = _commissioning_projection(
+            claim_graph_nodes,
+            claim_details=claim_details,
+            guided=_guided_commissioning_projection(root),
+        )
+        artifacts = _artifact_index(root, raw_claims=raw_claims)
+        controls = _control_capabilities(root, phase=snapshot.phase, live=live)
+        if not self.allow_mutations:
+            controls = {
+                "can_pause": False,
+                "can_resume": False,
+                "can_cancel": False,
+                "read_only_reason": "this web session is read-only",
+            }
+        revision = _revision(snapshot, root=root, live=live)
+        exploration = None
+        explorations_by_claim = {}
+        if (root / "research.json").is_file():
+            from ..research_service import ResearchService
+
+            service = ResearchService(root)
+            if service.manifest.get("completion_policy") == "explore":
+                from ..scientific_exploration import exploration_tree
+
+                exploration = exploration_tree(service)
+                # The countdown alone does not change the study's scientific state.
+                projection = {
+                    k: v for k, v in exploration.items() if k != "remaining_experiment_seconds"
+                }
+                revision = hashlib.sha256(
+                    (revision + json.dumps(projection, sort_keys=True)).encode()
+                ).hexdigest()
+            from ..claim_exploration import claim_explorations
+
+            explorations_by_claim = claim_explorations(service, exploration)
+            revision = hashlib.sha256(
+                (revision + json.dumps({claim: {k: v for k, v in tree.items()
+                                               if k != "remaining_experiment_seconds"}
+                                        for claim, tree in explorations_by_claim.items()},
+                                       sort_keys=True)).encode()
+            ).hexdigest()
+        payload = snapshot.model_dump(mode="json")
+        payload["identity"]["run_directory"] = _display_path(root)
+        payload["execution_status"] = _execution_status(snapshot.phase, live)
+        payload["process_live"] = live
+        return {
+            "schema_version": API_SCHEMA_VERSION,
+            "campaign": token,
+            "workspace_context": self.workspace_context(token, root),
+            "display_name": _campaign_display_name(snapshot, root),
+            **({"exploration": exploration} if exploration is not None else {}),
+            **({"explorations_by_claim": explorations_by_claim}
+               if explorations_by_claim else {}),
+            "revision": revision,
+            "snapshot": payload,
+            "claim_graph": {"nodes": claim_graph_nodes, "edges": claim_graph_edges},
+            "claim_details": claim_details,
+            "commissioning": commissioning,
+            "engine": _engine_projection(root, token_usage=snapshot.token_usage),
+            "executions": _execution_projection(snapshot),
+            "artifacts": artifacts,
+            "controls": controls,
+            "formatted": {
+                "elapsed": format_duration(snapshot.elapsed_wall_seconds),
+                "workspace": format_bytes(snapshot.workspace_bytes),
+                "heartbeat_age": (
+                    format_age(snapshot.latest_heartbeat.age_seconds)
+                    if snapshot.latest_heartbeat
+                    else None
+                ),
+            },
+        }
 
     def create_campaign(self, payload: dict[str, Any], *, workspace=None) -> dict[str, Any]:
         self._require_mutations()
@@ -512,7 +581,7 @@ class SimjectureWebApplication:
         campaign.close()
         with self._lock:
             token = self.registry.register(plan.output_directory)
-            self._monitors[token] = MVPRunMonitor(plan.output_directory)
+            self._monitors[token] = CachedRunMonitor(plan.output_directory)
         return {
             "campaign": token,
             "campaign_id": campaign_id,
@@ -525,9 +594,10 @@ class SimjectureWebApplication:
 
         if iteration < 1:
             raise WebApplicationError("invalid execution iteration", status=400)
-        with self._lock:
-            root = self.resolve_campaign(token)
-            snapshot = self._monitor(token, root).snapshot()
+        root = self.resolve_campaign(token)
+        monitor = self._monitor(token, root)
+        with monitor.lock:
+            snapshot = monitor.snapshot()
             execution = next(
                 (item for item in snapshot.executions if item.iteration == iteration),
                 None,
@@ -618,12 +688,17 @@ class SimjectureWebApplication:
             content_type = "text/plain; charset=utf-8"
         return ArtifactResource(path=path, content_type=content_type, size=size)
 
-    def _monitor(self, token: str, path: Path) -> MVPRunMonitor:
-        monitor = self._monitors.get(token)
-        if monitor is None:
-            monitor = MVPRunMonitor(path)
-            self._monitors[token] = monitor
-        return monitor
+    def _snapshot_path(self, path):
+        token = CampaignRegistry.token_for(path)
+        return self._monitor(token, path).snapshot()
+
+    def _monitor(self, token: str, path: Path) -> CachedRunMonitor:
+        with self._lock:
+            monitor = self._monitors.get(token)
+            if monitor is None:
+                monitor = CachedRunMonitor(path)
+                self._monitors[token] = monitor
+            return monitor
 
     def _require_mutations(self) -> None:
         if not self.allow_mutations:
@@ -998,6 +1073,15 @@ def _resolve_evidence_path(root: Path, value: str) -> str | None:
 
 
 def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    from ..artifact_groups import ArtifactGroups
+
+    ownership = ArtifactGroups(root)
+    gallery = load_json_object(root / "visualizations/manifest.json") or {}
+    figure_metadata = {
+        figure["image"]: figure
+        for entry in gallery.get("entries", [])
+        for figure in entry.get("figures", []) if isinstance(figure.get("image"), str)
+    }
     claimed_by: dict[str, list[str]] = {}
     for claim in raw_claims:
         claim_id = claim.get("id")
@@ -1025,7 +1109,7 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
         include(name, category="record")
     for directory in (
         "research", "workspace", "experiments", "commitments", "reviews",
-        "report_reviews", "report_requests", "artifact_indexes",
+        "report_reviews", "report_requests", "artifact_indexes", "visualizations",
     ):
         base = root / directory
         if base.is_symlink() or not base.is_dir():
@@ -1048,7 +1132,9 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
                 continue
             relative = directory + "/" + artifact.relative_path
             category = "workspace" if directory in {"research", "workspace"} else "record"
-            if directory == "experiments" and "/workspace/" in relative:
+            if (directory == "experiments" and "/workspace/" in relative) or (
+                directory == "visualizations" and ownership.artifact(relative)[1]
+            ):
                 category = "experiment"
             if directory == "research" and (
                 artifact.relative_path in {"lab.py", "RESEARCH_GUIDE.md", "RESEARCH_BRIEF.md"}
@@ -1090,6 +1176,11 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
             {
                 "path": relative,
                 "name": Path(relative).name,
+                "title": " → ".join(
+                    Path(source["name"]).name
+                    for source in figure_metadata.get(relative, {}).get("sources", [])
+                    if isinstance(source.get("name"), str)
+                ) or Path(relative).name,
                 "bytes": size,
                 "size_label": format_bytes(size),
                 "preview": preview,
@@ -1098,6 +1189,8 @@ def _artifact_index(root: Path, *, raw_claims: list[dict[str, Any]]) -> list[dic
                 "helper": item["helper"],
                 "helper_status": item["helper_status"],
                 "claimed_by": sorted(set(claimed_by.get(relative, []))),
+                "research_group": ownership.artifact(relative)[0],
+                "experiment": ownership.artifact(relative)[1],
             }
         )
     results.sort(

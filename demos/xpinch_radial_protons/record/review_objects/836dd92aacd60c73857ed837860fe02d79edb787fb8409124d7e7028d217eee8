@@ -1,0 +1,21 @@
+{"role": "tool", "tool_call_id": "call_4f7f0ef24d024213872e7f26c184c1e6"}
+CONTENT:
+Full tool result (4241 bytes, sha256 1e15fe79b866c23633207805504db8f164a4be970dd05f0cb614a4565aa6c4ba) retained in tool_logs/context-pages/1e15fe79b866c23633207805504db8f164a4be970dd05f0cb614a4565aa6c4ba.txt.
+First 700 bytes:
+"""Pure Maxwell control for xpinch_field_ledger. No subtraction from loaded residuals.
+Linked revised advice f532df143f894dc192bff760cee1b94d,39f6d0f877464fa89615ccac36d28c09.
+"""
+import os
+os.environ['OMP_NUM_THREADS']='4'
+import argparse,json,math,time,tarfile
+from pathlib import Path
+import numpy as np
+from pywarpx import picmi,fields,callbacks
+p=argparse.ArgumentParser();p.add_argument('--boundary',choices=['open','closed'],required=True);p.add_argument('--steps',type=int,default=2000);p.add_argument('--dt-fs',type=float,default=2.);a0=p.parse_args()
+c=299792458.;eps=8.8541878128e-12;mu=1.25663706212e-6
+cells=np.array([32,32,80]);lo=np.array([-.5e-3,-.5e-3,0]);hi=np.array([.5e-3,.5e-3,2.
+[Bytes 700..3540 omitted. Use read_file(path="tool_logs/context-pages/1e15fe79b866c23633207805504db8f164a4be970dd05f0cb614a4565aa6c4ba.txt", offset=700, max_bytes=2048) and follow next_offset to read them.]
+Last 700 bytes:
+faces_j':pf[-1,8:14].tolist(),'actual_end_ns':float(fe[-1,1])*1e9,'actual_steps':int(fe[-1,0]),'wall_seconds':elapsed,'quadrature_history':hist,'headers':{f.name:f.read_text().splitlines()[0] for f in Path('raw/reduced').glob('*.txt')},'qualification':'误差定位探索；不以纯场残差扣除加载残差；闭合周期代理不代表实验电极。','advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09'],'checks':{'completed':int(fe[-1,0])==a0.steps,'finite':bool(np.isfinite(fe).all() and np.isfinite(pf).all())}}
+Path('field_ledger.json').write_text(json.dumps(result,indent=2,allow_nan=False))
+with tarfile.open('field_raw.tar.gz','w:gz') as tf:tf.add('raw')

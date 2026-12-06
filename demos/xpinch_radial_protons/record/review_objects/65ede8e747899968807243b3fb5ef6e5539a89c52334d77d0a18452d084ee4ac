@@ -1,0 +1,20 @@
+{
+  "id": "note_635e0e1122d4a7f7e47aacfb",
+  "created_at": 1796453701.0020561,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a59B 39f6d0f877464fa89615ccac36d28c09\u7684revise\uff1a\u5df2\u751f\u6210EXPERIMENT_INPUT_MAP.md\u53caFROZEN_THRESHOLDS.md\uff0c\u6620\u5c04\u539f\u6587\u884c\u53f7\u548c\u6a21\u578b\u9650\u5236\u3002\u5f53\u524dexp_eb13a686e6136938ba7fd760\u4fdd\u6301\u8fd0\u884c\uff0c\u5bf9\u5e94xpinch_boundary_gate spatial\uff0c2fs\u00d72000\u6b65\uff0c64\u00d764\u00d7160\uff0c\u7ec8\u65f60.004ns\u3002\u4fdd\u7559\u8fb9\u754c\u654f\u611f\u51fa\u53e3\u548c\u5927\u6b8b\u5dee\u963b\u65ad\u8d28\u5b50\u5f52\u56e0\uff0c\u4e0d\u91cd\u590d\u76f8\u540c\u8fb9\u754c\u5bf9\u7167\uff1bcompare_spatial.py\u6bd4\u8f83\u52a0\u6743\u7edf\u8ba1\u800c\u4e0d\u8de8\u7f51\u683c\u5339\u914d\u8eab\u4efd\u3002",
+  "kind": "observation",
+  "experiments": [
+    "exp_3dbd0cf66e1151152a43014c",
+    "exp_fa2a97257012090ddaf3cad5"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_3dbd0cf66e1151152a43014c": "54b3c29c9a3ed06e17f8a35d1bc6988b3f2c964f57ec629314bb4dab0ba8694d",
+    "exp_fa2a97257012090ddaf3cad5": "f07ff21b718a1217bbccd5f3d963e2bd2d62bb2ffe95ca5552dbaf20473c2f35"
+  }
+}

@@ -1,0 +1,14 @@
+{"role": "tool", "tool_call_id": "call_bb4abff49a884c0a8435b566a57b5a25"}
+CONTENT:
+Exit code: 1
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Lineage must map current subproblems to their actual predecessors
+
+Full console and rotated archives: tool_logs/c3b5cace92fc45ef8f3a2547dfc2244e/

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_48dd23eecef148eaa138712a6272bd47", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom pathlib import Path\nimport json\nfrom lab import lab\ns=lab.status()\nprint(json.dumps({k:v for k,v in s.items() if k not in ['exploration','tree','research_tree','free_exploration','audit','goal_exploration']},ensure_ascii=False)[:12000])\nPY", "timeout_seconds": 30}

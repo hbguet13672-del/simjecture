@@ -1,0 +1,115 @@
+ANALYZE (source, args=(), **kw)
+NOTE (statement, **kw)
+figshare_30860120/DOWNLOAD_MANIFEST.json {'version': 1, 'article_doi': '10.6084/m9.figshare.30860120.v1', 'completed_at': 1796478667, 'files': [{'id': 60402968, 'name': '3366and3369-table-UM-2024-November-Xpinch.xlsx', 'url': 'https://ndownloader.figshare.com/files/60402968', 'expected_bytes': 15565, 'expected_md5': 'acebeeff90a46a210fe8f475e0accce3', 'local_path': 'data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx', 'status': 'verified', 'retrieved_at': 1796478618, 'http_status': 200, 'bytes': 15565, 'md5': 'acebeeff90a46a210fe8f475e0accce3', 'sha256': 'fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7'}, {'id': 60403004, 'name': '03369-output_nTOF_B2.csv', 'url': 'https://ndownloader.figshare.com/files/60403004', 'expected_bytes': 208555, 'expected_md5': '29d1e0969f46e2552b33dc131c46c8c8', 'local_path': 'data/60403004/03369-output_nTOF_B2.csv', 'status': 'verified', 'retrieved_at': 1796478618, 'http_status': 200, 'bytes': 208555, 'md5': '29d1e0969f46e2552b33dc131c46c8c8', 'sha256': 'c5c736682143c80f5496f34f252d08bda22a9d4405b78e46508d807d9c38e333'}, {'id': 60402980, 'name': 'nTOF-UM-2024-Oct.xls', 'url': 'https://ndownloader.figshare.com/files/60402980', 'expected_bytes': 78848, 'expected_md5': 'd1d5d7ab7ce5c7d04cbef9141b2a5dc2', 'local_path': 'data/60402980/nTOF-UM-2024-Oct.xls', 'status': 'verified', 'retrieved_at': 1796478618, 'http_status': 200, 'bytes': 78848, 'md5': 'd1d5d7ab7ce5c7d04cbef9141b2a5dc2', 'sha256': '67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d'}, {'id': 60402971, 'name': 'delays-UM-2024-Oct_V2.xlsx', 'url': 'https://ndownloader.figshare.com/files/60402971', 'expected_bytes': 13657, 'expected_md5': 'd0be71f589c5987290cffd074c958ea4', 'local_path': 'data/60402971/delays-UM-2024-Oct_V2.xlsx', 'status': 'verified', 'retrieved_at': 1796478618, 'http_status': 200, 'bytes': 13657, 'md5': 'd0be71f589c5987290cffd074c958ea4', 'sha256': '7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f'}, {'id': 60402977, 'name': '03369-output_FCC.csv', 'url': 'https://ndownloader.figshare.com/files/60402977', 'expected_bytes': 189991, 'expected_md5': '9e15e9ebfd0c84c82d54a1f6b561ec3f', 'local_path': 'data/60402977/03369-output_FCC.csv', 'status': 
+figshare_30860120/FILE_INDEX.json {'retrieved_at': 1796478577.3699226, 'article_id': 30860120, 'doi': '10.6084/m9.figshare.30860120.v1', 'version': 1, 'title': 'Experimental data from hybrid x-pinch experiments on XP and MAIZE.', 'files': [{'id': 60402968, 'name': '3366and3369-table-UM-2024-November-Xpinch.xlsx', 'size': 15565, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402968', 'supplied_md5': 'acebeeff90a46a210fe8f475e0accce3', 'computed_md5': 'acebeeff90a46a210fe8f475e0accce3', 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}, {'id': 60402971, 'name': 'delays-UM-2024-Oct_V2.xlsx', 'size': 13657, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402971', 'supplied_md5': 'd0be71f589c5987290cffd074c958ea4', 'computed_md5': 'd0be71f589c5987290cffd074c958ea4', 'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}, {'id': 60402974, 'name': '03369-output_dIdt.csv', 'size': 194842, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402974', 'supplied_md5': 'c85ec2280a2d393ba79019606fd28fb4', 'computed_md5': 'c85ec2280a2d393ba79019606fd28fb4', 'mimetype': 'text/csv'}, {'id': 60402977, 'name': '03369-output_FCC.csv', 'size': 189991, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402977', 'supplied_md5': '9e15e9ebfd0c84c82d54a1f6b561ec3f', 'computed_md5': '9e15e9ebfd0c84c82d54a1f6b561ec3f', 'mimetype': 'text/csv'}, {'id': 60402980, 'name': 'nTOF-UM-2024-Oct.xls', 'size': 78848, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60402980', 'supplied_md5': 'd1d5d7ab7ce5c7d04cbef9141b2a5dc2', 'computed_md5': 'd1d5d7ab7ce5c7d04cbef9141b2a5dc2', 'mimetype': 'application/vnd.ms-excel'}, {'id': 60403004, 'name': '03369-output_nTOF_B2.csv', 'size': 208555, 'is_link_only': False, 'download_url': 'https://ndownloader.figshare.com/files/60403004', 'supplied_md5': '29d1e0969f46e2552b33dc131c46c8c8', 'computed_md5': '29d1e0969f46e2552b33dc131c46c8c8', 'mimetype': 'text/csv'}, {'id': 60403007, 'name': '03369_000_001_Anode_Rog_1.txt', 'size': 191757, 'is_link_only': False, 'download_url': 'https://ndow
+
+FILE figshare_30860120/data/60402974/03369-output_dIdt.csv 
+  -551.8, -0.00704225
+ -551.6, -0.00645536
+ -551.4, 0.00052815
+ -551.2, 0.000821634
+ -551, -0.00393194
+ -550.8, -0.00187793
+ -550.6, 0.00997649
+ -550.4, -0.0248826
+ -550.2, -0.00399061
+ -550, -0.0109742
+ -549.8, -0.0138498
+ -549.6, 0.00404928
+ -549.4, 0.0166667
+ -549.2, 0.00299298
+ -549, -0.0216549
+ -548.8, 0.00052815
+ -548.6, -0.0166667
+ -548.4, -0.00569247
+ -548.2, -0.000410817
+ -548, -0.0230047
+ -547.8, -0.0081573
+ -547.6, -0.00704225
+ -547.4, -0.0144367
+ -547.2, -0.0157864
+ -547, -0.00223008
+ -546.8, 0.000762892
+ -546.6, -0.00352113
+ -546.4, 0.0159038
+ -546.2, -0.0144953
+ -546, -0.0195422
+ -545.8, -0.0105047
+ -545.6, 0.00463617
+ -545.4, 0.00158453
+ -545.2, 0.00874411
+ -545, 0.014554
+ -544.8, -0.00428402
+ -544.6, -0.0065141
+ -544.4, -0.0189554
+ -544.2, -0.0143779
+ -544, 0.00598595
+ -543.8, 0.0028169
+ -543.6, -0.00399061
+ -543.4, 0.0155516
+ -543.2, -0.0196009
+ -543, -0.00228875
+ -542.8, -0.00798122
+ -542.6, 0.0143192
+ -542.4, -0.00522299
+ -542.2, -0.007277
+ -542, -0.0235328
+ -541.8, 0.00721833
+ -541.6, -0.00733566
+ -541.4, 0.000469484
+ -541.2, -5.86667e-05
+ -541, -0.00909626
+ -540.8, -0.0146127
+ -540.6, 0.00035215
+ -540.4, -0.0155516
+ -540.2, -0.0131455
+ -540, -0.00809863
+ -539.8, -0.0130282
+ -539.6, 0.00980049
+ -539.4, 0.00516432
+ -539.2, 0.000293408
+ -539, 0.0108568
+ -538.8, 0.0028169
+ -538.6, -0.0135564
+ -538.4, 0.0105047
+ -538.2, 0.00534039
+ -538, -0.00170186
+ -537.8, -0.00616195
+ -537.6, -0.000762892
+ -537.4, -0.00674885
+ -537.2, 0.009507
+ -537, 0.0159038
+ -536.8, 0.0143779
+ -536.6, -0.00181927
+ -536.4, -0.0153169
+ -536.2, -0.0156104
+ -536, -0.0225939
+ -535.8, -0.0140258
+ -535.6, -0.0150235
+ -535.4, -0.0224765
+ -535.2, -0.0075704
+ -535, -0.0150821
+ -534.8, 0.00692492
+ -534.6, 0.000234742
+ -534.4, 0.00674885
+ -534.2, 0.0008803
+ -534, -0.0146713
+ -533.8, -0.00833337
+
+FILE figshare_30860120/data/60403007/receipt.json 
+ {"id":60403007,"name":"03369_000_001_Anode_Rog_1.txt","url":"https://ndownloader.figshare.com/files/60403007","expected_bytes":191757,"expected_md5":"4449ed25e4dfb45e84bc5aee6e14c88e","local_path":"data/60403007/03369_000_001_Anode_Rog_1.txt","status":"verified","retrieved_at":1796478620,"http_status":200,"bytes":191757,"md5":"4449ed25e4dfb45e84bc5aee6e14c88e","sha256":"3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62"}
+
+
+FILE figshare_30860120/data/60403529/Ion detector designation.txt 
+ Ion detector designation:
+E: Ion dEflectometry
+M: Ion spectroMeter based on step-range filters
+A: Ion beam profile detector for measuring Anisotropy
+W: Slit step-Wedge camera
+R: Proton Radiography
+P: Ion Pinhole camera 
+
+FILE figshare_30860120/data/60403481/receipt.json 
+ {"id":60403481,"name":"09591_devB_Bdot.txt","url":"https://ndownloader.figshare.com/files/60403481","expected_bytes":408790,"expected_md5":"99a407329211a17857e14ace9678238f","local_path":"data/60403481/09591_devB_Bdot.txt","status":"verified","retrieved_at":1796478659,"http_status":200,"bytes":408790,"md5":"99a407329211a17857e14ace9678238f","sha256":"d3f3f278cdb7fb6db9cf40b50b571df4c1668ce52b25f24bf0a124b7c2015452"}
+
+FILES ['RESEARCH_GUIDE.md']

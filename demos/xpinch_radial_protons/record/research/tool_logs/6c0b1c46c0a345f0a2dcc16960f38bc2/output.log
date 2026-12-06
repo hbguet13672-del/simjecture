@@ -1,0 +1,44 @@
+{"remaining_seconds": 21821.881364107132, "active_experiments": null}
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 84.90278622496407,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6367.708966872306,
+  "pair_baseline_seconds": 12735.417933744611,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 12735.417933744611,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "条件性线性成本外推；没有实验复现或方法通过的含义。",
+  "full_cycle_seconds": 20635.41793374461
+}
+
+ return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+
+['mapping_note.json']

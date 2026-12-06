@@ -1,0 +1,16 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_15eb73ffed3c4cfe9d95cdefd18739a5", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "warpx", "path": "references/picmi-interface.md"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_45a785c4e7e741a98b3ecb4ad89691fe", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "warpx", "path": "references/time-integration.md"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_f6c2ee57951f4d668c39898bfe52f39d", "type": "function"}
+{"description": null, "name": "read_file"}
+ARGUMENTS:
+{"path": "../experiments/exp_3fe80e32115cf0f43708c27f/workspace/used_inputs", "max_bytes": 10000}

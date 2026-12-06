@@ -1,0 +1,97 @@
+    if not state.get("goal_search") or not _current(state):
+        raise ValueError("Decompose the scientific goal before starting experiments")
+    if stage == "exploration" and purpose == "diagnostic" and state.get("handoff"):
+        return
+    if budget_status(service, state)["exhausted"] or (
+        _reframe_reasons(service, state) and not jump
+    ):
+        raise ValueError("Goal search requires budget closeout or macro redecomposition")
+    active = state.get("active")
+    node = state["directions"].get(active, {})
+    if (
+        not plan
+        or plan != node.get("plan")
+        or node.get("status") not in {"active", "observed", "blocked"}
+    ):
+        raise ValueError("Use the active MCTS direction's immutable plan for every experiment")
+    cycle_admission(service, state, active)
+    if config.goal_execution_policy == "linked":
+        declared = Direction.model_validate(
+            {k: node[k] for k in Direction.model_fields if k in node}
+        )
+        _validate_goal_link(service, state, declared, {})
+    if node.get("cost_calibrations"):
+        from .scientific_contracts import ExecutionPlan
+
+        basis = node["cost_calibrations"][-1]["basis"]
+        identifier = "commit_" + fingerprint(body)[:24]
+        with self.lock():
+            path = self.root / "commitments" / (identifier + ".json")
+            if not path.exists():
+                if self.exploration_handoff_digest():
+                    raise ValueError("Use a continuation for commitments after delivery")
+                put(path, dict(id=identifier, created_at=time.time(), **body))
+        return self._read("commitments", identifier)
+
+    def analyze(self, source, args=(), **kwargs):
+        """Record frozen exploratory postprocessing without claiming method approval."""
+        if "stage" in kwargs or "purpose" in kwargs or kwargs.get("commitment"):
+            raise ValueError(
+                "lab.analyze records exploration with purpose='diagnostic'. "
+                "Use lab.run with an approved method for claim evidence."
+            )
+        return self.run(source, args, stage="exploration", purpose="diagnostic", **kwargs)
+
+    def run(
+        self,
+        source,
+        args=(),
+        *,
+        inputs=(),
+        outputs=(),
+        capability=None,
+        commitment=None,
+        timeout=600,
+        key=None,
+        stage="evidence",
+        method=None,
+        review_documents=None,
+        parent_experiment=None,
+        purpose=None,
+        plan=None,
+        machine=None,
+        resources=None,
+        monitor=None,
+        remote_inputs=None,
+        measurements=None,
+        storage_forecast=None,
+    ):
+        """Snapshot inputs, launch a bounded experiment, return an immediate receipt."""
+        if self.campaign_closeout():
+            raise ValueError("Investigation finished; use a continuation for new experiments")
+        if not outputs or not _positive_finite_seconds(timeout):
+            raise ValueError("Declare result paths and a positive finite timeout")
+        for p in outputs:
+            if Path(p).is_absolute() or ".." in Path(p).parts:
+                raise ValueError("Result paths must stay inside the experiment workspace")
+        binding = self._binding(source, args, inputs, capability, remote_inputs)
+        resident = binding.get("remote_inputs", {})
+        sizes = [self._source(p).stat().st_size for p in binding["inputs"]]
+        sizes.extend(r["bytes"] for r in resident.values())
+        if sum(sizes) > self.storage_limits()["max_experiment_bytes"]:
+            raise ValueError("Declared inputs exceed experiment storage limits")
+        pool = self.execution_pool()
+        if resident:
+            input_machine = next(iter(resident.values()))["machine"]
+            if machine is not None and machine != input_machine:
+                raise ValueError(
+                    "Resident input reuse requires the same worker; migrate explicitly"
+                )
+            machine = input_machine
+        selected_machine = None
+        if pool and (not capability or capability in pool["capabilities"] or machine):
+            from .worker_protocol import Resources
+
+            resources = Resources.model_validate(resources or {}).model_dump(mode="json")
+        elif machine or resources:
+            raise ValueError("Configure a study execution pool before selecting worker resources")

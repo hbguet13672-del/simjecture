@@ -1,0 +1,35 @@
+remaining 13023.113852262497
+workflow "minimal"
+report_assessments []
+exp_0deb5e55e360859f26dae706 succeeded ['orbit_timing.json', 'orbit_timing.png', 'ORBIT_TIMING.md'] note_4882f6e179a30cba3bb8b9b4 1.008857104985509
+exp_9f5a7ac8fae76e85ed5b241e succeeded ['finite_gap_gate.json', 'FINITE_GAP_GATE.md'] note_600db833f0fef492336c78bd 0.2539090150385164
+exp_a4feb1b42ba4813520a733b3 succeeded ['transport_pair_audit.json', 'transport_baseline_audit.json', 'transport_baseline_ledger.png', 'transport_baseline_fields.png', 'transport_baseline_work_error.png', 'transport_radial_audit.json', 'transport_radial_ledger.png', 'transport_radial_fields.png', 'transport_radial_work_error.png', 'transport_axial_audit.json', 'transport_axial_ledger.png', 'transport_axial_fields.png', 'transport_axial_work_error.png', 'transport_comparison.png'] note_ec4c38bccfee89d73a3d858e 4.234477865044028
+ts(2,2,figsize=(10,7),constrained_layout=True)
+for cid in ids:
+ t,y,k,th=curves[cid];rr=next(r for r in rows if r['case_id']==cid)
+ color='C0' if rr['selected'] else '0.65'
+ alpha=.8 if cid in [1,5] else .3
+ label=f'case {cid}, sign={rr["sign"]}' if cid in [1,5] else None
+ ax[0,0].plot(t,k,color=color,alpha=alpha,label=label)
+ ax[0,1].plot(t,th,color=color,alpha=alpha)
+ ax[1,0].plot(y[1],y[0],color=color,alpha=alpha,label=label)
+ if rr['selected'] and rr['t90_bracket_ps'] and rr['t60_bracket_ps']:
+  ix=[r['case_id'] for r in sel].index(cid)
+  for b,cc in [(rr['t90_bracket_ps'],'C1'),(rr['t60_bracket_ps'],'C2')]:
+   ax[1,1].plot(b,[ix,ix],color=cc,lw=4);ax[1,1].plot(sum(b)/2,ix,'o',color=cc,ms=4)
+ax[0,0].set(xlabel='Actual time (ps)',ylabel='Kinetic energy (MeV)');ax[0,0].legend(fontsize=8)
+ax[0,1].set(xlabel='Actual time (ps)',ylabel='Momentum angle to +z (deg)');ax[0,1].axhline(60,color='C2',ls='--')
+for a in ax[0]:a.axvline(12,color='k',ls=':',label='12 ps')
+ax[1,0].set(xlabel='z (mm)',ylabel='Signed x (mm)');ax[1,0].axvline(0,color='k',ls=':');ax[1,0].axvline(2.5,color='k',ls=':')
+ax[1,1].set(xlabel='Actual time (ps)',ylabel='Saved radial MeV case',yticks=range(len(sel)),yticklabels=[r['case_id'] for r in sel])
+ax[1,1].plot([],[],'o',color='C1',label='First 90% final K');ax[1,1].plot([],[],'o',color='C2',label='First 60 deg');ax[1,1].legend(fontsize=8)
+for a in ax.flat:a.grid(alpha=.2)
+fig.suptitle('Exploratory reanalysis: static prescribed fields, Er=0\nSource exp_35f0f72c478f6347343b4c04; x-z orbit plane; blue=saved radial MeV escape')
+fig.savefig('orbit_timing.png',dpi=160);plt.close(fig)
+lines=['# 保留轨迹的时序结果（探索性）','',f'源实验 exp_35f0f72c478f6347343b4c04；审查追溯 e24ba712a73a41bca8ab71950752d8c3 revise。保存{len(ids)}条，符合末态选择的保存{len(sel)}条，原表共{len(selected_all)}条；缺轨迹ID见JSON。', '', '|case|t90 (ps)|t60 (ps)|Δt区间 (ps)|末事件 (ps)|12ps K (MeV)|12ps角 (deg)|','|---|---|---|---|---|---|---|']
+for r in sel:
+ lines.append(f'|{r["case_id"]}|{r["t90_bracket_ps"]}|{r["t60_bracket_ps"]}|{r["delay_bracket_ps"]}|{r["end_time_ps"]:.5f}|{r["energy_at_12ps_mev"]:.6g}|{r["angle_at_12ps_deg"]:.5f}|')
+lines+=['','时间区间仅是保存点分辨率；端点误差单列，不充当全系统误差界。给定3MV和反向极性尚无实验可达性支持；没有自洽场反馈。不能由本结果认定实验加速机制，也不能将这些时间直接作为PIC所需最短物理窗。','', '![供能与偏转时序](orbit_timing.png)']
+Path('ORBIT_TIMING.md').write_text('\n'.join(lines))
+print(json.dumps({k:result[k] for k in ['selected_min_delay_ps','selected_min_delay_lower_ps','max_event_bracket_ps','max_endpoint_error_mev','selected_saved_count','max_work_error_mev']}))
+

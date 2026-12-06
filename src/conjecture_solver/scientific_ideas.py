@@ -182,7 +182,9 @@ def _reference(row, field, score=None):
         text=row[field],
         receipt=row.get("receipt"),
         receipt_source_id=row.get("receipt_source_id"),
-        abstract_quote_check="frozen_source_match" if row.get("receipt") else "curated_import",
+        abstract_quote_check=row.get("source_verification", {}).get(
+            "semantic_status", "unreviewed"
+        ),
         relation_origin="curator_annotation",
         scientific_evidence_eligible=False,
     )
@@ -242,7 +244,7 @@ def register_literature_receipt(store, receipt):
 
 def _validate_excerpt(row, receipts):
     if row.receipt is None and row.receipt_source_id is None:
-        return
+        return dict(semantic_status="unreviewed_curated_import")
     if not row.receipt or not row.receipt_source_id:
         raise ValueError("Provide both the frozen literature receipt and its provider source ID")
     receipt = _get(receipts, row.receipt)
@@ -253,16 +255,13 @@ def _validate_excerpt(row, receipts):
     def norm(text):
         return " ".join(text.split())
 
-    if (
-        norm(row.idea_sentence) not in norm(source["abstract"])
-        or row.source not in {source["id"], source["url"], source["doi"]}
-        or row.year != source["publication_year"]
-        or norm(row.title) != norm(source["title"])
-    ):
-        raise ValueError(
-            "Quoted abstract sentence, title, year, and source must match the "
-            "frozen literature record"
-        )
+    return dict(
+        semantic_status="unreviewed_source_attributed_extraction",
+        quote_literal_match=norm(row.idea_sentence) in norm(source["abstract"]),
+        actual_source={k: source.get(k) for k in ("id", "url", "doi", "title", "publication_year")},
+        source_abstract=source["abstract"],
+        note="Assess semantic support against the frozen abstract; literal match is not validation",
+    )
 
 
 def _novelty(action, p, store):
@@ -287,9 +286,10 @@ def _novelty(action, p, store):
         receipt = max(matches, key=lambda r: (r["searched_at"], r["id"]))
         return dict(receipt, sources=receipt["sources"][: p.max_results])
     if action == "index":
-        for row in p.papers:
-            _validate_excerpt(row, receipts)
-        batch = {row.id: row.model_dump() for row in p.papers}
+        batch = {
+            row.id: dict(row.model_dump(), source_verification=_validate_excerpt(row, receipts))
+            for row in p.papers
+        }
         if len(batch) != len(p.papers) or any(
             k in papers and papers[k] != v for k, v in batch.items()
         ):
@@ -299,7 +299,7 @@ def _novelty(action, p, store):
             "indexed": sorted(batch),
             "corpus_size": len(papers),
             "source_checks": {
-                r.id: "verified_frozen_abstract" if r.receipt else "curated_import"
+                r.id: batch[r.id]["source_verification"]["semantic_status"]
                 for r in p.papers
             },
         }
@@ -717,6 +717,143 @@ class Observe(TasteModel):
     feedback: Identifier
 
 
+class CalibrationLaw(TasteModel):
+    experiments: list[Identifier] = Field(min_length=1)
+    metric_path: list[Text] = Field(min_length=2, max_length=2)
+    noise_path: list[Text] | None = Field(default=None, min_length=2, max_length=2)
+    noise: float | list[float] | None = None
+    noise_source: str = "not_reported"
+    independence: str = "not_reported; assess sampling dependence before interpreting OED"
+    conditions: Text
+
+
+class CalibrationDesign(TasteModel):
+    candidate: Identifier
+    metric: Text
+    metric_path: list[Text] = Field(min_length=2, max_length=2)
+    laws: dict[Identifier, CalibrationLaw] = Field(min_length=2, max_length=64)
+
+
+class Calibrate(TasteModel):
+    search: Identifier
+    designs: list[CalibrationDesign] = Field(min_length=2, max_length=4)
+    prior: dict[Identifier, Cost]
+    prior_source: Text
+    model_space: Text
+    cost_unit: Text = "wall_seconds"
+    budget: Positive
+    criterion: Literal["gain_per_cost", "gain_within_budget"] = "gain_per_cost"
+
+
+class CalibrationNeedsModel(ValueError):
+    """The material is readable but does not determine a predictive distribution."""
+
+
+def calibration_identity(receipt):
+    return _digest({k: receipt.get(k) for k in (
+        "id", "binding", "status", "stage", "artifacts", "remote_artifacts", "method",
+        "commitment", "execution", "input_mutations",
+    )})
+
+
+def calibrated_design(service, request):
+    """Fit conditional Gaussian predictions from qualified numeric receipts.
+
+    Calibration replicates predate selection. Noise is read from each receipt;
+    the variance retains uncertainty of the estimated mean. Applicability and
+    model coverage remain explicit scientific assumptions.
+    """
+    import statistics
+
+    taste = service._taste_load()
+    search = _get(taste["searches"], request.search)
+    claim = service._taste_target(taste, search["target"])
+    designs, bindings = [], {}
+    for design in request.designs:
+        laws = {}
+        for mechanism, law in design.laws.items():
+            receipts = list(dict.fromkeys(law.experiments))
+            service._taste_evidence(receipts, qualified=True, claim=claim)
+            values, noise = [], []
+            for eid in receipts:
+                actual = service._taste_reference("experiments", eid)
+                selectors = dict(value=law.metric_path)
+                if law.noise_path:
+                    selectors["noise"] = law.noise_path
+                cells = service.compare([eid], selectors)["rows"][0]["metrics"]
+                for name, target in (("value", values), ("noise", noise)):
+                    if name not in cells:
+                        continue
+                    cell = cells.get(name, {})
+                    value = cell.get("value")
+                    if cell.get("value_reference") and hasattr(service, "read_data"):
+                        output, selector = selectors[name]
+                        from .scientific_data import selected_data
+
+                        value, _ = selected_data(
+                            service.root / "experiments" / eid / "workspace" / output, selector
+                        )  # compare already checked the receipt identity.
+                    samples = value if isinstance(value, list) else [value]
+                    if (cell.get("status") != "available" or not samples or any(
+                        type(v) not in {float, int} or not math.isfinite(v)
+                        or name == "noise" and v < 0 for v in samples
+                    )):
+                        raise CalibrationNeedsModel(
+                            "Calibration needs finite samples and nonnegative noise, "
+                            "or an explicit predictive model. The data remain readable"
+                        )
+                    target.extend(samples)
+                bindings[eid] = dict(scheme="scientific_receipt_v1",
+                                     sha256=calibration_identity(actual))
+            if law.noise is not None:
+                supplied = law.noise if isinstance(law.noise, list) else [law.noise]
+                if (not supplied or any(not math.isfinite(n) or n < 0 for n in supplied)
+                        or law.noise_source == "not_reported"):
+                    raise CalibrationNeedsModel(
+                        "Document the finite nonnegative external/analytic noise"
+                    )
+                noise.extend(supplied)
+            if len(values) < 2 and not noise:
+                raise CalibrationNeedsModel(
+                    "One sample with unknown noise does not determine predictive uncertainty. "
+                    "Provide a sourced analytic law, more samples, or deterministic bins"
+                )
+            variance = statistics.variance(values) * (1 + 1 / len(values)) if len(values) > 1 else 0
+            variance += statistics.mean(n * n for n in noise) if noise else 0
+            if variance <= 0:
+                raise CalibrationNeedsModel(
+                    "Zero spread has no continuous Gaussian density; use deterministic bins "
+                    "or justify additional uncertainty"
+                )
+            laws[mechanism] = dict(
+                gaussian_mixture=[
+                    dict(weight=1.0, mean=statistics.mean(values), sd=math.sqrt(variance))
+                ],
+                provenance="Receipt-calibrated Gaussian approximation: "
+                + ", ".join(law.experiments),
+                conditioning="Sample variance and mean uncertainty; "
+                + ("separate noise included. " if noise else "noise not separately estimated. ")
+                + "Noise source: " + law.noise_source + ". Independence: " + law.independence
+                + ". Applicable conditions: " + law.conditions,
+            )
+        designs.append(dict(candidate=design.candidate, metric=design.metric,
+                            metric_path=design.metric_path, laws=laws))
+    raw = request.model_dump(exclude={"designs"}) | dict(designs=designs)
+    return Rank.model_validate(raw), bindings
+
+
+def validate_calibration(service, design):
+    bindings = design.get("calibration_receipts", {})
+    for eid, expected in bindings.items():
+        actual = service._taste_reference("experiments", eid)
+        observed = (calibration_identity(actual) if isinstance(expected, dict) else _digest(actual))
+        if observed != (expected.get("sha256") if isinstance(expected, dict) else expected):
+            raise ValueError("Predictive calibration receipt changed; register a fresh design")
+    if bindings:
+        claim = service._taste_target(service._taste_load(), design["target"])
+        service._taste_evidence(list(bindings), qualified=True, claim=claim)
+
+
 def _mass(law, boundaries):
     if law.mass is not None:
         return law.mass
@@ -830,6 +967,17 @@ def _oed(action, p, store, service):
         raise ValueError(
             "Bayesian design requires the study's registered experiment search and feedback"
         )
+    if action == "calibrate":
+        try:
+            spec, bindings = calibrated_design(service, p)
+        except CalibrationNeedsModel as error:
+            return dict(status="needs_predictive_model", reason=str(error),
+                        next_action="Assess the material and supply sourced laws with oed/rank; "
+                        "ordinary research and independent review can continue")
+        result = _oed("rank", spec, store, service)
+        store["bayesian_designs"][p.search]["calibration_receipts"] = bindings
+        return dict(result, calibration_receipts=bindings,
+                    approximation="Conditional Gaussian; applicability requires scientific review")
     taste = service._taste_load()
     search = _get(taste["searches"], p.search)
     designs = store.setdefault("bayesian_designs", {})
@@ -838,6 +986,7 @@ def _oed(action, p, store, service):
         import bisect
 
         design = _get(designs, p.search)
+        validate_calibration(service, design)
         feedback = _get(taste["feedback"], p.feedback)
         experiment = feedback["experiment"]
         _new(observations, experiment)
@@ -1039,7 +1188,7 @@ _ACTIONS = {
         "compare": Idea,
     },
     "repair": {"search": RepairSpec, "feedback": RepairFeedback, "expand": ExpandRepair},
-    "oed": {"rank": Rank, "observe": Observe},
+    "oed": {"rank": Rank, "calibrate": Calibrate, "observe": Observe},
 }
 _GUIDES = {
     "novelty": (
@@ -1061,7 +1210,8 @@ _GUIDES = {
         "counterexample pauses search for independent review."
     ),
     "oed": (
-        "After registering 2–4 distinct experiments in the ordinary search, call rank "
+        "After registering 2–4 distinct experiments in the ordinary search, call calibrate "
+        "with qualified scalar/vector samples and documented uncertainty, or call rank "
         "before selecting. Provide prior probabilities, predictive masses or Gaussian "
         "mixtures (include parameter uncertainty), one registered numeric metric per "
         "candidate, and common-unit costs. Bins are left closed, right open with "

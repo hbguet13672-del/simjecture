@@ -1,0 +1,14 @@
+{
+  "id": "note_9e18ee163315f041101fb0ae",
+  "created_at": 1796485516.3320224,
+  "authority": "worker_note",
+  "statement": "\u54cd\u5e94director_ea25ea3d38c5b86622476383\uff1a\u6700\u65b0\u64cd\u4f5c\u5458\u5feb\u7167experiment_time=0\uff0c\u5df2\u8fdb\u5165protected finalization\u3002\u8ba1\u7b97\u622a\u6b62\u524d\u4ec5\u5b8c\u6210\u72b6\u6001\u53ca\u65e2\u5b58\u8bc4\u4f30\u8bfb\u53d6\uff0c\u672a\u6267\u884c\u65b0\u768426/95mm\u51e0\u4f55\u6216\u78c1\u51b2\u91cf\u6570\u503c\u540e\u5904\u7406\uff1b\u65e0detector_transport_bounds.json\u56de\u6267\uff0c\u4e0d\u8865\u8dd1\u8f68\u9053\u3002\u4fdd\u7559\u8be5\u5fc5\u8981\u6761\u4ef6\u68c0\u9a8c\u4e3a\u672a\u5b9e\u65bd\uff0c\u7acb\u5373\u7efc\u5408\u73b0\u670961\u56de\u6267\u3001\u7ea0\u9519\u53ca\u4e24\u4e2a\u9650\u5b9a\u62a5\u544a\u8bc4\u5ba1\uff0canswered=false\uff0c\u63d0\u4ea4\u5f53\u524d\u5b8c\u6574\u62a5\u544a\u8bc4\u4f30\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 1.0,
+  "evidence_bindings": {}
+}

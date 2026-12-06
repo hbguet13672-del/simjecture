@@ -1,0 +1,70 @@
+{
+  "id": "exp_d7c71b5f41d373c7d6c308eb",
+  "created_at": 1796480204.831612,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "check_recovered_constraints.py",
+  "inputs": {
+    "check_recovered_constraints.py": "8b6014cc40300680bd360b4db41cbe9aa6f0805303714f593b24df4a6b52311e",
+    "figshare_30860120/DOWNLOAD_MANIFEST_FULL.json": "cc8f5112d369636cefe01617d0c03940efc319802c09b24501646e26dba07d60",
+    "data_audit.json": "b754520c942c4683e7dc9ed5e92648fc541eaa0a2a64ffb9db07f253b9a197ff",
+    "recovered_xlsx_cells.json": "1a40e2da27419375233c2506b6eb1b97762978b05b47b423d5d24e1120debc6b",
+    "figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx": "fe786ffbd9030e9a5b0ecae848fb4169beba08e109fd879d7cac20e016a393f7",
+    "figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx": "7a414517e75b588b071f807a57ce06211d964c2916cd7c7de3e48fd0db182e8f",
+    "figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls": "67d9311582cde9f1eb8e5bb53019cfb0a3a2109d3418919b538f99c4ae39825d",
+    "figshare_30860120/data/60403034/scopes.txt": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+    "figshare_30860120/data/60403298/scopes.txt": "0442572838696ae8dd2367006747046edadc358530ef1fa44094e8946075481c",
+    "figshare_30860120/data/60403058/shot.scopes": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+    "figshare_30860120/data/60403325/shot.scopes": "7455337b4f0d20c35109d576acd3277da0e8a0c7a691ad416f8ce275b73245af",
+    "figshare_30860120/data/60403046/shot.notes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "figshare_30860120/data/60403307/shot.notes": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+    "figshare_30860120/data/60403073/shot.math": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+    "figshare_30860120/data/60403295/shot.math": "ea3373960512693e511e644997c260719321b204f4ffd63b6ebe006af2149988",
+    "figshare_30860120/data/60403070/3526.csv": "56b8d954c3704f8dcd8f130ef3e0b6078fbe49d967b9595386fd5748e65d3d21",
+    "figshare_30860120/data/60402974/03369-output_dIdt.csv": "00b9316c5ef706591d3e240732392a2594e745d8b73f30ba7da68369f8d986f0",
+    "figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt": "3ab742e70664f2323c78b87d6ff79e01e633632f3ecbfc63d285a30ca612cc62",
+    "figshare_30860120/data/60403220/03366-output_dIdt.csv": "94dfde00b917fb7255f5e1d251a08676341897130d88a0cf2a0e5b180e27315b",
+    "figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt": "2f790bbccf3fc402003c6fdd398c18ab7c2566de964b4c6e2002e70dac08c7a7",
+    "figshare_30860120/data/60403529/Ion detector designation.txt": "f7cc3d00a5e6375b0dbd204d461a00fb9f7fc970f9f865cd85d5b86931b467dd"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "7f2f1c516c9eaba64cb96913197dc85c3f31c4c4f1afd5f80c796532d53f71ef",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_7d3c4c12fbc7254dd2cacced",
+  "measured_wall_seconds": 0.9607692210120149,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "constraint_control.json": {
+      "sha256": "a173bbc6ba2e6cbac8038fce4d316be812fce04c06256e2ecd49b87ff696db87",
+      "reported_values": {
+        "parent_experiment": "exp_14db772b885bb52da18d2316",
+        "plan": "note_94c6ae5edd9adb2e5096f384",
+        "advice_ref": "b44fcac307a6432888b44d6370d0ae8a",
+        "stage": "exploration",
+        "source_inventory.observed_version": "30860120.v1",
+        "source_inventory.files": 211,
+        "source_inventory.verified_bytes_prior_receipt": 994579605,
+        "source_inventory.byte_integrity_scope": "all211 in parent; no rehash of unselected large files here",
+        "source_inventory.parsed_scope": "3 XLSX books and9 numeric tables in parent; selected cells of2 XLSX, one XLS sheet,2 scope text files,4 raw/export files,probe header and label records in this control; other images/binaries not fully interpreted",
+        "cell_mismatches": 2,
+        "prior_discriminating_constraint": true,
+        "discriminating_constraint": false
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "be6dd69fc24c6458336806010056933e27286181e1baf166cae69c7829209940"
+}

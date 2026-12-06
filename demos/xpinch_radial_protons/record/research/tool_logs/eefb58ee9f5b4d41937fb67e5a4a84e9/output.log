@@ -1,0 +1,17 @@
+MISSING FIGURES []
+DECOMPOSITION null
+CTRL_KEYS ['dt_ns', 'checks', 'zero_e_checks', 'controls_pass', 'zero_pass', 'max_fine_angle_error_deg', 'max_fine_position_error_um', 'max_fine_work_error', 'max_dop_half_angle_error_deg', 'max_dop_half_position_error_um', 'max_zero_energy_drift_mev', 'wall_seconds', 'scope']
+CTRL_SUMMARY {'controls_pass': True, 'zero_pass': True, 'max_fine_angle_error_deg': 0.00033462188889288313, 'max_fine_position_error_um': 0.0015498389577262017, 'max_fine_work_error': 6.993478537017002e-09, 'max_dop_half_angle_error_deg': 1.61196460624069e-08, 'max_dop_half_position_error_um': 1.3273336596508756e-07, 'max_zero_energy_drift_mev': 2.6081838511854416e-17, 'wall_seconds': 30.340424716006964, 'scope': 'Exploratory numerical controls of prescribed static fields only. Boris has independent field evaluation and drift/rotate electric-work accumulation. u=p/(mp*c). Zero E has identical 10eV initial energy and unchanged nonzero B. No new initial-state scan or experimental field generation claim.'}
+FIXED_CYCLE {"direction": "fixed_voltage_transport", "target": "return_transport", "family": "cbc2bb4f2872e8f6df44a1296ea5a2e861de6b995e3ad91b5240d46f5b75cb5e", "scope": {"cases": "1,5,229", "closure_length_mm": 5.0, "inherited_budget": true, "initial_ev": 10.0, "new_orbits": true, "return_radius_mm": 5.0, "voltage_mv": "3.0,3.3"}, "completed_steps": ["analysis", "control", "paired", "prepare"], "remaining_seconds": 400.0, "matched_outcomes": ["retained"], "status": "awaiting_controls", "at": 1796482049.241652, "action": null, "evidence_refs": [], "next_action": "控制不合格停止，不按输出换例。", "authority": "receipt-bound planning decision; never scientific acceptance"}
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 59, in explore
+    return self._call('explore', operation=operation, payload=payload, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 1 validation error for Empty
+action
+  Extra inputs are not permitted [type=extra_forbidden, input_value='update_cycle', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden

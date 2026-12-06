@@ -16,6 +16,7 @@ def supervisor(tmp_path, *, wall_seconds=900, completion_policy="repair"):
         "A full physical trajectory",
         wall_seconds=wall_seconds,
         completion_policy=completion_policy,
+        workflow_policy="reviewed",
     )
     instructions = tmp_path / "instructions.txt"
     instructions.write_text(

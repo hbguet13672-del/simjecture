@@ -1,0 +1,24 @@
+{
+  "id": "note_479af50328b071dbfef88a9b",
+  "created_at": 1796478532.5484486,
+  "authority": "worker_note",
+  "statement": "落实revise意见76912abeb801470683851a03b6d2e6dd：已将exp_d1d3481882bdd1f76bb68df8三张PNG和JSON嵌入RESULTS.md；32配置控制列于RETURN_CONTROL_COVERAGE.md，源和数据清单为RETURN_IMMUTABLE_REFERENCES.json。该已完成后处理属于既存数据分析，不能追认为由此审查前瞻注册的新实验；后续工作由note_03984b1c34261c76951f2aaa承接。静态ODE不求解感应场，保留轴向供能磁偏转的条件候选，未删Ez，PIC冻结门限0.000539855141J未改。Figshare文章/版本API实际均403，局域场、版本及文件清单保持未知。提交return_transport独立范围评估，不重跑求解器，不重置累计额度，保留900秒报告余量。",
+  "kind": "interpretation",
+  "experiments": [
+    "exp_d1d3481882bdd1f76bb68df8",
+    "exp_f4f5ee67554740b0487d6171",
+    "exp_71179d2d3d826c2ca844fa78",
+    "exp_886dbf2538979be18578c752"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_d1d3481882bdd1f76bb68df8": "a8f0b2fcb50104e2811d387f86f1c52ba0c22886bd3190826ebec592d62694d6",
+    "exp_f4f5ee67554740b0487d6171": "c68df36fa0bedddec23736d306a7787cbe1b26e074de4c9c6ceedd84e8be9eb7",
+    "exp_71179d2d3d826c2ca844fa78": "dff6d1cbfa8b14c98ee1dd519d805cd5388da0a34a1f8f4c6eaf309d37e59968",
+    "exp_886dbf2538979be18578c752": "3695cd077133019d787eb6c56643dea8677bbf098906912a3bccbbea541d983d"
+  }
+}

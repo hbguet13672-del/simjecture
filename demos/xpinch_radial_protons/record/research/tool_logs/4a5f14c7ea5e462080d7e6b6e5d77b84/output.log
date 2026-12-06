@@ -1,0 +1,110 @@
+remaining_seconds 13980.98208785057
+prior analyze call
+import subprocess,json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+cases={'baseline':'exp_3ef75f42c31fe3f4f04eb306','radial':'exp_3aea2456b564c149df5c7ccb','axial':'exp_089311f8237a6f601f390a9a'}
+a={}
+for c,e in cases.items():
+ subprocess.run(['python','audit_transport_cases.py','--case',c,'--experiment',e,'--status','exploration; failed artifact declaration' if c=='radial' else 'exploration'],check=True)
+ a[c]=json.loads(Path('transport_'+c+'_audit.json').read_text())
+r=a['radial'];z=a['axial'];delta=r['hydrogen_gain_j']-z['hydrogen_gain_j'];res=abs(r['closure_j'])+abs(z['closure_j']);s={c:json.loads((Path('transport_audit_inputs')/c/'transport_source_record.json').read_text()) for c in cases}
+source_rel=abs(s['radial']['external_energy_j']-s['axial']['external_energy_j'])/abs(s['radial']['external_energy_j'])
+out={'source_experiments':cases,'cases':a,'radial_minus_axial_h_gain_j':delta,'paired_abs_residual_sum_j':res,'paired_residual_over_response':res/abs(delta),'required_max_residual_j':.2*abs(delta),'energy_matching_relative':source_rel,'same_selected_position_weight':s['radial']['selected_position_weight_sha256']==s['axial']['selected_position_weight_sha256'],'same_selected_population':s['radial']['selected_macro_n']==s['axial']['selected_macro_n'],'supplied_per_selected_electron_ev':{c:s[c]['external_energy_j']/s[c]['selected_electron_number']/1.602176634e-19 for c in ['radial','axial']},'source_en
+{
+  "id": "exp_a4feb1b42ba4813520a733b3",
+  "status": "queued",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796458329.7749357,
+  "timeout": 16967.766763687134,
+  "requested_timeout": 90,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "audit_transport_batch.py",
+    "args": [],
+    "inputs": {
+      "audit_transport_batch.py": "c603d5a3492a8ab662f8becb2931875b6fe01b5bc624c81da1e1f757ee5bf1b8",
+      "transport_audit_inputs/baseline/transport_summary.json": "ef663803b4d2e6c86a7d608adcbbefa08aa57f02d884d9a834a47bea49cabe04",
+      "transport_audit_inputs/baseline/sample_coverage.json": "9da126512b1aebe8fe261ef2ace
+pair top fields
+{'source_experiments': {'baseline': 'exp_3ef75f42c31fe3f4f04eb306', 'radial': 'exp_3aea2456b564c149df5c7ccb', 'axial': 'exp_089311f8237a6f601f390a9a'}, 'radial_minus_axial_h_gain_j': -0.0026992757061221617, 'paired_abs_residual_sum_j': 1.4981150879663652, 'paired_residual_over_response': 555.0063243145288, 'required_max_residual_j': 0.0005398551412244323, 'energy_matching_relative': 4.282555896905351e-16, 'same_selected_position_weight': True, 'same_selected_population': True, 'supplied_per_selected_electron_ev': {'radial': 100000.0, 'axial': 99999.99999999996}, 'source_energy_gate': True, 'work_l1_gate': True, 'residual_gate': False, 'spatial_gate': 'not executed; unchanged periodic comparison is unidentified before refinement', 'original_residuals_preserved': True, 'vacuum_subtraction': False, 'surface_charge_flux_recoverable': False, 'synchronized_Maxwell_source_balance_recoverable': False, 'conclusion': 'Conditional transport response remains unidentified. Native final quadrature agreement does not repair the complete residual. No experimental mechanism credit.'}
+trace files
+axial_boris_control.py
+cold_axial_table.json
+cold_axial_result.json
+axial_boris_checked.json
+electrode_method_submission_v2.json
+scope_method_submission.json
+api analyze guide
+file. Fetch compact results before progress/compare
+  or independent review. A cache failure does not change completed computation.
+  'eager' retains automatic collection of declared outputs and small text diagnostics.
+  Retained worker data count toward the logical study allowance after completion;
+  caching the same data is not charged twice, but downstream copies are charged.
+  For follow-up work, pass remote_inputs={'fields.h5':{'experiment':'exp_ID',
+  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+  The host freezes the recorded identity and selects the same worker. It verifies an
+  independent local copy there, without a download/reupload. No implicit cross-worker
+  migration occurs. The worker must advertise artifact_inputs in lab.machines().
+  Remote references participate in method and commitment bindings: changing the dataset
+  needs a matching method review. Fetch relevant code/configuration dependencies for
+  source inspection. A hash alone never establishes content or scientific validity.
+  lab.read_instrument(capability='alias',root='runtime',path='.') lists registered
+  read-only instrument files. Use a readable_roots entry from lab.machines() for
+  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+- When using installed scientific instruments, commission with stage='exploration'.
+  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+  capability='instrument-name', model='equations and limits', geometry='axes/boundaries',
+  observable='definition and falsifier', validation='actual evolution/convergence tests',
+  rationale='why this instrument; distinguish observed blockers from anticipated trouble',
+  validation_experiments=['exp_ID'], blocker_experiments=[],
+  limitations=['scientific limitation text']). End the turn for independent review.
+  validation_experiments and blocker_experiments are lists of actual exp_... receipt IDs;
+  the legacy blockers argument also expects experiment IDs. Put descriptions in limitations.
+  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+  Use scope="instrument" for a bounded readiness checkpoint: validate a reusable solver/reader/
+  diagnostic before attempting the full research campaign. Its approval does NOT permi
+input map
+# 实验约束到计算输入的映射
+
+适用文献：Klir等，Phys. Rev. Lett. 136,145101(2026)，DOI 10.1103/qdgp-tydj。原PDF、文本及Crossref信息的SHA256见INPUT_SOURCES.json。本文行号针对klir2026.txt；PDF页码145101-1至7。下列推断不是新增实验测量。
+
+|输入或观测|原文位置|实验约束及证据类型|旧计算使用值或缺口|下一检验决定|
+|---|---|---|---|---|
+|锥电极和轴孔|145101-2，Experimental setup；文本88–100|装置描述：锥角60°，轴孔直径1 mm；A-K间隙1.5–3.3 mm|PIC 1×1×2.5 mm笛卡尔盒，无实体锥；轴向周期模型无电极损失|几何不能由周期端面替代。有限导体代理采用半角30°并显式说明解释；电极外半径未知，须敏感性控制。|
+|可重复高能状态|145101-2，139–144|CH2直径≤40μm；MAIZE 2.1–2.8 mm、XP 2.0–2.5 mm；最高3.3 MeV对应30μm纤维|参考间隙2.5 mm可与两装置范围相交；不能以调节局域状态拟合3.3 MeV|固定参考2.5 mm；2.1、2.8 mm只可作为未拟合条件或声明几何变化，不冒充独立实验验证。|
+|电流|145101-3至4；图3和质子飞行时间段|图3硬X射线时约250 kA；发射时电流由时序推断，非局部电流剖面测量|260 kA高斯电流，a=150μm；轨道300 kA、a=30μm为论文讨论假设|保留总电流来源；局域载流半径、径向分量及回流路径未测。|
+|相对极性|145101-4 Discussion；402–430|传统正离子向阴极；原文讨论常规电流及径向电流中断|静态轨道sign=+为I与Ez同向，sign=−为反向；28条径向见证只在反向子集|没有瞬态反向局域Ez的测量；该见证不能直接反驳实验条件下传统机制。|
+|返回电流|145101-2图1、文本107–108；145101-5 Radiography|存在return-current posts；个别post替换为待诊断爆炸丝|PIC无回流杆/电极/驱动回路；给定B采用无限柱外1/r|回流几何、阻抗、分配及时序不足以唯一重建；孤立柱释放初始磁能不等于实验中断。|
+|局域密度、温度、电离态|全文setup/results未给加速瞬间ne、Te及CH2局域质量分数|未知，发光成像不足以确定局域电子库存及电荷亏损|ne=1e24 m−3、Te=100 eV、Ti=10 eV，H+、C6+、中性高斯柱为条件初态|不能当测量。Debye≈0.0743μm、skin≈5.31μm与31.25μm网格之差仍阻断场精度判断。|
+|原始线质量|145101-4；388–391|30μm CH2纤维7μg/cm=7e−7 kg/m，原始库存|旧高斯柱≈2.1e−10 kg/m，只约原始线质量3e−4|须说明发射区保留质量、碎裂及电极等离子体贡献，不能当全纤维复现。|
+|局域轴向电势|145101-4；366–384|3 MeV离子能量对应约3 MV加速电压，是推断；V≈−L dI/dt≈3MV为候选解释；远端B-dot有1.5GHz频谱|静态轨道直接指定3MV及剖面；没有实验局域Ez(z,r,t)或反向电势|约3MV不是独立测得的局域边界电压，不能用它作为待解释能谱的独立输入证明机制。|
+|外部供能|同上；2018引用Klir等NJP20,053064第4节，literature/4653...txt 323–460|电感储能释放及间隙二极管假说；2018是不同GIT-12装置、氘等离子体和30MV，不能迁移为2026局部电路测量|旧PIC初始场能约21.22J，外加100keV/电子冲量约0.06481J；完整残差未闭合|仅按实际初态与外部冲量记账；缺L、回路电压及供能时序时保留条件域。|
+|源空间/时间|145101-3，deflectometry与TOF段|高能虚源约210μm直径、270μm高、脉宽<1ns，为诊断推断|R=105μm球、a=150μm高斯半径以及12ps覆盖分别为选择的参考域，不是同等源诊断|比较必须使用探测器接受度、虚源重建和发射持续时间，不能以初始几何或首边界时间代替。|
+
+## 当前比较选择与适用范围
+
+本映射承接review_d04c77dd7df797146564429d及已revise的03e752a12c2440dab83c037521612c98：保留显式电功、完整能量预算和匹配物理窗；不重复旧dt或边界资格，不自动降为1D。preserved_initial_energy_audit的原阈值1e−6J已由exp_39f094ed60ba585efc0646ce的2.77556e−17J达到。exp_8ba5065bcd75e21c1de97901逐物种t=0核对差3.46945e−17J；未找到初始能漏记。原始t=0 reduced首行为脉冲前，2fs行不能替代t=0。完整系统残差保持。API拒绝同方向步骤完结绑定后，以inconclusive关闭分配，不能把规划状态当科学接受。
+
+三个可行路线的比较：
+
+1. 有限间隙加载PIC：与原目标最接近，但在旧网格上更换电极不能解决电子尺度和完整残差；局部电路/库存未知。短启动不足以回答场生成。仍保留为后续直接检验，不能认定物理不可行。
+2. 具体缺陷修复：初始能和末态原生/reduced能已经核对，尚未定位能解释完整加载残差的具体缺陷；当前无依据盲改后端。
+3. 有限电极静电源需求：用已报告几何检验此前孤立球Q需求的适用性，可能改变下一步是优先约束源电荷还是边界/位置。采用轴对称导体边界元及独立接地平面像电荷控制。它是冻结正电荷分布的条件静电快照，不模拟中断、电子补充、粒子电功或实验复现；无可归因的动态增能，不新增机制资格。
+
+选择3作为有界源比较，计入原3000秒桥接累计分配。两电极等势接地是只计算诱导势修正的条件，不代表实验两端电压相等；真实驱动场须单独叠加并被测量。源净电荷38.5533nC由孤立R=105μm、表面3.3MV需求指定，不是实验测量。球形源、电极半角解释、外径和源位置全部显式敏感性控制。若变化超过10%且数值误差≤1%，优先保留有限几何预算；若低于10%，仅支持所测静电域的局部近似；误差超标保留未识别，不重开旧PIC。
+

@@ -1,0 +1,26 @@
+{"role": "tool", "tool_call_id": "call_dde0d2606bbd4f5eb6aabf0b338a9df1"}
+CONTENT:
+Exit code: 0
+{
+  "max_geometry_shift": 0.10954064657976614,
+  "mesh_relative": 4.7734177233804687e-05,
+  "reference_voltage_ratio": 0.9567073914301486,
+  "reference_charge_nc": 40.297926792053616,
+  "sensitive_charge_nc": 43.29599579496389,
+  "sensitive_name": "source_low",
+  "control_relative": 0.00035534048408925045,
+  "control_mesh_relative": 0.0010199805550538121,
+  "boundary_rms_max": 0.00043374835904588674,
+  "boundary_max": 0.006167552524041995,
+  "complete_solver_wall_s": 31.492012073053047,
+  "source_experiments": [
+    "exp_f746809d1673b2a05684a66d",
+    "exp_01bb0dc382f479be95871b57"
+  ],
+  "qualification": "Exploration; prescribed positive sphere and grounded thin annular cone sheets, no electrode backside, unknown imposed voltages, no plasma screening or field formation. Self-panel adaptive integration warnings retained; analytic and mesh agreement do not qualify experimental mapping.",
+  "review_basis": "03e752a12c2440dab83c037521612c98 revise",
+  "decision": "Retain electrode and source-position sensitivity for source requirements; no dynamic mechanism qualification."
+}
+plot scripts ['audit_loaded_ledger.py', 'axial_boris_control.py', 'summarize_axial.py', 'axial_cold_start.py', 'orbit_pz_audit.py', 'audit_transport_batch.py', 'audit_particle_sampling.py', 'audit_transport.py', 'audit_initial_energy_v2.py', 'audit_initial_energy.py', 'audit_axial_events.py', 'audit_transport_cases.py']
+
+Full console and rotated archives: tool_logs/02876a1fa5264e3ba2910eda55c01642/

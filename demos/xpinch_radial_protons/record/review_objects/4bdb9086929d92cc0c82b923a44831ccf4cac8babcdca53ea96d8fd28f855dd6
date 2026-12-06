@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg --files /home/lenovo/src/simjecture/.runtime/warpx-cpu | rg '/(picmi|particle_containers|particle_boundary_buffer|extensions)\\\\.py$'\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_b36fa5b7311f40648fb2b2b589020e14", "type": "function"}]}

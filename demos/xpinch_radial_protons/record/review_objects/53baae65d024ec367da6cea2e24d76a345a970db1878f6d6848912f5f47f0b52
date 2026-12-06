@@ -1,0 +1,353 @@
+Exit code: 0
+
+FILE AXIAL_FINDINGS.md
+# 轴向供能代理的有界结果
+
+在指定静态柱电流磁场和一维轴向电势模型中，低能质子可以仅由轴向电场供能，并经磁偏转产生近径向首次逃逸。该存在性结果要求所测反向相对极性；它没有建立实验中反向电势的形成机制。
+
+原始扫描回执 `exp_35f0f72c478f6347343b4c04` 使用 `axial_cold_start.py`；独立电磁 Boris 与步长控制回执 `exp_d01b413d3cf6bc0069e4f12d` 使用 `axial_boris_control.py`；汇总回执 `exp_59d1cdc5dba2d6f12f0fc139` 使用 `summarize_axial.py`，读取前两项的完整原始输出。后者是探索性分析，不能替代原始证据回执或独立结论审查。
+
+| 相对极性 | 条件轨道数 | 径向 MeV 首次逃逸 | 上电极损失 | 1 ns 未达边界 |
+|---|---:|---:|---:|---:|
+| I 与 Ez 同向 | 160 | 0 | 153 | 7 |
+| I 与 Ez 反向 | 160 | 28 | 116 | 16 |
+
+28 条存活轨道的动能为 2.99596–2.99963 MeV，动量相对 +z 角为 77.815–99.486°，首次到达 r=5 mm 的时间为 0.22805–0.39719 ns，位置 z=0.20708–2.41644 mm。初始半径范围 3–150 µm。初始动能 10 eV；轴向电功为 2.99595–2.99962 MeV；径向电功严格为零。此处源位置和首逃逸时间不是实验推断的源直径和脉宽。
+
+全扫描最大 |K−K₀−Wz|/(3 MeV) 为 4.04210×10⁻¹²。独立 Boris 控制的最细步长最大角差 0.0021583°、位置差 0.0038297 µm，事件全部一致，最细步长电功误差为 5.25823×10⁻⁹。最坏沿程势能误差发生于 case 245，在 dt=0.02/0.01/0.005 ps 时分别为 54.2267/13.5603/3.39002 eV，收敛阶分别为 1.99962 和 2.00002。该最大沿程误差不同于末态误差，不应将其抹去；冻结计划未对势能误差设独立阈值。原来的角度、位置、电功与事件判据均通过。
+
+适用域：I=260/300 kA，柱半径 a=30/150 µm，r₀/a=0.1/0.5/1/2/5，z₀=1 µm 或 1.25 mm，平面吸收电极 z=0、2.5 mm，初态 10 eV 沿 +z，外部指定 3 MV 电势；均匀场和三种局域高斯轴向场。未测量场源，没有自洽电磁反馈，Er=0。离散扫描计数没有发生概率含义；同向零计数不构成连续参数域排除。
+
+物理含义：径向末态本身不能唯一判断能量来自径向电场。下一自洽实验须测量 Wᵣ、Wz 及局域 Ez 与常规电流的相对方向。若仅形成同向 Ez，当前存活的反向供能代理不能直接解释该状态；若形成反向局域电势，须继续检验它的幅度、长度、持续时间和质子进入位置。无论哪种情况，仍需解释实验最高能量、源尺寸与脉宽。
+
+未解决项：实验中的反向电势是否形成；给定电流剖面与平面电极近似是否可转移；非轴对称性与三维开放边界的作用；电子束、电子逸失与电流重分配的相互耦合。本文所有机制解释均待独立审查。
+
+
+FILE window_budget.json
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f96f105d9f0eed20b0f5f3ad",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 88.46674135199282,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6635.005601399462,
+  "pair_baseline_seconds": 13270.011202798923,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 13270.011202798923,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "4ps加载和独立审计完成。残差为氢增能5.74169倍，无法作机制归因；完整周期超当前余量。禁止扣纯场残差；停止相同资格控制，转有界场源必要条件比较。",
+  "full_cycle_seconds": 21170.011202798923,
+  "updated_at_epoch": 1796455306.7069979,
+  "compute_deadline": 1796474937.5416996,
+  "compute_remaining_seconds": 19630.834701776505,
+  "report_reserve_seconds": 900,
+  "repair_allocation_seconds": 4200,
+  "repair_allocation_restarted": false,
+  "repair_successor_registered_at_epoch": 1796454320.754709,
+  "elapsed_since_repair_successor_seconds": 443.18944454193115,
+  "repair_elapsed_is_lower_bound": false,
+  "repair_pending_experiment": null,
+  "pure_field_controls": {
+    "open": {
+      "experiment": "exp_03b3dc88db99f322daac60fe",
+      "relative_residual": -0.02956081038102164,
+      "residual_j": -0.6274970603963688
+    },
+    "closed": {
+      "experiment": "exp_aed4df4ce709b911e0129312",
+      "relative_residual": 7.990582151859365e-06,
+      "residual_j": 0.00016961871973464326
+    }
+  },
+  "long_window_authorized": false,
+  "repair_original_start_epoch": 1796454162.5541809,
+  "repair_elapsed_seconds": 1144.1528170108795,
+  "repair_remaining_seconds": 3055.8471829891205,
+  "repair_subcycle_allocation_seconds": 1200,
+  "repair_subcycle_elapsed_seconds": 985.9522888660431,
+  "repair_subcycle_remaining_seconds": 214.0477111339569,
+  "advice_refs": [
+    "b203969822f74e6bb8aec9460f8261d6"
+  ],
+  "audit_experiment": "exp_d244b2792f93dab621fd1306"
+}
+
+FILE WINDOW_PLAN.md
+# 长窗退出与后继选择
+
+实际4ps加载回执exp_f96f105d9f0eed20b0f5f3ad耗时88.466741s；同源同网格同dt线性外推两条0.3ns轨迹需13270.0s。含准备600、控制3000、分析1000、独立审查1400、机动1900秒，完整周期21170.0s；当前计算余量19630.8s。吞吐仅是条件预测；长期等离子体变化及诊断成本未验证。另保留截止后900秒报告余量。4GiB/实验、40GiB总额不变。
+
+更关键的是完整残差/氢增能=5.74169，边界、电子尺度及实验库存均未合格。因此不启动0.3ns机制归因比较。既有4200秒修复及1200秒子周期核销见window_budget.json；不重启，不把规划额度作为求解器终止计时器。
+
+按director_273888e8f0ec162f67f5d103和b203969822f74e6bb8aec9460f8261d6，先完成范围限定独立方法审查，再执行从论文约束出发的电荷分离/定向电子流有界判别。首实验固定几何及声明的库存与能量条件，检验电荷、电势、中和及磁场符号的必要条件；若简化代理不能提供完整电功/能角，则显式限制其结论并选下一个自洽干预变量，不能宣称实验复现。FIELD_SOURCE_PLAN.md登记后继预测与控制。静态轨道分支不重复扫描。
+
+44 and space is an X pinch, including both standard (two or
+more micron-scale wires crossed at a single point [18]) and
+hybrid (solid conical electrodes connected by a single wire
+[19]) configurations. X pinches are studied and employed
+primarily as pointlike sources of soft x-rays [20–22], and
+less frequently hard x-rays [23], electron beams [24,25], and
+47 [19]) configurations. X pinches are studied and employed
+primarily as pointlike sources of soft x-rays [20–22], and
+less frequently hard x-rays [23], electron beams [24,25], and
+neutrons [26]. Their potential for ion production remains
+largely unexplored.
+Recently, we investigated the DD-fusion proton produc-
+64 properties. Using 30 μmC H2 fibers on two generators with
+a 400 kA peak current, we independently observe protons
+up to 3.3 MeV , the highest energy reported to date in X
+pinches. At this energy, the size of the (virtual) proton
+source is of about 200 μm. MeV protons are produced after
+fiber disintegration and detected in the radial direction, i.e.,
+69 fiber disintegration and detected in the radial direction, i.e.,
+perpendicular to the fiber axis. The measured current and
+the anode-cathode (A-K) gap distance are insufficient to
+bend axially accelerated protons toward radial detectors,
+indicating a radial acceleration component. Acceleration
+*Contact author: daniel.klir@fel.cvut.cz
+83 
+mechanisms in Z-pinch plasmas have so far been associated
+with the axial direction toward the cathode [15]. This Letter
+therefore reveals new aspects of the ion acceleration and
+demonstrates the potential of an X-pinch-driven proton
+source as a novel platform for the study of pulsed-power
+95 experiments are performed in a hybrid X-pinch configura-
+tion with a short A-K gap. The hybrid X pinch consists of
+solid conical electrodes with a cone angle of 60° and a 1-mm
+hole on the axis. The A-K gap between the cones varies
+from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+diameter, are loaded through the holes in the cones. Figure1
+108 detector with a grid. In several shots, the protons from
+the X pinch are used to probe an exploding wire placed in
+the return-current post [see Fig. 1(a)]. The ion diagnostics
+use CR-39 detectors and GafChromic HD-V2 films. The
+time evolution of soft x-rays is monitored by filtered
+photoconducting detectors (PCDs). On MAIZE, a scin-
+125 Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+Such a thin fiber disintegrates rapidly with a gap observed at
+the cathode shortly after 47 ns. Necking at both electrodes
+leads to a characteristic spherical-like expansion in the
+center of the A-K gap. Multiple implosions of the plasma
+generated from the fiber and the electrodes may occur. At
+129 center of the A-K gap. Multiple implosions of the plasma
+generated from the fiber and the electrodes may occur. At
+about 67 ns, the implosion at the anode results in plasma
+ejection and another gap that occupies a large part of the
+interelectrode space. This event is typically accompanied by
+a nanosecond pulse of > 0.5 MeV photons, as shown in
+143 diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+and is observed on both the MAIZE and XP generators.
+The most energetic protons are recorded by CR-39 solid-
+state nuclear track detectors, which have the great
+147 The most energetic protons are recorded by CR-39 solid-
+state nuclear track detectors, which have the great
+Return
+urrentc
+rdo
+Exploding wire
+151 rdo
+Exploding wire
+Anode
+Cathode
+Hybrid
+X pinch
+152 Exploding wire
+Anode
+Cathode
+Hybrid
+X pinch
+Current
+200 4
+2
+240-4 -2
+x (mm)
+-2
+-4
+205 -4
+62 ns
+Cathode
+Anode
+Bθ
+snotorP
+206 62 ns
+Cathode
+Anode
+Bθ
+snotorP
+240-4 -2
+209 Bθ
+snotorP
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+211 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+213 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+215 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+217 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+219 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+221 240-4 -2
+x (mm)
+240-4 -2
+x (mm)
+(b)(a) (c)
+FIG. 2. Data from MAIZE shot no. 3369 with a 30 μmC H 2 fiber. (a) Visible and (b) XUV images of low-mass hybrid X-pinch
+225 (b)(a) (c)
+FIG. 2. Data from MAIZE shot no. 3369 with a 30 μmC H 2 fiber. (a) Visible and (b) XUV images of low-mass hybrid X-pinch
+dynamics. (c) Schematic of the conical electrodes.
+PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+145101-2
+
+257 magnetic field, acting on moving protons through the
+Lorentz force ev × B [see Fig. 1(a)], causes the virtual
+proton source to appear above the anode. Consequently, the
+3 MeV proton grid shadow is below the shadow formed by
+the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+261 the soft x-rays. According to the method described in [27],
+the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+262 the proton shadow shift of 4.5 /C6 0.5 mm corresponds to a
+current of 240 /C6 30 kA, which matches the current of
+260 /C6 10 kA measured by the Rogowski coil during the
+> 0.5 MeV bremsstrahlung emission. From an analysis of
+the penumbra of the 0.4-mm-wide grid bar in Fig. 4(c), the
+effective size of the proton source can be determined.
+267 effective size of the proton source can be determined.
+Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+268 Considering the 26∶69 magnification [see Fig. 1(a)], the
+> 3 MeV proton source is calculated to be 210 μmi n
+diameter and 270 μm in height. V ertical blurring of the grid
+shadow can result not only from the source size but also
+from a time-variable azimuthal magnetic field. This pro-
+vides a method for estimating the upper limit of the proton
+311 The time-of-flight of photons and the transit time of electrons in
+PMT are also taken into account.
+1.0 1.5 2.0 2.5 3.0
+4
+5
+6
+390 pinches [26]. On MAIZE and XP , the highest proton energy
+occurs with 30 μmC H 2 fibers. This diameter corresponds
+to a linear mass of 7 μg=cm, which is at least one order of
+magnitude lower than the optimal mass for x-ray-producing
+X pinches on MAIZE and XP [36]. The dynamics of X
+pinches aimed at ion acceleration and x-ray emission are
+404 So far, most hypotheses explaining ion emission in Z
+pinches have focused on axial acceleration toward the
+cathode [14,15]. A new phenomenon observed in the hybrid
+X pinches on MAIZE and XP is the emission of MeV
+protons in the radial direction. One might argue that the
+radial emission comes from axially accelerated protons that
+412 pinch helps us to rule out: we must explain a significant
+radial velocity component of 3 MeV protons. Suppose that a
+300 kA current flows uniformly within a 30 μm radius, and
+the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+415 the entire A-K gap is used to deflect protons —i.e., they are
+accelerated axially to 3 MeV over a short distance and
+deflected across 2.5 mm [see Fig. 2(c)]. Even under these
+extreme conditions, the protons cannot be bent by π=2
+radians. Moreover, we must consider the bending back
+toward the axis due to the azimuthal magnetic field on the
+422 we believe that the hybrid X-pinch experiments provide the
+first evidence of ion acceleration in the radial direction, or
+even toward the anode. This conclusion also accounts for
+the unexpected anisotropy of neutron emission observed in
+deuterated X pinches [31]. The radial acceleration can still
+be explained by current disruption, provided a disrupted
+430 flares before the disruption in Fig. 2(b)]. Alternatively, the
+observed radial emission could point to collective ion
+acceleration by an electron beam [37], Coulomb explosion
+[38], or an as-yet-unknown mechanism. To unambiguously
+identify the underlying mechanism, diagnostics capable of
+detecting transient electric and magnetic fields during ion
+446 pinches can provide pointlike, nanosecond proton sources
+for radial radiography, even at modest currents. To test this
+capability, one return-current rod was replaced with an
+exploding wire test object to be imaged (see Fig. 1) [41].
+We note that the radial proton emission from the X pinch is
+not fully isotropic. Nevertheless, with optimal fiber diam-
+483 demonstrates the applicability of the diagnostic platform.
+An even more versatile configuration would place the X
+pinch in the return-current post and the object of study in
+the center of the machine. However, this arrangement
+requires higher-energy protons to traverse the main load on
+axis and reach the detector on the opposite side [42].
+637 [19] T. A. Shelkovenko, S. A. Pikuz, A. D. Cahill, P . F. Knapp,
+D. A. Hammer, D. B. Sinars, I. N. Tilikin, and S. N. Mishin,
+Hybrid X-pinch with conical electrodes, Phys. Plasmas 17,
+112707 (2010) .
+[20] T. Shelkovenko, D. Sinars, S. Pikuz, and D. Hammer,
+Radiographic and spectroscopic studies of X-pinch plasma
+638 D. A. Hammer, D. B. Sinars, I. N. Tilikin, and S. N. Mishin,
+Hybrid X-pinch with conical electrodes, Phys. Plasmas 17,
+112707 (2010) .
+[20] T. Shelkovenko, D. Sinars, S. Pikuz, and D. Hammer,
+Radiographic and spectroscopic studies of X-pinch plasma
+implosion dynamics and x-ray burst emission character-
+658 23, 103303 (2016) .
+[24] V . Kantsyrev, D. Fedin, A. Shlyaptseva, S. Hansen, D.
+Chamberlain, and N. Ouart, Energetic electron beam gen-
+eration and anisotropy of hard x-ray emission from 0.9 to
+1.0 MA high-Z X pinches, Phys. Plasmas 10, 2519 (2003) .
+[25] T. A. Shelkovenko, S. A. Pikuz, A. R. Mingaleev, A. V .
+729 [38] V . I. Oreshkin, E. V . Oreshkin, S. A. Chaikovsky, and A. P .
+Artyomov, Coulomb explosion of “hot spot,” Phys. Plasmas
+23, 092701 (2016) .
+[39] D. B. Schaeffer, A. F. A. Bott, M. Borghesi, K. A. Flippo,
+W. Fox, J. Fuchs, C. Li, F. H. Seguin, H.-S. Park, P .
+Tzeferacos, and L. Willingale, Proton imaging of high-
+
+Full console and rotated archives: tool_logs/6a37834797044146987532328887f934/

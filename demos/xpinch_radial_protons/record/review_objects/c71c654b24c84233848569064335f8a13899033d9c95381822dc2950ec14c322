@@ -1,0 +1,908 @@
+{
+  "id": "director_e531959108a5f954b1a0edd2",
+  "created_at": 1796457195.5732532,
+  "packet_sha256": "ef9ddbf67f47b57ab9481abdf3472bef302bbc355c30f3b2b4365ee014bd1607",
+  "control_actions": [],
+  "authority": "Execution strategy; not scientific approval",
+  "decision": "continue",
+  "rationale": "\u7ee7\u7eed\u5df2\u767b\u8bb0\u7684matched_electron_transport\u5b8c\u6574\u6bd4\u8f83\u5468\u671f\u3002\u65b0\u8ba1\u5212note_ec4c38bccfee89d73a3d858e\u628a\u4e0a\u4e00\u8f6e\u6e90\u5e72\u9884\u5efa\u8bae\u5177\u4f53\u5316\u4e3a\u540c\u521d\u59cb\u7535\u8377\u3001\u9010\u7535\u5b50\u7b49\u91cf\u4f9b\u80fd\u7684\u5f84\u5411\u4e0e\u8f74\u5411\u8f93\u8fd0\u6bd4\u8f83\uff0c\u5305\u542b\u65e0\u5e72\u9884\u57fa\u7ebf\u3001\u4e24\u9879\u7a7a\u95f4\u7ec6\u5316\u63a7\u5236\u548c\u660e\u786e\u7684\u4e0d\u53ef\u8bc6\u522b\u51fa\u53e3\uff1b12 ps\u8986\u76d6\u6240\u58f0\u660e\u7684\u7ea69.592 ps\u53c2\u8003\u8fc7\u7a0b\uff0c\u5177\u6709\u9009\u62e9\u4e0b\u4e00\u9879\u573a\u6e90\u63a7\u5236\u7684\u4ef7\u503c\u3002\u5b83\u4ecd\u662f\u5e26\u5916\u90e8\u52a8\u91cf\u6e90\u3001\u8f74\u5411\u5468\u671f\u8fb9\u754c\u7684\u6761\u4ef6\u6a21\u578b\uff0c\u7535\u8377\u4e0e\u7535\u6d41\u8f93\u8fd0\u4ecd\u8026\u5408\uff0c\u4e0d\u80fd\u636e\u6b64\u5b8c\u6210\u5b9e\u9a8c\u590d\u73b0\u6216\u76f4\u63a5\u9694\u79bb\u7269\u7406\u673a\u5236\u3002\u65e2\u67094 ps\u80fd\u91cf\u6b8b\u5dee\u53ca\u7535\u5b50\u5c3a\u5ea6\u672a\u89e3\u6790\u7684\u9650\u5236\u7ee7\u7eed\u6709\u6548\uff0c\u72ec\u7acb\u65b9\u6cd5\u5ba1\u67e5\u7684\u8303\u56f4\u6ca1\u6709\u81ea\u52a8\u6269\u5927\u3002\u9884\u7b97\u65b9\u9762\uff0c\u5269\u4f59\u8ba1\u7b97\u65f6\u95f4\u7ea617837\u79d2\uff0c\u53ef\u5bb9\u7eb3\u7ea69000\u79d2\u7684\u4fdd\u5b88\u5b8c\u6574\u5468\u671f\uff1b\u767b\u8bb0\u6587\u5b57\u4f30\u8ba1\u4e24\u9879\u7ec6\u5316\u7ea64246\u79d2\uff0c\u9ad8\u4e8e\u6b65\u9aa4\u8868\u4e2d\u76843300\u79d2\uff0c\u5e94\u66f4\u65b0\u9884\u6d4b\u3002\u5f53\u524d\u57fa\u7ebfexp_3ef75f42c31fe3f4f04eb306\u8fd0\u884c\u7ea668\u79d2\uff0c\u8fdb\u7a0b\u5b58\u6d3b\u5e76\u6709CPU\u6d3b\u52a8\uff0c\u5c1a\u65e0\u539f\u751f\u6b65\u8fdb\u6216\u6709\u9650\u503c\u8bb0\u5f55\uff0c\u4e0d\u80fd\u63a8\u65ad\u6570\u503c\u5065\u5eb7\u6216\u79d1\u5b66\u7ed3\u679c\uff1b\u4fdd\u6301\u8fd0\u884c\u5e76\u9075\u5b887200\u79d2\u4fdd\u62a4\u653f\u7b56\u3002worker_activity\u5df2\u6709\u5b9e\u8d28\u6267\u884c\uff0c\u65e7execution_loop\u5df2\u88ab\u540e\u7eed\u8fdb\u5c55\u53d6\u4ee3\u3002\u9759\u6001\u6e90\u9700\u6c42\u91cd\u53e0\u6bd4\u8f83\u5e94\u7ed3\u7b97\u539f\u5206\u914d\uff0c\u4e0d\u80fd\u91cd\u65b0\u83b7\u5f975100\u79d2\u6216\u7ee7\u7eed\u540c\u7c7b\u626b\u63cf\u3002\u672c\u51b3\u7b56\u4e0d\u63a5\u53d7\u79d1\u5b66\u4e3b\u5f20\u3002",
+  "scientific_feasibility": "limited",
+  "budget_feasibility": "feasible",
+  "stop_experiments": [],
+  "simulation_assessments": [
+    {
+      "experiment": "exp_3ef75f42c31fe3f4f04eb306",
+      "decision": "continue",
+      "health": "unknown",
+      "necessity": "necessary",
+      "rationale": "\u8fd9\u662f\u5df2\u767b\u8bb012 ps\u8f93\u8fd0\u6bd4\u8f83\u6240\u9700\u7684\u65e0\u5e72\u9884\u57fa\u7ebf\u3002\u5bbf\u4e3b\u89c2\u5bdf\u5230\u8fdb\u7a0b\u5b58\u6d3b\u3001\u4e24\u4e2a\u8fdb\u7a0b\u3001CPU\u7d2f\u8ba1229.2\u79d2\u53ca\u7ea6249 MB\u9a7b\u7559\u5185\u5b58\uff1b\u76ee\u524d\u7f3a\u5c11\u539f\u751f\u7269\u7406\u65f6\u95f4\u3001\u6709\u9650\u503c\u548c\u65e5\u5fd7\u8fdb\u5c55\uff0c\u5065\u5eb7\u72b6\u6001\u4ecd\u4e0d\u786e\u5b9a\u3002\u5c1a\u59047200\u79d2\u4fdd\u62a4\u7a97\u53e3\uff0c\u6ca1\u6709\u505c\u6b62\u4f9d\u636e\u3002\u5b8c\u6210\u57fa\u7ebf\u624d\u80fd\u89e3\u91ca\u540e\u7eed\u5e72\u9884\u5dee\u5f02\u3002",
+      "evidence_refs": [
+        "active_experiments[0].simulation_review",
+        "exploration.nodes[9]",
+        "note_ec4c38bccfee89d73a3d858e"
+      ]
+    }
+  ],
+  "wake_worker": false,
+  "park_worker": false,
+  "report_assessment": null,
+  "closeout_report": null,
+  "handoff_assessment": null,
+  "next_action": "\u4fdd\u6301\u5f53\u524d\u57fa\u7ebf\u8fd0\u884c\uff1b\u5728\u81ea\u7136\u4ea4\u63a5\u65f6\u8bfb\u53d6\u5b8c\u6210\u56de\u6267\u5e76\u66f4\u65b0\u5b9e\u6d4b\u541e\u5410\uff0c\u518d\u4e32\u884c\u5b8c\u6210\u5f84\u5411\u3001\u8f74\u5411\u7b49\u4f9b\u80fd\u5e72\u9884\u53ca\u767b\u8bb0\u7684\u5fc5\u8981\u7a7a\u95f4\u63a7\u5236\u3002\u628a\u4e24\u9879\u7ec6\u5316\u7ea64246\u79d2\u7eb3\u5165\u5b8c\u6574\u6210\u672c\u9884\u6d4b\uff0c\u6838\u9500\u5df2\u6d88\u8017\u51c6\u5907\u65f6\u95f4\uff0c\u4fdd\u7559\u89e3\u91ca\u548c\u72ec\u7acb\u8303\u56f4\u5ba1\u67e5\u9884\u7b97\u3002\u5148\u9a8c\u8bc1\u76f8\u540c\u521d\u59cb\u4f4d\u7f6e\u3001\u7535\u8377\u53ca\u9010\u7c92\u5b50\u4f9b\u80fd\u5339\u914d\uff0c\u62a5\u544a\u7535\u6d41\u3001\u52a8\u91cf\u548c\u5e94\u529b\u5206\u5e03\u7684\u4f34\u968f\u5dee\u5f02\u3002\u6309\u9884\u5148\u767b\u8bb0\u95e8\u69db\u6bd4\u8f83\u4f9b\u80fd\u5dee<1e-10\u3001\u72ec\u7acb\u529fL1\u8bef\u5dee<5%\u3001\u914d\u5bf9\u5b8c\u6574\u6b8b\u5dee\u7edd\u5bf9\u503c\u4e4b\u548c<\u6c22\u589e\u80fd\u5dee\u7edd\u5bf9\u503c\u768420%\uff0c\u4ee5\u53ca\u4e24\u500d\u7f51\u683c\u4e0b\u5206\u7c7b\u4fdd\u6301\u4e14\u54cd\u5e94\u5dee\u8d85\u8fc7\u7f51\u683c\u53d8\u5316\uff1b\u4e0d\u5f97\u6263\u9664\u771f\u7a7a\u6b8b\u5dee\u3002\u4fdd\u7559\u51c0\u7535\u8377\u53ca\u7535\u6d41\u65f6\u5e8f\u3001Wr/Wphi/Wz\u3001\u6c22\u589e\u80fd\u3001\u9010\u9762\u901a\u91cf\u3001\u672b\u6001\u573a\u80fd\u548cMaxwell\u6e90\u9879\u3002\u95e8\u69db\u5931\u8d25\u65f6\u7ed3\u7b97\u4e3a\u6761\u4ef6\u6a21\u578b\u4e0d\u53ef\u8bc6\u522b\uff0c\u660e\u786e\u963b\u65ad\u4e0e\u91cd\u542f\u6761\u4ef6\uff0c\u4e0d\u4ee5\u672a\u89c1MeV\u6392\u9664\u673a\u5236\u3002\u540c\u6b65\u8865\u9f50FIELD_SOURCE_RESULTS.md\u53ca\u539f\u9759\u6001\u5206\u914d\u7ed3\u7b97\uff0c\u4e0d\u65b0\u589e\u540c\u7c7b\u626b\u63cf\u3002\u7ed3\u679c\u4ec5\u63d0\u4ea4\u5bf9\u5e94\u8303\u56f4\u7684\u72ec\u7acb\u5ba1\u67e5\u3002\u6240\u6709\u6570\u503c\u5de5\u4f5c\u987b\u57281796474937.5416996\u524d\u5b8c\u6210\uff0c\u4fdd\u62a4900\u79d2\u62a5\u544a\u4f59\u91cf\uff1b\u89c4\u5212\u989d\u5ea6\u4e0d\u5f97\u4f5c\u4e3a\u6c42\u89e3\u5668\u7ec8\u6b62\u8ba1\u65f6\u5668\u3002",
+  "storage_increase": null,
+  "registration_tuning": null,
+  "time_request": null,
+  "operating_limits": null,
+  "helper_tasks": [],
+  "help_replies": [],
+  "strategic_comparison": {
+    "routes": [
+      {
+        "strategy": "deepen",
+        "operation": "\u6062\u590d0.3 ns\u81ea\u6d3d\u8f7d\u6d41\u4e0e\u7535\u6d41\u4e2d\u65ad\u914d\u5bf9\uff0c\u76f4\u63a5\u6bd4\u8f83\u9003\u9038\u80fd\u89d2\u548c\u5206\u91cf\u7535\u529f\u3002",
+        "rationale": "\u6700\u63a5\u8fd1\u539f\u59cb\u53ef\u89c2\u6d4b\u91cf\uff0c\u4f46\u65e2\u6709\u5206\u8fa8\u7387\u3001\u8fb9\u754c\u53ca\u6b8b\u5dee\u9650\u5236\u672a\u6d88\u9664\uff0c\u5b8c\u6574\u5468\u671f\u8d85\u8fc7\u5f53\u524d\u8ba1\u7b97\u4f59\u91cf\uff0c\u5f53\u524d\u4e0d\u9009\u3002",
+        "seconds": 20070.0,
+        "switch_seconds": 0.0,
+        "scenarios": [
+          {
+            "outcome": "\u5b8c\u6574\u914d\u5bf9\u53ca\u63a7\u5236\u53ca\u65f6\u5b8c\u6210\uff0c\u5e76\u7f29\u5c0f\u6761\u4ef6\u6a21\u578b\u7684\u4f9b\u80fd\u5206\u6b67\u3002",
+            "probability": 0.05,
+            "resolves": [],
+            "probability_lower": 0.01,
+            "probability_upper": 0.15,
+            "progress": {
+              "agenda_contrast_8648f3944d65014645f07fec": 0.3
+            }
+          },
+          {
+            "outcome": "\u622a\u6b62\u65f6\u95f4\u6216\u6570\u503c\u9650\u5236\u963b\u65ad\u53ef\u89e3\u91ca\u914d\u5bf9\uff0c\u4fdd\u7559\u63a2\u7d22\u8f68\u8ff9\u3002",
+            "probability": 0.95,
+            "resolves": [],
+            "probability_lower": 0.85,
+            "probability_upper": 0.99,
+            "progress": {
+              "agenda_contrast_8648f3944d65014645f07fec": 0.02
+            }
+          }
+        ],
+        "direction": "xpinch_em",
+        "cycle_budget": {
+          "preparation": 400.0,
+          "execution": 13270.0,
+          "control": 3000.0,
+          "analysis": 1000.0,
+          "review": 1300.0,
+          "reserve": 1100.0,
+          "basis": "\u6cbf\u752888.47\u79d2/4 ps\u541e\u5410\u4f30\u8ba1\u4e24\u67610.3 ns\u8f68\u8ff9\uff1b\u540e\u671f\u6210\u672c\u672a\u77e5\uff0c\u5408\u8ba120070\u79d2\u8d85\u8fc7\u7ea617837\u79d2\u8ba1\u7b97\u4f59\u91cf\u3002"
+        },
+        "no_gain_reason": null
+      },
+      {
+        "strategy": "change_method",
+        "operation": "\u5b8c\u621012 ps\u65e0\u5e72\u9884\u3001\u5f84\u5411\u53ca\u8f74\u5411\u7b49\u4f9b\u80fd\u7535\u5b50\u8f93\u8fd0\u6bd4\u8f83\u548c\u4e24\u9879\u7a7a\u95f4\u7ec6\u5316\u63a7\u5236\u3002",
+        "rationale": "\u5f53\u524d\u9996\u9009\u3002\u53c2\u8003\u54cd\u5e94\u65f6\u95f4\u53ef\u88ab\u8986\u76d6\uff0c\u914d\u5bf9\u7ed3\u679c\u53ef\u51b3\u5b9a\u4e0b\u4e00\u6b65\u4f18\u5148\u8865\u5145\u7535\u8377\u8fd8\u662f\u64cd\u7eb5\u5b9a\u5411\u6d41\uff1b\u6b8b\u5dee\u548c\u8026\u5408\u4ecd\u53ef\u80fd\u4f7f\u5176\u4e0d\u53ef\u8bc6\u522b\u3002",
+        "seconds": 9000.0,
+        "switch_seconds": 0.0,
+        "scenarios": [
+          {
+            "outcome": "\u54cd\u5e94\u901a\u8fc7\u5339\u914d\u3001\u6b8b\u5dee\u3001\u529f\u8bef\u5dee\u548c\u7a7a\u95f4\u63a7\u5236\u95e8\u69db\uff0c\u786e\u5b9a\u4e0b\u4e00\u9879\u573a\u6e90\u63a7\u5236\uff1b\u4ec5\u89e3\u51b3\u672c\u5730\u6267\u884c\u9009\u62e9\u3002",
+            "probability": 0.25,
+            "resolves": [
+              "agenda_contrast_b5315427d33e6623b52c0ef7"
+            ],
+            "probability_lower": 0.08,
+            "probability_upper": 0.5,
+            "progress": {
+              "agenda_contrast_b5315427d33e6623b52c0ef7": 1.0,
+              "agenda_radial_rivals": 0.15
+            }
+          },
+          {
+            "outcome": "\u5b8c\u6574\u6bd4\u8f83\u663e\u793a\u8026\u5408\u3001\u6b8b\u5dee\u6216\u7a7a\u95f4\u654f\u611f\u6027\u963b\u65ad\u8bc6\u522b\uff0c\u7ed9\u51fa\u5177\u4f53\u91cd\u542f\u6761\u4ef6\u5e76\u7ed3\u675f\u672c\u5730\u5206\u914d\u3002",
+            "probability": 0.75,
+            "resolves": [],
+            "probability_lower": 0.5,
+            "probability_upper": 0.92,
+            "progress": {
+              "agenda_contrast_b5315427d33e6623b52c0ef7": 0.2,
+              "agenda_ledger_validity": 0.08
+            }
+          }
+        ],
+        "direction": "matched_electron_transport",
+        "cycle_budget": {
+          "preparation": 900.0,
+          "execution": 900.0,
+          "control": 4500.0,
+          "analysis": 900.0,
+          "review": 1000.0,
+          "reserve": 800.0,
+          "basis": "\u4e09\u6761\u7c97\u8f68\u6309\u65e2\u6709\u541e\u5410\u7ea6796\u79d2\uff0c\u4e24\u6761\u7ec6\u8f68\u6309\u516b\u500d\u6210\u672c\u7ea64246\u79d2\uff0c\u5206\u522b\u5411\u4e0a\u53d6\u6574\uff1b\u5176\u4f59\u4e3a\u51c6\u5907\u3001\u89e3\u91ca\u3001\u72ec\u7acb\u5ba1\u67e5\u53ca\u4e0d\u786e\u5b9a\u4f59\u91cf\u3002\u5f53\u524d\u5df2\u6295\u5165\u6210\u672c\u987b\u6838\u9500\uff0c\u5b8c\u6210\u57fa\u7ebf\u540e\u7528\u5b9e\u6d4b\u66f4\u65b0\u3002"
+        },
+        "no_gain_reason": null
+      },
+      {
+        "strategy": "reframe",
+        "operation": "\u9488\u5bf9\u4f1a\u6539\u53d8\u6a21\u578b\u8f93\u5165\u7684\u5c40\u90e8\u8f74\u5411\u7535\u52bf\u3001\u76f8\u5bf9\u6781\u6027\u3001\u7535\u6781\u548c\u56de\u6d41\u7ea6\u675f\uff0c\u6bd4\u8f83\u539f\u8bba\u6587\u4e0e\u53ef\u8ffd\u6eaf\u6765\u6e90\u3002",
+        "rationale": "\u52a8\u6001\u6bd4\u8f83\u82e5\u53d7\u963b\uff0c\u53ef\u7528\u8f83\u4f4e\u6210\u672c\u6536\u7d27\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6761\u4ef6\uff1b\u53ea\u6709\u80fd\u6539\u53d8\u4e0b\u4e00\u9879\u521d\u6001\u6216\u8fb9\u754c\u9009\u62e9\u7684\u6765\u6e90\u7f3a\u53e3\u503c\u5f97\u7ee7\u7eed\u3002",
+        "seconds": 1800.0,
+        "switch_seconds": 100.0,
+        "scenarios": [
+          {
+            "outcome": "\u627e\u5230\u53ef\u8ffd\u6eaf\u7ea6\u675f\uff0c\u6539\u53d8\u8f74\u5411\u4f9b\u80fd\u6a21\u578b\u7684\u8f93\u5165\u6216\u9002\u7528\u8303\u56f4\u3002",
+            "probability": 0.2,
+            "resolves": [],
+            "probability_lower": 0.05,
+            "probability_upper": 0.4,
+            "progress": {
+              "agenda_axial_reachability": 0.15
+            }
+          },
+          {
+            "outcome": "\u5173\u952e\u5c40\u90e8\u573a\u53ca\u56de\u6d41\u4ecd\u7f3a\u6d4b\uff0c\u5f62\u6210\u660e\u786e\u7684\u6761\u4ef6\u8303\u56f4\u548c\u6240\u9700\u6d4b\u91cf\u3002",
+            "probability": 0.8,
+            "resolves": [],
+            "probability_lower": 0.6,
+            "probability_upper": 0.95,
+            "progress": {
+              "agenda_axial_reachability": 0.04
+            }
+          }
+        ],
+        "direction": null,
+        "cycle_budget": {
+          "preparation": 400.0,
+          "execution": 100.0,
+          "control": 300.0,
+          "analysis": 500.0,
+          "review": 400.0,
+          "reserve": 100.0,
+          "basis": "\u5b8c\u6574\u5468\u671f1800\u79d2\uff0c\u53e6\u8ba1100\u79d2\u5207\u6362\uff1b\u590d\u7528\u5df2\u6709\u6765\u6e90\uff0c\u6838\u5bf9\u5355\u4f4d\u3001\u6781\u6027\u3001\u51e0\u4f55\u53ca\u51b2\u7a81\uff0c\u4e0d\u4ee5\u7f3a\u6d4b\u503c\u66ff\u4ee3\u6d4b\u91cf\u3002"
+        },
+        "no_gain_reason": null
+      },
+      {
+        "strategy": "explore",
+        "operation": "\u5b8c\u6210\u65e2\u6709\u9759\u6001\u6e90\u9700\u6c42\u91cd\u53e0\u7ed3\u679c\u7684\u89e3\u91ca\u3001\u8303\u56f4\u5ba1\u67e5\u548c\u5206\u914d\u7ed3\u7b97\u3002",
+        "rationale": "\u9759\u6001\u5fc5\u8981\u6761\u4ef6\u4e0e\u52a8\u6001\u8f93\u8fd0\u56de\u7b54\u4e0d\u540c\u95ee\u9898\u3002\u91cd\u53e0\u51fa\u53e3\u5df2\u7ecf\u89c2\u5bdf\u5230\uff0c\u5269\u4f59\u4ef7\u503c\u5728\u53ef\u8ffd\u6eaf\u89e3\u91ca\u548c\u4ea4\u63a5\uff1b\u65b0\u589e\u540c\u7c7b\u626b\u63cf\u7684\u51b3\u7b56\u4ef7\u503c\u4f4e\uff0c\u4e0d\u80fd\u56e0\u8d26\u76ee\u5c1a\u672a\u7ed3\u7b97\u91cd\u65b0\u5206\u914d\u5b8c\u6574\u989d\u5ea6\u3002",
+        "seconds": 1300.0,
+        "switch_seconds": 100.0,
+        "scenarios": [
+          {
+            "outcome": "\u72ec\u7acb\u8303\u56f4\u5ba1\u67e5\u786e\u8ba4\u9759\u6001\u91cd\u53e0\u7684\u6761\u4ef6\u89e3\u91ca\uff0c\u5b8c\u6210\u5411\u52a8\u6001\u6e90\u5e72\u9884\u7684\u4ea4\u63a5\u3002",
+            "probability": 0.75,
+            "resolves": [
+              "agenda_contrast_33e7952acae250c6afd9a416"
+            ],
+            "probability_lower": 0.5,
+            "probability_upper": 0.9,
+            "progress": {
+              "agenda_contrast_33e7952acae250c6afd9a416": 0.3
+            }
+          },
+          {
+            "outcome": "\u6765\u6e90\u6620\u5c04\u6216\u6761\u4ef6\u8bf4\u660e\u4ecd\u4e0d\u8db3\uff0c\u4ee5\u660e\u786e\u7684\u4e0d\u786e\u5b9a\u51fa\u53e3\u7ed3\u7b97\uff0c\u4fdd\u7559\u4e24\u4e2a\u5019\u9009\u3002",
+            "probability": 0.25,
+            "resolves": [],
+            "probability_lower": 0.1,
+            "probability_upper": 0.5,
+            "progress": {
+              "agenda_contrast_33e7952acae250c6afd9a416": 0.1
+            }
+          }
+        ],
+        "direction": "field_source_bounds",
+        "cycle_budget": {
+          "preparation": 100.0,
+          "execution": 0.0,
+          "control": 0.0,
+          "analysis": 500.0,
+          "review": 600.0,
+          "reserve": 100.0,
+          "basis": "\u4ec5\u4f30\u8ba1\u65e2\u6709\u539f\u5206\u914d\u7684\u5269\u4f59\u89e3\u91ca\u548c\u5ba1\u67e5\u5de5\u4f5c\uff0c\u53e6\u8ba1100\u79d2\u4ea4\u63a5\uff1b\u4e0d\u91cd\u8dd1\u5df2\u5b8c\u6210\u63a7\u5236\uff0c\u4e0d\u91cd\u65b0\u6388\u4e885100\u79d2\u3002"
+        },
+        "no_gain_reason": null
+      }
+    ],
+    "risk_aversion": 0.25
+  },
+  "strategic_comparison_result": {
+    "status": "compared",
+    "routes": [
+      {
+        "strategy": "deepen",
+        "operation": "\u6062\u590d0.3 ns\u81ea\u6d3d\u8f7d\u6d41\u4e0e\u7535\u6d41\u4e2d\u65ad\u914d\u5bf9\uff0c\u76f4\u63a5\u6bd4\u8f83\u9003\u9038\u80fd\u89d2\u548c\u5206\u91cf\u7535\u529f\u3002",
+        "direction": "xpinch_em",
+        "eligible": false,
+        "seconds": 20070.0,
+        "expected_gain": 0.021003861003861,
+        "expected_gain_range": [
+          0.014084942084942082,
+          0.038301158301158295
+        ],
+        "gain_status": "conditional_decision_utility",
+        "reason": "scoped_cycle_exit",
+        "cost_status": "complete_cycle",
+        "cycle_budget": {
+          "preparation": 400.0,
+          "execution": 13270.0,
+          "control": 3000.0,
+          "analysis": 1000.0,
+          "review": 1300.0,
+          "reserve": 1100.0,
+          "basis": "\u6cbf\u752888.47\u79d2/4 ps\u541e\u5410\u4f30\u8ba1\u4e24\u67610.3 ns\u8f68\u8ff9\uff1b\u540e\u671f\u6210\u672c\u672a\u77e5\uff0c\u5408\u8ba120070\u79d2\u8d85\u8fc7\u7ea617837\u79d2\u8ba1\u7b97\u4f59\u91cf\u3002"
+        },
+        "downside": 0.008216216216216213,
+        "risk_adjusted_gain": 0.018949806949806948,
+        "gain_rate": 9.441856975489262e-07,
+        "gain_rate_range": [
+          4.2707666026051667e-07,
+          1.9083785899929394e-06
+        ],
+        "net": -2.4785247876447873,
+        "risk_adjusted": -2.4805788416988412,
+        "utility_range": [
+          -2.49095722007722,
+          -2.46122749034749
+        ],
+        "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities",
+        "basis": "\u6700\u63a5\u8fd1\u539f\u59cb\u53ef\u89c2\u6d4b\u91cf\uff0c\u4f46\u65e2\u6709\u5206\u8fa8\u7387\u3001\u8fb9\u754c\u53ca\u6b8b\u5dee\u9650\u5236\u672a\u6d88\u9664\uff0c\u5b8c\u6574\u5468\u671f\u8d85\u8fc7\u5f53\u524d\u8ba1\u7b97\u4f59\u91cf\uff0c\u5f53\u524d\u4e0d\u9009\u3002",
+        "opportunity_cost": 2.4995286486486483
+      },
+      {
+        "strategy": "change_method",
+        "operation": "\u5b8c\u621012 ps\u65e0\u5e72\u9884\u3001\u5f84\u5411\u53ca\u8f74\u5411\u7b49\u4f9b\u80fd\u7535\u5b50\u8f93\u8fd0\u6bd4\u8f83\u548c\u4e24\u9879\u7a7a\u95f4\u7ec6\u5316\u63a7\u5236\u3002",
+        "direction": "matched_electron_transport",
+        "eligible": true,
+        "seconds": 9000.0,
+        "expected_gain": 0.841119691119691,
+        "expected_gain_range": [
+          0.5527104247104246,
+          1.2652509652509651
+        ],
+        "gain_status": "conditional_decision_utility",
+        "reason": null,
+        "cost_status": "complete_cycle",
+        "cycle_budget": {
+          "preparation": 900.0,
+          "execution": 900.0,
+          "control": 4500.0,
+          "analysis": 900.0,
+          "review": 1000.0,
+          "reserve": 800.0,
+          "basis": "\u4e09\u6761\u7c97\u8f68\u6309\u65e2\u6709\u541e\u5410\u7ea6796\u79d2\uff0c\u4e24\u6761\u7ec6\u8f68\u6309\u516b\u500d\u6210\u672c\u7ea64246\u79d2\uff0c\u5206\u522b\u5411\u4e0a\u53d6\u6574\uff1b\u5176\u4f59\u4e3a\u51c6\u5907\u3001\u89e3\u91ca\u3001\u72ec\u7acb\u5ba1\u67e5\u53ca\u4e0d\u786e\u5b9a\u4f59\u91cf\u3002\u5f53\u524d\u5df2\u6295\u5165\u6210\u672c\u987b\u6838\u9500\uff0c\u5b8c\u6210\u57fa\u7ebf\u540e\u7528\u5b9e\u6d4b\u66f4\u65b0\u3002"
+        },
+        "downside": 0.3180984555984555,
+        "risk_adjusted_gain": 0.7615950772200771,
+        "gain_rate": 8.462167524667524e-05,
+        "gain_rate_range": [
+          4.9630845130845126e-05,
+          0.00014058344058344056
+        ],
+        "net": -0.2797451737451737,
+        "risk_adjusted": -0.35926978764478756,
+        "utility_range": [
+          -0.6741872586872586,
+          0.14438610038610045
+        ],
+        "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities",
+        "basis": "\u5f53\u524d\u9996\u9009\u3002\u53c2\u8003\u54cd\u5e94\u65f6\u95f4\u53ef\u88ab\u8986\u76d6\uff0c\u914d\u5bf9\u7ed3\u679c\u53ef\u51b3\u5b9a\u4e0b\u4e00\u6b65\u4f18\u5148\u8865\u5145\u7535\u8377\u8fd8\u662f\u64cd\u7eb5\u5b9a\u5411\u6d41\uff1b\u6b8b\u5dee\u548c\u8026\u5408\u4ecd\u53ef\u80fd\u4f7f\u5176\u4e0d\u53ef\u8bc6\u522b\u3002",
+        "opportunity_cost": 1.1208648648648647
+      },
+      {
+        "strategy": "reframe",
+        "operation": "\u9488\u5bf9\u4f1a\u6539\u53d8\u6a21\u578b\u8f93\u5165\u7684\u5c40\u90e8\u8f74\u5411\u7535\u52bf\u3001\u76f8\u5bf9\u6781\u6027\u3001\u7535\u6781\u548c\u56de\u6d41\u7ea6\u675f\uff0c\u6bd4\u8f83\u539f\u8bba\u6587\u4e0e\u53ef\u8ffd\u6eaf\u6765\u6e90\u3002",
+        "direction": null,
+        "eligible": true,
+        "seconds": 1900.0,
+        "expected_gain": 0.2547027027027027,
+        "expected_gain_range": [
+          0.1869189189189189,
+          0.34508108108108104
+        ],
+        "gain_status": "conditional_decision_utility",
+        "reason": null,
+        "cost_status": "complete_cycle",
+        "cycle_budget": {
+          "preparation": 400.0,
+          "execution": 100.0,
+          "control": 300.0,
+          "analysis": 500.0,
+          "review": 400.0,
+          "reserve": 100.0,
+          "basis": "\u5b8c\u6574\u5468\u671f1800\u79d2\uff0c\u53e6\u8ba1100\u79d2\u5207\u6362\uff1b\u590d\u7528\u5df2\u6709\u6765\u6e90\uff0c\u6838\u5bf9\u5355\u4f4d\u3001\u6781\u6027\u3001\u51e0\u4f55\u53ca\u51b2\u7a81\uff0c\u4e0d\u4ee5\u7f3a\u6d4b\u503c\u66ff\u4ee3\u6d4b\u91cf\u3002"
+        },
+        "downside": 0.0723027027027027,
+        "risk_adjusted_gain": 0.236627027027027,
+        "gain_rate": 0.00012454054054054052,
+        "gain_rate_range": [
+          8.410810810810809e-05,
+          0.0001816216216216216
+        ],
+        "net": 0.018075675675675695,
+        "risk_adjusted": 2.7755575615628914e-17,
+        "utility_range": [
+          -0.0768216216216216,
+          0.10845405405405406
+        ],
+        "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities",
+        "basis": "\u52a8\u6001\u6bd4\u8f83\u82e5\u53d7\u963b\uff0c\u53ef\u7528\u8f83\u4f4e\u6210\u672c\u6536\u7d27\u5b9e\u9a8c\u53ef\u5b9e\u73b0\u6761\u4ef6\uff1b\u53ea\u6709\u80fd\u6539\u53d8\u4e0b\u4e00\u9879\u521d\u6001\u6216\u8fb9\u754c\u9009\u62e9\u7684\u6765\u6e90\u7f3a\u53e3\u503c\u5f97\u7ee7\u7eed\u3002",
+        "opportunity_cost": 0.23662702702702698
+      },
+      {
+        "strategy": "explore",
+        "operation": "\u5b8c\u6210\u65e2\u6709\u9759\u6001\u6e90\u9700\u6c42\u91cd\u53e0\u7ed3\u679c\u7684\u89e3\u91ca\u3001\u8303\u56f4\u5ba1\u67e5\u548c\u5206\u914d\u7ed3\u7b97\u3002",
+        "direction": "field_source_bounds",
+        "eligible": true,
+        "seconds": 1400.0,
+        "expected_gain": 1.4243243243243242,
+        "expected_gain_range": [
+          1.0108108108108107,
+          1.6724324324324324
+        ],
+        "gain_status": "conditional_decision_utility",
+        "reason": null,
+        "cost_status": "complete_cycle",
+        "cycle_budget": {
+          "preparation": 100.0,
+          "execution": 0.0,
+          "control": 0.0,
+          "analysis": 500.0,
+          "review": 600.0,
+          "reserve": 100.0,
+          "basis": "\u4ec5\u4f30\u8ba1\u65e2\u6709\u539f\u5206\u914d\u7684\u5269\u4f59\u89e3\u91ca\u548c\u5ba1\u67e5\u5de5\u4f5c\uff0c\u53e6\u8ba1100\u79d2\u4ea4\u63a5\uff1b\u4e0d\u91cd\u8dd1\u5df2\u5b8c\u6210\u63a7\u5236\uff0c\u4e0d\u91cd\u65b0\u6388\u4e885100\u79d2\u3002"
+        },
+        "downside": 0.31013513513513513,
+        "risk_adjusted_gain": 1.3467905405405405,
+        "gain_rate": 0.0009619932432432432,
+        "gain_rate_range": [
+          0.0006481660231660231,
+          0.0011945945945945947
+        ],
+        "net": 1.2499675675675674,
+        "risk_adjusted": 1.1724337837837837,
+        "utility_range": [
+          0.7330756756756756,
+          1.4980756756756757
+        ],
+        "probability_authority": "Elicited forecast intervals; not calibrated posterior probabilities",
+        "basis": "\u9759\u6001\u5fc5\u8981\u6761\u4ef6\u4e0e\u52a8\u6001\u8f93\u8fd0\u56de\u7b54\u4e0d\u540c\u95ee\u9898\u3002\u91cd\u53e0\u51fa\u53e3\u5df2\u7ecf\u89c2\u5bdf\u5230\uff0c\u5269\u4f59\u4ef7\u503c\u5728\u53ef\u8ffd\u6eaf\u89e3\u91ca\u548c\u4ea4\u63a5\uff1b\u65b0\u589e\u540c\u7c7b\u626b\u63cf\u7684\u51b3\u7b56\u4ef7\u503c\u4f4e\uff0c\u4e0d\u80fd\u56e0\u8d26\u76ee\u5c1a\u672a\u7ed3\u7b97\u91cd\u65b0\u5206\u914d\u5b8c\u6574\u989d\u5ea6\u3002",
+        "opportunity_cost": 0.17435675675675671
+      }
+    ],
+    "preferred": "explore",
+    "robust_preference": true,
+    "remaining_seconds": 17741.761276245117,
+    "opportunity_price": 0.00012454054054054052,
+    "opportunity_price_basis": "runner_up_feasible_forecast_gain_per_second",
+    "root_budget_price": 0.000901827036835559,
+    "preference_basis": "positive_risk_adjusted_gain_per_complete_cycle_second",
+    "residual_issue_values": {
+      "numerical_validity": 4.0,
+      "radial_attribution": 4.0,
+      "field_origin": 4.0,
+      "experiment_reproduction": 4.0
+    },
+    "planning_issue_catalog": {
+      "agenda_selfconsistent": {
+        "id": "agenda_selfconsistent",
+        "source_id": "selfconsistent",
+        "parent": "root",
+        "question": "\u6709\u9650\u95f4\u9699\u4e2d\u65ad\u7b49\u79bb\u5b50\u4f53\u80fd\u5426\u81ea\u6d3d\u4ea7\u751f\u5f84\u5411MeV\u8d28\u5b50\uff1f",
+        "weight": 0.27027027027027023,
+        "leaf": false,
+        "criteria": [
+          "\u6709\u754c\u539f\u578b\u8bb0\u5f55\u6709\u9650\u7269\u7406\u8986\u76d6\u4e0e\u541e\u5410",
+          "\u53d7\u63a7\u80fd\u89d2\u5206\u5e03\u4e0e\u80fd\u91cf\u6536\u652f"
+        ],
+        "details": "Current exploration tree: selfconsistent",
+        "allocation_family": null,
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_orbit_bounds": {
+        "id": "agenda_orbit_bounds",
+        "source_id": "orbit_bounds",
+        "parent": "root",
+        "question": "\u7ed9\u5b9a\u9884\u52a0\u901f\u80fd\u91cf\u7684\u78c1\u504f\u8f6c\u6761\u4ef6\u5b58\u5728\u6027\u4e0e\u8bef\u5dee\u8303\u56f4\u662f\u4ec0\u4e48\uff1f",
+        "weight": 0.24324324324324323,
+        "leaf": false,
+        "criteria": [
+          "\u626b\u63cf\u6ce8\u5165\u70b9\u80fd\u91cf\u7535\u6d41\u548c\u7535\u6781\u635f\u5931",
+          "\u72ec\u7acb\u4e0d\u53d8\u91cf\u548c\u6536\u655b\u63a7\u5236"
+        ],
+        "details": "Current exploration tree: orbit_bounds",
+        "allocation_family": null,
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_radial_rivals": {
+        "id": "agenda_radial_rivals",
+        "source_id": "radial_rivals",
+        "parent": "root",
+        "question": "\u5f84\u5411\u7535\u573a\u6765\u6e90\u80fd\u5426\u7531\u5b9e\u9a8c\u7ea6\u675f\u548c\u81ea\u6d3d\u5bf9\u7167\u8fa8\u8bc6\uff1f",
+        "weight": 0.22972972972972971,
+        "leaf": false,
+        "criteria": [
+          "\u7535\u8377\u80fd\u91cf\u548c\u4e2d\u548c\u65f6\u95f4\u9884\u7b97",
+          "\u7535\u6d41\u6781\u6027\u6216\u7535\u8377\u63a7\u5236\u7684\u5206\u79bb\u9884\u6d4b"
+        ],
+        "details": "Current exploration tree: radial_rivals",
+        "allocation_family": null,
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_axial_reachability": {
+        "id": "agenda_axial_reachability",
+        "source_id": "axial_reachability",
+        "parent": "root",
+        "question": "\u4f20\u7edf\u5411\u9634\u6781\u8f74\u5411\u7535\u573a\u80fd\u5426\u4ece\u4f4e\u80fd\u8d28\u5b50\u751f\u6210\u5f84\u5411MeV\u9003\u9038\u6240\u9700\u521d\u6001\uff1f",
+        "weight": 0.25675675675675674,
+        "leaf": false,
+        "criteria": [
+          "\u62a5\u544a\u76f8\u5bf9\u6781\u6027\u3001\u9996\u6b21\u8fb9\u754c\u4e8b\u4ef6\u548c\u8f74\u5411/\u5f84\u5411\u7535\u529f",
+          "\u4fdd\u6301\u7ed9\u5b9a\u573a\u6a21\u578b\u4e0e\u5b9e\u9a8c\u573a\u6d4b\u91cf\u7684\u533a\u522b"
+        ],
+        "details": "Current exploration tree: axial_reachability",
+        "allocation_family": null,
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_ledger_validity": {
+        "id": "agenda_ledger_validity",
+        "source_id": "ledger_validity",
+        "parent": "selfconsistent",
+        "question": "\u5f00\u653e\u8fb9\u754c\u5b8c\u6574\u8d26\u672c\u548c\u5e26\u6743\u5206\u91cf\u7535\u529f\u80fd\u5426\u652f\u6301\u80fd\u91cf\u8f6c\u79fb\u5f52\u56e0\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u7269\u7406\u7ec8\u70b9\u3001\u9010\u9762\u901a\u91cf\u548c\u52a0\u8f7d\u6b8b\u5dee\u7ed1\u5b9a\u56de\u6267",
+          "\u539f\u751f\u573a\u80fd\u4e0e\u7269\u7406\u4f53\u79ef\u79ef\u5206\u5dee\u5f02\u53ef\u89e3\u91ca\uff0c\u6837\u672c\u8986\u76d6\u548c\u529f\u8bef\u5dee\u8db3\u591f\u5c0f"
+        ],
+        "details": "Current exploration tree: ledger_validity",
+        "allocation_family": null,
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_contrast_09d31735e449ff847effcc58": {
+        "id": "agenda_contrast_09d31735e449ff847effcc58",
+        "source_id": "contrast_09d31735e449ff847effcc58",
+        "parent": "axial_reachability",
+        "question": "\u7ed9\u5b9a3MV\u8f74\u5411\u7535\u52bf\u80fd\u5426\u5728\u6709\u9650\u95f4\u9699\u4e2d\u751f\u6210\u5f84\u5411MeV\u9996\u9003\u9038\uff0c\u662f\u5426\u9700\u8981\u53cd\u5411\u76f8\u5bf9\u6781\u6027\uff1f",
+        "weight": 0.25675675675675674,
+        "leaf": true,
+        "criteria": [
+          "\u4e0b\u4e00\u81ea\u6d3d\u5b9e\u9a8c\u987b\u68c0\u9a8c\u8f74\u5411\u573a\u65b9\u5411\u548c\u5c40\u57df\u7535\u52bf\uff0c\u8fd8\u662f\u5f84\u5411\u7535\u529f\u3002"
+        ],
+        "details": "Current exploration tree: contrast_09d31735e449ff847effcc58",
+        "allocation_family": "09d31735e449ff847effcc58836d542ef1b0123f774719d82c60f9d1b8061ddb",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": "inconclusive"
+      },
+      "agenda_contrast_33e7952acae250c6afd9a416": {
+        "id": "agenda_contrast_33e7952acae250c6afd9a416",
+        "source_id": "contrast_33e7952acae250c6afd9a416",
+        "parent": "radial_rivals",
+        "question": "\u540c\u4e00\u53c2\u8003\u51e0\u4f55\u3001\u5e93\u5b58\u548c\u4f9b\u80fd\u57df\u4e0b\uff0c\u573a\u6e90\u5fc5\u8981\u6761\u4ef6\u80fd\u5426\u6539\u53d8\u4e0b\u4e00\u9879\u81ea\u6d3d\u5e72\u9884\u53d8\u91cf\uff1f",
+        "weight": 0.11486486486486486,
+        "leaf": true,
+        "criteria": [
+          "\u9009\u62e9\u4e0b\u4e00\u5e94\u64cd\u7eb5\u6e90\u53d8\u91cf\uff0c\u91cd\u53e0\u65f6\u4fdd\u7559\u4e24\u5019\u9009\uff0c\u4e0d\u4f5c\u5b9e\u9a8c\u5f52\u56e0\u3002"
+        ],
+        "details": "Current exploration tree: contrast_33e7952acae250c6afd9a416",
+        "allocation_family": "33e7952acae250c6afd9a416dae6d4f99185b02f782bba4ce98a453e126323da",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_contrast_b2b6c87890f743e25b6a8872": {
+        "id": "agenda_contrast_b2b6c87890f743e25b6a8872",
+        "source_id": "contrast_b2b6c87890f743e25b6a8872",
+        "parent": "orbit_bounds",
+        "question": "\u8bba\u6587\u7535\u6d41\u548c\u95f4\u9699\u4e0b\uff0c\u8f74\u5411MeV\u8d28\u5b50\u80fd\u5426\u5728\u7535\u6781\u78b0\u649e\u524d\u5f62\u6210\u8fd1\u5f84\u5411\u9003\u9038\uff1f",
+        "weight": 0.24324324324324323,
+        "leaf": true,
+        "criteria": [
+          "\u6761\u4ef6\u6392\u9664\u6216\u4fdd\u7559\u8f74\u5411\u4f9b\u80fd\u540e\u78c1\u504f\u8f6c\uff0c\u5e76\u51b3\u5b9a\u81ea\u6d3d\u5b9e\u9a8c\u9700\u6311\u6218\u7684\u521d\u6001\u3002"
+        ],
+        "details": "Current exploration tree: contrast_b2b6c87890f743e25b6a8872",
+        "allocation_family": "b2b6c87890f743e25b6a887256a6b259921fb9ddd81c2b8d81461b8c7cce00b7",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": "inconclusive"
+      },
+      "agenda_contrast_b5315427d33e6623b52c0ef7": {
+        "id": "agenda_contrast_b5315427d33e6623b52c0ef7",
+        "source_id": "contrast_b5315427d33e6623b52c0ef7",
+        "parent": "radial_rivals",
+        "question": "\u76f8\u540c\u521d\u59cb\u7535\u8377\u53ca\u9010\u7c92\u5b50\u4f9b\u80fd\u4e0b\uff0c\u7535\u5b50\u8f93\u8fd0\u65b9\u5411\u662f\u5426\u4ea7\u751f\u53ef\u5206\u8fa8\u7684\u51c0\u7535\u8377\u53ca\u8d28\u5b50\u7535\u529f\u54cd\u5e94\uff1f",
+        "weight": 0.11486486486486486,
+        "leaf": true,
+        "criteria": [
+          "\u9009\u62e9\u4e0b\u4e00\u7269\u7406\u573a\u6e90\u5e72\u9884\u53d8\u91cf\uff0c\u6216\u6307\u51fa\u5f53\u524d\u6a21\u578b\u65e0\u6cd5\u5206\u8fa8\u7684\u5177\u4f53\u539f\u56e0\u3002"
+        ],
+        "details": "Current exploration tree: contrast_b5315427d33e6623b52c0ef7",
+        "allocation_family": "b5315427d33e6623b52c0ef71e72355a6ac5a13918ead25e3746d5f8bf2c6c23",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": null
+      },
+      "agenda_contrast_f441707b3ecbffb2d70e17c1": {
+        "id": "agenda_contrast_f441707b3ecbffb2d70e17c1",
+        "source_id": "contrast_f441707b3ecbffb2d70e17c1",
+        "parent": "selfconsistent",
+        "question": "\u73b0\u6709CPU\u80fd\u529b\u80fd\u5426\u6267\u884c\u6709\u9650\u95f4\u9699CH2\u7535\u78c1\u53cd\u9988\uff0c\u5b9e\u9645\u7269\u7406\u8986\u76d6\u548c\u8bca\u65ad\u6210\u672c\u662f\u591a\u5c11\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u9009\u62e9\u53ef\u8d1f\u62c5\u7684\u5168\u673a\u5236\u5b9e\u9a8c\u5b9e\u73b0\u548c\u7269\u7406\u8986\u76d6\u3002"
+        ],
+        "details": "Current exploration tree: contrast_f441707b3ecbffb2d70e17c1",
+        "allocation_family": "f441707b3ecbffb2d70e17c1371476d990f11debc7c15ac6bb594dcec2fb6884",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 0.0,
+        "allocation_exit": "complete"
+      },
+      "agenda_contrast_35d09fd68c20e81417a14978": {
+        "id": "agenda_contrast_35d09fd68c20e81417a14978",
+        "source_id": "contrast_35d09fd68c20e81417a14978",
+        "parent": "selfconsistent",
+        "question": "2fs\u51cf\u534a\u4e3a1fs\u662f\u5426\u6539\u53d84ps\u80fd\u91cf\u95ed\u5408\u548c\u957f\u7a97\u914d\u7f6e\u9009\u62e9\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u662f\u5426\u4fdd\u63012fs\u957f\u7a97\u914d\u7f6e\uff0c\u6216\u5148\u4fee\u590d\u65f6\u95f4\u79bb\u6563\u548c\u8bca\u65ad\u3002"
+        ],
+        "details": "Current exploration tree: contrast_35d09fd68c20e81417a14978",
+        "allocation_family": "35d09fd68c20e81417a14978c81c59f6c640108707f595e22e395a1f28fd50a1",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 0.0,
+        "allocation_exit": "complete"
+      },
+      "agenda_contrast_296a0cf087539988b885af64": {
+        "id": "agenda_contrast_296a0cf087539988b885af64",
+        "source_id": "contrast_296a0cf087539988b885af64",
+        "parent": "selfconsistent",
+        "question": "\u6d88\u9664\u8f74\u5411\u51c0\u635f\u5931\u540e\u573a\u5f62\u6210\u548c\u8d28\u5b50\u7535\u529f\u662f\u5426\u6539\u53d8\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u662f\u5426\u7ee7\u7eed\u5168\u5438\u6536\u957f\u7a97\u4f5c\u4e3a\u6709\u6761\u4ef6\u7684\u63a2\u7d22\u6216\u5148\u4fee\u590d\u8fb9\u754c\u3002"
+        ],
+        "details": "Current exploration tree: contrast_296a0cf087539988b885af64",
+        "allocation_family": "296a0cf087539988b885af6427b6b089f2e90aa67d6c49138f6186977320c049",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": "inconclusive"
+      },
+      "agenda_contrast_15cb2e3fdec0469137cb6440": {
+        "id": "agenda_contrast_15cb2e3fdec0469137cb6440",
+        "source_id": "contrast_15cb2e3fdec0469137cb6440",
+        "parent": "selfconsistent",
+        "question": "\u540c\u521d\u6001\u548c\u5438\u6536\u8fb9\u754c\u4e0b\uff0c2fs\u4e0e1fs\u63a8\u8fdb\u81f30.2ps\u662f\u5426\u7ed9\u51fa\u4e00\u81f4\u672b\u6001\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u662f\u5426\u6269\u5c55\u5f53\u524d\u5b9e\u73b0\u7684\u7269\u7406\u7a97\u6216\u5148\u4fee\u590d\u8bca\u65ad\u3002"
+        ],
+        "details": "Current exploration tree: contrast_15cb2e3fdec0469137cb6440",
+        "allocation_family": "15cb2e3fdec0469137cb6440804d4b897cd7e7151dcbaa4e66ad86cd419beaa0",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 0.0,
+        "allocation_exit": "complete"
+      },
+      "agenda_contrast_8648f3944d65014645f07fec": {
+        "id": "agenda_contrast_8648f3944d65014645f07fec",
+        "source_id": "contrast_8648f3944d65014645f07fec",
+        "parent": "selfconsistent",
+        "question": "\u7535\u6d41\u91cd\u5206\u914d\u80fd\u5426\u5728\u5b9e\u9a8c\u7ea6\u675f\u4e0b\u4ea7\u751f\u5f84\u5411MeV\u8d28\u5b50\uff0c\u5176\u80fd\u91cf\u6765\u81ea\u5f84\u5411\u8fd8\u662f\u8f74\u5411\u7535\u573a\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u8bc6\u522b\u5f84\u5411\u7535\u573a\u662f\u5426\u5fc5\u8981\u53ca\u7535\u6d41\u4e2d\u65ad\u89e3\u91ca\u7684\u9002\u7528\u57df\u3002"
+        ],
+        "details": "Current exploration tree: contrast_8648f3944d65014645f07fec",
+        "allocation_family": "8648f3944d65014645f07fec37f2b2d4d8be1f1d6b2945452a9b503ffc2e3907",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": "inconclusive"
+      },
+      "agenda_contrast_e9b79069cc3523f1cc7f477d": {
+        "id": "agenda_contrast_e9b79069cc3523f1cc7f477d",
+        "source_id": "contrast_e9b79069cc3523f1cc7f477d",
+        "parent": "selfconsistent",
+        "question": "\u540c\u521d\u59cbB\u7684\u7eaf\u573a\u63a7\u5236\u80fd\u5426\u628a\u573a\u79bb\u6563\u548c\u8fb9\u754c\u8d26\u672c\u6b8b\u5dee\u4e0e\u52a0\u8f7d\u7b49\u79bb\u5b50\u4f53\u8bef\u5dee\u5206\u5f00\u5b9a\u4f4d\uff1f",
+        "weight": 0.0386100386100386,
+        "leaf": true,
+        "criteria": [
+          "\u9009\u62e9\u8fb9\u754c\u573a\u80fd\u8bca\u65ad\u4fee\u590d\u6216\u573a\u7c92\u5b50\u8026\u5408\u4fee\u590d\uff0c\u51b3\u5b9a\u957f\u7a97\u6bd4\u8f83\u662f\u5426\u53ef\u884c\u3002"
+        ],
+        "details": "Current exploration tree: contrast_e9b79069cc3523f1cc7f477d",
+        "allocation_family": "e9b79069cc3523f1cc7f477d9f05cbff7fa2b8f500a6ab65d2b5769eb550b89d",
+        "authority": "planning only; original question and verdict unchanged",
+        "remaining_loss_fraction": 1.0,
+        "allocation_exit": "inconclusive"
+      }
+    },
+    "allocation": {
+      "axial_cold_start": {
+        "direction": "axial_cold_start",
+        "target": "axial_reachability",
+        "family": "09d31735e449ff847effcc58836d542ef1b0123f774719d82c60f9d1b8061ddb",
+        "scope": {
+          "gap_mm": 2.5,
+          "initial_ev": 10.0,
+          "voltage_mv": 3.0,
+          "window_ns": 1.0
+        },
+        "completed_steps": [],
+        "remaining_seconds": 0,
+        "matched_outcomes": [],
+        "status": "inconclusive",
+        "at": 1796449264.3672805,
+        "action": "inconclusive",
+        "evidence_refs": [
+          "exp_35f0f72c478f6347343b4c04",
+          "exp_d01b413d3cf6bc0069e4f12d"
+        ],
+        "next_action": "\u65b0\u7684\u5b9e\u9a8c\u6e90/\u8fb9\u754c\u7ea6\u675f\u53ca\u5b8c\u6574\u72ec\u7acb\u63a7\u5236\u5468\u671f\u53ef\u8d1f\u62c5\uff0c\u4e14\u80fd\u6539\u53d8\u673a\u5236\u9009\u62e9\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "field_source_bounds": {
+        "direction": "field_source_bounds",
+        "target": "radial_rivals",
+        "family": "33e7952acae250c6afd9a416dae6d4f99185b02f782bba4ce98a453e126323da",
+        "scope": {
+          "kind": "conditional_source_requirements",
+          "reference_length_um": 270.0,
+          "reference_radius_um": 105.0,
+          "reference_voltage_mv": 3.3
+        },
+        "completed_steps": [],
+        "remaining_seconds": 5100.0,
+        "matched_outcomes": [
+          "overlap"
+        ],
+        "status": "awaiting_controls",
+        "at": 1796455986.241355,
+        "action": null,
+        "evidence_refs": [],
+        "next_action": "\u4fdd\u7559\u672a\u77e5\u8f93\u5165\uff0c\u5173\u95ed\u4ee3\u7406\u5206\u914d\uff0c\u4e0d\u628a\u6570\u503c\u5931\u8d25\u5f53\u7269\u7406\u5426\u5b9a\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "finite_gap_orbits": {
+        "direction": "finite_gap_orbits",
+        "target": "orbit_bounds",
+        "family": "b2b6c87890f743e25b6a887256a6b259921fb9ddd81c2b8d81461b8c7cce00b7",
+        "scope": {
+          "escape_radius_mm": 5.0,
+          "reference_current_ka": 300.0,
+          "reference_energy_mev": 3.0,
+          "reference_gap_mm": 2.5,
+          "reference_radius_um": 30.0
+        },
+        "completed_steps": [],
+        "remaining_seconds": 0,
+        "matched_outcomes": [],
+        "status": "inconclusive",
+        "at": 1796448455.882388,
+        "action": "inconclusive",
+        "evidence_refs": [
+          "exp_ffb1942f18a80230a14c836f",
+          "exp_0bb914ef0999de2ae185ab44"
+        ],
+        "next_action": "\u65b0\u7684\u5b9e\u9a8c\u6e90/\u8fb9\u754c\u7ea6\u675f\u53ca\u5b8c\u6574\u72ec\u7acb\u63a7\u5236\u5468\u671f\u53ef\u8d1f\u62c5\uff0c\u4e14\u80fd\u6539\u53d8\u673a\u5236\u9009\u62e9\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "matched_electron_transport": {
+        "direction": "matched_electron_transport",
+        "target": "radial_rivals",
+        "family": "b5315427d33e6623b52c0ef71e72355a6ac5a13918ead25e3746d5f8bf2c6c23",
+        "scope": {
+          "boost_kev": 100.0,
+          "dt_fs": 2.0,
+          "geometry": "conditional_periodic_CH2_column",
+          "source_radius_um": 105.0,
+          "window_ps": 12.0
+        },
+        "completed_steps": [],
+        "remaining_seconds": 8200.0,
+        "matched_outcomes": [],
+        "status": "planned",
+        "at": 1796456935.793159,
+        "action": null,
+        "evidence_refs": [],
+        "next_action": "\u672a\u5b8c\u6210\u54cd\u5e94\u7a97\u53e3\u6216\u5fc5\u8981\u63a7\u5236\u5219\u4fdd\u7559\u672a\u77e5\uff0c\u4e0d\u628a\u672a\u89c1MeV\u5f53\u7269\u7406\u6392\u9664\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_3d_pilot": {
+        "direction": "xpinch_3d_pilot",
+        "target": "selfconsistent",
+        "family": "f441707b3ecbffb2d70e17c1371476d990f11debc7c15ac6bb594dcec2fb6884",
+        "scope": {
+          "dt_s": 2e-15,
+          "grid": "32x32x80",
+          "purpose": "feasibility",
+          "steps": 100.0
+        },
+        "completed_steps": [
+          "read",
+          "run"
+        ],
+        "remaining_seconds": 0,
+        "matched_outcomes": [
+          "runnable"
+        ],
+        "status": "complete",
+        "at": 1796447359.7037113,
+        "action": "complete",
+        "evidence_refs": [
+          "exp_9aab036146396183101be452"
+        ],
+        "next_action": "\u8bb0\u5f55\u541e\u5410\u548c\u4e0d\u8db3\uff0c\u51b3\u5b9a\u5b8c\u6574\u7a97\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_4ps_control": {
+        "direction": "xpinch_4ps_control",
+        "target": "selfconsistent",
+        "family": "35d09fd68c20e81417a14978c81c59f6c640108707f595e22e395a1f28fd50a1",
+        "scope": {
+          "dt_fs": 1.0,
+          "grid": "32x32x80",
+          "window_ns": 0.004
+        },
+        "completed_steps": [
+          "compare",
+          "run_half"
+        ],
+        "remaining_seconds": 0,
+        "matched_outcomes": [
+          "consistent"
+        ],
+        "status": "complete",
+        "at": 1796451933.7006726,
+        "action": "complete",
+        "evidence_refs": [
+          "exp_8bdcc42b38e0eec400df36b5"
+        ],
+        "next_action": "\u7ee7\u7eed\u8fb9\u754c\u53ca\u7a7a\u95f4\u95e8\u63a7\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_boundary_gate": {
+        "direction": "xpinch_boundary_gate",
+        "target": "selfconsistent",
+        "family": "296a0cf087539988b885af6427b6b089f2e90aa67d6c49138f6186977320c049",
+        "scope": {
+          "boundary": "axial_periodic_transverse_absorbing",
+          "dt_fs": 2.0,
+          "window_ns": 0.004
+        },
+        "completed_steps": [
+          "compare",
+          "implement",
+          "periodic",
+          "spatial"
+        ],
+        "remaining_seconds": 0,
+        "matched_outcomes": [
+          "sensitive"
+        ],
+        "status": "inconclusive",
+        "at": 1796452734.0537505,
+        "action": "inconclusive",
+        "evidence_refs": [
+          "exp_3dbd0cf66e1151152a43014c",
+          "exp_eb13a686e6136938ba7fd760",
+          "exp_0c73c24d856879ea8ff5d853"
+        ],
+        "next_action": "\u65b0\u7684\u5b9e\u9a8c\u6e90/\u8fb9\u754c\u7ea6\u675f\u53ca\u5b8c\u6574\u72ec\u7acb\u63a7\u5236\u5468\u671f\u53ef\u8d1f\u62c5\uff0c\u4e14\u80fd\u6539\u53d8\u673a\u5236\u9009\u62e9\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_dt_control": {
+        "direction": "xpinch_dt_control",
+        "target": "selfconsistent",
+        "family": "15cb2e3fdec0469137cb6440804d4b897cd7e7151dcbaa4e66ad86cd419beaa0",
+        "scope": {
+          "advice": "ef6aed9177ff4f138fa324ce365b1604",
+          "grid": "32x32x80",
+          "time_s": 2e-13
+        },
+        "completed_steps": [
+          "base",
+          "compare",
+          "half",
+          "prepare"
+        ],
+        "remaining_seconds": 0,
+        "matched_outcomes": [
+          "consistent"
+        ],
+        "status": "complete",
+        "at": 1796447861.3940732,
+        "action": "complete",
+        "evidence_refs": [
+          "exp_4b20c8c23d01dff6fc3afbc7"
+        ],
+        "next_action": "\u4ec5\u4fdd\u7559\u77ed\u7a97dt\uff0c\u7ee7\u7eed\u7a7a\u95f4\u63a7\u5236\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_em": {
+        "direction": "xpinch_em",
+        "target": "selfconsistent",
+        "family": "8648f3944d65014645f07fec37f2b2d4d8be1f1d6b2945452a9b503ffc2e3907",
+        "scope": {
+          "current_ka": 260.0,
+          "gap_mm": 2.5,
+          "initial_state": "\u6761\u4ef6\u5316\u81a8\u80c0\u540e\u72b6\u6001",
+          "window_ns": 0.3
+        },
+        "completed_steps": [
+          "pilot"
+        ],
+        "remaining_seconds": 0,
+        "matched_outcomes": [],
+        "status": "inconclusive",
+        "at": 1796450285.8235955,
+        "action": "inconclusive",
+        "evidence_refs": [
+          "exp_f402cacde1e9e0b97439e4c2",
+          "exp_d50337cc3b94ff124fe861e0"
+        ],
+        "next_action": "\u5148\u5ba1\u8ba1\u5df2\u6709\u5b8c\u6574\u539f\u578b\u8bb0\u5f55\uff0c\u5224\u65ad\u80fd\u91cf\u6b8b\u5dee\u3001\u5e26\u6743\u5206\u91cf\u529f\u53ca\u8fb9\u754c\u9879\u80fd\u5426\u6ee1\u8db3\u4e8b\u5148\u660e\u786e\u7684\u5f52\u56e0\u7cbe\u5ea6\uff1b\u8bb0\u5f55\u4e0d\u8db3\u65f6\u624d\u65b0\u589e\u8bca\u65ad\u6267\u884c\u3002; \u5728\u76f8\u540c\u521d\u59cb\u80fd\u91cf\u3001\u7c92\u5b50\u72b6\u6001\u548c\u4f9b\u80fd\u7ea6\u675f\u4e0b\u5b8c\u6210\u8fde\u7eed\u4e0e\u4e2d\u65ad\u6bd4\u8f83\uff0c\u53d6\u5f97\u5b9e\u9645\u9003\u9038\u80fd\u89d2\u53ca\u5206\u91cf\u529f\u89c2\u6d4b\u3002; \u4e3a\u7f51\u683c\u3001dt\u548c\u7c92\u5b50\u6570\u63a7\u5236\u53d6\u5f97\u5404\u81ea\u72ec\u7acb\u56de\u6267\uff0c\u5e76\u7531\u73b0\u6709\u72ec\u7acb\u5ba1\u67e5\u8bc4\u4f30\u672c\u65b9\u5411\u7ed3\u679c\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      },
+      "xpinch_field_ledger": {
+        "direction": "xpinch_field_ledger",
+        "target": "selfconsistent",
+        "family": "e9b79069cc3523f1cc7f477d9f05cbff7fa2b8f500a6ab65d2b5769eb550b89d",
+        "scope": {
+          "dt_fs": 2.0,
+          "grid": "32x32x80",
+          "window_ps": 4.0
+        },
+        "completed_steps": [],
+        "remaining_seconds": 0,
+        "matched_outcomes": [
+          "large",
+          "small"
+        ],
+        "status": "inconclusive",
+        "at": 1796454363.0512645,
+        "action": "inconclusive",
+        "evidence_refs": [
+          "exp_03b3dc88db99f322daac60fe",
+          "exp_aed4df4ce709b911e0129312"
+        ],
+        "next_action": "\u5177\u4f53\u65b0\u7f3a\u9677\u3001\u72ec\u7acb\u672b\u6001Yee\u80fd\u91cf\u79ef\u5206\u53ca\u5b8c\u6574\u52a0\u8f7d\u6b8b\u5dee\u63a7\u5236\u53ef\u89e3\u9664\u5f52\u56e0\u963b\u65ad\u3002",
+        "authority": "receipt-bound planning decision; never scientific acceptance"
+      }
+    },
+    "frontier_signature": "7b0796924b8e16dad6e6f4a3a8b7cfe3805b8d0bdf20a84881e89d73aab2bdd2",
+    "authority": "conditional advisory forecast for Director; never execution or acceptance"
+  },
+  "simulation_assessment_actions": [
+    {
+      "experiment": "exp_3ef75f42c31fe3f4f04eb306",
+      "decision": "continue",
+      "health": "unknown",
+      "necessity": "necessary",
+      "rationale": "\u8fd9\u662f\u5df2\u767b\u8bb012 ps\u8f93\u8fd0\u6bd4\u8f83\u6240\u9700\u7684\u65e0\u5e72\u9884\u57fa\u7ebf\u3002\u5bbf\u4e3b\u89c2\u5bdf\u5230\u8fdb\u7a0b\u5b58\u6d3b\u3001\u4e24\u4e2a\u8fdb\u7a0b\u3001CPU\u7d2f\u8ba1229.2\u79d2\u53ca\u7ea6249 MB\u9a7b\u7559\u5185\u5b58\uff1b\u76ee\u524d\u7f3a\u5c11\u539f\u751f\u7269\u7406\u65f6\u95f4\u3001\u6709\u9650\u503c\u548c\u65e5\u5fd7\u8fdb\u5c55\uff0c\u5065\u5eb7\u72b6\u6001\u4ecd\u4e0d\u786e\u5b9a\u3002\u5c1a\u59047200\u79d2\u4fdd\u62a4\u7a97\u53e3\uff0c\u6ca1\u6709\u505c\u6b62\u4f9d\u636e\u3002\u5b8c\u6210\u57fa\u7ebf\u624d\u80fd\u89e3\u91ca\u540e\u7eed\u5e72\u9884\u5dee\u5f02\u3002",
+      "evidence_refs": [
+        "active_experiments[0].simulation_review",
+        "exploration.nodes[9]",
+        "note_ec4c38bccfee89d73a3d858e"
+      ],
+      "director_decision": "director_e531959108a5f954b1a0edd2",
+      "reviewed_at": 1796457195.8040497,
+      "elapsed_seconds": 163.14904749707785,
+      "next_review_at": 1796458095.8040497,
+      "authority": "Operational necessity assessment; not scientific evidence"
+    }
+  ]
+}

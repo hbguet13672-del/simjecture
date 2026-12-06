@@ -1,0 +1,507 @@
+{
+  "allocation_reactivation": null,
+  "belief_prior_samples": [],
+  "bridge_test": "将存活或失败的相对极性及轴向电功条件带入自洽CH2比较，验证局域场能否自发形成。",
+  "bridge_to": "xpinch_em",
+  "claim_id": "root",
+  "contribution_kind": "constraint",
+  "controls": [
+    "独立Boris电磁推进及dt/2，角差<0.2deg、位置差<2um",
+    "每条DOP853轨道max |K-K0-Wz|/3MeV<1e-7；Er=0",
+    "零磁场电势能基准，零电场低能轨道；事件定位",
+    "仅存在性通过控制可保留；网格扫描不构成全域排除界"
+  ],
+  "decision_relevance": 1.0,
+  "decision_target": "下一自洽实验须检验轴向场方向和局域电势，还是径向电功。",
+  "discrimination_cycle": {
+    "cost_basis": "低维ODE与Boris预计数分钟，留出独立审查。",
+    "exits": [
+      {
+        "action": "pursue",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": 1.0,
+            "metric": "parallel_mev_radial",
+            "upper": null
+          },
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": null,
+            "metric": "work_error",
+            "upper": 1e-07
+          }
+        ],
+        "next_action": "带同向存活场进入自洽比较。",
+        "outcome": "parallel",
+        "requires_steps": [
+          "scan",
+          "boris",
+          "analyze",
+          "review"
+        ]
+      },
+      {
+        "action": "complete",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": 0.0,
+            "lower": null,
+            "metric": "parallel_mev_radial",
+            "upper": null
+          },
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": 1.0,
+            "metric": "reverse_mev_radial",
+            "upper": null
+          },
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": null,
+            "metric": "work_error",
+            "upper": 1e-07
+          }
+        ],
+        "next_action": "报告反向条件，不能全域排除同向。",
+        "outcome": "reverse",
+        "requires_steps": [
+          "scan",
+          "boris",
+          "analyze",
+          "review"
+        ]
+      }
+    ],
+    "inconclusive_action": "控制不足或未识别时保留模型限制，不否定物理。",
+    "omitted_phases": {},
+    "reserve_seconds": 0.0,
+    "scope": {
+      "gap_mm": 2.5,
+      "initial_ev": 10.0,
+      "voltage_mv": 3.0,
+      "window_ns": 1.0
+    },
+    "steps": [
+      {
+        "depends_on": [],
+        "id": "implement",
+        "independent": false,
+        "phase": "preparation",
+        "purpose": "一维电势与电功诊断",
+        "seconds": 250.0
+      },
+      {
+        "depends_on": [],
+        "id": "scan",
+        "independent": false,
+        "phase": "execution",
+        "purpose": "冷启动参数比较",
+        "seconds": 200.0
+      },
+      {
+        "depends_on": [],
+        "id": "boris",
+        "independent": false,
+        "phase": "control",
+        "purpose": "独立电磁Boris及dt/2",
+        "seconds": 250.0
+      },
+      {
+        "depends_on": [],
+        "id": "analyze",
+        "independent": false,
+        "phase": "analysis",
+        "purpose": "相对极性和能量账本",
+        "seconds": 200.0
+      },
+      {
+        "depends_on": [],
+        "id": "review",
+        "independent": false,
+        "phase": "review",
+        "purpose": "独立审查条件结论",
+        "seconds": 300.0
+      }
+    ],
+    "target": "axial_reachability"
+  },
+  "discrimination_test": {
+    "opposite_decisions": "同向存在受控逃逸则保留传统向阴极供能；仅反向存在则自洽实验必须检验反向局域电势形成；均无则优先检验径向电功但仅约束本模型。",
+    "parameter": "相对极性分组的MeV径向首逃逸是否存在",
+    "threshold": "K>=1MeV，r=5mm首事件，60<=theta<=120deg，work_error<1e-7"
+  },
+  "distinctness": "从10eV显式供能，区别预赋3MeV轨道。",
+  "estimated_seconds": 1200.0,
+  "evidence_context": "首项新登记实验明确承接a8af2751f4ec401cb7d6e8462ebeea7a revise。已有E=0、3MeV预赋轨道不能建立加速机制；Boris/Pz重建非第三积分器。传统向阴极为正离子沿常规电流方向，此处sign=+1。无实测Ez，3MV是明确模型条件。",
+  "evidence_refs": [],
+  "goal_link": "原始机制区分与传统初态可达性。",
+  "guidance_refs": [],
+  "hypothesis_ids": [
+    "h_parallel_reachable",
+    "h_reverse_required"
+  ],
+  "id": "axial_cold_start",
+  "issue_id": null,
+  "jump_forecast": null,
+  "jump_selected": false,
+  "kind": "direction",
+  "measurement_definitions": {
+    "parallel_mev_radial": {
+      "conditions": {},
+      "definition": "I与Ez同向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数，非发生概率",
+      "uncertainty": null,
+      "unit": "1"
+    },
+    "reverse_mev_radial": {
+      "conditions": {},
+      "definition": "I与Ez反向、r=5mm首事件、K>=1MeV、角60–120deg的扫描条数",
+      "uncertainty": null,
+      "unit": "1"
+    },
+    "work_error": {
+      "conditions": {},
+      "definition": "max |K-K0-Wz|/3MeV，全扫描",
+      "uncertainty": null,
+      "unit": "1"
+    }
+  },
+  "mechanism": "静态一维Ez(z)与静态柱电流Btheta；低能质子相对论Lorentz演化。Er=0，显式累计qEz vz。全间隙均匀场与30/100/500um局域高斯电势比较。外部供能和场来源未自洽，此为条件代理。",
+  "metrics": {
+    "parallel_mev_radial": [
+      "axial_result.json",
+      "parallel_mev_radial"
+    ],
+    "reverse_mev_radial": [
+      "axial_result.json",
+      "reverse_mev_radial"
+    ],
+    "work_error": [
+      "axial_result.json",
+      "work_error"
+    ]
+  },
+  "model_features": [],
+  "observable": "首边界能量、动量角、事件时间和位置，初始动能、轴向/径向电功、Hamilton量误差。",
+  "outcomes": {
+    "neither": {
+      "decision": "只约束给定场模型，转自洽径向供能。",
+      "knowledge_value": 0.6,
+      "prediction": "无受控MeV径向首逃逸。",
+      "probability": 0.3
+    },
+    "parallel": {
+      "decision": "传统方向保留，挑战自洽场形成。",
+      "knowledge_value": 0.9,
+      "prediction": "同向存在受控径向MeV逃逸。",
+      "probability": 0.2
+    },
+    "reverse": {
+      "decision": "修正适用条件，检验反向电势可形成性。",
+      "knowledge_value": 0.9,
+      "prediction": "仅反向存活。",
+      "probability": 0.5
+    }
+  },
+  "parent": "macro:axial_reachability",
+  "pilot_for": null,
+  "plan": "note_f7a914dd7b55b23a3a75220b",
+  "predictions": [],
+  "proposed_at": 1796449263.9527261,
+  "question": "给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？",
+  "reduction": null,
+  "repair_candidate": null,
+  "repair_case": null,
+  "replication_of": null,
+  "replication_rationale": null,
+  "resolution": null,
+  "scope_refs": [
+    "goal"
+  ],
+  "scope_relation": "within_goal",
+  "selected_at": 1796449264.3672805,
+  "status": "active",
+  "subproblem": "axial_reachability",
+  "test": "I=260/300kA，a=30/150um，L=2.5mm；r0/a=.1,.5,1,2,5；z0=1um或L/2；K0=10eV沿+z；电压3MV，上游全间隙均匀或z0+3sigma处高斯场sigma=10/33.333/166.667um；I相对Ez正反两种。以r=5mm和z=0,L作为吸收首事件，最多1ns。",
+  "title": "从低能质子出发的轴向电场供能与相对极性检验",
+  "basis_refs": [
+    "exp_ffb1942f18a80230a14c836f",
+    "exp_0bb914ef0999de2ae185ab44",
+    "exp_ac3c69ff133505366a092b61"
+  ],
+  "review_refs": [],
+  "observations": [],
+  "reviews": [],
+  "current_experiments": [],
+  "priority": null,
+  "research_parent": "root"
+}
+{
+  "allocation_reactivation": null,
+  "belief_prior_samples": [],
+  "bridge_test": null,
+  "bridge_to": null,
+  "claim_id": null,
+  "contribution_kind": "direct",
+  "controls": [
+    "同一能量和粒子状态的连续载流对照",
+    "网格、dt、粒子数独立回执控制",
+    "场粒子和边界损失账本；禁止把指定电压当机制证据",
+    "径向/轴向做功分解及磁场不做功检查"
+  ],
+  "decision_relevance": 1.0,
+  "decision_target": "识别径向电场是否必要及电流中断解释的适用域。",
+  "discrimination_cycle": {
+    "cost_basis": "约3.3小时完整比较，成本待pilot实测。",
+    "exits": [
+      {
+        "action": "pursue",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": 1.0,
+            "metric": "max_energy_mev",
+            "upper": null
+          },
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": 0.8,
+            "metric": "radial_work_fraction",
+            "upper": null
+          }
+        ],
+        "next_action": "挑战径向场来源。",
+        "outcome": "radial",
+        "requires_steps": [
+          "compare",
+          "controls",
+          "diagnose",
+          "review"
+        ]
+      },
+      {
+        "action": "deprioritize",
+        "conditions": [
+          {
+            "absolute": false,
+            "equals": null,
+            "lower": null,
+            "metric": "max_energy_mev",
+            "upper": 0.1
+          }
+        ],
+        "next_action": "只约束所测初态，检查储能和局部参数域。",
+        "outcome": "unresolved",
+        "requires_steps": [
+          "compare",
+          "controls",
+          "diagnose",
+          "review"
+        ]
+      }
+    ],
+    "inconclusive_action": "报告有限覆盖并选择会改变后续机制实验的受控比较。",
+    "omitted_phases": {},
+    "reserve_seconds": 0.0,
+    "scope": {
+      "current_ka": 260.0,
+      "gap_mm": 2.5,
+      "initial_state": "条件化膨胀后状态",
+      "window_ns": 0.3
+    },
+    "steps": [
+      {
+        "depends_on": [],
+        "id": "pilot",
+        "independent": false,
+        "phase": "preparation",
+        "purpose": "有限三维原型与吞吐",
+        "seconds": 300.0
+      },
+      {
+        "depends_on": [
+          "pilot"
+        ],
+        "id": "compare",
+        "independent": false,
+        "phase": "execution",
+        "purpose": "连续与中断比较",
+        "seconds": 6000.0
+      },
+      {
+        "depends_on": [
+          "compare"
+        ],
+        "id": "controls",
+        "independent": false,
+        "phase": "control",
+        "purpose": "独立数值对照",
+        "seconds": 3600.0
+      },
+      {
+        "depends_on": [
+          "controls"
+        ],
+        "id": "diagnose",
+        "independent": false,
+        "phase": "analysis",
+        "purpose": "能角、做功、损失",
+        "seconds": 900.0
+      },
+      {
+        "depends_on": [
+          "diagnose"
+        ],
+        "id": "review",
+        "independent": false,
+        "phase": "review",
+        "purpose": "独立审查",
+        "seconds": 1200.0
+      }
+    ],
+    "target": "selfconsistent"
+  },
+  "discrimination_test": null,
+  "distinctness": "直接电磁反馈动力学，区别于预设场轨道。",
+  "estimated_seconds": 12000.0,
+  "evidence_context": "论文发射电流240±30kA、260±10kA，间隙2–3mm，最高3.3MeV；局部密度和瞬态电场未给出。",
+  "evidence_refs": [],
+  "goal_link": "原始目标的自洽复现和做功归因。",
+  "guidance_refs": [],
+  "hypothesis_ids": [
+    "h_disruption",
+    "h_axial"
+  ],
+  "id": "xpinch_em",
+  "issue_id": null,
+  "jump_forecast": {
+    "criterion_refs": [
+      "reproduce",
+      "discriminate",
+      "rivals",
+      "predict"
+    ],
+    "goal_contribution": 0.9,
+    "success_probability": 0.5
+  },
+  "kind": "direction",
+  "measurement_definitions": {
+    "max_energy_mev": {
+      "conditions": {},
+      "definition": "源外逃逸质子最大动能，另报分位数和样本权重",
+      "uncertainty": "粒子数、网格、dt控制比较，最大值对统计敏感",
+      "unit": "MeV"
+    },
+    "proton_emission": {
+      "conditions": {},
+      "definition": "逃逸源外质子能谱/角度、源时空尺度；约3.3MeV、近径向、200um、<1ns目标。",
+      "uncertainty": "独立网格、dt和统计对照；初态不可识别单列。",
+      "unit": "MeV, rad, ns, um"
+    },
+    "radial_work_fraction": {
+      "conditions": {},
+      "definition": "选定粒子的累计径向电场做功除以总电场做功，不裁剪负值",
+      "uncertainty": "轨迹采样步长和独立能量变化比较",
+      "unit": "1"
+    }
+  },
+  "mechanism": "从膨胀后载流CH2等离子体和可追溯磁场储能演化Maxwell–Lorentz系统。初态为条件化间隙形成后状态，不能替代纤维破裂历史。",
+  "metrics": {
+    "max_energy_mev": [
+      "result.json",
+      "max_energy_mev"
+    ],
+    "proton_emission": [
+      "result.json",
+      "proton_emission"
+    ],
+    "radial_work_fraction": [
+      "result.json",
+      "radial_work_fraction"
+    ]
+  },
+  "model_features": [
+    "finite_gap",
+    "hydrogen_carbon",
+    "self_consistent_em",
+    "work_tracking",
+    "current_constraint",
+    "escape_diagnostics",
+    "numerical_controls"
+  ],
+  "observable": "逃逸质子能角分布、径向和轴向电场做功、源时空尺度与能量收支。",
+  "outcomes": {
+    "axial": {
+      "decision": "修正径向做功必需的表述并检查实验可转移性。",
+      "knowledge_value": 0.95,
+      "prediction": "径向逃逸主要由轴向电场供能。",
+      "probability": 0.2
+    },
+    "radial": {
+      "decision": "保留径向场候选并挑战来源及独立预测。",
+      "knowledge_value": 0.95,
+      "prediction": "MeV径向逃逸主要由径向电场做功供能。",
+      "probability": 0.35
+    },
+    "unresolved": {
+      "decision": "记录条件界限，不把求解失败或未达MeV当物理反证。",
+      "knowledge_value": 0.6,
+      "prediction": "初态或数值限制支配结果。",
+      "probability": 0.45
+    }
+  },
+  "parent": "macro:selfconsistent",
+  "pilot_for": null,
+  "plan": null,
+  "predictions": [],
+  "proposed_at": 1796447294.2702801,
+  "question": "电流重分配能否在实验约束下产生径向MeV质子，其能量来自径向还是轴向电场？",
+  "reduction": null,
+  "repair_candidate": null,
+  "repair_case": null,
+  "replication_of": null,
+  "replication_rationale": null,
+  "resolution": null,
+  "scope_refs": [
+    "goal"
+  ],
+  "scope_relation": "within_goal",
+  "status": "open",
+  "subproblem": "selfconsistent",
+  "test": "先实测三维有限间隙短原型吞吐，再比较连续载流、局部载流能力下降和电子束状态。平面电极为几何初级模型，完整归因须检查锥形与轴孔影响。",
+  "title": "有限间隙CH2等离子体的自洽加速与做功归因",
+  "basis_refs": [],
+  "review_refs": [],
+  "observations": [],
+  "reviews": [],
+  "current_experiments": [],
+  "priority": null,
+  "research_parent": "root"
+}
+available_files
+RESEARCH_BRIEF.md
+axial_selected.json
+axial_direction.json
+paper-metadata.json
+boris_checked.json
+tree_current.json
+scan_table.json
+RESEARCH_GUIDE.md
+cold_axial_table.json
+scan_result.json
+current_tree.json
+cold_axial_result.json
+directions_initial.json
+INPUT_SOURCES.json
+axial_boris_checked.json
+current_status.json
+machines_snapshot.json
+axial_summary.json
+dt_comparison.json

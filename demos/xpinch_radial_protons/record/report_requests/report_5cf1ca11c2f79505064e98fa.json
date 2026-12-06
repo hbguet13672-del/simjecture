@@ -1,0 +1,17 @@
+{
+  "id": "report_5cf1ca11c2f79505064e98fa",
+  "status": "failed",
+  "created_at": 1796463586.981695,
+  "reason": "\u627f\u63a5\u5df2revise\u76849B\u610f\u89c114a3050214c54411acef8cf5e00fd790\u548c\u5df2\u767b\u8bb0\u4ea4\u63a5handoff_bd8eb267ce2c0ea388031281\u3002\u8bf7\u72ec\u7acb\u8bc4\u4f30\u539f\u76ee\u6807\u672a\u51b3\u7684\u6709\u754c\u62a5\u544a\uff0c\u7279\u522b\u6838\u5bf9\u4e24\u9879\u6210\u529f\u56de\u6267exp_0deb5e55e360859f26dae706\u4e0eexp_d0834a2e69c4b768a907cf53\u300110\u6761\u4fdd\u5b58\u8f68\u8ff9\u63a7\u5236\u30013\u6761\u53ef\u6d4b\u4e0e25\u6761\u7f3a\u5386\u53f2\u3001\u5ef6\u8fdf\u533a\u95f4\u4e0b\u754c15.41737111156963ps\u5bf9\u539f>10ps\u89c4\u5212\u9608\u503c\u7684\u652f\u6301\uff0c\u4ee5\u53ca\u72ec\u7acbWz\u5386\u53f2\u548c\u52a8\u80fd\u9608\u503c\u7684\u533a\u522b\u300260\u5ea6\u4e0d\u662f\u78c1\u504f\u8f6c\u8d77\u70b9\uff0c\u5c0f\u7ed9\u5b9a\u573a\u529f\u6b8b\u5dee\u4e0d\u80fd\u8d4b\u4e88PIC\u8d44\u683c\u3002\u4fdd\u7559\u539f1800\u79d2\u7d2f\u8ba1\u5468\u671f\u3001\u5931\u8d25\u56de\u6267\u548c\u72ec\u7acb\u79d1\u5b66\u5ba1\u67e5\u6743\u9650\uff1b\u4e0d\u8bf7\u6c42\u539f\u76ee\u6807\u5b8c\u6210\u6216\u63a2\u7d22\u6027\u8bc1\u636e\u664b\u7ea7\u3002",
+  "target": null,
+  "report": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/RESULTS.md",
+  "source_report": "research/RESULTS.md",
+  "packet": "report_reviews/5cf1ca11c2f79505064e98fab262ad147e0500812e2d7cdc799bd47d5f3b6d7b/packet.json",
+  "report_sha256": "733f65535407107f66c84f2eef97cb892b3d5dc23c46b1abf43070b1313ec2ae",
+  "packet_sha256": "f5a3d091e8cba3ed3d8b5a8a00f1fa3e01bac77eac32fdde5f1ca7531889c46e",
+  "authority": "Report review only; never scientific claim acceptance",
+  "current_report_unchanged": true,
+  "attempts": 1,
+  "error": "The research tree changed during goal synthesis",
+  "resolved_at": 1796463932.8120325
+}

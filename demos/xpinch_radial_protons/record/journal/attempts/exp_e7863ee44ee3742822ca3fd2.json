@@ -1,0 +1,53 @@
+{
+  "id": "exp_e7863ee44ee3742822ca3fd2",
+  "created_at": 1796481663.7072606,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "check_energy_tail.py",
+  "inputs": {
+    "check_energy_tail.py": "27bd76dfee2d831a9eb537c9561bb023e39c6c7a9a524086fce1b82aa5e73dca",
+    "energy_necessity.json": "d6475b20f5a38c3ed2f4e6779ac10baa20475776c9d0ff15af9cb183322fca78",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "klir2026.txt": "c0e5c84040a8b2a26e9838aaf6f74bb4ca02cefa29cc179291ea8fa766c73d26"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "b42f74330640777cf32f1a36f299e715725b257762e6eba2eaca2211785d4f40",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_85d0eafdfe4dd76c20948f70",
+  "measured_wall_seconds": 0.605808978958521,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "energy_tail_control.json": {
+      "sha256": "597c66e193f7fe42d8cf6bcd1f094e3e627420613980e7d2d612d8496c3f0a68",
+      "reported_values": {
+        "advice_ref": "70166141b9f744b0ab97aef3bf7feb51",
+        "parent_experiment": "exp_43236f6950de680a79ff200b",
+        "threshold_reference": "3.15 MeV incident/pre-stack requirement inferred from passage through 10um Al and 109um HD-V2; no repeated subtraction of these layers.",
+        "method": "Independent adaptive Gaussian quadrature after u=(z-zc)/sigma substitution; normalization and total potential via erf/erfc; no fields/gained import.",
+        "all_qualifying_rows": 24,
+        "closed_qualifying_rows": 18,
+        "max_tail_difference_mev": 1.2627000701705935e-173,
+        "max_ledger_error_mev": 1.9109158699848194e-12,
+        "max_endpoint_vs_total_error_mev": 4.511058193656936e-12,
+        "max_closed_extended_energy_mev": 2.9996281450636544,
+        "min_closed_deficit_mev": 0.15037185493634553,
+        "sources.energy_necessity.json": "d6475b20f5a38c3ed2f4e6779ac10baa20475776c9d0ff15af9cb183322fca78"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "63bf467fb607e1bb1fbf00bdd4e431db30edb97720521412847df2b753ed8a92"
+}

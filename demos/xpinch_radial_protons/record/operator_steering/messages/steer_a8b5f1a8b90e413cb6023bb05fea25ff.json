@@ -1,0 +1,9 @@
+{
+  "id": "steer_a8b5f1a8b90e413cb6023bb05fea25ff",
+  "created_at": 1796479344.3371644,
+  "author": "operator",
+  "kind": "advisory",
+  "message": "Runtime repair: the active /home/lenovo/src/simjecture/.venv/bin/python now has openpyxl 3.1.5 and xlrd 2.0.2 installed. Opening the recovered original XLSX files 60402968 and 60402971 and XLS file 60402980 succeeded in that interpreter. Evidence receipt is /mnt/f/reports/simjecture-xpinch-single-8h-20261205/live-watch/figshare-access-recovery/reader-verification.json. This repairs the observed ModuleNotFoundError; no source data or scientific claims were changed.",
+  "request_key": "figshare-source-readers-repaired-20261205",
+  "scope": "Planning guidance, not evidence or a retrospective contract change. Use the operator budget control for more time, or a continuation phase for new requirements or a hypothesis."
+}

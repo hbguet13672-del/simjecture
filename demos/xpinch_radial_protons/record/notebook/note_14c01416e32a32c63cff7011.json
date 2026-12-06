@@ -1,0 +1,36 @@
+{
+  "id": "note_14c01416e32a32c63cff7011",
+  "created_at": 1796454874.280313,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "loaded_residual_j": [
+      "diagnostic_repair_summary.json",
+      "energy_closure_error_j"
+    ],
+    "loaded_relative_residual": [
+      "diagnostic_repair_summary.json",
+      "energy_relative_residual"
+    ],
+    "work_l1_relative_error": [
+      "diagnostic_repair_summary.json",
+      "work_relative_l1_error"
+    ],
+    "sample_radius_relative_difference": [
+      "sample_coverage.json",
+      "radius_relative_difference"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13"
+  }
+}

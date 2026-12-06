@@ -11,7 +11,9 @@ from conjecture_solver.study_status import study_status
 
 
 def service(tmp_path):
-    s = ResearchService.create(tmp_path / "study", "A scientific bound", wall_seconds=120)
+    s = ResearchService.create(
+        tmp_path / "study", "A scientific bound", wall_seconds=120, workflow_policy="reviewed"
+    )
     (s.work / "calc.py").write_text("print(1)\n")
     return s
 

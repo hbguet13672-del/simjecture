@@ -1,0 +1,38 @@
+
+原始独立审查保留；本轮新增时序、有限闭合回流、几何需求和失败诊断没有被提升为实验验证。没有完成四项原始目标：受控自洽复现；实验范围内的电功方向归因；径向场竞争来源证伪；未使用条件的独立预测检验。可以提交的局部成果是方向到功方向推断的条件反例，以及具体时序诊断和源几何预算；它们改变下一实验设计，但不替代原目标。
+
+关键复现文件：analyze_orbit_timing.py、verify_retained_timing.py、timing_inputs/、orbit_timing.json、timing_verification.json；旧动态xpinch_transport.py、transport_source.py、transport_hooks.py及transport_audit_inputs/；静电electrode_bem.py、electrode_linearity_control.py、electrode_closeout_inputs/；原始回执清单experiments/及各对应实验workspace。图像全部复用已保留输出，未启动proof或为图重复运行求解器。科学判断须由独立评估核定。
+
+
+## 1. 证明或支持主目标：原始主命题的支持证据
+
+**同一原始主命题**为：“实验约束下电流中断引起的径向电场做功能够自洽解释径向MeV质子，纯轴向加速后磁偏转不足；竞争径向机制可由受控预测区分。”本报告对它的支持评级S=50/100；相应反驳评级为100−S=50/100。证据充分度单列为15/100。这是有界证据评价，不是校准后的真值概率；50并不表示已完成一半验证。
+
+目前没有足以正向确立这项实验物理命题的结果。PIC产生了可审计的场粒子演化、边界敏感性和干预响应，但完整残差远大于待归因响应；其实际有限间隙场源、库存与外供能映射未通过门控。静电球源和有限电极给出的电荷需求具有条件诊断价值，未证明电流中断会生成所需径向场。实际依据为exp_a4feb1b42ba4813520a733b3、exp_9f5a7ac8fae76e85ed5b241e、exp_9ebf568561c8dfee8d11e8ed及独立review_d04c77dd7df797146564429d。原始四项标准保持原样，工程执行不计作物理完成。
+
+上述50/50与充分度15/100沿用独立review_d04c77dd7df797146564429d对原命题的记录，并与当前新增条件输运相容：后者没有增加实验场源可达性的证据。该审查记录的原目标完成评分为discriminate 0.4、reproduce 0、rivals 0、predict 0；它只衡量有界辨识贡献，不能把原问题标成已回答。当前未申报新的整体科学支持裁决。
+
+## 2. 证伪主目标：对同一原始主命题的反驳证据
+
+**反驳评级50/100，与上一节严格互补；证据充分度仍为15/100。** 给定场条件中的Er=0见证，是对“径向末态必然要求径向电功”这一不受限推断的可信反例。它不充分反驳上节包含“实验约束下”的原始主命题，因为3 MV及相对反向极性没有建立实验可实现性。case1实际Wz=2.998852 MeV而Wr=0的存在性证据来自exp_35f0f72c478f6347343b4c04和exp_d01b413d3cf6bc0069e4f12d；独立审查明确接受其局部意义，整体root裁决仍为needs_revision/unresolved。
+
+新增exp_f4f5ee67554740b0487d6171表明所选有限闭合回流与锥面损失并未消灭全部条件见证，削弱了仅以无限柱场几何瑕疵否定这些见证的理由；独立推进exp_71179d2d3d826c2ca844fa78和解析极限exp_886dbf2538979be18578c752只支持数值控制。它们均为探索记录，尚无新的独立科学判决。真实电极电场、回流电流、局域场生成、储库供能及探测器接受度未在该模型中自洽实现。
+
+因此，实验范围内的初始轴向供能假设保持未决；原始径向电流中断主命题亦未被充分证伪。失败模拟、零计数、缺少历史或预算终止均不算物理反证。本次不存在对原命题的数学证明或全参数域排除。
+
+## 3. 证明或支持其他同等价值目标：已建立的机制可辨识性结论
+
+**实质结果：在声明的静态给定场和有限吸收间隙内，轴向电功与磁偏转能够产生近径向MeV首次逃逸；径向终态本身不唯一确定电功方向。支持评级95/100。** 该评分和局部接受理由由review_d04c77dd7df797146564429d独立记录：case1为明确存在见证，Er=0、约3 MV指定轴向电势、2.5 mm间隙、5 mm径向代理边界及最多1 ns时间窗；独立Boris、三档步长、洛伦兹力符号和电功一致性检查支持该见证。原始主回执exp_35f0f72c478f6347343b4c04及控制exp_d01b413d3cf6bc0069e4f12d可追溯。这里的独立认可限于审查所读源码和JSON；审查未检查NPZ，不能将文件哈希替代内容检查。
+
+它的可比科学价值在于直接回答原问题的核心推断环节：哪些观测足以区分加速与偏转。一个可靠的条件反例足以纠正从终态方向直接推断能量来源的逻辑，不需要先完成所有竞争场源的模拟。其价值是机制可辨识性，不能等同于完成整项实验解释；外加场的物理来源、能谱产额、真实源尺度及角分布仍不属于这个结论。
+
+新增有限回流结果扩展了可研究的条件输运范围，但仅作为上文明确标识的探索性后继；本节不授予它独立95分或实验验证资格。时序代理、源几何预算和数值审计作为有用的限定结果交付，不用例行控制来填补“同等价值科学目标”。没有启动proof轨，也没有proof_exp_...结果可合并。
+
+## 报告状态、图件缺项及复现入口
+
+本报告纳入已完成的exp_d1d3481882bdd1f76bb68df8及实际API访问记录，保留失败分支和未决问题。三张有限回流专属PNG现已登记并嵌入，均复用保存轨迹；有限回流场切面与实验探测器映射仍缺失，不伪造。原1800秒后处理/范围审查及2400秒资料累计额度不重新起算。旧报告评估report_db2bb4bbbaa636a465ccbfe5接受旧快照的有界表述，不涵盖本次新增图件，也不改变root未决。此前预算耗尽和PNG未执行表述只适用于旧快照。
+
+关键源文件：finite_return.py、return_controls.py、axial_cold_start.py、finite_gap_orbits.py、analyze_orbit_timing.py、verify_retained_timing.py、xpinch_transport.py、transport_source.py、transport_hooks.py、electrode_bem.py；关键现有数据return_inputs/return_summary.json、return_inputs/return_controls.json、return_inputs/return_limits.json、return_inputs/column_reachability.json、return_inputs/return_traces.npz、timing_inputs/。前一阶段报告保留于RESULTS_previous_phase.md，当前叙述取代旧阶段的收尾建议，不抹去原回执及审查。提交独立报告评估后固定研究树与本报告快照；报告接受不提升探索证据，也不替代root科学裁决。
+top keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+global_goal_review {'enabled': True, 'interval_seconds': 3600, 'interventions_enabled': True, 'require_full_read': False, 'role': 'global_goal_reviewer', 'scope': 'entire_campaign', 'authority_rank': 'highest_experiment_design', 'reading': None, 'policy_revision': 1, 'next_review_at': 1796483037.5416996, 'last_slot': 9, 'skipped_slots': 2, 'pending': None, 'last_error': None, 'last_review_at': 1796479700.3858328, 'latest': {'scientific_correctness': {'status': 'unresolved_material_issue', 'findings': ["The recovered-data audit did not produce its proposed scientific results. Execution failed at np.loadtxt because comma-separated 03369-output_dIdt.csv was read with the whitespace delimiter. Only recovered_xlsx_cells.json survived; data_audit.json, shot_source_units.csv and recovered_data_audit.png are absent. The source's later discriminating_constraint=true and proposed timing comparison were never executed and cannot receive evidential credit [root:exp_4890ee4e3de87d759af9fff7; root:file:audit_recovered_data.py].", 'The preserved spreadsheet extraction supplies useful setup information, but requires shot-specific interpretation. Shot 3366 has a cached gap of 2.7032786885 mm derived from an image-ratio formula and a recorded 95 mm deflectometry distance. Row B5 literally identifies 3069 despite the workbook filename referring to 3369. These entries must not be silently substituted for the 2.5 mm reference geometry or assigned to another shot. Charging voltage, peak current and current during emission are different quantities [root:exp_4890ee4e3de87d759af9fff7; root:file:klir2026.txt].', "Inspected Rogowski samples are separated by 0.2 ns; the standalone 3526.csv B-dot acquisition declares a 16 ps sample interval. Neither interval establishes timing uncertainty, instrument response, shot i
+raw_export_checks [{"shot_by_filename": "3369", "raw_id": 60403007, "export_id": 60402974, "rows": 10000, "offset_ns": 401.79999999999995, "offset_residual_ns": 4.547473508864641e-13, "normalization_residual": 4.976525822542044e-07, "physical_zero": "not recovered from numerical offset alone", "signed_current_or_local_ez_calibration": false}, {"shot_by_filename": "3366", "raw_id": 60403247, "export_id": 60403220, "rows": 10000, "offset_ns": 400.79999999999995, "offset_residual_ns": 4.547473508864641e-13, "normalization_residual": 3.7222336513043075e-06, "physical_zero": "not recovered from numerical offset alone", "signed_current_or_local_ez_calibration": false}]

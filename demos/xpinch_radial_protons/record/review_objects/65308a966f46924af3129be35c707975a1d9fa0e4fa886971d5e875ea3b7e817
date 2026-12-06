@@ -1,0 +1,9 @@
+{"role": "assistant"}
+CONTENT:
+保持已审阅的范围：三个固定案例、10 eV初态和既定损失定义。现在执行供能配对，并用独立Boris推进、步长减半及同磁场零 \(E_z\) 控制核查结果。
+
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_7398a63ac5594fd482421d25c952892d", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom pathlib import Path\ns=Path('return_controls.py').read_text();s=s[:s.index('\\ndef main():')]\ns=s.replace(\"n=len(params);a=\", \"n=len(params);voltage=np.array([p.get('voltage_mv',3.) for p in params]);a=\")\ns=s.replace(\"ez=np.full(len(idx),3e9/L)\",\"ez=voltage[idx]*1e9/L\")\ns=s.replace(\"ez[gg]=3e9*np.exp\", \"ez[gg]=voltage[idx[gg]]*1e9*np.exp\")\ns=s.replace(\"if mode=='zero':by[:]=0;ez[:]=0\", \"if mode=='zero_e':ez[:]=0\\n  if mode=='zero':by[:]=0;ez[:]=0\")\ns='''\"\"\"Fixed voltage comparison: adaptation of independent return_controls Boris.\nOnly changes: per-row voltage (3.0 or 3.3MV) and zero_e retains same nonzero B.\nInitial kinetic energy remains 10eV. No initial-state scan.\n\"\"\"\\n'''+s[s.index('import json'):]\nPath('voltage_boris.py').write_text(s)\nPY", "timeout_seconds": 20}

@@ -1,0 +1,309 @@
+Exit code: 0
+{"id": "exp_eb13a686e6136938ba7fd760", "status": "running", "execution": {"wall_seconds": null, "returncode": null, "timed_out": null}, "error": null, "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace", "execution_heartbeat": {"health": {"available": true, "process_alive": true, "process_count": 2, "cpu_seconds": 880.0799999999999, "resident_memory_bytes": 689647616}, "elapsed_wall_seconds": 300.2314420879702, "stdout_bytes": 1926, "stderr_bytes": 3274, "workspace_bytes": 209490359, "observed_at": 1796453406.616283}}
+API {'note': '(statement, **kw)', 'analyze': '(source, args=(), **kw)', 'wait': '(reason, **kw)', 'explore': "(operation='tree', payload=None, **kw)"}
+boundary_registration.json {
+  "schema_version": 1,
+  "revision": 26,
+  "constraints": {
+    "operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。",
+    "requirements": {}
+  },
+  "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。",
+  "root": "root",
+  "active": "xpinch_4ps_control",
+  "recommended": "xpinch_boundary_gate",
+  "plan": "note_2784c487ef777d727374c50c",
+  "phase": "investigate",
+  "decision_reason": "Resolving power is unknown. Estimate it for the most valuable feasible candidate.",
+  "stop_recommended": false,
+  "handoff_requirements": {
+    "required": true,
+    "directions": [
+      "xpinch_boundary_gate"
+    ],
+    "untested_review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "review_refs": [
+      "review_d04c77dd7df797146564429d"
+    ],
+    "pending_review_refs": []
+  },
+  "handoff_review_mode": "independent_director",
+  "handoff_request": null,
+  "handoff_review_history": [],
+  "review_feedback": [
+    {
+      "review": "review_d04c77dd7df797146564429d",
+      "claim_id": "root",
+      "directions": [
+        "axial_cold_start"
+      ],
+      "experiments": [
+        "exp_35f0f72c478f6347343b4c04",
+        "exp_d01b413d3cf6bc0069e4f12d"
+      ],
+      "decision": "needs_revision",
+      "disposition": "unresolved",
+      "evidence_gaps": [
+        "缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。",
+        "提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。",
+        "没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。",
+        "AXIAL_FINDINGS.md、所引既往审查及冻结阈值缺少可读取的完整引用；现有结果可验证具体数值和局部收敛，不能验证阈值的原始定义与承诺时点。沿程势能残差也没有独立冻结的验收界限。"
+      ],
+      "next_test": "先补交上述实验约束、AXIAL_FINDINGS.md及阈值承诺的紧凑不可变引用，并优先检查已有记录，无需仅因审查顺序重跑当前轨道计算。若要支持 root，应在实验允许的极性、场来源和有限几何下，以经过实际演化、守恒及边界验证的自洽模型，记录粒子径向/轴向电功和系统能量预算，比较轴向加速磁偏转与竞争径向机制，并检验事先固定且未用于调参的可证伪预测。若已有覆盖原命题适用条件的充分物理反例，可独立提交证伪审查，无需等待后续修正假说完成。",
+      "next_test_metrics": {
+        "axial_work_mev": "逐粒子轴向电功 q∫Ez vz dt；单位 MeV。",
+        "radial_work_mev": "逐粒子径向电功 q∫Er vr dt；单位 MeV。",
+        "end_energy_mev": "首次逃逸或撞击边界时的质子动能；单位 MeV。",
+        "exit_angle_deg": "首次逃逸动量相对正轴向的夹角；单位 degree。",
+        "energy_closure_error_j": "包含场、粒子、外部供能及边界通量的系统能量闭合残差；单位 J。",
+        "source_radius_um": "与实验采用相同定义的质子发射源径向尺度；单位 μm。",
+        "emission_duration_ns": "与实验采用相同定义的质子发射持续时间；单位 ns。",
+        "axial_voltage_mv": "沿实际加速路径的轴向电势差或对应电场线积分，并说明静电/感应成分；单位 MV。"
+      },
+      "packet_sha256": "8aa76ad455925b67367e3bf35db563ca7b6c4c9881e45753dcb60ae246d26fb5"
+    }
+  ],
+  "selections": [
+    {
+      "at": 1796447359.7037113,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": true,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": null,
+          "value_per_second": null
+        }
+      ],
+      "direction": "xpinch_3d_pilot",
+      "director_ref": null,
+      "mcts_selection": {
+        "candidates": [
+          {
+            "direction": "xpinch_em",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_em"
+            ],
+            "mcts_uct": [
+              1000001.0,
+              1000000.39625
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_3d_pilot",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot"
+            ],
+            "mcts_uct": [
+              1000001.0,
+              1000000.285
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          }
+        ],
+        "decomposition_revision": 1
+      },
+      "plan": "note_2b16b9f62835e3e59abbf73c",
+      "previous": null,
+      "reason": "执行已登记32×32×80、100步三维原型，直接检验现有CPU能力的维数支持、诊断与吞吐。旧笔记未精确绑定测试，由本次选择生成冻结计划。"
+    },
+    {
+      "at": 1796447861.3940732,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_dt_control",
+          "eligible": true,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.54,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        }
+      ],
+      "direction": "xpinch_dt_control",
+      "director_ref": null,
+      "mcts_selection": {
+        "candidates": [
+          {
+            "direction": "xpinch_em",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_em"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1000000.39625
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_dt_control",
+            "eligible": true,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot",
+              "direction:xpinch_dt_control"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1.2102959906117234,
+              1000000.27
+            ],
+            "mcts_visits": 0,
+            "reason": null
+          },
+          {
+            "direction": "xpinch_3d_pilot",
+            "eligible": false,
+            "mcts_mean_value": 0.0,
+            "mcts_path": [
+              "root",
+              "problem:selfconsistent",
+              "direction:xpinch_3d_pilot"
+            ],
+            "mcts_uct": [
+              1.2102959906117234,
+              1.2102959906117234
+            ],
+            "mcts_visits": 3,
+            "reason": "terminal receipt available; reflect before designing a new test"
+          }
+        ],
+        "decomposition_revision": 1
+      },
+      "plan": "note_45023e1add00ea9f485e7880",
+      "previous": "xpinch_3d_pilot",
+      "reason": "落实9B ef6aed9177ff4f138fa324ce365b1604 revise；已读真实原型：仅0.2ps、Debye/dx=0.00238、skin/dx=0.170，先完成已登记的同物理窗dt配对与边界账本，不能据此判机制。"
+    },
+    {
+      "at": 1796448455.882388,
+      "comparison": [
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_em",
+          "eligible": true,
+          "estimated_seconds": 12000.0,
+          "marginal_value": null,
+          "potential_value": 0.7925,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "finite_gap_orbits",
+          "eligible": true,
+          "estimated_seconds": 1500.0,
+          "marginal_value": null,
+          "potential_value": 0.77,
+          "reason": null,
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_3d_pilot",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.57,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        },
+        {
+          "detectability_status": "unknown",
+          "direction": "xpinch_dt_control",
+          "eligible": false,
+          "estimated_seconds": 300.0,
+          "marginal_value": null,
+          "potential_value": 0.54,
+          "reason": "terminal receipt available; reflect before designing a new test",
+          "value_per_second": null
+        }
+      ],
+      "direction": "finite_gap_orbits",
+      "di
+window_budget.json {
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 84.90278622496407,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6367.708966872306,
+  "pair_baseline_seconds": 12735.417933744611,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 12735.417933744611,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "条件性线性成本外推；没有实验复现或方法通过的含义。",
+  "full_cycle_seconds": 20635.41793374461
+}
+
+
+Full console and rotated archives: tool_logs/b76603c7ec0a45c190e1cbd47efd0986/

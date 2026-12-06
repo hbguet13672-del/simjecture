@@ -1,0 +1,40 @@
+energy_necessity.json ['shot', 'paper_page', 'paper_text_lines', 'threshold_mev', 'threshold_reference', 'threshold_uncertainty', 'energy_accounting', 'tail_assumptions', 'rows', 'total_rows', 'survivors', 'min_shortfall_mev', 'max_shortfall_mev', 'max_extended_energy_mev', 'minimum_deficit_after_original_tail_mev', 'max_ledger_error_mev', 'sources', 'status', 'limitations']
+{"shot": 3366, "paper_page": "145101-3", "paper_text_lines": "242-251", "threshold_mev": 3.15, "threshold_reference": "Lower bound on incident/source endpoint energy inferred by paper from passage through 10um Al and 109um HD-V2 to CR-39; not residual kinetic energy at CR-39.", "threshold_uncertainty": "Not quantified in inspected paper text; caption >3.2MeV not treated as uncertainty.", "energy_accounting": "K_CR39=Kexit+Wext-L_Al-L_HDV2-Lother. Use paper-inferred 3.15MeV pre-stack bound: Kexit+Wext-Lother>=3.15; do not subtract Al/HDV2 again.", "tail_assumptions": ["Same prescribed static Gaussian Ez continued beyond 5mm radial proxy with no new fields; electrostatic net work depends only on endpoint z.", "Maximum obtained formally at z->+infinity; any actual conductor loss, finite domain, finite time, passive loss or lower endpoint can only lower this bound.", "This continuation is a conditional upper bound, not experimentally demonstrated external work.", "Uniform-field indefinite continuation has no finite bound and is not counted as experimental supply."], "rows": [{"case_id": 1, "kind": "column", "return_radius_mm": 5.0, "closure_length_mm": 5.0, "geometry": "plane", "event": "radial_boundary", "end_ns": 0.23154484748472987, "end_x_mm": 4.999999999999999, "end_z_mm": 0.4199854505482812, "angle_deg": 99.453590092688, "energy_mev": 2.9988620047401353, "wz_mev": 2.9988520047397254, "wr_mev": 0.0, "work_error": 1.6490512659098992e-12, "nfev": 7871, "success": true, "survives": true, "voltage_mv": 3.0, "profile": "gaussian", "sigma_um": 10.0, "z0_mm": 0.001, "minimum_additional_net_work_mev": 0.1511379952598646, "remaining_original_ez_upper_mev": 0.0, "maximum_energy_original_ez_mev": 2.9988620047401353, "energy_ledger_error_mev": 4.098943406916078e-13, "eligible_firs
+FILES energy_current_status.json
+initial_energy_v2_receipt.json
+energy_admission_status.json
+energy_local_exit.json
+energy_tree_current.json
+retained_return_diagnostics_closed_energy.json
+initial_energy_plan.json
+reduced_energy_budget.py
+energy_decompose_request.json
+energy_proposed.json
+energy_necessity.json
+energy_necessity.png
+energy_live_status.json
+audit_initial_energy_v2.py
+check_energy_tail.py
+analyze_energy_necessity.py
+retained_orbit_timing_closed_energy.json
+audit_initial_energy.py
+energy_direction_request.json
+initial_energy_receipt.json
+energy_budget_after_exits.json
+energy_decomposition.json
+VFILES voltage_status.json
+voltage_inputs
+voltage_boris.py
+fixed_voltage_controls.py
+fixed_voltage_findings.json
+fixed_voltage_fields.png
+voltage_reflection.json
+post_voltage_decompose_request.json
+voltage_proposed.json
+post_voltage_decomposition.json
+analyze_fixed_voltage.py
+fixed_voltage_diagnostics.png
+voltage_selected.json
+fixed_voltage_pair.py
+voltage_direction.json
+voltage_next_note.json

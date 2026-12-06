@@ -1,0 +1,162 @@
+Exit code: 0
+matched_electron_transport closed
+field_source_bounds closed
+finite_electrode_source_budget closed
+trace data
+FIELD_SOURCE_RESULTS.md
+control_4ps_receipt.json
+initial_energy_v2_receipt.json
+transport_latest_receipts.json
+axial_launch_receipt.json
+axial_current_receipt.json
+axial_current_receipt_v2.json
+current_axial_receipt.json
+spatial_receipt_snapshot.json
+audit_batch_receipt.json
+initial_definition_crosscheck_receipt.json
+electrode_control_receipt.json
+initial_energy_receipt.json
+visualization index
+# 仿真结果图册
+
+图片来自已登记的实验输出。通用数组预览使用图中注明的坐标与单位；物理解释及结论以科学报告为准。
+
+共 81 张图；4 项等待处理。
+
+## 传统向阴极轴向电场能否从低能质子生成径向MeV逃逸所需初态？ / 给定3MV轴向电势能否在有限间隙中生成径向MeV首逃逸，是否需要反向相对极性？
+
+### exp_35f0f72c478f6347343b4c04
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: axial_traces.npz; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/42e5f2ba211637d5.png)
+
+Array preview: axial_traces.npz; index coordinates and native values unless labeled otherwise.
+
+![Array preview: axial_result.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/d58a67fb1cfe1686.png)
+
+Array preview: axial_result.json; index coordinates and native values unless labeled otherwise.
+
+![Array preview: axial_table.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_35f0f72c478f6347343b4c04/1d2ac9804f613f3b.png)
+
+Array preview: axial_table.json; index coordinates and native values unless labeled otherwise.
+
+### exp_59d1cdc5dba2d6f12f0fc139
+
+运行：succeeded；阶段：exploration。
+
+![Recorded figure: axial_summary.png](experiments/exp_59d1cdc5dba2d6f12f0fc139/workspace/axial_summary.png)
+
+Recorded figure: axial_summary.png
+
+![Array preview: axial_summary.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_59d1cdc5dba2d6f12f0fc139/4e2f321b6f471ebb.png)
+
+Array preview: axial_summary.json; index coordinates and native values unless labeled otherwise.
+
+### exp_d01b413d3cf6bc0069e4f12d
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: axial_boris_result.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_d01b413d3cf6bc0069e4f12d/4aa375ffe664e7c8.png)
+
+Array preview: axial_boris_result.json; index coordinates and native values unless labeled otherwise.
+
+## 径向电场来源能否由实验约束和自洽对照辨识？ / 同一参考几何、库存和供能域下，场源必要条件能否改变下一项自洽干预变量？
+
+### exp_4b0723f0f2840a88f6f94514
+
+运行：succeeded；阶段：exploration。
+
+### exp_bd19610b4d3ca14083c9c3e9
+
+运行：succeeded；阶段：exploration。
+
+### exp_f04b591f112ec50b67de697d
+
+运行：succeeded；阶段：exploration。
+
+![Array preview: field_source_bounds.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_f04b591f112ec50b67de697d/d825936317ddd2de.png)
+
+Array preview: field_source_bounds.json; index coordinates and native values unless labeled otherwise.
+
+## 给定预加速能量的磁偏转条件存在性与误差范围是什么？ / 论文电流和间隙下，轴向MeV质子能否在电极碰撞前形成近径向逃逸？
+
+### exp_0bb914ef0999de2ae185ab44
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: boris_result.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_0bb914ef0999de2ae185ab44/24d291623f493d65.png)
+
+Array preview: boris_result.json; index coordinates and native values unless labeled otherwise.
+
+### exp_ac3c69ff133505366a092b61
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: orbit_audit.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_ac3c69ff133505366a092b61/edb6774ee730751d.png)
+
+Array preview: orbit_audit.json; index coordinates and native values unless labeled otherwise.
+
+### exp_ffb1942f18a80230a14c836f
+
+运行：succeeded；阶段：evidence。
+
+![Array preview: orbit_traces.npz; index coordinates and native values unless labeled otherwise.](visualizations/exp_ffb1942f18a80230a14c836f/462707e54f052de3.png)
+
+Array preview: orbit_traces.npz; index coordinates and native values unless labeled otherwise.
+
+![Array preview: orbit_result.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_ffb1942f18a80230a14c836f/39fae94dd3a33225.png)
+
+Array preview: orbit_result.json; index coordinates and native values unless labeled otherwise.
+
+## 径向电场来源能否由实验约束和自洽对照辨识？ / 相同初始电荷及逐粒子供能下，电子输运方向是否产生可分辨的净电荷及质子电功响应？
+
+### exp_089311f8237a6f601f390a9a
+
+运行：succeeded；阶段：exploration。
+
+![raw/fields/fields/openpmd_000000.h5 / raw/fields/fields/openpmd_006000.h5; axis 1 slice index 16; y=1.5625e-05 m. Matched units share a color scale.](visualizations/exp_089311f8237a6f601f390a9a/55af3145fd315bd6.png)
+
+raw/fields/fields/openpmd_000000.h5 / raw/fields/fields/openpmd_006000.h5; axis 1 slice index 16; y=1.5625e-05 m. Matched units share a color scale.
+
+![Array preview: final_native_fields.npz; index coordinates and native values unless labeled otherwise.](visualizations/exp_089311f8237a6f601f390a9a/6c4fdaec9cea18a0.png)
+
+Array preview: final_native_fields.npz; index coordinates and native values unless labeled otherwise.
+
+![Array preview: boundary_history.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_089311f8237a6f601f390a9a/5205587a7a2984d3.png)
+
+Array preview: boundary_history.json; index coordinates and native values unless labeled otherwise.
+
+![Array preview: particle_work.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_089311f8237a6f601f390a9a/8f9d0c15c072f021.png)
+
+Array preview: particle_work.json; index coordinates and native values unless labeled otherwise.
+
+### exp_3aea2456b564c149df5c7ccb
+
+运行：failed；阶段：exploration。
+
+![raw/fields/fields/openpmd_000000.h5 / raw/fields/fields/openpmd_006000.h5; axis 1 slice index 16; y=1.5625e-05 m. Matched units share a color scale.](visualizations/exp_3aea2456b564c149df5c7ccb/bda2cc8f209a29b0.png)
+
+raw/fields/fields/openpmd_000000.h5 / raw/fields/fields/openpmd_006000.h5; axis 1 slice index 16; y=1.5625e-05 m. Matched units share a color scale.
+
+![Array preview: final_native_fields.npz; index coordinates and native values unless labeled otherwise.](visualizations/exp_3aea2456b564c149df5c7ccb/0de0e7baa807d51c.png)
+
+Array preview: final_native_fields.npz; index coordinates and native values unless labeled otherwise.
+
+![Array preview: boundary_history.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_3aea2456b564c149df5c7ccb/1c6b2191f054f184.png)
+
+Array preview: boundary_history.json; index coordinates and native values unless labeled otherwise.
+
+![Array preview: particle_work.json; index coordinates and native values unless labeled otherwise.](visualizations/exp_3aea2456b564c149df5c7ccb/6009a63a9ae868d7.png)
+
+Array preview: particle_work.json; index coordinates and native values unless labeled otherwise.
+
+### exp_3ef75f42c31fe3f4f04eb306
+
+运行：succeeded；阶段：exploration。
+
+![raw/fields/fields/openpmd_000000.h5 / raw/fields/fields/openpmd_006000.h5; axis 1 slice index 16; y=1.5625e-05 m. Matched units share a color scale.](visualizations/exp_3ef75f42c31fe3f4f04eb306/aec55300029a5643.png)
+
+raw/fields/fields/openpmd
+
+Full console and rotated archives: tool_logs/29eb1c4e5339437dbdc42408d92d4b83/

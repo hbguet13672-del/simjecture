@@ -1,0 +1,14 @@
+13:call lab.review with its experiment ID and your argument, then end the turn.
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+239:  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+242:  tests, write RESULTS.md and call r=lab.assess_report(report='RESULTS.md',
+247:  lab.assess_report(report='RESULTS.md', target='NODE_ID', reason='Assess this scoped finding').
+248:  A goal node is not a registered claim ID; do not pass it to lab.review or create a
+249:  retrospective commitment merely to assess existing results. A scoped report assessment
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+353:further work. Submit it to independent report assessment. Preserve unresolved and failed
+377:numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+379:update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+473:Finish numerical work before compute_deadline; the remaining wall time is reserved for a current RESULTS.md and independent report assessment. This does not change the hypothesis or scientific acceptance rules.

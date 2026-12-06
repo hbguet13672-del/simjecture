@@ -1,0 +1,77 @@
+Exit code: 0
+status_keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+remaining_seconds 14101.696137428284
+global_goal_review {"enabled": true, "interval_seconds": 3600, "interventions_enabled": true, "require_full_read": false, "role": "global_goal_reviewer", "scope": "entire_campaign", "authority_rank": "highest_experiment_design", "reading": null, "policy_revision": 1, "next_review_at": 1796465037.5416996, "last_slot": 4, "skipped_slots": 0, "pending": null, "last_error": null, "last_review_at": 1796461715.6084874, "latest": {"scientific_correctness": {"status": "unresolved_material_issue", "findings": ["The transport comparison remains unresolved: radial-minus-axial hydrogen gain is -0.002699275706 J, while the sum of absolute complete residuals is 1.498115088 J. This fails its frozen 0.000539855141 J attribution threshold. Equal external energy and approximately 4.45%/4.34% sampled-work errors do not resolve this discrepancy or establish either mechanism's absence [root:exp_a4feb1b42ba4813520a733b3; root:exp_3aea2456b564c149df5c7ccb; root:exp_089311f8237a6f601f390a9a].", "The initial-energy audits identify no missing species energy, SI conversion, or weighting factor. Adding the recorded 0.06481077255 J impulse reconciles initial particle energy within 2.78e-17 J. Native final field quadrature agrees with the reduced diagnostic within approximately 3.8e-9 J. Neither agreement repairs the complete energy residual [root:exp_39f094ed60ba585efc0646ce; root:exp_8ba5065bcd75e21c1de97901; root:exp_a4feb1b42ba4813520a733b3].", "The original initial-energy audit incorrectly states that the first reduced row follows one step. Its own output gives time zero; the subsequent audit establishes step=0/time=0 before the impulse, with step=1 at 2 fs. The correction leaves all complete residuals unchanged. Preserve the original receipt with this interpretation superseded [root:exp_d33feb8440ac42eb81845feb; root:exp_39f094ed60ba585efc0646ce; root:exp_8ba5065bcd75e21c1de97901].", "The explicit PIC calculations retain unresolved accelerating-field scales: Debye length/grid spacing is 0.00238 on the coarse mesh and 0.00476 after refinement; electron skin depth/grid spacing is 0.170 and 0.340. Existing timestep and population-mean comparisons do not establish the energetic tail or component work. This is an unresolved accuracy issue, not proof of universal solver failure [root:exp_6bf2b2365bfe84693a621600; root:exp_a40b97ab6a53c08708096aa8; root:exp_eb13a686e6136938ba7fd760].", "Periodic axial boundaries remove electrode losses; transverse absorption releases approximately 11.98 J from an initial 21.27 J over the 12 ps baseline. Neither this magnetic-field relaxation nor the all-absorbing alternative has an established mapping to the experimental disruption, conical electrodes, return path, and driven supply. The conditional Gaussian column also represents only approximately 3e-4 of the original fiber line mass [root:exp_3ef75f42c31fe3f4f04eb306; root:exp_fa2a97257012090ddaf3cad5; root:file:EXPERIMENT_INPUT_MAP.md; root:file:klir2026.txt].", "The transport intervention controls supplied energy but also changes momentum and axial current: the recorded current changes from approximately 259.66 kA to 253.65 kA for radial transport and 296.53 kA for axial transport. Electron escape, directed current, and charge separation remain coupled. A difference between these variants would not alone isolate Coulomb explosion from beam-mediated acceleration [root:exp_3aea2456b564c149df5c7ccb; root:exp_089311f8237a6f601f390a9a].", "The recorded sphere-current moment is not the surface flux needed for charge continuity. The Maxwell diagnostic combines sparsely sampled electric-field differences with instantaneous interpolated source terms; synchronized surface-current and Maxwell balances cannot be recovered from the retained records. Final cumulative sampled work also lacks the trajectories and work histories needed to connect acceleration to subsequent bending and detector acceptance [root:exp_a4feb1b42ba4813520a733b3; root:file:transport_hooks.py].", "The older apparent mesh-dependent change of work dominance compares strongly different sampled populations, with initial weighted mean radii approximately 495.6 and 79.2 micrometers. It cannot be attributed to spatial refinement. The replacement stratified sample improves coverage, but its summed-work agreement does not independently validate every component or the rare detected population [root:exp_0c73c24d856879ea8ff5d853; root:exp_8c4a81eb3395e3f551f23a2a; root:exp_f96f105d9f0eed20b0f5f3ad].", "No Lorentz-force sign or unit error was identified in the inspected conditional cold-start witness: case 1 gains 2.998852 MeV through axial electric work with Er=0 and exits at approximately 99.453590 degrees. Boris results support that witness. The imposed 3 MV, reverse relative polarity, static field, and planar loss geometry remain unverified experimental conditions. These witnesses refute unrestricted inference from final direction to work direction, not the experimentally scoped axial hypothesis [root:exp_35f0f72c478f
+methods [{"id": "method_843dcabb6bfd9c3e75c0a6a0", "created_at": 1796461560.6343565, "status": "resolved", "scope": "instrument", "binding": {"source": "electrode_bem.py", "inputs": {"electrode_bem.py": "aa54875826b4c9e4b1662dd4051ca2c9f4721ad347388869315c7c80f0a78c09", "EXPERIMENT_INPUT_MAP.md": "d623b94588ee4a24b75f59c05b8f10dadcff7062f03a0c00b6dd169cc964fe79", "electrode_direction.json": "6aeac1aea74f1dc605adf952a957bcff45409886f19d7bdf01a144aeaaff0e1f"}, "capability": null, "runtime_sha256": null}, "verdict": {"decision": "continue", "rationale": "The inspected frozen source and executed controls support limited instrument readiness for the declared static vacuum electrostatic diagnostic. Approval covers mean source-surface potential, conditional charge requirements, and sensitivity within the implemented geometries. It permits diagnostic evidence collection only; it does not approve hypothesis evidence, experimental reproduction, or dynamic acceleration capability.", "findings": ["Solver development is permitted subject to reference preservation and source-bound review; registration is null. The submitted source and two input hashes match the recorded main execution, and the validation uses the same solver source. Instrument-family identity is satisfied. These establish provenance and identity, not correctness.", "The implementation represents a prescribed spherical source of radius 105 um between two grounded, zero-thickness annular sheets, with reference gap 2.5 mm, aperture radius 0.5 mm, outer radius 5 mm, and cone half-angle 30 degrees. Grounding, spherical symmetry, and the 3.3 MV normalization are declared conditional assumptions, not measured experimental inputs.", "Actual static solves and controls support the requested observable: the image-potential relative error is 0.00035534, and the maximum 128-to-256-panel relative charge difference for the reference and most sensitive cases is 0.0000477342. Both meet the declared 1% comparison criteria. Recorded refinement also reduces noncollocation boundary residuals.", "The reference potential ratio is 0.95670739, corresponding to a 4.32926% reduction and a conditional required charge of 40.29793 nC. The largest sampled reduction is 10.95406% for source_low, with required charge 43.29600 nC. The 10% rule can guide planning within this conditional domain; it is not an experimental mechanism result or a certified error bound.", "Self-panel quadrature produced recorded convergence and roundoff warnings. Mesh, analytic, and boundary checks support the limited diagnostic use despite those warnings, but do not certify the entire solution. Zero-source and reversal checks test linearity; the 6.09e-18 harmonic-mean agreement tests representation consistency, not independent physical accuracy. No evolution benchmark is required for this explicitly static scope. Dynamic conservation, plasma screening, drive voltage, return current, electrode thickness, and particle acceleration remain outside approval.", "Recent activity includes repeated method-registration attempts and reuse of existing outputs; the inspected excerpt does not show a repeated polling loop. There is concrete numerical qualification progress, but no added physical-time coverage from these static calculations. receipt_progress is empty, approximately 14267 seconds remain, and no inspected throughput measurement supports a production-window forecast. Broader plasma time-window and spatial-resolution gaps remain separate from this approval. The registered PNG contents were not inspected."], "next_action": "Use the existing static results in one compact source-budget assessment that distinguishes the reference correction from source-position sensitivity and identifies the experimental boundary or source constraint most useful for a subsequent discriminating comparison.", "prerequisites": [], "evidence_requests": []}}, {"id": "method_a04321536eb0a252b7f75860", "created_at": 1796455397.1434042, "status": "resolved", "scope": "instrument", "binding": {"source": "xpinch_repaired.py", "inputs": {"xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5", "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"}, "capability": "warpx-cpu-26.07", "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"}, "verdict": {"decision": "continue", "rationale": "Existing source-bound evolution and audit evidence supports limited instrument readiness for reporting diagnostics from the inspected 4 ps conditional CH2 model. Approval covers realized time, sampled work accounting, initial sample coverage, boundary fluxes and the reported energy residual. It does not qualify energy closure, converged component-wise work, MeV mechanism attribution, experimental reproduction or hypothesis evidence.", "findings": ["The instrument-family requirement is satisfied. Solver development is authorized with reference preservation and source-bound qual
+client_methods
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+
+selected_files
+ELECTRODE_FINDINGS.md 5507
+NEXT_DISCRIMINATOR.md missing
+RESULTS.md missing
+xpinch_transport.py 6581
+transport_source.py 2852
+
+Full console and rotated archives: tool_logs/d42a809229084276b0120bf7a1417afd/

@@ -49,6 +49,58 @@ def test_judge_rejects_any_tool_event(tmp_path):
         parse_judge_stream(p)
 
 
+@pytest.mark.parametrize("fenced", [False, True])
+def test_judge_preserves_complete_verdict_after_status_paragraph(tmp_path, fenced):
+    verdict = {"decision": "targeted_check", "nested": {"text": "braces } { in a string"}}
+    payload = json.dumps(verdict)
+    if fenced:
+        payload = "```json\n" + payload + "\n```"
+    path = tmp_path / "response.json"
+    path.write_text(json.dumps({"type": "result", "subtype": "success",
+                                "result": "I inspected the evidence.\n" + payload}) + "\n")
+    assert parse_judge_stream(path, "builtin", allow_readonly_tools=True) == verdict
+
+
+@pytest.mark.parametrize("payload", [
+    'Summary.\n{"decision":"continue"}\n{"decision":"rebuild"}',
+    'Summary.\n{"decision":"continue"}\nAdditional instructions.',
+    'Summary.\n{"decision":',
+    '[]\n{"decision":"continue"}',
+])
+def test_judge_rejects_ambiguous_or_incomplete_prefixed_verdict(tmp_path, payload):
+    path = tmp_path / "response.json"
+    path.write_text(json.dumps({"type": "result", "subtype": "success", "result": payload}))
+    with pytest.raises(ValueError):
+        parse_judge_stream(path, "builtin", allow_readonly_tools=True)
+
+
+def test_judge_preserves_verdict_after_explicit_progress_object(tmp_path):
+    verdict = {"decision": "targeted_check", "findings": ["A } brace is evidence text."]}
+    payload = json.dumps({"review_status": "I inspected the frozen evidence."})
+    path = tmp_path / "response.json"
+    path.write_text(json.dumps({"type": "result", "subtype": "success",
+                                "result": payload + "\n" + json.dumps(verdict)}))
+    assert parse_judge_stream(path, "builtin", allow_readonly_tools=True) == verdict
+
+
+@pytest.mark.parametrize("prefix, suffix", [
+    ({"review_status": "status", "decision": "continue"}, '{"decision":"rebuild"}'),
+    ({"review_status": {"decision": "continue"}}, '{"decision":"rebuild"}'),
+    ({"review_status": ""}, '{"decision":"rebuild"}'),
+    ({"review_status": "x" * 4096}, '{"decision":"rebuild"}'),
+    ({"review_status": "status"}, '{"review_status":"again"}\n{"decision":"rebuild"}'),
+    ({"review_status": "status"}, '{"decision":"rebuild"}\nExtra instructions'),
+    ({"review_status": "status"}, '[{"decision":"rebuild"}]'),
+    ({"review_status": "status"}, '{"decision":'),
+])
+def test_judge_never_discards_a_verdict_or_malformed_status(tmp_path, prefix, suffix):
+    path = tmp_path / "response.json"
+    path.write_text(json.dumps({"type": "result", "subtype": "success",
+                                "result": json.dumps(prefix) + "\n" + suffix}))
+    with pytest.raises(ValueError):
+        parse_judge_stream(path, "builtin", allow_readonly_tools=True)
+
+
 def test_inconclusive_and_clean_exit_continue_until_host_deadline(tmp_path, monkeypatch):
     root = tmp_path / "campaign"
     root.mkdir()

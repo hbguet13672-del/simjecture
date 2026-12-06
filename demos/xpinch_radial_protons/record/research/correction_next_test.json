@@ -1,0 +1,22 @@
+{
+  "id": "note_42009b49b549436486167523",
+  "created_at": 1796483877.566673,
+  "authority": "worker_note",
+  "statement": "按global_5f6047e44c57ca94f10e13b5执行一次保留输出纠错审计，继承9B revise 3e3518e3e7db4f8c85fdfbdc61cc7852；只读公式、六条零Ez首事件、资料判别声明及已有物理门控。更正记录独立保存；不运行轨道、PIC、尾场积分或工作簿提取。准备60秒、执行30秒、解释修订180秒、独立评估400秒；仅使用现有综合分配，不重置2800秒周期，保留900秒报告余量。四项目标继续insufficient，独立评估前不解除holds。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_68a393d4294903ed87111701",
+    "exp_66c29cf430cff670f88fbd70",
+    "exp_d7c71b5f41d373c7d6c308eb"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {
+    "exp_68a393d4294903ed87111701": "8b3e5bf29a85d4ed06ec9f8911ecd0741b06c543ad2bc781471581970feb27d1",
+    "exp_66c29cf430cff670f88fbd70": "1bb3b4a96787a8019d5370dff1a7b203effc28ac83af8e3a4bf8ae63083ae83b",
+    "exp_d7c71b5f41d373c7d6c308eb": "bc3d42afc76cae4553008a587660c6ee34851ae7ca7df41db43c146dab24e9c4"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "exp_f402cacde1e9e0b97439e4c2",
+  "binding": {
+    "source": "xpinch_diagnostic.py",
+    "args": [
+      "--dt-fs",
+      "2",
+      "--steps",
+      "2000"
+    ],
+    "inputs": {
+      "xpinch_diagnostic.py": "b6b9d91668d43ba47f5ed5a6f955d3bebde9316a90ccef1ebef4f3c5103db629",
+      "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": "diagnostic-repair-first-evolution-active-plan",
+  "source": "xpinch_diagnostic.py",
+  "finished_at": null,
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "created_at": 1796450809.5828176,
+  "status": "running",
+  "parent_experiment": null,
+  "started_at": 1796450809.8806853,
+  "timeout": 24127.6574113369,
+  "requested_timeout": 600,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 116.39,
+      "resident_memory_bytes": 245960704
+    },
+    "elapsed_wall_seconds": 30.041993071965408,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 26784702,
+    "observed_at": 1796450840.000109
+  },
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": null,
+  "plan": "note_bab7452d557c05274046701e",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {},
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "diagnostic_repair_summary.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "used_inputs",
+    "requested_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f402cacde1e9e0b97439e4c2/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_f402cacde1e9e0b97439e4c2.json"
+}
+compute {'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 24069.917864084244}

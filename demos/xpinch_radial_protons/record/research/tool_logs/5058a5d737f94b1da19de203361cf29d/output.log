@@ -1,0 +1,32 @@
+{
+  "status": "running",
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 1500.56,
+      "resident_memory_bytes": 742555648
+    },
+    "elapsed_wall_seconds": 510.42301351297647,
+    "stdout_bytes": 1926,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 210023920,
+    "observed_at": 1796453616.808285
+  },
+  "outputs": [
+    "diagnostic_result.json",
+    "diagnostic_repair_summary.json",
+    "particle_work.json",
+    "boundary_history.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "error": null
+}

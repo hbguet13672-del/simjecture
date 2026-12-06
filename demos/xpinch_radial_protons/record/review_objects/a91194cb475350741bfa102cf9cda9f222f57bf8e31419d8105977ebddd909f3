@@ -1,0 +1,28 @@
+{
+  "id": "note_94f23f6131eba01636769332",
+  "created_at": 1796482534.7298079,
+  "authority": "worker_note",
+  "statement": "Inspected fields from a recorded output.",
+  "kind": "observation",
+  "experiments": [
+    "exp_68a393d4294903ed87111701"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "measured_fields": {
+    "qualifying_33": [
+      "fixed_voltage_findings.json",
+      "qualifying_33"
+    ],
+    "controls_pass": [
+      "fixed_voltage_findings.json",
+      "controls_pass"
+    ]
+  },
+  "evidence_bindings": {
+    "exp_68a393d4294903ed87111701": "8b3e5bf29a85d4ed06ec9f8911ecd0741b06c543ad2bc781471581970feb27d1"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "exp_93ef26e0f7b2291b496c594a",
+  "status": "succeeded",
+  "operator_guidance_ids": [
+    "steer_a578c3bd4c374438a1dc37a7f96ade20"
+  ],
+  "created_at": 1796458235.4206054,
+  "timeout": 17061.752454519272,
+  "requested_timeout": 60,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796475297.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_98c21db4969d0382a7770dba",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "audit_transport_cases.py",
+    "args": [
+      "--case",
+      "baseline",
+      "--experiment",
+      "exp_3ef75f42c31fe3f4f04eb306"
+    ],
+    "inputs": {
+      "audit_transport_cases.py": "97724dd1fb771623697a01ae0cb6aefb55d805d563bfcc8d1e99b0bb41134814",
+      "transport_audit_inputs/baseline/transport_summary.json": "ef663803b4d2e6c86a7d608adcbbefa08aa57f02d884d9a834a47bea49cabe04",
+      "transport_audit_inputs/baseline/sample_coverage.json": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+      "transport_audit_inputs/baseline/boundary_history.json": "417ceace7a48cd4bf82939acd47d67dba226a851ac09d83c9df2eff35874f069",
+      "transport_audit_inputs/baseline/diagnostic_repair_summary.json": "2dbff98c8b69a088299a47930fdb3e85705019d06c2a6ae4ba0cc454f50a698a",
+      "transport_audit_inputs/baseline/final_native_fields.npz": "c4eef59305ca8f3237746491fa564bf365b37e7c1304b33b80d1e64d0c6d6abd",
+      "transport_audit_inputs/baseline/transport_history.json": "260d97ee39eed3792745f2df4c81d853c5c1982e40bd113f2c97502795ee4668",
+      "transport_audit_inputs/baseline/particle_work.json": "3d21d46485fb66063fd8e84658ecbfaa2a2cd505045f0108c0bccd51c49e4d6d",
+      "transport_audit_inputs/baseline/transport_source_record.json": "83471b5ca01621fcaa2b6e8f8f95359b227d1e7701d24c9505b768acc3853230",
+      "transport_audit_inputs/baseline/reduced/field_energy.txt": "bf6fe529493f1e8f21f0f094bafeb055ae8ec05a6d50c716979fbbe74c8f9e00",
+      "transport_audit_inputs/baseline/reduced/particle_energy.txt": "616ceed33e865f3407be7d53c8b1b0c6cc271aeced0806f08bfc1d96a24b6755",
+      "transport_audit_inputs/baseline/reduced/poynting.txt": "3afdade3da44b19d5522064043fe422d4621ebfda432b8b794d63f25cf12fa6b"
+    },
+    "capability": null,
+    "runtime_sha256": null
+  },
+  "outputs": [
+    "transport_baseline_audit.json",
+    "transport_baseline_ledger.png",
+    "transport_baseline_fields.png",
+    "transport_baseline_work_error.png"
+  ],
+  "commitment": null,
+  "key": null,
+  "measurements": {
+    "closure_j": [
+      "transport_baseline_audit.json",
+      "closure_j"
+    ],
+    "work_l1_fraction": [
+      "transport_baseline_audit.json",
+      "work_weighted_l1_relative"
+    ],
+    "native_minus_reduced_j": [
+      "transport_baseline_audit.json",
+      "native_trapezoid_minus_reduced_j"
+    ]
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": "diagnostic",
+  "plan": "note_ec4c38bccfee89d73a3d858e",
+  "research_direction": "matched_electron_transport",
+  "pid": 619766,
+  "worker_identity": {
+    "pid": 619766,
+    "starttime": "35870841",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_93ef26e0f7b2291b496c594a"
+    ],
+    "launched_at": "2026-12-05T08:10:35.782315+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796458235.7824423,
+  "execution": {
+    "isolation_backend": "process-cooperative",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "timed_out": false,
+    "cancelled": false,
+    "workspace_exceeded": false,
+    "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+    "peak_workspace_bytes": 16735954,
+    "retained_workspace_bytes": 8528168,
+    "partial_outputs": {},
+    "omitted_output_count": 0,
+    "output_collection_errors": [],
+    "stdout_truncated": false,
+    "stderr_truncated": false,
+    "heartbeat_count": 0,
+    "wall_seconds": 1.3102391340071335,
+    "workspace_bytes": 8528168,
+    "executor_sha256": "3ab54217d72a9d072d3d6d58f7328a4a795ba2759f037b92f530aca577202975",
+    "simulation_policy": {
+      "mode": "health_review",
+      "review_after_seconds": 7200,
+      "review_interval_seconds": 900
+    },
+    "driver_timeout_policy_sha256": "fdf218e0a32e969640c4deb26a309bfb81e08372b044b7edc07d2691ef8364cc",
+    "resource_limits": {
+      "max_file_bytes": 4294967296,
+      "max_workspace_bytes": 4294967296,
+      "max_memory_bytes": 4294967296
+    }
+  },
+  "artifacts": {
+    "audit_transport_cases.py": {
+      "sha256": "97724dd1fb771623697a01ae0cb6aefb55d805d563bfcc8d1e99b0bb41134814",
+      "bytes": 6295
+    },
+    "transport_audit_inputs/baseline/boundary_history.json": {
+      "sha256": "417ceace7a48cd4bf82939acd47d67dba226a851ac09d83c9df2eff35874f069",
+      "bytes": 35713
+    },
+    "transport_audit_inputs/baseline/diagnostic_repair_summary.json": {
+      "sha256": "2dbff98c8b69a088299a47930fdb3e85705019d06c2a6ae4ba0cc454f50a698a",
+      "bytes": 2002
+    },
+    "transport_audit_inputs/baseline/final_native_fields.npz": {
+      "sha256": "c4eef59305ca8f3237746491fa564bf365b37e7c1304b33b80d1e64d0c6d6abd",
+      "bytes": 3901491
+    },
+    "transport_audit_inputs/baseline/particle_work.json": {
+      "sha256": "3d21d46485fb66063fd8e84658ecbfaa2a2cd505045f0108c0bccd51c49e4d6d",
+      "bytes": 282280
+    },
+    "transport_audit_inputs/baseline/reduced/field_energy.txt": {
+      "sha256": "bf6fe529493f1e8f21f0f094bafeb055ae8ec05a6d50c716979fbbe74c8f9e00",
+      "bytes": 533044
+    },
+    "transport_audit_inputs/baseline/reduced/particle_energy.txt": {
+      "sha256": "616ceed33e865f3407be7d53c8b1b0c6cc271aeced0806f08bfc1d96a24b6755",
+      "bytes": 1163238
+    },
+    "transport_audit_inputs/baseline/reduced/poynting.txt": {
+      "sha256": "3afdade3da44b19d5522064043fe422d4621ebfda432b8b794d63f25cf12fa6b",
+      "bytes": 1679551
+    },
+    "transport_audit_inputs/baseline/sample_coverage.json": {
+      "sha256": "9da126512b1aebe8fe261ef2aceec334331e768b5363a757928f006a520f8f27",
+      "bytes": 5077
+    },
+    "transport_audit_inputs/baseline/transport_history.json": {
+      "sha256": "260d97ee39eed3792745f2df4c81d853c5c1982e40bd113f2c97502795ee4668",
+      "bytes": 595943
+    },
+    "transport_audit_inputs/baseline/transport_source_record.json": {
+      "sha256": "83471b5ca01621fcaa2b6e8f8f95359b227d1e7701d24c9505b768acc3853230",
+      "bytes": 911
+    },
+    "transport_audit_inputs/baseline/transport_summary.json": {
+      "sha256": "ef663803b4d2e6c86a7d608adcbbefa08aa57f02d884d9a834a47bea49cabe04",
+      "bytes": 2241
+    },
+    "transport_baseline_audit.json": {
+      "sha256": "83255eeb1508dd350172b0b2ffe5f01869973b1e75d5ba7d2a2e034a7372d5cd",
+      "bytes": 4213
+    },
+    "transport_baseline_fields.png": {
+      "sha256": "1848ca2133807e7b728a34ca426f6d67773934f9f74bd5730be01a18581c8ad4",
+      "bytes": 103020
+    },
+    "transport_baseline_ledger.png": {
+      "sha256": "f698aec1bfd25a773e4fe3b4b58a7fec39f389f0431d9aa24206ed409665a3a9",
+      "bytes": 152099
+    },
+    "transport_baseline_work_error.png": {
+      "sha256": "a5af0cacc7ebb1dff8c848e8c1ed770144e9614d309054d4397c34ddd189aeb5",
+      "bytes": 61050
+    }
+  },
+  "missing_outputs": [],
+  "input_mutations": [],
+  "output_findings": [],
+  "scientific_status": "unreviewed",
+  "finished_at": 1796458237.150757
+}

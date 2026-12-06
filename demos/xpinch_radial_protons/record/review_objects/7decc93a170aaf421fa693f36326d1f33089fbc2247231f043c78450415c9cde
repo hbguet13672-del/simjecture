@@ -1,0 +1,94 @@
+Exit code: 0
+initial species {
+  "electrons": {
+    "sphere_charge_c": -6.481077254750036e-07,
+    "sphere_number": 4045170249780.3604,
+    "domain_charge_c": -2.8312671638210586e-05,
+    "sphere_kinetic_j": 0.0010888412988791377,
+    "sphere_current_z_a": 71519.76329845982,
+    "sphere_current_radial_a": 1201.908599362433,
+    "domain_kinetic_j": 0.04677476879056374
+  },
+  "hydrogen": {
+    "sphere_charge_c": 1.620269313687509e-07,
+    "sphere_number": 1011292562445.0901,
+    "domain_charge_c": 7.0781679095526464e-06,
+    "sphere_kinetic_j": 2.3147280477812183e-06,
+    "sphere_current_z_a": 0.34505059565784335,
+    "sphere_current_radial_a": 1.2664442026129497,
+    "domain_kinetic_j": 0.00010661768740724355
+  },
+  "carbon": {
+    "sphere_charge_c": 4.860807941062528e-07,
+    "sphere_number": 505646281222.54504,
+    "domain_charge_c": 2.1234503728657938e-05,
+    "sphere_kinetic_j": 1.24933917028127e-06,
+    "sphere_current_z_a": -0.9289990643078798,
+    "sphere_current_radial_a": -0.7662340988019268,
+    "domain_kinetic_j": 5.2353401715973506e-05
+  }
+}
+probe [0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0] [0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0] [-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+summary {
+  "transport": "none",
+  "refine": 1,
+  "actual_end_ps": 12.0,
+  "source_energy_j": 0.0,
+  "final_charge_nc": -16.757926552694443,
+  "hydrogen_gain_j": 0.7476009826723283,
+  "closure_j": -0.7017028464372785,
+  "resolvable": false,
+  "resolvable_scope": "single trajectory cannot establish matched response or refinement",
+  "initial_hydrogen_j": 0.0001066176874072436,
+  "final_hydrogen_j": 0.7476934020274144,
+  "absorbed_hydrogen_j": 1.4198332321194565e-05,
+  "work_weighted_l1_relative": 0.043184076938929034,
+  "sample_work_j": {
+    "wr_j": 0.7359283430116424,
+    "wphi_j": 0.004896564406152521,
+    "wz_j": 0.002089185967148391
+  },
+  "initial_total_including_source_j": 21.274263177344253,
+  "initial_total_before_source_j": 21.274263177344253,
+  "final_native_field_quadrature_note": "native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic",
+  "source_record": {
+    "mode": "none",
+    "source_radius_um": 105.0,
+    "center_m": [
+      0.0,
+      0.0,
+      0.00125
+    ],
+    "selected_macro_n": 160,
+    "selected_electron_number": 4045170249780.3604,
+    "selected_position_weight_sha256": "7d5c964bfd66b9abf1d822eac6f007383dc192fd549a40f18a34c55d50fd2f4e",
+    "pre_electron_charge_c": -2.831267163821057e-05,
+    "external_charge_c": 0.0,
+    "electron_energy_before_j": 0.04677476879056374,
+    "electron_energy_after_j": 0.04677476879056374,
+    "external_energy_j": 0.0,
+    "target_energy_j": 0.0,
+    "external_momentum_kg_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "domain_axial_current_before_a": 259655.48861259752,
+    "domain_axial_current_after_a": 259655.48861259752,
+    "impulse_time_s": 0.0,
+    "source_current_note": "impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation",
+    "physical_variant": true
+  },
+  "source_history_rows": 61,
+  "limitations": [
+    "conditional periodic column, no experimental electrode/return-current mapping",
+    "electron Debye/skin scales unresolved",
+    "source impulse is an externally supplied physical variant",
+    "Maxwell source finite differences and time mismatch separately reported",
+    "no experimental MeV qualification"
+  ]
+}
+audit script exists True
+cwd /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research
+
+Full console and rotated archives: tool_logs/326be7330ee3458bb33549747c5c4f31/

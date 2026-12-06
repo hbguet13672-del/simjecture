@@ -1,0 +1,14 @@
+{
+  "id": "note_23bc6a4ec23e28b7f5764920",
+  "created_at": 1796479210.4833744,
+  "authority": "worker_note",
+  "statement": "承接已revise意见b44fcac307a6432888b44d6370d0ae8a；当前恢复数据核验recovered_data_audit及note_7d3c4c12fbc7254dd2cacced保持冻结。直接核验134/211来源、XLSX缓存和公式、原始与归一化导出波形；若无局域Ez或有标定接受度则交付具体缺测，不重跑case229/有限回流/PIC。此记录仅加强追溯，不重置Director替代性2400秒总周期。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 900.0,
+  "evidence_bindings": {}
+}

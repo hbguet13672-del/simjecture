@@ -1,0 +1,484 @@
+86: source as a novel platform for the study of pulsed-power
+87: plasmas.
+88: Experimental setup —The ion emission from the CH 2
+89: fiber X pinches is studied on the XP (390–500 kA, 70 ns rise
+90: time, Cornell University [28]) and MAIZE (350 –490 kA,
+91: 200 ns rise time, University of Michigan [29,30]) gener-
+92: ators. Since the fibers are nonconductive, most of the
+93: experiments are performed in a hybrid X-pinch configura-
+94: tion with a short A-K gap. The hybrid X pinch consists of
+95: solid conical electrodes with a cone angle of 60° and a 1-mm
+96: hole on the axis. The A-K gap between the cones varies
+97: from 1.5 to 3.3 mm. The CH 2 fibers, 30 to 90 μmi n
+98: diameter, are loaded through the holes in the cones. Figure1
+99: shows the experimental setup and layout of the diagnostics
+100: used on MAIZE.
+101: Properties of the ion emission are measured by a suite of
+102: ion detectors, some of which were described in [27]:a n
+103: ion spectrometer based on an absorber method, an ion
+104: pinhole camera, an ion slit step-wedge camera, a radial
+105: ion-beam profile detector, and an ion deflectometry
+106: detector with a grid. In several shots, the protons from
+107: the X pinch are used to probe an exploding wire placed in
+108: the return-current post [see Fig. 1(a)]. The ion diagnostics
+109: use CR-39 detectors and GafChromic HD-V2 films. The
+110: time evolution of soft x-rays is monitored by filtered
+111: photoconducting detectors (PCDs). On MAIZE, a scin-
+112: tillator–photomultiplier tube detector (PMT), shielded by
+113: 5 cm of lead, measures high-energy bremsstrahlung
+114: radiation ( > 0.5 MeV) and, if produced, neutrons [31].
+115: Neutron yields are detected by a Be-activation probe
+116: and bubble detector-personal neutron dosimeters [32].
+117: To observe X-pinch dynamics, a 12-frame visible self-
+118: emission imaging diagnostic and a 4-frame extreme
+119: ultraviolet (XUV) camera with 200 μm diameter pinholes,
+120: both with 5 ns exposure, are fielded.
+121: Experimental results —The hybrid X-pinch experiments
+122: on MAIZE and XP utilize CH2 fibers of different diameters.
+123: Figure 2 shows the dynamics of the 30 μm fiber on MAIZE.
+124: Such a thin fiber disintegrates rapidly with a gap observed at
+125: the cathode shortly after 47 ns. Necking at both electrodes
+126: leads to a characteristic spherical-like expansion in the
+127: center of the A-K gap. Multiple implosions of the plasma
+128: generated from the fiber and the electrodes may occur. At
+129: about 67 ns, the implosion at the anode results in plasma
+130: ejection and another gap that occupies a large part of the
+131: interelectrode space. This event is typically accompanied by
+132: a nanosecond pulse of > 0.5 MeV photons, as shown in
+133: Fig. 3, which displays the waveforms of the current, soft
+134: x-ray, and hard x-ray emissions. During the hard x-ray
+135: emission, the current reaches 250 kA, i.e., more than half
+136: the 380 kA peak at 200 ns. The intensity of the hard x-rays
+137: on MAIZE and XP correlates closely with the proton energy
+138: observed at the radial ion detectors [33].
+139: Proton emission —Reproducible proton acceleration to
+140: energies > 1 MeV is achieved using CH 2 fibers with
+141: diameters ≤ 40 μma n ds p e c i f i cA-K gaps: 2.1–2 . 8m mo n
+142: MAIZE and 2.0 –2 . 5m mo nX P [33]. The peak proton
+143: energy of 3.3 MeV occurs with the thinnest fiber ( 30 μm)
+144: and is observed on both the MAIZE and XP generators.
+145: The most energetic protons are recorded by CR-39 solid-
+146: state nuclear track detectors, which have the great
+147: Return
+148: urrentc
+149: rdo
+150: Exploding wire
+151: Anode
+152: Cathode
+153: Hybrid
+154: X pinch
+155: Current
+156: D-grid
+157: 93-RC
+158: Bθ
+159: Proton deﬂectometry
+160: 69 mm26 mm
+266: Considering the 26∶69 magnification [see Fig. 1(a)], the
+267: > 3 MeV proton source is calculated to be 210 μmi n
+268: diameter and 270 μm in height. V ertical blurring of the grid
+269: shadow can result not only from the source size but also
+270: from a time-variable azimuthal magnetic field. This pro-
+271: vides a method for estimating the upper limit of the proton
+272: pulse duration. The vertical penumbra of 100 μmi n
+273: Fig. 4(c) corresponds to a rapid current variation of
+274: 5k A [27]. At the time of hard x-ray (and presumably
+275: proton) emission, this rapid current variation occurs within
+276: 1 ns. Consequently, the 3 MeV proton source is estimated
+277: to last less than 1 ns. At lower proton energies, both the
+278: pulse duration and proton source sizes are larger. For proton
+279: energies > 0.8 MeV [see Fig. 4(b)], the deflectogram often
+280: comprises several exposures mutually shifted, likely by
+281: different magnetic field values. Multiple sources of MeV
+282: protons are also observed in the images obtained by the ion
+283: 0 50 100 150 200
+284: 0
+285: 5
+286: 10
+287: 15
+288: >1.3 keV photons
+289: >0.5 MeV photons
+290: Current
+291: Time (ns)
+292: mμ 7.7 ,langis DCP
+293: )V(  raly
+294: m 
+295: mμ 6.7 
+296: and lA
+297: )V( dael fo 
+298: mc 5 ,egatlov
+299: T
+300: MP & rotallitnics 0100
+301: 200
+302: 300
+303: 400
+304: )Ak( tnerruC
+305: FIG. 3. Waveforms of current, PCD signal ( > 1.3 keV), and
+306: bremsstrahlung radiation ( > 0.5 MeV) from MAIZE shot no.
+307: 3369 with a 30 μmC H2 fiber. All signals are adjusted to account
+308: for variations in transit times from each detector to oscilloscopes.
+309: The time-of-flight of photons and the transit time of electrons in
+310: PMT are also taken into account.
+311: 1.0 1.5 2.0 2.5 3.0
+312: 4
+313: 5
+314: 6
+315: 0
+316:  k)
+317: 1( eulav yarg
+318: dimension (mm)
+319: horizontal
+320: vertical
+321: 10 10 0
+322: protons
+323: 20
+324: 0
+325: 10
+326: 10
+327: 20
+328: soft
+329: x-rays
+330: b)()a(
+331: c)(d ) (
+332: 80 mμ
+333: 100 mμ
+334: 8 0.>
+335: MeV
+336: x (mm)
+337: z(mm)
+338: >3.2
+339: MeV
+340: 4.5 mm
+341: 25 mμ
+342: FIG. 4. Data from MAIZE shot no. 3366 with a 30 μmC H 2
+343: fiber. (a) Photo of the deflectometry grid. (b) Grid shadow formed
+344: by soft x-rays ( > 1 keV) on the HD-V2 film and by protons on
+345: CR-39. The values of > 0.8 MeV and > 3.2 MeV represent the
+346: proton energies needed to penetrate (i) 10 μm Al foil, and
+347: (ii) 10 μm Al foil together with one HD-V2 layer, respectively.
+348: The darkness of CR-39 is proportional to the number and
+349: visibility of proton tracks. (c) Horizontal and vertical profiles
+350: of the bar shadow produced by > 3.2 MeV protons. (d) Optical
+351: microscope image recording proton tracks at the location marked
+352: by the green rectangle in part (b).
+353: PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+354: 145101-3
+355: 
+356: pinhole camera and the ion slit-step wedge spectrometer
+357: [33]. These observations provide the key insights into the
+358: parameters of the ion source, which are essential for
+359: understanding the ion acceleration mechanism.
+360: Discussion—Ion acceleration in current-carrying plasma
+361: configurations has been studied since the 1950s [7,34],b u t
+362: the underlying mechanism remains unexplained [15].O u r
+363: hybrid X-pinch experiments reproduce several earlier
+364: observations while also providing new insight into the
+365: acceleration process.
+366: A key result from both MAIZE and XP is the proton
+367: acceleration to 3 MeV . This energy corresponds to an
+368: acceleration voltage ∼20 times higher than the MAIZE
+369: output voltage. The voltage multiplication may arise from
+370: rapid disruption of the conduction current, likely on a
+371: subnanosecond timescale [16]. Supporting this, a fast B-dot
+372: probe on MAIZE detects a sharp dI=dt dip during the hard
+373: x-ray pulse, with the fast Fourier transform showing a
+374: frequency spectrum extending to 1.5 GHz. Importantly, the
+375: current dip is only a response to rapid changes within the X
+421: first evidence of ion acceleration in the radial direction, or
+422: even toward the anode. This conclusion also accounts for
+423: the unexpected anisotropy of neutron emission observed in
+424: deuterated X pinches [31]. The radial acceleration can still
+425: be explained by current disruption, provided a disrupted
+426: current has a significant radial component jr generating a
+427: radial electric field Er via ð∂=∂tÞEr ∼− ð1=ϵÞjr [cf. radial
+428: flares before the disruption in Fig. 2(b)]. Alternatively, the
+429: observed radial emission could point to collective ion
+430: acceleration by an electron beam [37], Coulomb explosion
+431: [38], or an as-yet-unknown mechanism. To unambiguously
+432: identify the underlying mechanism, diagnostics capable of
+433: detecting transient electric and magnetic fields during ion
+434: acceleration are needed. Proton radiography offers a suitable
+435: approach and is planned for future experiments. Given the
+436: radial proton emission observed here, the X pinch itself
+437: could serve as a natural source for this technique.
+438: Proton radiography—Recently, proton radiography has
+439: proven to be a powerful diagnostic tool of high-energy-
+440: density laboratory plasmas [39], but its wider use in
+441: pulsed-power plasma research is limited by the scarcity
+442: of high-intensity lasers in conventional laboratories [40].
+443: The MAIZE and XP experiments show that hybrid X
+444: pinches can provide pointlike, nanosecond proton sources
+445: for radial radiography, even at modest currents. To test this
+446: capability, one return-current rod was replaced with an
+447: exploding wire test object to be imaged (see Fig. 1) [41].
+448: We note that the radial proton emission from the X pinch is
+449: not fully isotropic. Nevertheless, with optimal fiber diam-
+450: eters (30–40 μm), radiographs are obtained in roughly half
+451: of the shots [33]. As an example of this capability, Fig. 5
+452: shows a radiograph of a 25 μm Al wire on MAIZE. This
+453: point-projection radiograph, taken with > 1.3 MeV pro-
+454: tons at 73 ns, captures not only a wire core and an
+455: expanding corona, but also previously unobserved regions
+456: characterized by turbulent structures. These structures
+457: have not been resolved in exploding-wire experiments
+458: before and become accessible through this radiography
+459: platform. The radiograph demonstrates 100-μm spatial and
+460: nanosecond temporal resolution. Despite some nonuni-
+461: formity in proton fluence, the characteristic features of the
+462: exploding wire are easily identifiable, as they appear on
+463: both sides of the wire. Typical radiograph features include
+464: flared shadow images of the core, corona, and bolt head,
+465: where the flaring makes these objects appear wider at the
+466: PHYSICAL REVIEW LETTERS 136, 145101 (2026)
+467: 145101-4
+468: 
+469: bottom than at the top. As the protons traverse the local
+470: azimuthal magnetic field of the exploding wire Blocal,t h e y
+figshare_30860120/data/60403301/03366_001_001_Anode_Rog_1.txt -286
+-131
+-236
+-99
+254
+-47
+-257
+-251
+-264
+-28
+3
+-130
+-4
+0
+146
+509
+-54
+9
+128
+-9
+-120
+1
+31
+95
+-317
+-226
+68
+103
+10
+135
+-81
+-261
+-46
+-61
+-373
+41
+167
+79
+-370
+149
+-8
+-7
+-529
+-256
+-256
+116
+128
+8
+-127
+-24
+130
+-96
+-140
+-25
+50
+-441
+-420
+-209
+177
+202
+4
+31
+-180
+-219
+151
+-361
+76
+-193
+-141
+-254
+76
+392
+-4
+-127
+-384
+-126
+-122
+254
+-260
+-115
+-9
+-276
+-376
+9
+-143
+-117
+22
+-42
+-237
+8
+-144
+48
+-128
+-515
+-178
+134
+338
+-91
+-335
+-466
+-21
+149
+89
+-6
+-14
+-377
+-399
+315
+-72
+-388
+-102
+121
+-130
+2
+-8
+-129
+-1
+-201
+-657
+-221
+3
+23
+-139
+96
+-77
+53
+30
+180
+133
+-32
+33
+-173
+240
+-176
+-61
+10
+-2
+-3
+116
+255
+124
+-127
+-264
+8
+-128
+16
+237
+-273
+-120
+-108
+113
+-298
+-220
+-139
+-80
+82
+-465
+-294
+3
+-13
+figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt -1.5E-7,-0.223438
+-1.498E-7,-0.102344
+-1.496E-7,-0.184375
+-1.494E-7,-0.077344
+-1.492E-7,0.198438
+-1.49E-7,-0.036719
+-1.488E-7,-0.200781
+-1.486E-7,-0.196094
+-1.484E-7,-0.20625
+-1.482E-7,-0.021875
+-1.48E-7,0.002344
+-1.478E-7,-0.101562
+-1.476E-7,-0.003125
+-1.474E-7,0
+-1.472E-7,0.114063
+-1.47E-7,0.397656
+-1.468E-7,-0.042188
+-1.466E-7,0.007031
+-1.464E-7,0.1
+-1.462E-7,-0.007031
+-1.46E-7,-0.09375
+-1.458E-7,0.000781
+-1.456E-7,0.024219
+-1.454E-7,0.074219
+-1.452E-7,-0.247656
+-1.45E-7,-0.176563
+-1.448E-7,0.053125
+-1.446E-7,0.080469
+-1.444E-7,0.007812
+-1.442E-7,0.105469
+-1.44E-7,-0.063281
+-1.438E-7,-0.203906
+-1.436E-7,-0.035938
+-1.434E-7,-0.047656
+-1.432
+figshare_30860120/data/60403481/09591_devB_Bdot.txt -1.515898E-5	-2.030147E+13
+-1.515498E-5	-1.991031E+13
+-1.515098E-5	-1.980874E+13
+-1.514698E-5	-2.047886E+13
+-1.514298E-5	-2.056982E+13
+-1.513898E-5	-1.955100E+13
+-1.513498E-5	-1.962680E+13
+-1.513098E-5	-2.023325E+13
+-1.512698E-5	-1.997399E+13
+-1.512298E-5	-2.025144E+13
+-1.511898E-5	-2.059560E+13
+-1.511498E-5	-1.983451E+13
+-1.511098E-5	-1.964803E+13
+-1.510698E-5	-2.010589E+13
+-1.510298E-5	-2.076843E+13
+-1.509898E-5	-1.998612E+13
+-1.509498E-5	-2.022718E+13
+-1.509098E-5	-2.055921E+13
+-1.508698E-5	-1.975870E+13
+-1.508298E-5	-1.986483E+13
+-1.507898E-5	-2.034392E+13
+-1.507498E-5	-2.008618E+13
+-1.507098E-5	-1.997551E+13
+-1.506698E-5	-1.987544E+13
+-1
+figshare_30860120/data/60403523/09591_devA_Bdot.txt -1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603500E-7	-0.000000
+-1.603

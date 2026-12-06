@@ -1,0 +1,20 @@
+{
+  "id": "note_591eaffee4504875ba412823",
+  "created_at": 1796454363.0490808,
+  "authority": "worker_note",
+  "statement": "\u72ec\u7acb4ps\u7eaf\u573a\u8fb9\u754c\u914d\u5bf9\uff1b\u56fa\u5b9a\u79cd\u5b50\u968f\u673a\u65e0\u653e\u56de\u62bd\u6837\u66ff\u4ee3\u6392\u5e8fID\u7b49\u8ddd\u62bd\u6837\uff0c\u9a8c\u8bc1\u52a0\u6743\u521d\u6001\u8986\u76d6\uff1b\u518d\u6267\u884c4ps\u52a0\u8f7d\u91cd\u53e0\u6f14\u5316\u3002\u82e5\u7eaf\u573a\u7ed3\u679c\u4e0d\u80fd\u5b9a\u4f4d\u8bef\u5dee\uff0c\u4fdd\u7559\u4e0d\u786e\u5b9a\u6027\uff0c\u4e0d\u6269\u5927\u672a\u8d44\u683c\u5316\u6f14\u5316\u3002",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [
+    "Exploration direction xpinch_field_ledger",
+    "Frozen scope cef56db8433fc5349d2c1d62f65f8a3b32a4e36c2903a358b138888817f9890a"
+  ],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "large": "\u81f3\u5c11\u4e00\u4e2a\u7eaf\u573a\u76f8\u5bf9\u6b8b\u5dee\u7edd\u5bf9\u503c\u8d85\u8fc70.001\u3002",
+    "small": "\u7eaf\u573a\u76f8\u5bf9\u6b8b\u5dee\u7edd\u5bf9\u503c\u4e0d\u8d85\u8fc70.001\u3002"
+  },
+  "estimated_seconds": 1200.0,
+  "evidence_bindings": {}
+}

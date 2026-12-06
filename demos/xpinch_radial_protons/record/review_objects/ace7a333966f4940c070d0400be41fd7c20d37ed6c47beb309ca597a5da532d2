@@ -1,0 +1,8 @@
+{"role": "assistant"}
+CONTENT:
+我将把这条修订审阅写入下一项实验的登记依据。轨道扫描会同时检查实际电流极性和反向极性，记录质子在有限间隙中是逃逸还是撞击电极，并用零场基准、能量及正则动量不变量核查数值误差。这能检验磁偏转解释的存活条件，也避免把有利于向外弯转的极性直接当作实验条件。
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_2d19ade215be4dbb8ff62d3909bc4c7d", "type": "function"}
+{"description": null, "name": "read_skill"}
+ARGUMENTS:
+{"name": "python-experiment", "path": "SKILL.md"}

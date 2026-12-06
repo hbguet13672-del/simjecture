@@ -1,0 +1,10 @@
+(reason, **kw)
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 47, in wait
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Choose a pending receipt or for_operator=True; do not poll unchanged status

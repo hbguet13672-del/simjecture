@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"name\": \"warpx\", \"path\": \"examples/minimal_smoke.py\", \"offset\": 0}", "name": "read_skill", "description": null}, "id": "call_5808966ed8dd42ed8b4505439140a6fe", "type": "function"}]}

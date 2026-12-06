@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "id": "literature_search_558f26c3f33186c2",
+  "hypothesis_sha256": "c4ecf1bbd74780388855f4c08ffe4e8d2f788aae8318e70ce9b50a9b9a690eef",
+  "query": "\"Coulomb explosion of hot spot\" Oreshkin 2016 092701",
+  "purpose": "\u6838\u5bf9\u539f\u8bba\u6587\u5019\u9009\u5e93\u4ed1\u7206\u70b8\u573a\u6e90\u7684\u5047\u8bbe\uff0c\u533a\u522b\u9759\u7535\u7535\u8377\u9700\u6c42\u4e0e\u5b9e\u9645\u81ea\u6d3d\u4f9b\u80fd\uff0c\u4e0d\u5c06\u9884\u7b97\u4ee3\u7406\u79f0\u4e3a\u673a\u5236\u9a8c\u8bc1\u3002",
+  "requested_results": 3,
+  "status": "completed",
+  "sources": [
+    {
+      "id": "openalex:W3000668731",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Thermal filamentation instabilities developing in imploding plasma liners",
+      "authors": [
+        "V. I. Oreshkin",
+        "Rina B. Baksht",
+        "Evgeny V. Oreshkin",
+        "Alexander G. Rousskikh",
+        "Alexander S. Zhigalin"
+      ],
+      "publication_year": 2020,
+      "doi": "10.1088/1361-6587/ab6b01",
+      "url": "https://doi.org/10.1088/1361-6587/ab6b01",
+      "full_text_url": "https://iopscience.iop.org/article/10.1088/1361-6587/ab6b01/pdf",
+      "abstract": "Filamentation is a type of magnetohydrodynamic instability that may develop in a current-carrying plasma. It is supposed that filaments, individual current channels, are formed due to thermal instabilities. The growth of these instabilities is determined by the behavior of the electrical conductivity of the material depending on its thermodynamic parameters. If the conductivity increases with temperature, as is the case in a plasma, thermal instabilities should give rise to the formation of separate current channels. This paper presents an analysis of the development of thermal instabilities in imploding plasma liners performed in terms of small perturbation theory. The theoretical predictions are compared with the results of experiments conducted on the IMRI-5 facility at a current of amplitude up to 450 kA and rise time about 500 ns.",
+      "snippet": null,
+      "source_name": "Plasma Physics and Controlled Fusion",
+      "cited_by_count": 12,
+      "open_access": true,
+      "references": []
+    },
+    {
+      "id": "openalex:W4293067532",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "Thermal instabilities in micropinches under turbulent heating conditions",
+      "authors": [
+        "V. I. Oreshkin",
+        "Anton P. Artyomov",
+        "Evgeny V. Oreshkin"
+      ],
+      "publication_year": 2022,
+      "doi": "10.1088/1361-6587/ac8ace",
+      "url": "https://doi.org/10.1088/1361-6587/ac8ace",
+      "full_text_url": "https://iopscience.iop.org/article/10.1088/1361-6587/ac8ace/pdf",
+      "abstract": "Anomalous thermal (AT) instabilities occurring in micropinches are analyzed based on the theory of small perturbations. Instabilities of this type develop in a high-temperature plasma under turbulent heating conditions in the presence of an anomalous resistance resulting from the scattering of electrons by lower hybrid drift oscillations. When turbulent heating occurs in the plasma of a micropinch, its resistivity increases with decreasing density; this may lead to the formation of plasma layers normal to the current flow (stratification). For the AT instability, a dispersion relation taking into account the effect of the plasma self-radiation has been derived, and the characteristic instability growth rates and wavelengths have been determined. A comparison of the development pattern has been performed between AT and sausage-type magnetohydrodynamic instabilities. It has been shown that for any pinch material, there is a threshold current below which AT instabilities prevail over magnetohydrodynamic instabilities. For the metals considered (aluminum, titanium, copper, molybdenum, and tungsten), the threshold currents are hundreds of kiloamperes. The threshold current increases with atomic number: for tungsten, it is approximately 3.5 times higher than for aluminum. The conclusions drawn from the analysis based on the linear small perturbation theory are compared with the results of experiments in which the parameters of \u2018hot spots\u2019 formed in X pinches were determined.",
+      "snippet": null,
+      "source_name": "Plasma Physics and Controlled Fusion",
+      "cited_by_count": 2,
+      "open_access": true,
+      "references": []
+    },
+    {
+      "id": "openalex:W7170188402",
+      "kind": "paper",
+      "provider": "openalex",
+      "title": "A study of Coulomb explosion in a dense plasma focus hotspot using EPOCH particle-in-cell simulation code",
+      "authors": [
+        "C. C. Shih",
+        "Gregory Ngirmang",
+        "Kuan Tan",
+        "P. A. Kanojia",
+        "Paul C. K. Lee",
+        "R. S. Rawat"
+      ],
+      "publication_year": 2026,
+      "doi": "10.1038/s41598-026-63204-9",
+      "url": "https://doi.org/10.1038/s41598-026-63204-9",
+      "full_text_url": "https://www.nature.com/articles/s41598-026-63204-9_reference.pdf",
+      "abstract": "Hotspots \u2013 ultra-hot, ultra-dense microscopic regions within the pinch plasma column of a dense plasma focus (DPF) device \u2013 are environments of extreme conditions that make the DPF a fascinating and powerful source of radiation and particles. In this paper, we present a detailed particle-in-cell (PIC) simulation of the Coulomb explosion of a dense, fully ionised plasma region (hotspot) against a background of cold, fully ionised plasma. We model a two-dimensional (2D) circular deuterium plasma inspired by observations reported in DPF experiments. By introducing a temperature difference between hotspot electrons and other plasma species, our simulations successfully model Coulomb explosion dynamics at picoseconds resolution. Our analysis indicates that, although Coulomb explosion accounts for increase in ion kinetic energy, this mechanism alone does not fully account for the observed levels of energetic radiation and particles as is often suggested throughout literature. In addition, we identify a novel plasma feature triggered by the Coulomb explosion: the formation of a distinct ring sheath surrounding the dense hotspot. Short-lived instabilities, lasting less than 20 ps , are also observed during the early stages of the simulation. The results are validated through an extension to three-dimensional (3D) simulations, which show good agreement with our 2D model.",
+      "snippet": null,
+      "source_name": "Scientific Reports",
+      "cited_by_count": 0,
+      "open_access": true,
+      "references": []
+    }
+  ],
+  "provider_status": {
+    "openalex": "ok:3",
+    "crossref": "ok:3",
+    "duckduckgo_html": "error:ConnectError"
+  },
+  "errors": [
+    "duckduckgo_html: ConnectError: [Errno 101] Network is unreachable"
+  ],
+  "searched_at": "2026-12-05T07:27:51.222391Z",
+  "scientific_evidence_eligible": false
+}

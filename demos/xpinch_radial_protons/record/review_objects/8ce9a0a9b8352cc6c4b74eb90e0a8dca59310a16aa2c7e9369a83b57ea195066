@@ -1,0 +1,50 @@
+Exit code: 0
+You own this investigation. Choose your plan and use your native tools freely.
+Read the current remaining_seconds from lab.status() when budgeting a test.
+Use the documented lab API below directly; it is sufficient for ordinary Python studies.
+Do not spend the study budget reverse-engineering the host, reading its implementation,
+or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+For a short study, start with the smallest discriminating calculation and reserve time
+for independent review. A simple arithmetic claim needs proportionate evidence.
+Write calculation.py in this working directory; lab.run executes that file directly,
+so args contains only its arguments, not 'python' or the script name. Relative output
+paths are inside the experiment workspace. Include relied-upon files in outputs.
+After submitting a run, use lab.status() to inspect its receipt. If still running,
+end the turn; the host will resume you. When finished, inspect the recorded result,
+call lab.review with its experiment ID and your argument, then end the turn.
+The host handles reviewer transport and verdict schemas; do not implement them yourself.
+Your working directory is /home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research. The host supplies current journal state
+with every turn. It automatically records attempts, execution results, source changes
+and chronological relationships. Bounded checkpoint summaries are unreviewed memory.
+You need not maintain the journal manually. RESEARCH_BRIEF.md links to full receipts.
+AVAILABLE SIMJECTURE RESEARCH SKILLS
+Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+A skill is documentation, not proof of installation or scientific qualification. Use the installed capability's actual name and build; examples may describe a different build. For an interactive demonstration, keep preparation proportionate, run a bounded exploratory case, and report limitations. Independent evidence requirements apply when claiming validated research results.
+- athena-mhd: Run and adapt native Princeton Athena C magnetohydrodynamics simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/athena-mhd/SKILL.md
+- atomic-physics: Generate atomic structure and rates; qualify population and line-spectrum models
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/atomic-physics/SKILL.md
+- cst: Operate the experimental WSL bridge to an existing Windows CST installation for magnetostatic commissioning and saved 0D/1D result inspection
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst/SKILL.md
+- cst-geometry: Inspect and edit CST CAD geometry on copies with recorded history and complete profile verification using authorized Windows host tools
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/cst-geometry/SKILL.md
+- elmer: Run user-authored Elmer FEM models and ElmerGrid mesh conversions; reuse optional conductor and circuit examples
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/elmer/SKILL.md
+- eos: Commission user-installed equation-of-state generators and evaluators; record model identity and validity limits
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/eos/SKILL.md
+- flash-mhd: General guidance for commissioning, running, and assessing user-installed FLASH MHD and extended-MHD simulations
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/flash-mhd/SKILL.md
+- freecad: Parametric CAD, solid operations and STEP exchange using FreeCAD
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/freecad/SKILL.md
+- gmsh: Geometry preparation and finite-element meshing using Gmsh
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/gmsh/SKILL.md
+- iter-pack: Use CHERAB/Raysect synthetic diagnostics and IMAS data; prepare guided SOLPS-ITER, JOREK and DINA-PS runtimes with upstream examples
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/iter-pack/SKILL.md
+- lean: Formalize and check numerical-method propositions in Lean; audit assumptions and retain proof and counterexample artifacts.
+  /home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/skills/lean/SKILL.md
+- opacity: Commission user-installed opacity-table
+{"workflow": "minimal", "finalization": {"reserve_seconds": 900.0, "compute_deadline": 1796474937.5416996, "phase": "research", "report_status": "not_started", "compute_remaining_seconds": 11482.27034497261}, "report_assessments": [], "solver_development": {"policy": {"allowed": true, "source": "operator_launch_setting", "preserve_reference": true, "qualification": "source_bound_methods_review"}, "builds": [], "omitted_builds": 0}}
+lab_module lab
+
+Full console and rotated archives: tool_logs/87ddc061b4c3469aac1b09eaedf8cda5/

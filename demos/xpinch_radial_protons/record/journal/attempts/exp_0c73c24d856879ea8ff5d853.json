@@ -1,0 +1,58 @@
+{
+  "id": "exp_0c73c24d856879ea8ff5d853",
+  "created_at": 1796453920.4253042,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "audit_particle_sampling.py",
+  "inputs": {
+    "audit_particle_sampling.py": "31f6d3c68ddc0bc99a8b492f979109fdf288e27cd9697ccb50f86ba7d594db29",
+    "spatial_inputs/coarse/pilot_raw.tar.gz": "7924705bbf3fe5dfec2e24bfe65705e029fb4fee470778c01b4b0007bccba333",
+    "spatial_inputs/coarse/particle_work.json": "fe97ea3d804ffe4adedc901c5bfe6e27d893e7b083a83e48c0c4b4508da275dc",
+    "spatial_inputs/fine/pilot_raw.tar.gz": "69df27c318fb45ad2b6fc61a41573e1b1d6e3bbcd43d5e64e973f73091fb962b",
+    "spatial_inputs/fine/particle_work.json": "8fdf176738d57d496db3eecb7d4ae662b3dc396bfd65dcc62853e055d41ad461",
+    "spatial_inputs/provenance.json": "112c3b94ed4621bec4aaa09a418324f79439db2f59e1a9599f8dd068105de183"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "spatial_inputs/coarse",
+    "spatial_inputs/fine"
+  ],
+  "implementation": "42a49a71de086fcf51e8df153971fb184cdb6c0fa4a320217fcc65bc6b75d0b7",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": "diagnostic",
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "measured_wall_seconds": 4.632709936995525,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "sampling_audit.json": {
+      "sha256": "0c5e9e45d9c58e9ad18fc7cd3470f115bb19a384ea8c997fa6ebe41f2f152be3",
+      "reported_values": {
+        "advice_ref": "39f6d0f877464fa89615ccac36d28c09",
+        "plan_ref": "note_466bc66551087e44cc7ca388",
+        "coarse.tracked_count": 256,
+        "coarse.checkpoints.0.population_count": 81920,
+        "coarse.checkpoints.0.population_weight": 44178449238029.81,
+        "coarse.checkpoints.0.tracked_weight": 15373827.861221869,
+        "coarse.checkpoints.0.tracked_weight_fraction": 3.4799383243148627e-07,
+        "coarse.checkpoints.0.population_energy_j": 0.00010661768740724353,
+        "coarse.checkpoints.0.tracked_weight_effective_count": 96.2540955454414,
+        "coarse.checkpoints.0.tracked_mean_energy_over_population": 1.2236798160326672,
+        "coarse.checkpoints.2000.population_count": 81920,
+        "coarse.checkpoints.2000.population_weight": 44178449238029.81
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "72fc9eddecd2ba49b542cbc3c52bb2369f42ed2ab6aed05faf909bbf1e2f19d0"
+}

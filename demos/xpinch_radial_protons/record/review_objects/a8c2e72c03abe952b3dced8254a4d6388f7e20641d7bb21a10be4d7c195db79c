@@ -1,0 +1,28 @@
+Exit code: 0
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:140:    warpx_save_particles_at_xlo: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:143:    warpx_save_particles_at_xhi: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:146:    warpx_save_particles_at_ylo: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:149:    warpx_save_particles_at_yhi: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:152:    warpx_save_particles_at_zlo: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:155:    warpx_save_particles_at_zhi: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:158:    warpx_save_particles_at_eb: bool, default=False
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:293:        self.save_particles_at_xlo = kw.pop("warpx_save_particles_at_xlo", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:294:        self.save_particles_at_xhi = kw.pop("warpx_save_particles_at_xhi", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:295:        self.save_particles_at_ylo = kw.pop("warpx_save_particles_at_ylo", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:296:        self.save_particles_at_yhi = kw.pop("warpx_save_particles_at_yhi", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:297:        self.save_particles_at_zlo = kw.pop("warpx_save_particles_at_zlo", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:298:        self.save_particles_at_zhi = kw.pop("warpx_save_particles_at_zhi", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:299:        self.save_particles_at_eb = kw.pop("warpx_save_particles_at_eb", None)
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:373:            save_particles_at_xlo=self.save_particles_at_xlo,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:374:            save_particles_at_xhi=self.save_particles_at_xhi,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:375:            save_particles_at_ylo=self.save_particles_at_ylo,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:376:            save_particles_at_yhi=self.save_particles_at_yhi,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:377:            save_particles_at_zlo=self.save_particles_at_zlo,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:378:            save_particles_at_zhi=self.save_particles_at_zhi,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/picmi.py:379:            save_particles_at_eb=self.save_particles_at_eb,
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/particle_containers.py:99:    def get_particle_count(self, local=False):
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/particle_containers.py:694:    def get_particle_boundary_buffer_size(self, species_name, boundary, local=False):
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/particle_containers.py:717:    def get_particle_boundary_buffer(self, species_name, boundary, comp_name, level):
+/home/lenovo/src/simjecture/.runtime/warpx-cpu/lib/python3.11/site-packages/pywarpx/particle_containers.py:818:    def clear_buffer(self):
+
+Full console and rotated archives: tool_logs/a85af942bf9647828049ae4c5058d110/

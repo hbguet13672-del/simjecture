@@ -1,0 +1,24 @@
+{
+  "id": "note_03ab026609ed08f1f87d83f2",
+  "created_at": 1796464168.6379452,
+  "authority": "worker_note",
+  "statement": "承接已revise意见14a3050214c54411acef8cf5e00fd790及director_46772cf38ad64f2fc25f66bc。已完成10条来源及区间核对，不重启时序扫描或1800秒额度。新7200秒周期仅检验闭合回流和锥面轴孔是否保留case1/2/9及229的首次逃逸分类，先E=0守恒量半解析求积，再少量配对和独立Boris。动态有限间隙门控仍失败，不能替代自洽复现。Figshare API403访问失败；内容未知。",
+  "kind": "next_test",
+  "experiments": [
+    "exp_0deb5e55e360859f26dae706",
+    "exp_d0834a2e69c4b768a907cf53"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {
+    "finite_return": "存活优先挑战反向Ez生成，损失优先几何和径向功；包络跨分类则测回流。",
+    "old_scan": "没有新增决策价值，不重复。",
+    "full_PIC": "旧完整成本与边界/能量门控不满足，不执行。"
+  },
+  "estimated_seconds": 7200.0,
+  "evidence_bindings": {
+    "exp_0deb5e55e360859f26dae706": "9c90e2d137c1d295c1f8806c226a6e599791e85a29e30c65a2b53cb1c54634af",
+    "exp_d0834a2e69c4b768a907cf53": "7bde209904635343e520f02124736111d65bb370fae2eb3e22aa23ff91e6cd17"
+  }
+}

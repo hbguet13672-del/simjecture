@@ -1,0 +1,18 @@
+{
+  "id": "note_9196b006cd00d80482358ef3",
+  "created_at": 1796455057.3041651,
+  "authority": "worker_note",
+  "statement": "\u6309493fad68d4274451b4cc4fbbd0da94c9\u4fee\u8ba2\u6267\u884caudit_loaded_ledger.py\uff1a\u8bfb\u53d6exp_f96f105d9f0eed20b0f5f3ad\u51bb\u7ed3\u7684\u9010\u9762\u901a\u91cf\u3001\u5b8c\u6574\u52a0\u8f7d\u8d26\u672c\u3001\u5e26\u6743Wr/Wphi/Wz\u4e0e\u0394K\u53ca\u6837\u672c\u8986\u76d6\u3002\u5bfc\u51fa\u573a\u5df2\u5355\u5143\u4e2d\u5fc3\u63d2\u503c\uff0c\u4e0d\u80fd\u628a\u5e73\u65b9\u79ef\u5206\u5f53\u539f\u751fYee\u80fd\u91cf\uff1b\u5dee\u5f02\u4e0d\u4f5c\u7535\u6781\u529f\uff0c\u4e0d\u6263\u7eaf\u573a\u6b8b\u5dee\u3002\u6cbf\u75284200\u79d2\u603b\u4fee\u590d\u89c4\u5212\u53ca1200\u79d2\u5b50\u5468\u671f\uff0c\u6309\u5b9e\u9645\u6838\u9500\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_f96f105d9f0eed20b0f5f3ad"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 600.0,
+  "evidence_bindings": {
+    "exp_f96f105d9f0eed20b0f5f3ad": "a0cc96631c73f2925106807f3bd3e6bec492e9300117dc94aa9a6a92458b7e13"
+  }
+}

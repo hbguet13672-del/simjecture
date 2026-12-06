@@ -1,0 +1,14 @@
+{
+  "id": "note_793ebba6c9998938f398288d",
+  "created_at": 1796481947.998521,
+  "authority": "worker_note",
+  "statement": "承接revise意见f0cf3832b5dd43568a1c8a586a7376fb及director_9e8ff863369e58210ebec66c：尾场核验完成后，固定case1、同向case5、孔损失case229，闭合回流R=5mm,H=5mm及cone损失面、Er=0、10eV初态，复用匹配3.0MV，新增3.3MV。独立Boris/步长减半与同一非零B下零Ez保持10eV。逐条首事件、K、Wz、角度及孔/导体损失。仅条件运动学及必要能量，不建立局域场形成。单独登记范围，原2800秒累计预算不重启，保留900秒报告余量。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}

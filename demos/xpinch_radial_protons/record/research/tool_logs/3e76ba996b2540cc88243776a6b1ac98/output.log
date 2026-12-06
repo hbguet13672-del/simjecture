@@ -1,0 +1,85 @@
+{
+  "id": "exp_9ffac3ed223fd178b6dbf36d",
+  "binding": {
+    "source": "xpinch_4ps_control.py",
+    "args": [
+      "--dt-fs",
+      "1",
+      "--steps",
+      "4000"
+    ],
+    "inputs": {
+      "xpinch_4ps_control.py": "b0d8a320d4d8e1841aaa53da6be316f08803c16ce415a12020d36ddf950d0997",
+      "diagnostic_hooks.py": "ac98ef03f696dc82c435485a2246be948f929b0144ea42c7978e17c169a7d114"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "key": "4ps-half-dt-review-75902-v1",
+  "source": "xpinch_4ps_control.py",
+  "finished_at": null,
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "error": null,
+  "created_at": 1796452107.6118612,
+  "status": "running",
+  "parent_experiment": null,
+  "started_at": 1796452108.054512,
+  "timeout": 22829.482743263245,
+  "requested_timeout": 600,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "simulation_assessment": null,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 358.06999999999994,
+      "resident_memory_bytes": 234029056
+    },
+    "elapsed_wall_seconds": 90.06961882300675,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 27692598,
+    "observed_at": 1796452198.2128952
+  },
+  "monitor": null,
+  "telemetry": null,
+  "cancel_requested": false,
+  "stop_reason": null,
+  "purpose": "validation",
+  "plan": "note_2784c487ef777d727374c50c",
+  "machine": "local",
+  "resources": null,
+  "remote_job": null,
+  "remote_terminal_status": null,
+  "artifact_policy": "remote",
+  "artifact_locations": {},
+  "collection_deferred": false,
+  "collection_cancel_requested": false,
+  "transport_status": null,
+  "assigned_gpu_ids": null,
+  "commitment": null,
+  "outputs": [
+    "diagnostic_result.json",
+    "particle_work.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "stage": "exploration",
+  "method": null,
+  "scientific_status": "unreviewed",
+  "review_ids": [],
+  "output_findings": [],
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d/workspace",
+  "receipt": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_9ffac3ed223fd178b6dbf36d.json"
+}
+{'reserve_seconds': 900.0, 'compute_deadline': 1796474937.5416996, 'phase': 'research', 'report_status': 'not_started', 'compute_remaining_seconds': 22734.328563690186}

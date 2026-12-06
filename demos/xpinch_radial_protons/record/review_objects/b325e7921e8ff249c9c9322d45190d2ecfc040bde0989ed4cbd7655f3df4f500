@@ -1,0 +1,18 @@
+{"role": "tool", "tool_call_id": "call_54bef5f264e7472492fc39961334032a"}
+CONTENT:
+Exit code: 1
+remaining 17486.466418027878
+exp_a4feb1b42ba4813520a733b3 {'error': None, 'status': 'succeeded'}
+exp_3aea2456b564c149df5c7ccb {'error': None, 'status': 'failed'}
+exp_089311f8237a6f601f390a9a {'error': None, 'status': 'succeeded'}
+{'source_experiments': {'baseline': 'exp_3ef75f42c31fe3f4f04eb306', 'radial': 'exp_3aea2456b564c149df5c7ccb', 'axial': 'exp_089311f8237a6f601f390a9a'}, 'radial_minus_axial_h_gain_j': -0.0026992757061221617, 'paired_abs_residual_sum_j': 1.4981150879663652, 'paired_residual_over_response': 555.0063243145288, 'required_max_residual_j': 0.0005398551412244323, 'energy_matching_relative': 4.282555896905351e-16, 'same_selected_position_weight': True, 'same_selected_population': True, 'supplied_per_selected_electron_ev': {'radial': 100000.0, 'axial': 99999.99999999996}, 'source_energy_gate': True, 'work_l1_gate': True, 'residual_gate': False, 'spatial_gate': 'not executed; unchanged periodic comparison is unidentified before refinement', 'original_residuals_preserved': True, 'vacuum_subtraction': False, 'surface_charge_flux_recoverable': False, 'synchronized_Maxwell_source_balance_recoverable': False, 'conclusion': 'Conditional transport response remains unidentified. Native final quadrature agreement does not repair the complete residual. No experimental mechanism credit.'}
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 475, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/home/lenovo/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '../experiments/exp_a4feb1b42ba4813520a733b3/workspace/transport_audit_inputs'
+
+Full console and rotated archives: tool_logs/4f98c792ec2e401dafe91e9751d5ae28/

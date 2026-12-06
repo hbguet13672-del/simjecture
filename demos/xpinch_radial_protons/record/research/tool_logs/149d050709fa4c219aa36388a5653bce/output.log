@@ -1,0 +1,3 @@
+exp_9ffac3ed223fd178b6dbf36d running {'wall_seconds': None, 'returncode': None, 'timed_out': None}
+exp_f402cacde1e9e0b97439e4c2 succeeded {'wall_seconds': 84.90278622496407, 'returncode': 0, 'timed_out': False}
+compute_remaining 22688.723306417465

@@ -1,0 +1,26 @@
+{
+  "id": "exp_eb13a686e6136938ba7fd760",
+  "status": "running",
+  "execution": {
+    "wall_seconds": null,
+    "returncode": null,
+    "timed_out": null
+  },
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 1756.6299999999999,
+      "resident_memory_bytes": 674693120
+    },
+    "elapsed_wall_seconds": 600.5090798159945,
+    "stdout_bytes": 1926,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 210239943,
+    "observed_at": 1796453706.8944688
+  },
+  "workspace": "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/experiments/exp_eb13a686e6136938ba7fd760/workspace",
+  "error": null
+}
+files ['notes_reference.json', 'register_directions.py', 'RESEARCH_BRIEF.md', 'resume_tree.json', 'orbit_boris_control.py', 'axial_boris_control.py', 'axial_selected.json', 'compare_boundary.py', 'explore_schema.json', 'axial_direction.json', 'control_4ps_receipt.json', 'diagnostic_hooks.py', 'summarize_axial.py', 'xpinch_3d_pilot.py', 'xpinch_boundary.py', 'DIAGNOSTIC_REPAIR.md', 'build_diagnostic.py', 'register_dt.py', 'paper-metadata.json', 'boris_checked.json', 'tree_current.json', 'scan_table.json', 'RESEARCH_GUIDE.md', 'cold_axial_table.json', 'axial_cold_start.py', 'klir2026.pdf', 'reduced_energy_budget.py', 'lab.py', 'xpinch_dt_probe.py', 'scan_result.json', 'FROZEN_THRESHOLDS.md', 'continuation_status.json', 'orbit_pz_audit.py', 'compare_dt.py', 'current_lab_status.json', 'boundary_run_status.json', 'direction_4ps.json', 'current_tree.json', 'cold_axial_result.json', 'mapping_note.json', 'register_reachability.py', 'resume_status.json', 'compare_spatial.py', 'spatial_receipt_snapshot.json', 'directions_initial.json', 'INPUT_SOURCES.json', 'boundary_hooks.py', 'window_budget.json', 'axial_boris_checked.json', 'boundary_direction.json', 'current_status.json', 'register_4ps.py', 'EXPERIMENT_INPUT_MAP.md', 'build_boundary.py', 'WINDOW_PLAN.md', 'finite_gap_orbits.py', 'machine_state.json', 'xpinch_4ps_control.py', 'boundary_registration.json', 'klir2026.txt', 'latest_status.json', 'resume_full_status.json', 'compare_4ps.py', 'audit_axial_events.py', 'boundary_plan_note.json', 'machines_snapshot.json', 'pair_4ps.json', 'AXIAL_FINDINGS.md', 'warpx_parameters_26_07.txt', 'axial_summary.json', 'continuation_plan_note.json', 'xpinch_diagnostic.py', 'dt_comparison.json', 'spatial_next_test_note.json']

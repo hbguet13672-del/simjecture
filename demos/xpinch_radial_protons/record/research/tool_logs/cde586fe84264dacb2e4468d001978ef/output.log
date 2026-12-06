@@ -1,0 +1,7 @@
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_supervisor.py:227:    def analyze(self, source, args=(), **kw):
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:559:    def analyze(self, source, args=(), **kwargs):
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:563:                "lab.analyze records exploration with purpose='diagnostic'. "
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:1624:    def analyze(self, source, args=(), **kwargs):
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:559:    def analyze(self, source, args=(), **kwargs):
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:563:                "lab.analyze records exploration with purpose='diagnostic'. "
+/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src/conjecture_solver/research_service.py:1624:    def analyze(self, source, args=(), **kwargs):

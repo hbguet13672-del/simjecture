@@ -13,6 +13,14 @@ does not turn an older campaign into a new run.
 | [FLASH island coalescence](resistive_mhd_island_coalescence/) | Fresh v0.7.0 minimal study with an independently accepted counterexample to the proposed reconnection-rate slope band, plus preserved earlier minimal audits and the coordinate-diagnostic check |
 | [FLASH → WarpX kinetic patch](flash_warpx_kinetic_patch/) | Fresh v0.7.0 minimal study linking a FLASH current sheet to local kinetic pressure measurements with accepted claim/report reviews, plus preserved earlier minimal audits |
 
+## Research group example
+
+[X-pinch radial proton emission](xpinch_radial_protons/) preserves the group's
+macro exploration tree, all 61 execution receipts and compact scientific results,
+with a report grounded in those retained calculations. The experimental mechanism
+remains unresolved. Its manifest identifies omitted bulk data and the separate
+complete archive. The official examples listed above remain unchanged.
+
 A recorded execution is different from an accepted scientific conclusion. Each
 example states what is retained, what is omitted, and which claims remain open.
 Verification of an extract does not substitute for rerunning its simulations or

@@ -1,0 +1,6 @@
+{"role": "assistant"}
+ARCHIVED TOOL CALL (not executable):
+{"id": "call_e5f734ec10a24cdfaa4f10f87d107c3d", "type": "function"}
+{"description": null, "name": "terminal"}
+ARGUMENTS:
+{"command": "python - <<'PY'\nfrom lab import lab\nimport json\ns=lab.status();print('keys',list(s));print(json.dumps(s.get('experiments',[]),ensure_ascii=False)[-6500:])\nPY", "timeout_seconds": 30}

@@ -1,0 +1,277 @@
+Exit code: 0
+recovered_directory_exists True
+ACCESS_RECOVERY.json {'at': 1796478721.061903, 'article_id': 30860120, 'doi': '10.6084/m9.figshare.30860120.v1', 'public_inventory_count': 211, 'verified_downloads': 134, 'verified_bytes': 28146384, 'md5_and_sha256_verified': True, 'metadata_path': 'figshare_30860120/article.json', 'index_path': 'figshare_30860120/FILE_INDEX.json', 'download_manifest': 'figshare_30860120/DOWNLOAD_MANIFEST.json', 'source_route': 'Windows native HTTPS', 'scope': 'Downloaded files no larger than 2 MiB. Larger original detector images remain listed in the full index.'}
+FILE_INDEX.json type=dict keys=['retrieved_at', 'article_id', 'doi', 'version', 'title', 'files', 'access_repair']
+DOWNLOAD_MANIFEST.json type=dict keys=['version', 'article_doi', 'completed_at', 'files', 'selection', 'retrieval_route', 'article_id']
+article.json type=dict keys=['files', 'folder_structure', 'authors', 'custom_fields', 'figshare_url', 'download_disabled', 'description', 'funding', 'funding_list', 'version', 'status', 'size', 'created_date', 'modified_date', 'is_public', 'is_confidential', 'is_metadata_record', 'confidential_reason', 'metadata_reason', 'license', 'tags', 'keywords', 'categories', 'references', 'has_linked_file']
+versions.json [{'version': 1, 'url': 'https://api.figshare.com/v2/articles/30860120/versions/1'}]
+figshare_30860120/data/60402980/receipt.json 421
+figshare_30860120/data/60402980/nTOF-UM-2024-Oct.xls 78848
+figshare_30860120/data/60403460/receipt.json 461
+figshare_30860120/data/60403460/Sequence  44   (UHSi241HS0125) _007.jpg 194766
+figshare_30860120/data/60403304/receipt.json 393
+figshare_30860120/data/60403304/shot.path 52
+figshare_30860120/data/60403250/03366-output_PCD_A.csv 188457
+figshare_30860120/data/60403250/receipt.json 427
+figshare_30860120/data/60403130/receipt.json 427
+figshare_30860120/data/60403130/03369_003_002_pcd_A.txt 51070
+figshare_30860120/data/60403286/receipt.json 433
+figshare_30860120/data/60403286/03366_000_004_XUV_Mon.txt 186177
+figshare_30860120/data/60403031/receipt.json 429
+figshare_30860120/data/60403031/03369_002_004_pcd_C.txt 193088
+figshare_30860120/data/60402992/receipt.json 427
+figshare_30860120/data/60402992/03369-output_PCD_A.csv 191908
+figshare_30860120/data/60403349/receipt.json 429
+figshare_30860120/data/60403349/03366_002_004_NTOFB2.txt 60551
+figshare_30860120/data/60403106/receipt.json 431
+figshare_30860120/data/60403106/03369_001_004_XUV_Mon.txt 51147
+figshare_30860120/data/60403172/Sequence  54   (UHSi241HS0125) _001.jpg 180961
+figshare_30860120/data/60403172/receipt.json 461
+figshare_30860120/data/60403184/Sequence  54   (UHSi241HS0125) _009.jpg 191260
+figshare_30860120/data/60403184/receipt.json 461
+figshare_30860120/data/60403115/03369_002_003_NTOFB1.txt 59984
+figshare_30860120/data/60403115/receipt.json 429
+figshare_30860120/data/60403397/BE_3364.Mcs 2304
+figshare_30860120/data/60403397/receipt.json 401
+figshare_30860120/data/60403328/03366_001_002_Bdot.txt 48553
+figshare_30860120/data/60403328/receipt.json 425
+figshare_30860120/data/60403436/receipt.json 435
+figshare_30860120/data/60403436/3366E_nahore_overview.tif 1064816
+figshare_30860120/data/60403352/03366_003_001_Anode_Rog_3.txt 54007
+figshare_30860120/data/60403352/receipt.json 439
+figshare_30860120/data/60403058/receipt.json 401
+figshare_30860120/data/60403058/shot.scopes 2703
+figshare_30860120/data/60403247/03366_000_001_Anode_Rog_1.txt 192086
+figshare_30860120/data/60403247/receipt.json 441
+figshare_30860120/data/60403118/03369_002_004_NTOFB2.txt 55151
+figshare_30860120/data/60403118/receipt.json 429
+figshare_30860120/data/60403109/receipt.json 427
+figshare_30860120/data/60403109/03369_002_002_NTOFA.txt 58625
+figshare_30860120/data/60403052/receipt.json 401
+figshare_30860120/data/60403052/shot.cameras 165
+figshare_30860120/data/60403034/receipt.json 399
+figshare_30860120/data/60403034/scopes.txt 1644
+figshare_30860120/data/60403274/receipt.json 441
+figshare_30860120/data/60403274/03366_001_001_Anode_Rog_2.txt 189697
+figshare_30860120/data/60403442/receipt.json 461
+figshare_30860120/data/60403442/Sequence  44   (UHSi241HS0125) _002.jpg 193420
+figshare_30860120/data/60403025/receipt.json 429
+figshare_30860120/data/60403025/03369_002_003_pcd_B.txt 189131
+figshare_30860120/data/60403319/receipt.json 403
+figshare_30860120/data/60403319/shot.triggers 408
+figshare_30860120/data/60403463/Sequence  44   (UHSi241HS0125) _008.jpg 195911
+figshare_30860120/data/60403463/receipt.json 461
+figshare_30860120/data/60402968/receipt.json 473
+figshare_30860120/data/60402968/3366and3369-table-UM-2024-November-Xpinch.xlsx 15565
+figshare_30860120/data/60403127/receipt.json 427
+figshare_30860120/data/60403127/03369_003_004_pcd_C.txt 56541
+figshare_30860120/data/60402995/03369-output_PCD_B.csv 195107
+figshare_30860120/data/60402995/receipt.json 427
+figshare_30860120/data/60403133/shot.data 960803
+figshare_30860120/data/60403133/receipt.json 401
+figshare_30860120/data/60403160/receipt.json 461
+figshare_30860120/data/60403160/Sequence  54   (UHSi241HS0125) _004.jpg 198535
+figshare_30860120/data/60403055/receipt.json 403
+figshare_30860120/data/60403055/shot.triggers 408
+figshare_30860120/data/60403343/receipt.json 427
+figshare_30860120/data/60403343/03366_002_002_NTOFA.txt 58330
+figshare_30860120/data/60403307/receipt.json 393
+figshare_30860120/data/60403307/shot.notes 4
+figshare_30860120/data/60403289/receipt.json 403
+figshare_30860120/data/60403289/shot.supplies 418
+figshare_30860120/data/60403142/receipt.json 455
+figshare_30860120/data/60403142/M1 69_CR39_(1hod-NaOH-6M-80deg).jpg 1939803
+figshare_30860120/data/60403067/receipt.json 431
+figshare_30860120/data/60403067/03369-output_nTOF_B1.csv 206805
+figshare_30860120/data/60403019/receipt.json 431
+figshare_30860120/data/60403019/03369_000_003_FC_Mon.txt 188813
+figshare_30860120/data/60403244/receipt.json 427
+figshare_30860120/data/60403244/03366-output_PCD_C.csv 196336
+figshare_30860120/data/60403163/receipt.json 461
+figshare_30860120/data/60403163/Sequence  54   (UHSi241HS0125) _003.jpg 197510
+figshare_30860120/data/60403016/receipt.json 441
+figshare_30860120/data/60403016/03369_001_001_Anode_Rog_2.txt 189305
+figshare_30860120/data/60403394/receipt.json 401
+figshare_30860120/data/60403394/BE_3364.Asc 1221
+figshare_30860120/data/60403235/receipt.json 461
+figshare_30860120/data/60403235/Sequence  54   (UHSi241HS0125) _012.jpg 186938
+figshare_30860120/data/60402986/receipt.json 431
+figshare_30860120/data/60402986/03369-output_nTOF_A1.csv 189588
+figshare_30860120/data/60403499/receipt.json 419
+figshare_30860120/data/60403499/09591_devB_PFL.txt 385337
+figshare_30860120/data/60403238/03366-output_nTOF_A1.csv 200532
+figshare_30860120/data/60403238/receipt.json 431
+figshare_30860120/data/60403268/03366_002_001_Anode_Rog_3.txt 190796
+figshare_30860120/data/60403268/receipt.json 441
+figshare_30860120/data/60403280/receipt.json 429
+figshare_30860120/data/60403280/03366_002_004_pcd_C.txt 193239
+figshare_30860120/data/60403232/03366-output_PCD_B.csv 194256
+figshare_30860120/data/60403232/receipt.json 427
+figshare_30860120/data/60403283/receipt.json 431
+figshare_30860120/data/60403283/03366_001_004_NTOFB2.txt 197854
+figshare_30860120/data/60403241/receipt.json 431
+figshare_30860120/data/60403241/03366-output_nTOF_B2.csv 205488
+figshare_30860120/data/60403505/receipt.json 419
+figshare_30860120/data/60403505/09591_devB_ISC.txt 402700
+figshare_30860120/data/60403220/03366-output_dIdt.csv 195234
+figshare_30860120/data/60403220/receipt.json 425
+figshare_30860120/data/60403046/receipt.json 393
+figshare_30860120/data/60403046/shot.notes 4
+figshare_30860120/data/60403193/receipt.json 461
+figshare_30860120/data/60403193/Sequence  54   (UHSi241HS0125) _006.jpg 196325
+figshare_30860120/data/60403529/Ion detector designation.txt 225
+figshare_30860120/data/60403529/receipt.json 433
+figshare_30860120/data/60403013/receipt.json 429
+figshare_30860120/data/60403013/03369_001_002_NTOFA.txt 198804
+figshare_30860120/data/60403457/receipt.json 461
+figshare_30860120/data/60403457/Sequence  44   (UHSi241HS0125) _004.jpg 199314
+figshare_30860120/data/60402998/receipt.json 427
+figshare_30860120/data/60402998/03369_000_002_Bdot.txt 187950
+figshare_30860120/data/60403121/receipt.json 439
+figshare_30860120/data/60403121/03369_003_001_Anode_Rog_3.txt 53683
+figshare_30860120/data/60402971/delays-UM-2024-Oct_V2.xlsx 13657
+figshare_30860120/data/60402971/receipt.json 433
+figshare_30860120/data/60403277/receipt.json 429
+figshare_30860120/data/60403277/03366_002_003_pcd_B.txt 189031
+figshare_30860120/data/60403139/receipt.json 401
+figshare_30860120/data/60403139/BE_3369.Mcs 2304
+figshare_30860120/data/60403481/receipt.json 421
+figshare_30860120/data/60403481/09591_devB_Bdot.txt 408790
+figshare_30860120/data/60403004/receipt.json 431
+figshare_30860120/data/60403004/03369-output_nTOF_B2.csv 208555
+figshare_30860120/data/60403271/03366_000_002_Bdot.txt 188203
+figshare_30860120/data/60403271/receipt.json 427
+figshare_30860120/data/60403076/receipt.json 429
+figshare_30860120/data/60403076/03369_002_002_pcd_A.txt 184479
+figshare_30860120/data/60403358/03366_002_003_NTOFB1.txt 60225
+figshare_30860120/data/60403358/receipt.json 429
+figshare_30860120/data/60403043/receipt.json 429
+figshare_30860120/data/60403043/03369_001_003_FC_Mon.txt 58009
+figshare_30860120/data/60403469/receipt.json 461
+figshare_30860120/data/60403469/Sequence  44   (UHSi241HS0125) _011.jpg 189501
+figshare_30860120/data/60403301/receipt.json 439
+figshare_30860120/data/60403301/03366_001_001_Anode_Rog_1.txt 53669
+figshare_30860120/data/60403370/receipt.json 427
+figshare_30860120/data/60403370/03366_003_003_pcd_B.txt 50548
+figshare_30860120/data/60403472/Sequence  44   (UHSi241HS0125) _005.jpg 197849
+figshare_30860120/data/60403472/receipt.json 461
+figshare_30860120/data/60403007/receipt.json 441
+figshare_30860120/data/60403007/03369_000_001_Anode_Rog_1.txt 191757
+figshare_30860120/data/60403292/receipt.json 429
+figshare_30860120/data/60403292/03366_002_002_pcd_A.txt 184290
+figshare_30860120/data/60403208/receipt.json 461
+figshare_30860120/data/60403208/Sequence  54   (UHSi241HS0125) _011.jpg 188103
+figshare_30860120/data/60403148/receipt.json 453
+figshare_30860120/data/60403148/W 69_CR39_(3hod-NaOH-6M-80deg).jpg 1990206
+figshare_30860120/data/60403325/receipt.json 401
+figshare_30860120/data/60403325/shot.scopes 2703
+figshare_30860120/data/60403322/receipt.json 431
+figshare_30860120/data/60403322/03366_001_004_XUV_Mon.txt 50977
+figshare_30860120/data/60403049/receipt.json 403
+figshare_30860120/data/60403049/shot.supplies 418
+figshare_30860120/data/60403520/09591_devC_SiD12.5Ti.txt 580597
+figshare_30860120/data/60403520/receipt.json 431
+figshare_30860120/data/60403526/9591_Data.png 90144
+figshare_30860120/data/60403526/receipt.json 407
+figshare_30860120/data/60403295/receipt.json 391
+figshare_30860120/data/60403295/shot.math 8
+figshare_30860120/data/60403490/receipt.json 465
+figshare_30860120/data/60403490/shot9591-table-XP-2024-June-Xpinch_v4.xlsx 14733
+figshare_30860120/data/60403439/receipt.json 461
+figshare_30860120/data/60403439/Sequence  44   (UHSi241HS0125) _001.jpg 190318
+figshare_30860120/data/60402974/03369-output_dIdt.csv 194842
+figshare_30860120/data/60402974/receipt.json 425
+figshare_30860120/data/60402989/03369-output_nTOF_A2.csv 183608
+figshare_30860120/data/60402989/receipt.json 431
+figshare_30860120/data/60403523/receipt.json 419
+figshare_30860120/data/60403523/09591_devA_Bdot.txt 12048
+figshare_30860120/data/60403040/03369_001_001_Anode_Rog_1.txt 53585
+figshare_30860120/data/60403040/receipt.json 439
+figshare_30860120/data/60403010/03369-output_PCD_C.csv 198865
+figshare_30860120/data/60403010/receipt.json 427
+figshare_30860120/data/60403253/03366_000_003_FC_Mon.txt 189219
+figshare_30860120/data/60403253/receipt.json 431
+figshare_30860120/data/60403484/receipt.json 461
+figshare_30860120/data/60403484/Sequence  44   (UHSi241HS0125) _010.jpg 189986
+figshare_30860120/data/60403430/receipt.json 419
+figshare_30860120/data/60403430/3366Eoverview.tif 1064816
+figshare_30860120/data/60403451/receipt.json 461
+figshare_30860120/data/60403451/Sequence  44   (UHSi241HS0125) _003.jpg 201270
+figshare_30860120/data/60403478/Sequence  44   (UHSi241HS0125) _012.jpg 189625
+figshare_30860120/data/60403478/receipt.json 461
+figshare_30860120/data/60403061/03369_001_002_Bdot.txt 48520
+figshare_30860120/data/60403061/receipt.json 425
+figshare_30860120/data/60403022/receipt.json 431
+figshare_30860120/data/60403022/03369_001_004_NTOFB2.txt 195894
+figshare_30860120/data/60403181/receipt.json 461
+figshare_30860120/data/60403181/Sequence  54   (UHSi241HS0125) _008.jpg 193347
+figshare_30860120/data/60403178/receipt.json 461
+figshare_30860120/data/60403178/Sequence  54   (UHSi241HS0125) _010.jpg 187738
+figshare_30860120/data/60403376/receipt.json 427
+figshare_30860120/data/60403376/03366_003_004_pcd_C.txt 56376
+figshare_30860120/data/60403028/receipt.json 431
+figshare_30860120/data/60403028/03369_001_003_NTOFB1.txt 186848
+figshare_30860120/data/60403037/03369_002_001_Anode_Rog_3.txt 190356
+figshare_30860120/data/60403037/receipt.json 441
+figshare_30860120/data/60403223/receipt.json 423
+figshare_30860120/data/60403223/03366-output_FCC.csv 190250
+figshare_30860120/data/60403373/03366_003_002_pcd_A.txt 51640
+figshare_30860120/data/60403373/receipt.json 427
+figshare_30860120/data/60402977/receipt.json 423
+figshare_30860120/data/60402977/03369-output_FCC.csv 189991
+figshare_30860120/data/60403433/receipt.json 437
+figshare_30860120/data/60403433/3366E_mimosaturaci_50x.tif 1064816
+figshare_30860120/data/60403064/receipt.json 393
+figshare_30860120/data/60403064/shot.path 52
+figshare_30860120/data/60403229/03366-output_MCP.csv 189671
+figshare_30860120/data/60403229/receipt.json 423
+figshare_30860120/data/60403166/receipt.json 461
+figshare_30860120/data/60403166/Sequence  54   (UHSi241HS0125) _002.jpg 186766
+figshare_30860120/data/60403256/03366-output_nTOF_B1.csv 200707
+figshare_30860120/data/60403256/receipt.json 431
+figshare_30860120/data/60403454/receipt.json 461
+figshare_30860120/data/60403454/Sequence  44   (UHSi241HS0125) _006.jpg 195157
+figshare_30860120/data/60403112/03369_002_001_Anode_Rog_2.txt 51800
+figshare_30860120/data/60403112/receipt.json 439
+figshare_30860120/data/60403073/receipt.json 391
+figshare_30860120/data/60403073/shot.math 8
+figshare_30860120/data/60403136/receipt.json 401
+figshare_30860120/data/60403136/BE_3369.Asc 1221
+figshare_30860120/data/60403262/receipt.json 431
+figshare_30860120/data/60403262/03366_001_003_NTOFB1.txt 187043
+figshare_30860120/data/60403331/03366_002_001_Anode_Rog_2.txt 52125
+figshare_30860120/data/60403331/receipt.json 439
+figshare_30860120/data/60403466/Sequence  44   (UHSi241HS0125) _009.jpg 193456
+figshare_30860120/data/60403466/receipt.json 461
+figshare_30860120/data/60403337/03366_001_003_FC_Mon.txt 58668
+figshare_30860120/data/60403337/receipt.json 429
+figshare_30860120/data/60402983/receipt.json 423
+figshare_30860120/data/60402983/03369-output_MCP.csv 189521
+figshare_30860120/data/60403124/receipt.json 427
+figshare_30860120/data/60403124/03369_003_003_pcd_B.txt 51562
+figshare_30860120/data/60403502/receipt.json 421
+figshare_30860120/data/60403502/09591_devC_Bdot.txt 686375
+figshare_30860120/data/60403259/03366_001_002_NTOFA.txt 198475
+figshare_30860120/data/60403259/receipt.json 429
+figshare_30860120/data/60403265/receipt.json 431
+figshare_30860120/data/60403265/03366-output_nTOF_A2.csv 193055
+figshare_30860120/data/60403517/09591_devC_SiD10umAl.txt 567991
+figshare_30860120/data/60403517/receipt.json 431
+figshare_30860120/data/60403001/03369_000_004_XUV_Mon.txt 186175
+figshare_30860120/data/60403001/receipt.json 433
+figshare_30860120/data/60403298/receipt.json 399
+figshare_30860120/data/60403298/scopes.txt 1644
+figshare_30860120/data/60403511/receipt.json 435
+figshare_30860120/data/60403511/09591_devC_PCD6umMylar.txt 591391
+figshare_30860120/data/60403316/receipt.json 401
+figshare_30860120/data/60403316/shot.cameras 165
+figshare_30860120/data/60403190/receipt.json 461
+figshare_30860120/data/60403190/Sequence  54   (UHSi241HS0125) _007.jpg 191605
+figshare_30860120/data/60403157/receipt.json 461
+figshare_30860120/data/60403157/Sequence  54   (UHSi241HS0125) _005.jpg 199230
+figshare_30860120/data/60403388/shot.data 960803
+figshare_30860120/data/60403388/receipt.json 401
+figshare_30860120/data/60403070/3526.csv 828343
+figshare_30860120/data/60403070/receipt.json 399
+
+Full console and rotated archives: tool_logs/813dc0b4abe14b02ac88ae8711e4140f/

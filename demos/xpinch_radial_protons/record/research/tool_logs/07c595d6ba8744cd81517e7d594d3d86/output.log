@@ -1,0 +1,70 @@
+# X-pinch径向MeV质子的机制判别：8小时单轨有界报告
+
+**最强结论：径向MeV终态不能单凭方向识别电场做功方向。给定场见证中，质子由约2.998852 MeV轴向电功供能、在Er=0时以99.453590°出射；既有独立审查支持这一有条件的局部结论。新增有限闭合回流与锥面损失模型仍记录18条条件性近径向逃逸，但尚未获独立科学裁决。原始目标——在实验约束下自洽复现Klir等的观测、排除竞争场源并验证修正假说——仍未解决。** 实验范围内的传统轴向供能解释未被证伪；电流中断径向供能尚未被确立为原因。
+
+自洽电子输运配对的氢增能差−0.002699275706 J，而两例完整能量残差绝对值之和1.498115087966 J，未达到冻结的0.000539855141 J归因门限。因此当前最有根据的判断是保留轴向供能磁偏转与径向电场供能两种解释；电流中断、电子逸失及电子束集体场的来源归因仍未分开。
+
+最重要的新边界是**局域Ez相对电流的极性、沿质子路径的积分和持续时间，以及实际回流位置是否允许这些见证**。目前施加的3.0/3.3 MV静态轴向场没有实验可达性依据。固定三例中，3.3 MV下case1以3.298747 MeV、76.946778°在0.234746 ns近径向首逃逸；其余两例先经轴孔离开，详见供能比较表。新的同步局域电磁场与回流测量，或者具有可追溯外供能、CH2反馈、有限导体和合格分量功诊断的自洽计算，才会改变该判断。本阶段先核验保存轨迹和公开资料，随后完成预先固定三例的3.0/3.3 MV比较及独立数值控制；proof轨始终关闭。
+
+## 实验目标、输入和独立审查范围
+
+原目标保持不变：以传统轴向电场主导假设为起点，在实验约束下自洽复现径向发射，区分电功方向及磁偏转，挑战径向场竞争来源，并检验未用于调参的预测。8小时单轨，proof关闭；按主机补偿中断后的当前执行窗口，计算截止1796485461.0605636，研究截止1796486361.0605636，保留900秒报告余量。旧快照中的预算耗尽判断不适用于当前窗口；已有子周期与科学门控不重置。局部时序分析保持原1800秒累计周期，不重置任何退出分配。
+
+实验来源：Klir等，Phys. Rev. Lett. **136**, 145101 (2026)，DOI [10.1103/qdgp-tydj](https://doi.org/10.1103/qdgp-tydj)。原始[PDF](klir2026.pdf)、[全文](klir2026.txt)、[书目信息](paper-metadata.json)、[输入映射](EXPERIMENT_INPUT_MAP.md)及INPUT_SOURCES.json保留。论文报告最高约3.3 MeV、近径向发射，推断高能虚源约210 μm直径、270 μm高、发射持续时间<1 ns；这些诊断量不能由初始化球半径或首次计算边界时间代替。电极为60°锥及直径1 mm轴孔；参考间隙2.5 mm，总电流约240–300 kA。瞬态局域Ez、电荷亏损、ne、Te、局域CH2质量分数、储库供能和返回电流分配没有足以唯一确定本次计算的测量。
+
+独立科学审查review_d04c77dd7df797146564429d接受给定场内局部见证，整体root仍needs_revision/unresolved。其认可不涵盖实验场可达性、PIC精度或新增时序。有限电极静电方法的独立准许仅限指定真空电荷源的平均源面电势和几何需求诊断。全局策略global_102a7ac0524fa4b78b4481b7保持对相关PIC证据的归因限制；本报告没有恢复其科学资格。方法检查、探索输出核验和独立科学接受是不同权限。独立裁决完整副本见[final_claim_review.json](final_claim_review.json)。原始阈值文本的可读取性在该裁决中仍被列为缺口；后补引用不追溯修改其裁决。独立报告report_7ff25b24380f9651fb0e6b46随后接受有限回流的有界报告及数值控制叙述，未批准新科学主张或提升探索阶段，未独立解码PNG/NPZ。最新全局计划global_a8bd85cfe1e5773a2766371c的科学限制继续有效；其早于成功审计/后继公式控制的失败状态描述由本报告按实际回执更新，非撤销科学限制。
+
+## 条件轴向供能见证及本轮时序判别
+
+原计算exp_35f0f72c478f6347343b4c04从10 eV质子出发，在指定静态3 MV轴向电势和柱电流环向磁场中推进；Er=0，平面吸收端面z=0、2.5 mm，径向首边界r=5 mm。相对极性sign=+表示I与Ez同向，sign=−表示反向。扫描反向160条有28条MeV近径向首逃逸，同向160条为0；计数不代表概率，同向零计数不排除连续参数域。反向28条末态能量2.99596–2.99963 MeV、角77.815–99.486°，边界时间0.22805–0.39719 ns。反向局域电势是否在实验形成仍未知。完整条件和控制见[AXIAL_FINDINGS.md](AXIAL_FINDINGS.md)，阈值原件见AXIAL_IMMUTABLE_REFERENCES.json。
+
+case 1：末态2.998862 MeV、99.453590°，独立积分轴向电功2.998852 MeV。Boris控制exp_d01b413d3cf6bc0069e4f12d在60个选例中首事件一致；最细步长最大角差0.0021583°、位置差0.0038297 μm。最坏沿程势能误差随0.02/0.01/0.005 ps步长约54.2267/13.5603/3.39002 eV，不能用很小末态误差遮蔽；原计划未冻结该项独立阈值。这是同物理模型的独立推进实现，非独立实验重复。既有zero_e对照实际上同时令电流为零，只检验自由飞行；uniform_b仅覆盖低能、小回旋角，均不能冒充相同几何和相同电流的零轴向电压配对。
+
+本轮方向retained_orbit_timing，冻结计划note_4882f6e179a30cba3bb8b9b4；承接已revise的9B意见14a3050214c54411acef8cf5e00fd790及Director director_d9c37c84273679f44e60211a。只读保存数据，不重新积分。分析exp_0deb5e55e360859f26dae706和核对exp_d0834a2e69c4b768a907cf53分别耗时1.00886、0.85635秒；这是程序运行成本，不能代表含准备和审查的完整周期成本。
+
+冻结指标为Δt=t60−t90：t90是首次达到90%末态动能的时刻，t60是首次达到相对+z轴60°的时刻。Δt>10 ps、事件括区间<1 ps、末态K差<1e−6 MeV为局部规划分离出口；Δt≤0为重叠；0–10 ps、未跨阈值或分辨率不足保持未决。此次使用相邻保存点区间传播：若t60∈[a,b]、t90∈[c,d]，则Δt∈[a−d,b−c]，不只比较点估计。
+
+|case|t90区间(ps)|t60区间(ps)|Δt区间(ps)|首事件及解释|
+|---|---:|---:|---:|---|
+|1|12.72469–12.75477|28.17214–28.42214|15.41737–15.69744|径向边界；保存子集分离|
+|2|43.96752–44.08319|60.66478–60.91478|16.58159–16.94726|径向边界；保存子集分离|
+|9|12.71062–12.73977|28.36307–28.61307|15.62330–15.90245|径向边界；保存子集分离|
+|5|12.72292–12.75297|未达到|未定义|同向对照先撞上电极；不能赋成零延迟|
+
+全部10条保存轨迹ID为0、1、2、4、5、9、213、229、230、238；均核对原表末态、时间严格递增及有限值。依据原表K≥1 MeV、首事件radial_boundary、60°≤末角≤120°选择28条；只有1、2、9保存历史。缺失ID为10、17、25、33、41、49、161、162、169、170、177、178、185、193、194、201、209、210、217、225、241、242、257、258、273。不从已保存成功例估计整个集合的时序，更不估计发生概率。
+
+源身份核对通过：axial_cold_start.py SHA256 a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb；axial_table.json SHA256 3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153；axial_traces.npz SHA256 5b17910a41faf27fd268d440f850c5d0dd3c9e1153464dc59b9b42a3660dcd61。实际回执、冻结来源和逐例核对保存在timing_inputs/及[timing_verification.json](timing_verification.json)。
+
+全部保存轨迹的最大端点K差3.97993e−12 MeV、角差7.55476e−8°、位置差1.83775e−7 μm、时间差8.05485e−10 ps。最大阈值事件保存点跨度0.25 ps。源状态实际保存独立积分的Wz(t)，并非用ΔK构造；独立重算K后最大|K−K0−Wz|为4.86722e−13 MeV。原模型Wr=0。小残差只检查这一给定场数据的功一致性，不是PIC或实验场精度。
+
+**60°是登记的转向代理，不是磁偏转起点；t90是动能阈值，不是独立电功事件。** Wz历史虽存在，两者仍不能互相替代。
+ROWS [{"case_id": 1, "voltage_mv": 3.0, "sign": -1, "current_ka": 260, "event": "radial_boundary", "end_ns": 0.24375128032817736, "end_x_mm": 5.0, "end_z_mm": 1.8748037953799277, "energy_mev": 2.998862004739663, "wz_mev": 2.9988520047392764, "wr_mev": 0.0, "angle_deg": 78.88830823652569, "kr_mev": 2.8874787272376254, "kz_mev": 0.11138327750203758, "ez_v_per_m": 0.0, "by_t": -0.0, "btheta_t": -0.0, "aperture_loss": false, "conductor_loss": false, "axis_crossed": false, "qualifies_315": false}, {"case_id": 1, "voltage_mv": 3.3, "sign": -1, "current_ka": 260, "event": "radial_boundary", "end_ns": 0.23474648984347682, "end_x_mm": 4.999999999999999, "end_z_mm": 2.0479031611961522, "energy_mev": 3.29874720521366, "wz_mev": 3.2987372052134005, "wr_mev": 0.0, "angle_deg": 76.94677760278815, "kr_mev": 3.130474950824297, "kz_mev": 0.16827225438936305, "ez_v_per_m": 0.0, "by_t": -1.577299470343466e-30, "btheta_t": -1.577299470343466e-30, "aperture_loss": false, "conductor_loss": false, "axis_crossed": false, "qualifies_315": true}, {"case_id": 5, "voltage_mv": 3.0, "sign": 1, "current_ka": 260, "event": "upper_aperture", "end_ns": 0.11547315935444476, "end_x_mm": -0.0024076614053227317, "end_z_mm": 2.500000000000002, "energy_mev": 2.998862004739488, "wz_mev": 2.998852004739079, "wr_mev": 0.0, "angle_deg": 0.588461502125001, "kr_mev": 0.00031632393784977465, "kz_mev": 2.9985456808016377, "ez_v_per_m": 0.0, "by_t": -69.55463060255823, "btheta_t": 69.55463060255823, "aperture_loss": true, "conductor_loss": false, "axis_crossed": true, "qualifies_315": false}, {"case_id": 5, "voltage_mv": 3.3, "sign": 1, "current_ka": 260, "event": "upper_aperture", "end_ns": 0.11013617731030312, "end_x_mm": -0.0010311070431634865, "end_z_mm": 2.5, "energy_mev": 3.2987472052130826, "wz_mev": 3.2987372052127966, "wr_mev": 0.0, "angle_deg": 1.4453042819771336, "kr_mev": 0.0020986027177392528, "kz_mev": 3.296648602495343, "ez_v_per_m": 0.0, "by_t": -29.78753428515119, "btheta_t": 29.78753428515119, "aperture_loss": true, "conductor_loss": false, "axis_crossed": true, "qualifies_315": false}, {"case_id": 229, "voltage_mv": 3.0, "sign": 1, "current_ka": 300, "event": "upper_aperture", "end_ns": 0.12726496540279905, "end_x_mm": 0.12031856862620902, "end_z_mm": 2.5, "energy_mev": 2.9988620047363526, "wz_mev": 2.9988520047382634, "wr_mev": 0.0, "angle_deg": 17.520730058395554, "kr_mev": 0.27179169010227555, "kz_mev": 2.7270703146340773, "ez_v_per_m": 0.0, "by_t": 249.04939178344796, "btheta_t": 249.04939178344796, "aperture_loss": true, "conductor_loss": false, "axis_crossed": true, "qualifies_315": false}, {"case_id": 229, "voltage_mv": 3.3, "sign": 1, "current_ka": 300, "event": "upper_aperture", "end_ns": 0.12077894051456436, "end_x_mm": 0.0837430233333217, "end_z_mm": 2.5, "energy_mev": 3.2987472052118787, "wz_mev": 3.2987372052134454, "wr_mev": 0.0, "angle_deg": 24.381234789086978, "kr_mev": 0.5621359276743103, "kz_mev": 2.7366112775375684, "ez_v_per_m": 0.0, "by_t": 358.0378428917743, "btheta_t": 358.0378428917743, "aperture_loss": true, "conductor_loss": false, "axis_crossed": true, "qualifies_315": false}]
+API (report='RESULTS.md', **kw) (reason, **kw)
+GUIDE rks worker inference; experiments, host supervision and the original clock continue.
+  New operator steering wakes you. Do not repeatedly poll unchanged status while waiting.
+- With the research director enabled, request actual assistance using
+  h=lab.request_help('Specific problem and what you tried',
+    success_criteria='Required answer, patch or diagnostic and how to check it',
+    context='Relevant reasoning, observations and unresolved uncertainty', files=['calc.py'])
+  This queues prompt director attention.
+  Set feedback_requirement='required' when you need the returned result before
+  finalizing, or 'advisory' for optional assistance. This declaration is frozen
+  with the request before dispatch; omitting it leaves legacy need unspecified.
+  Use lab.wait to wait for required feedback; the declaration alone does not park you.
+  It does not block independent work or grant scientific approval or permissions.
+  The director can return advice or assign
+  multiple temporary workers with separate workspaces. They inherit your frozen
+  context and attached files, and return explicit artifacts and checks. You may
+  continue independent work, or call lab.wait('Await the requested help',
+  help_requests=[h['id']]) and end the turn. lab.help_status(h['id']) returns the
+  helper results, failures and unresolved issues. A resolved request means a response
+  is available, not that the original problem or scientific claim is solved.
+  Inspect returned artifacts before use. lab.import_helper_artifact('helper_ID',
+  'patch.py', 'candidate_patch.py') verifies its recorded hash and copies it without
+  overwriting your files. Imported code/results remain unreviewed; apply the normal
+  execution, method and scientific checks. Helpers never approve claims.
+- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+  cases=[['case1'],['case2']], acceptance='predeclared quantitative decision rule',
+  inputs=[], capability=None, parent='root', rationale='smallest justified change and why').
+  parent may be an earlier commit_ID, preserving a branching 
+FILES [('energy_necessity.json', True), ('energy_tail_control.json', False), ('fixed_voltage_findings.json', True), ('post_voltage_decompose_request.json', True)]

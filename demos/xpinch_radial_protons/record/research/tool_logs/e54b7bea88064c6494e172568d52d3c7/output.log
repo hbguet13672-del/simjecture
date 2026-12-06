@@ -1,0 +1,118 @@
+remaining 13833.860050439835
+exploration {"schema_version": 1, "revision": 61, "constraints": {"operator_protocol": "按上述原始命题开展8小时单轨自主研究。不启动proof轨。原论文与书目信息见research/klir2026.pdf、research/klir2026.txt及research/paper-metadata.json。", "requirements": {}}, "goal": "以 Klir 等人在 Phys. Rev. Lett. 136, 145101 (2026) 中观测到的 X-pinch 高能质子径向发射现象为实验反例，以传统的轴向电场主导离子加速理论为初始假设，通过反例驱动的自洽等离子体数值仿真，在实验约束下复现该反常现象，区分径向电场直接加速与轴向加速后的磁场偏转，探索并证伪竞争性物理机制，最终建立能够解释实验反例、明确适用条件并给出独立可检验预测的修正物理假设。", "root": "root", "active": "finite_electrode_source_budget", "recommended": null, "plan": "note_d0aa6291d3b2b8dda1cd4f70", "phase": "reflect_or_deliver", "decision_reason": "Compare the reviewer's next test with feasible alternatives or document its blocker", "stop_recommended": false, "handoff_requirements": {"required": true, "directions": [], "untested_review_refs": ["review_d04c77dd7df797146564429d"], "review_refs": ["review_d04c77dd7df797146564429d"], "pending_review_refs": []}, "handoff_review_mode": "independent_director", "handoff_request": null, "handoff_review_history": [], "review_feedback": [{"claim_id": "root", "decision": "needs_revision", "directions": ["axial_cold_start"], "disposition": "unresolved", "evidence_gaps": ["缺少可检查的原论文约束提取及其与模拟输入的对应关系，尤其是轴向电势幅值与空间分布、相对极性、真实电极几何和返回电流；当前给定场见证尚未建立实验可实现性。", "提交的两个实验均为给定静态场中的测试粒子计算，没有自洽等离子体演化、CH2组分反馈、电磁能量闭合或相应求解器的演化与边界资格验证，不能据此认定已在实验约束下复现能谱、角分布及源时空尺度。", "没有提交电流中断、电子束和库仑爆炸之间的受控比较，也没有支持修正物理假说及独立预测的证据。此处是整体命题的支持缺口，并非接受一个充分物理反例的先决条件。", "AXIAL_FINDINGS.md、所引既往审查及冻结阈值缺少可读取的完整引用；现有结果可验证具体数值和局部收敛，不能验证阈值的原始定义与承诺时
+status keys ['global_goal_review', 'finalization', 'report_assessments', 'worker_wait', 'help_requests', 'helper_tasks', 'workflow', 'hypothesis', 'remaining_seconds', 'deadline', 'resource_limits', 'artifact_policy', 'artifact_storage', 'resource_policy', 'registration', 'storage_adjustments', 'execution_storage', 'solver_development', 'completion_policy', 'original_disposition', 'completed', 'scientific_completed', 'campaign_closeout', 'experiments', 'commitments', 'reviews', 'methods', 'capability_additions', 'progress', 'exploration', 'budget', 'audit']
+api (source, args=(), **kw) (statement, **kw)
+plan {
+  "id": "note_e8b11d92af1d770ff41f2381",
+  "created_at": 1796461798.5207148,
+  "authority": "worker_note",
+  "statement": "继承9B revise 1806394a67f245e0bf898213f6c8a033；执行global_102a7ac0524fa4b78b4481b7有限间隙动态能力门控。源码xpinch_transport.py、transport_source.py、transport_hooks.py、xpinch_repaired.py及EXPERIMENT_INPUT_MAP.md为检查对象。对2.5mm间隙、60deg全锥角、0.5mm孔半径、260kA的电极储库、回流及270um中性局域重分配检查可表示性；绑定已有实际吞吐、场尺度和账本误差。门控不通过则记录缺项并综合，不执行不变周期柱或替换静电代理。上限1800秒且受原3000秒桥接剩余额度限制；保留1800秒综合审查与900秒报告。先前note的source_files字段被API拒绝，无执行或科学含义。",
+  "kind": "next_test",
+  "experiments": [],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": null,
+  "evidence_bindings": {}
+}
+ack {
+  "id": "global_102a7ac0524fa4b78b4481b7",
+  "created_at": 1796461715.4946396,
+  "status": "ready",
+  "track": "root",
+  "instructions": "Retain all existing research structures and original goal definitions. Keep root active and proof disabled. Treat the original main proposition as a hypothesis to test, including the possibility that axial acceleration remains viable. Close interpretation of the initial-energy and finite-electrode calculations using their existing outputs; do not repeat these audits or enlarge static scans. Preserve original residuals, failed receipts, and provenance. Apply the scientific holds without discarding their diagnostic observations. The next solver evolution must address finite-gap field generation with explicit charge and energy supply. The electrostatic sphere and the prescribed 3 MV orbit cannot substitute for that evolution. Use at most 9400 additional seconds for the three designs below, including preparation, analysis, and relevant controls, capped further by the host's actual unspent allocations and remaining time. The first design also remains within the unspent portion of the original cumulative 3000-second bridge allocation; do not reset th
+next exists False
+files ['finite_gap_gate_plan.json', 'resume_gate_status.json', 'gate_live_status.json', 'finite_gap_gate_ack.json', 'finite_gap_gate_direction.json', 'finite_gap_gate_registration.json']
+guide
+ waived. lab.run defaults to stage='evidence',
+  which requires method approval for instrument-backed evidence or an explicit operator
+  methods requirement. Unused installed tools do not require qualification; ordinary Python
+  experiments do not acquire a methods gate merely because other tools are available.
+  An older study's frozen whole-study methods policy still applies after resume.
+  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+  with measurements={'mean_mm': ['analysis.json', 'mean_mm']} for fields to recover in reports.
+  Pass plan=selected['plan'] for a direction-specific diagnostic. This preserves frozen
+  postprocessing, arithmetic checks and diagnostic receipts before
+  method approval. These are exploration, never claim evidence. Link the source experiment
+  with parent_experiment='exp_ID'. To use an analysis in a claim, qualify the method and
+  run fresh evidence; never relabel old exploratory output or bypass review.
+  Use the read-only MPI helper at os.environ['SIMJECTURE_MPI_HELPER'] for Open MPI jobs:
+  subprocess.run([sys.executable, os.environ['SIMJECTURE_MPI_HELPER'], '--ranks', '4',
+    '--launcher', '/usr/bin/orterun', '--', './flash4'], check=True).
+  It maps the assigned CPU reservation into explicit local slots and rejects over-allocation.
+  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+  To expose physical coverage and measured cost, register a successful JSON output:
+  lab.progress(experiment='exp_ID', output='result.json', path='actual_end_ns',
+    quantity='3D physical time reached', unit='ns', target=20.5, baseline=0,
+    estimate_rate=True, series='same-model-grid-seeded',
+    limitations=['Core has only three cells across; startup throughput may change']).
+  The target, units, baseline and series are your declarations, not acceptance criteria.
+  The host verifies the recorded value and shows a linear same-case throughput estimate.
+  Separate di
+lab signatures
+(operation='tree', payload=None, **kw)
+lab source API only
+# Generated local scientific client.
+import json, subprocess
+class Client:
+    def _call(self, operation, /, **arguments):
+        p = subprocess.run(['/home/lenovo/src/simjecture/.venv/bin/python', '-m', 'conjecture_solver.research_service',
+            '--root', '/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205', '--call', operation], input=json.dumps(arguments),
+            capture_output=True, text=True, env=__import__('os').environ | {
+                'PYTHONPATH': '/home/lenovo/.local/state/simjecture/runs/xpinch-klir-single-8h-6.1sol-20261205/runtime/src'})
+        receipt = json.loads(p.stdout)
+        if not receipt['ok']: raise RuntimeError(receipt['error'])
+        return receipt['result']
+    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+    def search_literature(self, query, purpose, max_results=5):
+        return self._call('search_literature', query=query, purpose=purpose,
+                          max_results=max_results)
+    def analyze(self, source, args=(), **kw):
+        # Frozen exploratory analysis; cannot approve or support a claim.
+        return self._call('analyze', source=source, args=args, **kw)
+    def progress(self, **kw): return self._call('progress', **kw)
+    def cancel(self, experiment, **kw): return self._call('cancel', experiment=experiment, **kw)
+    def director_status(self): return self._call('director_status')
+    def global_review_status(self): return self._call('global_review_status')
+    def global_review_ack(self, decision, **kw):
+        return self._call('global_review_ack', decision=decision, **kw)
+    def director_ack(self, decision, **kw):
+        return self._call('director_ack', decision=decision, **kw)
+    def request_time(self, **kw): return self._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_status')
+    def reproduce_anchor(self, **kw): return self._call('reproduce_anchor', **kw)
+    def method(self, **kw): return self._call('method', **kw)
+    def register_capability(self, name, **kw):
+        return self._call('register_capability', name=name, **kw)
+    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+    def notes(self, **kw): return self._call('notes', **kw)
+    def brief(self, **kw): return self._call('brief', **kw)
+    def compare(self, experiments, metrics):
+        return self._call('compare', experiments=experiments, metrics=metrics)
+    def explore(self, operation='tree', payload=None, **kw):
+        return self._call('explore', operation=operation, payload=payload, **kw)
+    def taste(self, operation='state', payload=None, **kw):
+        return self._call('taste', operation=operation, payload=payload, **kw)
+lab = Client()
+

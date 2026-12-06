@@ -1,0 +1,319 @@
+director_ack (decision, **kw)
+review (experiments, conclusion, **kw)
+method (**kw)
+note (statement, **kw)
+analyze (source, args=(), **kw)
+Open RESULTS.md with your present answer to the original question. For a causal question,
+say which explanation the evidence favors and why, or what the evidence establishes
+if the causes remain indistinguishable. Cite the measurements and receipts before proposing
+further work. Submit it to independent report assessment. Preserve unresolved and failed
+outcomes, deadlines and operator guidance. Report acceptance is separate from claim review.
+Goal execution contract: define target_observables.required_features from the question
+(necessary geometry/physics/inference), without prescribing a solver or literature list.
+Direct tests declare model_features; a validated reduction cites its independently supported
+claim/review and scope. Every proxy/control links bridge_to a concrete direct direction
+(propose the direct test and its controls in one batch if useful). A pilot uses pilot_for
+and bridge_test, retains necessary model_features, runs at stage=exploration within its
+estimated_seconds and pilot_max_seconds, and records actual finite outputs/throughput.
+A forecast-only expensive full route is not evidence of infeasibility: propose a bounded
+pilot before dismissing it. Default scheduling prefers an untested original-goal prototype;
+choose a different eligible test only for a concrete scientific reason. A pilot is not a
+qualified full experiment or an answer. Refine proxies when their result changes the linked
+original-goal test. Use progress(..., estimate_rate=True, cost_context=..., scaling_argument=...)
+with actual receipt values; select(direction=ID, empirical_cost=...) attaches the forecast
+to the existing full test without reproposing it. Forecasts require matching source/runtime,
+inputs, hardware, numerical context and only the declared physical-extent argument may vary.
+Declare storage_forecast raw_bytes/temporary_bytes/archive_bytes for material output volume;
+include simultaneously existing copies. Failed receipts may retain hashed partial files,
+which must never be described as complete or scientifically validated.
+
+Resource allocation contract: each substantive direction declares discrimination_cycle.
+Budget the minimal complete comparison, including necessary controls, analysis and review;
+explain unnecessary phases rather than requiring every possible verification. Define scoped
+numerical exit rules before execution. Use update_cycle with actual receipt/review IDs to
+complete steps. Independent controls need distinct receipts. For an unidentifiable result,
+update_cycle(inconclusive=true, evidence_refs=[...], restart_conditions=[...], reason=...).
+Missing peaks and unrecovered local state do not establish small effects or absence of memory.
+A planning exit changes future allocation, never a scientific verdict or an active job's limit.
+If the original question is too broad, refine its subproblems/rivals autonomously with decompose
+inside the original scope and budget. Root wording and original acceptance criteria remain fixed.
+Use planning_issue_catalog IDs and progress fractions for bounded decision-loss reduction in
+strategy forecasts; an explicit no_gain_reason distinguishes zero value from unknown value.
+
+Define main_proposition as the explicit testable proposition about the original question,
+then 2-6 fixed goal_criteria in initial decompose: description, weights summing to 1,
+and complete_when. Keep them tied to the ORIGINAL proposition across pivots. After real
+outcomes use score_goal criterion_scores (completion 0..1, evidence_refs, finding, remaining)
+or include goal_progress in the existing settle reflection. Engineering work earns zero.
+The host displays provisional and independently reviewed scores separately; a score never
+substitutes for a conclusion or automatically ends research.
+Keep three evidence lines in research_support: main_support, main_refutation, and
+comparable_goals (established results with comparable scientific value, not possible ideas).
+Main support and refutation are COMPLEMENTARY: S and 1-S. The host couples their
+ratings; strengthening one lowers the other. Separately give evidence_adequacy 0..1;
+without actual evidence use neutral 0.5/0.5 and adequacy 0, not false certainty.
+Each supplies statement, support 0..1, argument, actual evidence_refs, scope and limitations;
+comparable goals also explain comparable_value_reason. Lead with strongest_conclusion.
+A low root support/refutation rating is not a reason to repeat inconclusive boilerplate:
+pursue an attainable equally valuable scientific result within the research scope.
+
+Jump execution is enabled. Supply jump_forecast on promising concrete experiments:
+goal_contribution, success_probability (chance of an interpretable result within resources,
+not chance that a hypothesis is true), and criterion_refs from the original goal. These
+are strong-Worker estimates, not calibrated probabilities. When thresholds are met, the
+host recommends the highest contribution*success candidate among feasible experiments.
+Select that direction, implement its best test and call run_direction_probe at stage=evidence
+or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+those are deferred, not prerequisites. The host automatically marks jump_execution,
+freezes actual sources/results, and queues retrospective method review AFTER completion.
+While awaiting that review, measurements are provisional; rejection withdraws eligibility,
+approval permits ordinary independent scientific claim review. Do not run a repeat solely
+for retrospective paperwork. Preserve original scope, actual numerical controls, execution
+identity, user tool permissions and resource limits. Continue research after the test.
+
+This study uses Goal-Constrained Free Exploration, the enhanced exploration workflow.
+Run the complete loop autonomously: macro decomposition -> breadth validation ->
+scientific-value selection -> deeper experiments -> evidence-driven macro redecomposition.
+Before proposing experiments call explore('decompose', ...): partition the ORIGINAL
+question into subproblems with goal_contribution, frozen scope_refs, success_criteria,
+candidate hypotheses (statement, assumptions, falsifier) and priorities. Declare
+`target_observables` with physical units and operational definitions of the original goal
+(e.g. standoff distance relative to the obstacle, not magnetic pressure as a substitute).
+For each experiment declare contribution_kind: direct, constraint, prerequisite or
+numerical_control. A direct test measures the target; a constraint must distinguish
+opposite scientific decisions; prerequisites name bridge_test explaining the next actual
+test of the original quantity. A useful conditional result need not settle the root.
+Inspect the action schema first. Design distinct initial low-cost tests across the leaf
+subproblems, rather than immediately optimizing one hypothesis. Bind each Direction to subproblem,
+hypothesis_ids and scope_refs. Supply evidence_context and exact measurement_definitions
+when observations could transfer. Prediction.mechanism identifies a declared hypothesis.
+Use MCTS as scheduling advice. The strong Worker may choose another eligible in-scope
+experiment with a stated reason. For a major mechanism/method decision compare 2-4
+alternatives with research_direction('prepare', {'direction': ID, 'novelty': false});
+use novelty=true for a new scientific idea requiring SciMON iteration. A ready first
+discriminating test can select and run immediately. Continue numerical controls under
+the same immutable plan. Use actual experimental
+tools, counterexample search, minimal hypothesis repair, numerical controls and independent
+claim review. Experiment receipts are real rollouts; engineering success is not discovery.
+After a meaningful completed measurement/control batch, call scientific_record('settle', {})
+to reflect once and update ACE/ExpeL. Do not repeat this for every grid point. When new
+evidence changes strategy or progress stalls, use scientific_record('strategy', {}) before
+replanning. These are event-driven decisions, not prerequisites to every select/run.
+After checked measurements, assess each branch with actual evidence_refs, explanation
+contribution, mechanism identification, counterexample significance, unresolved questions,
+followup_potential and rationale. Reliability is computed by the host. Assessments are
+judgments for scheduling, not scientific certification. If reward_policy=bayesian_surprise,
+elicit independent boolean belief_prior_samples before experimentation and posterior_samples
+after reading results. Keep the sample count equal; do not invent or summarize sampling runs.
+Use link_evidence(source, target, metric_map, rationale) for matching physical contexts,
+units, conditions and controls; preregister links when possible. Shared evidence changes
+other branches' provisional prediction status without fabricating a new experiment or
+granting independent claim approval. Inspect current inferences before duplicating a test.
+With new evidence, revise the MACRO structure using decompose operation split, merge,
+reorganize, supplement or reprioritize. Send the COMPLETE new subproblem tree, predecessor
+lineage, explicit reassignments of existing branches, evidence_refs and scientific rationale.
+Keep every old branch and receipt traceable. Periodic or counterexample-triggered reframe
+requests must be handled before more experiments. A split/merge is more than a new
+"""Frozen-plan zero-source and charge-reversal checks; no new physical domain."""
+import json,hashlib,time
+from pathlib import Path
+import numpy as np
+text=Path('electrode_bem.py').read_text()
+ns={};exec(compile(text.split('t0=time.monotonic();mode=')[0],'electrode_bem.py','exec'),ns)
+p=ns['panels'](128)
+a,b,r,z,s=p
+A=ns['matrix'](r,z,p)
+# Preserve the same self-panel definition, independently apply RHS changes.
+from scipy.integrate import quad
+for j in range(len(r)):
+ def f(t):
+  rp=r[j]+t
+  return float(ns['kernel'](r[j],z[j],rp,z[j]+s[j]*t)*rp/((b[j]**2-a[j]**2)/2))
+ h=(b[j]-a[j])/2
+ A[j,j]=quad(f,-h,0,epsabs=1e-9,limit=100)[0]+quad(f,0,h,epsabs=1e-9,limit=100)[0]
+src=1/np.sqrt(r*r+z*z)
+qpos=np.linalg.solve(A,-src);qneg=np.linalg.solve(A,src);qzero=np.linalg.solve(A,np.zeros_like(src))
+exactcenter=ns['matrix'](np.array([0.]),np.array([0.]),p,64)[0]@qpos
+oldcenter=np.sum(qpos/np.sqrt(r*r+z*z))
+# The surface mean of harmonic induced potential must equal center value.
+x,w=np.polynomial.legendre.leggauss(80);R=.105
+surface=ns['matrix'](R*np.sqrt(1-x*x),R*x,p,64)@qpos
+mean=w@surface/2
+out={'zero_source_charge_max':float(np.max(abs(qzero))),'reverse_charge_relative':float(np.max(abs(qpos+qneg))/np.max(abs(qpos))),'center_quadrature_relative_voltage':float(abs(R*(exactcenter-oldcenter))/(1+R*exactcenter)),'mean_value_relative_voltage':float(abs(R*(mean-exactcenter))/(1+R*exactcenter)),'reference_voltage_ratio_panel_integrated':float(1+R*exactcenter),'source_sha256':hashlib.sha256(text.encode()).hexdigest(),'source_experiments':['exp_f746809d1673b2a05684a66d','exp_01bb0dc382f479be95871b57'],'scope':'Numerical linearity and harmonic averaging controls only; same frozen reference geometry; no plasma or dynamic evidence.'}
+Path('electrode_linearity.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+print(json.dumps(out))
+{
+  "id": "finite_electrode_source_budget",
+  "title": "有限锥电极与轴孔对局域电荷源需求的条件检验",
+  "question": "论文几何是否使105um指定球源的平均电势相对孤立球改变超过10%？",
+  "mechanism": "轴对称静电边界元求等势导体诱导电荷；球外势等同中心点源，诱导势在球内调和，其球面均值等于中心值。冻结源与等势条件，仅检验静电需求，不能解释电荷形成和动态电功。",
+  "observable": "平均电势比、修正需求电荷nC、面板细化差、像电荷解析差及导体面残差。",
+  "test": "R=105um，gap=2.5mm，孔半径0.5mm，外径参数5mm，锥半角30deg；比较有孔平面、锥及孤立球。变间隙2.1/2.8mm、z/L=.1/.5/.9及外半径2.5/10mm。64/128/256面板加密，独立回执以大圆盘逼近接地平面的像电荷解析解。",
+  "controls": [
+    "独立回执对接地平面像电荷解析解，最终误差<1%。",
+    "面板加密后修正需求电荷差<1%；导体面非配点残差单列。",
+    "零源与电荷反号；保持原动态完整残差，不扣真空残差。"
+  ],
+  "estimated_seconds": 1100,
+  "contribution_kind": "constraint",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "变化>10%则后续有限几何源预算保留电极和位置；≤10%仅允许声明静电域的孤立球近似。原动态桥接保持未决。",
+  "decision_target": "决定下一源预算使用孤立球近似还是优先纳入有限导体与源位置。",
+  "discrimination_test": {
+    "parameter": "max_geometry_shift",
+    "threshold": "10%几何电势变化；网格及像电荷误差各≤1%。",
+    "opposite_decisions": "超过10%则有限导体和源位置必须进入下一需求预算；低于10%仅在所测静电域继续孤立球近似。"
+  },
+  "distinctness": "首次有限锥电极和轴孔静电源需求比较，不重复dt或旧PIC边界控制。",
+  "goal_link": "约束原命题自洽机制比较的场源输入。",
+  "subproblem": "experimental_bridge",
+  "hypothesis_ids": [
+    "h_bridge_local",
+    "h_bridge_boundary"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_context": "首项后继明确追溯已revise的03e752a12c2440dab83c037521612c98。初始能审计无缺陷，完整残差仍阻断归因。EXPERIMENT_INPUT_MAP.md区分测量、推断与未知；不自动1D，不重复旧资格。完整1100s计入原3000s桥接累计分配。",
+  "evidence_refs": [
+    "exp_39f094ed60ba585efc0646ce",
+    "exp_8ba5065bcd75e21c1de97901",
+    "exp_bd19610b4d3ca14083c9c3e9",
+    "review_d04c77dd7df797146564429d"
+  ],
+  "metrics": {
+    "reference_voltage_ratio": [
+      "electrode_budget.json",
+      "reference.voltage_ratio"
+    ],
+    "max_geometry_shift": [
+      "electrode_budget.json",
+      "max_geometry_shift"
+    ],
+    "mesh_relative": [
+      "electrode_budget.json",
+      "mesh_relative"
+    ]
+  },
+  "measurement_definitions": {
+    "reference_voltage_ratio": {
+      "unit": "1",
+      "definition": "参考两等势接地锥电极中，指定正球的平均源面电势除以孤立球势。"
+    },
+    "max_geometry_shift": {
+      "unit": "1",
+      "definition": "冻结条件域内max abs(Vmean/Visolated-1)。"
+    },
+    "mesh_relative": {
+      "unit": "1",
+      "definition": "参考和最敏感几何下两档加密需求电荷相对差最大值。"
+    }
+  },
+  "outcomes": {
+    "local": {
+      "probability": 0.45,
+      "knowledge_value": 0.5,
+      "prediction": "控制合格且全部几何变化≤10%。",
+      "decision": "仅声明静电域继续孤立球近似。"
+    },
+    "boundary": {
+      "probability": 0.4,
+      "knowledge_value": 0.65,
+      "prediction": "控制合格且至少一项变化>10%。",
+      "decision": "下一源预算纳入有限导体及源位置。"
+    },
+    "unresolved": {
+      "probability": 0.15,
+      "knowledge_value": 0.35,
+      "prediction": "控制不足。",
+      "decision": "不授予代理机制资格。"
+    }
+  },
+  "discrimination_cycle": {
+    "target": "experimental_bridge",
+    "scope": {
+      "kind": "conditional_electrostatic_geometry",
+      "radius_um": 105,
+      "gap_mm": 2.5,
+      "source_fitted": false
+    },
+    "steps": [
+      {
+        "id": "mapping",
+        "phase": "preparation",
+        "seconds": 150,
+        "purpose": "固定来源与条件域。"
+      },
+      {
+        "id": "bem",
+        "phase": "execution",
+        "seconds": 200,
+        "purpose": "导体源需求比较。"
+      },
+      {
+        "id": "image",
+        "phase": "control",
+        "seconds": 150,
+        "independent": true,
+        "purpose": "独立解析像电荷控制。"
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 200,
+        "purpose": "误差、图及范围解释。"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 300,
+        "purpose": "独立范围审查。"
+      }
+    ],
+    "reserve_seconds": 100,
+    "cost_basis": "小型轴对称静电问题，完整1100s计入原桥接，不重置预算；不推进PIC。",
+    "exits": [
+      {
+        "outcome": "local",
+        "conditions": [
+          {
+            "metric": "max_geometry_shift",
+            "upper": 0.1
+          },
+          {
+            "metric": "mesh_relative",
+            "upper": 0.01
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "bem",
+          "image",
+          "interpret"
+        ],
+        "next_action": "仅保留声明静电域的孤立源近似。"
+      },
+      {
+        "outcome": "boundary",
+        "conditions": [
+          {
+            "metric": "max_geometry_shift",
+            "lower": 0.1
+          },
+          {
+            "metric": "mesh_relative",
+            "upper": 0.01
+          }
+        ],
+        "action": "complete",
+        "requires_steps": [
+          "bem",
+          "image",
+          "interpret"
+        ],
+        "next_action": "有限导体及源位置纳入下一预算。"
+      }
+    ],
+    "inconclusive_action": "误差不合格保留未识别，不重开旧PIC。"
+  }
+}

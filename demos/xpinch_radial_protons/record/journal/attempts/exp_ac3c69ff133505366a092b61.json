@@ -1,0 +1,50 @@
+{
+  "id": "exp_ac3c69ff133505366a092b61",
+  "created_at": 1796448974.7916522,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "evidence",
+  "source": "orbit_pz_audit.py",
+  "inputs": {
+    "orbit_pz_audit.py": "d1444129f266cdf04a6f8e69578462ad7fab5ab1d6a4b2757374ff57db912f29",
+    "finite_gap_orbits.py": "2a08f79bb93430ec436da61d68f7035691e5a99fd09cf565e945271192048d48",
+    "scan_result.json": "ffd01daaeeffcb697e53f3b9779e2eeb46e304d27b4de7740af14f735789979e",
+    "scan_table.json": "809c47d1855a22814389753e64a2a040c5f1596c6b89363e4e455630242a2500",
+    "boris_checked.json": "ad313bf436ee76635ab079d3ed5219e15f26be755a2e103222b33d8bace69f77"
+  },
+  "runtime_sha256": null,
+  "args": [],
+  "implementation": "284dc3d88bbe47a5aff11cb591581bfd0f0e9a317ec24cfa6da72cc6c822e7ab",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_91e5c2f6a3c46507c3ec1829",
+  "measured_wall_seconds": 1.1589133610250428,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "orbit_audit.json": {
+      "sha256": "f8c2b914260b7be1ade075d70fa0ae9437f3e2b465578d1fcabde4741bab08d3",
+      "reported_values": {
+        "advice_ref": "9225ba4c9358469cba0a4f751de57318",
+        "max_reconstruction_error_deg": 1.8126253331452423e-05,
+        "selected_max_canonical_error": 8.626677150402884e-11,
+        "full_scan_canonical_pass": false,
+        "boris_event_all_match": true,
+        "boris_angle_error_deg": 0.015321869996132165,
+        "boris_position_error_um": 0.04376945213405148,
+        "radial_electric_work_J": 0
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "704d12b36390b38b06b59be6810d466449355d7f9b85e788453977ce80c4187d"
+}

@@ -279,6 +279,8 @@ class MethodService(RegistrationService):
                     put(path, body)
 
     def check_method(self, binding, method, stage):
+        from .research_policy import science_first
+
         requirements = self.manifest.get("requirements", {})
         if stage == "evidence":
             prefixes = requirements.get("required_capability_prefixes", [])
@@ -286,6 +288,12 @@ class MethodService(RegistrationService):
                 raise ValueError(
                     "Evidence instrument violates the operator's required capabilities"
                 )
+        # Qualification is a scientific question for the result review, not a
+        # prerequisite to computing. Explicit operator requirements still apply.
+        if science_first(self) and not requirements.get("require_method_review", False):
+            if method and self._read("methods", method)["binding"] != self.method_binding(binding):
+                raise ValueError("Method source/runtime changed; submit the revised method")
+            return
         if method:
             record = self._read("methods", method)
             if record["binding"] != self.method_binding(binding):

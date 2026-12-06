@@ -1,0 +1,60 @@
+{
+  "summary": "承接已revise的9B 3e3518e3e7db4f8c85fdfbdc61cc7852及director_64295c11f30405fcab24af97。固定三例3.0/3.3MV比较、独立Boris/减半/同非零B零Ez和只读图件已执行，回执exp_cc656b4c0e491fa4ac6f77f9、exp_66c29cf430cff670f88fbd70、exp_68a393d4294903ed87111701。仅case1在3.3MV满足指定3.15MeV必要界及近径向首逃逸，K=3.298747205MeV,Wz=3.298737205MeV,Wr=0,theta=76.946778deg,t=0.234746490ns；case5/229先走上轴孔。旧3MV尾场上界仍不足至少0.150371855MeV。决定优先实际供能及局域反向Ez形成，不重复求解。宏观分解revision7和RESULTS.md已覆盖全部当前叶子、各自无支持科学裁决、211文件完整性与已查内容子集的区别。原2800秒累计周期不重置；独立review未返回，不自标完成。四项原始目标均未解决，保留给定场局部可辨识性独立结论。请独立评估当前原始目标及下一检验是否有具体可定位输入和完整可负担周期，或允许有界未决交付。",
+  "limitations": [
+    "3.15MeV仅绑定3366指定Al/HD-V2膜前必要能量，不是实测炮电压；实验阈值误差未知。3.3MV为条件输入。",
+    "解析连续场无PIC网格，轴对称u_phi=0不检验三维方位模；锥面为损失面，未满足真实导体场边界。",
+    "独立推进角差0.000334622deg、位置差0.00154984um及零Ez漂移2.60818e-17MeV是数值控制，不是实验误差。",
+    "PIC完整残差1.498115088J未过0.000539855141J门槛；边界、供能、尺度和干预耦合阻断保留。",
+    "211文件均恢复核验不代表科学内容已全库穷尽。已查子集尚无足够局域场映射或充分探测配准。"
+  ],
+  "open_questions": [
+    "实验中足够路径功、反向相对极性和持续时间能否形成？",
+    "真实导体/回流与外部输运是否允许条件见证到达诊断？",
+    "何种合格自洽场生成和源干预能区分Wr/Wz及径向场源？"
+  ],
+  "source_files": [
+    "RESULTS.md",
+    "fixed_voltage_pair.py",
+    "fixed_voltage_controls.py",
+    "voltage_boris.py",
+    "analyze_fixed_voltage.py",
+    "fixed_voltage_findings.json",
+    "fixed_voltage_diagnostics.png",
+    "fixed_voltage_fields.png",
+    "post_voltage_decomposition.json",
+    "energy_necessity.json",
+    "constraint_control.json",
+    "shared_formula_control.json",
+    "EXPERIMENT_INPUT_MAP.md",
+    "FINITE_GAP_GATE.md",
+    "FINAL_HANDOFF_LIVE_STATUS.json"
+  ],
+  "continuation_assessment": {
+    "tests": [
+      {
+        "direction": "axial_cold_start",
+        "test": "用同炮局域极性、路径功及持续时间约束固定见证的实验可达性。",
+        "blocker": "已查电流/充电电压/远端B-dot无到局域Ez物理映射和共同零点误差，未定位新输入；完整约2100至2400秒路线需新输入，当前计算窗口约1980秒。",
+        "reconsider_when": "具体源文件给出有标定局域映射或严格必要条件，且来源控制、解释及评估完整可负担。",
+        "review_refs": [
+          "review_d04c77dd7df797146564429d"
+        ]
+      },
+      {
+        "direction": "xpinch_em",
+        "test": "有限导体储库和驱动回流下自洽形成局域场并比较Wr/Wz与真实诊断。",
+        "blocker": "提交实现缺必要边界/供能且归因门控失败；既有完整比较约23300秒，新动态代理约7800秒为规划估计，未有可定位修复支持缩短。不能从静态轨道吞吐转移新几何报价。",
+        "reconsider_when": "必要实现和实验输入或经独立支持约化成立，实测原型和完整控制/审查能在资源内完成。",
+        "review_refs": [
+          "review_d04c77dd7df797146564429d"
+        ]
+      },
+      {
+        "direction": "recovered_data_audit",
+        "test": "现存轨迹到实际诊断的条件接受度及能损响应映射。",
+        "blocker": "已查子集未建立姿态配准、外场输运与权重；完整映射约2400至2550秒。必要能量已独立比较，不能由此冒充充分接受度。",
+        "reconsider_when": "可定位新增配准/外场/响应文件解除缺测且完整控制评估可负担；不要求重新求解已完成轨道。"
+      }
+    ]
+  }
+}

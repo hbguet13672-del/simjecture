@@ -1,0 +1,3 @@
+{"role": "tool", "tool_call_id": "call_ec2a5597ed174e11b70dc3d5409b0398"}
+CONTENT:
+{"additionalProperties": false, "properties": {"direction": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "title": "Direction", "type": "string"}, "experiment": {"pattern": "^[a-z][a-z0-9_-]{0,95}$", "title": "Experiment", "type": "string"}, "review": {"anyOf": [{"pattern": "^[a-z][a-z0-9_-]{0,95}$", "type": "string"}, {"type": "null"}], "default": null, "title": "Review"}}, "required": ["direction", "experiment"], "title": "Observe", "type": "object"}

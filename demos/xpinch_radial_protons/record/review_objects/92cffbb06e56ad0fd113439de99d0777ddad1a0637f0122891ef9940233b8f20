@@ -1,0 +1,136 @@
+# algo
+algo.evolve_scheme = "explicit"
+algo.maxwell_solver = "Yee"
+algo.particle_shape = 1
+
+# amr
+amr.max_grid_size = 32
+amr.max_level = 0
+amr.n_cell = 32 32 80
+
+# boundary
+boundary.field_hi = absorbing_silver_mueller absorbing_silver_mueller absorbing_silver_mueller
+boundary.field_lo = absorbing_silver_mueller absorbing_silver_mueller absorbing_silver_mueller
+boundary.particle_hi = absorbing absorbing absorbing
+boundary.particle_lo = absorbing absorbing absorbing
+
+# carbon
+carbon.charge = 9.613059803999999e-19
+carbon.density_function(x,y,z) = "1.25e+23*exp(-(x*x+y*y)/(2.2499999999999996e-08))"
+carbon.initialize_self_fields = 0
+carbon.injection_style = "nuniformpercell"
+carbon.mass = 1.9926468827039998e-26
+carbon.momentum_distribution_type = "gaussian"
+carbon.num_particles_per_cell_each_dim = 1 1 1
+carbon.profile = "parse_density_function"
+carbon.ux_m = 0.0
+carbon.ux_th = 2.9910200334008615e-05
+carbon.uy_m = 0.0
+carbon.uy_th = 2.9910200334008615e-05
+carbon.uz_m = 0.0
+carbon.uz_th = 2.9910200334008615e-05
+
+# diagnostics
+diagnostics.diags_names = fields particles
+
+# electrons
+electrons.charge = -1.602176634e-19
+electrons.density_function(x,y,z) = "9.9999999999999998e+23*exp(-(x*x+y*y)/(2.2499999999999996e-08))"
+electrons.initialize_self_fields = 0
+electrons.injection_style = "nuniformpercell"
+electrons.mass = 9.1093837139e-31
+electrons.momentum_distribution_type = "gaussian"
+electrons.num_particles_per_cell_each_dim = 1 1 1
+electrons.profile = "parse_density_function"
+electrons.ux_m = 0.0
+electrons.ux_th = 0.013989107122722328
+electrons.uy_m = 0.0
+electrons.uy_th = 0.013989107122722328
+electrons.uz_m = -0.07680456539795266
+electrons.uz_th = 0.013989107122722328
+
+# field_energy
+field_energy.intervals = 1
+field_energy.path = "raw/reduced/"
+field_energy.type = "FieldEnergy"
+
+# fields
+fields.diag_type = "Full"
+fields.fields_to_plot = Bx By Bz Ex Ey Ez divB jx jy jz rho
+fields.file_prefix = "raw/fields/fields"
+fields.format = "openpmd"
+fields.intervals = 200
+fields.openpmd_backend = "h5"
+fields.openpmd_encoding = "f"
+fields.write_species = 0
+
+# geometry
+geometry.dims = "3"
+geometry.prob_hi = 0.0005 0.0005 0.0025
+geometry.prob_lo = -0.0005 -0.0005 0.0
+
+# hydrogen
+hydrogen.charge = 1.602176634e-19
+hydrogen.density_function(x,y,z) = "2.5e+23*exp(-(x*x+y*y)/(2.2499999999999996e-08))"
+hydrogen.initialize_self_fields = 0
+hydrogen.injection_style = "nuniformpercell"
+hydrogen.mass = 1.67262192595e-27
+hydrogen.momentum_distribution_type = "gaussian"
+hydrogen.num_particles_per_cell_each_dim = 1 1 1
+hydrogen.profile = "parse_density_function"
+hydrogen.ux_m = 0.0
+hydrogen.ux_th = 0.00010323705358779039
+hydrogen.uy_m = 0.0
+hydrogen.uy_th = 0.00010323705358779039
+hydrogen.uz_m = 0.0
+hydrogen.uz_th = 0.00010323705358779039
+
+# max_step
+max_step = 200
+
+# number
+number.intervals = 1
+number.path = "raw/reduced/"
+number.type = "ParticleNumber"
+
+# particle_energy
+particle_energy.intervals = 1
+particle_energy.path = "raw/reduced/"
+particle_energy.type = "ParticleEnergy"
+
+# particles
+particles.carbon.variables = ux uy uz w x y z
+particles.diag_type = "Full"
+particles.electrons.variables = ux uy uz w x y z
+particles.fields_to_plot = "none"
+particles.file_prefix = "raw/particles/particles"
+particles.format = "openpmd"
+particles.hydrogen.variables = ux uy uz w x y z
+particles.intervals = 200
+particles.openpmd_backend = "h5"
+particles.openpmd_encoding = "f"
+particles.species = electrons hydrogen carbon
+particles.species_names = electrons hydrogen carbon
+particles.write_species = 1
+
+# poynting
+poynting.intervals = 1
+poynting.path = "raw/reduced/"
+poynting.type = "FieldPoyntingFlux"
+
+# warpx
+warpx.B_ext_grid_init_style = "parse_b_ext_grid_function"
+warpx.Bx_external_grid_function(x,y,z) = "-y*(0.052000000028307534*(1-exp(-(x*x+y*y+1.e-40)/(2.2499999999999996e-08)))/(x*x+y*y+1.e-40))"
+warpx.By_external_grid_function(x,y,z) = "x*(0.052000000028307534*(1-exp(-(x*x+y*y+1.e-40)/(2.2499999999999996e-08)))/(x*x+y*y+1.e-40))"
+warpx.Bz_external_grid_function(x,y,z) = "0.0"
+warpx.E_ext_grid_init_style = "parse_e_ext_grid_function"
+warpx.Ex_external_grid_function(x,y,z) = "0.0"
+warpx.Ey_external_grid_function(x,y,z) = "0.0"
+warpx.Ez_external_grid_function(x,y,z) = "0.0"
+warpx.const_dt = 1e-15
+warpx.do_initial_div_cleaning = 0
+warpx.random_seed = 271828
+warpx.reduced_diags_names = field_energy particle_energy poynting number
+warpx.serialize_initial_conditions = 1
+warpx.used_inputs_file = "used_inputs"
+warpx.verbose = 0

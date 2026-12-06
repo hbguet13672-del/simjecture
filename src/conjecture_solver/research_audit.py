@@ -7,9 +7,8 @@ import hashlib
 import json
 import math
 from collections import Counter
-from pathlib import Path
 
-TEXT_SUFFIXES = {".json", ".txt", ".md", ".csv", ".log"}
+TEXT_SUFFIXES = {".json", ".txt", ".md", ".csv", ".tsv", ".dat", ".log", ".yaml", ".jsonl"}
 
 
 def strict_json(text):
@@ -26,15 +25,30 @@ def strict_json(text):
 
 
 def output_findings(workspace, outputs):
+    def nonfinite(value):
+        if isinstance(value, float):
+            return not math.isfinite(value)
+        if isinstance(value, dict):
+            return any(nonfinite(v) for v in value.values())
+        if isinstance(value, (list, tuple)):
+            return any(nonfinite(v) for v in value)
+        return False
+
     findings = []
     for name in outputs:
         path = workspace / name
-        if not path.is_file() or path.suffix != ".json" or path.stat().st_size > 262144:
+        if not path.is_file():
             continue
         try:
-            obj = strict_json(path.read_text())
-        except (ValueError, UnicodeError) as error:
-            findings.append(dict(path=name, kind="invalid_json", detail=str(error)))
+            from .scientific_data import open_data
+
+            with open_data(path) as (document, info):
+                obj = document if isinstance(document, dict) else None
+                if info.get("format") == "json" and nonfinite(document):
+                    findings.append(dict(path=name, kind="invalid_json",
+                                         detail="Non-finite JSON number; inspect affected fields"))
+        except (ValueError, UnicodeError, OSError, ImportError) as error:
+            findings.append(dict(path=name, kind="reader_note", detail=str(error)))
             continue
         if isinstance(obj, dict):
             checks = obj.get("checks", {})
@@ -65,41 +79,35 @@ def output_findings(workspace, outputs):
 
 
 def review_documents(workspace, record, *, require_document=True, review_root=None):
-    """Read compact text only. Raw arrays stay hashed, listed, and explicitly uninspected."""
+    """Include every output by reference; inline text is a delivery convenience."""
     selected = record.get("review_documents")
     if selected is None:
-        selected = [
-            p
-            for p in record["outputs"]
-            if Path(p).suffix.lower() in TEXT_SUFFIXES and (workspace / p).is_file()
-        ]
+        selected = list(record["outputs"])
     documents = {}
     for name in selected:
         path = workspace / name
         if not path.is_file():
-            raise ValueError(
-                "Review documents must exist; fetch compact remote documents with lab.fetch_remote"
-            )
+            documents[name] = dict(inspected=False, available=False,
+                                   reference=record.get("remote_artifacts", {}).get(name),
+                                   note="Not local; retrieve the recorded worker artifact")
+            continue
         remote_metadata = record.get("remote_artifacts", {}).get(name)
         if record.get("remote_job") and remote_metadata is None:
             raise ValueError("Remote review document is absent from the recorded artifact index")
-        if path.stat().st_size > 32768:
-            from .review_assets import freeze_file
+        from .review_assets import freeze_file
+        from .scientific_data import decode_text
 
-            reference = freeze_file(
-                review_root or workspace,
-                path,
-                expected_sha256=(remote_metadata or record.get("artifacts", {}).get(name, {})).get(
-                    "sha256"
-                ),
-            )
-            if remote_metadata and reference["bytes"] != remote_metadata["bytes"]:
-                raise ValueError("Remote review document changed from its recorded size")
-            documents[name] = dict(
-                reference=reference,
-                inspected=False,
-                note="Retrieve relevant ranges; not inspected inline",
-            )
+        reference = freeze_file(
+            review_root or workspace, path,
+            expected_sha256=(remote_metadata or record.get("artifacts", {}).get(name, {})).get(
+                "sha256"
+            ),
+        )
+        if remote_metadata and reference["bytes"] != remote_metadata["bytes"]:
+            raise ValueError("Remote review document changed from its recorded size")
+        documents[name] = dict(reference=reference, inspected=False,
+                               note="Read with read_review_asset; format is not a verdict")
+        if path.stat().st_size > 32768:
             continue
         try:
             data = path.read_bytes()
@@ -108,19 +116,16 @@ def review_documents(workspace, record, *, require_document=True, review_root=No
                 or hashlib.sha256(data).hexdigest() != remote_metadata["sha256"]
             ):
                 raise ValueError("Remote review document changed from its recorded identity")
-            documents[name] = data.decode("utf-8")
-        except UnicodeError as error:
-            raise ValueError(
-                "Review documents must be UTF-8 text; retain binary outputs separately"
-            ) from error
-    if require_document and not documents:
-        raise ValueError(
-            "Supply a compact text/JSON result document alongside raw outputs; "
-            "fetch remote review documents with lab.fetch_remote first"
-        )
+            text, encoding = decode_text(data)
+            if encoding == "utf-8-sig":
+                documents[name] = text
+            else:
+                documents[name].update(content=text, encoding=encoding)
+        except (UnicodeError, ValueError):
+            pass  # Preserve format-aware access to the original bytes.
     raw = {}
     for name in record["outputs"]:
-        if name in documents:
+        if name in documents and (workspace / name).is_file():
             continue
         metadata = record.get("artifacts", {}).get(name)
         if metadata is None and name in record.get("remote_artifacts", {}):
@@ -202,6 +207,14 @@ def write_report(service, state):
     snapshot = service.status(compact=True)
     errors = []
     try:
+        from .research_visualizations import sync_visualizations
+
+        snapshot["visualizations"] = sync_visualizations(service.root)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        errors.append(
+            dict(component="visualizations", error=f"{type(error).__name__}: {error}"[:500])
+        )
+    try:
         sync_journal(service)
     except (OSError, ValueError, KeyError, TypeError) as error:
         errors.append(dict(component="journal", error=f"{type(error).__name__}: {error}"[:500]))
@@ -254,10 +267,24 @@ def _write_navigation(service, state, snapshot):
         f"Scientific status: {snapshot['audit']['scientific_status']}.",
         "",
         "- [Scientific narrative](research/RESULTS.md)",
+        "- [Simulation figures](VISUALIZATIONS.md)",
+        "- [Figure gallery](VISUALIZATIONS.html)",
         "- [Evidence ledger](STUDY_LEDGER.md)",
         "- [Machine-readable report](research_report.json)",
         "",
     ]
+    gallery = service.root / "visualizations" / "manifest.json"
+    if gallery.is_file():
+        pictures = json.loads(gallery.read_text())
+        index += [f"Figures: {pictures.get('figure_count', 0)}.", ""]
+        shown = 0
+        for entry in reversed(pictures.get("entries", [])):
+            if entry.get("figures"):
+                figure = entry["figures"][0]
+                index += [f"![{entry['experiment']}]({quote(figure['image'])})", ""]
+                shown += 1
+                if shown == 4:
+                    break
     finishing = snapshot.get("finalization", {})
     if snapshot.get("campaign_closeout"):
         closeout = snapshot["campaign_closeout"]

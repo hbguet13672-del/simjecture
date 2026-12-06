@@ -1,0 +1,18 @@
+{
+  "id": "note_4751ff0064a3bbc580930280",
+  "created_at": 1796447701.369704,
+  "authority": "worker_note",
+  "statement": "\u627f\u63a59B\u5ba1\u9605ef6aed9177ff4f138fa324ce365b1604(revise)\uff1a\u76f8\u540c\u521d\u6001/\u8fb9\u754c/\u7269\u7406\u7a972e-13s\u6267\u884cdt=2fs\u548c1fs\u72ec\u7acb\u56de\u6267\u5bf9\u7167\u3002\u68c0\u67e5\u5f00\u653e\u7cfb\u7edf\u80fd\u91cf\u4e0e\u635f\u5931\uff1b\u672a\u95ed\u5408\u4e0d\u5f97\u79f0\u80fd\u91cf\u5b88\u6052\u6216\u673a\u5236\u8bc1\u636e\u3002\u4fdd\u6301Yee\u4e0eBoris\uff0c\u7a7a\u95f4\u672a\u89e3\u6790Debye/skin\u7684\u9650\u5236\u72ec\u7acb\u4fdd\u7559\u3002",
+  "kind": "next_test",
+  "experiments": [
+    "exp_9aab036146396183101be452"
+  ],
+  "sources": [],
+  "claim": "root",
+  "supersedes": null,
+  "alternatives": {},
+  "estimated_seconds": 300.0,
+  "evidence_bindings": {
+    "exp_9aab036146396183101be452": "300a69dba049e492ed205ecb9dde8c82b229dca07911a3cc0f9e92f8a351073b"
+  }
+}

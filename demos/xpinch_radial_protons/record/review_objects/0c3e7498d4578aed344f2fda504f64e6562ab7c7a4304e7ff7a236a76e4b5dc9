@@ -1,0 +1,77 @@
+Exit code: 0
+3:class Client:
+12:    def run(self, source, args=(), **kw): return self._call('run', source=source, args=args, **kw)
+16:    def analyze(self, source, args=(), **kw):
+19:    def progress(self, **kw): return self._call('progress', **kw)
+22:    def global_review_status(self): return self._call('global_review_status')
+23:    def global_review_ack(self, decision, **kw):
+27:    def request_time(self, **kw): return self._call('request_time', **kw)
+28:    def request_help(self, question, **kw):
+39:    def review(self, experiments, conclusion, **kw):
+41:    def status(self, compact=True): return self._call('status', compact=compact)
+42:    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+53:    def note(self, statement, **kw): return self._call('note', statement=statement, **kw)
+54:    def notes(self, **kw): return self._call('notes', **kw)
+60:    def taste(self, operation='state', payload=None, **kw):
+5:or auditing its reviewer. Inspect host source only to diagnose a concrete API error.
+16:with every turn. It automatically records attempts, execution results, source changes
+20:Before operating a scientific tool, read the relevant SKILL.md and only the linked references needed for the task. Reuse its examples and documented interfaces instead of rediscovering the integration from host source code.
+21:Native CLI agents: read the absolute paths below with your file tools. Built-in API agents: call read_skill(name, path='SKILL.md'); pass a relative reference/example path to read further resources.
+59:Experimental solver development is ALLOWED in separate private source forks.
+63:an affordable validation plan in lab.note(kind='implementation' or 'next_test') before a build.
+64:The director manages budget and strategy; source changes need no new human approval when
+65:already authorized. Only the worker edits source; the director and reviewers remain read-only.
+66:The worker saves build/source identities and uses a new capability name. Example provenance:
+92:Write source normally here. All recorded numerical experiments use the existing sandbox.
+97:  It snapshots source/inputs automatically. Identical calls replay; change key to replicate.
+105:- lab.machines() lists the frozen execution workers, resource budgets and machine-scoped
+107:  resources={'cpus':2,'memory_mb':2048,'gpus':1}. Omit machine for automatic placement;
+126:  source inspection. A hash alone never establishes content or scientific validity.
+129:  source mounts and a relative path to retrieve a bounded UTF-8 excerpt.
+131:  Before evidence, submit lab.method(source='calculation.py', inputs=['helper.py'],
+140:  Relevant source/runtime changes require a revised method; exploration stays unrestricted.
+150:  Use lab.analyze('reader.py', inputs=['recorded-data.json'], outputs=['analysis.json'])
+154:  method approval. These are exploration, never claim evidence. Link the source experiment
+161:  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+178:  instruments always need a source-bound production-method approval before evidence runs.
+189:- Visual results are part of simulation delivery. For a meaningful field/trajectory run,
+199:- Optional memory: lab.note('what was observed', kind='observation', experiments=['exp_ID']).
+204:  lab.note('Refine to distinguish numerical diffusion from a physical barrier',
+228:  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+233:- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+282:- For a repair, first use lab.commit('repaired scientific statement', source='calc.py',
+296:analytic operator. Report conservation residuals, floor/source corrections, convergence,
+326:statement, rationale, source, cases and acceptance with lab.commit(..., direction=ID);
+328:and plan=plan. Use lab.review(..., claim=commit['id']) for independent claim review.
+339:result that changes the next human experiment is a legitimate bounded deliverable.
+340:Before early delivery, compare the best available-data analysis, quantitative theoretical
+345:decision. Otherwise deliver the current results, explain the main limitation and when to
+346:revisit it. Request independent report assessment on the delivered tree.
+347:Use lab.explore('deliver', {'summary': ..., 'limitations': [...], 'open_questions': [...]});
+368:to the existing full test without reproposing it. Forecasts require matching source/runtime,
+374:Resource allocation contract: each substantive direction declares discrimination_cycle.
+405:goal_contribution, success_probability (chance of an interpretable result within resources,
+412:freezes actual sources/results, and queues retrospective method review AFTER completion.
+416:identity, user tool permissions and resource limits. Continue research after the test.
+452:Use link_evidence(source, target, metric_map, rationale) for matching physical contexts,
+461:experiment below an unchanged hypothesis. Scope exclusions and resource ceilings stay fixed.
+462:At synthesis use the existing deliver action and independent Director, then independent
+464:unanswered and resources remain, use its next_decomposition suggestions to reframe and
+465:continue autonomously. At a resource ceiling, report the strongest supported conclusion,
+488:Scientific Harness modules active: novelty, repair, oed, progress, stagnation, strategy, context, isolation, visibility, experience, value_feedback, reactivation. Use lab.taste('extension_schema', payload={'module':NAME}) for actions, inputs and examples. Call lab.taste('extension', payload={'version':1,'module':NAME,'action':ACTION,'inputs':INPUTS}). Evidence and independent review retain their existing authorities. Retrieve inspirations with sources, compare the proposal against nearest prior work and revise until the stopping rule or budget. Freeze the scientific proposition and its invariants before branching on execution repairs; verify surviving alternatives. For registered designs with probability models, compare expected mechanism information and cost before selecting an experiment. Consult the separate engineering and independently supported scientific progress records. Inspect evidence changes and cost when scientific stagnation requests a Director review. Compare deepening, changing method, reframing, and switching direction with conditional gains and costs before replanning. Revise structured context incrementally after verified observations and counterexamples, retaining source identities. Use the phase-specific context projection for ideation and restore full evidence for adjudication. Record choices and alternatives at decision time, then extract and retrieve bounded experiences from their outcomes. Update retrieval utility only from an independently reviewed, matched registered comparison. Recheck conditions and observable capabilities when an earlier idea becomes testable. For independent idea generation use lab.request_help(..., independent_ideas=True). The Director allocates ideation helpers within the authorized budget. Compare returned proposals against complete records and conflicting evidence before any scientific review.
+491:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+493:Operator task and resources:
+taste_feedback_schema.json
+machines_snapshot.json
+taste_select_schema.json
+taste_current_schema.json
+global_bridge_plan.json
+explore_schema.json
+FIELD_SOURCE_RESULTS.md
+taste_search_schema.json
+bridge_replan_ack.json
+explore_schema_current.json
+spatial_receipt_snapshot.json
+taste_schema_source.json
+
+Full console and rotated archives: tool_logs/218a1dd81a3d439b8efc7c65cac94bf9/

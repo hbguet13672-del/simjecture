@@ -1,0 +1,63 @@
+{
+  "id": "exp_71179d2d3d826c2ca844fa78",
+  "created_at": 1796464711.9450173,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "return_controls.py",
+  "inputs": {
+    "return_controls.py": "d3d4ea4f342adf85c2d9ebef77c35e2d40a684a515fdadf21ac3afcc0e87adb5",
+    "finite_return.py": "b32eb44d3033b2c9b2e679652f2abc0081a1a352935593c7c5c0aadb43cf709a",
+    "axial_cold_start.py": "a2c448315152a02d4def5856f537695d5d498932756eff650913cc722ca7a1eb",
+    "timing_inputs/axial_table.json": "3de289f30b362a9646be5e34cacd72a58a4c271b600388ef91037e196f663153",
+    "return_inputs/return_summary.json": "6c022dff7342aed377cb2d8dbffd3d52ae8cb06b970366a8e2c3f47050e98af7",
+    "return_direction.json": "c718d9c16677c18b80fdfa801ac6163036f824a8ac7030b639309374b7a6c797"
+  },
+  "runtime_sha256": null,
+  "args": [
+    "paired"
+  ],
+  "implementation": "1e7c4afadb8971c9e926efb118e246591130f810da945a3617ca3b0ff020fda9",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_efc8b1f3e65c485c6fe54b20",
+  "measured_wall_seconds": 14.439140515984036,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {
+    "return_controls.json": {
+      "sha256": "38023f61a8ddd7319af8cc455df67d109f6db0f9c8c07c059b2b4479357d96f3",
+      "reported_values": {
+        "cases": 32,
+        "event_all_match": true,
+        "max_angle_error_deg": 0.0005427842057201815,
+        "max_position_error_um": 0.0018331686820471926,
+        "max_fine_work_error": 5.258521026026604e-09,
+        "max_dop_half_angle_error_deg": 1.751022118412493e-07,
+        "max_dop_half_position_error_um": 1.5426622479697614e-07,
+        "controls_pass": true,
+        "wall_seconds": 13.966882665990852,
+        "advice_ref": "ed94020a3f784070a91751d605b43641"
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "return_control_progress.json": {
+      "sha256": "32fdca711fe130394ea220f3e1948e53a39f95ebe7a20c7404bebe025dccb956",
+      "reported_values": {
+        "dt_ns": 5e-06,
+        "wall_seconds": 9.22788938897429
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "1ad6dddcfa1bda148a59483455fe761c1f4b3571a2c6c0915c370f42f827f428"
+}

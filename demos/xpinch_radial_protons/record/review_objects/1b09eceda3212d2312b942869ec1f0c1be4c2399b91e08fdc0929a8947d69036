@@ -1,0 +1,55 @@
+Exit code: 0
+8:Write calculation.py in this working directory; lab.run executes that file directly,
+93:- lab.run('calculation.py', args=['...'], inputs=['helper.py'], outputs=['result.json'],
+94:  timeout=600, capability=None, commitment=None, key='case-name') returns an experiment
+106:  capability aliases. In a configured pool, lab.run accepts machine='worker-id' and
+109:  asynchronous experiments can run in parallel when capacity permits. Jobs survive
+120:  'path':'case/fields.h5'}} to lab.run, lab.analyze, lab.method or lab.commit.
+139:  On approval, pass method='method_ID' to lab.run(stage='evidence', ...).
+145:  Exact operator requirements cannot be waived. lab.run defaults to stage='evidence',
+161:  Request resources={'cpus': 4, 'memory_mb': 8192, 'gpus': 0} on lab.run for a four-rank job.
+182:  or rejected requests require repair, not a longer timeout. Report reserve is protected.
+198:  lab.run(..., plan='note_ID', parent_experiment='exp_ID', purpose='diagnostic') links
+210:- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+297:recorded cases so one timeout does not discard a whole matrix. Inspect pilot output
+314:The selection returns plan. Register its exact next test with lab.run(..., plan=plan).
+400:or lab.run immediately. Skip prepare/novelty argumentation/prospective method reviews;
+465:Simulation health-review policy (operator instruction): requested experiment timeouts are
+467:and logs. During the first 7200 seconds do not cancel a numerical job for cost, slow progress,
+469:After 7200 seconds assess scientific necessity, health, actual progress and completion cost;
+474:Do not put short subprocess.run/call/check_call/check_output timeouts, shell `timeout`, alarms,
+475:or private wall-time kill loops around solvers. Managed Python child-command timeouts defer to
+476:the host policy. Use the registered asynchronous execution and health observations.
+481:Use lab.taste('schema') for exact JSON schemas and lab.taste('state') for current state. Mutations use lab.taste(operation, payload={...}, key='stable-request-name', expected_revision=state['revision']). Retry identical requests with the same key; use a fresh key for a new scientific revision. lab.taste('get', payload={'kind':'searches','id':'search_ID'}) retrieves all candidates and frozen predictions. At the initial scientific checkpoint create concrete issues with operation='issue' and payload={'issue':{issue_id,question,claim_id,priority,status,evidence_gap,resolution_criteria,...},'reason':...}. Preserve the original scientific task; register all core requirements as P0. Update after experiments, reviews and counterexamples. Do not remove issues, lower priorities or weaken criteria. Resolved needs an applicable independent approved claim review and its evidence; otherwise use partial/provisional/blocked. Reopen conflicts, preserving history. At initial core verification, competing mechanisms, anomalies, multiple routes, high cost, review gaps or replanning: register meaningful mechanisms with operation='mechanism' (coexistence and unknown explanations are allowed). Use operation='search' to preregister 2-4 substantially different controlled experiments, a prediction matrix, outcome-contingent decisions, time/resources/cost, cheaper alternatives and D/I/U/F scores with reasons and receipt references. Use an issue target when ledger is enabled; otherwise an original question note ID. One feasible experiment is allowed with single_candidate_reason. Unknown predictions or costs need explicit reasons; do not fabricate precision. Read the returned hard checks/ranking. Select with operation='select', payload={'search':ID,'reason':...}; it returns a next_test note and run_arguments. Execute through lab.run(...,plan=ID). Predictions are immutable; a revised prediction needs a new search before running. When the receipt finishes call operation='feedback' with search, experiment, metrics={name:[output,JSON_path]}, interpretation and any deviation_reason. Numeric matches are consistency, never proof; failed simulations never falsify physics. Unexecuted alternatives retain unknown outcomes. Ordinary reading/editing/debugging and unambiguous low-cost tasks need no search. Use lab.taste('sync') to incorporate new receipt/review references. On a taste API error, record the reason in lab.note and continue the original lab workflow; do not weaken evidence rules or wait for another agent.
+{
+  "advice_ref": "75902e94a5634681bdaa0b7fc6ab464c",
+  "baseline_experiment": "exp_f402cacde1e9e0b97439e4c2",
+  "baseline_steps": 2000,
+  "baseline_wall_seconds": 84.90278622496407,
+  "target_ns": 0.3,
+  "dt_fs": 2,
+  "target_steps": 150000,
+  "single_baseline_seconds": 6367.708966872306,
+  "pair_baseline_seconds": 12735.417933744611,
+  "steps_phases_seconds": {
+    "preparation": 600,
+    "execution_pair": 12735.417933744611,
+    "control": 3000,
+    "analysis": 1000,
+    "independent_review": 1400,
+    "reserve": 1900
+  },
+  "baseline_raw_bytes": 49728869,
+  "baseline_archive_bytes": 22396023,
+  "per_experiment_limit_bytes": 4294967296,
+  "total_limit_bytes": 42949672960,
+  "storage_forecast": {
+    "raw_bytes": 250000000,
+    "temporary_bytes": 250000000,
+    "archive_bytes": 150000000
+  },
+  "qualification": "条件性线性成本外推；没有实验复现或方法通过的含义。",
+  "full_cycle_seconds": 20635.41793374461
+}
+
+Full console and rotated archives: tool_logs/32724e05b1f7465595270a523ae00187/

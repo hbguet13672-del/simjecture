@@ -1,0 +1,31 @@
+{
+  "id": "exp_3fe80e32115cf0f43708c27f",
+  "created_at": 1796447504.80109,
+  "authority": "host_receipt_projection",
+  "execution": "failed",
+  "stage": "exploration",
+  "source": "xpinch_3d_pilot.py",
+  "inputs": {
+    "xpinch_3d_pilot.py": "6f4c21f893b190471fc20cacac0bb142fb1bb8c77b4449fc32caabf8d09e0feb"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [],
+  "implementation": "9a02e67baff1cab54e77f84f60c0a4158e4cd4789fbccb31ea43db68538d0714",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": null,
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_2b16b9f62835e3e59abbf73c",
+  "measured_wall_seconds": 3.118923853035085,
+  "error": "amrex::Abort::0::\n### ERROR   : Field boundary conditions have to be either periodic, PEC, PMC, or\n#            neumann when using the MLMG projection based divergence cleaner\n#            solver.\n#            (/home/conda/feedstock_root/build_artifacts/bld/rattler-build_warpx_1784070403/work/Source/Initialization/DivCleaner/ProjectionDivCleaner.cpp:177)\n !!!\nSIGABRT\nSee Backtrace.0.0 file for details",
+  "execution_details": {
+    "returncode": 1,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [],
+  "results": {},
+  "receipt_sha256": "5d1ef8010325ffd387f8e9167f45f716c37fb99d94f0a269b63e2bf6770307db"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "finite_gap_dynamic_gate",
+  "parent": "root",
+  "title": "有限间隙场生成的实现与归因门控",
+  "question": "现有实现是否足以支持有限间隙动态机制比较？",
+  "mechanism": "继承revise 1806394a67f245e0bf898213f6c8a033及global_102a7ac0524fa4b78b4481b7；只读实际源码和原回执，不将能力阻断当物理否定。",
+  "observable": "必要能力源码定位、完整残差与冻结门限、实际成本。",
+  "test": "执行只读审计并输出能力矩阵；必要边界供能和归因误差全通过才继续，否则综合未决。",
+  "controls": [
+    "保存原文行号及哈希，不推断整个后端能力。",
+    "保留原完整残差、失败状态，不扣真空残差，不重跑旧柱。"
+  ],
+  "estimated_seconds": 420,
+  "metrics": {
+    "all_gates_pass": [
+      "finite_gap_gate.json",
+      "all_gates_pass"
+    ]
+  },
+  "measurement_definitions": {
+    "all_gates_pass": {
+      "unit": "1",
+      "definition": "所列必要能力及原归因误差门控全部合格取1，否则0。",
+      "uncertainty": "确定性源码审计；仅限提交脚本，未测后端扩展能力和新几何吞吐。"
+    }
+  },
+  "outcomes": {
+    "pass": {
+      "probability": 0.01,
+      "knowledge_value": 0.7,
+      "prediction": "必要实现和归因门控全部通过。",
+      "decision": "完整成本允许才继续有限间隙动态比较。"
+    },
+    "blocked": {
+      "probability": 0.99,
+      "knowledge_value": 0.8,
+      "prediction": "必要实现缺失或误差门控不合格。",
+      "decision": "停止升级，综合原目标未决及重开条件。"
+    }
+  },
+  "distinctness": "相对旧12ps配对检验有限间隙场生成的可执行性，不重复PIC或静电。",
+  "goal_link": "原有限间隙CH2自洽复现先决判断。",
+  "contribution_kind": "prerequisite",
+  "bridge_to": "xpinch_em",
+  "bridge_test": "通过后比较有限电极储库下连续载流与270um中性CH2重分配，测逃逸能角及分量功；失败则交未决报告。",
+  "decision_target": "是否启动有限间隙动态比较。",
+  "subproblem": "ledger_validity",
+  "hypothesis_ids": [
+    "h_ledger_coupling"
+  ],
+  "scope_refs": [
+    "goal"
+  ],
+  "evidence_refs": [
+    "exp_a4feb1b42ba4813520a733b3",
+    "exp_8ba5065bcd75e21c1de97901",
+    "exp_9ebf568561c8dfee8d11e8ed",
+    "review_d04c77dd7df797146564429d"
+  ],
+  "evidence_context": "明确继承revise；静电资格不能迁移为动力学资格。",
+  "discrimination_cycle": {
+    "target": "ledger_validity",
+    "scope": {
+      "kind": "retained_implementation_feasibility",
+      "no_solver_rerun": true,
+      "budget_restarts": false
+    },
+    "steps": [
+      {
+        "id": "freeze",
+        "phase": "preparation",
+        "seconds": 60,
+        "purpose": "冻结输入及门控。"
+      },
+      {
+        "id": "audit",
+        "phase": "execution",
+        "seconds": 60,
+        "purpose": "执行只读能力审计。"
+      },
+      {
+        "id": "interpret",
+        "phase": "analysis",
+        "seconds": 60,
+        "purpose": "比较路线及解释退出。"
+      },
+      {
+        "id": "review",
+        "phase": "review",
+        "seconds": 180,
+        "purpose": "独立审查阻断和后继。"
+      }
+    ],
+    "omitted_phases": {
+      "control": "只读审计保留源码定位哈希与已有数值，不产生新场求解。"
+    },
+    "reserve_seconds": 60,
+    "exits": [
+      {
+        "outcome": "pass",
+        "conditions": [
+          {
+            "metric": "all_gates_pass",
+            "equals": 1
+          }
+        ],
+        "action": "pursue",
+        "next_action": "完整成本合格才继续有限间隙配对。"
+      },
+      {
+        "outcome": "blocked",
+        "conditions": [
+          {
+            "metric": "all_gates_pass",
+            "equals": 0
+          }
+        ],
+        "action": "inconclusive",
+        "next_action": "停止动态升级，综合未决。"
+      }
+    ],
+    "inconclusive_action": "保留全部失败和未决，不作物理证伪。",
+    "cost_basis": "420秒有界周期受原桥接剩余分配和全局1800秒门控共同约束，不重置预算。"
+  }
+}

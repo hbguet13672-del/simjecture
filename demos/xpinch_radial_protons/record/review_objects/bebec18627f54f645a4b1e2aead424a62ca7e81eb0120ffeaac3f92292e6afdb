@@ -1,0 +1,45 @@
+Exit code: 0
+- lab.run(..., monitor={'path':'case/execution.log','format':'flash','unit':'ns',
+  'target':30.0,'baseline':0.0}) supplies live operational timing for running FLASH.
+  Generic JSON monitors use format='json', value_key='actual_end_ns'. Targets must be
+  meaningful for that experiment; telemetry guides cost decisions, never claim acceptance.
+- lab.cancel('exp_ID', reason='Why this attempt should stop') stops an individual
+  experiment, preserves partial data and leaves the investigation running.
+- A research director may stop named experiments and request a concrete replan during
+  long jobs. Read lab.director_status(). Acknowledge a replan with a fresh next_test note:
+  p=lab.note('Specific cheaper test and what it discriminates', kind='next_test',
+    estimated_seconds=600)
+  lab.director_ack('director_ID', response='plan', plan=p['id'], reason='Why this is feasible')
+  Or respond='challenge' with a reasoned scientific objection. The director will reassess.
+  New simulations require this response; short exploratory analysis remains available.
+- lab.review(['exp_ID',...], 'argument with scope and limitations', claim='root',
+  disposition='supported', 'falsified' or 'unresolved', challenge=None) returns a review receipt.
+  Support requires challenge={'strategy':'how you tried to disprove it',
+  'experiments':['exp_ID'], 'outcome':'what the tests showed'}. Cite submitted evidence.
+  Exhaustive finite-domain testing can itself be the challenge; no separate phase needed.
+  End this turn after submitting a review so the host can process it. Use
+  lab.review_status('review_ID') to retrieve the decision and required next experiment.
+  A requested review is not approval. You cannot approve or finalize your own study.
+from pathlib import Path
+s=Path('xpinch_diagnostic.py').read_text()
+s=s.replace('import os\n','import os\n# Boundary sensitivity: reviews e8ec38379bcc4373a4429b4ac89670fb and 0bf8df05de1b49d2b86a349c2618165f\n',1)
+s=s.replace('args=p.parse_args()',"p.add_argument('--refine',type=int,default=1);args=p.parse_args()")
+s=s.replace('dx=1e-3/32;', 'dx=1e-3/(32*args.refine);')
+s=s.replace('number_of_cells=[32,32,80]','number_of_cells=[32*args.refine,32*args.refine,80*args.refine]')
+s=s.replace("['absorbing_silver_mueller']*3","['absorbing_silver_mueller','absorbing_silver_mueller','periodic']")
+s=s.replace("['absorbing']*3","['absorbing','absorbing','periodic']")
+s=s.replace("Path('diagnostic_hooks.py')","Path('boundary_hooks.py')")
+s=s.replace("'absorbing fields and particles on all faces; finite gap is loss-only, no conducting electrodes or reinjection'","'axially periodic fields and particles; transverse absorbing fields and particles; closed axial circuit proxy, no experimental electrodes asserted'")
+s=s.replace("'plan_ref':'note_45023e1add00ea9f485e7880'","'plan_ref':'xpinch_boundary_gate'")
+s=s.replace("'advice_ref':'114ee6886ee14e489b61cc7878fb0403'","'advice_ref':'e8ec38379bcc4373a4429b4ac89670fb','prior_advice_ref':'0bf8df05de1b49d2b86a349c2618165f'")
+Path('xpinch_boundary.py').write_text(s)
+h=Path('diagnostic_hooks.py').read_text()
+h=h.replace('cells=np.array([32,32,80])','cells=np.array([32,32,80])*args.refine')
+h=h.replace('outside=np.any((x<lo)|(x>=hi),axis=1)','outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)')
+h=h.replace("x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);xm=.5*(x0+x1)","x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()\n  # Unwrap a possible periodic crossing before midpoint work integration.\n  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])\n  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])")
+h=h.replace("diagnostic_summary={'initial_total_j'","diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j'")
+# Compact self-consistent field/current/charge histories, with explicit sampling interval.
+h += '''\n# All raw fields used below are taken from the self-consistent solver.\nhistory=[]\ndef sample_boundary():\n if sim.extension.warpx.getistep(0)%100: return\n row={'step':int(sim.extension.warpx.getistep(0))}\n for component in ['Ex','Ey','Ez','Bx','By','Bz']:\n  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])\n  row[component+'_max_abs']=float(np.max(np.abs(arr)))\n for isp,(pc,m) in enumerate(zip(pcs,masses)):\n  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)\n  charge=[-e,e,6*e][isp]\n  row[names[isp]+'_number']=float(w.sum())\n  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))\n  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.\n history.append(row)\n Path('boundary_history.json').write_text(json.dumps(history))\ncallbacks.installafterstep(sample_boundary)\n'''
+Path('boundary_hooks.py').write_text(h)
+
+Full console and rotated archives: tool_logs/76808e061b0d436f9c8d5414e980fc5b/

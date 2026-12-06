@@ -1,0 +1,24 @@
+{
+  "plan": {
+    "id": "note_35d0c1258c31c217de72e55a",
+    "created_at": 1796476612.0024397,
+    "authority": "worker_note",
+    "statement": "采纳director_5735e2e28ed92ed77a442aa3恢复预算后的重新规划；承接已revise的9B bcd90b75197049b4bb929a8520d914a0，有限回流仅给定场输运。先在2400秒内经数据DOI/仓库API恢复原始数据及版本哈希，映射相对极性、轴向积分、持续时间、回流及供能；访问失败保留未知。另1800秒内仅后处理既有轨迹及控制PNG，保留case229并提交独立范围评估，不重跑未过门控PIC。原命题、判据及900秒报告余量保留。",
+    "kind": "next_test",
+    "experiments": [],
+    "sources": [],
+    "claim": "root",
+    "supersedes": null,
+    "alternatives": {},
+    "estimated_seconds": 4200.0,
+    "evidence_bindings": {}
+  },
+  "ack": {
+    "id": "director_5735e2e28ed92ed77a442aa3",
+    "response": "plan",
+    "reason": "恢复窗口覆盖资料核验和既有数据后处理；不沿用旧预算耗尽结论，不扩大输运扫描。",
+    "plan": "note_35d0c1258c31c217de72e55a",
+    "created_at": 1796476612.3428478,
+    "authority": "Worker response; not scientific approval"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "exp_eb13a686e6136938ba7fd760",
+  "created_at": 1796453105.838401,
+  "authority": "host_receipt_projection",
+  "execution": "succeeded",
+  "stage": "exploration",
+  "source": "xpinch_boundary.py",
+  "inputs": {
+    "xpinch_boundary.py": "5a68df095e16cdd01ae5a8068a5eca52387d9e141c108fc9b71274b98aa8a909",
+    "boundary_hooks.py": "d66838fa9e0fa3ed2194a0e96d7a5263a358c5cb89c78e57e228ee2f0a06a1d9"
+  },
+  "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0",
+  "args": [
+    "--dt-fs",
+    "2",
+    "--steps",
+    "2000",
+    "--refine",
+    "2"
+  ],
+  "implementation": "0bd0af35e1e90a7d94f1947c4fc5b95dd9ac9e468353e0566f2b4798c81179ad",
+  "explicit_parent": null,
+  "preceding_attempt_same_entrypoint": "exp_3dbd0cf66e1151152a43014c",
+  "implementation_changed": false,
+  "relationship_scope": "Chronology/source comparison; not inferred scientific causality",
+  "purpose": null,
+  "plan": "note_2a89c6178d9387befec7fda2",
+  "measured_wall_seconds": 686.70925996796,
+  "error": null,
+  "execution_details": {
+    "returncode": 0,
+    "timed_out": false,
+    "workspace_exceeded": false
+  },
+  "input_mutations": [],
+  "output_findings": [
+    {
+      "path": "diagnostic_result.json",
+      "kind": "eligibility_annotation",
+      "detail": "Output declares non-evidence. Resolve this annotation against the host-recorded stage and actual limitations during independent review; do not rerun a solver merely to remove metadata."
+    }
+  ],
+  "results": {
+    "diagnostic_result.json": {
+      "sha256": "601fd49f1b9c682952056afb93ae126e183a53cc7a6f3b9fdd69d6f7a8873dbf",
+      "reported_values": {
+        "checks.completed": true,
+        "checks.scientific_evidence_eligible": false,
+        "checks.finite_reduced": true,
+        "advice_ref": "e8ec38379bcc4373a4429b4ac89670fb",
+        "prior_advice_ref": "0bf8df05de1b49d2b86a349c2618165f",
+        "plan_ref": "xpinch_boundary_gate",
+        "backend.omp_num_threads": "4",
+        "backend.geometry": "3D Cartesian",
+        "backend.scheme": "explicit Yee",
+        "initialization_seconds": 3.220078610989731,
+        "stepping_seconds": 651.1752528589568,
+        "evolve_seconds": 654.3953314699465
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "diagnostic_repair_summary.json": {
+      "sha256": "9bbb988db863beabb69ea68bdb12dbfc9d859eb64ecbe5becd3d34aa59d0ff3f",
+      "reported_values": {
+        "boundary_model": "axially periodic; transversely absorbing",
+        "initial_total_j": 21.2740267896517,
+        "initial_particle_j": 0.04697852634295212,
+        "final_total_j": 8.95369074627758,
+        "absorbed_energy_j": 0.16603295805420057,
+        "absorbed_count": 452148,
+        "poynting_out_j": 11.811291386773979,
+        "energy_closure_error_j": -0.34301169854593994,
+        "energy_relative_residual": -0.016123496596929677,
+        "tracked_particles": 256,
+        "work_max_abs_error_mev": 0.0010495907455922516,
+        "work_relative_l1_error": 0.0022849501208630505
+      },
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    },
+    "particle_work.json": {
+      "sha256": "8fdf176738d57d496db3eecb7d4ae662b3dc396bfd65dcc62853e055d41ad461",
+      "reported_values": {},
+      "scope": "Scalar excerpt only; full artifact remains in the receipt"
+    }
+  },
+  "receipt_sha256": "e27c49f05113361392dcbb4661b544ed1b4e3ac46750cbfe6a018abf8d6890c5"
+}

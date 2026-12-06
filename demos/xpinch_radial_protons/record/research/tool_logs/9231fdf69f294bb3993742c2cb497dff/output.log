@@ -1,0 +1,385 @@
+# Source intervention variant; same WarpX solver; momentum source recorded separately.
+from scipy.ndimage import map_coordinates
+lo=np.array([-.5e-3,-.5e-3,0.]); hi=np.array([.5e-3,.5e-3,2.5e-3]); cells=np.array([32,32,80])*args.refine; spacing=(hi-lo)/cells
+names=['electrons','hydrogen','carbon']; masses=[me,1.67262192595e-27,12*1.66053906892e-27]
+pcs=[particle_containers.ParticleContainerWrapper(n) for n in names]
+faces=['xlo','ylo','zlo','xhi','yhi','zhi']
+absorbed=np.zeros((3,6)); lost_n=np.zeros((3,6),dtype=np.int64)
+ledger={}; saved={}; audit_rows=[]; diag_time=0.; initial_energy=0.; initial_particle_energy=0.
+# Explicit initial sum: reduced diagnostic starts after step one.
+def read_pc(pc):
+ arr=[np.concatenate(pc.get_particle_real_arrays(k,0)) for k in ['x','y','z','ux','uy','uz','w']]
+ ids=np.concatenate(pc.get_particle_idcpu_arrays(0))
+ return ids,np.stack(arr[:3],axis=1),np.stack(arr[3:6],axis=1),arr[6]
+def kinetic(u,m):
+ u2=np.sum(u*u,axis=1)/c**2
+ return m*c*c*u2/(np.sqrt(1+u2)+1.)
+def electric():
+ return [np.asarray(f()[:,:,:]).copy() for f in [fields.ExWrapper,fields.EyWrapper,fields.EzWrapper]]
+def gather(E,x):
+ out=[]
+ for a0 in E:
+  # Yee array size determines which axes are nodal; other axes lie at half-cell centers.
+  offset=np.where(np.array(a0.shape)==cells+1,0.,.5)
+  coord=((x-lo)/spacing-offset).T
+  out.append(map_coordinates(a0,coord,order=1,mode='nearest',prefilter=False))
+ return np.stack(out,axis=1)
+for pc,m in zip(pcs,masses):
+ ids,x,u,w=read_pc(pc);initial_particle_energy+=float(np.sum(kinetic(u,m)*w))
+hids,hx,hu,hw=read_pc(pcs[1])
+# Fixed spatial strata, deterministic SplitMix64 priorities independent of sorted ID position.
+# Simple random sampling without replacement within strata; record HT inclusion weights.
+radii=np.hypot(hx[:,0],hx[:,1]); rb=np.digitize(radii,[75e-6,150e-6,225e-6,300e-6]);zb=np.minimum((hx[:,2]/hi[2]*4).astype(int),3);strata=4*rb+zb
+priority=hids.astype(np.uint64)^np.uint64(271828)
+with np.errstate(over='ignore'):
+ priority=(priority+np.uint64(0x9e3779b97f4a7c15));priority=(priority^(priority>>np.uint64(30)))*np.uint64(0xbf58476d1ce4e5b9);priority=(priority^(priority>>np.uint64(27)))*np.uint64(0x94d049bb133111eb);priority^=priority>>np.uint64(31)
+selected=[];inclusion={};stratum_rows=[]
+for st in np.unique(strata):
+ inds=np.where(strata==st)[0];n=len(inds);k=min(32,n);ii=inds[np.argsort(priority[inds])[:k]];selected.extend(ii.tolist())
+ for j in ii:inclusion[int(hids[j])]=k/n
+ stratum_rows.append({'stratum':int(st),'population_n':n,'sample_n':k,'inclusion_probability':k/n,'population_weight':float(hw[inds].sum()),'estimated_weight':float(np.sum(hw[ii]*n/k))})
+selected=np.array(selected,dtype=int);chosen=hids[selected];sw=hw[selected]/np.array([inclusion[int(i)] for i in chosen])
+sample_audit={'method':'fixed spatial strata and SplitMix64 priorities; seed 271828; 32 per occupied stratum','population_n':len(hids),'sample_n':len(chosen),'population_weight':float(hw.sum()),'estimated_population_weight':float(sw.sum()),'effective_sample_n':float(sw.sum()**2/np.sum(sw**2)),'population_radius_um':float(np.average(radii,weights=hw)*1e6),'sample_radius_um':float(np.average(radii[selected],weights=sw)*1e6),'population_z_um':float(np.average(hx[:,2],weights=hw)*1e6),'sample_z_um':float(np.average(hx[selected,2],weights=sw)*1e6),'strata':stratum_rows,'advice_refs':['f532df143f894dc192bff760cee1b94d','39f6d0f877464fa89615ccac36d28c09']}
+sample_audit['radius_relative_difference']=abs(sample_audit['sample_radius_um']/sample_audit['population_radius_um']-1)
+Path('sample_coverage.json').write_text(json.dumps(sample_audit,indent=2))
+for ident,x,u,w in zip(hids,hx,hu,hw):
+ if ident in chosen:
+  ledger[int(ident)]={'initial_k_j':float(kinetic(u[None,:],masses[1])[0]),'w':float(w),'work':np.zeros(3),'last_k_j':0.,'lost':False,'steps':0}
+for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+ a0=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+ # trapezoidal integration of nodal axes, cell integral on cell-centered axes.
+ weights=np.ones(a0.shape)
+ for axis in range(3):
+  if a0.shape[axis]==cells[axis]+1:
+   sl=[slice(None)]*3;sl[axis]=0;weights[tuple(sl)]*=.5;sl[axis]=-1;weights[tuple(sl)]*=.5
+ initial_energy+=float(np.sum(a0*a0*weights)*np.prod(spacing)*(.5*eps if component[0]=='E' else .5/mu))
+initial_energy+=initial_particle_energy
+
+def before():
+ global saved,Eold,diag_time
+ t0=time.monotonic()
+ ids,x,u,w=read_pc(pcs[1]);mask=np.isin(ids,chosen)
+ saved={int(i):(xx.copy(),uu.copy()) for i,xx,uu in zip(ids[mask],x[mask],u[mask])}
+ Eold=electric();diag_time+=time.monotonic()-t0
+
+def scrape():
+ global diag_time
+ t0=time.monotonic(); Enew=None
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc)
+  outside=np.any(((x<lo)|(x>=hi))[:,:2],axis=1)
+  if np.any(outside):
+   xx=x[outside]; kk=kinetic(u[outside],m)*w[outside]
+   # Unique face assignment at corners: first violated dimension, then its side.
+   bad=(xx<lo)|(xx>=hi); ax=np.argmax(bad,axis=1);fc=ax+3*(xx[np.arange(len(xx)),ax]>=hi[ax])
+   for f in range(6):
+    mask=fc==f;absorbed[isp,f]+=np.sum(kk[mask]);lost_n[isp,f]+=int(np.sum(mask))
+  if isp!=1: continue
+  mask=np.isin(ids,chosen);ids1=ids[mask];x1=x[mask];u1=u[mask];out1=outside[mask]
+  if len(ids1)==0:continue
+  x0=np.stack([saved[int(i)][0] for i in ids1]);u0=np.stack([saved[int(i)][1] for i in ids1]);x1=x1.copy()
+  # Unwrap a possible periodic crossing before midpoint work integration.
+  x1[:,2]=x0[:,2]+(x1[:,2]-x0[:,2]+.5*(hi[2]-lo[2]))%(hi[2]-lo[2])-.5*(hi[2]-lo[2])
+  xm=.5*(x0+x1);xm[:,2]=lo[2]+(xm[:,2]-lo[2])%(hi[2]-lo[2])
+  # Independent field integral. No kinetic increment enters the work estimate.
+  Enew=electric();ef=.5*(gather(Eold,xm)+gather(Enew,xm))
+  v0=u0/np.sqrt(1+np.sum(u0*u0,axis=1)[:,None]/c**2);v1=u1/np.sqrt(1+np.sum(u1*u1,axis=1)[:,None]/c**2);vm=.5*(v0+v1)
+  radius=np.hypot(xm[:,0],xm[:,1]);er=(ef[:,0]*xm[:,0]+ef[:,1]*xm[:,1])/radius;vr=(vm[:,0]*xm[:,0]+vm[:,1]*xm[:,1])/radius
+  ep=(-ef[:,0]*xm[:,1]+ef[:,1]*xm[:,0])/radius;vp=(-vm[:,0]*xm[:,1]+vm[:,1]*xm[:,0])/radius
+  work=e*dt*np.stack([er*vr,ep*vp,ef[:,2]*vm[:,2]],axis=1)
+  kval=kinetic(u1,m)
+  for j,i in enumerate(ids1):
+   d=ledger[int(i)];d['work']+=work[j];d['last_k_j']=float(kval[j]);d['lost']=bool(out1[j]);d['steps']+=1
+ diag_time+=time.monotonic()-t0
+callbacks.installbeforestep(before);callbacks.installparticlescraper(scrape)
+
+def finalize_diagnostics():
+ global diagnostic_summary
+ fe=np.atleast_2d(np.loadtxt('raw/reduced/field_energy.txt'));pe=np.atleast_2d(np.loadtxt('raw/reduced/particle_energy.txt'));pf=np.atleast_2d(np.loadtxt('raw/reduced/poynting.txt'))
+ flux=float(np.sum(pf[-1,8:14]))
+ total_final=float(fe[-1,2]+pe[-1,2]);res=total_final+float(absorbed.sum())+flux-initial_energy
+ records=[]
+ for ident,d in ledger.items():
+  dk=d['last_k_j']-d['initial_k_j'];work=d['work'];err=float(work.sum()-dk)
+  records.append(dict(idcpu=ident,weight=d['w'],inclusion_probability=inclusion[ident],statistical_weight=d['w']/inclusion[ident],initial_k_j=d['initial_k_j'],final_k_j=d['last_k_j'],wr_j=float(work[0]),wphi_j=float(work[1]),wz_j=float(work[2]),work_error_j=err,lost=d['lost'],steps=d['steps']))
+ Path('particle_work.json').write_text(json.dumps(records,indent=2))
+ diagnostic_summary={'boundary_model':'axially periodic; transversely absorbing','advice_refs':['e8ec38379bcc4373a4429b4ac89670fb','0bf8df05de1b49d2b86a349c2618165f'],'initial_total_j':initial_energy,'initial_particle_j':initial_particle_energy,'final_total_j':total_final,'absorbed_energy_j':float(absorbed.sum()),'absorbed_count':int(lost_n.sum()),'absorbed_by_species_face_j':absorbed.tolist(),'absorbed_counts_by_species_face':lost_n.tolist(),'poynting_out_j':flux,'energy_closure_error_j':res,'energy_relative_residual':res/initial_energy,'tracked_particles':len(records),'work_max_abs_error_mev':max(abs(v['work_error_j']) for v in records)/(e*1e6),'work_relative_l1_error':sum(abs(v['work_error_j']) for v in records)/max(sum(abs(v['final_k_j']-v['initial_k_j']) for v in records),1e-99),'diagnostic_seconds':diag_time,'work_definition':'trilinear Yee fields averaged at pre-step/scraper time; midpoint position and mean relativistic velocity; independently compared to deltaK','poynting_header':Path('raw/reduced/poynting.txt').read_text().splitlines()[0]}
+ Path('diagnostic_repair_summary.json').write_text(json.dumps(diagnostic_summary,indent=2))
+
+# All raw fields used below are taken from the self-consistent solver.
+history=[]
+boundary_step=0
+def sample_boundary():
+ global boundary_step
+ boundary_step+=1
+ if boundary_step%100: return
+ row={'step':boundary_step}
+ for component in ['Ex','Ey','Ez','Bx','By','Bz']:
+  arr=np.asarray(getattr(fields,component+'Wrapper')()[:,:,:])
+  row[component+'_max_abs']=float(np.max(np.abs(arr)))
+ for isp,(pc,m) in enumerate(zip(pcs,masses)):
+  ids,x,u,w=read_pc(pc); gamma=np.sqrt(1+np.sum(u*u,axis=1)/c**2)
+  charge=[-e,e,6*e][isp]
+  row[names[isp]+'_number']=float(w.sum())
+  row[names[isp]+'_axial_current_a']=float(np.sum(w*charge*u[:,2]/gamma)/(hi[2]-lo[2]))
+  row[names[isp]+'_max_mev']=float(np.max(kinetic(u,m))/(e*1e6)) if len(u) else 0.
+ history.append(row)
+ Path('boundary_history.json').write_text(json.dumps(history))
+callbacks.installafterstep(sample_boundary)
+
+# Source-specific diagnostics; reference sphere is a model volume, not experimental virtual source.
+source_history=[]
+charges=[-e,e,6*e]
+center=np.array([0.,0.,1.25e-3]); ref_radius=105e-6
+# Fixed diagnostic points, identical physical coordinates on both meshes.
+angles=np.arange(8)*2*np.pi/8
+probe_x=np.array([[rr*np.cos(th),rr*np.sin(th),zz] for rr in [52.5e-6,105e-6,157.5e-6] for zz in [1.1975e-3,1.25e-3,1.3025e-3] for th in angles])
+probe_r=np.hypot(probe_x[:,0],probe_x[:,1])
+last_probe=None
+last_probe_time=None
+initial_h_j=float(sum(kinetic(read_pc(pcs[1])[2],masses[1])*read_pc(pcs[1])[3]))
+def transport_sample(initial=False):
+ global last_probe,last_probe_time
+ step=0 if initial else boundary_step
+ if (not initial) and step%100: return
+ row={'step':step,'time_s':step*dt,'species':{}}
+ totalq=0.
+ for isp,(pc,m,q) in enumerate(zip(pcs,masses,charges)):
+  ids,x,u,w=read_pc(pc);v=u/np.sqrt(1+np.sum(u*u,axis=1)[:,None]/c**2)
+  sphere=np.sum((x-center)**2,axis=1)<ref_radius**2
+  rr=np.hypot(x[:,0],x[:,1]);vr=np.divide(x[:,0]*v[:,0]+x[:,1]*v[:,1],rr,out=np.zeros_like(rr),where=rr>0)
+  qs=float(np.sum(q*w[sphere]));totalq+=qs
+  row['species'][names[isp]]={'sphere_charge_c':qs,'sphere_number':float(w[sphere].sum()),'domain_charge_c':float(q*w.sum()),'sphere_kinetic_j':float(np.sum(w[sphere]*kinetic(u[sphere],m))), 'sphere_current_z_a':float(np.sum(w[sphere]*q*v[sphere,2])/(2*ref_radius)), 'sphere_current_radial_a':float(np.sum(w[sphere]*q*vr[sphere])/(2*ref_radius)), 'domain_kinetic_j':float(np.sum(w*kinetic(u,m)))}
+ row['sphere_net_charge_nc']=totalq*1e9
+ efield=electric();ep=gather(efield,probe_x)
+ # Cartesian curl-B on each native Yee component; differentiate at its own stagger,
+ # then interpolate to fixed probes. This is a diagnostic estimate, not a solver change.
+ bs=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Bx','By','Bz']]
+ curl=np.stack([gather([np.gradient(bs[2],spacing[1],axis=1)],probe_x)[:,0]-gather([np.gradient(bs[1],spacing[2],axis=2)],probe_x)[:,0],gather([np.gradient(bs[0],spacing[2],axis=2)],probe_x)[:,0]-gather([np.gradient(bs[2],spacing[0],axis=0)],probe_x)[:,0],gather([np.gradient(bs[1],spacing[0],axis=0)],probe_x)[:,0]-gather([np.gradient(bs[0],spacing[1],axis=1)],probe_x)[:,0]],axis=1)
+ js=[np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Jx','Jy','Jz']]
+ jp=gather(js,probe_x)
+ radial=lambda a:(a[:,0]*probe_x[:,0]+a[:,1]*probe_x[:,1])/probe_r
+ er=radial(ep);cb=radial(c*c*curl);jc=radial(-jp/eps)
+ row.update(er_probe_v_m=er.tolist(),curl_b_radial_v_m_s=cb.tolist(),minus_j_radial_v_m_s=jc.tolist())
+ if last_probe is not None:
+  dedt=(er-last_probe)/(step*dt-last_probe_time)
+  row['finite_difference_d_er_v_m_s']=dedt.tolist()
+  row['maxwell_source_mismatch_rms_v_m_s']=float(np.sqrt(np.mean((dedt-cb-jc)**2)))
+  row['maxwell_source_scale_rms_v_m_s']=float(np.sqrt(np.mean(cb**2+jc**2)))
+ last_probe=er.copy();last_probe_time=step*dt
+ source_history.append(row)
+transport_sample(initial=True)
+callbacks.installafterstep(transport_sample)
+original_finalize=finalize_diagnostics
+def finalize_diagnostics():
+ original_finalize()
+ # Retain final native staggered arrays to permit independent volume quadrature.
+ np.savez_compressed('final_native_fields.npz',**{k:np.asarray(getattr(fields,k+'Wrapper')()[:,:,:]).copy() for k in ['Ex','Ey','Ez','Bx','By','Bz']},cells=cells,spacing=spacing)
+ Path('transport_history.json').write_text(json.dumps(source_history,indent=2))
+ ids,x,u,w=read_pc(pcs[1]);hfinal=float(np.sum(kinetic(u,masses[1])*w))
+ gain=hfinal+float(absorbed[1].sum())-initial_h_j
+ rec=json.loads(Path('particle_work.json').read_text());weights=np.array([x['statistical_weight'] for x in rec]);dk=np.array([x['final_k_j']-x['initial_k_j'] for x in rec]);we=np.array([x['work_error_j'] for x in rec])
+ summary={'transport':args.transport,'refine':args.refine,'actual_end_ps':float(source_history[-1]['time_s']*1e12),'source_energy_j':source_record['external_energy_j'],'final_charge_nc':source_history[-1]['sphere_net_charge_nc'],'hydrogen_gain_j':gain,'closure_j':diagnostic_summary['energy_closure_error_j'],'resolvable':False,'resolvable_scope':'single trajectory cannot establish matched response or refinement','initial_hydrogen_j':initial_h_j,'final_hydrogen_j':hfinal,'absorbed_hydrogen_j':float(absorbed[1].sum()),'work_weighted_l1_relative':float(np.sum(weights*np.abs(we))/max(np.sum(weights*np.abs(dk)),1e-99)),'sample_work_j':{k:float(sum(v['statistical_weight']*v[k] for v in rec)) for k in ['wr_j','wphi_j','wz_j']},'initial_total_including_source_j':initial_energy,'initial_total_before_source_j':initial_energy-source_record['external_energy_j'],'final_native_field_quadrature_note':'native Yee arrays, trapezoid on nodal axes; compare independently with reduced diagnostic','source_record':source_record,'source_history_rows':len(source_history),'limitations':['conditional periodic column, no experimental electrode/return-current mapping','electron Debye/skin scales unresolved','source impulse is an externally supplied physical variant','Maxwell source finite differences and time mismatch separately reported','no experimental MeV qualification']}
+ Path('transport_summary.json').write_text(json.dumps(summary,indent=2))
+# Frozen conditional momentum-source intervention; no edit of Maxwell fields.
+from hashlib import sha256
+pc_source=particle_containers.ParticleContainerWrapper('electrons')
+components={k:pc_source.get_particle_real_arrays(k,0) for k in ['x','y','z','ux','uy','uz','w']}
+qbefore=0.;kbefore=0.;kafter=0.;selected_weight=0.;selected_n=0; impulse=np.zeros(3);current_before=0.;current_after=0.;id_hash=sha256()
+for tile in range(len(components['x'])):
+ x0=np.stack([components[k][tile] for k in ['x','y','z']],axis=1)
+ u0=np.stack([components[k][tile] for k in ['ux','uy','uz']],axis=1)
+ w0=np.asarray(components['w'][tile]);g0=np.sqrt(1+np.sum(u0*u0,axis=1)/c**2)
+ mask=np.sum((x0-np.array([0.,0.,1.25e-3]))**2,axis=1)<(105e-6)**2
+ id_hash.update(np.ascontiguousarray(x0[mask]).tobytes());id_hash.update(np.ascontiguousarray(w0[mask]).tobytes())
+ selected_weight+=float(w0[mask].sum());selected_n+=int(mask.sum());qbefore+=float(-e*w0.sum())
+ kbefore+=float(np.sum(w0*me*c*c*(np.sum(u0*u0,axis=1)/c**2)/(g0+1)))
+ current_before+=float(np.sum(-e*w0*u0[:,2]/g0)/2.5e-3)
+ u1=u0.copy()
+ if args.transport!='none':
+  g1=g0[mask]+100e3*e/(me*c*c);speed_u=c*np.sqrt(g1*g1-1)
+  if args.transport=='radial':
+   r0=np.hypot(x0[mask,0],x0[mask,1]);unit=np.zeros((len(r0),3));unit[:,0]=np.divide(x0[mask,0],r0,out=np.ones_like(r0),where=r0>0);unit[:,1]=np.divide(x0[mask,1],r0,out=np.zeros_like(r0),where=r0>0)
+  else:
+   unit=np.zeros((int(mask.sum()),3));unit[:,2]=-1.
+  u1[mask]=speed_u[:,None]*unit
+  for j,k in enumerate(['ux','uy','uz']):components[k][tile][:]=u1[:,j]
+ gg=np.sqrt(1+np.sum(u1*u1,axis=1)/c**2)
+ kafter+=float(np.sum(w0*me*c*c*(np.sum(u1*u1,axis=1)/c**2)/(gg+1)))
+ impulse+=np.sum(w0[:,None]*me*(u1-u0),axis=0)
+ current_after+=float(np.sum(-e*w0*u1[:,2]/gg)/2.5e-3)
+source_record={'mode':args.transport,'source_radius_um':105.,'center_m':[0.,0.,1.25e-3],'selected_macro_n':selected_n,'selected_electron_number':selected_weight,'selected_position_weight_sha256':id_hash.hexdigest(),'pre_electron_charge_c':qbefore,'external_charge_c':0.,'electron_energy_before_j':kbefore,'electron_energy_after_j':kafter,'external_energy_j':kafter-kbefore,'target_energy_j':(0. if args.transport=='none' else selected_weight*100e3*e),'external_momentum_kg_m_s':impulse.tolist(),'domain_axial_current_before_a':current_before,'domain_axial_current_after_a':current_after,'impulse_time_s':0.,'source_current_note':'impulsive externally supplied momentum changes electron current, not position/charge; transport supplies subsequent spatial charge separation','physical_variant':True}
+Path('transport_source_record.json').write_text(json.dumps(source_record,indent=2))
+assert selected_n>0,'source sphere contains no macroparticles'
+assert abs(source_record['external_energy_j']-source_record['target_energy_j'])<max(1e-12,abs(source_record['target_energy_j'])*1e-10)
+---
+name: warpx
+description: Author, commission, and diagnose simulations with the pinned WarpX 26.07 PICMI capability. Use for any hypothesis whose decisive evidence may require WarpX, especially multidimensional, collisional, electromagnetic, or fully kinetic particle-in-cell calculations.
+---
+
+# WarpX 26.07 PICMI skill
+
+Use this skill when a hypothesis can be challenged with a particle-in-cell
+calculation supported by the installed `warpx-cpu-26.07` or
+`warpx-cuda-openpmd-26.07` capability. The skill
+explains the instrument; it does not prescribe the scientific question,
+parameters, diagnostics, or conclusion.
+
+For photon emission, absorption or radiation budgets, read
+`references/radiation.md`. Hosted standalone binaries can have different geometry
+and build features from the pinned PICMI capability; inspect their actual metadata.
+
+When importing CAD/FEM device fields, read
+`references/external-fem-fields.md` for the transfer contract, receiving-grid curl
+checks, plasma/solid boundary limits and interrupted-run accounting. Its native
+3D example does not change the packaged capability's dimensional support.
+
+## Execution contract
+
+Use the API advertised by the active study. In minimal mode, call
+`lab.run("program.py", args=[...], capability=NAME, inputs=[...], outputs=[...],
+stage="exploration")` while commissioning. Submit `lab.method` with the source,
+input/runtime identity and actual validation receipt IDs before decisive
+`stage="evidence"` runs. `lab.analyze` records exploratory postprocessing.
+The `run_capability`, workbench stages and instrument-claim contracts described
+below are the classic API; do not create that hierarchy in a minimal study.
+
+- Author the PICMI Python program and any analysis programs in the writable
+  workspace using workspace-relative action paths such as `probe.py`, never
+  `/work/probe.py`. The sandbox maps the working directory to `/work` only at
+  execution time.
+- Execute a PICMI program with `run_capability`, selecting
+  `warpx-cuda-openpmd-26.07` for local 2D GPU work or `warpx-cpu-26.07` for
+  the CPU fallback, and an argv whose first item is the workspace-relative
+  Python filename. Arguments are passed directly to the pinned Python
+  interpreter; there is no shell.
+- With the default Bubblewrap backend, numerical execution has no host home,
+  network, provider credential, or writable location outside `/work`. Explicit
+  cooperative backends have the account's host access; read the recorded backend
+  before assuming kernel isolation.
+- Before GPU production work, read `references/gpu-launch-tuning.md`. The CUDA
+  capability is non-MPI, 2D-only, and provides HDF5 openPMD diagnostics.
+- Ordinary `run_python` does not contain `pywarpx`. Use `run_capability` for
+  programs that import `pywarpx`; use ordinary Python for independent analysis
+  when its installed packages suffice.
+- Treat a zero exit status as execution success only. It is not scientific or
+  numerical qualification.
+- The harness health-checks each exact capability build once and caches the result.
+  Do not repeat generic import, CUDA, or openPMD smokes inside each campaign when
+  `capability_preflight` is healthy.
+- Use `stage=workbench` while authoring, debugging, or revising PICMI programs.
+  Workbench artifacts are provenance-recorded but permanently non-evidentiary and
+  need no claim or contract. Once the program is stable, freeze it and use
+  `stage=evidence` for prospective five-aspect qualification and scientific runs.
+
+## Recommended use
+
+1. Translate the active subhypothesis into observables and a falsifier.
+2. Derive scientific parameters from the active hypothesis, explicit operator
+   input, or sources retrieved during the campaign. Preserve that provenance in
+   the workspace. Then choose a supported geometry, field model, boundaries,
+   species distributions, time-integration scheme, and runtime. For
+   electromagnetic calculations, read `references/time-integration.md` before
+   fixing the timestep.
+3. Iterate on unknown interfaces and candidate programs in exploration. In minimal
+   mode, submit the stable source and commissioning receipts for methods review.
+   In classic mode, register the instrument claim's prospective evidence contract.
+   Exploratory success cannot be promoted retroactively into claim evidence;
+   decisive runs use the frozen, reviewed source and fresh outputs.
+4. Begin workbench development with an inexpensive anchor that exercises the intended model and
+   diagnostic path. Make the program emit a compact JSON commissioning summary
+   with qualification booleans below a top-level `checks` object, and register
+   exact `validation_checks` such as `checks.completed` for its named
+   booleans. Tag checks as `representation`, `physics_controls`, `boundaries`,
+   `diagnostics`, or `numerical_regime`; one qualifying contract must cover all
+   five. `physics_controls` verifies that the interactions, forcing, sources,
+   or constitutive controls required by the claim are present in the realized
+   run and have a measured effect where relevant. An
+   `interface` check is useful but cannot qualify a scientific run by itself.
+   Commission the mathematical representation, not only execution.
+   Keep the commissioned program source immutable and parameterize anchors,
+   sweeps, and controls through arguments or configuration. Changed source must
+   be recommissioned before it can generate scientific evidence.
+5. Inspect the realized input and outputs. Challenge charge balance, current
+   and force balance, energy, boundaries, particle loading, interaction/source
+   activation, resolution, timestep, particle statistics, finite-domain
+   effects, and diagnostic definitions as relevant. Preserve quantitative
+   metrics behind every qualification boolean; do not make a boolean a mere
+   restatement of the requested inputs.
+6. Establish a numerical practice before using production runs as evidence.
+7. Preserve raw outputs and write analysis code in the workspace. Do not rely
+   only on terminal prose.
+
+Read these resources as needed:
+
+- `references/native-rz-development.md`: read for operator-supplied native RZ
+  solver changes, axis anomalies or stochastic restart controls; covers native
+  operator probes, checkpoint/RNG continuity and bounded candidate comparisons.
+  It does not extend the pinned PICMI capability's advertised support.
+- `references/picmi-interface.md`: main Python construction sequence.
+- `references/2d-xz-commissioning.md`: required reading before any 2D Cartesian
+  run; coordinate, field-source, equilibrium, and preflight invariants.
+- `references/diagnostics.md`: field, particle, reduced, and openPMD outputs.
+- `references/time-integration.md`: explicit and implicit PICMI evolve schemes,
+  timestep selection, and solver qualification.
+- `references/hybrid-pic.md`: required before using kinetic-ion/fluid-electron
+  hybrid PIC; model scope, PICMI units and closure, field substepping,
+  diagnostics, and qualification limits.
+- `references/numerical-risks.md`: common validity failures.
+- `references/resource-scaling.md`: controlling experiment cost.
+- `references/cpu-launch-tuning.md`: required before a long local-host CPU
+  campaign; detects MPI support, benchmarks OpenMP count/affinity and AMReX
+  block size, and records the Ryzen 9 9900X calibration.
+- `references/gpu-launch-tuning.md`: required before a local-host CUDA run;
+  verifies the actual backend, supplies the WSL launch environment, benchmarks
+  GPU block sizes, and records RTX 4000 Ada CPU/GPU comparisons.
+- `references/local-cuda-deployment.md`: required when installing or repairing
+  the CUDA/openPMD runtime on this or a new machine; use its pinned bootstrap,
+  post-install validation, and failure signatures.
+- `examples/minimal_smoke.py`: a one-step neutral-plasma interface smoke test;
+  it is deliberately not a scientific template. Its JSON booleans are under
+  `checks`.
+- `examples/implicit_em_smoke.py`: a one-step 2D theta-implicit electromagnetic
+  wiring and native-input smoke test; it is also permanently non-evidentiary.
+  Its JSON booleans are under `checks`. Run it in the workbench only when the
+  implicit interface itself is relevant; it does not prove loaded-plasma stability.
+- `examples/native_cli_smoke.py`: an execution-only check for operator-supplied
+  native CUDA builds that set `WARPX_EXECUTABLE` and `WARPX_PREFLIGHT_INPUT`. It
+  runs two steps and reads evolved native AMReX plotfiles with `yt`. This route
+  does not require PICMI or openPMD; neither geometry, physics extensions nor
+  hybrid-PIC support may be inferred from the pinned stock capability. Read the
+  actual build record. CUDA synchronization overrides in this smoke are wiring
+  choices, not a scientific timestep or performance qualification.
+- Host repository demos and operator launch scripts outside this skill tree are
+  not skill resources: sandbox agents cannot `read_skill` or
+  `materialize_skill_resource` them.
+- `examples/openpmd_field_smoke.py`: a one-step 2D field-diagnostic wiring and
+  openPMD/HDF5 readback smoke test; it is permanently non-evidentiary and is the
+  CPU and CUDA/openPMD capabilities' cached harness preflight. Campaign agents
+  normally need not repeat it. Its JSON booleans are under `checks`.
+- `examples/openpmd_xz_reader.py`: reusable strict reader helpers for scientific
+  2D XZ analyzers. They normalize arrays to `(z, x)`, derive SI coordinates
+  from record metadata plus component staggering, report hybrid density-floor
+  occupancy for a prospectively selected region, and provide wrapped periodic
+  root/interpolation primitives. Read the 2D coordinate contract in
+  `references/diagnostics.md` before changing or replacing them.
+- `scripts/benchmark_cpu_threads.py`: run an isolated, validated OpenMP scaling
+  sweep for an operator-supplied PICMI program and exact argument list. Never
+  infer MPI support merely from the presence of `mpiexec`; the script queries
+  the loaded AMReX library.
+- `scripts/run_local_cuda.sh`: operator-side launcher for the project-local 2D
+  CUDA runtime. Autonomous sandbox work uses the named CUDA capability instead.
+  Skill `scripts/` are host/operator tools: they are not exact-reuse sandbox
+  programs and typically cannot run inside the capability (for example they
+  may call `nvidia-smi`). Use `examples/*.py` for in-sandbox exact reuse.
+- `scripts/bootstrap_local_cuda.sh`: create the pinned CUDA, non-MPI HDF5, and
+  openPMD environments and compile the 2D WarpX binding from an audited source
+  checkout.
+- `scripts/probe_local_cuda.py`: prove CUDA-aware AMReX plus an openPMD HDF5
+  write/read round trip after deployment.
+- `scripts/benchmark_gpu.py`: run a guarded, validated CUDA block-size sweep;
+  it passes the operator-supplied program arguments through unchanged except
+  for the explicitly named block-size option.
+- `scripts/reduced_energy_budget.py`: materialize this deterministic sandbox-safe
+  reader for pinned single-level `FieldEnergy` plus `ParticleEnergy` diagnostics.
+sed: can't read RESULTS.md: No such file or directory

@@ -1,0 +1,75 @@
+Exit code: 0
+transport_radial_ledger.png
+taste_current_schema.json
+finite_return.py
+return_live_status.json
+review_linked_status.json
+transport_axial_ledger.png
+return_plan_note.json
+retained_work_history.png
+status_before_scope_review.json
+transport_comparison.png
+return_proposed.json
+transport_baseline_ledger.png
+explore_schema.json
+transport_radial_fields.png
+transport_baseline_work_error.png
+taste_search_schema.json
+orbit_timing.png
+current_global_review.json
+transport_baseline_fields.png
+explore_schema_current.json
+return_direction.json
+summarize_return.py
+taste_schema_source.json
+electrode_comparison.png
+transport_review_continuation_status.json
+taste_feedback_schema.json
+transport_axial_fields.png
+transport_radial_work_error.png
+register_return.py
+scope_review_plan.json
+return_inputs/return_traces.npz
+return_inputs/return_limits.json
+return_inputs/return_controls.json
+return_inputs/column_reachability.json
+return_inputs/return_summary.json
+return_controls.py
+transport_axial_work_error.png
+taste_select_schema.json
+'] for r in rr)))
+raw_survivors=sum(r['survives'] for r in closed)
+out=dict(review_ref='bcd90b75197049b4bb929a8520d914a0',plan='note_36fa253d62b596d34c80c634',parent_experiment='exp_f4f5ee67554740b0487d6171',pilot_survivors=1,pilot_cases=2,pilot_interpretation='one closed-field success in the two-configuration feasibility pilot, not a probability',total_representatives=len(checks),closed_representatives=len(closed),uncontrolled_survivors=raw_survivors,survivors=raw_survivors if cp else None,controls_pass=cp,per_case=per,min_angle_margin_deg=min(min(r['angle_deg']-60,120-r['angle_deg']) for r in closed if r['survives']),max_trace_work_residual_mev=max(x['max_work_residual_mev'] for x in checks),max_endpoint_energy_error_mev=max(x['end_energy_error_mev'] for x in checks),checks=checks,limitations=s['limitations'],sources=['exp_0d7dd4c85e4619b568bf00c2','exp_f4f5ee67554740b0487d6171','exp_71179d2d3d826c2ca844fa78','exp_886dbf2538979be18578c752'])
+Path('return_findings.json').write_text(json.dumps(out,indent=2,allow_nan=False))
+plt.rcParams.update({'font.size':9})
+fig,axs=plt.subplots(2,2,figsize=(10.5,8),constrained_layout=True)
+colors={'column':'black',2.0:'#d55e00',5.0:'#0072b2',10.0:'#009e73'}
+for ax,cid in zip(axs.ravel(),[1,2,9,229]):
+ xx=np.linspace(-.3,5,400);ext=np.maximum(abs(xx)-.5,0)/np.tan(np.pi/6)
+ ax.plot(xx,-ext,color='.6',lw=1);ax.plot(xx,2.5+ext,color='.6',lw=1)
+ 
+lab methods elf._call('request_time', **kw)
+    def request_help(self, question, **kw):
+        return self._call('request_help', question=question, **kw)
+    def help_status(self, identifier=None): return self._call('help_status', identifier=identifier)
+    def import_helper_artifact(self, task, artifact, destination):
+        return self._call('import_helper_artifact', task=task,
+                          artifact=artifact, destination=destination)
+    def machines(self): return self._call('machines')
+    def fetch_remote(self, **kw): return self._call('fetch_remote', **kw)
+    def read_instrument(self, capability, **kw):
+        return self._call('read_instrument', capability=capability, **kw)
+    def commit(self, statement, **kw): return self._call('commit', statement=statement, **kw)
+    def review(self, experiments, conclusion, **kw):
+        return self._call('review', experiments=experiments, conclusion=conclusion, **kw)
+    def status(self, compact=True): return self._call('status', compact=compact)
+    def review_status(self, identifier): return self._call('review_status', identifier=identifier)
+    def assess_report(self, report='RESULTS.md', **kw):
+        return self._call('assess_report', report=report, **kw)
+    def report_assessment_status(self, identifier):
+        return self._call('report_assessment_status', identifier=identifier)
+    def wait(self, reason, **kw): return self._call('wait', reason=reason, **kw)
+    def waiting_status(self): return self._call('waiting_st
+limits {'zero_position_error_um': 2.8247456457242137e-10, 'constant_b_position_error_um': 4.54342562511619e-12, 'limit_event_all_match': True, 'max_limit_angle_error_deg': 7.999952842396851e-06, 'max_limit_position_error_um': 0.0005061734087985492, 'controls_pass': True, 'wall_seconds': 5.0378733680117875, 'advice_ref': 'ed94020a3f784070a91751d605b43641'}
+
+Full console and rotated archives: tool_logs/29ac590282c54b9eae5949aeee47a9c5/

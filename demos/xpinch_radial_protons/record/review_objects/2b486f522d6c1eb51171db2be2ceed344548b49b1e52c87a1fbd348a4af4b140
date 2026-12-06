@@ -1,0 +1,87 @@
+{
+  "id": "exp_f96f105d9f0eed20b0f5f3ad",
+  "status": "running",
+  "operator_guidance_ids": [],
+  "created_at": 1796454719.6078882,
+  "timeout": 20217.619285345078,
+  "requested_timeout": 300,
+  "simulation_policy": {
+    "mode": "health_review",
+    "review_after_seconds": 7200,
+    "review_interval_seconds": 900
+  },
+  "execution_deadline": 1796474937.5416996,
+  "workspace_limit_bytes": 4294967296,
+  "global_plan_id": "global_b537e2f1199c36da78eb2df6",
+  "temporary_root": "/home/lenovo/.local/state/simjecture/experiment-workspaces",
+  "binding": {
+    "source": "xpinch_repaired.py",
+    "args": [
+      "--dt-fs",
+      "2",
+      "--steps",
+      "2000"
+    ],
+    "inputs": {
+      "xpinch_repaired.py": "86e792b0f42e7298d30c8b77df20e8705315aa16b8a5ff34d9b54bc3f414dfa5",
+      "repaired_hooks.py": "6a2933b234ff61ca196220f26f970c8e3912b96d2865f38ec7dec99c073eba52"
+    },
+    "capability": "warpx-cpu-26.07",
+    "runtime_sha256": "200038b0a6262d4e90e1776b5457c66c5acabf8dd1d4c3b9b7491e54a07b16e0"
+  },
+  "outputs": [
+    "diagnostic_result.json",
+    "diagnostic_repair_summary.json",
+    "sample_coverage.json",
+    "particle_work.json",
+    "boundary_history.json",
+    "pilot_raw.tar.gz",
+    "requested_inputs",
+    "used_inputs"
+  ],
+  "commitment": null,
+  "key": null,
+  "storage_forecast": {
+    "raw_bytes": 65000000,
+    "temporary_bytes": 65000000,
+    "archive_bytes": 30000000
+  },
+  "stage": "exploration",
+  "method": null,
+  "review_documents": null,
+  "parent_experiment": null,
+  "purpose": null,
+  "plan": "note_591eaffee4504875ba412823",
+  "research_direction": "xpinch_field_ledger",
+  "pid": 567701,
+  "worker_identity": {
+    "pid": 567701,
+    "starttime": "35519260",
+    "argv": [
+      "/home/lenovo/src/simjecture/.venv/bin/python",
+      "-m",
+      "conjecture_solver.research_service",
+      "--root",
+      "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205",
+      "--execute",
+      "exp_f96f105d9f0eed20b0f5f3ad"
+    ],
+    "launched_at": "2026-12-05T07:11:59.918395+00:00",
+    "run_directory": null
+  },
+  "started_at": 1796454719.9185143,
+  "execution_heartbeat": {
+    "health": {
+      "available": true,
+      "process_alive": true,
+      "process_count": 2,
+      "cpu_seconds": 238.48000000000002,
+      "resident_memory_bytes": 242192384
+    },
+    "elapsed_wall_seconds": 60.051025459019,
+    "stdout_bytes": 1921,
+    "stderr_bytes": 3274,
+    "workspace_bytes": 27340262,
+    "observed_at": 1796454780.044636
+  }
+}

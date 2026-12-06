@@ -1,0 +1,19 @@
+RESULTS.md True
+fixed_voltage_pair.py True
+fixed_voltage_controls.py True
+voltage_boris.py True
+analyze_fixed_voltage.py True
+voltage_pair.json False
+voltage_controls.json False
+fixed_voltage_findings.json True
+fixed_voltage_diagnostics.png True
+fixed_voltage_fields.png True
+post_voltage_decomposition.json True
+energy_necessity.json True
+constraint_control.json True
+shared_formula_control.json True
+EXPERIMENT_INPUT_MAP.md True
+FINITE_GAP_GATE.md True
+FINAL_HANDOFF_LIVE_STATUS.json True
+voltage ['voltage_status.json', 'fixed_voltage_findings.json', 'voltage_reflection.json', 'post_voltage_decompose_request.json', 'voltage_proposed.json', 'post_voltage_decomposition.json', 'voltage_selected.json', 'voltage_direction.json', 'voltage_next_note.json']
+gate ['FINITE_GAP_GATE.md']

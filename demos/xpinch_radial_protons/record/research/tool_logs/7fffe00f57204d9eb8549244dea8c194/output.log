@@ -1,0 +1,44 @@
+exp_0d7dd4c85e4619b568bf00c2 succeeded finite_return.py {'wall_seconds': 0.707193830050528, 'returncode': 0, 'timed_out': False} ['pilot']
+exp_71179d2d3d826c2ca844fa78 succeeded return_controls.py {'wall_seconds': 14.439140515984036, 'returncode': 0, 'timed_out': False} ['paired']
+exp_886dbf2538979be18578c752 succeeded return_controls.py {'wall_seconds': 5.589058501005638, 'returncode': 0, 'timed_out': False} ['limits']
+exp_924ca4ad4859fe855bbbf99e succeeded finite_return.py {'wall_seconds': 0.5074286419549026, 'returncode': 0, 'timed_out': False} ['analytic']
+exp_f4f5ee67554740b0487d6171 succeeded finite_return.py {'wall_seconds': 3.778122572985012, 'returncode': 0, 'timed_out': False} ['main']
+return_inputs ['return_summary.json', 'return_traces.npz']
+timing_inputs ['axial_cold_start.py', 'source_receipt.json', 'axial_table.json', 'axial_traces.npz']
+initial {"I_kA": 260, "a_um": 30, "r_over_a": 0.1, "z0_mm": 0.001, "sign": -1, "profile": "gaussian", "sigma_um": 10.0, "voltage_mv": 3.0, "success": true, "event": "radial_boundary", "end_ns": 0.23154484748472987, "end_x_mm": 4.999999999999999, "end_z_mm": 0.4199854505482812, "exit_angle_deg": 99.453590092688, "end_energy_mev": 2.9988620047401353, "initial_energy_mev": 1e-05, "axial_work_mev": 2.9988520047397254, "radial_work_mev": 0.0, "work_error": 1.6490512659098992e-12, "potential_error": 5.6912992837017855e-12, "nfev": 7871, "case_id": 1}
+initial {"I_kA": 260, "a_um": 30, "r_over_a": 0.1, "z0_mm": 0.001, "sign": -1, "profile": "gaussian", "sigma_um": 33.333333333333336, "voltage_mv": 3.0, "success": true, "event": "radial_boundary", "end_ns": 0.25787003594956587, "end_x_mm": 5.0, "end_z_mm": 1.0119098375223559, "exit_angle_deg": 92.16426786053131, "end_energy_mev": 2.999628145064866, "initial_energy_mev": 1e-05, "axial_work_mev": 2.999618145064854, "radial_work_mev": 0.0, "work_error": 1.2259822786594061e-12, "potential_error": 1.5599373644666532e-12, "nfev": 8189, "case_id": 2}
+initial {"I_kA": 260, "a_um": 30, "r_over_a": 0.1, "z0_mm": 1.25, "sign": -1, "profile": "gaussian", "sigma_um": 10.0, "voltage_mv": 3.0, "success": true, "event": "radial_boundary", "end_ns": 0.23165267842941067, "end_x_mm": 5.000000000000001, "end_z_mm": 1.6665040793644281, "exit_angle_deg": 99.48635417808968, "end_energy_mev": 2.9959603059040414, "initial_energy_mev": 1e-05, "axial_work_mev": 2.9959503059037296, "radial_work_mev": 0.0, "work_error": 2.5254613215489976e-12, "potential_error": 5.64955489797588e-12, "nfev": 8000, "case_id": 9}
+initial {"I_kA": 300, "a_um": 30, "r_over_a": 5, "z0_mm": 0.001, "sign": 1, "profile": "gaussian", "sigma_um": 10.0, "voltage_mv": 3.0, "success": true, "event": "upper_electrode", "end_ns": 0.13057813348321018, "end_x_mm": 0.07348472531950034, "end_z_mm": 2.499999999999999, "exit_angle_deg": 33.64475176180148, "end_energy_mev": 2.9988620047380117, "initial_energy_mev": 1e-05, "axial_work_mev": 2.9988520047384783, "radial_work_mev": 0.0, "work_error": 3.959499395023158e-12, "potential_error": 6.823874798556062e-12, "nfev": 7388, "case_id": 229}
+SUMMARY {'survivors': 18, 'cases': 32, 'max_work_error': 3.959499395023158e-12, 'wall_seconds': 3.0725351899745874, 'review_trace': '14a3050214c54411acef8cf5e00fd790 revise', 'limitations': ['Static prescribed B/E; not plasma feedback.', 'Return radii and closure lengths conditional unmeasured inputs; no angular probabilities.', 'Thin conical sheets and apertures are loss surfaces only; imposed Ez does not obey conductor boundary potentials.', 'r=5mm is a proxy exit, not experimental detector acceptance.', 'Smooth axial closure retains J divergence-free, not plasma force equilibrium or circuit dynamics.']}
+1 column plane 5.0 5.0 radial_boundary 99.453590092688 2.9988620047401353 True
+1 column cone 5.0 5.0 radial_boundary 99.453590092688 2.9988620047401353 True
+1 closed cone 2.0 2.5 radial_boundary 65.41078468808621 2.998862004739155 True
+1 closed cone 2.0 5.0 radial_boundary 67.91030058679168 2.998862004739661 True
+1 closed cone 5.0 2.5 radial_boundary 73.75821036735226 2.998862004739147 True
+1 closed cone 5.0 5.0 radial_boundary 78.88830823652569 2.998862004739663 True
+1 closed cone 10.0 2.5 radial_boundary 76.42605074770617 2.998862004739159 True
+1 closed cone 10.0 5.0 radial_boundary 84.93093868230761 2.9988620047396473 True
+2 column plane 5.0 5.0 radial_boundary 92.16426786053131 2.999628145064866 True
+2 column cone 5.0 5.0 radial_boundary 92.16426786053131 2.999628145064866 True
+2 closed cone 2.0 2.5 radial_boundary 65.38549120617773 2.9996281450631996 True
+2 closed cone 2.0 5.0 radial_boundary 65.62925168558115 2.999628145063487 True
+2 closed cone 5.0 2.5 radial_boundary 73.726303441304 2.9996281450632014 True
+2 closed cone 5.0 5.0 radial_boundary 76.6691981760397 2.999628145063626 True
+2 closed cone 10.0 2.5 radial_boundary 76.38727590091801 2.999628145063211 True
+2 closed cone 10.0 5.0 radial_boundary 82.64669555778934 2.9996281450636544 True
+9 column plane 5.0 5.0 radial_boundary 99.48635417808968 2.9959603059040414 True
+9 column cone 5.0 5.0 radial_boundary 99.48635417808968 2.9959603059040414 True
+9 closed cone 2.0 2.5 radial_boundary 69.99016413915703 2.9959603059041013 True
+9 closed cone 2.0 5.0 radial_boundary 77.21824756992206 2.9959603059041093 True
+9 closed cone 5.0 2.5 radial_boundary 72.7860535499755 2.9959603059042395 True
+9 closed cone 5.0 5.0 radial_boundary 86.21751781924355 2.9959603059041355 True
+9 closed cone 10.0 2.5 radial_boundary 73.32370976828334 2.995960305904104 True
+9 closed cone 10.0 5.0 radial_boundary 91.08567615497081 2.995960305904133 True
+229 column plane 5.0 5.0 upper_electrode 33.64475176180148 2.9988620047380117 False
+229 column cone 5.0 5.0 upper_aperture 33.64475176180148 2.9988620047380117 False
+229 closed cone 2.0 2.5 upper_aperture 19.747429869175186 2.9988620047376955 False
+229 closed cone 2.0 5.0 upper_aperture 18.058349167768895 2.998862004736719 False
+229 closed cone 5.0 2.5 upper_aperture 19.45088440290569 2.998862004737593 False
+229 closed cone 5.0 5.0 upper_aperture 17.520730058395554 2.9988620047363526 False
+229 closed cone 10.0 2.5 upper_aperture 19.408022719268455 2.998862004737536 False
+229 closed cone 10.0 5.0 upper_aperture 17.444527820718307 2.9988620047364543 False

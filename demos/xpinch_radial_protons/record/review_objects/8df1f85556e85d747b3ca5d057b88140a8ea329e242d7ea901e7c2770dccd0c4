@@ -1,0 +1,14 @@
+{"role": "tool", "tool_call_id": "call_a78e633dd1cc4265b5806a395a54e141"}
+CONTENT:
+Exit code: 1
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 18, in analyze
+    return self._call('analyze', source=source, args=args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lenovo/src/simjecture/artifacts/xpinch-klir-single-8h-6.1sol-20261205/research/lab.py", line 10, in _call
+    if not receipt['ok']: raise RuntimeError(receipt['error'])
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Use the active MCTS direction's immutable plan for every experiment
+
+Full console and rotated archives: tool_logs/95f2289bb3cc469eaec273b7dd2d9310/

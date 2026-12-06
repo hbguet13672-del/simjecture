@@ -215,7 +215,8 @@ class TasteService:
         files = {
             str(p.relative_to(self.work)): sha(p)
             for p in sorted(self.work.rglob("*"))
-            if not planned and p.is_file()
+            if not planned
+            and p.is_file()
             and not p.is_symlink()
             and not any(
                 x.startswith(".") or x == "__pycache__" for x in p.relative_to(self.work).parts
@@ -229,7 +230,10 @@ class TasteService:
             names = {r["source"] for r in inputs.values() if r["source"] != "operator_protocol"}
             names.update(Journal(self, "active").snapshot("workflow")[1].get("input_sources", {}))
             names.discard("operator_protocol")
-            files = {name: sha(self.work / name) if (self.work / name).is_file() else None for name in names}
+            files = {
+                name: sha(self.work / name) if (self.work / name).is_file() else None
+                for name in names
+            }
         records = {
             kind: {
                 r["id"]: fingerprint(
@@ -451,16 +455,18 @@ class TasteService:
                 if r["status"] != "succeeded":
                     reasons.append(f"Unsuccessful prerequisite experiment: {dependency}")
         planned = candidate["execution"] is None
-        execution = candidate["execution"] or dict(timeout=0, resources=None, machine=None, capability=None)
+        execution = candidate["execution"] or dict(
+            timeout=0, resources=None, machine=None, capability=None
+        )
         binding = None
         try:
             if not planned:
                 binding = self._binding(
-                execution["source"],
-                execution["args"],
-                execution["inputs"],
-                execution["capability"],
-                execution["remote_inputs"] or None,
+                    execution["source"],
+                    execution["args"],
+                    execution["inputs"],
+                    execution["capability"],
+                    execution["remote_inputs"] or None,
                 )
             from pathlib import Path
 
@@ -469,7 +475,9 @@ class TasteService:
             outputs = execution.get("outputs", [])
             if any(Path(p).is_absolute() or ".." in Path(p).parts for p in outputs):
                 raise ValueError("Outputs must remain inside the experiment workspace")
-            if binding and set(outputs) & (set(binding["inputs"]) | set(binding.get("remote_inputs", {}))):
+            if binding and set(outputs) & (
+                set(binding["inputs"]) | set(binding.get("remote_inputs", {}))
+            ):
                 raise ValueError("Output cannot replace a source/input")
             if binding:
                 distinct_files([*binding["inputs"], *binding.get("remote_inputs", {}), *outputs])
@@ -505,10 +513,16 @@ class TasteService:
         if candidate["estimated_cost"] is None:
             reasons.append("Unknown resource cost; do not assume zero")
         config = self.taste_config()
-        if candidate["cost_unit"] != config.cost_unit and not (planned and candidate["cost_unit"] == "wall_seconds"):
+        if candidate["cost_unit"] != config.cost_unit and not (
+            planned and candidate["cost_unit"] == "wall_seconds"
+        ):
             reasons.append("Cost unit differs from configured unit; no implicit conversion")
-        if config.max_cost is not None and candidate["cost_unit"] == config.cost_unit and (
-            candidate["estimated_cost"] is None or candidate["estimated_cost"] > config.max_cost
+        if (
+            config.max_cost is not None
+            and candidate["cost_unit"] == config.cost_unit
+            and (
+                candidate["estimated_cost"] is None or candidate["estimated_cost"] > config.max_cost
+            )
         ):
             reasons.append("Cost exceeds configured allowance or is unknown")
         storage = self.artifact_storage()
@@ -623,7 +637,9 @@ class TasteService:
             candidate is None
             or (
                 candidate["estimated_seconds"] is not None
-                and max(candidate["estimated_seconds"], (candidate["execution"] or {}).get("timeout", 0))
+                and max(
+                    candidate["estimated_seconds"], (candidate["execution"] or {}).get("timeout", 0)
+                )
                 <= remaining
             )
         )
@@ -655,6 +671,9 @@ class TasteService:
             _, ideas = Journal(self, "active").snapshot("ideas")
             design = ideas.get("bayesian_designs", {}).get(row["search_id"])
             if design:
+                from .scientific_ideas import validate_calibration
+
+                validate_calibration(self, design)
                 row["heuristic_recommended"] = row["recommended"]
                 row["recommended"] = design["recommended"]
                 row["selection_criterion"] = design["criterion"]
@@ -707,23 +726,31 @@ class TasteService:
             used = {r.get("plan") for r in self._all("experiments")}
             used.update(s.get("plan") for s in state["searches"].values())
             candidates = [
-                plan_id for plan_id, node in self.direction_plans().items()
-                if plan_id not in used and node["claim_id"] == body["claim"]
+                plan_id
+                for plan_id, node in self.direction_plans().items()
+                if plan_id not in used
+                and node["claim_id"] == body["claim"]
                 and node.get("issue_id") in (None, row["target"])
                 and node["test"].strip() == candidate["operation"].strip()
             ]
             if existing_plan is not None:
                 plan = self._read("notebook", existing_plan)
-                if (plan["kind"] != "next_test" or plan["claim"] != body["claim"]
-                        or plan["statement"].strip() != candidate["operation"].strip()):
+                if (
+                    plan["kind"] != "next_test"
+                    or plan["claim"] != body["claim"]
+                    or plan["statement"].strip() != candidate["operation"].strip()
+                ):
                     raise ValueError(
                         "Existing plan must specify this prospective candidate and claim"
                     )
                 if existing_plan in used:
                     raise ValueError("Existing plan already has a search or experiment")
             else:
-                plan = (self._read("notebook", candidates[0]) if len(candidates) == 1
-                        else self._save_note(body))
+                plan = (
+                    self._read("notebook", candidates[0])
+                    if len(candidates) == 1
+                    else self._save_note(body)
+                )
         row["selection_outcomes"] = {
             r["candidate"]: dict(
                 selected=r["candidate"] == chosen,
@@ -778,8 +805,10 @@ class TasteService:
             (shadow or (row["plan"] is not None and experiment.get("plan") == row["plan"]))
             and experiment["binding"] == row["bindings"][row["selected"]]
             and experiment["created_at"] >= row["created_at"]
-            and experiment.get("stage", "evidence") == (selected["execution"] or row.get("admitted_execution", {})).get("stage", "evidence")
-            and experiment.get("method") == (selected["execution"] or row.get("admitted_execution", {})).get("method")
+            and experiment.get("stage", "evidence")
+            == (selected["execution"] or row.get("admitted_execution", {})).get("stage", "evidence")
+            and experiment.get("method")
+            == (selected["execution"] or row.get("admitted_execution", {})).get("method")
         )
         if not matches and not feedback["deviation_reason"]:
             raise ValueError("Execution deviates from the selected plan; explain deviation_reason")
@@ -946,9 +975,12 @@ class TasteService:
                         s for s in state["searches"].values() if s["target"] == issue["issue_id"]
                     ]
                     node = plans.get(row.get("plan"), {})
-                    linked = kind == "experiments" and (node.get("issue_id") == issue["issue_id"] or any(
-                        s["plan"] is not None and s["plan"] == row.get("plan") for s in searches
-                    ))
+                    linked = kind == "experiments" and (
+                        node.get("issue_id") == issue["issue_id"]
+                        or any(
+                            s["plan"] is not None and s["plan"] == row.get("plan") for s in searches
+                        )
+                    )
                     review = kind == "reviews" and row.get("claim") == issue["claim_id"]
                     method = kind == "methods" and any(
                         (c["execution"] or {}).get("method") == row["id"]
@@ -957,8 +989,12 @@ class TasteService:
                     )
                     if not (linked or review or method):
                         continue
-                    if (linked and row["id"] not in issue["evidence_refs"]
-                            and row["status"] == "succeeded" and row.get("stage", "evidence") == "evidence"):
+                    if (
+                        linked
+                        and row["id"] not in issue["evidence_refs"]
+                        and row["status"] == "succeeded"
+                        and row.get("stage", "evidence") == "evidence"
+                    ):
                         try:
                             self._taste_evidence([row["id"]], qualified=True, claim="root")
                         except (OSError, ValueError, KeyError):
@@ -1008,6 +1044,12 @@ class TasteService:
         payload = {} if payload is None else payload
         if not isinstance(payload, dict):
             raise ValueError("Taste payload must be an object")
+        if operation == "extension_status":
+            from .scientific_state import module_status
+
+            if payload:
+                raise ValueError("extension_status takes an empty payload")
+            return module_status(self)
         if operation in {"science", "science_schema"}:
             from .scientific_contracts import command, enabled, schema
 
@@ -1232,7 +1274,9 @@ class TasteService:
             if linked is None:
                 return None
             current = self._taste_search_current(state, linked)
-            candidate = next(c for c in linked["candidates"] if c["candidate_id"] == linked["selected"])
+            candidate = next(
+                c for c in linked["candidates"] if c["candidate_id"] == linked["selected"]
+            )
             if candidate["execution"] is None and linked["bindings"][linked["selected"]] is None:
                 linked["bindings"][linked["selected"]] = record["binding"]
                 linked["admitted_execution"] = dict(

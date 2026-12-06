@@ -1,0 +1,11 @@
+succeeded
+
+{
+  "relative_residual": 7.990582151859365e-06,
+  "residual_j": 0.00016961871973464326,
+  "initial_field_j": 21.227329437464565,
+  "final_native_field_j": 21.2274990561843,
+  "quadrature_native_final_difference_j": -1.4384646362941567e-08,
+  "outward_poynting_j": 0.0,
+  "wall_seconds": 4.475483366986737
+}

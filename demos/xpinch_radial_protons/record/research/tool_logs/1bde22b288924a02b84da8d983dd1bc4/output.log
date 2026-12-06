@@ -1,0 +1,4 @@
+['global_review_ack', 'global_review_status', 'note', 'notes', 'read_instrument', 'review', 'review_status']
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AttributeError: 'Client' object has no attribute 'read'

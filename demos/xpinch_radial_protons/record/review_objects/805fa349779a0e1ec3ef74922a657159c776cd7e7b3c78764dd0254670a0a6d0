@@ -1,0 +1,1 @@
+{"role": "assistant", "content": null, "tool_calls": [{"function": {"arguments": "{\"command\": \"rg -n 'lab.review|lab.note|lab.progress|lab.method|lab.claim|global_review' RESEARCH_GUIDE.md\", \"timeout_seconds\": 30}", "name": "terminal", "description": null}, "id": "call_bae26b860f294d989b5bc1d0d2d479c8", "type": "function"}]}
