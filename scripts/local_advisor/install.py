@@ -50,11 +50,14 @@ def copy_bundle(bundle, target, contract):
             shutil.copyfile(path, output)
     else:
         with zipfile.ZipFile(bundle) as zipped:
+            available = set(zipped.namelist())
             candidates = [info for info in zipped.infolist() if info.filename == "manifest.json"
                           or info.filename.endswith("/local-advisor/manifest.json")
                           or info.filename == "local-advisor/manifest.json"]
             matching = [info for info in candidates if info.file_size <= 1024**2
-                        and json.loads(zipped.read(info)) == contract]
+                        and json.loads(zipped.read(info)) == contract
+                        and all(info.filename.removesuffix("manifest.json") + name in available
+                                for name in names)]
             if len(matching) != 1:
                 raise ValueError("The ZIP has no unique matching advisor manifest")
             prefix = matching[0].filename.removesuffix("manifest.json")

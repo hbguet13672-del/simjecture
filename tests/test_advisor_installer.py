@@ -29,6 +29,9 @@ def payload(tmp_path, monkeypatch, *, corrupt=False):
     archive = tmp_path / "full.zip"
     with zipfile.ZipFile(archive, "w") as zipped:
         prefix = "simjecture-fixture/local-advisor/"
+        # Full releases also carry the same contract in the source packaging folder.
+        zipped.writestr("simjecture-fixture/packaging/local-advisor/manifest.json",
+                        json.dumps(contract))
         zipped.writestr(prefix + "manifest.json", json.dumps(contract))
         for name, body in bodies.items():
             if corrupt and name.endswith(".gguf"):
