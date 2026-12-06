@@ -1,33 +1,37 @@
-# Installation
+# Installation from the group's repository
+
+For the complete Chinese guide, model choices and Windows/WSL setup, see the
+[direct installation guide on GitHub](https://github.com/hbguet13672-del/simjecture/blob/feat/research-workflow-versions/INSTALL.md).
 
 ## One-command workspace installation
 
 On Linux or inside an existing WSL distribution:
 
 ```bash
-curl -fsSL https://github.com/tomzhu0225/simjecture/releases/latest/download/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --without-9b
 ```
 
-This command selects the latest stable release. The downloaded installer pins
-its own release bundle and checksum, so an installation does not mix files from
-different versions. Existing projects, provider settings, runtimes and older
-program versions are preserved. For reproducibility, select a versioned installer
-from the [release page](https://github.com/tomzhu0225/simjecture/releases) and record
-its version and checksum with your study. See [release checks](../archive/index.md)
-and [SSH worker setup](../how-to/ssh-workers.md).
+This command resolves the current `feat/research-workflow-versions` branch in
+`hbguet13672-del/simjecture` to a commit and downloads that exact source archive.
+Each commit gets a separate program directory, including when the Python package
+version remains 0.8.0. The launcher switches only after installation succeeds.
+Existing projects, provider settings, runtimes and older program versions are
+preserved. Use `--ref COMMIT` to select an exact revision. See
+[SSH worker setup](../how-to/ssh-workers.md).
 
 No Git, Python environment or CLI agent setup is required in advance. The bootstrap
-fetches the versioned workspace bundle and verifies its SHA-256 checksum, installs uv
+fetches the source from this repository, installs uv
 and Python 3.12 when needed, then installs the locked workspace dependencies. It starts
 the GUI on localhost. In **Connections**, add a compatible API endpoint/key; choose its
 model in the message composer. Existing CLI agents are optional.
 
-The installer uses `~/simjecture` by default:
+The research installer uses `~/simjecture-research` by default:
 
-- `app/<version>/`: source and an isolated Python environment for that release;
+- `app/research-<commit>/`: source and an isolated Python environment for that revision;
 - `.runtime/`: shared installed scientific tools;
 - `artifacts/projects/`: permanent conversations, input files and simulation/study outputs;
 - `start-workspace`: start the installed version again.
+- `install-9b`: optionally import the existing local model payload.
 
 An unrelated existing destination is never overwritten. Set `SIMJECTURE_INSTALL_DIR`
 to choose another folder. Re-running the installer retries incomplete setup, and a new
@@ -37,9 +41,34 @@ remove older versions or research outputs.
 To install without starting, or choose a different web port:
 
 ```bash
-curl -fsSL https://github.com/tomzhu0225/simjecture/releases/latest/download/install.sh | bash -s -- --no-start
-~/simjecture/start-workspace --port 8765
+curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --without-9b --no-start
+~/simjecture-research/start-workspace --port 8765
 ```
+
+### Optional 9B advisor
+
+The owner has paused model uploads, so `--with-9b` is reserved for a future online
+release and currently stops with an explicit unpublished-model message. Its URL
+and checksum fields in `packaging/local-advisor/download.json` remain empty.
+
+To install the main program and import an existing full local model ZIP:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --advisor-bundle /path/to/full-9b.zip
+```
+
+To add it to an existing installation:
+
+```bash
+~/simjecture-research/install-9b --bundle /path/to/full-9b.zip
+~/simjecture-research/start-9b
+```
+
+The model service runs in this terminal using the bundled Linux x64 CPU runtime.
+The installed launcher defaults to 16,384 context tokens; set
+`SIMJECTURE_ADVISOR_CONTEXT` to adjust memory use. Enable the local advisor in the
+workspace's Enhanced settings. The main research agent still uses its selected
+API or CLI backend. See [local scientific advisor](../how-to/local-scientific-advisor.md).
 
 On Debian/Ubuntu the installer attempts to install Bubblewrap with apt; a non-root
 user may see a sudo password prompt. `--no-system-packages` skips that step. Namespace
@@ -82,7 +111,7 @@ Developers can install from their current checkout with `bash scripts/install-wo
 or manage dependencies themselves:
 
 ```bash
-git clone https://github.com/tomzhu0225/simjecture.git
+git clone --single-branch --branch feat/research-workflow-versions https://github.com/hbguet13672-del/simjecture.git
 cd simjecture
 uv sync --frozen --extra workspace
 uv run simjecture doctor --profile core

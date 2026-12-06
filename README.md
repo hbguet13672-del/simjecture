@@ -1,10 +1,16 @@
 # Simjecture
 
+**[中文：从本仓库直接安装，可选 9B 科研顾问](INSTALL.md)**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --without-9b
+```
+
 This research build includes the official examples and the group's
-[X-pinch study](demos/xpinch_radial_protons/README.md). For the 2026-12-06 local
-release and source installation, see [the release guide](INSTALL_RELEASE.md).
-The [full release with the RL16 9B model and inference runtimes](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b)
-ships the actual GGUF weights as verified release assets.
+[X-pinch study](demos/xpinch_radial_protons/README.md). The main program installs
+directly from this repository's research branch. Optional 9B model uploads are
+paused: import an existing full local bundle, or install the main program alone.
+See [direct installation](INSTALL.md) and [local release installation](INSTALL_RELEASE.md).
 
 [![PyPI](https://img.shields.io/pypi/v/simjecture)](https://pypi.org/project/simjecture/)
 [![CI](https://github.com/tomzhu0225/simjecture/actions/workflows/ci.yml/badge.svg)](https://github.com/tomzhu0225/simjecture/actions/workflows/ci.yml)

@@ -2,6 +2,7 @@
 # Simjecture's public Linux/WSL installer. No Git, Python, uv or CLI agent required.
 set -euo pipefail
 SIMJECTURE_VERSION=0.8.0
+simjecture_build_id="${SIMJECTURE_BUILD_ID:-$SIMJECTURE_VERSION}"
 simjecture_install_dir="${SIMJECTURE_INSTALL_DIR:-$HOME/simjecture}"
 simjecture_python="${SIMJECTURE_PYTHON:-3.12}"
 simjecture_start=1
@@ -27,6 +28,9 @@ HELP
     *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
   esac
 done
+if [[ ! "$simjecture_build_id" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$ ]]; then
+  echo 'Invalid installation build ID.' >&2; exit 2
+fi
 if [[ ! "$simjecture_port" =~ ^[0-9]{1,5}$ ]] || ((10#$simjecture_port < 1 || 10#$simjecture_port > 65535)); then
   echo 'Choose a port between 1 and 65535.' >&2; exit 2
 fi
@@ -78,6 +82,10 @@ fi
 for simjecture_item in pyproject.toml uv.lock src skills capabilities environments; do
   [[ -e "$simjecture_source/$simjecture_item" ]] || { echo "Incomplete source: $simjecture_item is missing" >&2; exit 1; }
 done
+simjecture_source_items=(pyproject.toml uv.lock README.md LICENSE src skills capabilities environments scripts)
+if [[ -d "$simjecture_source/packaging/local-advisor" ]]; then
+  simjecture_source_items+=(packaging/local-advisor)
+fi
 # Namespace-restricted root logins need a non-root execution account. Handle
 # this before installing Python, so nothing depends on traversing /root.
 if [[ "$EUID" == 0 ]] && ! { command -v bwrap >/dev/null 2>&1 && bwrap --unshare-all --ro-bind / / /bin/true >/dev/null 2>&1; }; then
@@ -128,10 +136,11 @@ if [[ "$EUID" == 0 ]] && ! { command -v bwrap >/dev/null 2>&1 && bwrap --unshare
     simjecture_stage="$(mktemp -d "$simjecture_service_home/installer-source.XXXXXX")"
     tar -C "$simjecture_source" --exclude='.git' --exclude='.venv' --exclude='artifacts' \
       --exclude='.private' --exclude='.runtime' --exclude='__pycache__' --exclude='node_modules' \
-      -cf - pyproject.toml uv.lock README.md LICENSE src skills capabilities environments scripts \
+      -cf - "${simjecture_source_items[@]}" \
       | tar -xf - -C "$simjecture_stage"
     chown -R "$simjecture_service_user:$simjecture_service_user" "$simjecture_stage"
     simjecture_child_env=("HOME=$simjecture_service_home" "USER=$simjecture_service_user" "LOGNAME=$simjecture_service_user" "PATH=$simjecture_service_home/.local/bin:/usr/local/bin:/usr/bin:/bin" "LANG=C.UTF-8" "SIMJECTURE_SOURCE_DIR=$simjecture_stage" "SIMJECTURE_INSTALL_DIR=$simjecture_install_dir" "SIMJECTURE_PYTHON=$simjecture_python" "SIMJECTURE_SSH_LOGIN=${SIMJECTURE_SSH_LOGIN:-${SUDO_USER:-root}}")
+    simjecture_child_env+=("SIMJECTURE_BUILD_ID=$simjecture_build_id")
     for simjecture_env_name in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy SSH_CONNECTION SIMJECTURE_SSH_HOST; do
       [[ -z "${!simjecture_env_name:-}" ]] || simjecture_child_env+=("$simjecture_env_name=${!simjecture_env_name}")
     done
@@ -162,13 +171,13 @@ fi
 mkdir -p "$simjecture_install_dir"
 simjecture_install_dir="$(cd "$simjecture_install_dir" && pwd)"
 printf 'Simjecture bootstrap installation\n' > "$simjecture_install_dir/.simjecture-bootstrap"
-simjecture_app="$simjecture_install_dir/app/$SIMJECTURE_VERSION"
+simjecture_app="$simjecture_install_dir/app/$simjecture_build_id"
 if [[ ! -f "$simjecture_app/.source-complete" ]]; then
   mkdir -p "$simjecture_app"
   tar -C "$simjecture_source" --exclude='.git' --exclude='.venv' --exclude='artifacts' \
     --exclude='.private' --exclude='.runtime' --exclude='__pycache__' --exclude='node_modules' \
     -cf "$simjecture_scratch/source-copy.tar" \
-    pyproject.toml uv.lock README.md LICENSE src skills capabilities environments scripts
+    "${simjecture_source_items[@]}"
   tar -xf "$simjecture_scratch/source-copy.tar" -C "$simjecture_app"
   touch "$simjecture_app/.source-complete"
 fi
@@ -228,7 +237,7 @@ if probe.get('fallback_unavailable'):
 PY
 fi
 # Activate only after the environment is installed successfully. Earlier versions and results remain.
-printf '%s\n' "$SIMJECTURE_VERSION" > "$simjecture_install_dir/.current-version.new"
+printf '%s\n' "$simjecture_build_id" > "$simjecture_install_dir/.current-version.new"
 mv "$simjecture_install_dir/.current-version.new" "$simjecture_install_dir/.current-version"
 cat > "$simjecture_install_dir/start-workspace" <<'START'
 #!/usr/bin/env bash

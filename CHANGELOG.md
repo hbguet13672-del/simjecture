@@ -4,6 +4,9 @@ This project follows semantic versioning. Dates use ISO 8601.
 
 ## Unreleased
 
+- Add direct installation from the group's research branch, isolate installed
+  revisions by commit, and support optional verified 9B imports from local bundles.
+  Keep online model URLs empty while model publication is paused.
 - Bundle RL16 9B GGUF weights, Windows inference libraries and portable Python,
   plus a Linux CPU runtime, in the full research release; add portable launchers,
   payload verification and verified GitHub release-part assembly.

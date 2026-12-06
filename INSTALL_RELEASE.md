@@ -1,5 +1,8 @@
 # 2026-12-06 科研版本
 
+从本 GitHub 仓库直接安装及选择是否导入 9B，请优先使用
+[直接安装说明](INSTALL.md)。下面说明已生成的本地发布包。
+
 这份发布包基于 Simjecture 0.8.0，包含当前科研工作流、探索图、官方示例以及课题组
 X-pinch 示例。`BUILD_INFO.json` 标识源码提交，`SHA256SUMS` 用于核对文件。
 
@@ -12,16 +15,15 @@ Windows 上运行 `Start-Local-Advisor.cmd`，然后在工作区设置中选择�
 使用 CPU。Linux 上运行 `bash scripts/local_advisor/start.sh`。完整启动选项见
 [本地科研顾问说明](docs/how-to/local-scientific-advisor.md)。
 
-GitHub 单附件限制为 2 GiB，因此完整 ZIP 以分卷附件发布。下载同一版本的
-`release_parts.py` 与 `.parts.json` 后，在该目录运行：
+9B 权重上传已暂停，GitHub 当前没有模型 Release 附件。在线下载入口先留空。
+已有本地分卷时，可在包含 `release_parts.py` 与 `.parts.json` 的目录运行：
 
 ```bash
-python release_parts.py join simjecture-0.8.0-research-20261206-9b.parts.json --download
+python release_parts.py join simjecture-0.8.0-research-20261206-9b.parts.json
 ```
 
-该命令下载分卷、逐卷校验并还原与本地交付完全相同的 ZIP；也可先下载所有
-`.partNNN` 后省略 `--download`。Git 源码分支保留启动工具和完整文件清单，权重实际
-存放在同一 GitHub 仓库的 Release 附件中。
+该命令逐卷校验并还原与本地交付完全相同的 ZIP。Git 源码分支保留启动工具和完整
+文件清单，当前模型权重保存在本地完整包中。
 
 在 Linux 或 WSL2 中解压到一个新目录。需要 Python 3.11+，实验隔离默认使用
 Bubblewrap。选择的模型后端需要单独登录或配置 API。

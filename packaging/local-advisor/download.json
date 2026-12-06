@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "repository": "hbguet13672-del/simjecture",
+  "status": "not_published",
+  "parts_manifest_url": null,
+  "parts_manifest_sha256": null,
+  "archive_sha256": null,
+  "note": "The owner paused model uploads. Fill these fields only after all release assets are uploaded and verified."
+}
