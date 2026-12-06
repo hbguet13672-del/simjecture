@@ -153,7 +153,12 @@ def download_and_install(installation):
     )
     parts = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(parts)
-    with tempfile.TemporaryDirectory(prefix="simjecture-9b-download-") as temporary:
+    installation = installation.resolve()
+    if not (installation / ".simjecture-bootstrap").is_file():
+        raise ValueError("Choose an installation made by install.sh")
+    # A complete ZIP and its parts exceed many /tmp partitions. Stage on the
+    # installation filesystem, where the model will also be retained.
+    with tempfile.TemporaryDirectory(dir=installation, prefix=".9b-download-") as temporary:
         manifest = Path(temporary) / "advisor.parts.json"
         with urllib.request.urlopen(url, timeout=60) as source, manifest.open("wb") as destination:
             shutil.copyfileobj(source, destination)
@@ -162,6 +167,17 @@ def download_and_install(installation):
         record = json.loads(manifest.read_text())
         if record.get("sha256") != config["archive_sha256"]:
             raise ValueError("The advisor archive differs from the pinned source contract")
+        contract = json.loads(CONTRACT.read_text())
+        required = 2 * record["bytes"] + sum(
+            item["bytes"] for item in contract["files"].values()
+        )
+        if shutil.disk_usage(installation).free < required:
+            raise ValueError(
+                f"Online 9B installation needs at least {required:,} free bytes at {installation} "
+                "for the parts, assembled ZIP and verified model. "
+                "Use --bundle with an existing full ZIP to avoid the download staging space."
+            )
+        print("Downloading and verifying the 9B release parts…", flush=True)
         return install_bundle(installation, parts.join(manifest, download=True))
 
 

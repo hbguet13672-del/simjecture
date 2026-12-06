@@ -5,6 +5,7 @@ import importlib.util
 import json
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -73,3 +74,61 @@ def test_empty_online_download_slot_never_contacts_a_remote_service(tmp_path, mo
     with pytest.raises(ValueError, match="not been published"):
         installer.download_and_install(tmp_path / "unused")
     assert not (tmp_path / "unused").exists()
+
+
+def published_payload(tmp_path, monkeypatch):
+    installation, archive, model_hash = payload(tmp_path, monkeypatch)
+    spec = importlib.util.spec_from_file_location(
+        "release_parts", ROOT / "scripts/release_parts.py"
+    )
+    parts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parts)
+    base = "https://github.com/example/research/releases/download/model"
+    manifest = parts.split(archive, part_bytes=128, download_base=base)
+    record = json.loads(manifest.read_text())
+    config = tmp_path / "download.json"
+    config.write_text(json.dumps({
+        "parts_manifest_url": base + "/" + manifest.name,
+        "parts_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "archive_sha256": record["sha256"],
+    }))
+    monkeypatch.setattr(installer, "DOWNLOAD", config)
+    requested = []
+
+    def fetch(url, **kwargs):
+        assert url.startswith(base + "/")
+        name = url.removeprefix(base + "/")
+        assert name in {manifest.name, *(p["name"] for p in record["parts"])}
+        requested.append(name)
+        return (tmp_path / name).open("rb")
+
+    monkeypatch.setattr(installer.urllib.request, "urlopen", fetch)
+    temporary_directory = installer.tempfile.TemporaryDirectory
+
+    def stage(*args, **kwargs):
+        # Downloads must work even when the system /tmp is smaller than the ZIP.
+        assert kwargs.get("dir") is not None
+        assert Path(kwargs["dir"]).is_relative_to(installation)
+        return temporary_directory(*args, **kwargs)
+
+    monkeypatch.setattr(installer.tempfile, "TemporaryDirectory", stage)
+    return installation, model_hash, requested, manifest, record
+
+
+def test_online_install_downloads_verified_parts_on_the_installation_disk(tmp_path, monkeypatch):
+    installation, model_hash, requested, manifest, record = published_payload(tmp_path, monkeypatch)
+    result = installer.download_and_install(installation)
+    assert result["installed"] and result["verified_files"] == 2
+    assert (installation / ".current-advisor").read_text().strip() == model_hash[:16]
+    assert set(requested) == {manifest.name, *(p["name"] for p in record["parts"])}
+    assert not list(installation.glob(".9b-download-*"))
+
+
+def test_online_install_checks_peak_disk_space_before_downloading_parts(tmp_path, monkeypatch):
+    installation, _, requested, manifest, _ = published_payload(tmp_path, monkeypatch)
+    monkeypatch.setattr(installer.shutil, "disk_usage", lambda path: SimpleNamespace(free=0))
+    with pytest.raises(ValueError, match="parts, assembled ZIP and verified model"):
+        installer.download_and_install(installation)
+    assert requested == [manifest.name]
+    assert not (installation / ".current-advisor").exists()
+    assert not list(installation.glob(".9b-download-*"))
