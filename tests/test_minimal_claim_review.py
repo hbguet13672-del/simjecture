@@ -113,7 +113,7 @@ def test_core_scientific_errors_still_reject_approval(tmp_path, change):
     assert service._read("reviews", row["id"])["status"] == "queued"
 
 
-def test_retry_receives_actual_validation_feedback_without_changing_its_scientific_decision(
+def test_invalid_review_is_cancelled_without_a_format_repair_loop(
     tmp_path, monkeypatch
 ):
     service = study(tmp_path)
@@ -137,16 +137,7 @@ def test_retry_receives_actual_validation_feedback_without_changing_its_scientif
 
     def launch(directory, prompt, **kwargs):
         calls.append(prompt)
-        if len(calls) == 1:
-            answer = verdict(disposition="unresolved")
-        else:
-            assert "previous response failed native validation" in prompt
-            answer = verdict(
-                decision="needs_revision",
-                disposition="unresolved",
-                evidence_gaps=["The submitted control needs a scientific check"],
-                next_test="Check the actual numerical reference and report its discrepancy",
-            )
+        answer = verdict(disposition="unresolved")
         (directory / "response.json").write_text(
             json.dumps(
                 {
@@ -162,6 +153,8 @@ def test_retry_receives_actual_validation_feedback_without_changing_its_scientif
 
     monkeypatch.setattr(sup, "launch", launch)
     sup.process_reviews()
-    assert len(calls) == 2
+    sup.process_reviews()
+    assert len(calls) == 1
     saved = sup.service._read("reviews", row["id"])
-    assert saved["status"] == "resolved" and saved["verdict"]["decision"] == "needs_revision"
+    assert saved["status"] == "cancelled" and "verdict" not in saved
+    assert "last_transport_error" in saved

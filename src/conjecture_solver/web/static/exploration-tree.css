@@ -86,11 +86,11 @@
   margin-block: .8rem; padding-block: .55rem; border-block: 1px solid var(--line, #aeb9ba);
 }
 .exploration-outcome-facts {
-  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .65rem;
+  display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); gap: .2rem .65rem;
   font-size: .87rem; margin: .4rem 0 .65rem;
 }
 .exploration-outcome-facts dt { color: var(--muted, #506361); }
-.exploration-outcome-facts dd { margin: 0; font-weight: 600; }
+.exploration-outcome-facts dd { min-width: 0; margin: 0; font-weight: 600; }
 .exploration-outcome ul { padding-inline-start: 1.25rem; margin: .2rem 0 .45rem; }
 .exploration-outcome details > section { margin-block: .6rem; }
 .exploration-original { margin-top: .7rem; }
@@ -108,7 +108,8 @@
 .exploration-tree summary small, .exploration-tree .exploration-state {
   font-size: .8em; margin-inline: .35rem; color: var(--muted, #617172);
 }
-.exploration-tree .exploration-field { display: grid; gap: .15rem; margin-block: .45rem; }
+.exploration-tree .exploration-field { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: .15rem; margin-block: .45rem; }
+.exploration-field > button { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .exploration-tree .exploration-field > strong { font-size: .82em; }
 .exploration-tree .exploration-branch details, .exploration-tree .exploration-events { min-width: 0; }
 .exploration-tree .exploration-events ol { padding-inline-start: 1.6rem; }

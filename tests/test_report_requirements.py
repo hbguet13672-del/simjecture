@@ -210,10 +210,8 @@ def test_report_review_binds_real_records_and_scope_without_requiring_optional_f
 def test_optional_goal_metadata_cannot_promote_a_scoped_report_to_a_root_answer(tmp_path):
     sup = make_supervisor(tmp_path, "science_first")
     _, packet = sup.service.freeze_report(target="bounded")
-    verdict = ReportAssessment(
-        decision="accepted",
-        summary="Bounded report",
-        issues=[],
+    verdict = ReportAssessment.from_response(dict(
+        decision="accepted", summary="Bounded report", issues=[],
         goal_assessment=dict(
             answered=True,
             answer="The entire original goal is answered",
@@ -221,6 +219,8 @@ def test_optional_goal_metadata_cannot_promote_a_scoped_report_to_a_root_answer(
             unresolved_questions=[],
             next_decomposition=[],
         ),
-    )
-    with pytest.raises(ValueError, match="scoped assessment"):
-        sup._validate_goal_report_assessment(verdict, packet)
+    ))
+    sup._validate_goal_report_assessment(verdict, packet)
+    assert verdict.goal_assessment is None
+    assert not sup.service.exploration_report_current(packet)
+    assert not sup.service.status()["completed"]

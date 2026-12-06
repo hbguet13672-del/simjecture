@@ -850,6 +850,7 @@ summary {
 .study-findings {
   margin-top: 12px;
   font-size: 16px;
+  overflow-wrap: anywhere;
 }
 .study-findings details {
   padding-top: 10px;
@@ -858,12 +859,20 @@ summary {
   max-height: 400px;
   overflow: auto;
 }
+/* Closed report formulas must not contribute to the conversation's scroll width. */
+.study-findings details:not([open]) > .message-content {
+  display: none;
+}
 .metrics {
   display: flex;
+  flex-wrap: wrap;
   gap: 25px;
   margin: 18px 0;
   font-size: 14px;
   color: var(--muted);
+}
+.metrics > div {
+  min-width: min(90px, 100%);
 }
 .metrics strong {
   display: block;
@@ -2978,6 +2987,9 @@ wa-split-panel.project-layout {
     left: auto;
     right: 0;
     border-radius: 8px 0 0 8px;
+  }
+  #inspector-wide-toggle {
+    display: none;
   }
 }
 @media (max-width: 600px) {

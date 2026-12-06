@@ -50,6 +50,8 @@
   background: var(--soft);
 }
 .study-explainer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.study-explainer-head > div { min-width: 0; }
+.study-explainer-head > button { flex-shrink: 0; white-space: nowrap; }
 .study-explainer h2 { margin: 0 0 4px; font-size: 15px; font-weight: 650; color: var(--ink); }
 .study-explainer > .study-explainer-head p { margin: 0; font-size: 13px; color: var(--muted); }
 .study-explainer ol {
@@ -73,4 +75,7 @@
 .study-explainer li strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--ink); }
 .study-explainer li strong::before { content: counter(study-step) ". "; color: var(--accent); }
 @media (max-width: 820px) { .study-explainer ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .study-explainer ol { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .study-explainer ol { grid-template-columns: minmax(0, 1fr); }
+  .study-explainer-head { flex-wrap: wrap; }
+}

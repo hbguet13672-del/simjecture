@@ -270,7 +270,7 @@ def test_malformed_methods_review_never_opens_gate(tmp_path, monkeypatch):
         sup, "launch", lambda d, p, judge=False: transcript(d / "response.json", text="okay") or 0
     )
     sup.process_methods()
-    assert s._read("methods", m["id"])["status"] == "queued"
+    assert s._read("methods", m["id"])["status"] == "cancelled"
     with pytest.raises(ValueError):
         s.check_method(s._binding("calc.py", (), (), None), m["id"], "evidence")
 
@@ -423,7 +423,7 @@ def test_conditional_approval_cannot_open_methods_gate(tmp_path, monkeypatch):
 
     monkeypatch.setattr(sup, "launch", launch)
     sup.process_methods()
-    assert s._read("methods", m["id"])["status"] == "queued"
+    assert s._read("methods", m["id"])["status"] == "cancelled"
     binding = s._binding("calc.py", (), (), None)
     with pytest.raises(ValueError, match="independent review"):
         s.check_method(binding, m["id"], "evidence")

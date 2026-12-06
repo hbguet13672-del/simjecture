@@ -384,6 +384,16 @@ class ReportService:
                 )
             else:
                 record = json.loads(path.read_text())
+                if record["status"] == "failed" and time.time() < execution_deadline(self.manifest):
+                    # Explicit resubmission retries the same frozen report. A
+                    # failed reviewer transport must not require editing prose.
+                    record.setdefault("previous_errors", []).append({
+                        key: record[key] for key in ("resolved_at", "error") if key in record
+                    })
+                    record.pop("error", None)
+                    record.pop("resolved_at", None)
+                    record.update(status="queued", reason=reason.strip())
+                    put(path, record)
                 if record["status"] == "deferred" and time.time() < execution_deadline(
                     self.manifest
                 ):

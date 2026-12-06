@@ -221,16 +221,7 @@ def test_bad_decision_does_not_block_healthy_settlement_or_resume(tmp_path):
             ),
         )
         if did == bad:
-            value["goal_progress"] = dict(
-                criterion_scores=dict(
-                    contrast=dict(
-                        completion=0.1,
-                        evidence_refs=[eid if correct else "exp_missing"],
-                        finding="Bounded contrast",
-                        remaining=["Independent assessment"],
-                    )
-                )
-            )
+            value["finding"] = "Measured local amplitude" if correct else ""
         return value
 
     flow = ScientificWorkflow(service, ask, time.time() + 90)
@@ -244,6 +235,63 @@ def test_bad_decision_does_not_block_healthy_settlement_or_resume(tmp_path):
     assert len(recovered._state()["settled"]) == 2
     assert recovered._state()["pending_settlements"] == {}
     assert recovered._state()["settlement_errors"] == {}
+
+
+@pytest.mark.parametrize("failure", ["format", "range", "evidence", "criterion", "commit", None])
+def test_goal_scoring_is_optional_during_settlement_and_resume(tmp_path, monkeypatch, failure):
+    service = settlement_study(tmp_path)
+    calls = []
+
+    def ask(task, schema, data):
+        calls.append(data["direction"]["id"])
+        eid = data["receipts"][0]["id"]
+        rating = dict(
+            completion=0.1,
+            evidence_refs=["exp_missing" if failure == "evidence" else eid],
+            finding="A bounded original-goal contrast",
+        )
+        if failure == "range":
+            rating["completion"] = 1.5
+        progress = (
+            "not an assessment" if failure == "format" else
+            {"criterion_scores": {"undefined" if failure == "criterion" else "contrast": rating}}
+        )
+        return dict(
+            finding="Measured local amplitude", diagnosis="Bounded computation",
+            lesson="Use matched controls", boundary="This calculation only", contributions=[],
+            completion=dict(trajectory=["Measured 0.5"], result="Local calculation",
+                            status="observed", evidence_refs=[eid]),
+            goal_progress=progress,
+        )
+
+    explore = service.explore
+
+    def apply(action="tree", *args, **kwargs):
+        if action == "score_goal" and failure == "commit":
+            raise ValueError("Scoring evidence changed before commit")
+        return explore(action, *args, **kwargs)
+
+    monkeypatch.setattr(service, "explore", apply)
+    flow = ScientificWorkflow(service, ask, time.time() + 90)
+    flow.settle()
+    state = flow._state()
+    assert len(state["settled"]) == len(calls) == 2
+    assert not state.get("settlement_errors")
+    assert not flow.queue_settlements()
+    score = service.explore()["free_exploration"]["completion"]["provisional_score"]
+    assert score == (10 if failure is None else 0)
+    if failure:
+        assert len(state["skipped_goal_scores"]) == 2
+        expected = {"format": "format", "range": "format", "evidence": "evidence",
+                    "criterion": "evidence", "commit": "commit"}[failure]
+        assert {item["phase"] for item in state["skipped_goal_scores"].values()} == {expected}
+    resumed = ScientificWorkflow(
+        service, lambda *args: pytest.fail("Scoring must not trigger another model call"),
+        time.time() + 90,
+    )
+    resumed.resume_pending()
+    assert len(resumed._state()["settled"]) == 2
+    assert len(service._all("experiments")) == 2
 
 
 def test_partial_context_commit_replays_without_duplicate_learning(tmp_path, monkeypatch):

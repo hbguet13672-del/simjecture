@@ -1271,6 +1271,25 @@ def test_sidebar_edges_drag_closed_and_reopen(tmp_path):
             page.screenshot(
                 path="artifacts/workspace-preview/expanded-edge-tabs.png", full_page=True
             )
+            # On narrow screens the inspector sits below the conversation. Reopening
+            # it must bring the panel into view, and the horizontal widen control
+            # must disappear while it has no effect.
+            page.set_viewport_size({"width": 390, "height": 844})
+            playwright.expect(page.locator("#research-layout")).to_have_attribute(
+                "orientation", "vertical"
+            )
+            playwright.expect(page.locator("#inspector-wide-toggle")).to_be_hidden()
+            page.get_by_role("button", name="Collapse right sidebar").click()
+            page.get_by_role("button", name="Expand right sidebar").click()
+            page.wait_for_function("""() => {
+                const box = document.getElementById('research-inspector').getBoundingClientRect();
+                return box.top >= 0 && box.top < innerHeight / 2;
+            }""")
+            page.set_viewport_size({"width": 1440, "height": 1000})
+            playwright.expect(page.locator("#research-layout")).to_have_attribute(
+                "orientation", "horizontal"
+            )
+            playwright.expect(page.locator("#inspector-wide-toggle")).to_be_visible()
             browser.close()
     finally:
         server.shutdown()

@@ -224,22 +224,23 @@ def test_repeated_empty_judge_is_an_error_not_approval(tmp_path, monkeypatch):
         )
 
 
-def test_failed_oversight_backs_off_but_never_approves(tmp_path, monkeypatch):
+def test_failed_method_review_is_cancelled_and_never_repeated_or_approved(tmp_path, monkeypatch):
     from tests.test_research_oversight import make, proposal
 
     s, supervisor = make(tmp_path)
     method = proposal(s)
-    monkeypatch.setattr(supervisor, "launch", lambda *a, **k: 0)
+    calls = []
+    monkeypatch.setattr(supervisor, "launch", lambda *a, **k: calls.append(1) or 0)
     monkeypatch.setattr(
         "conjecture_solver.research_oversight.parse_judge_stream",
         lambda *a, **k: (_ for _ in ()).throw(ValueError("empty")),
     )
-    for count in range(1, 4):
+    for _ in range(3):
         supervisor.run_oversight(s._read("methods", method["id"]))
         record = s._read("methods", method["id"])
-        assert record["status"] == "queued"
-        assert record["review_failures"] == count
-        assert record["retry_after"] > time.time() + 120 * 2 ** (count - 1) - 3
+        assert record["status"] == "cancelled"
+        assert "verdict" not in record and "retry_after" not in record
+    assert calls == [1]
 
 
 def test_reviewer_output_budget_survives_smolagents_default_precedence():

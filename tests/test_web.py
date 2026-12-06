@@ -71,6 +71,56 @@ def test_workspace_serves_the_actual_reviewed_legacy_report(tmp_path, monkeypatc
         server.server_close()
 
 
+@pytest.mark.parametrize("case", [
+    "current", "edited", "scoped", "tampered", "needs_revision", "final_revision",
+])
+def test_monitor_recognizes_current_in_run_report_assessment(tmp_path, case):
+    from conjecture_solver.research_service import ResearchService, put
+    from conjecture_solver.study_status import minimal_snapshot
+
+    service = ResearchService.create(
+        tmp_path / "study", "An unresolved scientific question", wall_seconds=600
+    )
+    report = service.work / "RESULTS.md"
+    report.write_text("# Findings\nA bounded, independently assessed report.")
+    request = service.assess_report()
+    request.update(
+        status="resolved",
+        resolved_at=1,
+        assessment={"decision": "accepted", "summary": "Bounded findings accepted.", "issues": []},
+        # Even a retained flag cannot substitute for checking the current bytes.
+        current_report_unchanged=True,
+    )
+    if case == "scoped":
+        request["target"] = "one-subclaim"
+    elif case == "needs_revision":
+        request["assessment"] = {
+            "decision": "needs_revision", "summary": "A correction is required.",
+            "issues": ["Explain the missing control."],
+        }
+    put(service.root / "report_requests" / (request["id"] + ".json"), request)
+    put(service.root / "research_report.json", {"original_disposition": "unresolved"})
+    if case == "final_revision":
+        put(service.root / "finalization.json", {
+            "phase": "finished", "report_status": "needs_revision",
+        })
+    if case == "edited":
+        report.write_text("# Findings\nA later draft which has not been reviewed.")
+    elif case == "tampered":
+        (service.root / request["report"]).write_text("Changed frozen report.")
+
+    snapshot = minimal_snapshot(service.root)
+    displayed = snapshot.report
+    assert displayed.final_answer == report.read_text()
+    assert displayed.kind == ("report" if case == "current" else "draft")
+    assert displayed.source_path == (
+        request["report"] if case == "current" else "research/RESULTS.md"
+    )
+    # Displaying an accepted report never approves its scientific claim or finalizes the run.
+    assert (service.root / "finalization.json").exists() is (case == "final_revision")
+    assert not service._all("reviews")
+
+
 def _campaign(root: Path) -> Path:
     root.mkdir(parents=True)
     _write_json(

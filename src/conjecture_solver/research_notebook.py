@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from .evidence_paths import evidence_path_parts
-from .scientific_data import data_page, selection_preview
+from .scientific_data import data_page, recorded_data_bindings, selection_preview
 
 
 def validate_measurements(metrics, outputs):
@@ -176,7 +176,9 @@ class NotebookService:
                         raise ValueError("Recorded artifact changed; comparison rejected")
                     cell["sha256"] = meta["sha256"]
                     try:
-                        value, info, deferred_size = selection_preview(artifact, path)
+                        value, info, deferred_size = selection_preview(
+                            artifact, path, dependency_bindings=recorded_data_bindings(w, r)
+                        )
                         cell.update(value=value, decoding=info,
                                     status="null" if value is None else "available")
                         if value is None and deferred_size is None:
@@ -220,7 +222,8 @@ class NotebookService:
             raise ValueError("Recorded artifact changed; reading rejected")
         return dict(data_page(path, selector, offset=offset, max_bytes=max_bytes,
                               format=format, encoding=encoding, dtype=dtype, shape=shape,
-                              member=member),
+                               member=member,
+                               dependency_bindings=recorded_data_bindings(workspace, receipt)),
                     experiment=experiment, output=output, sha256=digest)
 
     def direction_plans(self):

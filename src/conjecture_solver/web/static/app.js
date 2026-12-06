@@ -464,6 +464,7 @@ function renderSnapshotContents(force) {
     snapshot.warnings,
     snapshot.token_usage,
     data.engine,
+    snapshot.report?.review_status,
   ]);
   if (force || traceSignature !== state.traceSignature) {
     state.traceSignature = traceSignature;
@@ -1928,8 +1929,10 @@ function renderResearchTrace() {
   }
   if (engine.finalization?.reserve_seconds) {
     const finish = engine.finalization, section = element("section", "research-finalization");
+    const reportStatus = finish.report_status === "not_started" && state.snapshot.snapshot.report?.review_status === "reviewed"
+      ? "reviewed" : finish.report_status || "not_started";
     section.append(element("h3", null, SimjectureI18n.message("ui.report-finalization")),
-      element("p", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.report", {p0: SimjectureI18n.label(finish.phase || "research"), p1: SimjectureI18n.label(finish.report_status || "not_started", (finish.report_status || "not_started").replaceAll("_", " "))}))),
+      element("p", null, SimjectureI18n.live(() => SimjectureI18n.t("ui.report", {p0: SimjectureI18n.label(finish.phase || "research"), p1: SimjectureI18n.label(reportStatus, reportStatus.replaceAll("_", " "))}))),
       element("p", "field-help", SimjectureI18n.live(() => SimjectureI18n.t("ui.numerical-work-ends-by-is-reserved-for-writing-and-independent-repor", {p0: new Date(finish.compute_deadline * 1000).toLocaleTimeString(), p1: formatDuration(finish.reserve_seconds)}))));
     if (finish.assessment?.summary) section.append(element("p", null, finish.assessment.summary));
     for (const issue of finish.assessment?.issues || []) section.append(element("p", "warning-list", issue));
@@ -2275,8 +2278,10 @@ function renderConclusion() {
   }
   const body = element("div", "conclusion-markdown");
   if (report.source_path && window.WorkspaceRich) {
+    const reviewedSource = state.snapshot.engine?.report_assessments?.find(
+      request => request.report === report.source_path)?.source_report;
     const base = report.source_path.startsWith("report_reviews/")
-      ? state.snapshot.engine?.finalization?.source_report || "research/RESULTS.md"
+      ? reviewedSource || state.snapshot.engine?.finalization?.source_report || "research/RESULTS.md"
       : report.source_path;
     // Reuse the existing safe local figure renderer; never turn arbitrary HTML into images.
     const source = report.final_answer.replace(

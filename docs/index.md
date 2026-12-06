@@ -132,6 +132,7 @@ how-to/projects-and-workspaces
 how-to/research-service
 how-to/report-requirements
 how-to/research-data-reading
+how-to/review-failure-recovery
 how-to/simulation-figures
 how-to/research-support-activation
 how-to/directed-exploration

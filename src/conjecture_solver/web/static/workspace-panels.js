@@ -99,7 +99,11 @@ window.WorkspacePanels = (() => {
     collapsed[side] = value;
     store(`simjecture-${side}-collapsed`, value);
     apply();
-    if (side === "right" && !value && changed) resize();
+    if (side === "right" && !value && changed) {
+      resize();
+      if ($("research-layout")?.orientation === "vertical")
+        requestAnimationFrame(() => $("research-inspector").scrollIntoView({block: "start"}));
+    }
   }
   function dragSize(side, x) {
     const rail = document.querySelector(".account-rail")?.getBoundingClientRect().width || 0;

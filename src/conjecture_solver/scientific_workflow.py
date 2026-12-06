@@ -340,6 +340,29 @@ class ScientificWorkflow:
     def _science(self, action, inputs):
         return self.service.taste("science", {"action": action, "inputs": inputs})["data"]
 
+    def _skip_goal_score(self, progress, error, *, phase):
+        scope = self.settlement_scope or _key(progress)
+        issue = dict(phase=phase, error=str(error))
+        self._save(
+            "goal_score.skipped",
+            dict(scope=scope, assessment=progress, **issue),
+            lambda store: store.setdefault("skipped_goal_scores", {}).update({scope: issue}),
+        )
+
+    def _parse_result(self, cls, raw):
+        if cls is not ReflectedOutcome or not isinstance(raw, dict):
+            return cls.model_validate(raw)
+        # Scoring is an optional annotation. Its schema must not invalidate the
+        # scientific reflection or force another model call for the same result.
+        value = cls.model_validate({key: item for key, item in raw.items()
+                                    if key != "goal_progress"})
+        if raw.get("goal_progress") is not None:
+            try:
+                value.goal_progress = GoalProgressAssessment.model_validate(raw["goal_progress"])
+            except ValueError as error:
+                self._skip_goal_score(raw["goal_progress"], error, phase="format")
+        return value
+
     def _request(self, task, cls, data, *, validate=None):
         if time.time() >= self.deadline:
             raise TimeoutError("Scientific workflow reached the turn budget")
@@ -363,10 +386,10 @@ class ScientificWorkflow:
                 prompt_data = dict(data, validation_error=error) if error else data
                 raw = self.ask(task, cls.model_json_schema(), prompt_data)
             if validate is None:
-                value = cls.model_validate(raw)
+                value = self._parse_result(cls, raw)
                 break
             try:
-                value = cls.model_validate(raw)
+                value = self._parse_result(cls, raw)
                 if validate is not None:
                     validate(value)
                 break
@@ -1477,7 +1500,13 @@ class ScientificWorkflow:
                 raise ValueError("Cycle feedback must address the actual executed direction")
             update_cycle(self.service, state, reflected.cycle_update)
         if reflected.goal_progress and self.service.manifest.get("free_exploration"):
-            score_goal(self.service, state, reflected.goal_progress)
+            try:
+                score_goal(self.service, state, reflected.goal_progress)
+            except (ValueError, KeyError) as error:
+                self._skip_goal_score(
+                    reflected.goal_progress.model_dump(mode="json"), error, phase="evidence"
+                )
+                reflected.goal_progress = None
         if reflected.branch_assessment and self.service.manifest.get("free_exploration"):
             if reflected.branch_assessment.direction != node["id"]:
                 raise ValueError("Assessment must address the actual tested branch")
@@ -1623,8 +1652,12 @@ class ScientificWorkflow:
             self.service.explore("update_cycle", reflected.cycle_update.model_dump(mode="json"),
                                  key="settle-cycle:" + self.settlement_scope)
         if reflected.goal_progress and tree.get("free_exploration"):
-            self.service.explore("score_goal", reflected.goal_progress.model_dump(mode="json"),
-                                 key="settle-goal:" + self.settlement_scope)
+            progress = reflected.goal_progress.model_dump(mode="json")
+            try:
+                self.service.explore("score_goal", progress,
+                                     key="settle-goal:" + self.settlement_scope)
+            except (ValueError, KeyError) as error:
+                self._skip_goal_score(progress, error, phase="commit")
         if reflected.branch_assessment and tree.get("free_exploration"):
             if reflected.branch_assessment.direction != node["id"]:
                 raise ValueError(

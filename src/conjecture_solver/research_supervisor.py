@@ -1208,7 +1208,7 @@ Do not edit service records or other studies. Resume from lab.status() and your 
 
     def process_reviews(self):
         requests = sorted(
-            self.service.status()["reviews"],
+            self.service._all("reviews"),
             key=lambda r: (
                 len(self.service.lineage(r.get("claim", "root"))),
                 r.get("created_at", 0),
@@ -1229,16 +1229,18 @@ Do not edit service records or other studies. Resume from lab.status() and your 
             # reviewer calls or interrupt the worker fixing its parent's evidence.
             if self.service.review_blockers(request):
                 continue
-            body = self.service.review_body(request)
-            packet = self.service.packet(body)
-            from .research_policy import science_first
+            if request.get("last_transport_error"):
+                self.cancel_failed_review(request, request["last_transport_error"])
+                continue
+            try:
+                body = self.service.review_body(request)
+                packet = self.service.packet(body)
+                from .research_policy import science_first
 
-            format_feedback = request.get("last_transport_error")
-            for attempt in range(2):
                 self.state["review_launch_count"] = self.state.get("review_launch_count", 0) + 1
                 self.save()
                 directory = self.directory / (
-                    f"judge-{request['id']}-{self.state['round']}-{attempt}-"
+                    f"judge-{request['id']}-{self.state['round']}-"
                     f"{self.state['review_launch_count']}"
                 )
                 directory.mkdir()
@@ -1246,48 +1248,48 @@ Do not edit service records or other studies. Resume from lab.status() and your 
                 from .review_assets import packet_view
 
                 prompt = research_review_prompt(packet_view(self.root, packet))
-                if format_feedback:
-                    prompt += (
-                        "\nThe previous response failed native validation: "
-                        + format_feedback
-                        + ". Return a consistent schema-valid judgment. This is format feedback, "
-                        "not a request for any particular scientific decision."
-                    )
                 rc = self.launch(directory, prompt, judge=True)
                 if self.boundary() or (
                     self.finalization_due() and not getattr(self, "_finalizing", False)
                 ):
                     return
-                try:
-                    if rc:
-                        raise ValueError(f"Reviewer exited with {rc}")
-                    verdict = ResearchVerdict.from_response(
-                        parse_judge_stream(
-                            directory / "response.json",
-                            self.review_backend(),
-                            allow_readonly_tools=True,
-                        ),
-                        streamlined=science_first(self.service),
-                    )
-                    self.service.record_verdict(
-                        request["id"],
-                        verdict.model_dump(mode="json"),
-                        packet_sha256=fingerprint(packet),
-                    )
-                    self.event(
-                        "research_review", id=request["id"], verdict=verdict.model_dump(mode="json")
-                    )
-                    break
-                except (ValueError, KeyError) as error:
-                    format_feedback = str(error)[:2000]
-                    current = self.service._read("reviews", request["id"])
-                    current["last_transport_error"] = format_feedback
-                    put(self.root / "reviews" / (request["id"] + ".json"), current)
-                    self.event("review_transport_error", error=str(error))
-                    if attempt:
-                        raise RuntimeError(
-                            "Independent review failed twice; request remains queued"
-                        ) from error
+                if rc:
+                    raise ValueError(f"Reviewer exited with {rc}")
+                verdict = ResearchVerdict.from_response(
+                    parse_judge_stream(
+                        directory / "response.json",
+                        self.review_backend(),
+                        allow_readonly_tools=True,
+                    ),
+                    streamlined=science_first(self.service),
+                )
+                self.service.record_verdict(
+                    request["id"],
+                    verdict.model_dump(mode="json"),
+                    packet_sha256=fingerprint(packet),
+                )
+                self.event(
+                    "research_review", id=request["id"], verdict=verdict.model_dump(mode="json")
+                )
+            except ProviderFailure:
+                raise
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                self.cancel_failed_review(request, error)
+
+    def cancel_failed_review(self, request, error):
+        """Cancel a broken request without a format-repair loop or scientific verdict."""
+        with self.service.lock():
+            current = self.service._read("reviews", request["id"])
+            if current["status"] != "queued":
+                return
+            current.update(
+                status="cancelled", cancelled_at=time.time(),
+                last_transport_error=str(error)[:2000],
+                cancellation_reason="Review could not be completed; continue research without "
+                "automatically repeating this request. No scientific verdict was issued.",
+            )
+            put(self.root / "reviews" / (request["id"] + ".json"), current)
+        self.event("review_cancelled", id=request["id"], error=str(error)[:2000])
 
     def publish_completion(self, snapshot):
         if not snapshot["completed"]:

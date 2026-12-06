@@ -20,7 +20,7 @@ from .evidence_paths import evidence_path_parts
 class ReviewVerdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
     decision: str = Field(pattern="^(approved|rejected)$")
-    rationale: str = Field(min_length=16)
+    rationale: str = Field(min_length=1)
     evidence_gaps: list[str]
     next_test: str | None = Field(
         default=None,

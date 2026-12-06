@@ -254,7 +254,9 @@ window.WorkspaceKnowledge = (() => {
         const remove = button("×", () => {
           drafts.set(draftKey, refs(draftKey).filter(r => r !== ref)); renderComposer();
         }, "");
-        SimjectureI18n.attribute(remove, "aria-label", () => SimjectureI18n.t("ui.remove-reference", {p0: ref.title})); chip.append(remove); target.append(chip);
+        for (const attribute of ["aria-label", "title"])
+          SimjectureI18n.attribute(remove, attribute, () => SimjectureI18n.t("ui.remove-reference", {p0: ref.title}));
+        chip.append(remove); target.append(chip);
       }
     }
   }

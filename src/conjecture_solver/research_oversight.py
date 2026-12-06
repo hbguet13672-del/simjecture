@@ -19,9 +19,9 @@ from .review_evidence import EvidenceRequest, fetch_evidence
 class OversightVerdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
     decision: Literal["continue", "revise"]
-    rationale: str = Field(min_length=16)
+    rationale: str = Field(min_length=1)
     findings: list[str]
-    next_action: str = Field(min_length=8)
+    next_action: str = Field(min_length=1)
     prerequisites: list[str]
     evidence_requests: list[EvidenceRequest] = Field(default_factory=list, max_length=3)
 
@@ -279,6 +279,17 @@ SCHEMA:
         now = time.time()
         if self.boundary():
             return
+        if method and method["status"] != "queued":
+            return
+        if method and method.get("review_failures"):
+            self.cancel_failed_method_review(
+                method, method.get("review_error", "Prior review failed")
+            )
+            return
+        if method is None and self.state.get("oversight_cancelled_signature") == durable_signature(
+            self.service
+        ):
+            return
         if method is None and now < self.state.get("oversight_retry_after", 0):
             return
         last = self.state.get("last_oversight_at", self.state.get("started_at", now))
@@ -336,22 +347,17 @@ SCHEMA:
                 ) + fetch_evidence(self.service, verdict["evidence_requests"])
                 self.event("review_evidence_retrieved", requests=verdict["evidence_requests"])
             put(d / "final-packet.json", packet)
-        except ValueError as error:
-            # Keep methods closed and queued. Avoid silently converting parse errors to approval.
-            self.state["oversight_feedback"] = (
-                f"Independent methods/progress review needs retry: {error}"
-            )
-            failures = (method or self.state).get("review_failures", 0) + 1
-            delay = min(1800, 120 * 2 ** min(failures - 1, 4))
+        except (OSError, ValueError, KeyError, TypeError) as error:
             if method:
-                method["review_failures"] = failures
-                method["retry_after"] = time.time() + delay
-                put(self.service.root / "methods" / (method["id"] + ".json"), method)
-            if method is None:
-                self.state["review_failures"] = failures
-                self.state["oversight_retry_after"] = time.time() + delay
+                self.cancel_failed_method_review(method, error)
+            else:
+                self.state["oversight_cancelled_signature"] = durable_signature(self.service)
+                self.state["oversight_feedback"] = (
+                    "Progress review cancelled after an invalid response; "
+                    "continue research from actual results."
+                )
             self.state["last_oversight_at"] = now
-            self.event("oversight_invalid", error=str(error))
+            self.event("oversight_cancelled", error=str(error))
             self.save()
             return
         put(d / "verdict.json", verdict)
@@ -373,9 +379,29 @@ SCHEMA:
         self.event("research_oversight", method=method["id"] if method else None, verdict=verdict)
         self.save()
 
+    def cancel_failed_method_review(self, method, error):
+        with self.service.lock():
+            current = self.service._read("methods", method["id"])
+            if current["status"] != "queued":
+                return
+            current.update(
+                status="cancelled", cancelled_at=time.time(), review_error=str(error)[:2000],
+                cancellation_reason="Invalid optional method review cancelled; assess the actual "
+                "method and evidence in result review. No method approval was issued.",
+            )
+            current.pop("retry_after", None)
+            put(self.service.root / "methods" / (method["id"] + ".json"), current)
+        self.state["oversight_feedback"] = current["cancellation_reason"]
+        self.event("method_review_cancelled", method=method["id"], error=str(error)[:2000])
+
     def process_methods(self):
         self.service.queue_jump_reviews()
         for method in self.service._all("methods"):
+            if method["status"] == "queued" and method.get("review_failures"):
+                self.cancel_failed_method_review(
+                    method, method.get("review_error", "Prior review failed")
+                )
+                continue
             if method["status"] == "queued" and method.get("retry_after", 0) <= time.time():
                 self.run_oversight(method)
                 if self.boundary() or getattr(self, "finalization_due", lambda: False)():

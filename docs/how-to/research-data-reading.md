@@ -29,6 +29,9 @@ supports text, JSON, JSONL, CSV, TSV, whitespace tables, YAML and raw arrays.
 encoding are reported so the researcher can resolve ambiguity. JSON text is
 parsed in memory; row-wise array serialization and delivery paging avoid making
 an additional complete Python list merely to display a large array.
+Decoded pages stop after collecting the requested excerpt. `total_bytes` remains
+`null` until the selected representation's end is reached; use `next_offset`
+for continuation. Reading the first page no longer serializes the entire array.
 
 ```python
 lab.read_data(experiment_id, "state.bin", "$", format="raw",
@@ -43,6 +46,14 @@ and, where needed, shape. Readers do not guess a physical layout from a filename
 or load pickle/object pointers. Extra readers may require their optional runtime
 dependencies; missing dependencies or unknown encodings are reader requests,
 not findings that the physical hypothesis is false.
+
+HDF5 external links, virtual sources and raw external storage are part of the
+selected value's provenance. Experiment reads verify the actual dependencies
+against retained input/output hashes, including nested links. An unavailable or
+changed dependency affects that selection; independent datasets remain readable.
+A frozen review object cannot resolve mutable external files as if they were
+covered by the container's hash. Inspect separately retained dependency files
+or provide a self-contained snapshot for that selection.
 
 `null` remains `null`. Nonfinite values are represented explicitly, for example
 `{"nonfinite":"nan"}`, and do not prevent reading a finite neighboring field.

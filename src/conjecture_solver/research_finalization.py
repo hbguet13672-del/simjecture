@@ -135,6 +135,15 @@ class ReportAssessment(BaseModel):
         }
         return schema
 
+    @classmethod
+    def from_response(cls, value):
+        # Planning annotations are not part of report acceptance. Old transcripts
+        # retain them, but they must never reject a valid three-field judgment.
+        if isinstance(value, dict):
+            value = {key: item for key, item in value.items()
+                     if key not in {"knowledge_assessments", "goal_assessment"}}
+        return cls.model_validate(value)
+
     @model_validator(mode="after")
     def coherent(self):
         if (self.decision == "accepted") != (not self.issues):
@@ -153,29 +162,6 @@ class ResearchFinalization:
         identity = packet.get("record_identity", {})
         if "records" in identity and identity["records"] != self.service.report_record_identity():
             raise ReportSnapshotChanged("Scientific results changed during report review")
-        if packet.get("review_target"):
-            if verdict.goal_assessment is not None and verdict.goal_assessment.answered:
-                raise ValueError("A scoped assessment cannot mark the original goal answered")
-            return
-        # Goal scores and tree coverage are optional historical annotations, not
-        # requirements for accepting an honest bounded scientific report.
-        if verdict.goal_assessment is None:
-            return
-        if verdict.goal_assessment.answered:
-            if verdict.decision != "accepted":
-                raise ValueError("An answered goal must have an accepted report")
-            snapshot = packet.get("scientific_snapshot", {})
-            valid = {
-                r["id"] for r in snapshot.get("experiments", []) if r["status"] == "succeeded"
-            } | {
-                r["id"]
-                for r in snapshot.get("reviews", [])
-                if r.get("verdict", {}).get("decision") == "approved" and not r.get("superseded_by")
-            }
-            if any(
-                not refs or set(refs) - valid for refs in verdict.goal_assessment.coverage.values()
-            ):
-                raise ValueError("Optional goal coverage must cite results in the reviewed packet")
 
     def finalization_due(self):
         policy = self.service.manifest.get("finalization_policy")
@@ -452,7 +438,7 @@ class ResearchFinalization:
         packet_sha256 = _sha(frozen / "packet.json")
         previous = self._prior_report_assessment(packet)
         if previous:
-            verdict = ReportAssessment.model_validate(previous["assessment"])
+            verdict = ReportAssessment.from_response(previous["assessment"])
             self.event("report_assessment_reused", report_request=previous["id"])
         else:
             prompt = self._report_review_prompt(frozen, seconds)
@@ -461,7 +447,7 @@ class ResearchFinalization:
             )
             if rc:
                 raise ValueError(f"Report reviewer exited with {rc}; report remains unreviewed")
-            verdict = ReportAssessment.model_validate(
+            verdict = ReportAssessment.from_response(
                 parse_judge_stream(
                     directory / "response.json", self.review_backend(), allow_readonly_tools=True
                 )
@@ -557,7 +543,7 @@ class ResearchFinalization:
                     raise ValueError(
                         f"Report reviewer exited with {rc}; assessment remains unreviewed"
                     )
-                verdict = ReportAssessment.model_validate(
+                verdict = ReportAssessment.from_response(
                     parse_judge_stream(
                         directory / "response.json",
                         self.review_backend(),

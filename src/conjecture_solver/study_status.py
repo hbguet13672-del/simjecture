@@ -558,10 +558,41 @@ def minimal_snapshot(root):
         from .research_finalization import working_report
 
         source = working_report(root, finishing)
+        review_status = finishing.get("report_status", "not_started")
         # The terminal view must show the report that was actually reviewed, rather
         # than a host-generated approval sentence or a later mutable draft.
         if finishing.get("report_status") == "reviewed":
             source = root / finishing["report"]
+        elif source and review_status != "needs_revision":
+            # An in-run report assessment is independent of protected finalization.
+            # Revalidate its frozen files and the working bytes before displaying
+            # the report as reviewed; scoped reviews do not accept the full report.
+            from .research_service import ResearchService
+
+            service = ResearchService(root)
+            source_name = source.relative_to(root.resolve()).as_posix()
+            requests = sorted(
+                status.get("report_assessments", []),
+                key=lambda row: row.get("resolved_at") or row.get("created_at", 0),
+                reverse=True,
+            )
+            for request in requests:
+                if (
+                    request.get("status") != "resolved"
+                    or request.get("target")
+                    or request.get("source_report", "research/RESULTS.md") != source_name
+                ):
+                    continue
+                try:
+                    reviewed = service.report_assessment_status(request["id"])
+                except (OSError, KeyError, ValueError):
+                    continue
+                if not reviewed["current_report_unchanged"]:
+                    continue
+                if reviewed.get("assessment", {}).get("decision") == "accepted":
+                    source = root / reviewed["report"]
+                    review_status = "reviewed"
+                break
         try:
             report_text = source.read_text(encoding="utf-8") if source else ""
         except (OSError, UnicodeError):
@@ -573,9 +604,9 @@ def minimal_snapshot(root):
                 status=status["status"],
                 final_answer=report_text if report_text.strip() else conclusion,
                 source_path=source.relative_to(root).as_posix() if report_text.strip() else None,
-                kind=("report" if finishing.get("report_status") == "reviewed" else "draft")
+                kind=("report" if review_status == "reviewed" else "draft")
                 if report_text.strip() else "approved_claims",
-                review_status=finishing.get("report_status", "not_started"),
+                review_status=review_status,
                 iterations=status["round"],
                 elapsed_wall_seconds=status["elapsed"],
             )

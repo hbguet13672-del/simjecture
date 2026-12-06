@@ -204,6 +204,8 @@ class MethodService(RegistrationService):
             return dict(status="pending", method=identifier)
         valid = review["binding"] == self.method_binding(record["binding"])
         verdict = review.get("verdict", {})
+        if review["status"] == "cancelled" and valid:
+            return dict(status="cancelled", method=identifier)
         if review["status"] != "resolved":
             return dict(status="pending", method=identifier)
         accepted = (
@@ -298,6 +300,8 @@ class MethodService(RegistrationService):
             record = self._read("methods", method)
             if record["binding"] != self.method_binding(binding):
                 raise ValueError("Method source/runtime changed; submit the revised method")
+            if record["status"] == "cancelled" and not requirements.get("require_method_review"):
+                return
             if stage == "evidence" and record.get("scope", "production") != "production":
                 raise ValueError("Instrument readiness does not authorize hypothesis evidence")
             if stage == "evidence" and (

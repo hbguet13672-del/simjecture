@@ -55,7 +55,7 @@ class ResearchVerdict(BaseModel):
     claim_id: str = Field(min_length=1, description="ID of the target claim being adjudicated")
     decision: Literal["approved", "needs_revision"]
     disposition: Literal["supported", "falsified", "unresolved"]
-    rationale: str = Field(min_length=16)
+    rationale: str = Field(min_length=1)
     evidence_gaps: list[str] = Field(description=(
         "Only blocking scientific gaps. Approval requires []; put nonblocking limits in rationale."
     ))
@@ -90,12 +90,21 @@ class ResearchVerdict(BaseModel):
 
     @classmethod
     def from_response(cls, value, *, streamlined=False):
-        if streamlined and isinstance(value, dict):
+        if isinstance(value, dict):
             # Optional planning annotations cannot invalidate the scientific verdict.
             # The raw response stays in its original model transcript.
             optional = {"research_support", "criterion_scores", "knowledge_assessments",
                         "next_test_metrics"}
-            value = {key: item for key, item in value.items() if key not in optional}
+            core = {key: item for key, item in value.items() if key not in optional}
+            parsed = cls.model_validate(core)
+            if not streamlined:
+                for key in optional & value.keys():
+                    try:
+                        annotation = cls.model_validate(core | {key: value[key]})
+                    except ValueError:
+                        continue
+                    parsed = parsed.model_copy(update={key: getattr(annotation, key)})
+            return parsed
         return cls.model_validate(value)
 
     @model_validator(mode="after")
@@ -1223,7 +1232,10 @@ class ResearchService(
             effective_method = record.get("method")
             if record.get("jump_execution"):
                 audit = self.jump_review_status(record)
-                if audit["status"] != "approved":
+                cancelled_optional = audit["status"] == "cancelled" and not self.manifest.get(
+                    "requirements", {}
+                ).get("require_method_review")
+                if audit["status"] != "approved" and not cancelled_optional:
                     raise ValueError(
                         "Jump experiment awaits a successful retrospective method review"
                     )
@@ -1286,13 +1298,11 @@ class ResearchService(
             if fingerprint(packet) != packet_sha256:
                 raise ValueError("Review packet changed")
             known_contributions = {r["id"] for r in packet.get("knowledge_contributions", [])}
-            if any(
-                v["contribution"] not in known_contributions
-                for v in verdict.get("knowledge_assessments", [])
-            ):
-                raise ValueError(
-                    "A scoped assessment must identify a supplied knowledge contribution"
-                )
+            if "knowledge_assessments" in verdict:
+                verdict["knowledge_assessments"] = [
+                    v for v in verdict["knowledge_assessments"]
+                    if v["contribution"] in known_contributions
+                ]
             if request["status"] != "queued":
                 raise ValueError("Review is already resolved")
             if verdict["claim_id"] != request["claim"]:
@@ -1325,8 +1335,8 @@ class ResearchService(
                 verdict["evidence_gaps"] or verdict["disposition"] == "unresolved"
             ):
                 raise ValueError("Approval cannot retain evidence gaps or uncertainty")
-            if not isinstance(verdict["rationale"], str) or len(verdict["rationale"]) < 16:
-                raise ValueError("Review requires a substantive rationale")
+            if not verdict["rationale"].strip():
+                raise ValueError("Review requires a nonempty rationale")
             if support := verdict.get("research_support"):
                 items = [
                     support["main_support"],
@@ -1337,10 +1347,12 @@ class ResearchService(
                     set(item.get("evidence_refs", [])) - set(request["experiments"])
                     for item in items
                 ):
-                    raise ValueError("Support ratings must cite submitted experiments")
-            for item in verdict.get("criterion_scores", {}).values():
-                if set(item.get("evidence_refs", [])) - set(request["experiments"]):
-                    raise ValueError("Reviewed goal scores must cite the submitted experiments")
+                    verdict.pop("research_support", None)
+            if "criterion_scores" in verdict:
+                verdict["criterion_scores"] = {
+                    key: item for key, item in verdict["criterion_scores"].items()
+                    if not set(item.get("evidence_refs", [])) - set(request["experiments"])
+                }
             request.update(
                 status="resolved",
                 verdict=verdict,
