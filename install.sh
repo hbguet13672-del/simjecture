@@ -98,12 +98,31 @@ else
     echo 'GitHub did not return a valid source commit.' >&2; exit 1
   fi
   echo "Downloading the research source from $simjecture_repository ($simjecture_revision)…"
-  simjecture_fetch "https://codeload.github.com/$simjecture_repository/tar.gz/$simjecture_revision" \
-    -o "$simjecture_scratch/source.tar.gz"
-  mkdir "$simjecture_scratch/source"
-  tar -xzf "$simjecture_scratch/source.tar.gz" -C "$simjecture_scratch/source" \
-    --strip-components=1 --no-same-owner
-  simjecture_source="$simjecture_scratch/source"
+  if command -v git >/dev/null 2>&1; then
+    # Fetch the runnable source without downloading every historical example.
+    simjecture_git_source="$simjecture_scratch/git-source"
+    if git init --quiet "$simjecture_git_source" \
+      && git -C "$simjecture_git_source" remote add origin "https://github.com/$simjecture_repository.git" \
+      && git -C "$simjecture_git_source" -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 \
+        -c http.lowSpeedTime=30 fetch --quiet --depth=1 --filter=blob:none origin "$simjecture_revision" \
+      && git -C "$simjecture_git_source" sparse-checkout init --cone \
+      && git -C "$simjecture_git_source" sparse-checkout set \
+        src scripts skills capabilities environments packaging \
+      && git -C "$simjecture_git_source" -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 \
+        -c http.lowSpeedTime=30 checkout --quiet --detach FETCH_HEAD; then
+      simjecture_source="$simjecture_git_source"
+    else
+      echo 'The smaller Git download was unavailable; downloading the source archive instead.'
+    fi
+  fi
+  if [[ -z "$simjecture_source" ]]; then
+    simjecture_fetch "https://codeload.github.com/$simjecture_repository/tar.gz/$simjecture_revision" \
+      -o "$simjecture_scratch/source.tar.gz"
+    mkdir "$simjecture_scratch/source"
+    tar -xzf "$simjecture_scratch/source.tar.gz" -C "$simjecture_scratch/source" \
+      --strip-components=1 --no-same-owner
+    simjecture_source="$simjecture_scratch/source"
+  fi
 fi
 if [[ "$simjecture_advisor" == download ]] && grep -Eq \
   '"parts_manifest_url"[[:space:]]*:[[:space:]]*null' \

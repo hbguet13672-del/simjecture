@@ -79,6 +79,10 @@ def test_pipe_installer_fetches_the_group_branch_at_its_resolved_commit(tmp_path
         "else:raise SystemExit('Unexpected installation source')\n"
     )
     curl.chmod(0o755)
+    # Exercise the no-Git fallback without contacting a real network service.
+    git = tmp_path / "bin/git"
+    git.write_text("#!/bin/sh\nexit 1\n")
+    git.chmod(0o755)
     env.pop("SIMJECTURE_SOURCE_DIR")
     env.pop("SIMJECTURE_SOURCE_REVISION")
     result = subprocess.run(

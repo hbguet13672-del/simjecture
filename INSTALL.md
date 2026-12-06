@@ -3,6 +3,7 @@
 安装来源：[hbguet13672-del/simjecture](https://github.com/hbguet13672-del/simjecture/tree/feat/research-workflow-versions)，分支 `feat/research-workflow-versions`。
 安装器下载该分支的确定提交，自动准备 Python 3.12、uv、主程序及工作区依赖。
 无需提前克隆仓库，也无需提前安装 Python、uv 或智能体 CLI。
+已有 Git 时只下载程序需要的源码；没有 Git 时自动改为下载源码压缩包，下载量会更大。
 
 **当前主程序可以直接在线安装。9B 权重暂未上传，在线下载地址留空；可以跳过 9B，或导入已有的本地完整包。**
 
