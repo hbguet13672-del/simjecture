@@ -31,7 +31,7 @@ The research installer uses `~/simjecture-research` by default:
 - `.runtime/`: shared installed scientific tools;
 - `artifacts/projects/`: permanent conversations, input files and simulation/study outputs;
 - `start-workspace`: start the installed version again.
-- `install-9b`: optionally import the existing local model payload.
+- `install-9b`: download the optional advisor or import an existing local payload.
 
 An unrelated existing destination is never overwritten. Set `SIMJECTURE_INSTALL_DIR`
 to choose another folder. Re-running the installer retries incomplete setup, and a new
@@ -47,9 +47,18 @@ curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/res
 
 ### Optional 9B advisor
 
-The owner has paused model uploads, so `--with-9b` is reserved for a future online
-release and currently stops with an explicit unpublished-model message. Its URL
-and checksum fields in `packaging/local-advisor/download.json` remain empty.
+To install the main program and the verified model from this repository's
+[9B release](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --with-9b
+```
+
+This requires Linux x64 or WSL2 x64 and at least 21 GB free on the installation
+filesystem during model setup. The installer verifies each part, the assembled
+ZIP and all model/runtime payloads. Download staging is removed after installation;
+the retained advisor files occupy about 6.62 GB. Download identities are pinned in
+`packaging/local-advisor/download.json`.
 
 To install the main program and import an existing full local model ZIP:
 
@@ -63,6 +72,9 @@ To add it to an existing installation:
 ~/simjecture-research/install-9b --bundle /path/to/full-9b.zip
 ~/simjecture-research/start-9b
 ```
+
+Use `~/simjecture-research/install-9b --download` instead of `--bundle PATH` to
+download it online. Run `~/simjecture-research/check-9b` to verify retained files.
 
 The model service runs in this terminal using the bundled Linux x64 CPU runtime.
 The installed launcher defaults to 16,384 context tokens; set

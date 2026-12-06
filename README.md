@@ -8,8 +8,9 @@ curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/res
 
 This research build includes the official examples and the group's
 [X-pinch study](demos/xpinch_radial_protons/README.md). The main program installs
-directly from this repository's research branch. Optional 9B model uploads are
-paused: import an existing full local bundle, or install the main program alone.
+directly from this repository's research branch. Add `--with-9b` instead of
+`--without-9b` to download and verify the optional 9B model and inference runtimes,
+or import an existing full local bundle with `--advisor-bundle PATH`.
 See [direct installation](INSTALL.md) and [local release installation](INSTALL_RELEASE.md).
 
 [![PyPI](https://img.shields.io/pypi/v/simjecture)](https://pypi.org/project/simjecture/)

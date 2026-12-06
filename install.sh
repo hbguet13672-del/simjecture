@@ -27,7 +27,8 @@ Usage: bash install.sh [--without-9b | --with-9b | --advisor-bundle PATH]
                        [--install-dir PATH] [--port 8765] [--no-start]
                        [--no-system-packages] [--ref BRANCH_OR_COMMIT]
 The default installs the main program without the optional 9B advisor.
-9B online downloads are currently unpublished; --with-9b will explain this and stop.
+Use --with-9b to download the verified model release (Linux / WSL2 x64).
+Online model setup needs at least 21 GB free on the installation filesystem.
 Use --advisor-bundle with an existing full ZIP or an extracted local-advisor directory.
 Python, uv and application dependencies are installed automatically.
 The default destination is ~/simjecture-research. No Git installation is required.

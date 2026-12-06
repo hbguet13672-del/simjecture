@@ -15,15 +15,17 @@ Windows 上运行 `Start-Local-Advisor.cmd`，然后在工作区设置中选择�
 使用 CPU。Linux 上运行 `bash scripts/local_advisor/start.sh`。完整启动选项见
 [本地科研顾问说明](docs/how-to/local-scientific-advisor.md)。
 
-9B 权重上传已暂停，GitHub 当前没有模型 Release 附件。在线下载入口先留空。
-已有本地分卷时，可在包含 `release_parts.py` 与 `.parts.json` 的目录运行：
+9B 权重及运行时发布在本仓库的
+[9B 发布页](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b)。
+下载该页的 `release_parts.py` 与 `.parts.json` 到同一新目录，然后运行：
 
 ```bash
-python release_parts.py join simjecture-0.8.0-research-20261206-9b.parts.json
+python release_parts.py join simjecture-0.8.0-research-20261206-9b.parts.json --download
 ```
 
-该命令逐卷校验并还原与本地交付完全相同的 ZIP。Git 源码分支保留启动工具和完整
-文件清单，当前模型权重保存在本地完整包中。
+该命令下载并逐卷校验，还原与本地交付完全相同的 ZIP。若已下载所有 `.partNNN`，
+可省略 `--download`。Git 源码分支保留启动工具和完整文件清单，模型权重存放在
+Release 附件中。希望自动完成主程序和模型安装时，按 `INSTALL.md` 使用 `--with-9b`。
 
 在 Linux 或 WSL2 中解压到一个新目录。需要 Python 3.11+，实验隔离默认使用
 Bubblewrap。选择的模型后端需要单独登录或配置 API。

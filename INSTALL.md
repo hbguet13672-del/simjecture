@@ -5,7 +5,7 @@
 无需提前克隆仓库，也无需提前安装 Python、uv 或智能体 CLI。
 已有 Git 时只下载程序需要的源码；没有 Git 时自动改为下载源码压缩包，下载量会更大。
 
-**当前主程序可以直接在线安装。9B 权重暂未上传，在线下载地址留空；可以跳过 9B，或导入已有的本地完整包。**
+**主程序和可选的 9B 科研顾问均可从本仓库在线安装。也可跳过 9B，或导入已有的本地完整包。**
 
 发布示例目录只保留官方的 9 个示例目录，以及课题组的 1 个 X-pinch 案例。
 
@@ -83,17 +83,34 @@ SIMJECTURE_ADVISOR_CONTEXT=8192 ~/simjecture-research/start-9b
 完整包中的 `Start-Local-Advisor.cmd`，详见
 [本地模型说明](docs/how-to/local-scientific-advisor.md)。
 
-### 方式 C：在线下载 9B，待发布
+### 方式 C：主程序加在线下载的 9B 模型
 
-在线选装参数已预留：
+在 Linux x64 或 WSL2 x64 中执行：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hbguet13672-del/simjecture/feat/research-workflow-versions/install.sh | bash -s -- --with-9b
 ```
 
-**当前不要用此方式开始安装。** 权重尚未发布，该选项会明确提示“9B 下载未发布”并
-停止，不会声称模型已安装。下载位置位于 `packaging/local-advisor/download.json`，
-目前为空；等权重上传、校验完成并填写该配置后，上面的命令才可用于在线选装。
+安装器从 [9B 发布页](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b)
+下载分卷，核验分卷及完整 ZIP 的 SHA-256，再按清单校验模型与运行时。模型安装阶段
+请在安装分区预留至少 **21 GB 可用空间**，用于分卷、重组 ZIP 和模型导入；临时文件
+会在完成后清理，最终保留的模型及运行文件约 6.62 GB。下载暂存放在安装目录中。
+
+主程序已安装时，也可以只添加在线模型：
+
+```bash
+~/simjecture-research/install-9b --download
+```
+
+安装完成后，另开 Ubuntu／Linux 终端启动模型服务：
+
+```bash
+~/simjecture-research/check-9b
+~/simjecture-research/start-9b
+```
+
+保持该终端运行，在工作区设置中选择增强版并启用本机 9B 科研顾问。
+Linux 入口使用 CPU 推理，默认上下文 16384 token；可按方式 B 调整。
 
 ## 3. 首次打开工作区
 

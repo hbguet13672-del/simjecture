@@ -12,8 +12,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\local_advisor\
 
 含模型的完整发布包优先使用解压目录内的 `local-advisor/`，附带 RL16 Q4_K_M
 权重、Windows llama.cpp/CUDA 库、便携 Python 和 Linux CPU 运行时。可以直接运行
-`Start-Local-Advisor.cmd`。模型权重暂未上传，GitHub 在线下载地址留空。
-从仓库直接安装主程序、或从已有完整 ZIP 选装模型，见仓库根目录的 `INSTALL.md`。
+`Start-Local-Advisor.cmd`。模型权重及运行时也可从本仓库的
+[9B 发布页](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b)下载。
+从仓库直接安装时，使用 `install.sh --with-9b` 在线选装；已有安装可执行
+`~/simjecture-research/install-9b --download`。也可从已有完整 ZIP 导入，完整命令见
+仓库根目录的 `INSTALL.md`。在线模型安装阶段，安装分区至少需有 21 GB 可用空间。
 原机器目录 `F:\Simjecture_local_inference_20261128` 仍作为旧安装回退。
 
 默认窗口为 131072 token，K/V 缓存均为 `q8_0`，开启 Flash Attention，关闭自动
