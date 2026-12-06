@@ -24,7 +24,7 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def build(output, label, distributions):
+def build(output, label, distributions, advisor_root=None):
     if not label or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-." for c in label):
         raise ValueError(
             "Use a lowercase release label containing letters, digits, dots or hyphens"
@@ -80,10 +80,27 @@ def build(output, label, distributions):
                 raise ValueError(f"Wheel differs from the commit: {name}")
     for path in required:
         files["packages/" + path.name] = path
+    advisor = None
+    if advisor_root is not None:
+        contract_path = ROOT / "packaging/local-advisor/manifest.json"
+        contract = json.loads(contract_path.read_text())
+        if (advisor_root / "manifest.json").read_bytes() != contract_path.read_bytes():
+            raise ValueError("Advisor payload manifest differs from the committed contract")
+        files["local-advisor/manifest.json"] = advisor_root / "manifest.json"
+        for name, expected in contract["files"].items():
+            path = advisor_root / name
+            if path.is_symlink() or not path.resolve().is_relative_to(advisor_root):
+                raise ValueError(f"Invalid advisor payload path: {name}")
+            if path.stat().st_size != expected["bytes"] or sha(path) != expected["sha256"]:
+                raise ValueError(f"Advisor payload differs from the committed contract: {name}")
+            files["local-advisor/" + name] = path
+        advisor = {"model": contract["model"], "model_sha256": contract["model_sha256"],
+                   "runtime_included": True, "files": len(contract["files"])}
     information = dict(schema_version=1, version=version, label=label, commit=commit,
                        repository="https://github.com/hbguet13672-del/simjecture",
                        example_policy="Official examples plus the group's X-pinch excerpt",
                        excludes="Environments, credentials, build caches and live campaigns")
+    information["local_advisor"] = advisor
     generated = {"BUILD_INFO.json": (json.dumps(information, indent=2) + "\n").encode(),
                  "VERSION": (version + "\n").encode()}
     hashes = {name: sha(path) for name, path in files.items()}
@@ -98,8 +115,13 @@ def build(output, label, distributions):
         with zipfile.ZipFile(temporary_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zipped:
             for name in sorted(set(files) | set(generated)):
                 info = zipfile.ZipInfo(f"{prefix}/{name}", stamp)
-                info.compress_type = zipfile.ZIP_DEFLATED
-                info.external_attr = (0o100755 if name.endswith((".sh", ".py")) else 0o100644) << 16
+                info.compress_type = (
+                    zipfile.ZIP_STORED if name.endswith(".gguf") else zipfile.ZIP_DEFLATED
+                )
+                executable = (
+                    name.endswith((".sh", ".py")) or name == "local-advisor/linux/llama-server"
+                )
+                info.external_attr = (0o100755 if executable else 0o100644) << 16
                 with zipped.open(info, "w", force_zip64=True) as destination:
                     source = (
                         io.BytesIO(generated[name])
@@ -130,5 +152,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--distributions", type=Path, required=True)
     parser.add_argument("--label", default="research-20261206")
+    parser.add_argument("--advisor-root", type=Path)
     args = parser.parse_args()
-    build(args.output.resolve(), args.label, args.distributions.resolve())
+    build(args.output.resolve(), args.label, args.distributions.resolve(),
+          args.advisor_root.resolve() if args.advisor_root else None)

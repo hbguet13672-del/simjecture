@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "model": "Simjecture-Qwen3.5-9B-RL16-Q4_K_M",
+  "model_sha256": "2cb8ef74d3354c2a40e56ab0421835ffcdf1ce023ff39b4fb2d4fec955da3d46",
+  "base_model": "Qwen/Qwen3.5-9B",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "adapter_sha256": "cf2022a70d9eb668fbea4b16452882b34d3d140e9dc952fb5cae1f30571108e8",
+  "llama_cpp_tag": "b12830",
+  "python_version": "3.12.10",
+  "platforms": [
+    "Windows x64 CUDA 13.5 / CPU",
+    "Linux x64 CPU"
+  ],
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 441,
+      "sha256": "18b865249b294a1a12d5f47129ebe6dc041ed06f97a87e3e36a79848f988a082"
+    },
+    "cuda-runtime/cublas64_13.dll": {
+      "bytes": 55212656,
+      "sha256": "db5a1d5a0ed0ef126e005fc7449d3584353aaeb8739a18d716fe74be1254a3da"
+    },
+    "cuda-runtime/cublasLt64_13.dll": {
+      "bytes": 499102832,
+      "sha256": "ca478e1ea932f883ef4fc284f8f33d910079df4e77f9a2ec38d9b4387795f96f"
+    },
+    "cuda-runtime/cudart64_13.dll": {
+      "bytes": 551024,
+      "sha256": "16ab35d8150b6105b7e49da264d360db4ece090157ad48d226c1dc7254136008"
+    },
+    "licenses/NVIDIA-CUDA-EULA.html": {
+      "bytes": 104972,
+      "sha256": "a6fb3309dcbf7cb7ad3eb6689c6d061d0ca278594a7d3d1e6e59f267f265f282"
+    },
+    "licenses/Qwen-Apache-2.0.txt": {
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    "licenses/llama.cpp/licenses/LICENSE-jsonhpp": {
+      "bytes": 1075,
+      "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+    },
+    "licenses/llama.cpp/vendor/cpp-httplib/LICENSE": {
+      "bytes": 1075,
+      "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+    },
+    "licenses/llama.cpp/vendor/hash/rotate-bits/LICENSE.md": {
+      "bytes": 1088,
+      "sha256": "ca0b44aec101afb6b46f4c39b23369fa06a64fb9c0add37c2689d702156fee55"
+    },
+    "licenses/llama.cpp/vendor/hash/sha256/LICENSE": {
+      "bytes": 41,
+      "sha256": "b81d0022ca6367918c67b57e9647d3513ee58809fd4b0ef0b3492f1356bced25"
+    },
+    "licenses/llama.cpp/vendor/hash/xxhash/LICENSE": {
+      "bytes": 1389,
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a"
+    },
+    "licenses/llama.cpp-MIT.txt": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "linux/libggml-base.so": {
+      "bytes": 951672,
+      "sha256": "72ae7ce63208c97c7782337a2760d25d59d59c5d2da391ef5e6166ac41d11b2d"
+    },
+    "linux/libggml-base.so.1": {
+      "bytes": 951672,
+      "sha256": "72ae7ce63208c97c7782337a2760d25d59d59c5d2da391ef5e6166ac41d11b2d"
+    },
+    "linux/libggml-base.so.1.1.1": {
+      "bytes": 951672,
+      "sha256": "72ae7ce63208c97c7782337a2760d25d59d59c5d2da391ef5e6166ac41d11b2d"
+    },
+    "linux/libggml-cpu-alderlake.so": {
+      "bytes": 1481504,
+      "sha256": "7e62f9402d9cf762e3116a2409ab30a6cdb662088c7fcaa6a667a108ddc3c93a"
+    },
+    "linux/libggml-cpu-cannonlake.so": {
+      "bytes": 1640432,
+      "sha256": "aa21982e8fc06b94693b3f6751a4955dcdf5e1def367faf493d3513dd72f3d1b"
+    },
+    "linux/libggml-cpu-cascadelake.so": {
+      "bytes": 1652424,
+      "sha256": "dddaca53357d4260fc889ba8e8fc33edea2b1954c103e640fb9b85612f1c26ab"
+    },
+    "linux/libggml-cpu-cooperlake.so": {
+      "bytes": 1652496,
+      "sha256": "6fb4bbde0cf4738c47deca720445987e2e14c60100a0c49b95118da764ec6128"
+    },
+    "linux/libggml-cpu-haswell.so": {
+      "bytes": 1481504,
+      "sha256": "089417de07b886e4f5d245855c0833a5b31f55d39be8044e1fa8d26515c28e52"
+    },
+    "linux/libggml-cpu-icelake.so": {
+      "bytes": 1652424,
+      "sha256": "af6f67868f4de286eef8ad7b0e5956ed95369f9581f7cb85acfc3916001f79b3"
+    },
+    "linux/libggml-cpu-ivybridge.so": {
+      "bytes": 1417128,
+      "sha256": "2f89b52f2580a28599bbe0f12e15d6b22a1ffe773ebd30a787dd7dabb1e9115e"
+    },
+    "linux/libggml-cpu-piledriver.so": {
+      "bytes": 1413032,
+      "sha256": "0e2f4f8b03e1069a98ec1b39f64d3ba879e148823fbf4aa6972edc0a362bce96"
+    },
+    "linux/libggml-cpu-sandybridge.so": {
+      "bytes": 1390480,
+      "sha256": "7919d0f8ffd201a345f4a2e3a1bcb964ebb526b75199ba38298464ff9e67cf72"
+    },
+    "linux/libggml-cpu-sapphirerapids.so": {
+      "bytes": 1918792,
+      "sha256": "18633141f25d7ec840c87f6fff98838ee5a1bf49cc1e900d08c5753ef36cd372"
+    },
+    "linux/libggml-cpu-skylakex.so": {
+      "bytes": 1640432,
+      "sha256": "1e4135c1f719428fa9951c0468f90bd3b7261b7a10a25a932a78cb8248596035"
+    },
+    "linux/libggml-cpu-sse42.so": {
+      "bytes": 998120,
+      "sha256": "1b0966feb8eee714fafc83ce36e7bbb8ababeeb414b7d04eea11c41dbe1c32aa"
+    },
+    "linux/libggml-cpu-x64.so": {
+      "bytes": 998240,
+      "sha256": "4e764b53a9d5ac36fa59131d8b5a8aba1ae48235237ae246789bf707513711f5"
+    },
+    "linux/libggml-cpu-zen4.so": {
+      "bytes": 1652496,
+      "sha256": "348177cc6487d81e5603a0d65b05c3a3207857f03fe80f04e27ba8f91a90f747"
+    },
+    "linux/libggml-rpc.so": {
+      "bytes": 329784,
+      "sha256": "b1b7400a4fb0164a5dd7f9361211c559d4080bf51731fa8713ad22d6adfe71b3"
+    },
+    "linux/libggml.so": {
+      "bytes": 51040,
+      "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+    },
+    "linux/libggml.so.1": {
+      "bytes": 51040,
+      "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+    },
+    "linux/libggml.so.1.1.1": {
+      "bytes": 51040,
+      "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+    },
+    "linux/libllama-batched-bench-impl.so": {
+      "bytes": 48904,
+      "sha256": "aff2270320f344743e3c03d1425837894c931ca9e47455bf30a69d28a9e2a7f7"
+    },
+    "linux/libllama-bench-impl.so": {
+      "bytes": 491000,
+      "sha256": "6a77a62788aadf1ce91129a45d7d548cdc6577be042f41e66aaed421fd9ec079"
+    },
+    "linux/libllama-cli-impl.so": {
+      "bytes": 285744,
+      "sha256": "4df52906e4232ea69437f566c263a808f3ce26000da8b1bbe4fa014ef740a642"
+    },
+    "linux/libllama-common.so": {
+      "bytes": 7223640,
+      "sha256": "9fd3df23e65e0ec98725880ee563b09605db6710ab58fac65dc31f20a813e42e"
+    },
+    "linux/libllama-common.so.1": {
+      "bytes": 7223640,
+      "sha256": "9fd3df23e65e0ec98725880ee563b09605db6710ab58fac65dc31f20a813e42e"
+    },
+    "linux/libllama-common.so.1.1.0": {
+      "bytes": 7223640,
+      "sha256": "9fd3df23e65e0ec98725880ee563b09605db6710ab58fac65dc31f20a813e42e"
+    },
+    "linux/libllama-completion-impl.so": {
+      "bytes": 150832,
+      "sha256": "13b158ff53209e3ce202608ddbe5e79dc7bb58ce47b3911ea0a2d7c4d158132c"
+    },
+    "linux/libllama-fit-params-impl.so": {
+      "bytes": 44304,
+      "sha256": "4ae42c163c6942f6b8544ea0caec1ce214d06eba3919490d21cf05c4c6db4628"
+    },
+    "linux/libllama-perplexity-impl.so": {
+      "bytes": 171912,
+      "sha256": "a0e33abf7b9c54464840f9fe4bd9e1a182e113ea551bd02d12ade867ce497ea1"
+    },
+    "linux/libllama-quantize-impl.so": {
+      "bytes": 107608,
+      "sha256": "bd7b395d47baa66f75f260ce6da831ff784e718e6752c0a1c7510077989f0e45"
+    },
+    "linux/libllama-server-impl.so": {
+      "bytes": 8076768,
+      "sha256": "12f6263da9bf7e384028a455726806d69284061167dc00e1aff600fd72c7f0d0"
+    },
+    "linux/libllama.so": {
+      "bytes": 5984688,
+      "sha256": "c38ed39d02b6ddf4ebcbb4281d902686acf527f59f391049045ed8fea759b9e5"
+    },
+    "linux/libllama.so.1": {
+      "bytes": 5984688,
+      "sha256": "c38ed39d02b6ddf4ebcbb4281d902686acf527f59f391049045ed8fea759b9e5"
+    },
+    "linux/libllama.so.1.1.0": {
+      "bytes": 5984688,
+      "sha256": "c38ed39d02b6ddf4ebcbb4281d902686acf527f59f391049045ed8fea759b9e5"
+    },
+    "linux/libmtmd.so": {
+      "bytes": 3045064,
+      "sha256": "3a536b3c07803784dce43d863a5de15e96bd25bbcd3a5ba3d3062516947fd3f2"
+    },
+    "linux/libmtmd.so.1": {
+      "bytes": 3045064,
+      "sha256": "3a536b3c07803784dce43d863a5de15e96bd25bbcd3a5ba3d3062516947fd3f2"
+    },
+    "linux/libmtmd.so.1.1.0": {
+      "bytes": 3045064,
+      "sha256": "3a536b3c07803784dce43d863a5de15e96bd25bbcd3a5ba3d3062516947fd3f2"
+    },
+    "linux/llama-server": {
+      "bytes": 30840,
+      "sha256": "e3d48ae49a820cf092d2d1e78741deab6a012cd4746ce19f54a1fc53ecffff4c"
+    },
+    "llama-bin/LICENSE-LLVM-OpenMP": {
+      "bytes": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+    },
+    "llama-bin/ggml-base.dll": {
+      "bytes": 851968,
+      "sha256": "70c23a2e8e0a977bdfecbc3f547a54580e77a26b2c6089c9d972a85c03e940c2"
+    },
+    "llama-bin/ggml-cpu-alderlake.dll": {
+      "bytes": 1508864,
+      "sha256": "4de0da5de219a9e94c1cf069dbd762ca4d4042062bd43bddb77eba2b84fba198"
+    },
+    "llama-bin/ggml-cpu-cannonlake.dll": {
+      "bytes": 1744384,
+      "sha256": "d6d6b137f151168652f888d544e8199ad401688e926184a45446f6d0b3f6494a"
+    },
+    "llama-bin/ggml-cpu-cascadelake.dll": {
+      "bytes": 1713664,
+      "sha256": "e0e810f54fa7f5878e89bb8b323ca36a8ab0906237ccbf5977a47d1238abef78"
+    },
+    "llama-bin/ggml-cpu-cooperlake.dll": {
+      "bytes": 1722880,
+      "sha256": "c66a446c4b124090b9453d739206916ce6f5c689881975c2f4d89295fc415999"
+    },
+    "llama-bin/ggml-cpu-haswell.dll": {
+      "bytes": 1515008,
+      "sha256": "e02fd392536a7d39fea7d3660fd744b15251e0d28c8f7cb55f8f9ea2be5bc6f1"
+    },
+    "llama-bin/ggml-cpu-icelake.dll": {
+      "bytes": 1722368,
+      "sha256": "b29fe69762378019a1f27b4a61790a68400767f046a64725275d0d379d89b085"
+    },
+    "llama-bin/ggml-cpu-ivybridge.dll": {
+      "bytes": 1381888,
+      "sha256": "5ad39c97df192cb8fe1c3016eaae9f0585650459c676eead02bf3baf53130aac"
+    },
+    "llama-bin/ggml-cpu-piledriver.dll": {
+      "bytes": 1376768,
+      "sha256": "419f5b5871309573515d95b2180345f96d49f1a5de7d1cbedea047bcbcc9b193"
+    },
+    "llama-bin/ggml-cpu-sandybridge.dll": {
+      "bytes": 1353216,
+      "sha256": "2ad9f6cb16c5bd6bb5f4edea4971db616b51a24afb0ceffeb972cfac23077693"
+    },
+    "llama-bin/ggml-cpu-sapphirerapids.dll": {
+      "bytes": 2001920,
+      "sha256": "5d2bc548e6e5ff6e87a565de6c5ee082fdd5883f16239df52ded0818b2e9659f"
+    },
+    "llama-bin/ggml-cpu-skylakex.dll": {
+      "bytes": 1735680,
+      "sha256": "9c2250a1d01d9cda18a76d5738b2b8cb3ed7d60b7646256462aa058cab50d0cc"
+    },
+    "llama-bin/ggml-cpu-sse42.dll": {
+      "bytes": 975360,
+      "sha256": "f3a4f7e53edbfe04efcae471555cd4a179527e6f7b5a5d60f9d875ced7b16948"
+    },
+    "llama-bin/ggml-cpu-x64.dll": {
+      "bytes": 968192,
+      "sha256": "68812932670ae7a283583d7ba62f18ca18b6aa66914031123a5231835e2947fe"
+    },
+    "llama-bin/ggml-cpu-zen4.dll": {
+      "bytes": 1731584,
+      "sha256": "133737c70edcf22d0903550021379c853957d9d8881318fe307c00e7de449bc5"
+    },
+    "llama-bin/ggml-cuda.dll": {
+      "bytes": 223648768,
+      "sha256": "4dfafa7365a0acb6303349edcaea94eaf3e9005b9015530badb1f80dfc000669"
+    },
+    "llama-bin/ggml-rpc.dll": {
+      "bytes": 239104,
+      "sha256": "6cad826009c0216f2bb3b7124b58ce5cfb49f0a3c38e8728efc5ce96242cdf39"
+    },
+    "llama-bin/ggml.dll": {
+      "bytes": 78848,
+      "sha256": "6ac4f526c2fa6db8fe0def21109c92113eb286e4e829e48f17956008596e227a"
+    },
+    "llama-bin/libomp.dll": {
+      "bytes": 856064,
+      "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+    },
+    "llama-bin/llama-batched-bench-impl.dll": {
+      "bytes": 62464,
+      "sha256": "017a286ed3e0a707501411ec87b344cd783bc519357667b3faf67e386741e363"
+    },
+    "llama-bin/llama-bench-impl.dll": {
+      "bytes": 408576,
+      "sha256": "f65e4f760c6b4db9b2803e2277e475e48bd376209f6e79ebd8b047bab6c5fc83"
+    },
+    "llama-bin/llama-cli-impl.dll": {
+      "bytes": 3417088,
+      "sha256": "7fca0c0410d7f4a97092613f0383b84d3bdaea981bba1f74793342ef2a493611"
+    },
+    "llama-bin/llama-common.dll": {
+      "bytes": 8748544,
+      "sha256": "ec631131b8db6c17a34a4c7dca5a9b1e7e86e4909bd91897f9277d4613814a23"
+    },
+    "llama-bin/llama-completion-impl.dll": {
+      "bytes": 142848,
+      "sha256": "0e888424ac106b2ef778eeb86ad7029fca1539f2a88ee868cb33ea96a3eb848e"
+    },
+    "llama-bin/llama-fit-params-impl.dll": {
+      "bytes": 48128,
+      "sha256": "722a48c32b88dd00564bc19504812fefd55659d6c04dbc5c7a0550ace103b24c"
+    },
+    "llama-bin/llama-perplexity-impl.dll": {
+      "bytes": 198656,
+      "sha256": "575ed5722674d7a6371d6ff1969318d2aac4af27df7c278e335af691a9838293"
+    },
+    "llama-bin/llama-quantize-impl.dll": {
+      "bytes": 166912,
+      "sha256": "014cf88e2527964fb1222d0e0c42f5ea99a9635fc3e22526a2d34a483a63d6e1"
+    },
+    "llama-bin/llama-server-impl.dll": {
+      "bytes": 9955840,
+      "sha256": "5864418790d50b95a7073cff278936ff240aab4721e28e7e8379a59d3de41315"
+    },
+    "llama-bin/llama-server.exe": {
+      "bytes": 10240,
+      "sha256": "2d019b636885727b9142c52b5e901e7b724f194ba0f539e589cd2a8cba65a62c"
+    },
+    "llama-bin/llama.dll": {
+      "bytes": 4263424,
+      "sha256": "fa07048304cf98c82362aa1bd592114fe43c65f3eb6e5cb96cd6a05704c653f0"
+    },
+    "llama-bin/mtmd.dll": {
+      "bytes": 3052032,
+      "sha256": "e741596b4782f3b70a8ecc89193d0758be3412794f1b3aab4f57240ca49f2a6a"
+    },
+    "models/Simjecture-Qwen3.5-9B-RL16-Q4_K_M.gguf": {
+      "bytes": 5681010560,
+      "sha256": "2cb8ef74d3354c2a40e56ab0421835ffcdf1ce023ff39b4fb2d4fec955da3d46"
+    },
+    "provenance/Qwen-upstream-model-card.md": {
+      "bytes": 77643,
+      "sha256": "c5f5a8c2dddab69cfbf05279235aa5fddb137939a06539c4c7637aa900fef6d0"
+    },
+    "provenance/model-conversion-receipt.json": {
+      "bytes": 15164,
+      "sha256": "ab407df9db0b6502b44d8471a389676a48a64be62c1683187406364b12e7d7fb"
+    },
+    "provenance/provenance.json": {
+      "bytes": 510,
+      "sha256": "1ecbec3b24d80fb23fecabecf2e8d174beb4c37a782607e34cccdb815f51207b"
+    },
+    "provenance/validation.json": {
+      "bytes": 1082,
+      "sha256": "40945e8916f0f2cb2ccf6b16f3a219c789d2f90abaa8551dd0a4852f66ac350c"
+    },
+    "python/LICENSE.txt": {
+      "bytes": 36874,
+      "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+    },
+    "python/_asyncio.pyd": {
+      "bytes": 74096,
+      "sha256": "c77de90cad749087a0c5dc5e19d78d24f6ef44e7e5ac19b8420cfc0cea62395d"
+    },
+    "python/_bz2.pyd": {
+      "bytes": 86896,
+      "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc"
+    },
+    "python/_ctypes.pyd": {
+      "bytes": 127480,
+      "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81"
+    },
+    "python/_decimal.pyd": {
+      "bytes": 262000,
+      "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d"
+    },
+    "python/_elementtree.pyd": {
+      "bytes": 135160,
+      "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca"
+    },
+    "python/_hashlib.pyd": {
+      "bytes": 68976,
+      "sha256": "03d233dbace599168eaffec823de6ed7beec8c2a4ebfe9b8a3d8e042a59af3ba"
+    },
+    "python/_lzma.pyd": {
+      "bytes": 161136,
+      "sha256": "e3deecc1f59a3b811c608861decd84de1e8df8bafd5e2b39188861318c5a38cf"
+    },
+    "python/_msi.pyd": {
+      "bytes": 46584,
+      "sha256": "b49332bae154ebdd8c3d5e7ddfdde336d9c47f91ba028dc67bafb2420b3dbb5c"
+    },
+    "python/_multiprocessing.pyd": {
+      "bytes": 37368,
+      "sha256": "2c636df7059cb0dd7e978dd735c7c5c8ddb09cf94754cf9e232296b96c5c545a"
+    },
+    "python/_overlapped.pyd": {
+      "bytes": 57336,
+      "sha256": "662126ff80c3a1b4cedf74074029c12ae4743e6d3b37376e39ac70aacb7d4d3c"
+    },
+    "python/_queue.pyd": {
+      "bytes": 33784,
+      "sha256": "48e76e0ad63f6932b4a77b5819f41c1e7595636ca8d9e824f0943a14b8bb5035"
+    },
+    "python/_socket.pyd": {
+      "bytes": 85496,
+      "sha256": "3efa4636cf9e350856f6927d67a4c2564bf9bd2758a00bbf17d3aece5b60016d"
+    },
+    "python/_sqlite3.pyd": {
+      "bytes": 126184,
+      "sha256": "64b51df2805c58b023a875e8ae3be7ac7f61ef664f32ca6c90f6315da47ef0bc"
+    },
+    "python/_ssl.pyd": {
+      "bytes": 179432,
+      "sha256": "0bc527d2dbc50009f43b2ed5d5982c4f63f4b647647ffa9eda612dcda80f6040"
+    },
+    "python/_uuid.pyd": {
+      "bytes": 27128,
+      "sha256": "acce4f281d7ffb2dec0997527faf25b1df62ad7bd3032c568ddcf65c90edc867"
+    },
+    "python/_wmi.pyd": {
+      "bytes": 40304,
+      "sha256": "a980f1e7a29842bd946863fc2693fbeb555a9dc0f9e1630dfed9a2fcdef3ece2"
+    },
+    "python/_zoneinfo.pyd": {
+      "bytes": 49656,
+      "sha256": "76f1439cda82ab6976df6ba505c4079444703f6d44d8b0259ce59c0ff4279fb4"
+    },
+    "python/libcrypto-3.dll": {
+      "bytes": 5231472,
+      "sha256": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7"
+    },
+    "python/libffi-8.dll": {
+      "bytes": 39696,
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+    },
+    "python/libssl-3.dll": {
+      "bytes": 794992,
+      "sha256": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe"
+    },
+    "python/pyexpat.pyd": {
+      "bytes": 205304,
+      "sha256": "d615e193d1affcdbfe504e90d3621cbdcff94bf72b79d899126534507fd6d27a"
+    },
+    "python/python.cat": {
+      "bytes": 574231,
+      "sha256": "5d85439736ae088d9680b391e2bca55ca7e9cc5b41a12ebe8e2f554506c7e72e"
+    },
+    "python/python.exe": {
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    "python/python3.dll": {
+      "bytes": 70376,
+      "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c"
+    },
+    "python/python312._pth": {
+      "bytes": 80,
+      "sha256": "2820f241bc9d6810d4db21c21cca3845799367fbdf0199620fb37c86a74b945c"
+    },
+    "python/python312.dll": {
+      "bytes": 6945272,
+      "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120"
+    },
+    "python/python312.zip": {
+      "bytes": 3835482,
+      "sha256": "fb131c0ef7e35cc5250a74c8cd18744bf4115fb8163710711f3758d7df3d1f88"
+    },
+    "python/pythonw.exe": {
+      "bytes": 104304,
+      "sha256": "d72294fb338bc2fc8896d25a7395a4db466425427e1559e77185d5135a830681"
+    },
+    "python/select.pyd": {
+      "bytes": 33136,
+      "sha256": "d4d7181b11db0bd22a6cd5cda6f8583d1f5c77615fd0a6ca33350619d6e0438a"
+    },
+    "python/sqlite3.dll": {
+      "bytes": 1583608,
+      "sha256": "8daa45684bf6688fca28d956b2e8942f2fa98f656675ce68e6d61dd869848a7a"
+    },
+    "python/unicodedata.pyd": {
+      "bytes": 1140592,
+      "sha256": "208ee1cd3cbad0828433ca7246b05be2b1ff5569983d27d296c0b38888585488"
+    },
+    "python/vcruntime140.dll": {
+      "bytes": 120400,
+      "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+    },
+    "python/vcruntime140_1.dll": {
+      "bytes": 49776,
+      "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+    },
+    "python/winsound.pyd": {
+      "bytes": 31736,
+      "sha256": "100e8d676777603c7258daf9b2f23ef001f09f1596d8708de359326fff72bddd"
+    }
+  }
+}

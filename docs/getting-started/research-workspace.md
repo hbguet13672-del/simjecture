@@ -48,7 +48,10 @@ autonomous exploration. Selecting it for the first time activates the enhancemen
 defaults when no custom Harness configuration has been saved. Saved module and
 advisor preferences remain available when returning to Enhanced. Qwen3.5-9B
 step16 supplies optional advice for the main model to review. Its inference
-service and model weights require a separate local installation.
+service and model weights are included in the full research release. Run
+`Start-Local-Advisor.cmd` on Windows, or `bash scripts/local_advisor/start.sh`
+with the bundled Linux CPU runtime. A source-only Git clone can obtain the same
+payload from the linked GitHub release assets.
 See the [local advisor and long-context guide](../how-to/local-scientific-advisor.md)
 for its launch command, source paging, and main-model review contract.
 

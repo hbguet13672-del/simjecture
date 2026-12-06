@@ -10,7 +10,27 @@ Qwen3.5-9B step16 四位量化模型负责提供非约束性建议。主模型�
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\local_advisor\start.ps1
 ```
 
-默认使用 `F:\Simjecture_local_inference_20261128` 中已有的 RL16 Q4_K_M 权重和 llama.cpp，窗口为 131072 token，K/V 缓存均为 `q8_0`，开启 Flash Attention，关闭自动 context shift。参数 `-ModelRoot` 可更改模型目录；`-ContextSize` 与 `-CacheType` 可选择本机能够承受的配置。服务只绑定回环地址。
+含模型的完整发布包优先使用解压目录内的 `local-advisor/`，附带 RL16 Q4_K_M
+权重、Windows llama.cpp/CUDA 库、便携 Python 和 Linux CPU 运行时。可以直接运行
+`Start-Local-Advisor.cmd`。在仅下载 Git 源码时，先从
+[GitHub 完整发布附件](https://github.com/hbguet13672-del/simjecture/releases/tag/research-20261206-9b)
+取得模型包；原机器目录 `F:\Simjecture_local_inference_20261128` 仍作为旧安装回退。
+
+默认窗口为 131072 token，K/V 缓存均为 `q8_0`，开启 Flash Attention，关闭自动
+context shift。`-ModelRoot` 更改模型目录；`-ContextSize`、`-CacheType` 和
+`-GpuLayers` 可适配本机配置。无可用 NVIDIA GPU 时可用
+`Start-Local-Advisor.cmd -GpuLayers 0 -ContextSize 16384`，CPU 推理速度更慢。
+`Start-Local-Advisor.cmd -Check` 检查所有模型及运行时文件的哈希。服务只绑定回环地址。
+
+Linux x64 或纯 WSL 可使用包内 CPU 服务，无需 Windows 桥接：
+
+```bash
+python3 scripts/local_advisor/verify_bundle.py --root local-advisor
+SIMJECTURE_ADVISOR_CONTEXT=16384 bash scripts/local_advisor/start.sh
+```
+
+Windows GPU 模式需要主机 NVIDIA 驱动；包内不安装显卡驱动。主科研智能体仍按工作区
+所选后端运行。这里附带的 9B 是原有建议模型，保留完整建议、分页读取及主模型审查流程。
 
 Windows 模型端口为 18766，WSL 桥接端口为 18765，两者必须不同。已有服务的模型或上下文不匹配时，启动脚本会报错，需要先停止对应的旧模型进程再以新参数启动。脚本复用现有服务时不改变其 KV 类型；实际参数以该进程的命令行为准。
 

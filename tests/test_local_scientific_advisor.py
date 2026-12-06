@@ -91,14 +91,16 @@ def test_worker_advice_preserves_full_request(monkeypatch, mode, capacity, text,
     assert len(events) == 1
 
 
-def test_off_and_outage_leave_worker_available(tmp_path, monkeypatch):
+@pytest.mark.parametrize("policy", ["reviewed", "science_first"])
+def test_off_and_outage_leave_worker_available(tmp_path, monkeypatch, policy):
     work = tmp_path / "research"
     work.mkdir()
     manifest = tmp_path / "research.json"
     events = []
     manifest.write_text("{}")
     assert local.WorkerAdvisor.for_study(work, time.time() + 15, None) is None
-    manifest.write_text('{"scientific_taste":{"local_advisor":"active"}}')
+    manifest.write_text(json.dumps({"workflow_policy": policy,
+                                    "scientific_taste": {"local_advisor": "active"}}))
     advisor = local.WorkerAdvisor.for_study(work, time.time() + 15, lambda k, **e: events.append(e))
 
     def offline(*args, **kwargs):

@@ -264,7 +264,9 @@ def test_tree_bookkeeping_does_not_invalidate_review_but_new_results_do(tmp_path
     assert not sup.service.exploration_report_current(packet)
 
 
-def test_automatic_advisors_and_planning_calls_are_absent(tmp_path, monkeypatch):
+def test_planning_calls_are_absent_and_explicit_local_advisor_remains_available(
+    tmp_path, monkeypatch,
+):
     sup = supervisor(
         tmp_path,
         scientific_taste={
@@ -279,7 +281,8 @@ def test_automatic_advisors_and_planning_calls_are_absent(tmp_path, monkeypatch)
         )
         is None
     )
-    assert WorkerAdvisor.for_study(sup.service.work, time.time() + 60, lambda *a, **k: None) is None
+    advisor = WorkerAdvisor.for_study(sup.service.work, time.time() + 60, lambda *a, **k: None)
+    assert advisor is not None and advisor.mode == "active"
     monkeypatch.setattr(
         sup, "launch", lambda *a, **k: pytest.fail("Unexpected administrative model call")
     )

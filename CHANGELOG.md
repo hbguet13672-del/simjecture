@@ -4,6 +4,9 @@ This project follows semantic versioning. Dates use ISO 8601.
 
 ## Unreleased
 
+- Bundle RL16 9B GGUF weights, Windows inference libraries and portable Python,
+  plus a Linux CPU runtime, in the full research release; add portable launchers,
+  payload verification and verified GitHub release-part assembly.
 - Make exploration structure an agent decision, with persistent operator choices
   for automatic selection, a macro research tree or a brief exploration map.
 - Give standalone experiments scientific display titles without changing retry

@@ -26,5 +26,6 @@ data/
 !demos/xpinch_radial_protons/**/data/
 !demos/xpinch_radial_protons/**/data/**
 .private/
+/local-advisor/
 
 integrations/dsh/node_modules/
